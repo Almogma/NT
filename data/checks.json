@@ -10,17 +10,17 @@
   {
     "ref": "arcanum-fumetteria",
     "topic": "contact",
-    "attempted_at": "2026-12-27T10:30:11.457417Z",
+    "attempted_at": "2026-12-29T22:30:38.195707Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unreachable"
   },
   {
     "ref": "asmodee-nl",
     "topic": "contact",
-    "attempted_at": "2026-12-28T22:28:19.978963Z",
+    "attempted_at": "2026-12-29T22:30:40.384883Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unreachable"
   },
   {
@@ -138,9 +138,9 @@
   {
     "ref": "dungeon-marvels",
     "topic": "contact",
-    "attempted_at": "2026-12-28T22:28:19.307918Z",
+    "attempted_at": "2026-12-29T22:30:42.691879Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unreachable"
   },
   {
@@ -194,9 +194,9 @@
   {
     "ref": "gts",
     "topic": "contact",
-    "attempted_at": "2026-12-26T04:28:05.912957Z",
+    "attempted_at": "2026-12-29T22:30:44.674090Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unclear"
   },
   {
@@ -458,9 +458,9 @@
   {
     "ref": "universal-ca",
     "topic": "contact",
-    "attempted_at": "2026-12-26T04:28:06.733149Z",
+    "attempted_at": "2026-12-29T22:30:46.664746Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -778,8 +778,8 @@
   {
     "ref": "offer:jumanji/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-28T16:29:26.338128Z",
-    "verified_at": "2026-12-28T16:29:26.338128Z",
+    "attempted_at": "2026-12-29T22:30:32.212438Z",
+    "verified_at": "2026-12-29T22:30:32.212438Z",
     "failures": 0,
     "reason": null
   },
@@ -1082,16 +1082,16 @@
   {
     "ref": "offer:tcg-market-it/st-01-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-28T16:29:28.006206Z",
-    "verified_at": "2026-12-28T16:29:28.006206Z",
+    "attempted_at": "2026-12-29T22:30:32.850921Z",
+    "verified_at": "2026-12-29T22:30:32.850921Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:tcg-zielona/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-28T16:29:28.767878Z",
-    "verified_at": "2026-12-28T16:29:28.767878Z",
+    "attempted_at": "2026-12-29T22:30:33.484482Z",
+    "verified_at": "2026-12-29T22:30:33.484482Z",
     "failures": 0,
     "reason": null
   },
@@ -1162,16 +1162,16 @@
   {
     "ref": "playmat-arriving-en/global/accessory",
     "topic": "msrp",
-    "attempted_at": "2026-12-28T16:29:43.603394Z",
-    "verified_at": "2026-12-28T16:29:43.603394Z",
+    "attempted_at": "2026-12-29T22:30:49.996564Z",
+    "verified_at": "2026-12-29T22:30:49.996564Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "playmat-arriving-ja/japan/accessory",
     "topic": "msrp",
-    "attempted_at": "2026-12-28T16:29:44.280164Z",
-    "verified_at": "2026-12-28T16:29:44.280164Z",
+    "attempted_at": "2026-12-29T22:30:49.291041Z",
+    "verified_at": "2026-12-29T22:30:49.291041Z",
     "failures": 0,
     "reason": null
   },
@@ -1194,9 +1194,9 @@
   {
     "ref": "arcanum-fumetteria",
     "topic": "payments",
-    "attempted_at": "2026-12-27T10:30:09.498902Z",
+    "attempted_at": "2026-12-29T22:30:37.560233Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unreachable"
   },
   {
@@ -1210,9 +1210,9 @@
   {
     "ref": "asmodee-nl",
     "topic": "payments",
-    "attempted_at": "2026-12-28T22:28:18.665636Z",
+    "attempted_at": "2026-12-29T22:30:39.648859Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unreachable"
   },
   {
@@ -1354,9 +1354,9 @@
   {
     "ref": "deckoutden",
     "topic": "payments",
-    "attempted_at": "2026-12-26T04:27:57.812107Z",
+    "attempted_at": "2026-12-29T22:30:36.230084Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -1370,9 +1370,9 @@
   {
     "ref": "dungeon-marvels",
     "topic": "payments",
-    "attempted_at": "2026-12-28T22:28:18.032164Z",
+    "attempted_at": "2026-12-29T22:30:42.011112Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unreachable"
   },
   {
@@ -1424,6 +1424,14 @@
     "reason": null
   },
   {
+    "ref": "gamers-guild-az",
+    "topic": "payments",
+    "attempted_at": "2026-12-29T22:30:34.754564Z",
+    "verified_at": "2026-12-29T22:30:34.754564Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "gamers-room-au",
     "topic": "payments",
     "attempted_at": "2026-12-26T10:27:47.144949Z",
@@ -1466,9 +1474,9 @@
   {
     "ref": "gts",
     "topic": "payments",
-    "attempted_at": "2026-12-26T04:28:02.661994Z",
+    "attempted_at": "2026-12-29T22:30:44.011170Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unclear"
   },
   {
@@ -1842,16 +1850,16 @@
   {
     "ref": "universal-ca",
     "topic": "payments",
-    "attempted_at": "2026-12-26T04:28:03.482497Z",
+    "attempted_at": "2026-12-29T22:30:45.994065Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
     "ref": "dp-01-en",
     "topic": "product",
-    "attempted_at": "2026-12-27T22:29:14.212770Z",
-    "verified_at": "2026-12-27T22:29:14.212770Z",
+    "attempted_at": "2026-12-29T22:30:50.663565Z",
+    "verified_at": "2026-12-29T22:30:50.663565Z",
     "failures": 0,
     "reason": null
   },
@@ -1894,6 +1902,14 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "brints",
+    "topic": "reviews",
+    "attempted_at": "2026-12-29T22:30:48.624782Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "barred"
   },
   {
     "ref": "buzzer-gr",
@@ -2030,6 +2046,14 @@
     "verified_at": null,
     "failures": 3,
     "reason": "unclear"
+  },
+  {
+    "ref": "manga-comics-market",
+    "topic": "reviews",
+    "attempted_at": "2026-12-29T22:30:47.970967Z",
+    "verified_at": "2026-12-29T22:30:47.970967Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "mister-helium",
@@ -2178,9 +2202,9 @@
   {
     "ref": "turol",
     "topic": "reviews",
-    "attempted_at": "2026-12-29T10:30:58.332155Z",
+    "attempted_at": "2026-12-29T22:30:47.316278Z",
     "verified_at": "2026-12-29T04:33:22.878347Z",
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -2202,9 +2226,9 @@
   {
     "ref": "arcanum-fumetteria",
     "topic": "shipping",
-    "attempted_at": "2026-12-27T10:30:07.540533Z",
+    "attempted_at": "2026-12-29T22:30:36.900442Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unreachable"
   },
   {
@@ -2218,9 +2242,9 @@
   {
     "ref": "asmodee-nl",
     "topic": "shipping",
-    "attempted_at": "2026-12-28T22:28:17.393619Z",
+    "attempted_at": "2026-12-29T22:30:38.947534Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unreachable"
   },
   {
@@ -2346,9 +2370,9 @@
   {
     "ref": "deckoutden",
     "topic": "shipping",
-    "attempted_at": "2026-12-26T04:27:56.992571Z",
+    "attempted_at": "2026-12-29T22:30:35.378760Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -2362,9 +2386,9 @@
   {
     "ref": "dungeon-marvels",
     "topic": "shipping",
-    "attempted_at": "2026-12-28T22:28:16.732250Z",
+    "attempted_at": "2026-12-29T22:30:41.327674Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unreachable"
   },
   {
@@ -2396,6 +2420,14 @@
     "topic": "shipping",
     "attempted_at": "2026-12-24T04:30:34.941239Z",
     "verified_at": "2026-12-24T04:30:34.941239Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "gamers-guild-az",
+    "topic": "shipping",
+    "attempted_at": "2026-12-29T22:30:34.117755Z",
+    "verified_at": "2026-12-29T22:30:34.117755Z",
     "failures": 0,
     "reason": null
   },
@@ -2466,9 +2498,9 @@
   {
     "ref": "gts",
     "topic": "shipping",
-    "attempted_at": "2026-12-26T04:27:59.446716Z",
+    "attempted_at": "2026-12-29T22:30:43.342138Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unclear"
   },
   {
@@ -2754,9 +2786,9 @@
   {
     "ref": "universal-ca",
     "topic": "shipping",
-    "attempted_at": "2026-12-26T04:28:00.259114Z",
+    "attempted_at": "2026-12-29T22:30:45.337101Z",
     "verified_at": null,
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   }
 ]

@@ -10319,11 +10319,7 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/mangacomicsmarket.it",
-    "rating": 3.8,
     "scale": 5,
-    "count": 33,
-    "recent_count": 3,
-    "one_star_percent": 30,
     "invited": false,
     "themes": [
      {
@@ -10359,12 +10355,16 @@
       "latest": "2026-01"
      }
     ],
-    "checked_at": "2026-12-24T15:26:00Z",
-    "as_of": "2026-12-24T15:26:00Z",
     "caution": {
      "en": "It is a marketplace, so the experience depends on the seller.",
      "he": "זה אתר שמוכרים בו מוכרים שונים, ולכן החוויה תלויה במוכר."
-    }
+    },
+    "as_of": "2026-12-29T22:30:31Z",
+    "checked_at": "2026-12-29T22:30:31Z",
+    "rating": 3.8,
+    "count": 33,
+    "recent_count": 3,
+    "one_star_percent": 30
    }
   ],
   "findings": [
@@ -20823,6 +20823,140 @@
     "severity": 3
    }
   ],
+  "searched": []
+ },
+ {
+  "supplier": "spielwarenparadies24",
+  "checked_at": "2026-12-29T22:27:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/spielwarenparadies24.de",
+    "rating": 3.4,
+    "scale": 5,
+    "count": 28,
+    "recent_count": 28,
+    "one_star_percent": 36,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and good packing. One buyer got sealed card displays undamaged.",
+      "text_he": "משלוח מהיר ואריזה טובה. קונה אחד קיבל בוקסים אטומים של קלפים בלי נזק.",
+      "latest": "2026-09",
+      "cards": true
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says that the shop raised the price after release and blamed its supplier.",
+      "text_he": "קונה אחד כותב שהחנות העלתה את המחיר אחרי ההשקה ותלתה זאת בספק.",
+      "latest": "2026-08"
+     }
+    ],
+    "caution": {
+     "en": "All 28 reviews are from the last year, and more than a third give one star.",
+     "he": "כל 28 הביקורות מהשנה האחרונה, ויותר משליש מהן נותנות כוכב אחד."
+    },
+    "checked_at": "2026-12-29T22:27:00Z",
+    "as_of": "2026-12-29T22:27:00Z"
+   }
+  ],
+  "findings": [],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "comic-planet-de",
+  "checked_at": "2026-12-29T22:29:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.comicplanet.de",
+    "rating": 3.4,
+    "scale": 5,
+    "count": 10,
+    "recent_count": 4,
+    "one_star_percent": 30,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Fast delivery, well packed and complete.",
+      "text_he": "משלוח מהיר, ארוז היטב ושלם.",
+      "latest": "2026-06"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers report an order that never arrived. One got the money back through PayPal.",
+      "text_he": "שני קונים מדווחים על הזמנה שלא הגיעה. אחד מהם קיבל את הכסף בחזרה דרך PayPal.",
+      "latest": "2025-12"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says that a quoted price nearly doubled after a check.",
+      "text_he": "קונה אחד כותב שמחיר שנמסר לו כמעט הוכפל אחרי בדיקה.",
+      "latest": "2026-08"
+     }
+    ],
+    "checked_at": "2026-12-29T22:27:00Z",
+    "as_of": "2026-10-24T03:58:00Z"
+   },
+   {
+    "platform": "google",
+    "url": "https://www.reviewhero.io/comic-planet-duisburg-32b2",
+    "rating": 4.57,
+    "scale": 5,
+    "count": 488,
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "one",
+      "text": "Friendly service and a game room next door.",
+      "text_he": "שירות אדיב וחדר משחקים צמוד.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Unclear price tags, and card products above the market price.",
+      "text_he": "תגי מחיר לא ברורים, ומוצרי קלפים מעל מחיר השוק.",
+      "latest": "2026-09",
+      "cards": true
+     }
+    ],
+    "caution": {
+     "en": "A review site quotes 488 reviews of the shop in Duisburg, 466 of them from Google. They are mostly about the shop itself, not online orders.",
+     "he": "אתר ביקורות מצטט 488 ביקורות על החנות בדויסבורג, 466 מהן מ-Google. הן בעיקר על החנות עצמה ולא על הזמנות באתר."
+    },
+    "checked_at": "2026-12-29T22:29:00Z",
+    "as_of": "2026-12-29T22:29:00Z"
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.trustedshops.de/company/comic_planet_gmbh_co_kg/",
+    "checked_at": "2026-12-29T22:29:00Z",
+    "kind": "third_party_report",
+    "text": "Trusted Shops lists comicplanet.de and poke-centre.de as shops of Comic Planet GmbH & Co. KG.",
+    "text_he": "Trusted Shops מציגה את comicplanet.de ואת poke-centre.de כחנויות של Comic Planet GmbH & Co. KG.",
+    "quote": null,
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
   "searched": []
  }
 ]

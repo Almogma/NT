@@ -40954,7 +40954,7 @@
       "evidence": [
         {
           "url": "https://www.gamersguildusa.com/policies/shipping-policy",
-          "checked_at": "2026-12-21T23:19:00Z",
+          "checked_at": "2026-12-29T22:25:00Z",
           "kind": "retailer_page",
           "text": "The shipping page covers the US and Canada. Israel is not mentioned.",
           "text_he": "עמוד המשלוחים עוסק בארה\"ב ובקנדה. ישראל לא מוזכרת.",
@@ -40962,8 +40962,22 @@
         }
       ],
       "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "cost": {
+        "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+        "checked_at": "2026-12-29T22:25:00Z",
+        "kind": "retailer_page",
+        "text": "Free economy shipping within the contiguous US above USD 99. Other rates show at checkout.",
+        "text_he": "משלוח חסכוני חינם בארה\"ב היבשתית מעל 99 דולר. שאר המחירים מוצגים בקופה.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+        "checked_at": "2026-12-29T22:25:00Z",
+        "kind": "retailer_page",
+        "text": "Handled within one business day. Pre-orders leave within one business day after all their items arrive.",
+        "text_he": "הטיפול בהזמנה תוך יום עסקים. הזמנות מוקדמות יוצאות תוך יום עסקים אחרי שכל הפריטים הגיעו.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -40973,7 +40987,7 @@
         "evidence": [
           {
             "url": "https://www.gamersguildusa.com/policies/shipping-policy",
-            "checked_at": "2026-12-21T23:19:00Z",
+            "checked_at": "2026-12-29T22:25:00Z",
             "kind": "retailer_page",
             "text": "Ships within the contiguous US, free above USD 99.",
             "text_he": "שולחת בתוך ארה\"ב היבשתית, חינם מעל 99 דולר.",
@@ -40987,7 +41001,7 @@
         "method": "paypal",
         "evidence": {
           "url": "https://www.gamersguildusa.com/policies/shipping-policy",
-          "checked_at": "2026-12-21T23:19:00Z",
+          "checked_at": "2026-12-29T22:25:00Z",
           "kind": "retailer_page",
           "text": "PayPal is among its payment methods.",
           "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
@@ -40998,10 +41012,32 @@
         "method": "card",
         "evidence": {
           "url": "https://www.gamersguildusa.com/policies/shipping-policy",
-          "checked_at": "2026-12-21T23:19:00Z",
+          "checked_at": "2026-12-29T22:25:00Z",
           "kind": "retailer_page",
           "text": "Takes Visa, Mastercard and American Express.",
           "text_he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+          "checked_at": "2026-12-29T22:25:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's page lists Apple Pay as a payment method.",
+          "text_he": "בדף החנות Apple Pay מופיע כאמצעי תשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+          "checked_at": "2026-12-29T22:25:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's page lists Google Pay as a payment method.",
+          "text_he": "בדף החנות Google Pay מופיע כאמצעי תשלום.",
           "quote": null
         }
       }
@@ -47646,5 +47682,327 @@
     "terms": [],
     "discovered_at": "2026-12-29T22:01:00Z",
     "verified_at": "2026-12-29T22:01:00Z"
+  },
+  {
+    "id": "comic-planet-de",
+    "name": "Comic Planet",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.comicplanet.de/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "shop@comicplanet.de",
+        "source": {
+          "url": "https://www.comicplanet.de/comic-planet-service/impressum/",
+          "checked_at": "2026-12-27T22:43:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+49 541 76026207",
+        "source": {
+          "url": "https://www.comicplanet.de/comic-planet-service/impressum/",
+          "checked_at": "2026-12-27T22:43:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-naruto-uzumaki-nt-01-booster-display-englisch",
+        "checked_at": "2026-12-29T22:27:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 display at EUR 129.99. It takes no orders yet, only a request for a notice.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-129.99 אירו. עדיין אי אפשר להזמין, רק לבקש התראה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.comicplanet.de/comic-planet-service/impressum/",
+        "checked_at": "2026-12-27T22:43:00Z",
+        "kind": "retailer_page",
+        "text": "The legal notice names Comic Planet GmbH & Co. KG in Osnabrück, with register number HRB 201528 and VAT number DE265157790.",
+        "text_he": "ההודעה המשפטית מציינת את Comic Planet GmbH & Co. KG באוסנבריק, עם מספר רישום HRB 201528 ומספר מע\"מ DE265157790.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Osnabrück",
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "premises": [
+      {
+        "url": "https://www.reviewhero.io/comic-planet-duisburg-32b2",
+        "checked_at": "2026-12-29T22:29:00Z",
+        "kind": "third_party_report",
+        "text": "A review site lists its shop at Sonnenwall in Duisburg.",
+        "text_he": "אתר ביקורות מציג חנות שלה ב-Sonnenwall בדויסבורג.",
+        "quote": null,
+        "use": "store",
+        "country": "DE",
+        "city": "Duisburg"
+      }
+    ],
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.comicplanet.de/comic-planet-service/versand-und-zahlungsbedingungen/"
+      },
+      {
+        "kind": "products",
+        "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-naruto-uzumaki-nt-01-booster-display-englisch"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.comicplanet.de/comic-planet-service/versand-und-zahlungsbedingungen/",
+          "checked_at": "2026-12-27T09:35:00Z",
+          "kind": "retailer_page",
+          "text": "Rates are given for Germany, the EU and Switzerland only. Israel is not mentioned.",
+          "text_he": "מופיעים מחירים רק לגרמניה, לאיחוד האירופי ולשווייץ. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "DHL",
+        "Deutsche Post"
+      ],
+      "cost": {
+        "url": "https://www.comicplanet.de/comic-planet-service/versand-und-zahlungsbedingungen/",
+        "checked_at": "2026-12-27T09:35:00Z",
+        "kind": "retailer_page",
+        "text": "EUR 6.95 inside Germany, EUR 19.95 to the EU, EUR 29.95 to Switzerland. Pre-orders may cost more.",
+        "text_he": "6.95 אירו בגרמניה, 19.95 אירו לאיחוד האירופי, 29.95 אירו לשווייץ. הזמנות מוקדמות עשויות לעלות יותר.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.comicplanet.de/comic-planet-service/versand-und-zahlungsbedingungen/",
+          "checked_at": "2026-12-27T09:35:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's page lists PayPal as a payment method.",
+          "text_he": "בדף החנות PayPal מופיע כאמצעי תשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.comicplanet.de/comic-planet-service/versand-und-zahlungsbedingungen/",
+          "checked_at": "2026-12-27T09:35:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's page lists advance payment as a payment method.",
+          "text_he": "בדף החנות תשלום מראש בהעברה מופיע כאמצעי תשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.comicplanet.de/comic-planet-service/allgemeine-geschaeftsbedingungen/",
+        "checked_at": "2026-12-29T22:28:00Z",
+        "kind": "retailer_page",
+        "text": "A contract is made only when the goods ship. Until then it may fill an order in part or not at all.",
+        "text_he": "החוזה נכרת רק כשהסחורה נשלחת. עד אז החנות רשאית לספק רק חלק מההזמנה או לא לספק בכלל.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.comicplanet.de/comic-planet-service/allgemeine-geschaeftsbedingungen/",
+        "checked_at": "2026-12-29T22:28:00Z",
+        "kind": "retailer_page",
+        "text": "Consumers have 14 days to withdraw from the purchase.",
+        "text_he": "לצרכנים יש 14 ימים לחזור בהם מהקנייה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-29T22:27:00Z",
+    "verified_at": "2026-12-29T22:28:00Z"
+  },
+  {
+    "id": "spielwarenparadies24",
+    "name": "Spielwarenparadies24",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.spielwarenparadies24.de/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+49 1522 6871148",
+        "source": {
+          "url": "https://www.spielwarenparadies24.de/rechtliches/impressum",
+          "checked_at": "2026-12-29T22:27:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.spielwarenparadies24.de/produkt/naruto-card-game-nt01-booster-display-en",
+        "checked_at": "2026-12-29T22:28:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the English NT-01 display at EUR 199.99.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית ב-199.99 אירו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.spielwarenparadies24.de/rechtliches/impressum",
+        "checked_at": "2026-12-29T22:27:00Z",
+        "kind": "retailer_page",
+        "text": "The legal notice names a private person trading as Card & Coffee in Bitburg, with VAT number DE450419732 and no register entry.",
+        "text_he": "ההודעה המשפטית מציינת אדם פרטי שסוחר בשם Card & Coffee בביטבורג, עם מספר מע\"מ DE450419732 ובלי רישום במרשם החברות.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Bitburg",
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.spielwarenparadies24.de/rechtliches/versand"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.spielwarenparadies24.de/rechtliches/widerruf"
+      },
+      {
+        "kind": "products",
+        "url": "https://www.spielwarenparadies24.de/produkt/naruto-card-game-nt01-booster-display-en"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.spielwarenparadies24.de/rechtliches/versand",
+          "checked_at": "2026-12-23T21:40:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page covers Germany only. Israel is not mentioned.",
+          "text_he": "עמוד המשלוחים עוסק רק בגרמניה. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "DHL",
+        "Deutsche Post"
+      ],
+      "cost": {
+        "url": "https://www.spielwarenparadies24.de/rechtliches/versand",
+        "checked_at": "2026-12-23T21:40:00Z",
+        "kind": "retailer_page",
+        "text": "At most EUR 7.99 an order inside Germany. The page gives two different tables, so the checkout decides.",
+        "text_he": "עד 7.99 אירו להזמנה בגרמניה. בעמוד יש שתי טבלאות שונות, ולכן הקופה קובעת.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.spielwarenparadies24.de/",
+          "checked_at": "2026-12-29T22:27:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's page lists PayPal as a payment method.",
+          "text_he": "בדף החנות PayPal מופיע כאמצעי תשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.spielwarenparadies24.de/",
+          "checked_at": "2026-12-29T22:27:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's page lists card as a payment method.",
+          "text_he": "בדף החנות כרטיס אשראי מופיע כאמצעי תשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://www.spielwarenparadies24.de/",
+          "checked_at": "2026-12-29T22:27:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's page lists Klarna as a payment method.",
+          "text_he": "בדף החנות Klarna מופיע כאמצעי תשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.spielwarenparadies24.de/",
+          "checked_at": "2026-12-29T22:27:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's page lists Apple Pay as a payment method.",
+          "text_he": "בדף החנות Apple Pay מופיע כאמצעי תשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.spielwarenparadies24.de/",
+          "checked_at": "2026-12-29T22:27:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's page lists Google Pay as a payment method.",
+          "text_he": "בדף החנות Google Pay מופיע כאמצעי תשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.spielwarenparadies24.de/rechtliches/agb",
+        "checked_at": "2026-12-29T22:27:00Z",
+        "kind": "retailer_page",
+        "text": "If a pre-order cannot be delivered for reasons outside its control, it tells the buyer and refunds what was paid.",
+        "text_he": "אם אי אפשר לספק הזמנה מוקדמת מסיבות שלא בשליטתה, היא מודיעה לקונה ומחזירה את מה ששולם.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-29T22:27:00Z",
+    "verified_at": "2026-12-29T22:28:00Z"
   }
 ]

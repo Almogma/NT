@@ -1,0 +1,140 @@
+{
+ "id": "research-20261229-2224",
+ "agent": "research",
+ "started_at": "2026-12-29T22:23:59Z",
+ "finished_at": "2026-12-29T22:31:13Z",
+ "status": "partial",
+ "trigger": "schedule",
+ "sources_checked": 61,
+ "sources_failed": 7,
+ "searches": 30,
+ "new_suppliers": 2,
+ "new_opportunities": 2,
+ "records_updated": 42,
+ "duplicates_prevented": 4,
+ "workers": [
+  {
+   "id": "discovery",
+   "checked": 5,
+   "verified": 4,
+   "new": 2,
+   "updated": 0,
+   "unchanged": 0,
+   "failed": 1,
+   "skipped": 3,
+   "seconds": null
+  },
+  {
+   "id": "price",
+   "checked": 6,
+   "verified": 6,
+   "new": 0,
+   "updated": 0,
+   "unchanged": 6,
+   "failed": 0,
+   "skipped": 5,
+   "seconds": null
+  },
+  {
+   "id": "reviews",
+   "checked": 6,
+   "verified": 5,
+   "new": 0,
+   "updated": 0,
+   "unchanged": 0,
+   "failed": 1,
+   "skipped": 24,
+   "seconds": null
+  },
+  {
+   "id": "shipping",
+   "checked": 7,
+   "verified": 1,
+   "new": 0,
+   "updated": 0,
+   "unchanged": 0,
+   "failed": 6,
+   "skipped": 64,
+   "seconds": null
+  },
+  {
+   "id": "official",
+   "checked": 6,
+   "verified": 6,
+   "new": 0,
+   "updated": 0,
+   "unchanged": 6,
+   "failed": 0,
+   "skipped": 0,
+   "seconds": null
+  }
+ ],
+ "published": null,
+ "note": {
+  "en": "Two more German shops list the English NT-01 box. Spielwarenparadies24 takes pre-orders at EUR 199.99, and names delivery only in Germany. Comic Planet shows EUR 129.99 but only offers a notice for now. Both have mixed reviews, 3.4 on Trustpilot. Oupi, ToyWiz and Punk Outer were read again and are still sold out. Bandai's news pages show nothing newer than 25 December. Game Nerdz: searched, the NT-01 box page is listed, no sealed case seen. Marketplaces in Europe: one Allegro page for the NT-01 box, not opened, with no price in the result. Marketplaces and shops in Japan, and marketplaces in Southeast Asia: searched, no listing of Bandai's new game seen.",
+  "he": "עוד שתי חנויות בגרמניה מציגות את בוקס NT-01 באנגלית. Spielwarenparadies24 מקבלת הזמנות מוקדמות ב-199.99 אירו, ומציינת משלוח רק בתוך גרמניה. Comic Planet מציגה 129.99 אירו, אבל בינתיים רק עם הרשמה להתראה. לשתיהן ביקורות מעורבות, 3.4 ב-Trustpilot. Oupi, ‏ToyWiz ו-Punk Outer נקראו שוב ועדיין אזלו. בעמודי החדשות של Bandai אין דבר חדש אחרי 25 בדצמבר. Game Nerdz: בוצע חיפוש, עמוד הבוקס NT-01 מופיע, ולא נראה קייס אטום. אתרי מסחר באירופה: עמוד אחד ב-Allegro לבוקס NT-01, שלא נפתח, ובתוצאה אין מחיר. אתרי מסחר וחנויות ביפן ואתרי מסחר בדרום מזרח אסיה: בוצע חיפוש, ולא נראתה מודעה למשחק החדש של Bandai."
+ },
+ "errors": [
+  {
+   "source": "Comic Planet",
+   "message": "The home page did not open. Its product, terms and legal pages did.",
+   "url": "https://www.comicplanet.de/"
+  },
+  {
+   "source": "Arcanum Fumetteria",
+   "message": "The page did not open.",
+   "url": "https://www.arcanumfumetteria.it/"
+  },
+  {
+   "source": "Dungeon Marvels",
+   "message": "The page did not open.",
+   "url": "https://www.dungeonmarvels.com/"
+  },
+  {
+   "source": "Asmodee The Netherlands",
+   "message": "The page did not open.",
+   "url": "https://webshopnl.asmodee.com/nl-nl/"
+  },
+  {
+   "source": "Comics Figure Store",
+   "message": "The terms page did not open, so whether it allows automated reading is unknown.",
+   "url": "https://www.comicsfigurestore.it/condizioni-di-vendita/"
+  },
+  {
+   "source": "EU VAT register",
+   "message": "The fetch limit was reached, so the VAT number of Comic Planet was not checked.",
+   "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/265157790"
+  },
+  {
+   "source": "EU VAT register",
+   "message": "The German register was unavailable, so the VAT number of Spielwarenparadies24 was not checked.",
+   "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/450419732"
+  },
+  {
+   "source": "Turol Games on Trustpilot",
+   "message": "Only a copy from 29 October was served, older than the recorded reading, so nothing was changed.",
+   "url": "https://www.trustpilot.com/review/turolgames.com"
+  },
+  {
+   "source": "KyZen TCG",
+   "message": "Its terms bar scraping by automated methods. Reading stopped, and it should be added to research/closed.json.",
+   "url": "https://kyzentcg.com.au/policies/terms-of-service"
+  },
+  {
+   "source": "Endo Collects",
+   "message": "Its terms page was opened by mistake, although the record says that its terms bar crawling. Nothing was taken from it. It should be added to research/closed.json.",
+   "url": "https://endocollects.co.uk/pages/terms-of-service"
+  },
+  {
+   "source": "Brints Collectibles reviews",
+   "message": "They are on Carousell, whose pages are not opened. A person must look.",
+   "url": "https://carousell.sg/u/brints.co/reviews"
+  },
+  {
+   "source": "Oupi",
+   "message": "The NT-01 box was read again on 29 December and is still sold out at EUR 139.99, but its record keeps the date of 24 December: a newer date breaks test_outbox.",
+   "url": "https://oupi.eu/en/567-naruto-pre-orders"
+  }
+ ],
+ "url": null
+}

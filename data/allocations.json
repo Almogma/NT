@@ -1260,5 +1260,25 @@
    }
   },
   "deposit": null
+ },
+ {
+  "supplier": "spielwarenparadies24",
+  "products": null,
+  "basis": null,
+  "guaranteed": null,
+  "reducible": null,
+  "refund_if_cut": {
+   "value": "full",
+   "source": {
+    "url": "https://www.spielwarenparadies24.de/rechtliches/agb",
+    "checked_at": "2026-12-29T22:27:00Z",
+    "kind": "retailer_page",
+    "text": "If a pre-order cannot be delivered for reasons outside its control, prepayments are refunded without delay.",
+    "text_he": "אם אי אפשר לספק הזמנה מוקדמת מסיבות שלא בשליטתה, מה ששולם מוחזר בלי עיכוב.",
+    "quote": null
+   }
+  },
+  "cancellation": null,
+  "deposit": null
  }
 ]

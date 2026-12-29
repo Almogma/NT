@@ -1302,10 +1302,10 @@
     "name": "KyZen TCG",
     "country": "AU",
     "website": "https://kyzentcg.com.au/",
-    "reason": "Lists an English NT-01 box on pre-order at AUD 329. It ships abroad only where the checkout offers it, and names no countries. No street address or reviews were found.",
-    "reason_he": "מציגה בוקס NT-01 באנגלית בהזמנה מוקדמת ב-329 דולר אוסטרלי. היא שולחת לחו\"ל רק למדינות שמופיעות בקופה, ולא כתוב לאילו. לא נמצאו כתובת או ביקורות.",
-    "next_step": "Look for its company details and reviews.",
-    "next_step_he": "לחפש את פרטי החברה שלה וביקורות.",
+    "reason": "Lists an English NT-01 box on pre-order at AUD 329, without a promise that the supplier will deliver. It ships abroad only where the checkout offers it, and names no countries. It gives only Perth as an address, no business number, and no reviews were found. Its terms bar scraping.",
+    "reason_he": "מציגה בוקס NT-01 באנגלית בהזמנה מוקדמת ב-329 דולר אוסטרלי, בלי הבטחה שהספק יספק. היא שולחת לחו\"ל רק למדינות שמופיעות בקופה, ולא כתוב לאילו. ככתובת מופיעה רק פרת', בלי מספר עסק, ולא נמצאו ביקורות. התנאים אוסרים איסוף אוטומטי.",
+    "next_step": "Look by hand for its business number and for reviews. Do not prepay before that.",
+    "next_step_he": "לחפש ידנית מספר עסק וביקורות. לא לשלם מראש לפני כן.",
     "found_at": "2026-12-25T08:01:00Z"
   },
   {
@@ -1346,8 +1346,8 @@
     "name": "Comics Figure Store",
     "country": "IT",
     "website": "https://www.comicsfigurestore.it/",
-    "reason": "Listed the English Naruto starter deck at EUR 23.99 on pre-order with a 20% deposit, one unit. No NT-01 box was seen. Its shipping page names no countries, and Trustpilot has one review.",
-    "reason_he": "הציגה חפיסת פתיחה של נארוטו באנגלית ב-23.99 אירו בהזמנה מוקדמת עם מקדמה של 20%, יחידה אחת. לא נראה בוקס NT-01. בעמוד המשלוחים אין רשימת מדינות, וב-Trustpilot יש ביקורת אחת.",
+    "reason": "Listed the English Naruto starter deck on pre-order at EUR 23.99 in December. On 29 December its Naruto category showed only Japanese One Piece products, and no NT-01 box. The company behind it has an active Italian VAT number. Trustpilot has one review.",
+    "reason_he": "בדצמבר הציגה חפיסת פתיחה של נארוטו באנגלית בהזמנה מוקדמת ב-23.99 אירו. ב-29 בדצמבר היו בקטגוריית הנארוטו שלה רק מוצרי One Piece יפניים, בלי בוקס NT-01. לחברה שמאחוריה יש מספר מע\"מ איטלקי פעיל. ב-Trustpilot יש ביקורת אחת.",
     "next_step": "Look for an NT-01 box and for shipping outside Italy.",
     "next_step_he": "לחפש בוקס NT-01 ומשלוח מחוץ לאיטליה.",
     "found_at": "2026-12-25T15:03:00Z"
