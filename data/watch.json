@@ -2242,7 +2242,7 @@
     "terms_checked_at": "2026-12-29T13:15:00Z",
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
-    "status_reliable": false
+    "status_reliable": true
   },
   {
     "id": "shop-kingdom-of-the-titans",
@@ -2260,7 +2260,7 @@
     "terms_checked_at": "2026-12-29T13:15:00Z",
     "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
-    "status_reliable": false
+    "status_reliable": true
   },
   {
     "id": "shop-dragon-world-cz",
@@ -2330,8 +2330,8 @@
     },
     "terms_url": "https://dracoon.nl/algemene-voorwaarden/",
     "terms_checked_at": "2026-12-29T13:15:00Z",
-    "terms_note": "Terms bar robots that place orders and say nothing against automated reading. Only price and availability are kept, never the text.",
-    "allowed": true,
+    "terms_note": "Not monitored. The site answers the program with 403, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": false,
     "status_reliable": false
   },
   {
@@ -2362,8 +2362,8 @@
     "offer": null,
     "terms_url": "https://rollntrade.com/terms-of-use/",
     "terms_checked_at": "2026-12-29T13:20:00Z",
-    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
-    "allowed": true,
+    "terms_note": "Not monitored. The site answers the program with 403, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": false,
     "status_reliable": true
   },
   {
@@ -2441,7 +2441,7 @@
     "name": "Philibert, menu and new products",
     "kind": "retailer",
     "connector": "shop_page",
-    "url": "https://www.philibertnet.com/fr/578-precommandes/s-3/categorie-jeux_de_cartes_a_collectionner_et_jeux_de_cartes_evolutifs",
+    "url": "https://www.philibertnet.com/fr/119-jeux-de-cartes",
     "every_minutes": 60,
     "offer": null,
     "terms_url": "https://www.philibertnet.com/fr/content/3-conditions-generales-de-ventes",
@@ -2502,8 +2502,8 @@
     "offer": null,
     "terms_url": "https://www.bigorbitcards.co.uk/terms-and-conditions.html",
     "terms_checked_at": "2026-12-29T13:20:00Z",
-    "terms_note": "The terms bar copying the content and say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
-    "allowed": true,
+    "terms_note": "Not monitored. The site answers the program with 403, so it is left alone. Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": false,
     "status_reliable": true
   },
   {
@@ -2549,6 +2549,104 @@
     "terms_url": "https://en.fantasysphere.net/page/conditions-dutilisation",
     "terms_checked_at": "2026-12-24T11:13:00Z",
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-2-degree-studio",
+    "name": "2 Degree Studio, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://www.2degreestudio.com/categories/preorder",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.2degreestudio.com/about/terms",
+    "terms_checked_at": "2026-12-29T14:40:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-brave-soul",
+    "name": "Brave Soul TCG, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://www.bravesoulcard.com/en/categories/preorder-item",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.bravesoulcard.com/about/terms",
+    "terms_checked_at": "2026-12-29T14:40:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-general-card-shop-hk",
+    "name": "General Card Shop, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://www.generalcardshop.com/categories/tcgtrading-card-game",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.generalcardshop.com/about/terms",
+    "terms_checked_at": "2026-12-29T14:40:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-sakuraplay-sg",
+    "name": "SakuraPlay, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://www.sakuraplay.sg/other-tcg",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.sakuraplay.sg/terms-conditions",
+    "terms_checked_at": "2026-12-29T14:40:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-le-coin-des-barons",
+    "name": "Le Coin des Barons, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://lecoindesbarons.com/les-tcg/autres-tcg/",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://lecoindesbarons.com/legal/",
+    "terms_checked_at": "2026-12-29T14:40:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-adventurecardz-de",
+    "name": "AdventureCardz, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://adventurecardz.de/collections/naruto-card-game",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://adventurecardz.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-29T14:40:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-el-duelista-es",
+    "name": "El Duelista, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://www.elduelista.com/collections/naruto",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+    "terms_checked_at": "2026-12-29T14:40:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
     "allowed": true,
     "status_reliable": true
   }
