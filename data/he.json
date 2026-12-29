@@ -302,5 +302,7 @@
   "Mexican shop. Orders only by message or in the shop, with a deposit of MXN 100 a unit.": "חנות במקסיקו. הזמנה רק בהודעה או בחנות, עם מקדמה של 100 פסו ליחידה.",
   "Out of stock, with a stock notice button. The page describes pre-orders but showed no order button.": "חסר במלאי, עם כפתור להודעה כשיחזור. העמוד מתאר הזמנות מוקדמות, אבל לא הופיע בו כפתור הזמנה.",
   "Paid in full when ordering, with no cancelling and no refund.": "משלמים הכול בעת ההזמנה, בלי ביטול ובלי החזר.",
-  "A display of six decks. Orders close on 6 January 2027. Delivery only inside Australia.": "דיספליי של שש חפיסות. ההזמנות נסגרות ב-6 בינואר 2027. משלוח רק בתוך אוסטרליה."
+  "A display of six decks. Orders close on 6 January 2027. Delivery only inside Australia.": "דיספליי של שש חפיסות. ההזמנות נסגרות ב-6 בינואר 2027. משלוח רק בתוך אוסטרליה.",
+  "Listed among the pre-orders. The product page was not read, so a person has to check that it takes orders.": "מופיע בין ההזמנות המוקדמות. עמוד המוצר לא נקרא, ולכן אדם צריך לבדוק שאפשר להזמין.",
+  "A buyer who cancels may get back only half of the payment.": "קונה שמבטל עלול לקבל בחזרה רק חצי מהתשלום."
 }

@@ -1824,5 +1824,16 @@
     "next_step": "Ask if it takes Naruto pre-orders and ships.",
     "next_step_he": "לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת.",
     "found_at": "2026-12-29T06:46:00Z"
+  },
+  {
+    "id": "yuranka-games",
+    "name": "Yuranka Games",
+    "country": "LV",
+    "website": "https://www.yuranka.com/",
+    "reason": "A card shop and game club in Riga, rated 4.6 from 26 reviews on Google. Its terms bar automated reading.",
+    "reason_he": "חנות קלפים ומועדון משחקים בריגה, עם 4.6 מ-26 ביקורות בגוגל. התנאים שלה אוסרים קריאה אוטומטית.",
+    "next_step": "A person can look for Bandai's Naruto in its store and ask if it ships to Israel.",
+    "next_step_he": "אדם יכול לחפש בחנות את נארוטו של Bandai ולשאול אם היא שולחת לישראל.",
+    "found_at": "2026-12-29T10:19:00Z"
   }
 ]

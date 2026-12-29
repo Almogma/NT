@@ -46708,5 +46708,303 @@
     ],
     "discovered_at": "2026-12-29T09:07:00Z",
     "verified_at": "2026-12-29T09:07:00Z"
+  },
+  {
+    "id": "beyondverse-it",
+    "name": "BeyondVerse",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://beyondverse.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@beyondverse.it",
+        "source": {
+          "url": "https://beyondverse.it/collections/preordini",
+          "checked_at": "2026-12-29T10:19:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://beyondverse.it/collections/preordini",
+        "checked_at": "2026-12-29T10:19:00Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's English NT-01 box of 24 packs at EUR 144.99 among its pre-orders.",
+        "text_he": "מציגה בין ההזמנות המוקדמות את בוקס NT-01 באנגלית של Bandai, 24 חבילות, ב-144.99 אירו.",
+        "quote": null
+      },
+      {
+        "url": "https://beyondverse.it/",
+        "checked_at": "2026-11-30T22:38:00Z",
+        "kind": "retailer_page",
+        "text": "A new shop: at the end of November 2026 its site still showed a coming soon page behind a password.",
+        "text_he": "חנות חדשה: בסוף נובמבר 2026 האתר שלה עוד הציג עמוד \"בקרוב\" מאחורי סיסמה.",
+        "quote": null
+      },
+      {
+        "url": "https://beyondverse.it/policies/terms-of-service",
+        "checked_at": "2026-12-29T10:19:00Z",
+        "kind": "retailer_page",
+        "text": "Names an Italian business with VAT number 05638020262. No customer reviews were found.",
+        "text_he": "מציינת עסק איטלקי עם מספר מע\"מ 05638020262. לא נמצאו ביקורות של לקוחות.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Ramon",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://beyondverse.it/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://beyondverse.it/policies/shipping-policy",
+          "checked_at": "2026-12-29T10:19:00Z",
+          "kind": "retailer_page",
+          "text": "Its delivery list has 31 countries, and Israel is not one of them.",
+          "text_he": "ברשימת המשלוחים שלה יש 31 מדינות, וישראל לא ביניהן.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://beyondverse.it/policies/shipping-policy",
+            "checked_at": "2026-12-29T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers to the United States for EUR 29.90 in 5 to 8 working days. Duties are paid by the buyer.",
+            "text_he": "שולחת לארצות הברית ב-29.90 אירו, בתוך 5 עד 8 ימי עסקים. המכס על הקונה.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://beyondverse.it/policies/terms-of-service",
+          "checked_at": "2026-12-29T10:27:50Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://beyondverse.it/policies/terms-of-service",
+          "checked_at": "2026-12-29T10:27:50Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://beyondverse.it/policies/refund-policy",
+        "checked_at": "2026-12-29T10:27:50Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled until it is handed to the courier.",
+        "text_he": "אפשר לבטל הזמנה עד שהיא נמסרת לשליח.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://beyondverse.it/policies/refund-policy",
+        "checked_at": "2026-12-29T10:27:50Z",
+        "kind": "retailer_page",
+        "text": "A buyer can withdraw within 14 days of delivery and gets everything back within 14 days, with no restocking fee.",
+        "text_he": "הקונה יכול לבטל תוך 14 יום מהמסירה ומקבל את כל הכסף תוך 14 יום, בלי דמי טיפול.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-29T10:19:00Z",
+    "verified_at": "2026-12-29T10:19:00Z"
+  },
+  {
+    "id": "mystic-card-vault",
+    "name": "Mystic Card Vault",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://mysticcardvault.com/",
+    "status": "high_risk",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "support@mysticcardvault.com",
+        "source": {
+          "url": "https://mysticcardvault.com/policies/refund-policy",
+          "checked_at": "2026-12-29T10:19:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+1 (307) 445-9014",
+        "source": {
+          "url": "https://mysticcardvault.com/policies/refund-policy",
+          "checked_at": "2026-12-29T10:19:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://mysticcardvault.com/",
+        "checked_at": "2026-12-29T10:19:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for an NT-01 box at USD 150. The address of that page says set 02, and it gives 15 June 2027, before the official release of 25 June.",
+        "text_he": "לוקחת הזמנות מוקדמות לבוקס NT-01 ב-150 דולר. בכתובת של העמוד כתוב סט 02, והתאריך בו הוא 15 ביוני 2027, לפני ההשקה הרשמית ב-25 ביוני.",
+        "quote": null
+      },
+      {
+        "url": "https://mysticcardvault.com/policies/shipping-policy",
+        "checked_at": "2026-12-29T10:19:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company TRICUSITO LLC in Cheyenne, but times its restocks by UK time.",
+        "text_he": "מציינת את החברה TRICUSITO LLC בשאיין, אבל קובעת את חידושי המלאי לפי שעון בריטניה.",
+        "quote": null
+      },
+      {
+        "url": "https://mysticcardvault.com/",
+        "checked_at": "2026-12-29T10:19:00Z",
+        "kind": "retailer_page",
+        "text": "The only reviews found are six five star reviews on its own page, which cannot be checked.",
+        "text_he": "הביקורות היחידות שנמצאו הן שש ביקורות של חמישה כוכבים בעמוד שלה, שאי אפשר לאמת.",
+        "quote": null
+      }
+    ],
+    "risks": [
+      {
+        "url": "https://cretecarrier.com/our-locations/cheyenne-wyoming-distribution-center/",
+        "checked_at": "2026-12-29T10:27:50Z",
+        "kind": "third_party_report",
+        "text": "The store gives 426 Logistics Dr, Cheyenne, as its address. A trucking company's page shows that a Walmart distribution center is at that address. No link between the two was found. The company it names, TRICUSITO LLC, was not checked in Wyoming's register. This is a suspicion and not proof.",
+        "text_he": "החנות מציינת כתובת ב-426 Logistics Dr, Cheyenne. לפי עמוד של חברת הובלות, בכתובת הזאת נמצא מרכז הפצה של Walmart. לא נמצא קשר בין השתיים. החברה שהיא מציינת, TRICUSITO LLC, לא נבדקה במרשם של ויומינג. זה חשד ולא הוכחה.",
+        "rule": "identity_not_confirmed",
+        "severity": 4
+      }
+    ],
+    "city": "Cheyenne, Wyoming",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://mysticcardvault.com/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://mysticcardvault.com/policies/shipping-policy",
+          "checked_at": "2026-12-29T10:19:00Z",
+          "kind": "retailer_page",
+          "text": "Offers international shipping to eligible destinations, without a list. Israel is not mentioned.",
+          "text_he": "מציעה משלוח בינלאומי ליעדים מתאימים, בלי רשימה. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://mysticcardvault.com/",
+          "checked_at": "2026-12-29T10:27:50Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://mysticcardvault.com/",
+          "checked_at": "2026-12-29T10:27:50Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://mysticcardvault.com/policies/terms-of-service",
+        "checked_at": "2026-12-29T10:19:00Z",
+        "kind": "retailer_page",
+        "text": "A buyer who cancels may get back only half of the payment.",
+        "text_he": "קונה שמבטל עלול לקבל בחזרה רק חצי מהתשלום.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://mysticcardvault.com/policies/refund-policy",
+        "checked_at": "2026-12-22T08:49:00Z",
+        "kind": "retailer_page",
+        "text": "A request to cancel a pre-order is decided case by case, with no promise of a refund.",
+        "text_he": "בקשה לבטל הזמנה מוקדמת נבחנת לגופה, בלי הבטחה להחזר.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-29T10:19:00Z",
+    "verified_at": "2026-12-29T10:19:00Z"
   }
 ]

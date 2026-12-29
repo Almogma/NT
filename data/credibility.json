@@ -20533,5 +20533,110 @@
     "checked_at": "2026-12-29T09:15:17Z"
    }
   ]
+ },
+ {
+  "supplier": "beyondverse-it",
+  "checked_at": "2026-12-29T10:27:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/05638020262",
+    "checked_at": "2026-12-29T10:27:50Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for a business called BeyondVerse, in the town the store states.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם עסק בשם BeyondVerse, בעיירה שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://beyondverse.it/policies/terms-of-service",
+    "checked_at": "2026-12-29T10:27:50Z",
+    "kind": "supplier_document",
+    "text": "The terms page names the business with an address, a VAT number and a company register number.",
+    "text_he": "עמוד התנאים מציין את העסק עם כתובת, מספר מע\"מ ומספר במרשם החברות.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://beyondverse.it/",
+    "checked_at": "2026-12-29T10:19:00Z",
+    "kind": "retailer_page",
+    "text": "The shop opened in December 2026 at the earliest, and no independent reviews were found.",
+    "text_he": "החנות נפתחה לכל המוקדם בדצמבר 2026, ולא נמצאו ביקורות עצמאיות.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-29T10:27:50Z"
+   }
+  ]
+ },
+ {
+  "supplier": "mystic-card-vault",
+  "checked_at": "2026-12-29T10:27:50Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://cretecarrier.com/our-locations/cheyenne-wyoming-distribution-center/",
+    "checked_at": "2026-12-29T10:27:50Z",
+    "kind": "third_party_report",
+    "text": "The store gives 426 Logistics Dr, Cheyenne, as its address. A trucking company's page shows that a Walmart distribution center is at that address.",
+    "text_he": "החנות מציינת כתובת ב-426 Logistics Dr, Cheyenne. לפי עמוד של חברת הובלות, בכתובת הזאת נמצא מרכז הפצה של Walmart.",
+    "topic": "address",
+    "direction": "against"
+   },
+   {
+    "url": "https://www.scamadviser.com/check-website/mysticcardvault.com",
+    "checked_at": "2026-12-29T10:27:50Z",
+    "kind": "third_party_report",
+    "text": "ScamAdviser's automatic check gives the site a very low trust score and advises caution, mainly because it is new.",
+    "text_he": "הבדיקה האוטומטית של ScamAdviser נותנת לאתר ציון אמון נמוך מאוד וממליצה על זהירות, בעיקר כי הוא חדש.",
+    "topic": "community",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/mysticcardvault.com",
+    "checked_at": "2026-12-29T10:27:50Z",
+    "kind": "third_party_report",
+    "text": "The address mysticcardvault.com was registered on 2026-11-16.",
+    "text_he": "הכתובת mysticcardvault.com נרשמה בתאריך 2026-11-16.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-11-16"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/mysticcardvault.com",
+    "checked_at": "2026-12-29T10:27:50Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in mid November 2026, and no independent reviews were found.",
+    "text_he": "הכתובת נרשמה באמצע נובמבר 2026, ולא נמצאו ביקורות עצמאיות.",
+    "rule": "new_domain",
+    "severity": 2
+   },
+   {
+    "url": "https://mysticcardvault.com/policies/terms-of-service",
+    "checked_at": "2026-12-29T10:27:50Z",
+    "kind": "retailer_page",
+    "text": "A buyer who cancels may get back only half of the payment.",
+    "text_he": "קונה שמבטל עלול לקבל בחזרה רק חצי מהתשלום.",
+    "rule": "cancellation_fee",
+    "severity": 3
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-29T10:27:50Z"
+   }
+  ]
  }
 ]

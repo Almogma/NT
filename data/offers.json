@@ -3472,5 +3472,37 @@
     "url": "https://chaohubrosebery.com.au/product/naruto-card-game-starter-deck-display-naruto-uzumaki-st-01-preorder/",
     "checked_at": "2026-12-29T09:07:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "beyondverse-it",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 144.99,
+      "currency": "EUR"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Listed among the pre-orders. The product page was not read, so a person has to check that it takes orders.",
+    "url": "https://beyondverse.it/products/naruto-eng-naruto-uzumaki-nt-01-box-24-buste",
+    "checked_at": "2026-12-29T10:19:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "mystic-card-vault",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 150,
+      "currency": "USD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "A buyer who cancels may get back only half of the payment.",
+    "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
+    "checked_at": "2026-12-29T10:19:00Z",
+    "status": "unverified"
   }
 ]
