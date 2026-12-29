@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Behind the same password as the orders stands a summary of every reliable store the owner may buy from: what it answered, the next step, whose turn it is and the date ([how](ORDERS.md))
 - Stock Sentinel, written by Codex and joined with the direct route to the bot. `/stock`, `/urgent` and `/monitorhealth` answer from the published readings, `/track NT-01` narrows the radar to what matters, and `/reminders on` repeats an opening once, only after a newer reading still finds it open. Each short pass keeps up to a quarter of its turns for pages that waited more than 15 minutes, some of which had not been read for hours ([how](STOCK_SENTINEL.md))
 - The bot and Discord tell only of what can be ordered now: in stock, or a pre-order that is open. Sold out offers came as new ones before. The bot's lists and round-ups follow the same rule, and a new store is told of only when it has something open
 - News reaches the bot right after it is published, without waiting for the bot's next look, and a short pass that found an opening ends soon after it. A small Worker measures how fresh Shopify's official catalog is ([how](CATALOG.md))

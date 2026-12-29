@@ -1,6 +1,6 @@
 # My orders, behind a password
 
-The page `#/orders` shows the owner's orders inside the app. The site and this repository are public, so neither of them holds an order: the page shows nothing until the password is typed, and then reads the orders from a small service of its own.
+The page `#/orders` shows the owner's orders inside the app, and where things stand with each store. The site and this repository are public, so neither of them holds an order: the page shows nothing until the password is typed, and then reads the orders from a small service of its own.
 
 ## Where each thing is
 
@@ -29,6 +29,22 @@ The app shows a copy. Whoever records an order on the private page has to bring 
 1. Save the private page's collection `orders` to a file outside this repository, one JSON document on each line.
 2. `node orders/copy.mjs <file>` prints the rows.
 3. Replace the rows of the table `orders` (`id`, and the row as JSON in `data`) in one batch, and set `updated` in `meta` to the time.
+
+## Where we stand with stores
+
+The second tab, `#/orders?view=stores`, shows every store scored 70 or more that the owner may buy from: what it answered, the next step, whose turn it is and the date. It comes from the store letters, so it stands behind the same password and never in this repository.
+
+The rows are the table `shops`: `id` is the store's id on this site, or a name of its own when the site does not have the store, and `data` is a `Shop` of `frontend/src/orders.ts`, as JSON. After a change set `shops_updated` in `meta` to the time. The page takes the score from the site's data, and hides a store that fell below 70.
+
+| `stand` | Means |
+|---|---|
+| `ordered` | An order was placed |
+| `open` | Can be ordered now |
+| `ask` | The store asked us to come back later |
+| `back` | The store said it will write to us |
+| `will` | It will have the game, orders are not open |
+| `maybe` | It does not know yet |
+| `silent` | Asked, no answer |
 
 ## A new link for choosing a password
 

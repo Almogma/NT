@@ -1,13 +1,17 @@
 import { logOf, purchases, totals } from "../../desk/calc";
-import { formatDate, formatStamp } from "../dates";
+import { credibilityOf } from "../credibility";
+import { supplierById } from "../data";
+import { formatDate, formatStamp, relativeDays, today } from "../dates";
+import { RELIABLE_SCORE } from "../explorer";
 import { html, type Html } from "../html";
 import { formatNumber, pick, t, term, type Key } from "../i18n";
 import { icon } from "../icons";
+import { flag } from "../labels";
 import { balance } from "../mine";
 import { formatPrice } from "../money";
-import { choosePassword, read, ready, Refused, signedIn, signIn, signOut, type KeptOrder } from "../orders";
+import { choosePassword, read, ready, Refused, signedIn, signIn, signOut, STANDS, type KeptOrder, type Shop } from "../orders";
 import { MY_ORDERS } from "../privatepage";
-import { empty, header, outside, rerender, waiting, type View } from "../view";
+import { empty, header, outside, params as address, rerender, section, tabs, waiting, type View } from "../view";
 
 type Kept = Awaited<ReturnType<typeof read>>;
 /** In memory only, so nothing of the orders outlives the page. */
@@ -42,8 +46,45 @@ function purchase(all: KeptOrder[]): Html {
 }
 
 const note = (): Html => html`<p class="fine">${t("orders.private")} ${outside(MY_ORDERS, t("crm.private.open"))}</p>`;
-const page = ({ orders, updated }: Kept): Html => html`
-  ${header(t("nav.orders"), t("orders.lead"), html`<button type="button" data-lock>${icon("lock")}${t("orders.close")}</button>`)}
+
+const reliable = (shops: Shop[]): Shop[] => shops
+  .map((s) => ({ ...s, score: supplierById.has(s.id) ? (credibilityOf(s.id).score ?? 0) : s.score }))
+  .filter((s) => s.score >= RELIABLE_SCORE)
+  .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+const storeName = (s: Shop): Html => html`${s.country && html`${flag(s.country)} `}${supplierById.has(s.id) ? html`<a href="#/suppliers?id=${s.id}"><bdi>${s.name}</bdi></a>` : html`<bdi>${s.name}</bdi>`}`;
+const when = (due: string): Html => html`${formatDate(due)} <small class="${due < today() ? "late" : "muted"}">${due < today() ? t("stand.dates.late") : relativeDays(today(), due)}</small>`;
+
+const shop = (s: Shop): Html => html`<article class="card purchase stand"><div class="card-body">
+  <div class="card-store"><h3>${storeName(s)}</h3><span class="tag strong">${t("stand.score", { n: formatNumber(s.score) })}</span></div>
+  <p>${pick(s.status)}</p>
+  <dl class="facts tight">${s.price && fact("stand.price", pick(s.price))}
+    ${fact("stand.next", html`${s.due && html`<b>${when(s.due)}</b><br />`}${pick(s.next)}`)}
+    ${s.advice && fact("stand.advice", pick(s.advice))}${fact("stand.heard", formatDate(s.heard))}</dl>
+  <div class="stand-foot"><span class="tag ${s.turn === "you" && "urgent"}">${t(`stand.turn.${s.turn}`)}</span>${s.url && outside(s.url, t("stand.site"))}</div>
+</div></article>`;
+
+function stores({ shops, shops_updated }: Kept): Html {
+  const all = reliable(shops);
+  if (!all.length) return empty(t("stand.none"), undefined, "store");
+  const of = (...stands: Shop["stand"][]): Shop[] => all.filter((s) => stands.includes(s.stand));
+  const count = (name: Key, n: number): Html => html`<div class="stat"><strong>${formatNumber(n)}</strong><span>${t(name)}</span></div>`;
+  const dated = all.filter((s) => s.due).sort((a, b) => a.due!.localeCompare(b.due!));
+  const silent = of("silent");
+  return html`<div class="stats">${count("stand.count.open", of("open").length)}${count("stand.count.later", of("ask", "back", "will").length)}${count("stand.count.maybe", of("maybe").length)}${count("stand.count.silent", silent.length)}</div>
+    ${dated.length > 0 && section(t("stand.dates"), html`<ul class="stand-dates">${dated.map((s) => html`<li><b>${when(s.due!)}</b><span>${storeName(s)}<small>${pick(s.next)}</small></span></li>`)}</ul>`)}
+    ${STANDS.filter((stand) => stand !== "silent").map((stand) => [stand, of(stand)] as const).filter(([, list]) => list.length).map(([stand, list]) => {
+      const [title, cards] = [`${t(`stand.${stand}`)} (${formatNumber(list.length)})`, html`<div class="purchases">${list.map(shop)}</div>`];
+      return stand === "maybe" ? html`<details class="stand-fold"><summary>${title}</summary>${cards}</details>` : section(title, cards);
+    })}
+    ${silent.length > 0 && html`<details class="stand-fold stand-silent"><summary>${t("stand.silent")} (${formatNumber(silent.length)})</summary><ul>${silent.map((s) => html`<li><span>${storeName(s)}</span><small>${t("stand.score", { n: formatNumber(s.score) })}, ${t("stand.asked", { on: formatDate(s.heard) })}</small></li>`)}</ul></details>`}
+    <p class="fine">${t("stand.rule")}${shops_updated && html` ${t("orders.updated", { when: formatStamp(shops_updated) })}`}</p>`;
+}
+
+const inStores = (): boolean => address().get("view") === "stores";
+const top = (extra?: Html): Html => html`${header(t(inStores() ? "stand.tab" : "nav.orders"), t(inStores() ? "stand.lead" : "orders.lead"), extra)}
+  ${tabs(t("orders.tabs"), [{ text: t("nav.orders"), hash: "#/orders", on: !inStores() }, { text: t("stand.tab"), hash: "#/orders?view=stores", on: inStores() }])}`;
+const page = (now: Kept): Html => html`${top(html`<button type="button" data-lock>${icon("lock")}${t("orders.close")}</button>`)}${inStores() ? stores(now) : bought(now)}`;
+const bought = ({ orders, updated }: Kept): Html => html`
   ${orders.length ? html`<div class="purchases">${purchases(orders).map((p) => purchase(p as KeptOrder[]))}</div>` : empty(t("orders.none"), undefined, "box")}
   ${note()}${updated && html`<p class="fine">${t("orders.updated", { when: formatStamp(updated) })}</p>`}`;
 
@@ -61,7 +102,7 @@ export const ordersView: View = {
       history.replaceState(null, "", "#/orders");
     }
     if (code) return html`${header(t("orders.choose"), t("orders.choose.lead"))}${box(html`${field("password", "orders.new", "new-password")}${field("again", "orders.again", "new-password")}`, "orders.save")}`;
-    if (signedIn()) return kept ? page(kept) : html`${header(t("nav.orders"), t("orders.lead"))}${waiting(t("app.loading"), 2)}`;
+    if (signedIn()) return kept ? page(kept) : html`${top()}${waiting(t("app.loading"), 2)}`;
     return html`${header(t("nav.orders"), t("orders.locked"))}${box(field("password", "orders.password", "current-password"), "orders.open")}<p class="fine">${t("orders.forgot")}</p>${note()}`;
   },
   mount(root) {

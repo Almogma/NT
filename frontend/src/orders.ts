@@ -10,6 +10,33 @@ const ROUNDS = 600_000;
 
 /** An order as the service keeps it. It names its product, because the product may belong to another game. */
 export type KeptOrder = Order & { title: { en: string; he: string }; release: string | null };
+interface Words {
+  en: string;
+  he: string;
+}
+export const STANDS = ["ordered", "open", "ask", "back", "will", "maybe", "silent"] as const;
+export type Stand = (typeof STANDS)[number];
+/** Where things stand with one store. The table is written by Claude, after each check of the mailbox (ORDERS.md). */
+export interface Shop {
+  /** The store's id on this site, where it has one. */
+  id: string;
+  name: string;
+  country: string | null;
+  /** Used where the game that is open does not know the store. */
+  score: number;
+  stand: Stand;
+  status: Words;
+  price?: Words;
+  advice?: Words;
+  next: Words;
+  /** Whose turn it is: Claude's, the store's or the owner's. */
+  turn: "us" | "store" | "you";
+  /** The day of the next step. */
+  due?: string;
+  /** The last letter, theirs or ours. */
+  heard: string;
+  url?: string;
+}
 export type Trouble = "password" | "wait" | "link" | "session" | "failed";
 export class Refused extends Error {
   constructor(readonly why: Trouble) {
@@ -71,7 +98,7 @@ export async function choosePassword(code: string, password: string): Promise<vo
   const salt = hex(crypto.getRandomValues(new Uint8Array(32)));
   keep((await ask<{ token: string }>("/setup", { code, salt, key: await stretch(password, salt) })).token);
 }
-export const read = (): Promise<{ orders: KeptOrder[]; updated: string | null }> => ask("/orders");
+export const read = (): Promise<{ orders: KeptOrder[]; updated: string | null; shops: Shop[]; shops_updated: string | null }> => ask("/orders");
 export async function signOut(): Promise<void> {
   const leaving = ask("/logout", {}).catch(() => null);
   keep(null);

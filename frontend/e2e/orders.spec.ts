@@ -15,6 +15,13 @@ const ORDERS = [
   order("st-01-en", "ST-01 Sample"),
 ];
 
+const words = (en: string) => ({ en, he: `${en} בעברית` });
+const shop = (id: string, stand: string, over: object = {}) => ({ id, name: `Shop ${id}`, country: "GR", score: 80, stand, status: words(`Status of ${id}`), next: words(`Next for ${id}`), turn: "store", heard: "2026-12-24", ...over });
+const SHOPS = [
+  shop("x-open", "open", { price: words("EUR 100"), turn: "you", url: "https://shop.example/box" }), shop("x-later", "back", { due: "2099-06-07" }),
+  shop("x-passed", "ask", { due: "2020-01-07", turn: "us" }), shop("x-silent", "silent"), shop("x-weak", "will", { score: 69 }),
+];
+
 /** The real service, on a database in memory. */
 async function service(page: Page, orders = ORDERS): Promise<ReturnType<typeof database>> {
   const DB = database();
@@ -23,6 +30,7 @@ async function service(page: Page, orders = ORDERS): Promise<ReturnType<typeof d
   put("INSERT INTO meta VALUES ('setup_until', ?)", String(Date.now() + 3_600_000));
   put("INSERT INTO meta VALUES ('updated', '2026-12-24T08:30:00Z')");
   for (const o of orders) put("INSERT INTO orders VALUES (?, ?)", o.id, JSON.stringify(o));
+  for (const o of SHOPS) put("INSERT INTO shops VALUES (?, ?)", o.id, JSON.stringify(o));
   await page.context().route("https://tcg-ma-orders.pages.dev/**", async (route) => {
     const request = route.request();
     const answer = await worker.fetch(new Request(request.url(), { method: request.method(), headers: { ...(await request.allHeaders()), "cf-connecting-ip": "192.0.2.1" }, body: request.postData() }), { DB });
@@ -97,6 +105,31 @@ test("a wrong password shows nothing, and after too many of them the door waits"
   await field.fill(PASSWORD);
   await open.click();
   await expect(page.getByRole("alert")).toContainText("Too many tries");
+});
+
+test("behind the same password stands a summary of every reliable store", async ({ page }) => {
+  await service(page);
+  await page.goto(`#/orders?setup=${CODE}`);
+  await choose(page, PASSWORD);
+  await page.getByRole("link", { name: "Where we stand with stores" }).click();
+  await expect(page.locator("#main h1")).toHaveText("Where we stand with stores");
+  await expect(page.locator(".stand")).toHaveCount(3);
+  // The nearest date is first, and one that passed says so.
+  await expect(page.locator(".stand-dates li")).toHaveCount(2);
+  await expect(page.locator(".stand-dates li").first()).toContainText("passed");
+  await expect(page.locator(".stand-dates li").first()).toContainText("Next for x-passed");
+  await expect(page.locator(".stand").first()).toContainText("Your turn");
+  await expect(page.locator(".stand").first().getByRole("link", { name: "To the store" })).toHaveAttribute("href", "https://shop.example/box");
+  await page.locator(".stand-silent summary").click();
+  await expect(page.locator(".stand-silent")).toContainText("Shop x-silent");
+  await expect(page.locator("#main")).not.toContainText("x-weak");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  // Locking closes it, and the password opens it on the same address.
+  await page.getByRole("button", { name: "Lock" }).click();
+  await expect(page.locator("body")).not.toContainText("Shop x");
+  await page.getByLabel("Password").fill(PASSWORD);
+  await page.getByRole("button", { name: "Open", exact: true }).click();
+  await expect(page.locator(".stand")).toHaveCount(3);
 });
 
 test("before a password exists, and when the service cannot be reached, the page says so", async ({ page }) => {

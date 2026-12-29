@@ -21,6 +21,7 @@ const link = async (until) => {
   run("INSERT INTO meta VALUES ('setup_until', ?)", String(until));
 };
 run("INSERT INTO orders VALUES ('one', ?)", JSON.stringify({ id: "one", secret: "goods" }));
+run("INSERT INTO shops VALUES ('x', ?)", JSON.stringify({ id: "x", secret: "answer" }));
 
 // Before a password exists nothing opens.
 assert.deepEqual(await ask("GET", "/state"), { status: 200, ready: false, salt: null });
@@ -40,7 +41,8 @@ assert.deepEqual(await ask("GET", "/state"), { status: 200, ready: true, salt })
 
 // The orders open only with a session.
 assert.deepEqual((await ask("GET", "/orders", { token: first.token })).orders, [{ id: "one", secret: "goods" }]);
-for (const token of [undefined, wrong, "x"]) assert.equal((await ask("GET", "/orders", { token })).status, 401);
+assert.deepEqual((await ask("GET", "/orders", { token: first.token })).shops, [{ id: "x", secret: "answer" }]);
+for (const token of [undefined, wrong, "x"]) assert.deepEqual(await ask("GET", "/orders", { token }), { status: 401, error: "session" });
 assert.ok(!JSON.stringify([...DB.sqlite.prepare("SELECT * FROM meta").all(), ...DB.sqlite.prepare("SELECT * FROM sessions").all()]).match(`${right}|${first.token}`), "neither the key nor a token is kept");
 
 // Eight wrong tries from one address, then it waits, even with the right password. Another address does not.
