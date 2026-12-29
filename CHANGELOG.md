@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The top of the home screen is compact, and the same in both games: the poster, or the next set's picture, is a card on a deck, whole as before, and its colours light the dark banner behind it. What follows shows on the first screen
 - Behind the same password as the orders stands a summary of every reliable store the owner may buy from: what it answered, the next step, whose turn it is and the date ([how](ORDERS.md))
 - What a store adds is followed without anyone asking. Once one product page of a store is read, the monitoring reads its other products too. `python -m ntintel.watch_coverage` names the reliable stores that nobody decided on yet. Six more stores with Naruto are read, and at 13 reliable stores without it the page where it would appear
 - Stock Sentinel, written by Codex and joined with the direct route to the bot. `/stock`, `/urgent` and `/monitorhealth` answer from the published readings, `/track NT-01` narrows the radar to what matters, and `/reminders on` repeats an opening once, only after a newer reading still finds it open. Each short pass keeps up to a quarter of its turns for pages that waited more than 15 minutes, some of which had not been read for hours ([how](STOCK_SENTINEL.md))
