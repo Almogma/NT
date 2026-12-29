@@ -1603,7 +1603,7 @@ def send_roundup(
     if not env.get("DISCORD_WEBHOOK_URL", "").strip() or not round_due(run.now, counted.sent_at):
         return False
     deck = cards.Deck(run.data, ratings, run.state.rates, run.now, _hebrew())
-    offers, waiting = _at_credible_shops(files, outbox.WANTED, run.now)
+    offers, _ = _at_credible_shops(files, outbox.WANTED, run.now)
     pirates = daily.Files.load(files.directory / "one-piece")
     blisters, awaited = _at_credible_shops(pirates, outbox.BLISTERS, run.now)
     known = {c["id"]: c for c in (pirates.cards.cards if pirates.cards else [])}
@@ -1615,7 +1615,6 @@ def send_roundup(
         failed=counted.failed,
         news=_news_since(files, since),
         open=[deck.card(o) for o in offers[:SHOWN]],
-        waiting=[deck.card(o) for o in waiting],
         blisters=[known[o.id] for o in blisters if o.id in known][:SHOWN],
         blisters_waiting=len(awaited),
         first=counted.sent_at is None,
@@ -1630,14 +1629,14 @@ def _news_since(files: daily.Files, since: datetime) -> list[outbox.Event]:
     offers = {o.id: o for o in (files.opportunities.items if files.opportunities else [])}
     scores = {o.supplier: o.credibility or 0 for o in offers.values() if o.supplier}
     risky = {o.supplier for o in offers.values() if outbox.DANGERS & {*o.gates}}
-    selling = {o.supplier for o in offers.values() if outbox.can_wait(o)}
+    selling = {o.supplier for o in offers.values() if outbox.can_order(o)}
     found: dict[str, outbox.Event] = {}
     for event in files.outbox.events if files.outbox else []:
         if event.at <= since or event.category not in NEWS:
             continue
         if event.game == GAME.id and event.card:
             offer = offers.get(event.card["id"])
-            if offer is None or offer.state in ("sold_out", "unknown") or offer.route == "none":
+            if offer is None or offer.state not in OPEN or offer.route == "none":
                 continue
             if not outbox.trusted(offer) or offer.unit not in outbox.WANTED:
                 continue

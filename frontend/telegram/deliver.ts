@@ -81,6 +81,11 @@ export async function deliver(to: Sender, world: World, radarSince = NaN): Promi
       if (!DEALS.has(event.category)) event.category = kind;
       event.tags = [...(event.tags ?? []), "radar"];
     }
+    // It waited, and meanwhile the offer closed.
+    if (!kind && !extra && decision.send === "now" && event.card?.active && await store.superseded(event)) {
+      settled.push({ id: row.id, status: "skipped", note: "superseded" });
+      continue;
+    }
     if (now - Date.parse(event.at) > NEWS_FOR) settled.push({ id: row.id, status: "dead", note: "too old" });
     else if (decision.send === "later") settled.push({ id: row.id, status: "later", next_at: decision.at });
     else if (extra && decision.send === "no") settled.push({ id: row.id, status: "skipped", note: decision.because });
