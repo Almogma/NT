@@ -46131,5 +46131,276 @@
     ],
     "discovered_at": "2026-12-29T04:29:00Z",
     "verified_at": "2026-12-29T04:30:30Z"
+  },
+  {
+    "id": "bangerpack-se",
+    "name": "Bangerpack",
+    "country": "SE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://bangerpack.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "hello@bangerpack.com",
+        "source": {
+          "url": "https://bangerpack.com/contact",
+          "checked_at": "2026-12-29T06:46:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+46 76 686 03 32",
+        "source": {
+          "url": "https://bangerpack.com/contact",
+          "checked_at": "2026-12-29T06:46:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://bangerpack.com/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-booster-display",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's NT-01 box of 24 packs at EUR 109 and three starter decks at EUR 22.99 each. All were out of stock, with a stock notice button.",
+        "text_he": "מציגה את בוקס NT-01 של Bandai, 24 חבילות, ב-109 אירו, ושלוש חפיסות התחלה ב-22.99 אירו כל אחת. הכול היה חסר במלאי, עם כפתור להודעה כשיחזור.",
+        "quote": null
+      },
+      {
+        "url": "https://bangerpack.com/sidor/about-us",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "retailer_page",
+        "text": "White Tree AB, company number 556824-4239 in Helsingborg. It says its team comes from the gift shop Roliga Prylar.",
+        "text_he": "White Tree AB, מספר חברה 556824-4239 בהלסינגבורג. לדבריה הצוות מגיע מחנות המתנות Roliga Prylar.",
+        "quote": null
+      },
+      {
+        "url": "https://se.trustpilot.com/review/bangerpack.se",
+        "checked_at": "2026-10-11T14:36:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.0 on Trustpilot from only 4 reviews, all with five stars.",
+        "text_he": "דירוג 4.0 ב-Trustpilot מ-4 ביקורות בלבד, כולן עם חמישה כוכבים.",
+        "quote": null
+      },
+      {
+        "url": "https://se.trustpilot.com/review/www.roligaprylar.se",
+        "checked_at": "2026-10-22T01:18:00Z",
+        "kind": "third_party_report",
+        "text": "Roliga Prylar, the gift shop it names, is rated 1.9 on Trustpilot from 34 reviews. Buyers report late or missing orders.",
+        "text_he": "Roliga Prylar, חנות המתנות שהיא מזכירה, מדורגת 1.9 ב-Trustpilot מ-34 ביקורות. קונים מדווחים על הזמנות שאיחרו או לא הגיעו.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Helsingborg",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://bangerpack.com/returns",
+          "checked_at": "2026-12-29T06:46:00Z",
+          "kind": "retailer_page",
+          "text": "Says it ships from Sweden across Europe, without a list of countries. Israel is not mentioned.",
+          "text_he": "כותבת שהיא שולחת משוודיה ברחבי אירופה, בלי רשימת מדינות. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://bangerpack.com/sidor/terms-and-conditions",
+          "checked_at": "2026-12-29T06:46:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa and Mastercard.",
+          "text_he": "מקבלת Visa ו-Mastercard.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://bangerpack.com/sidor/terms-and-conditions",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled free of charge until it ships.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת בלי תשלום עד שהיא נשלחת.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://bangerpack.com/sidor/terms-and-conditions",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "retailer_page",
+        "text": "May limit, split or cancel orders for popular releases, also when they look meant for resale.",
+        "text_he": "יכולה להגביל, לפצל או לבטל הזמנות למוצרים מבוקשים, גם כשהן נראות מיועדות למכירה חוזרת.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-29T06:46:00Z",
+    "verified_at": "2026-12-29T06:46:00Z"
+  },
+  {
+    "id": "el-duelista-es",
+    "name": "El Duelista",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.elduelista.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@elduelista.com",
+        "source": {
+          "url": "https://www.elduelista.com/",
+          "checked_at": "2026-12-29T06:46:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+34 655 091 172",
+        "source": {
+          "url": "https://www.elduelista.com/",
+          "checked_at": "2026-12-29T06:46:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.elduelista.com/collections/naruto",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "retailer_page",
+        "text": "Has a coming soon page for Bandai's Naruto, with the NT-01 set and the starter decks. There are no prices, and pre-orders are not open.",
+        "text_he": "יש לה עמוד \"בקרוב\" לנארוטו של Bandai, עם סט NT-01 וחפיסות ההתחלה. אין מחירים, וההזמנות המוקדמות לא נפתחו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.planomato.com/es/valladolid/n/el-duelista-cartas-torneos",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.8 from 122 reviews on Google, according to a city guide.",
+        "text_he": "דירוג 4.8 מ-122 ביקורות בגוגל, לפי מדריך עירוני.",
+        "quote": null
+      },
+      {
+        "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company El Duelista E.S.P.J., tax number E72637093.",
+        "text_he": "מציינת את החברה El Duelista E.S.P.J., מספר מס E72637093.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Valladolid",
+    "premises": [
+      {
+        "url": "https://www.planomato.com/es/valladolid/n/el-duelista-cartas-torneos",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Valladolid.",
+        "text_he": "יש לה חנות בויאדוליד.",
+        "quote": null,
+        "use": "store",
+        "country": "ES",
+        "city": "Valladolid"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "digimon"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+          "checked_at": "2026-12-29T06:46:00Z",
+          "kind": "retailer_page",
+          "text": "Ships to Spain, Europe and Latin America. Israel is not named.",
+          "text_he": "שולחת לספרד, לאירופה ולאמריקה הלטינית. ישראל לא מוזכרת בשם.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+          "checked_at": "2026-12-29T06:46:00Z",
+          "kind": "retailer_page",
+          "text": "Shows card logos in its footer.",
+          "text_he": "מציגה סמלים של כרטיסי אשראי בתחתית האתר.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order fixes the price, and the buyer cannot cancel it.",
+        "text_he": "הזמנה מוקדמת קובעת את המחיר, והקונה לא יכול לבטל אותה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+        "checked_at": "2026-12-29T06:46:00Z",
+        "kind": "retailer_page",
+        "text": "If supply is cut, pre-orders are filled in order of purchase, aiming for at least one unit for each customer.",
+        "text_he": "אם ההקצאה קטנה, ההזמנות מסופקות לפי סדר הקנייה, ובמטרה לתת לפחות יחידה אחת לכל לקוח.",
+        "quote": null,
+        "topic": "allocation"
+      }
+    ],
+    "discovered_at": "2026-12-29T06:46:00Z",
+    "verified_at": "2026-12-29T06:46:00Z"
   }
 ]

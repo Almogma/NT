@@ -1802,5 +1802,27 @@
     "next_step": "A person can ask if it takes Naruto pre-orders and ships to Israel.",
     "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת לישראל.",
     "found_at": "2026-12-29T06:05:00Z"
+  },
+  {
+    "id": "chill-n-battle",
+    "name": "Chill & Battle",
+    "country": "PE",
+    "website": "https://chillnbattle.com/",
+    "reason": "A card shop in Lima with a Naruto category. Its terms describe delivery inside Peru and local payment, and bar automated copying.",
+    "reason_he": "חנות קלפים בלימה עם קטגוריה של נארוטו. התנאים שלה מתארים משלוח בתוך פרו ותשלום מקומי, ואוסרים העתקה אוטומטית.",
+    "next_step": "A person can look at the Naruto category to see which game it is.",
+    "next_step_he": "אדם יכול להסתכל בקטגוריית נארוטו ולראות באיזה משחק מדובר.",
+    "found_at": "2026-12-29T06:46:00Z"
+  },
+  {
+    "id": "kame-haus",
+    "name": "Kame Haus",
+    "country": "DE",
+    "website": "https://www.kame-haus.de/",
+    "reason": "A manga and card shop in Lüdenscheid that came up in a search for the Bandai Naruto game. No Naruto page, shipping page or terms were found.",
+    "reason_he": "חנות מנגה וקלפים בלידנשייד שעלתה בחיפוש אחרי נארוטו של Bandai. לא נמצאו עמוד נארוטו, עמוד משלוחים או תנאים.",
+    "next_step": "Ask if it takes Naruto pre-orders and ships.",
+    "next_step_he": "לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת.",
+    "found_at": "2026-12-29T06:46:00Z"
   }
 ]
