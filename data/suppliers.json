@@ -46719,7 +46719,7 @@
     "status": "needs_verification",
     "naruto_listed": true,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -46808,8 +46808,50 @@
         ]
       }
     },
-    "payments": [],
-    "terms": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://beyondverse.it/policies/terms-of-service",
+          "checked_at": "2026-12-29T10:27:50Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://beyondverse.it/policies/terms-of-service",
+          "checked_at": "2026-12-29T10:27:50Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://beyondverse.it/policies/refund-policy",
+        "checked_at": "2026-12-29T10:27:50Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled until it is handed to the courier.",
+        "text_he": "אפשר לבטל הזמנה עד שהיא נמסרת לשליח.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://beyondverse.it/policies/refund-policy",
+        "checked_at": "2026-12-29T10:27:50Z",
+        "kind": "retailer_page",
+        "text": "A buyer can withdraw within 14 days of delivery and gets everything back within 14 days, with no restocking fee.",
+        "text_he": "הקונה יכול לבטל תוך 14 יום מהמסירה ומקבל את כל הכסף תוך 14 יום, בלי דמי טיפול.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-29T10:19:00Z",
     "verified_at": "2026-12-29T10:19:00Z"
   },
@@ -46820,10 +46862,10 @@
     "region": null,
     "kind": "retailer",
     "website": "https://mysticcardvault.com/",
-    "status": "needs_verification",
+    "status": "high_risk",
     "naruto_listed": true,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -46872,7 +46914,17 @@
         "quote": null
       }
     ],
-    "risks": [],
+    "risks": [
+      {
+        "url": "https://cretecarrier.com/our-locations/cheyenne-wyoming-distribution-center/",
+        "checked_at": "2026-12-29T10:27:50Z",
+        "kind": "third_party_report",
+        "text": "The store gives 426 Logistics Dr, Cheyenne, as its address. A trucking company's page shows that a Walmart distribution center is at that address. No link between the two was found. The company it names, TRICUSITO LLC, was not checked in Wyoming's register. This is a suspicion and not proof.",
+        "text_he": "החנות מציינת כתובת ב-426 Logistics Dr, Cheyenne. לפי עמוד של חברת הובלות, בכתובת הזאת נמצא מרכז הפצה של Walmart. לא נמצא קשר בין השתיים. החברה שהיא מציינת, TRICUSITO LLC, לא נבדקה במרשם של ויומינג. זה חשד ולא הוכחה.",
+        "rule": "identity_not_confirmed",
+        "severity": 4
+      }
+    ],
     "city": "Cheyenne, Wyoming",
     "premises": [],
     "bandai_games": [
@@ -46908,7 +46960,30 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://mysticcardvault.com/",
+          "checked_at": "2026-12-29T10:27:50Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://mysticcardvault.com/",
+          "checked_at": "2026-12-29T10:27:50Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://mysticcardvault.com/policies/terms-of-service",
