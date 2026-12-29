@@ -20475,7 +20475,7 @@
     "text": "The site names no company, and its link to the terms of service leads to a missing page.",
     "text_he": "האתר לא מציין שם של חברה, והקישור לתנאי השימוש מוביל לעמוד שלא קיים.",
     "rule": "no_legal_identity",
-    "severity": 3
+    "severity": 2
    }
   ],
   "searched": [
