@@ -47422,6 +47422,17 @@
           "text_he": "מחוץ לקנדה היא מקבלת PayPal, רק מחשבון מאומת.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://imaginaire.com/en/faq",
+          "checked_at": "2026-12-29T22:09:18Z",
+          "kind": "retailer_page",
+          "text": "Takes cards inside Canada. From other countries, only PayPal is accepted.",
+          "text_he": "מקבלת כרטיס אשראי בתוך קנדה. ממדינות אחרות מתקבל רק PayPal.",
+          "quote": null
+        }
       }
     ],
     "terms": [
@@ -47433,6 +47444,15 @@
         "text_he": "מחייבת את הלקוח רק כשההזמנה נשלחת.",
         "quote": null,
         "topic": "preorder"
+      },
+      {
+        "url": "https://imaginaire.com/en/faq",
+        "checked_at": "2026-12-29T22:09:18Z",
+        "kind": "retailer_page",
+        "text": "If a parcel comes back because of a wrong address or because nobody collected it, only the value of the items is refunded, not the shipping.",
+        "text_he": "אם חבילה חוזרת בגלל כתובת שגויה או כי לא נאספה, מוחזר רק ערך המוצרים ולא המשלוח.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-29T22:01:00Z",
