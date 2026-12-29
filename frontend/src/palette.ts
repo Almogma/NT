@@ -38,6 +38,7 @@ function index(): Entry[] {
   return [
     ...pages.map((p): Entry => ({ id: `page:${p.path}`, group: "page", label: t(p.title), detail: "", words: p.path, hash: `#/${p.path}` })),
     { id: "page:orders", group: "page", label: t("nav.orders"), detail: t("nav.orders.note"), words: "orders purchases private הזמנות רכישות", hash: "#/orders" },
+    { id: "page:stand", group: "page", label: t("stand.tab"), detail: t("nav.orders.note"), words: "stores status summary חנויות סיכום מצב תשובות", hash: "#/orders?view=stores" },
     { id: "cmd:theme", group: "command", label: t("search.cmd.theme"), detail: "", words: "theme dark light מצב כהה בהיר", run: () => setTheme(isDark() ? "light" : "dark") },
     { id: "cmd:language", group: "command", label: t("search.cmd.language", { name: LANGS[other] }), detail: "", words: "language hebrew english שפה עברית אנגלית", run: () => switchLang(other) },
     { id: "cmd:deal", group: "command", label: t("search.cmd.deal"), detail: "", hash: "#/crm?new=1" },

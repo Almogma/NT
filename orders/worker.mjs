@@ -1,5 +1,5 @@
 /**
- * Keeps the owner's orders and gives them only to someone who knows the password. See ORDERS.md.
+ * Keeps the owner's orders, and where things stand with each store, and gives them only to someone who knows the password. See ORDERS.md.
  *
  * The browser stretches the password (PBKDF2) and sends only the result, called `key` here. The database
  * holds the SHA-256 of that key, so neither the password nor anything that opens the orders is written down.
@@ -100,8 +100,8 @@ const routes = {
 
   "GET /orders": async ({ db, session }) => {
     if (!session) return answer(401, { error: "session" });
-    const { results } = await db.prepare("SELECT data FROM orders ORDER BY id").all();
-    return answer(200, { orders: results.map((row) => JSON.parse(row.data)), updated: await meta(db, "updated") });
+    const rows = async (table) => (await db.prepare(`SELECT data FROM ${table} ORDER BY id`).all()).results.map((row) => JSON.parse(row.data));
+    return answer(200, { orders: await rows("orders"), updated: await meta(db, "updated"), shops: await rows("shops"), shops_updated: await meta(db, "shops_updated") });
   },
 
   "POST /logout": async ({ db, session }) => {

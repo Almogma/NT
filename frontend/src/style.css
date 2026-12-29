@@ -181,6 +181,20 @@ details.nav-group { margin-bottom: 2px; }
 .purchase .goods small { display: block; color: var(--ink-3); }
 .purchase .goods b { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .purchase .log { display: grid; gap: 10px; list-style: none; margin: 10px 0 0; padding: 0; font-size: 0.93rem; }
+.stand { height: 100%; }
+.stand h3 { font: 700 1.1rem/1.35 var(--display); }
+.stand-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.stand-dates, .stand-silent ul { list-style: none; margin: 0; padding: 0; }
+.stand-dates li { display: grid; grid-template-columns: minmax(130px, 0.3fr) 1fr; gap: 4px 18px; padding: 12px 0; border-top: 1px solid var(--line); }
+.stand-dates li:first-child { border: 0; }
+.stand-dates small { display: block; font-weight: 400; color: var(--ink-3); }
+.stand .late, .stand-dates .late { color: var(--warn); font-weight: 700; }
+.stand-fold { margin-bottom: 18px; padding: 16px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.stand-fold summary { cursor: pointer; font: 700 1.1rem/1.6 var(--display); }
+.stand-fold .purchases { margin: 14px 0 0; }
+.stand-silent li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+.stand-silent small { color: var(--ink-3); }
+@media (max-width: 560px) { .stand-dates li { grid-template-columns: 1fr; } .stand .facts > div { grid-template-columns: 1fr; gap: 0; } }
 .sheet .my-orders { margin: 14px 22px 4px; min-height: 52px; }
 .nav:hover { background: var(--raised); color: var(--ink); }
 .nav:hover .icon { color: var(--accent-text); }
