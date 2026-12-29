@@ -9,6 +9,7 @@ import researchBacklogJson from "../../data/research_backlog.json";
 import setsJson from "../../data/sets.json";
 import suppliersJson from "../../data/suppliers.json";
 import watchJson from "../../data/watch.json";
+import { followed } from "./followed";
 import { game } from "./game";
 import { blocked } from "./store";
 
@@ -356,7 +357,7 @@ export const offers = allOffers.filter((o) => !blocked.has(o.supplier));
 export const events = (eventsJson as CalendarEvent[]).toSorted((a, b) => a.start.localeCompare(b.start));
 export const monitoring = monitoringJson as MonitoringSource[];
 
-export const watch = watchJson as Watch[];
+export const watch: Watch[] = [...(watchJson as Watch[]), ...followed(watchJson as Watch[], allOffers)];
 
 /** The product that forms, links and texts start with: the one named for the game, or the next booster set to come. */
 export function nextSet(all: Product[], now = new Date().toISOString().slice(0, 10)): string {

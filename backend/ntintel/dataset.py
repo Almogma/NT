@@ -6,6 +6,7 @@ one place. Run `python -m ntintel.dataset` to check them.
 
 import json
 import re
+from collections import Counter
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Literal
@@ -948,6 +949,7 @@ def read_dataset(directory: Path | None = None) -> Dataset:
             for name in Dataset.model_fields
         }
     )
+    data = data.model_copy(update={"watch": data.watch + followed(data)})
     if GAME.id == "naruto":
         return data
     if directory is None:
@@ -955,6 +957,42 @@ def read_dataset(directory: Path | None = None) -> Dataset:
         shared = TypeAdapter(list[AllocationTerms]).validate_python(rows)
         data = data.model_copy(update={"allocations": store_terms(shared, data)})
     return for_game(data, GAME)
+
+
+def followed(data: Dataset) -> list[Watch]:
+    """What a shop adds is read by itself, without an entry in watch.json: once one of its product
+    pages is read, its terms were read and its pages are known to say the truth, so each other offer
+    of it on the same site is read in the same way. The same rule as in frontend/src/followed.ts.
+
+    A page that sells several things is left out, because its data may speak of any of them.
+    """
+    known = {str(w.url) for w in data.watch}
+    pages = Counter(str(o.url) for o in data.offers)
+    read = {}
+    for w in data.watch:
+        if w.offer and w.allowed and w.publish:
+            read.setdefault((w.offer.supplier, w.url.host), []).append(w)
+    added: dict[str, Watch] = {}
+    for offer in data.offers:
+        name = f"auto-{offer.supplier}-{offer.product}-{offer.unit}".replace("_", "-")
+        like = read.get((offer.supplier, offer.url.host))
+        if not like or str(offer.url) in known or pages[str(offer.url)] > 1:
+            continue
+        added.setdefault(
+            name,
+            like[0].model_copy(
+                update={
+                    "id": name,
+                    "name": f"{like[0].name.partition(' (')[0]} ({offer.product.upper()})",
+                    "url": offer.url,
+                    "offer": WatchedOffer(
+                        supplier=offer.supplier, product=offer.product, unit=offer.unit
+                    ),
+                    "status_reliable": all(w.status_reliable for w in like),
+                }
+            ),
+        )
+    return list(added.values())
 
 
 NARUTO_ONLY = re.compile(r"naruto|ナルト|火影|\bnt-?\d", re.IGNORECASE)
