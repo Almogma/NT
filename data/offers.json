@@ -3328,5 +3328,69 @@
     "checked_at": "2026-12-29T04:29:00Z",
     "status": "unverified",
     "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-03 我愛羅"
+  },
+  {
+    "supplier": "bangerpack-se",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 109,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock, with a stock notice button. The page describes pre-orders but showed no order button.",
+    "url": "https://bangerpack.com/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-booster-display",
+    "checked_at": "2026-12-29T06:46:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "bangerpack-se",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 22.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://bangerpack.com/trading-card-games/naruto-card-game/naruto-card-game-naruto-uzumaki-starter-deck",
+    "checked_at": "2026-12-29T06:46:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "bangerpack-se",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 22.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://bangerpack.com/trading-card-games/naruto-card-game/naruto-card-game-sasuke-uchiha-starter-deck",
+    "checked_at": "2026-12-29T06:46:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "bangerpack-se",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 22.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://bangerpack.com/trading-card-games/naruto-card-game/naruto-card-game-gaara-starter-deck",
+    "checked_at": "2026-12-29T06:46:00Z",
+    "status": "unverified"
   }
 ]

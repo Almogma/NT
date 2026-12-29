@@ -356,10 +356,10 @@
     "name": "The Kartoues Co.",
     "country": "CY",
     "website": "https://www.thekartoues.co/",
-    "reason": "A Limassol shop with One Piece. It mentions delivery only in Cyprus and Greece.",
-    "reason_he": "חנות בלימסול עם One Piece. היא מזכירה משלוח רק בקפריסין וביוון.",
-    "next_step": "Ask whether it ships to Israel, once the owner approves.",
-    "next_step_he": "לשאול אם היא שולחת לישראל, אחרי אישור.",
+    "reason": "A card shop in Limassol, Cyprus, rated 4.8 from 168 reviews on Google. Its terms bar crawling and scraping, so it was not checked for Naruto.",
+    "reason_he": "חנות קלפים בלימסול, קפריסין, עם 4.8 מ-168 ביקורות בגוגל. התנאים שלה אוסרים קריאה אוטומטית, ולכן לא נבדק אם יש בה נארוטו.",
+    "next_step": "A person can ask if it takes Naruto pre-orders and ships to Israel.",
+    "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת לישראל.",
     "found_at": "2026-12-24T06:33:00Z"
   },
   {
@@ -1791,5 +1791,38 @@
     "next_step": "A person has to check whether it can be ordered and where it ships.",
     "next_step_he": "אדם צריך לבדוק אם אפשר להזמין ולאן היא שולחת.",
     "found_at": "2026-12-28T22:26:30Z"
+  },
+  {
+    "id": "the-card-shop-ayia-napa",
+    "name": "The Card Shop Ayia Napa",
+    "country": "CY",
+    "website": "https://www.thecardshop.cy/",
+    "reason": "A card shop in Cyprus rated 5.0 from 631 reviews on Google, which names One Piece among its games. No Bandai Naruto was found, and no email or shipping details.",
+    "reason_he": "חנות קלפים בקפריסין עם 5.0 מ-631 ביקורות בגוגל, שמציינת את One Piece בין המשחקים שלה. לא נמצאו בה נארוטו של Bandai, אימייל או פרטי משלוח.",
+    "next_step": "A person can ask if it takes Naruto pre-orders and ships to Israel.",
+    "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת לישראל.",
+    "found_at": "2026-12-29T06:05:00Z"
+  },
+  {
+    "id": "chill-n-battle",
+    "name": "Chill & Battle",
+    "country": "PE",
+    "website": "https://chillnbattle.com/",
+    "reason": "A card shop in Lima with a Naruto category. Its terms describe delivery inside Peru and local payment, and bar automated copying.",
+    "reason_he": "חנות קלפים בלימה עם קטגוריה של נארוטו. התנאים שלה מתארים משלוח בתוך פרו ותשלום מקומי, ואוסרים העתקה אוטומטית.",
+    "next_step": "A person can look at the Naruto category to see which game it is.",
+    "next_step_he": "אדם יכול להסתכל בקטגוריית נארוטו ולראות באיזה משחק מדובר.",
+    "found_at": "2026-12-29T06:46:00Z"
+  },
+  {
+    "id": "kame-haus",
+    "name": "Kame Haus",
+    "country": "DE",
+    "website": "https://www.kame-haus.de/",
+    "reason": "A manga and card shop in Lüdenscheid that came up in a search for the Bandai Naruto game. No Naruto page, shipping page or terms were found.",
+    "reason_he": "חנות מנגה וקלפים בלידנשייד שעלתה בחיפוש אחרי נארוטו של Bandai. לא נמצאו עמוד נארוטו, עמוד משלוחים או תנאים.",
+    "next_step": "Ask if it takes Naruto pre-orders and ships.",
+    "next_step_he": "לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת.",
+    "found_at": "2026-12-29T06:46:00Z"
   }
 ]
