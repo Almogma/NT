@@ -118,7 +118,7 @@ test("behind the same password stands a summary of every reliable store", async 
   await expect(page.locator(".stand-dates li")).toHaveCount(2);
   await expect(page.locator(".stand-dates li").first()).toContainText("passed");
   await expect(page.locator(".stand-dates li").first()).toContainText("Next for x-passed");
-  await expect(page.locator(".stand").first()).toContainText("Your turn");
+  await expect(page.locator(".stand").first()).toContainText("Waiting for your decision");
   await expect(page.locator(".stand").first().getByRole("link", { name: "To the store" })).toHaveAttribute("href", "https://shop.example/box");
   await page.locator(".stand-silent summary").click();
   await expect(page.locator(".stand-silent")).toContainText("Shop x-silent");
