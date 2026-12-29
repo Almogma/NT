@@ -22249,7 +22249,7 @@
     "status": "needs_verification",
     "naruto_listed": false,
     "ships_to_israel": false,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -22305,6 +22305,10 @@
       {
         "kind": "shipping_policy",
         "url": "https://www.figurines-goodies.com/content/1-livraison"
+      },
+      {
+        "kind": "payment_policy",
+        "url": "https://www.figurines-goodies.com/content/5-paiement-securise"
       }
     ],
     "shipping": {
@@ -22358,7 +22362,30 @@
         ]
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.figurines-goodies.com/content/5-paiement-securise",
+          "checked_at": "2026-12-29T04:30:30Z",
+          "kind": "retailer_page",
+          "text": "The payment page lists bank cards, through Société Générale.",
+          "text_he": "בעמוד התשלום מופיע כרטיס אשראי, דרך Société Générale.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.figurines-goodies.com/content/5-paiement-securise",
+          "checked_at": "2026-12-29T04:30:30Z",
+          "kind": "retailer_page",
+          "text": "The payment page lists PayPal.",
+          "text_he": "בעמוד התשלום מופיע PayPal.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [],
     "discovered_at": "2026-12-24T11:13:00Z",
     "verified_at": "2026-12-24T19:57:17Z"
@@ -45791,5 +45818,318 @@
     ],
     "discovered_at": "2026-12-29T03:04:00Z",
     "verified_at": "2026-12-29T03:04:00Z"
+  },
+  {
+    "id": "dragon-world-cz",
+    "name": "Dragon World Store",
+    "country": "CZ",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://dragon-world.store/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@dragon-world.store",
+        "source": {
+          "url": "https://dragon-world.store/",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+420 725 014 256",
+        "source": {
+          "url": "https://dragon-world.store/",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://dragon-world.store/produkt/naruto-uzumaki-nt-01-booster-display/",
+        "checked_at": "2026-12-29T04:29:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box with no real price, not open for orders yet.",
+        "text_he": "מציגה את הבוקס NT-01 באנגלית בלי מחיר אמיתי, ועוד לא פתוחה להזמנות.",
+        "quote": null
+      },
+      {
+        "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+        "checked_at": "2026-12-29T04:29:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name Dragon World s.r.o., company number 19825854, VAT number CZ19825854.",
+        "text_he": "בתקנון מופיעה Dragon World s.r.o., מספר חברה 19825854, מספר מע\"מ CZ19825854.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Slaný",
+    "premises": [
+      {
+        "url": "https://dragon-world.store/",
+        "checked_at": "2026-12-29T04:29:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop and a game room in Slaný, at Třebízského 163/5.",
+        "text_he": "יש לה חנות ואולם משחקים ב-Slaný, ברחוב Třebízského 163/5.",
+        "quote": null,
+        "use": "store",
+        "country": "CZ",
+        "city": "Slaný"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://dragon-world.store/produkt/naruto-uzumaki-nt-01-booster-display/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page",
+          "text": "The terms speak only of delivery within the Czech Republic. Israel is not mentioned.",
+          "text_he": "התקנון מדבר רק על משלוח בתוך צ'כיה. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page",
+          "text": "The terms allow payment by card.",
+          "text_he": "לפי התקנון אפשר לשלם בכרטיס.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page",
+          "text": "The terms allow a bank transfer.",
+          "text_he": "לפי התקנון אפשר לשלם בהעברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+        "checked_at": "2026-12-29T04:29:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is not binding and not guaranteed. If the distributor does not deliver, it is cancelled and the money is returned. The price may change, and the buyer may then cancel.",
+        "text_he": "הזמנה מוקדמת לא מחייבת ולא מובטחת. אם המפיץ לא מספק, היא מתבטלת והכסף חוזר. המחיר יכול להשתנות, ואז הקונה רשאי לבטל.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+        "checked_at": "2026-12-29T04:29:00Z",
+        "kind": "retailer_page",
+        "text": "Consumers can withdraw within 14 days of delivery and pay for sending the goods back.",
+        "text_he": "צרכנים יכולים לבטל תוך 14 יום מהמסירה, ומשלמים על המשלוח חזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-29T04:29:00Z",
+    "verified_at": "2026-12-29T04:29:00Z"
+  },
+  {
+    "id": "tc-sundries-hk",
+    "name": "TC Sundries",
+    "country": "HK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.tcsundries.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "TCSUNDRIES@GMAIL.COM",
+        "source": {
+          "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+852 6377 9644",
+        "source": {
+          "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+        "checked_at": "2026-12-29T04:29:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the three starter decks at HKD 99.90 each. No NT-01 box was seen on the pages read.",
+        "text_he": "מקבלת הזמנה מוקדמת לשלוש חפיסות הפתיחה, ב-99.90 דולר הונג קונגי לאחת. בעמודים שנקראו לא נראה בוקס NT-01.",
+        "quote": null
+      },
+      {
+        "url": "https://www.tcsundries.com/about/terms",
+        "checked_at": "2026-12-29T04:30:30Z",
+        "kind": "retailer_page",
+        "text": "The terms call it a company registered in Hong Kong, with no company number and no street address.",
+        "text_he": "התקנון מתאר אותה כחברה רשומה בהונג קונג, בלי מספר חברה ובלי כתובת.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [
+      "ja"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.tcsundries.com/about/policy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page",
+          "text": "The page names only pickup and delivery in Hong Kong. Israel is not mentioned.",
+          "text_he": "בעמוד מופיעים רק איסוף עצמי ומשלוח בתוך הונג קונג. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page",
+          "text": "Credit card is among the payment methods.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+          "checked_at": "2026-12-29T04:29:00Z",
+          "kind": "retailer_page",
+          "text": "Also takes local Hong Kong payments: FPS, PayMe, Octopus and Alipay HK.",
+          "text_he": "מקבלת גם תשלומים מקומיים בהונג קונג: FPS, ‏PayMe, ‏Octopus ו-Alipay HK.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+        "checked_at": "2026-12-29T04:29:00Z",
+        "kind": "retailer_page",
+        "text": "The product page promises a full refund if the distributor cannot deliver.",
+        "text_he": "בעמוד המוצר מובטח החזר מלא אם המפיץ לא יכול לספק.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.tcsundries.com/about/terms",
+        "checked_at": "2026-12-29T04:30:30Z",
+        "kind": "retailer_page",
+        "text": "The general terms are stricter than the product page: no refund when the supplier cannot deliver, and none for delays of up to 4 months.",
+        "text_he": "התקנון הכללי מחמיר יותר מעמוד המוצר: אין החזר כשהספק לא יכול לספק, ואין החזר על עיכוב של עד 4 חודשים.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.tcsundries.com/about/policy",
+        "checked_at": "2026-12-29T04:29:00Z",
+        "kind": "retailer_page",
+        "text": "Returns only for a faulty or wrong item, within 3 days of delivery.",
+        "text_he": "החזרה רק של פריט פגום או שגוי, תוך 3 ימים מהמסירה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-29T04:29:00Z",
+    "verified_at": "2026-12-29T04:30:30Z"
   }
 ]

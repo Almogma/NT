@@ -862,10 +862,10 @@
     "name": "Gamers World",
     "country": "IE",
     "website": "https://gamersworld.ie/",
-    "reason": "Bandai lists it as an organiser of official events. Its delivery page covers only Ireland and Northern Ireland.",
-    "reason_he": "Bandai מציינת אותה כמארגנת אירועים רשמיים. עמוד המשלוחים שלה עוסק רק באירלנד ובצפון אירלנד.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "reason": "Bandai lists it as an organiser of official events. Its home page lists One Piece but no Naruto cards. Its delivery page covers only Ireland and Northern Ireland.",
+    "reason_he": "Bandai מציינת אותה כמארגנת אירועים רשמיים. בעמוד הבית שלה יש One Piece אבל אין קלפי נארוטו. עמוד המשלוחים שלה עוסק רק באירלנד ובצפון אירלנד.",
+    "next_step": "Look again when Naruto pre-orders open.",
+    "next_step_he": "לבדוק שוב כשתיפתח הזמנה מוקדמת לנארוטו.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
@@ -886,8 +886,8 @@
     "website": "https://www.micromania.fr/",
     "reason": "Bandai France names it as a place to buy the One Piece card game.",
     "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "next_step": "Its site answers programs only with a protection page. A person has to look for Bandai products there.",
+    "next_step_he": "האתר שלה עונה לתוכנות רק בעמוד הגנה. אדם צריך לבדוק שם אם יש מוצרי Bandai.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
@@ -895,10 +895,10 @@
     "name": "Cultura",
     "country": "FR",
     "website": "https://www.cultura.com/",
-    "reason": "Bandai France names it as a place to buy the One Piece card game.",
-    "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "reason": "Bandai France names it as a place to buy the One Piece card game. Its home page has a One Piece card section and no Naruto card game.",
+    "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece. בעמוד הבית שלה יש מדור קלפי One Piece, ואין משחק קלפים של נארוטו.",
+    "next_step": "Read its terms and shipping page once it lists Naruto.",
+    "next_step_he": "לקרוא את התקנון ואת עמוד המשלוחים כשיופיע אצלה נארוטו.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {

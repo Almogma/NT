@@ -4957,9 +4957,7 @@
    {
     "platform": "google",
     "url": "https://www.trustami.com/review/turolgames-com-rating",
-    "rating": 4.7,
     "scale": 5,
-    "count": 615,
     "themes": [
      {
       "topic": "preorder",
@@ -4987,12 +4985,14 @@
       "cards": true
      }
     ],
-    "checked_at": "2026-12-24T08:22:00Z",
-    "as_of": "2026-12-24T08:22:00Z",
     "caution": {
      "en": "Google's rating as quoted by a review site. Of 13 reviews from September to November 2026, 5 were good, 3 neutral and 5 bad.",
      "he": "הדירוג של Google כפי שצוטט באתר ביקורות. מתוך 13 ביקורות מספטמבר עד נובמבר 2026, 5 היו טובות, 3 ניטרליות ו-5 רעות."
-    }
+    },
+    "as_of": "2026-12-29T04:29:00Z",
+    "checked_at": "2026-12-29T04:32:55Z",
+    "rating": 4.7,
+    "count": 615
    }
   ],
   "findings": [
@@ -20155,6 +20155,56 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2021-03-18"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "dragon-world-cz",
+  "checked_at": "2026-12-29T04:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://en.firmy.cz/company/13577865-dragon-world-store-slany.html",
+    "checked_at": "2026-12-29T04:30:30Z",
+    "kind": "third_party_report",
+    "text": "A Czech business directory lists it at Třebízského 163/5, Slaný, under company number 19825854, the same as in its terms.",
+    "text_he": "מדריך עסקים צ'כי מציג אותה ברחוב Třebízského 163/5, ‏Slaný, עם מספר חברה 19825854, כמו בתקנון שלה.",
+    "quote": null,
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+    "checked_at": "2026-12-29T04:29:00Z",
+    "kind": "retailer_page",
+    "text": "Its terms name the company behind it, with its number and VAT number.",
+    "text_he": "בתקנון מופיעה החברה שמאחוריה, עם מספר החברה ומספר המע\"מ.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://obchody.heureka.cz/dragon-world-store/recenze/",
+    "checked_at": "2026-12-29T04:30:30Z",
+    "kind": "third_party_report",
+    "text": "Heureka shows 45 reviews. All 20 on the page that was read are marked as verified purchases and recommend the shop. The page gives no overall rating.",
+    "text_he": "ב-Heureka יש 45 ביקורות. כל 20 הביקורות בעמוד שנקרא מסומנות כרכישה מאומתת וממליצות על החנות. אין בעמוד ציון כולל.",
+    "quote": null,
+    "topic": "fulfilment",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.infacek.cz/zpravy-slansko/dragon-world-store-nova-herni-komunita-ve-slanem-kde-se-zabava-potkava-s-pratelstvim/",
+    "checked_at": "2026-12-29T04:32:00Z",
+    "kind": "third_party_report",
+    "text": "A local news site described the shop and its card tournaments in October 2024, then at another address in the same town.",
+    "text_he": "אתר חדשות מקומי תיאר את החנות ואת טורנירי הקלפים שלה באוקטובר 2024, אז בכתובת אחרת באותה עיר.",
+    "quote": null,
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-10-25"
    }
   ],
   "risks": [],
