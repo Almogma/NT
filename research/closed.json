@@ -702,5 +702,9 @@
   {
     "host": "southernhobby.com",
     "reason": "Its robots.txt refuses its Naruto category."
+  },
+  {
+    "host": "animehouse.gr",
+    "reason": "Its terms bar any use, copying or storing of its content without written consent."
   }
 ]
