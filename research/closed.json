@@ -155,5 +155,6 @@
   {"host": "gxgamers.com", "reason": "Its terms bar crawling and scraping."},
   {"host": "pegasuscollectables.gr", "reason": "Its robots.txt refuses AI programs, ClaudeBot among them."},
   {"host": "pokeninjapan.store", "reason": "Its terms bar crawling and scraping."},
-  {"host": "lazarus-games.com", "reason": "Its terms bar crawling and scraping."}
+  {"host": "lazarus-games.com", "reason": "Its terms bar crawling and scraping."},
+  {"host": "thekartoues.co", "reason": "Its terms bar crawling and scraping."}
 ]
