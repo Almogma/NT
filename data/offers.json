@@ -3135,7 +3135,7 @@
       "amount": 5399.99,
       "currency": "CAD"
     },
-    "state": "preorder",
+    "state": "unknown",
     "quantity": null,
     "max_per_customer": null,
     "note": "On 29 December 2026 the page said sold out, and also that one case is left on backorder. Ask before relying on it.",

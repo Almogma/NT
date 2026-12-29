@@ -84,7 +84,7 @@ def test_addresses_are_recognised_however_they_are_written(data):
 def test_the_research_may_not_delete_flood_or_vouch(data):
     assert compare(data, data).refusals == []
     fewer = data.model_copy(update={"posts": data.posts[1:]})
-    assert "deleted" in compare(data, fewer).refusals[0]
+    assert any("deleted" in r for r in compare(data, fewer).refusals)
     without_backlog = data.model_copy(update={"research_backlog": []})
     assert compare(data, without_backlog).refusals == []
 
