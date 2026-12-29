@@ -1835,5 +1835,16 @@
     "next_step": "A person can look for Bandai's Naruto in its store and ask if it ships to Israel.",
     "next_step_he": "אדם יכול לחפש בחנות את נארוטו של Bandai ולשאול אם היא שולחת לישראל.",
     "found_at": "2026-12-29T10:19:00Z"
+  },
+  {
+    "id": "tcg-philippines",
+    "name": "TCG Philippines",
+    "country": "PH",
+    "website": "https://tcg-ph.com/",
+    "reason": "A pre-order site for card games in the Philippines that names Naruto. It works through a Facebook group, and no terms, delivery details or company name were found.",
+    "reason_he": "אתר הזמנות מוקדמות למשחקי קלפים בפיליפינים, שמציין גם נארוטו. הוא עובד דרך קבוצת פייסבוק, ולא נמצאו בו תנאים, פרטי משלוח או שם של חברה.",
+    "next_step": "Do not prepay before it names its company, its refund rules and its delivery countries.",
+    "next_step_he": "לא לשלם מראש לפני שהוא מציין את שם החברה, כללי ההחזר ומדינות המשלוח.",
+    "found_at": "2026-12-29T15:05:00Z"
   }
 ]
