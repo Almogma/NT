@@ -45760,6 +45760,15 @@
         "text_he": "יכולה לבטל או לשנות הזמנה, ולסרב להזמנות שנראות כמו של סוחרים.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://lazarus-games.com/policies/terms-of-service",
+        "checked_at": "2026-12-29T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "The terms have no rules for pre-orders.",
+        "text_he": "בתקנון אין כללים להזמנות מוקדמות.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-29T03:04:00Z",
