@@ -20435,5 +20435,103 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "varma-cards-my",
+  "checked_at": "2026-12-29T09:15:17Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/Varma+Cards+Malaysia",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 9,
+    "as_of": "2026-12-29T09:07:00Z",
+    "checked_at": "2026-12-29T09:07:00Z",
+    "themes": [],
+    "caution": {
+     "en": "Very few reviews, of the physical store and not of online orders.",
+     "he": "מעט מאוד ביקורות, והן על החנות הפיזית ולא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/varmacards.com",
+    "checked_at": "2026-12-29T09:15:17Z",
+    "kind": "third_party_report",
+    "text": "The address varmacards.com was registered on 2025-12-22.",
+    "text_he": "הכתובת varmacards.com נרשמה בתאריך 2025-12-22.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-12-22"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.varmacards.com/legal/terms-of-service",
+    "checked_at": "2026-12-29T09:07:00Z",
+    "kind": "retailer_page",
+    "text": "The site names no company, and its link to the terms of service leads to a missing page.",
+    "text_he": "האתר לא מציין שם של חברה, והקישור לתנאי השימוש מוביל לעמוד שלא קיים.",
+    "rule": "no_legal_identity",
+    "severity": 3
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-29T09:15:17Z"
+   }
+  ]
+ },
+ {
+  "supplier": "chao-hub-au",
+  "checked_at": "2026-12-29T09:15:17Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/Chao+Hub+Rosebery",
+    "rating": 3.8,
+    "scale": 5,
+    "count": 6,
+    "as_of": "2026-12-29T09:07:00Z",
+    "checked_at": "2026-12-29T09:07:00Z",
+    "themes": [],
+    "caution": {
+     "en": "Very few reviews, of the physical store and not of online orders.",
+     "he": "מעט מאוד ביקורות, והן על החנות הפיזית ולא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://chaohubrosebery.com.au/terms-of-service",
+    "checked_at": "2026-12-29T09:15:17Z",
+    "kind": "supplier_document",
+    "text": "The terms name Chao Hub Pty Ltd with a business number and the store's address.",
+    "text_he": "התקנון מציין את Chao Hub Pty Ltd עם מספר עסק וכתובת החנות.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://roseberyplaza.com.au/stores/",
+    "checked_at": "2026-12-29T09:15:17Z",
+    "kind": "third_party_report",
+    "text": "The Rosebery Plaza shopping centre lists Chao Hub as a shop selling trading cards and figures, at Shop 12, 81 Epsom Rd.",
+    "text_he": "מרכז הקניות Rosebery Plaza מציג את Chao Hub כחנות לקלפים ולפיגורות, ב-Shop 12, 81 Epsom Rd.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-29T09:15:17Z"
+   }
+  ]
  }
 ]
