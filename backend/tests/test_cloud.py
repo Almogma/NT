@@ -340,6 +340,40 @@ def test_a_shops_list_only_calls_for_the_pages_that_changed(site):
     assert told == ["sold_out"] and called() == {deck}
 
 
+def test_a_page_a_list_called_for_waits_longer_while_it_fails(site):
+    name = "shop-universe-tcg-st-01"
+    site.check({name: shop_page("24.90", "OutOfStock")})
+    source = site.state.sources[name]
+    source.hinted, source.next_run_at = True, None
+
+    class Gone:
+        asked: list[str] = []
+
+        def get(self, url: str) -> str:
+            self.asked.append(url)
+            raise FetchError("the site answered 404", 404)
+
+    def asked() -> bool:
+        Gone.asked.clear()
+        run = Pass(site.data, site.live, site.state, Gone(), site.now)
+        run.run()
+        site.live, site.state = run.live, run.state
+        site.now += timedelta(minutes=30)
+        return site.urls[name] in Gone.asked
+
+    assert asked() and not asked()
+    assert site.state.sources[name].hinted
+
+
+def test_a_stock_list_needs_its_words(site):
+    watch = next(w for w in site.data.watch if w.id == "list-universe-tcg")
+    fields = watch.model_dump() | {"connector": "stock_list"}
+    assert type(watch)(**fields)
+    for words in ([], [" "]):
+        with pytest.raises(ValueError):
+            type(watch)(**fields | {"sold_out_words": words})
+
+
 def test_a_new_category_in_a_shops_menu(site):
     menu = '<a href="/trading-card-games/one-piece.html">One Piece</a>'
     assert news(site.check({"menu-miniature-market": menu})) == []

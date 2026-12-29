@@ -539,7 +539,7 @@ class Pass:
             source = self.state.sources.setdefault(watch.id, SourceState())
             if self._cooling(watch):
                 continue
-            awaited = source.hinted or (watch.id in self.state.quick and self._was_refused(watch))
+            awaited = self._was_refused(watch) and (source.hinted or watch.id in self.state.quick)
             if awaited or source.next_run_at is None or source.next_run_at <= self.now + EARLY:
                 due.append(watch)
         first = datetime.min.replace(tzinfo=UTC)

@@ -526,6 +526,14 @@ class Watch(Model):
     # False where the terms bar publishing what was read: such a page is left to the private copy.
     publish: bool = True
 
+    @model_validator(mode="after")
+    def _list_has_words(self) -> "Watch":
+        if self.connector == "stock_list" and not self.sold_out_words:
+            raise ValueError("a stock list needs the words that mark a product as sold out")
+        if not all(word.strip() for word in self.sold_out_words):
+            raise ValueError("an empty word would mark every product as sold out")
+        return self
+
 
 class Bilingual(Model):
     en: str = Field(min_length=1)
