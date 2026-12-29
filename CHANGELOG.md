@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The bot and Discord tell only of what can be ordered now: in stock, or a pre-order that is open. Sold out offers came as new ones before. The bot's lists and round-ups follow the same rule, and a new store is told of only when it has something open
 - News reaches the bot right after it is published, without waiting for the bot's next look, and a short pass that found an opening ends soon after it. A small Worker measures how fresh Shopify's official catalog is ([how](CATALOG.md))
 - One Piece has the 4th Anniversary Set, English and Japanese. The English one is read at three stores and told in the bot like blisters. The Chinese zodiac set is never taken for it
 - My orders open inside the app, in both games, with a password the owner chooses. They are kept outside the site and this repository, and the number of tries is limited ([how](ORDERS.md))

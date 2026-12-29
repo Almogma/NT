@@ -223,25 +223,36 @@ def trusted(offer: Opportunity) -> bool:
 
 
 def wanted(
-    category: str, about: list[Item], offer: Opportunity | None, shops: Mapping[str, dict]
+    category: str,
+    about: list[Item],
+    offer: Opportunity | None,
+    shops: Mapping[str, dict],
+    selling: Iterable[str],
 ) -> bool:
     """Whether the owner asked to hear of this without opening the bot. What a shop sells or says
-    counts only when the shop is credible, whatever else is good about it."""
+    counts only when the shop is credible, whatever else is good about it. Since their message of
+    29 December an offer must be open for orders, and a shop must be `selling`: have such an offer.
+    """
     first = about[0]
     if GAME.id == "one-piece" and (offer.unit if offer else first.unit) not in TOLD:
         return False
     if category in ALWAYS:
-        return category == "health" or (offer is not None and trusted(offer))
+        return category == "health" or (
+            offer is not None and offer.state in OPEN and trusted(offer)
+        )
     if offer:
         return trusted(offer) and _wanted_offer(about, offer)
     if first.supplier:
         if (shops.get(first.supplier, {}).get("credibility") or 0) < CREDIBLE_SHOP:
             return False
         if first.kind == "new_supplier":
-            return first.priority < 3  # it sells this game
-        # A page that names the product but not its package is told too: it may be a box.
+            return first.supplier in selling
+        # The first page of a product is told before anybody read its stock, so that a sale that
+        # opens with it is not missed. One that names no package is told too: it may be a box.
         listed = first.unit in TOLD or (first.unit is None and first.product is not None)
-        return first.kind in ARRIVES or (first.kind == "new_listing" and listed)
+        return (first.kind in ARRIVES and first.supplier in selling) or (
+            first.kind == "new_listing" and listed
+        )
     if first.kind == "deadline":
         return first.status == "verified" and first.unit in (None, *TOLD)
     if first.kind == "social_post":  # the news sites tell only of articles about buying
@@ -250,13 +261,10 @@ def wanted(
 
 
 def _wanted_offer(about: list[Item], offer: Opportunity) -> bool:
-    # A new listing is told even when its page does not state the stock. The card says so.
-    if offer.unit not in TOLD or (
-        offer.state == "unknown" and "new_listing" not in {i.kind for i in about}
-    ):
+    if offer.unit not in TOLD or offer.state not in OPEN:
         return False
     if about[0].kind == "deadline":
-        return offer.state != "sold_out" and offer.route != "none"
+        return offer.route != "none"
     kinds = {i.kind for i in about if i.kind != "price_down" or _real_drop(i)} & {*MOVES}
     above, gap = premium_of(offer), offer.market_gap
     cheap = (above is not None and above <= 0) or (gap is not None and gap <= FAR_BELOW)
@@ -329,7 +337,8 @@ def build(
     credible = {id: shop for id, shop in shops.items() if id not in risky}
     sold: dict[str, list[Opportunity]] = {}
     for offer in items.values():
-        if offer.supplier and offer.unit in TOLD and offer.route != "none" and trusted(offer):
+        open_ = offer.state in OPEN and offer.unit in TOLD and offer.route != "none"
+        if offer.supplier and open_ and trusted(offer):
             sold.setdefault(offer.supplier, []).append(offer)
     risen = {
         c.ref
@@ -379,7 +388,7 @@ def build(
         rise = rises.get(first.supplier or "") if first.kind == "record_changed" else None
         if rise and not offer:
             continue  # told below, as what it means
-        if wanted(event.category, about, near, credible):
+        if wanted(event.category, about, near, credible, sold):
             event.tags.insert(0, "push")
         elif event.category in LOUD:
             event.category = "update"
@@ -480,10 +489,9 @@ def _with_state(name: Text, state: str) -> Text:
     return Text(en=f"{name.en}: {said.en}", he=f"{name.he}: {said.he}") if said else name
 
 
-def can_wait(offer: Opportunity) -> bool:
-    """It can be ordered, or its shop takes names for it, and it may reach the owner."""
-    open_ = offer.state in (*OPEN, "interest_list")
-    return open_ and offer.unit in WANTED and offer.route != "none"
+def can_order(offer: Opportunity) -> bool:
+    """It can be ordered, and it may reach the owner."""
+    return offer.state in OPEN and offer.unit in WANTED and offer.route != "none"
 
 
 def _gather(events: list[Event], now: datetime) -> list[Event]:

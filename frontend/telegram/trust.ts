@@ -12,6 +12,10 @@ export const vouched = (event: Event): boolean => {
 /** A shop with a good score, and no open question that holds the offer back. */
 export const trusted = (card: Card): boolean => reliable(card.supplier) && card.tier !== "needs_verification" && card.tier !== "expired";
 export const OPEN = new Set(["preorder", "in_stock"]);
+/** The owner wants to hear only of what can be ordered now: in stock, or a pre-order that is open. Stock that a page does not state does not count. */
+export const orderable = (card: Card): boolean => card.active && OPEN.has(card.purchase.state) && card.purchase.quantity !== 0;
+/** News of an offer that can be ordered, or of no offer. A warning passes always, and that something sold out is said only to who asked for it. */
+export const usable = (event: Event): boolean => !event.card || orderable(event.card) || event.category === "risk" || event.category === "sold_out";
 const TIERS = ["super_hot", "hot", "hot_forwarding", "interesting", "standard", "needs_verification", "expired"];
 export const HOT = new Set(TIERS.slice(0, 3));
 /** What has no open question first. Among them what can be ordered now, then the better class and the higher score. */

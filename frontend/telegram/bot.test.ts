@@ -756,3 +756,25 @@ test("another game's stock news arrives only while the radar is on", async () =>
   expect(await bring({ radar: [box] })).toBe(200);
   expect(calls).toHaveLength(1);
 });
+
+test("only what can be ordered now reaches the owner, by push, list or round-up", async () => {
+  const listed = (id: string, state: string, active = true): Event => ({ ...news(id, "new_product", { key: id, card: offer(id, { active, purchase: { ...offer(id).purchase, state, quantity: null } }) }), tags: ["push", "trusted"] });
+  const all = [listed("open", "in_stock"), listed("pre", "preorder"), listed("sold", "sold_out", false), listed("soon", "announced"), listed("silent", "unknown")];
+  expect(all.map((e) => decide(e, settings(), none, NOW).send)).toEqual(["now", "now", "no", "no", "no"]);
+  // Following a product does not bring its closed offers either.
+  expect(decide(all[2]!, settings(), { ...none, followed: new Set([all[2]!.card!.product.id]) }, NOW).send).toBe("no");
+  await store.add(all, "");
+  await deliver(to, world({ settings: settings({ images: false }) }));
+  expect(calls).toHaveLength(2);
+  const w = world({ recent: all, data: { ...data, cards: all.map((e) => e.card!) } });
+  expect(open(w, "english")!.text).toContain("1 מתוך 2");
+  expect(roundup(w, 0).text.match(/🆕/g)).toHaveLength(2);
+});
+
+test("news that waited is not sent when its offer closed meanwhile", async () => {
+  const first = news("w1", "restock", { key: "w", card: { ...offer("w"), active: true } });
+  const closed = news("w2", "sold_out", { key: "w", at: new Date(Date.parse(first.at) + 60_000).toISOString(), card: { ...offer("w"), active: false } });
+  await store.add([first, closed], "");
+  await deliver(to, world({}));
+  expect(calls).toHaveLength(0);
+});

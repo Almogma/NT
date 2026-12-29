@@ -444,7 +444,6 @@ class Roundup:
     failed: int
     news: list[Event]
     open: list[Card]
-    waiting: list[Card]
     blisters: list[Card]  # One Piece, open
     blisters_waiting: int
     first: bool = False  # it also tells what came before pushes were widened
@@ -470,11 +469,6 @@ def roundup(told: Roundup, language: str) -> Embed:
         parts[-1] += [_line(c, language, ships=True) for c in told.open]
     else:
         parts.append([words["now_none"]])
-    if told.waiting:
-        parts.append([f"**{words['waiting']}**"])
-        parts[-1] += [_line(c, language) for c in told.waiting[:WAITING]]
-        if (left := len(told.waiting) - WAITING) > 0:
-            parts[-1].append(words["round_more"].format(n=left))
     parts.append([f"**{words['round_blisters']}**"])
     parts[-1] += [_line(c, language, ships=True) for c in told.blisters]
     said = "round_blisters_waiting" if told.blisters else "round_blisters_none"
