@@ -626,3 +626,33 @@ def test_one_edition_announces_a_code_once_but_the_other_is_news_too(site):
         ("official_update", "en", 2),
         ("official_update", "en", 2),
     ]
+
+
+def test_a_short_pass_ends_soon_after_a_sale_opened(site, monkeypatch):
+    """The rest is read three minutes later, and the news of the opening does not wait for it."""
+    monkeypatch.setattr("ntintel.cloud.QUICK_AFTER_NEWS", -1)  # at once, to need no clock
+    first = "shop-punkouter-games"
+    site.check({first: shop_page("179.99", "OutOfStock")})
+    watches = {w.id: w for w in site.data.watch}
+    asked: list[str] = []
+
+    class Pages:
+        def __init__(self, state: str) -> None:
+            self.state = state
+
+        def get(self, url: str) -> str:
+            asked.append(url)
+            if url == site.urls[first]:
+                return shop_page("179.99", self.state)
+            raise FetchError("the site answered 503", 503)
+
+    def read(state: str) -> list[str]:
+        asked.clear()
+        live, known = site.live.model_copy(deep=True), site.state.model_copy(deep=True)
+        run = Pass(site.data, live, known, Pages(state), site.now, quick=True)
+        run._due_quickly = lambda: [watches[first], watches["shop-oupi-st-02"]]
+        run.run()
+        return [*asked]
+
+    assert len(read("OutOfStock")) == 2
+    assert read("InStock") == [site.urls[first]]

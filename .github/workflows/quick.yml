@@ -65,6 +65,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: .github/scripts/live-data.sh save "$RUNNER_TEMP/live"
+      # It also reads the file by itself, so a failure here only costs it up to a minute.
+      - name: Tell the bot at once
+        continue-on-error: true
+        working-directory: backend
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: timeout 45 uv run --no-sync python -m ntintel.direct "$RUNNER_TEMP/live"
       - name: Check the awaited pages of the other games
         continue-on-error: true
         working-directory: backend
@@ -82,3 +89,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: .github/scripts/live-data.sh save "$RUNNER_TEMP/live"
+      # It also reads the file by itself, so a failure here only costs it up to a minute.
+      - name: Tell the bot of the other games
+        continue-on-error: true
+        working-directory: backend
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: timeout 45 uv run --no-sync python -m ntintel.direct "$RUNNER_TEMP/live"

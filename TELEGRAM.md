@@ -6,6 +6,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 
 - **Commands and buttons are answered at once.** Telegram calls the Worker when one is pressed.
 - **News is polled.** GitHub Actions reads the shops in rounds, and publishes `outbox.json`, `cards.json` and `health.json` on the `live-data` branch. The Worker looks for a new file every minute. With the secret `GITHUB_TOKEN` it asks GitHub's API, which has the newest at once; without it, or when the API fails, GitHub's file host, which may keep an old copy for five minutes.
+- **News is also pushed.** Right after publishing, GitHub sends the news of the last 15 minutes to the Worker (`POST /event`, `backend/ntintel/direct.py`), which delivers it at once. When that fails, the minute's look above brings the same news. An event has one id on both ways, so it is told once.
 - **The Worker watches the monitoring from outside.** When no pass was published for the time in `health.json`, it writes once that the monitoring stopped, and once that it is back.
 - **A short look every three minutes.** With the secret `GITHUB_TOKEN` the Worker starts `quick.yml` on GitHub, which reads the awaited pages between two whole passes, and `monitor.yml` when the monitoring stopped. When GitHub refuses the key, it says so once. Without the key only the whole passes run.
 
@@ -41,9 +42,10 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 ## Security
 
 - **Who may use it:** one chat. It becomes the owner's with a link that works once and for a short time. The database holds only the hash of that link.
-- **Who may call it:** Telegram only. Each call carries a secret that follows from the token.
+- **Who may call it:** Telegram, apart from the two signed ways below. Each of its calls carries a secret that follows from the token.
 - **Secrets:** `TELEGRAM_BOT_TOKEN`, `ADDRESS` (where Telegram finds the Worker; it names its owner's Cloudflare account), and `GITHUB_TOKEN` if wanted, are secrets of the Worker. They are never in this repository, in a log or in an error.
 - **Shops' mails:** `POST /mail` takes them from a script in the owner's own Google account ([MAIL.md](MAIL.md)), with a key that `/mail new` shows once. The database holds the key's hash, and of each mail its id and time. The sender and the subject are strangers' text: escaped, cut to 200 signs, and never a link. The button leads to the shop's address from our own data.
+- **Pushed news:** each call to `POST /event` is signed with a key that follows from the bot's token, and is refused when the signature is wrong or it is older than five minutes. GitHub learns the Worker's address from Telegram, and writes neither it nor the token in a log.
 - **Private:** the settings, saved offers and muted shops are in the database and nowhere else. `/health` shows counts only.
 - **Links from the site** (`?start=test_…`, `?start=set_…`) hold no secret. Settings from a link are shown first and change only after a press.
 - Text from shops and posts is escaped, and only `https` addresses become buttons. A forwarded post is not stored. No AI reads anything here.
