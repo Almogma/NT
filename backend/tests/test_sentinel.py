@@ -56,6 +56,21 @@ def test_store_retry_after_survives_publishing_and_early_passes(dataset, folder)
     assert "host_retry_at" not in State().model_dump()
 
 
+@pytest.mark.parametrize("asked, waits", [(None, None), (60, MINUTE)])
+def test_a_shopify_refusal_costs_no_more_than_the_shop_asked(dataset, asked, waits):
+    class Busy:
+        def get(self, url):
+            raise FetchError("Too many requests", 429, retry_after=asked)
+
+    page = listing("busy", folder="products")
+    run = check(dataset, [page])
+    run.sentinel = True
+    run.fetcher = Busy()
+    run.run()
+    until = run.state.host_retry_at.get("busy.example")
+    assert until == (waits and NOW + waits)
+
+
 def test_public_identity_includes_false_reliability_and_excludes_non_products(dataset):
     box = listing("first", reliable=False)
     private = listing("hidden", publish=False)

@@ -140,7 +140,7 @@ const texts = {
   "post.shop": ["Links to the site of {name}", "מקשר לאתר של {name}"],
   "post.named": ["Mentions {name}, which proves nothing", "מזכיר את {name}, וזה לא מוכיח כלום"],
   "post.kept": ["Fixed rules read the text. It was not saved.", "הטקסט נקרא לפי כללים קבועים ולא נשמר."],
-  "stock": ["📦 Recent in-stock listings", "📦 מוצרים שנבדקו ונמצאו במלאי"],
+  "stock": ["📦 Can be ordered, checked in the last hour", "📦 אפשר להזמין, נבדק בשעה האחרונה"],
   "urgent": ["⚡ Recent openings", "⚡ מוצרים שנפתחו להזמנה לאחרונה"],
   "monitorhealth": ["🩺 Stock check health", "🩺 מצב בדיקות המלאי"],
   "radar": ["📡 Stock alerts", "📡 התראות מלאי"],

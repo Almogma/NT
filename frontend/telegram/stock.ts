@@ -14,6 +14,10 @@ type Snapshot = Pick<Live, "offers" | "history"> & { sources: Source[] };
 type Read = (path: string) => Promise<unknown>;
 const MINUTE = 60_000;
 const recent = (at: number, now: number, minutes: number) => at <= now && now - at <= minutes * MINUTE;
+/** What the owner buys of One Piece: no decks. */
+const PIRATES = new Set(["booster_box", "booster_case", "blister", "blister_case", "premium"]);
+/** Before a set is released everything open is a pre-order, so /stock lists those too, after what a shop has. */
+const inStock = (c: Card): number => Number(c.purchase.state === "in_stock");
 const same = (ref: Ref | null | undefined, c: Card) =>
   ref?.supplier === c.supplier?.id && ref?.product === c.product.id && ref?.unit === c.product.unit;
 
@@ -93,12 +97,12 @@ async function summary(command: Command, game: string, voice: Voice, now: number
   if (!all) return unavailable;
   const urgent = command === "urgent";
   const rows = all.flatMap((c) => {
-    if ((c?.game ?? "naruto") !== game || (!urgent && c?.purchase?.state !== "in_stock")) return [];
+    if ((c?.game ?? "naruto") !== game || (game === ONE_PIECE && !PIRATES.has(c.product?.unit ?? ""))) return [];
     const at = checked(c, live, now, urgent ? 15 : 60);
     if (at === null) return [];
     const order = urgent ? opened(c, live.history ?? [], at, now) : at;
     return order === null ? [] : [{ c, at, order }];
-  }).sort((a, b) => b.order - a.order);
+  }).sort((a, b) => (urgent ? 0 : inStock(b.c) - inStock(a.c)) || b.order - a.order);
   if (!rows.length) return voice.he ? "אין תוצאות שאומתו לאחרונה" : "No recently confirmed matches";
   const lines = rows.slice(0, 4).map(({ c, at }) => {
     const name = [c.product.code ?? c.product.id, voice.unit(c.product.unit), voice.edition(c.product.language)].join(" ");
@@ -115,7 +119,7 @@ async function summary(command: Command, game: string, voice: Voice, now: number
 export async function stockCommand(command: Command, settings: Settings, now: number, read: Read): Promise<Message> {
   const v = new Voice(settings);
   const titles = {
-    stock: ["In stock · checked within 60 minutes", "במלאי · נבדק בשעה האחרונה"],
+    stock: ["In stock or open for pre-order · checked within 60 minutes", "במלאי או פתוח להזמנה מוקדמת · נבדק בשעה האחרונה"],
     urgent: ["Restocks and preorder openings · 15 min", "חזר למלאי או נפתח להזמנה מוקדמת · 15 דקות"],
     monitorhealth: ["Stock page checks", "מצב בדיקות המלאי"],
   };

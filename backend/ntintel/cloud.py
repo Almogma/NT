@@ -627,8 +627,11 @@ class Pass:
         source.next_run_at = self.now + max(wait, retry)
         if self.sentinel and watch.url.host:
             # Neither whole-pass early starts nor Shopify retries override an explicit request.
-            if retry or (source.last_status == 429 and not _shares_a_limit(watch)):
-                self.state.host_retry_at[watch.url.host] = source.next_run_at
+            # A shop of Shopify's waits only as long as it asked: its refusal speaks of the machine.
+            shared = _shares_a_limit(watch)
+            if retry or (source.last_status == 429 and not shared):
+                until = self.now + retry if shared else source.next_run_at
+                self.state.host_retry_at[watch.url.host] = until
 
     def _page(self, url: str) -> str:
         """Asked for once in a pass, also where a box and its case are on one page."""

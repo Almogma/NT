@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Stock Sentinel, written by Codex and joined with the direct route to the bot. `/stock`, `/urgent` and `/monitorhealth` answer from the published readings, `/track NT-01` narrows the radar to what matters, and `/reminders on` repeats an opening once, only after a newer reading still finds it open. Each short pass keeps up to a quarter of its turns for pages that waited more than 15 minutes, some of which had not been read for hours ([how](STOCK_SENTINEL.md))
 - News reaches the bot right after it is published, without waiting for the bot's next look, and a short pass that found an opening ends soon after it. A small Worker measures how fresh Shopify's official catalog is ([how](CATALOG.md))
 - One Piece has the 4th Anniversary Set, English and Japanese. The English one is read at three stores and told in the bot like blisters. The Chinese zodiac set is never taken for it
 - My orders open inside the app, in both games, with a password the owner chooses. They are kept outside the site and this repository, and the number of tries is limited ([how](ORDERS.md))

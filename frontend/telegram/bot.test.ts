@@ -65,8 +65,9 @@ beforeEach(async () => {
   await store.put("owner", String(OWNER));
   await store.put("round", `2026-12-24 17 ${NOW}`);
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
-    const name = /\/(\w+)\.json$/.exec(url)?.[1] ?? "";
-    return files[name] ? Response.json(files[name], { headers: { etag: '"1"' } }) : new Response(null, { status: 404 });
+    const [, whole = "", name = ""] = /\/((?:one-piece\/)?(\w+))\.json$/.exec(url) ?? [];
+    const file = files[whole] ?? files[name];
+    return file ? Response.json(file, { headers: { etag: '"1"' } }) : new Response(null, { status: 404 });
   }));
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -874,4 +875,33 @@ test("direct delivery applies tracking rules and offers ACK for a matching alert
   expect(calls).toHaveLength(0);
   expect(await bring({ events: [event] })).toBe(200);
   expect(await store.reminders(NOW + 120_000)).toHaveLength(1);
+});
+
+test("/stock lists open pre-orders after what is in stock, and no One Piece decks", async () => {
+  await store.put("settings", JSON.stringify(settings({ language: "en" })));
+  const checked = new Date(NOW - 60_000).toISOString();
+  const base = exampleEvent("restock", new Date(NOW)).card!;
+  const publish = (folder: string, rows: [string, string, string][]) => {
+    const cards = rows.map(([code, unit, state]) => ({
+      ...base, id: `offer:${code}`, url: `https://example.com/${code}`, game: folder ? "one-piece" as const : base.game,
+      product: { ...base.product, id: code.toLowerCase(), code, unit }, purchase: { ...base.purchase, state },
+      verification: { ...base.verification, verified_at: checked },
+    }));
+    const ref = (c: (typeof cards)[number]) => ({ supplier: c.supplier!.id, product: c.product.id, unit: c.product.unit });
+    files[`${folder}cards`] = { ...data, cards };
+    files[`${folder}live`] = {
+      sources: cards.map((c) => ({ offer: ref(c), health: "ok", status_reliable: true, url: c.url, last_checked_at: checked })),
+      offers: cards.map((c) => ({ ...ref(c), checked_at: checked, state: c.purchase.state, currency: c.price.currency, price_minor: c.price.minor })),
+      history: [],
+    };
+  };
+  publish("", [["NT-01", "booster_box", "preorder"], ["NT-02", "booster_box", "in_stock"], ["NT-03", "booster_box", "sold_out"], ["NT-04", "booster_box", "announced"]]);
+  publish("one-piece/", [["OP-19", "booster_case", "in_stock"], ["ST-37", "starter_deck", "in_stock"]]);
+  calls = [];
+  await write("/stock");
+  const text: string = calls[0]!.body.text;
+  expect(text.indexOf("NT-02")).toBeGreaterThan(-1);
+  expect(text.indexOf("NT-01")).toBeGreaterThan(text.indexOf("NT-02"));
+  expect(text).toContain("OP-19");
+  for (const absent of ["NT-03", "NT-04", "ST-37"]) expect(text).not.toContain(absent);
 });
