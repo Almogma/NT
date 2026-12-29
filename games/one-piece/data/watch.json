@@ -1285,13 +1285,16 @@
     "kind": "retailer",
     "connector": "collection_page",
     "url": "https://aquitaz.se/en/collections/one-piece-booster-display",
-    "every_minutes": 720,
+    "every_minutes": 60,
     "offer": null,
     "terms_url": "https://aquitaz.se/policies/terms-of-service",
     "terms_checked_at": "2026-12-24T07:54:00Z",
     "terms_note": "Same shop and terms as its product page. Only the addresses of its One Piece Card Game products are kept.",
     "allowed": true,
-    "status_reliable": true
+    "status_reliable": true,
+    "sold_out_words": [
+      "Sold out"
+    ]
   },
   {
     "id": "list-oupi-op",
@@ -1327,13 +1330,17 @@
     "kind": "retailer",
     "connector": "collection_page",
     "url": "https://brickznmore.myshopify.com/collections/tcg-one-piece-card-game",
-    "every_minutes": 720,
+    "every_minutes": 60,
     "offer": null,
     "terms_url": "https://brickznmore.myshopify.com/policies/terms-of-service",
     "terms_checked_at": "2026-12-24T07:54:00Z",
     "terms_note": "Same shop and terms as its product page. Only the addresses of its One Piece Card Game products are kept.",
     "allowed": true,
-    "status_reliable": true
+    "status_reliable": true,
+    "sold_out_words": [
+      "Ausverkauft",
+      "Sold out"
+    ]
   },
   {
     "id": "list-tcg-europe-op",
@@ -3414,5 +3421,91 @@
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": true
+  },
+  {
+    "id": "list-universe-tcg-op",
+    "name": "Universe TCG, what is sold out",
+    "kind": "retailer",
+    "connector": "stock_list",
+    "url": "https://www.universetcg.com/collections/one-piece-card-game",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true,
+    "sold_out_words": [
+      "Sold out"
+    ]
+  },
+  {
+    "id": "list-universe-tcg-op-2",
+    "name": "Universe TCG, what is sold out",
+    "kind": "retailer",
+    "connector": "stock_list",
+    "url": "https://www.universetcg.com/collections/one-piece-card-game?page=2",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.universetcg.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms claim copyright but do not restrict automated reading. Only the price and stock status are kept.",
+    "allowed": true,
+    "status_reliable": true,
+    "sold_out_words": [
+      "Sold out"
+    ]
+  },
+  {
+    "id": "list-fantasiacards-op",
+    "name": "Fantasia Cards, what is sold out",
+    "kind": "retailer",
+    "connector": "stock_list",
+    "url": "https://fantasiacards.de/collections/one-piece-display",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://fantasiacards.de/policies/terms-of-service",
+    "terms_checked_at": "2026-12-23T18:10:00Z",
+    "terms_note": "Terms say nothing against automated reading. robots.txt is checked on every run.",
+    "allowed": true,
+    "status_reliable": true,
+    "sold_out_words": [
+      "Ausverkauft",
+      "Sold out"
+    ]
+  },
+  {
+    "id": "list-the-one-piece-vault-boxes",
+    "name": "The One Piece Vault, what is sold out",
+    "kind": "retailer",
+    "connector": "stock_list",
+    "url": "https://www.theonepiecevault.com/collections/booster-boxes",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true,
+    "sold_out_words": [
+      "Sold out"
+    ]
+  },
+  {
+    "id": "list-the-one-piece-vault-cases",
+    "name": "The One Piece Vault, what is sold out",
+    "kind": "retailer",
+    "connector": "stock_list",
+    "url": "https://www.theonepiecevault.com/collections/sealed-cases",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.theonepiecevault.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-24T07:54:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true,
+    "sold_out_words": [
+      "Sold out"
+    ]
   }
 ]

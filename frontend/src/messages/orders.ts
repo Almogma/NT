@@ -67,5 +67,5 @@ export const orders = {
   "stand.turn.you": ["Waiting for your decision", "מחכה להחלטה שלך"],
   "stand.score": ["Score {n}", "ציון {n}"],
   "stand.site": ["To the store", "לאתר החנות"],
-  "stand.rule": ["Only stores scored 70 or more. Stores that refused, or that do not ship to Israel, are left out.", "רק חנויות עם ציון 70 ומעלה. חנויות שסירבו או שלא שולחות לישראל לא מופיעות."],
+  "stand.rule": ["Only stores scored 70 or more. Stores that refused, or that ship neither to Israel nor to the USA, are left out.", "רק חנויות עם ציון 70 ומעלה. חנויות שסירבו, או שלא שולחות לישראל וגם לא לארה״ב, לא מופיעות."],
 } as const;

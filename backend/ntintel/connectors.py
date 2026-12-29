@@ -9,7 +9,7 @@ from html import escape, unescape
 from typing import Literal
 from urllib.parse import urljoin, urlsplit
 
-from selectolax.parser import HTMLParser
+from selectolax.parser import HTMLParser, Node
 
 from ntintel.games import GAME
 
@@ -19,6 +19,9 @@ AVAILABILITY = {
     "instock": "in_stock",
     "limitedavailability": "in_stock",
     "onlineonly": "in_stock",
+    # Both take the order now and send it later. WooCommerce says so of a pre-order.
+    "backorder": "preorder",
+    "availablefororder": "preorder",
     "outofstock": "sold_out",
     "soldout": "sold_out",
 }
@@ -273,7 +276,7 @@ def read_product_links(html: str, base_url: str) -> dict[str, str]:
         if not PRODUCT_PATH.search(parts.path):
             continue
         products += 1
-        slug = parts.path.rstrip("/").rsplit("/", 1)[-1].removesuffix(".html").lower()
+        slug = product_slug(parts.path)
         if GAME.shop_word not in slug or OTHER_GAMES.search(slug):
             continue
         if re.search(r"card-game|tcg", slug) or read_codes(slug.replace("-", " ")):
@@ -281,6 +284,42 @@ def read_product_links(html: str, base_url: str) -> dict[str, str]:
     if not products:
         raise Unreadable("the page lists no products")
     return links
+
+
+def read_sold_out(html: str, base_url: str, words: list[str]) -> dict[str, bool]:
+    """Whether a category page marks each of its products as sold out: by product slug.
+
+    A product's card is the largest part of the page that links to no other product. Without the
+    mark a product may still be sold out, because some shops mark only a part of them.
+    """
+    tree = HTMLParser(html)
+    for node in tree.css("script, style, template, noscript"):
+        node.decompose()
+    host = urlsplit(base_url).hostname
+
+    def slug(node: Node) -> str | None:
+        parts = urlsplit(urljoin(base_url, (node.attributes.get("href") or "").strip()))
+        if parts.hostname != host or not PRODUCT_PATH.search(parts.path):
+            return None
+        return product_slug(parts.path)
+
+    mark = re.compile(rf"\b({'|'.join(map(re.escape, words))})\b", re.IGNORECASE)
+    marked: dict[str, bool] = {}
+    for link in tree.css("a[href]"):
+        if not (name := slug(link)):
+            continue
+        card = link
+        while card.parent and {slug(a) for a in card.parent.css("a[href]")} <= {name, None}:
+            card = card.parent
+        found = bool(mark.search(card.text(separator=" ")))
+        marked[name] = marked.get(name, False) or found
+    if not marked:
+        raise Unreadable("the page lists no products")
+    return marked
+
+
+def product_slug(path: str) -> str:
+    return path.rstrip("/").rsplit("/", 1)[-1].removesuffix(".html").lower()
 
 
 def read_newest_products(index: str, base_url: str) -> str:

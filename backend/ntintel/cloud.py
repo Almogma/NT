@@ -33,6 +33,7 @@ from ntintel.connectors import (
     OPEN,
     Listing,
     Unreadable,
+    product_slug,
     read_codes,
     read_game_links,
     read_lines,
@@ -41,6 +42,7 @@ from ntintel.connectors import (
     read_product_links,
     read_site_links,
     read_sitemap_products,
+    read_sold_out,
     says_sold_out,
 )
 from ntintel.credibility import RULES, credibility, open_risks
@@ -62,7 +64,7 @@ from ntintel.history import Facts
 from ntintel.hot import CREDIBLE_SHOP, premium_of, refused
 from ntintel.identity import identify
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
-from ntintel.monitor import describe_change, settle
+from ntintel.monitor import Change, describe_change, settle
 from ntintel.msrp import (
     OfficialPrice,
     OfficialReading,
@@ -229,6 +231,8 @@ class SourceState(Model):
     agreed_at: AwareDatetime | None = None  # when `known` was last read
     changed_at: AwareDatetime | None = None
     changed: list[str] = []  # what the changed lines are about
+    sold_out: list[str] | None = None  # slugs that a list marked, when it was last read
+    hinted: bool = False  # a list showed that this product's page may have changed
 
 
 class Seen(Model):
@@ -399,7 +403,10 @@ class Pass:
                 continue
             if self.quick and watch.url.host in silent:
                 continue  # Its other page would only cost the same wait again.
-            if self.quick and watch.connector == "product_sitemap" and not self._shopify_answers():
+            asks_shopify = watch.connector == "product_sitemap" or (
+                _marks_sold_out(watch) and _shares_a_limit(watch)
+            )
+            if self.quick and asks_shopify and not self._shopify_answers():
                 continue  # Read only on a machine that Shopify answers.
             if not (_shares_a_limit(watch) and self.told_to_slow_down()):
                 source, known = self.state.sources[watch.id], len(self.found)
@@ -453,6 +460,13 @@ class Pass:
                 QUICK_PAGES,
                 _shares_a_limit,
             )
+        # What a shop's list calls for comes first, also a page that is not awaited.
+        called = [
+            w.id
+            for w in self.watched
+            if self.state.sources[w.id].hinted and w.status_reliable and not self._cooling(w)
+        ]
+        queue = [*called, *(n for n in queue if n not in called)]
         for name in queue:
             source, watch = self.state.sources[name], watches[name]
             if self._was_refused(watch):
@@ -476,7 +490,8 @@ class Pass:
         asked = [*{w.url: w for w in pages if _shares_a_limit(w)}][:SITEMAP_AFTER]
         place = max((n for n, w in enumerate(pages, 1) if w.url in asked), default=0)
         first_one, *rest = self._sitemaps_due(known) or [None]
-        among = [first_one] if first_one else []
+        # A shop's list speaks for many pages, so one has a place there as well.
+        among = [w for w in (self._list_due(known), first_one) if w]
         return [
             *{w.id: w for w in (*pages[:place], *among, *pages[place:], *rest)}.values(),
         ]
@@ -493,6 +508,22 @@ class Pass:
         due.sort(key=lambda w: self.state.sources[w.id].last_attempt_at or first)
         return due[:SITEMAPS]
 
+    def _list_due(self, watched: Iterable[Watch]) -> Watch | None:
+        """Of the lists that mark what is sold out, the one that waited longest."""
+        first = datetime.min.replace(tzinfo=UTC)
+        due = [
+            w
+            for w in watched
+            if _marks_sold_out(w)
+            and not self._cooling(w)
+            and (
+                self._was_refused(w) or (self.state.sources[w.id].next_run_at or first) <= self.now
+            )
+        ]
+        return min(
+            due, key=lambda w: self.state.sources[w.id].last_attempt_at or first, default=None
+        )
+
     def _shopify_answers(self) -> bool:
         """Did it answer in this pass, and refuse nothing?"""
         asked = [self.state.sources[w.id].last_status for w in self.read if _shares_a_limit(w)]
@@ -508,7 +539,7 @@ class Pass:
             source = self.state.sources.setdefault(watch.id, SourceState())
             if self._cooling(watch):
                 continue
-            awaited = watch.id in self.state.quick and self._was_refused(watch)
+            awaited = self._was_refused(watch) and (source.hinted or watch.id in self.state.quick)
             if awaited or source.next_run_at is None or source.next_run_at <= self.now + EARLY:
                 due.append(watch)
         first = datetime.min.replace(tzinfo=UTC)
@@ -524,6 +555,7 @@ class Pass:
         shops.sort(
             key=lambda w: (
                 w.id in refused,
+                not self.state.sources[w.id].hinted,
                 self._pace(w) >= 1,
                 self.state.sources[w.id].next_run_at or first,
             )
@@ -582,6 +614,7 @@ class Pass:
                 "product_page": self._read_offer,
                 "official_page": self._read_bandai,
                 "collection_page": self._read_collection,
+                "stock_list": self._read_stock_list,
                 "product_sitemap": self._read_sitemap,
                 "shop_page": self._read_shop_page,
                 "news_feed": self._read_feed,
@@ -606,6 +639,8 @@ class Pass:
             source.last_checked_at = source.read_whole_at = self.now
         self.seconds[watch.id] = time.monotonic() - started
         source.last_attempt_at = self.now
+        if source.last_status == 200:
+            source.hinted = False
         every = timedelta(minutes=self.minutes(watch))
         if source.last_error:
             self.state.etags.pop(str(watch.url), None)  # Read it whole next time.
@@ -726,6 +761,10 @@ class Pass:
         history.points.append(Point(at=self.now, **vars(now)))
         del history.points[:-HISTORY_POINTS]
         change = describe_change(before, now)
+        if (before.state, now.state in OPEN) == ("unknown", True) and source.last_checked_at:
+            # The page was read before and did not say so. Buyers wait for this as for any opening.
+            price = f", {money(now.price_minor, now.currency)}" if now.price_minor else ""
+            change = Change("preorder_open", f"orders are open{price}", 1)
         if change is None:
             return
         if change.kind == "price_change" and source.last_checked_at is None:
@@ -805,6 +844,29 @@ class Pass:
     def _read_collection(self, watch: Watch, source: SourceState, page: str) -> None:
         links = read_product_links(page, str(watch.url))
         self._tell_of_listings(watch, source, {s: ("", url) for s, url in links.items()})
+        if watch.sold_out_words:
+            self._read_stock_list(watch, source, page)
+
+    def _read_stock_list(self, watch: Watch, source: SourceState, page: str) -> None:
+        """One request about many products, which only decides whose own page is read next.
+
+        A mark that contradicts the last reading, or that went away since the list was last read,
+        calls for the product's page. A product that never had a mark says nothing, because some
+        shops leave it out. News comes from the product's page alone.
+        """
+        marked = read_sold_out(page, str(watch.url), watch.sold_out_words)
+        before = set(source.sold_out or [])
+        states = {(o.supplier, o.product, o.unit): o.state for o in self.live.offers}
+        for other in self.watched:
+            ref, slug = other.offer, product_slug(other.url.path or "")
+            state = self.state.sources.get(other.id)
+            if not ref or not state or other.url.host != watch.url.host or slug not in marked:
+                continue
+            known = states.get((ref.supplier, ref.product, ref.unit))
+            if marked[slug] or slug in before:
+                state.hinted = marked[slug] == (known in OPEN)
+                state.next_run_at = None if state.hinted else state.next_run_at
+        source.sold_out = sorted(slug for slug, sold in marked.items() if sold)
 
     def _read_sitemap(self, watch: Watch, source: SourceState, page: str) -> None:
         """A second request, for the one list that new products join."""
@@ -1486,6 +1548,10 @@ class Pass:
                     )
                 )
         return problems
+
+
+def _marks_sold_out(watch: Watch) -> bool:
+    return watch.offer is None and bool(watch.sold_out_words)
 
 
 def _shares_a_limit(watch: Watch) -> bool:

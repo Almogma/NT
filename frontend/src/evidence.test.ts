@@ -18,7 +18,7 @@ test("every field, method and confidence has a text in both languages", () => {
     ...EVIDENCE_FIELDS.map((k) => `log.field.${k}`),
     ...EVIDENCE_METHODS.map((k) => `evidence.method.${k}`),
     ...CONFIDENCES.flatMap((k) => [`evidence.confidence.${k}`, `evidence.confidence.${k}.help`]),
-    ...["product_page", "collection_page", "product_sitemap", "shop_page", "official_page"].map((k) => `evidence.connector.${k}`),
+    ...["product_page", "collection_page", "product_sitemap", "stock_list", "shop_page", "official_page"].map((k) => `evidence.connector.${k}`),
   ];
   expect(keys.filter((key) => !(key in messages))).toEqual([]);
 });
