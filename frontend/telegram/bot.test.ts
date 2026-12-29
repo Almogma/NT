@@ -859,3 +859,19 @@ test("stock commands require matching readings and a recorded transition for urg
   expect(await query("/stock")).not.toContain("NT-01");
   expect(await query("/monitorhealth")).toContain("Failed: 1");
 });
+
+test("direct delivery applies tracking rules and offers ACK for a matching alert", async () => {
+  await store.put("from", new Date(NOW - 3600_000).toISOString());
+  await store.put("settings", JSON.stringify(settings({ images: false, categories: [] })));
+  await write("/radar on");
+  await write("/reminders on");
+  await write("/track NT-01");
+  calls = [];
+  const event = exampleEvent("restock", new Date(NOW));
+  const card = event.card!;
+  const other = { ...event, id: "skip", card: { ...card, product: { ...card.product, code: "NT-02" } } };
+  expect(await bring({ events: [other] })).toBe(200);
+  expect(calls).toHaveLength(0);
+  expect(await bring({ events: [event] })).toBe(200);
+  expect(await store.reminders(NOW + 120_000)).toHaveLength(1);
+});

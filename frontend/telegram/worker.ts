@@ -250,7 +250,7 @@ export async function onEvents(env: Env, to: Omit<Sender, "chat">, token: string
     await store.cancelOldRadar(radar);
     await store.add(extraOffers(radar, radarSince, now), newsSince(now));
   }
-  if (await store.due(now)) await deliver({ ...to, chat }, await worldOf(env, store, memory, now, {}), radarSince);
+  if (await store.due(now)) await deliver({ ...to, chat }, await worldOf(env, store, memory, now, {}), radarSince, memory.meta);
   return 200;
 }
 
