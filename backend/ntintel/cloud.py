@@ -64,7 +64,7 @@ from ntintel.history import Facts
 from ntintel.hot import CREDIBLE_SHOP, premium_of, refused
 from ntintel.identity import identify
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
-from ntintel.monitor import describe_change, settle
+from ntintel.monitor import Change, describe_change, settle
 from ntintel.msrp import (
     OfficialPrice,
     OfficialReading,
@@ -761,6 +761,10 @@ class Pass:
         history.points.append(Point(at=self.now, **vars(now)))
         del history.points[:-HISTORY_POINTS]
         change = describe_change(before, now)
+        if (before.state, now.state in OPEN) == ("unknown", True) and source.last_checked_at:
+            # The page was read before and did not say so. Buyers wait for this as for any opening.
+            price = f", {money(now.price_minor, now.currency)}" if now.price_minor else ""
+            change = Change("preorder_open", f"orders are open{price}", 1)
         if change is None:
             return
         if change.kind == "price_change" and source.last_checked_at is None:

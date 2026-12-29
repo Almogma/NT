@@ -121,6 +121,12 @@ def test_a_listing_through_its_changes(site):
     ]
 
 
+def test_a_page_that_starts_to_say_it_can_be_ordered_is_news(site):
+    assert news(site.check({"shop-nosolomerch": shop_page("140", "")})) == []
+    [(kind, title)] = news(site.check({"shop-nosolomerch": shop_page("140", "PreOrder")}))
+    assert kind == "preorder_open" and title.endswith("orders are open, EUR 140.00")
+
+
 def test_a_first_reading_does_not_reopen_what_a_reader_saw_closed(site):
     page = {"shop-punkouter-games": shop_page("179.99", "InStock")}
     [offer] = [o for o in site.data.offers if o.supplier == "punkouter-games"]
