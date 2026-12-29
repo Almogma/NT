@@ -23816,7 +23816,7 @@
     "kind": "retailer",
     "website": "https://www.gamenerdz.com/",
     "status": "needs_verification",
-    "naruto_listed": false,
+    "naruto_listed": true,
     "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
@@ -23848,6 +23848,14 @@
         "text": "The terms bar robots and any collection of listings or prices, so no program follows this shop. A person has to look.",
         "text_he": "התקנון אוסר על רובוטים ועל איסוף של מוצרים או מחירים, ולכן שום תוכנה לא עוקבת אחרי החנות. צריך לבדוק בה ידנית.",
         "quote": null
+      },
+      {
+        "url": "https://www.gamenerdz.com/naruto-tcg-enter-naruto-uzumaki-booster-box-nt-01-preorders-open-may-28th",
+        "checked_at": "2026-12-29T00:04:00Z",
+        "kind": "third_party_report",
+        "text": "A web search shows pages here for Bandai's NT-01 booster box and the three starter decks. Their titles say pre-orders open on May 28th.",
+        "text_he": "חיפוש ברשת מציג אצלה עמודים לבוקס NT-01 של Bandai ולשלושת חפיסות הפתיחה. בכותרות כתוב שההזמנה המוקדמת תיפתח ב-28 במאי.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -23855,7 +23863,9 @@
     "bandai_games": [
       "one_piece"
     ],
-    "naruto_languages": [],
+    "naruto_languages": [
+      "en"
+    ],
     "sells_cases": null,
     "links": [
       {
@@ -45559,8 +45569,8 @@
           "url": "https://www.pixelheart.eu/en/terms-of-sales/",
           "checked_at": "2026-12-28T21:05:00Z",
           "kind": "retailer_page",
-          "text": "Its terms give delivery to France, Belgium and Luxembourg, and a quote on request for other EU countries. Israel is not mentioned.",
-          "text_he": "התנאים שלה מפרטים משלוח לצרפת, לבלגיה וללוקסמבורג, והצעת מחיר לפי בקשה לשאר מדינות האיחוד האירופי. ישראל לא מוזכרת.",
+          "text": "Its terms offer products in the European Economic Area, but also cover part of the return cost for customers outside the EU. Israel is not mentioned, so ask first.",
+          "text_he": "לפי התנאים המוצרים מוצעים באזור הכלכלי האירופי, אבל יש בהם גם השתתפות בעלות החזרה ללקוחות מחוץ לאיחוד. ישראל לא מוזכרת, ולכן צריך לשאול קודם.",
           "quote": null
         },
         {
