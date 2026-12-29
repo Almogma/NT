@@ -23,7 +23,7 @@ from typing import Literal
 from zoneinfo import ZoneInfo
 
 import httpx
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from ntintel import alerts, cards, daily, discord, outbox, shipping, social
 from ntintel import health as system
@@ -52,6 +52,7 @@ from ntintel.dataset import (
     Product,
     Supplier,
     Watch,
+    WatchedOffer,
     find_problems,
     read_dataset,
 )
@@ -74,6 +75,7 @@ from ntintel.msrp import (
 from ntintel.opportunities import Opportunity, Rating
 from ntintel.radar_priority import prioritize
 from ntintel.runs import EVERY_MINUTES
+from ntintel.sentinel import rotate
 from ntintel.shipping import Laid
 from ntintel.sites import Sites
 
@@ -144,6 +146,8 @@ class SourceHealth(Model):
     last_error: str | None
     failures: int
     next_run_at: AwareDatetime | None
+    offer: WatchedOffer | None = Field(default=None, exclude_if=lambda value: value is None)
+    status_reliable: bool | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class CurrentOffer(Model):
@@ -273,6 +277,9 @@ class State(Model):
     round: Round | None = None
     quick: list[str] = []  # the watches of the short passes, the most awaited first
     quick_at: AwareDatetime | None = None
+    host_retry_at: dict[str, AwareDatetime] = Field(
+        default_factory=dict, exclude_if=lambda hosts: not hosts
+    )
     shown: dict[str, Shown] = {}  # by offer: the last message that it opened or got cheaper
     good: dict[str, GoodPrice] = {}  # by opportunity still open: the price that was told
     etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
@@ -321,8 +328,12 @@ class Pass:
         intervals: Intervals | None = None,
         quick: bool = False,
         radar_priority: str = "",
+        sentinel: bool = False,
     ) -> None:
         self.quick = quick
+        self.sentinel = sentinel
+        if sentinel:
+            state.host_retry_at = {h: at for h, at in state.host_retry_at.items() if at > now}
         self.radar_priority = radar_priority
         self.intervals = intervals or Intervals()
         self.data = data
@@ -384,6 +395,8 @@ class Pass:
             if self.quick and time.monotonic() > until:
                 log.info("out of time: the rest is left for the next short pass")
                 break
+            if self._cooling(watch):
+                continue
             if self.quick and watch.url.host in silent:
                 continue  # Its other page would only cost the same wait again.
             if self.quick and watch.connector == "product_sitemap" and not self._shopify_answers():
@@ -403,6 +416,9 @@ class Pass:
         self._publish()
         self._measure()
 
+    def _cooling(self, watch: Watch) -> bool:
+        return self.sentinel and self.state.host_retry_at.get(watch.url.host, self.now) > self.now
+
     def _due_quickly(self) -> list[Watch]:
         """A few pages, the most awaited first, and of those the ones that waited longest.
 
@@ -417,7 +433,7 @@ class Pass:
             (n for n in rank if n in watches and n in self.state.sources),
             key=lambda n: (rank[n], self.state.sources[n].last_attempt_at or first),
         )
-        for name in prioritize(
+        queue = prioritize(
             queue,
             watches,
             self.state.sources,
@@ -427,7 +443,17 @@ class Pass:
             self.intervals.quick,
             rank,
             _shares_a_limit,
-        ):
+        )
+        if self.sentinel:
+            queue = rotate(
+                [n for n in queue if not self._cooling(watches[n])],
+                watches,
+                self.state.sources,
+                self.now,
+                QUICK_PAGES,
+                _shares_a_limit,
+            )
+        for name in queue:
             source, watch = self.state.sources[name], watches[name]
             if self._was_refused(watch):
                 asked = source.last_attempt_at or first
@@ -461,6 +487,7 @@ class Pass:
             w
             for w in watched
             if w.connector == "product_sitemap"
+            and not self._cooling(w)
             and (self.state.sources[w.id].next_run_at or first) <= self.now + EARLY
         ]
         due.sort(key=lambda w: self.state.sources[w.id].last_attempt_at or first)
@@ -479,6 +506,8 @@ class Pass:
         due = []
         for watch in self.watched:
             source = self.state.sources.setdefault(watch.id, SourceState())
+            if self._cooling(watch):
+                continue
             awaited = watch.id in self.state.quick and self._was_refused(watch)
             if awaited or source.next_run_at is None or source.next_run_at <= self.now + EARLY:
                 due.append(watch)
@@ -594,7 +623,12 @@ class Pass:
             if self._is_quick(watch):  # Less and less, down to half of what it was asked before.
                 usual = timedelta(minutes=self.minutes(watch, quick=False))
                 wait = min(every * 2 ** min(source.failures, 10), 2 * usual)
-        source.next_run_at = self.now + max(wait, timedelta(seconds=min(retry_after, 7 * 86_400)))
+        retry = timedelta(seconds=min(retry_after, 7 * 86_400))
+        source.next_run_at = self.now + max(wait, retry)
+        if self.sentinel and watch.url.host:
+            # Neither whole-pass early starts nor Shopify retries override an explicit request.
+            if retry or (source.last_status == 429 and not _shares_a_limit(watch)):
+                self.state.host_retry_at[watch.url.host] = source.next_run_at
 
     def _page(self, url: str) -> str:
         """Asked for once in a pass, also where a box and its case are on one page."""
@@ -1391,6 +1425,10 @@ class Pass:
                 kind=watch.kind,
                 url=str(watch.url),
                 every_minutes=self.minutes(watch),
+                offer=watch.offer if watch.connector == "product_page" else None,
+                status_reliable=watch.status_reliable
+                if watch.connector == "product_page"
+                else None,
                 health="failing"
                 if source.failures
                 else "ok"
@@ -1920,6 +1958,7 @@ def main() -> int:
             intervals=settings.intervals,
             quick=quick,
             radar_priority=env.get("NT_RADAR_PRIORITY", ""),
+            sentinel=env.get("NT_STOCK_SENTINEL") == "true",
         )
         _read_discord(run, client, env, problems)
         run.run()

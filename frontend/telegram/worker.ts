@@ -5,6 +5,9 @@
 import { TelegramError, caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
 import { briefingDue, daily, deliver, edit, newsSince, round, roundDue, send, watch, type Sender } from "./deliver";
+import { remind, reminderCommand, REMINDERS } from "./reminders";
+import { trackingCommand } from "./tracking";
+import { stockCommand, isStockCommand } from "./stock";
 import { RADAR, extraOffers, radarCommand } from "./radar";
 import { mailMessage, readMail } from "./mail";
 import { exampleDay, exampleEvent } from "./examples";
@@ -63,7 +66,7 @@ interface Entity {
   url?: string;
 }
 interface Update {
-  message?: { message_id: number; text?: string; caption?: string; entities?: Entity[]; caption_entities?: Entity[]; chat: { id: number; type: string }; from?: { id: number } };
+  message?: { message_id: number; reply_to_message?: { message_id: number }; text?: string; caption?: string; entities?: Entity[]; caption_entities?: Entity[]; chat: { id: number; type: string }; from?: { id: number } };
   callback_query?: { id: string; data?: string; from: { id: number }; message?: { message_id: number; photo?: unknown[]; chat: { id: number; type: string }; reply_markup?: { inline_keyboard: Button[][] } } };
 }
 
@@ -105,7 +108,21 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
     const category = isCategory(what) ? what : CATEGORY_IDS[0]!;
     return void (await reply(renderEvent(exampleEvent(category, new Date(now)), memory.settings, { rates: world.data.rates, example: true })));
   }
-  if (command.toLowerCase() === "radar" || (command === "start" && argument === "radar")) {
+  const name = command.toLowerCase();
+  const tracking = await trackingCommand(store, memory.meta, message.text ?? "", memory.settings.language);
+  if (tracking) return void (await reply(tracking));
+  if (isStockCommand(name)) return void (await reply(await stockCommand(name, memory.settings, now, (path) => published(env, path))));
+  if (name === "reminders") return void (await reply(await reminderCommand(store, memory, argument.toLowerCase(), now)));
+  if (name === "ack") {
+    const target = message.reply_to_message?.message_id;
+    const ok = target && await store.acknowledge(target);
+    const he = memory.settings.language === "he";
+    const note = ok ? (he ? "התזכורת בוטלה" : "Reminder dismissed") :
+      (he ? "השיבו להתראה עם תזכורת פעילה באמצעות /ack" : "Reply to a pending stock alert with /ack");
+    return void (await reply({ text: note, photo: null, buttons: [] }));
+  }
+  if (name === "radar" && argument.toLowerCase() === "off") await store.drop(REMINDERS);
+  if (name === "radar" || (command === "start" && argument === "radar")) {
     return void (await reply(await radarCommand(store, memory.meta.has(RADAR), argument.toLowerCase(), now, memory.settings.language)));
   }
   if (command.toLowerCase() === "mail") {
@@ -140,6 +157,12 @@ export async function onPress(env: Env, to: Omit<Sender, "chat">, query: NonNull
   const show = (m: Message | null): Promise<unknown> => Promise.all([answer(), m && (message.photo ? send(here, m, message.message_id) : edit(here, message.message_id, m))]);
   const world = (): Promise<World> => worldOf(env, store, memory, now, {});
 
+  if (what === "ack" && query.from.id === message.chat.id) {
+    const ok = await store.acknowledge(message.message_id);
+    const he = memory.settings.language === "he";
+    return void (await answer(ok ? (he ? "התזכורת בוטלה" : "Reminder dismissed") :
+      (he ? "אין תזכורת פעילה" : "No pending reminder")));
+  }
   const mark = MARKS[what];
   if (mark) {
     let ref: string | undefined = id;
@@ -307,7 +330,8 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   // One that fails must not hold back the others.
   for (const step of [
     async () => start(env, to, memory.settings, memory.meta, await watch(to, memory.settings, world.health, memory.meta, now), now),
-    () => deliver(to, world, radarSince),
+    () => deliver(to, world, radarSince, memory.meta),
+    () => remind(to, memory, now, (path) => published(env, path)),
     async () => { if (digest) await daily(to, world); },
     // Without the data it waits for the next run.
     async () => { if (slot && world.data.generated_at) await round(to, world, slot, memory.meta.get("round")); },
