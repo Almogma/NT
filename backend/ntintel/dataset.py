@@ -505,6 +505,7 @@ class Watch(Model):
         "product_page",
         "collection_page",
         "product_sitemap",  # of a Shopify shop: its newest products, whatever they are
+        "stock_list",  # a category page read only for what it marks as sold out
         "shop_page",  # its menu and what it lists, where the game may appear
         "news_feed",
         "shipping_countries",
@@ -515,7 +516,8 @@ class Watch(Model):
     offer: WatchedOffer | None
     supplier: Slug | None = None  # whose shipping the page is about
     status_reliable: bool  # false where the structured data contradicts the page
-    # What the page shows while it is sold out, where its data always says "in stock".
+    # What the page shows while it is sold out, where its data always says "in stock". On a list,
+    # what stands beside a product that is sold out.
     sold_out_words: list[str] = []
     terms_url: HttpUrl
     terms_checked_at: AwareDatetime
@@ -523,6 +525,14 @@ class Watch(Model):
     allowed: bool
     # False where the terms bar publishing what was read: such a page is left to the private copy.
     publish: bool = True
+
+    @model_validator(mode="after")
+    def _list_has_words(self) -> "Watch":
+        if self.connector == "stock_list" and not self.sold_out_words:
+            raise ValueError("a stock list needs the words that mark a product as sold out")
+        if not all(word.strip() for word in self.sold_out_words):
+            raise ValueError("an empty word would mark every product as sold out")
+        return self
 
 
 class Bilingual(Model):

@@ -259,13 +259,16 @@
     "kind": "retailer",
     "connector": "collection_page",
     "url": "https://www.universetcg.com/collections/naruto-card-game",
-    "every_minutes": 180,
+    "every_minutes": 60,
     "offer": null,
     "terms_url": "https://www.universetcg.com/policies/terms-of-service",
     "terms_checked_at": "2026-12-23T19:05:00Z",
     "terms_note": "Same shop and terms as its product page. Only the addresses of its Naruto Card Game products are kept.",
     "allowed": true,
-    "status_reliable": true
+    "status_reliable": true,
+    "sold_out_words": [
+      "Sold out"
+    ]
   },
   {
     "id": "shop-gameology",

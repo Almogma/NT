@@ -286,6 +286,94 @@ def test_a_short_pass_reads_sitemaps_only_when_shopify_answers(site):
     assert [url in sitemaps for url in asked[:4]] == [False, False, True, False]
 
 
+def test_a_shops_list_only_calls_for_the_pages_that_changed(site):
+    """One request for many products. The mark is known to be missing at some sold out ones."""
+    box, deck = "shop-universe-tcg", "shop-universe-tcg-st-01"
+    home = "https://www.universetcg.com/products/"
+
+    def shelf(*sold):
+        marks = {name: "Sold Out" if name in sold else "Buy" for name in (box, deck)}
+        cards = (f"<li><a href='{site.urls[n]}'>x</a><b>{m}</b></li>" for n, m in marks.items())
+        hidden = "<script>var words = 'Sold out'</script><p>Sold out? Write to us</p>"
+        return f"<ul>{''.join(cards)}</ul>{hidden}<a href='{home}other-game'>x</a>"
+
+    def called():
+        return {n for n in (box, deck) if site.state.sources[n].hinted}
+
+    open_, sold = shop_page("180.00", "PreOrder"), shop_page("24.90", "OutOfStock")
+    site.check({box: open_, deck: sold})
+    # A list that agrees calls for nothing, and neither does a sold out product without a mark.
+    site.check({box: open_, deck: sold, "list-universe-tcg": shelf()})
+    assert called() == set()
+    site.check({box: open_, deck: sold, "list-universe-tcg": shelf(deck)})
+    assert called() == set()
+    # Both changed: one was marked, and the other's mark went away. A short pass reads the list
+    # where Shopify answers, and tells no news without the products' own pages.
+    awaited = "shop-punkouter-games"
+
+    def short(pages):
+        class Pages:
+            asked: list[str] = []
+
+            def get(self, url: str) -> str:
+                self.asked.append(url)
+                if url in pages:
+                    return pages[url]
+                raise FetchError("the site answered 429", 429)
+
+        site.now += timedelta(minutes=5)
+        run = Pass(site.data, site.live, site.state, Pages(), site.now, patience=9, quick=True)
+        run.run()
+        site.live, site.state = run.live, run.state
+        return Pages.asked, [i.kind for i in run.found if i.source in (box, deck)]
+
+    site.state.quick = [awaited]
+    changed = {site.urls["list-universe-tcg"]: shelf(box)}
+    assert short(changed)[1] == [] and called() == set()  # Shopify refused, so no list was asked
+    answered = changed | {site.urls[awaited]: shop_page("180.00", "OutOfStock")}
+    asked, told = short(answered)
+    assert site.urls["list-universe-tcg"] in asked and told == []
+    assert called() == {box, deck}
+    # The next one reads both, though nobody awaits them. A refusal keeps the call.
+    asked, told = short(answered | {site.urls[box]: shop_page("180.00", "OutOfStock")})
+    assert {site.urls[box], site.urls[deck]} <= {*asked}
+    assert told == ["sold_out"] and called() == {deck}
+
+
+def test_a_page_a_list_called_for_waits_longer_while_it_fails(site):
+    name = "shop-universe-tcg-st-01"
+    site.check({name: shop_page("24.90", "OutOfStock")})
+    source = site.state.sources[name]
+    source.hinted, source.next_run_at = True, None
+
+    class Gone:
+        asked: list[str] = []
+
+        def get(self, url: str) -> str:
+            self.asked.append(url)
+            raise FetchError("the site answered 404", 404)
+
+    def asked() -> bool:
+        Gone.asked.clear()
+        run = Pass(site.data, site.live, site.state, Gone(), site.now)
+        run.run()
+        site.live, site.state = run.live, run.state
+        site.now += timedelta(minutes=30)
+        return site.urls[name] in Gone.asked
+
+    assert asked() and not asked()
+    assert site.state.sources[name].hinted
+
+
+def test_a_stock_list_needs_its_words(site):
+    watch = next(w for w in site.data.watch if w.id == "list-universe-tcg")
+    fields = watch.model_dump() | {"connector": "stock_list"}
+    assert type(watch)(**fields)
+    for words in ([], [" "]):
+        with pytest.raises(ValueError):
+            type(watch)(**fields | {"sold_out_words": words})
+
+
 def test_a_new_category_in_a_shops_menu(site):
     menu = '<a href="/trading-card-games/one-piece.html">One Piece</a>'
     assert news(site.check({"menu-miniature-market": menu})) == []
