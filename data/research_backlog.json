@@ -356,10 +356,10 @@
     "name": "The Kartoues Co.",
     "country": "CY",
     "website": "https://www.thekartoues.co/",
-    "reason": "A Limassol shop with One Piece. It mentions delivery only in Cyprus and Greece.",
-    "reason_he": "חנות בלימסול עם One Piece. היא מזכירה משלוח רק בקפריסין וביוון.",
-    "next_step": "Ask whether it ships to Israel, once the owner approves.",
-    "next_step_he": "לשאול אם היא שולחת לישראל, אחרי אישור.",
+    "reason": "A card shop in Limassol, Cyprus, rated 4.8 from 168 reviews on Google. Its terms bar crawling and scraping, so it was not checked for Naruto.",
+    "reason_he": "חנות קלפים בלימסול, קפריסין, עם 4.8 מ-168 ביקורות בגוגל. התנאים שלה אוסרים קריאה אוטומטית, ולכן לא נבדק אם יש בה נארוטו.",
+    "next_step": "A person can ask if it takes Naruto pre-orders and ships to Israel.",
+    "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת לישראל.",
     "found_at": "2026-12-24T06:33:00Z"
   },
   {
@@ -1799,17 +1799,6 @@
     "website": "https://www.thecardshop.cy/",
     "reason": "A card shop in Cyprus rated 5.0 from 631 reviews on Google, which names One Piece among its games. No Bandai Naruto was found, and no email or shipping details.",
     "reason_he": "חנות קלפים בקפריסין עם 5.0 מ-631 ביקורות בגוגל, שמציינת את One Piece בין המשחקים שלה. לא נמצאו בה נארוטו של Bandai, אימייל או פרטי משלוח.",
-    "next_step": "A person can ask if it takes Naruto pre-orders and ships to Israel.",
-    "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת לישראל.",
-    "found_at": "2026-12-29T06:05:00Z"
-  },
-  {
-    "id": "the-kartoues-co",
-    "name": "The Kartoues Co.",
-    "country": "CY",
-    "website": "https://www.thekartoues.co/",
-    "reason": "A card shop in Limassol, Cyprus, rated 4.8 from 168 reviews on Google. Its terms bar crawling and scraping, so it was not checked for Naruto.",
-    "reason_he": "חנות קלפים בלימסול, קפריסין, עם 4.8 מ-168 ביקורות בגוגל. התנאים שלה אוסרים קריאה אוטומטית, ולכן לא נבדק אם יש בה נארוטו.",
     "next_step": "A person can ask if it takes Naruto pre-orders and ships to Israel.",
     "next_step_he": "אדם יכול לשאול אם היא לוקחת הזמנות מוקדמות לנארוטו ושולחת לישראל.",
     "found_at": "2026-12-29T06:05:00Z"
