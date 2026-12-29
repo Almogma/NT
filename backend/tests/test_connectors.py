@@ -42,6 +42,14 @@ def test_a_box_and_its_case_on_one_page_are_told_apart_by_price():
         read_listing(alone, released=False, shared="case")
 
 
+@pytest.mark.parametrize("word", ["available for order", "https://schema.org/BackOrder"])
+def test_an_order_that_is_sent_later_is_a_pre_order(word):
+    html = f"""<meta property="product:availability" content="{word}">
+    <meta property="og:price:amount" content="140.00">
+    <meta property="og:price:currency" content="EUR">"""
+    assert read_listing(html, released=False) == Listing("preorder", 14000, "EUR")
+
+
 def test_reads_price_and_availability():
     html = page(
         product(price="140.00", priceCurrency="EUR", availability="http://schema.org/PreOrder")

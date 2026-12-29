@@ -19,6 +19,9 @@ AVAILABILITY = {
     "instock": "in_stock",
     "limitedavailability": "in_stock",
     "onlineonly": "in_stock",
+    # Both take the order now and send it later. WooCommerce says so of a pre-order.
+    "backorder": "preorder",
+    "availablefororder": "preorder",
     "outofstock": "sold_out",
     "soldout": "sold_out",
 }
