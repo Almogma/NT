@@ -2277,6 +2277,11 @@
       "product": "nt-01-en",
       "unit": "booster_box"
     },
+    "sold_out_words": [
+      "Není skladem",
+      "Upozorni mě",
+      "Informujte mě, až bude produkt opět skladem"
+    ],
     "terms_url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
     "terms_checked_at": "2026-12-29T13:15:00Z",
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
@@ -2295,6 +2300,10 @@
       "product": "nt-01-en",
       "unit": "booster_box"
     },
+    "sold_out_words": [
+      "Coming soon",
+      "Status: Coming soon"
+    ],
     "terms_url": "https://www.tcgroyal.com/terms",
     "terms_checked_at": "2026-12-29T13:15:00Z",
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
@@ -2313,6 +2322,12 @@
       "product": "nt-01-en",
       "unit": "booster_box"
     },
+    "sold_out_words": [
+      "Coming Soon",
+      "Not available to order yet",
+      "Not available to order yet.",
+      "Notify me when it's available"
+    ],
     "terms_url": "https://phoenixtcg.eu/policies/terms-of-service",
     "terms_checked_at": "2026-12-29T13:15:00Z",
     "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
@@ -2670,5 +2685,89 @@
     "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
     "status_reliable": false
+  },
+  {
+    "id": "menu-japandco",
+    "name": "Japan and Co, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://japandco.net/collections/naruto",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://japandco.net/policies/terms-of-service",
+    "terms_checked_at": "2026-12-29T22:05:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-bescards-nl",
+    "name": "Bescards, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://www.bescards.com/collections/naruto",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.bescards.com/policies/terms-of-service",
+    "terms_checked_at": "2026-12-29T22:05:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-playshop",
+    "name": "Playshop, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://playshop.fr/collections/naruto",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://playshop.fr/policies/terms-of-sale",
+    "terms_checked_at": "2026-12-29T22:05:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-ilan-tcg-belgium",
+    "name": "Ilan TCG Belgium, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://ilantcgbelgium.com/naruto/",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://ilantcgbelgium.com/conditions-generales",
+    "terms_checked_at": "2026-12-29T22:05:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-kaboom-il",
+    "name": "Kaboom, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://www.kaboom.co.il/",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://www.kaboom.co.il/terms-and-conditions",
+    "terms_checked_at": "2026-12-29T22:05:00Z",
+    "terms_note": "The terms say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
+  },
+  {
+    "id": "menu-popiece-il",
+    "name": "POPIECE, menu and new products",
+    "kind": "retailer",
+    "connector": "shop_page",
+    "url": "https://popiece.co.il/",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://popiece.co.il/privacy/",
+    "terms_checked_at": "2026-12-29T22:05:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only the addresses of its Naruto Card Game products are kept.",
+    "allowed": true,
+    "status_reliable": true
   }
 ]

@@ -730,5 +730,9 @@
   {
     "host": "imaginaire.com",
     "reason": "The site refuses programs at its category and product pages."
+  },
+  {
+    "host": "magicomens.com",
+    "reason": "Its terms bar spidering, crawling and scraping (section 12)."
   }
 ]
