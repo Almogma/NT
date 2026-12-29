@@ -8820,49 +8820,69 @@
     "url": "https://www.trustpilot.com/review/www.board-game.co.uk",
     "rating": 4.4,
     "scale": 5,
-    "count": 9961,
-    "recent_count": 987,
+    "count": 9979,
+    "recent_count": 1005,
     "one_star_percent": 8,
     "invited": false,
     "replies_percent": 50,
-    "as_of": "2026-12-24T10:28:00Z",
-    "checked_at": "2026-12-24T10:28:00Z",
+    "as_of": "2026-12-29T13:23:19Z",
+    "checked_at": "2026-12-29T13:23:19Z",
     "themes": [
      {
       "topic": "price",
       "direction": "positive",
       "reports": "several",
       "text": "Competitive prices and a wide range.",
-      "text_he": "מחירים תחרותיים ומגוון רחב."
+      "text_he": "מחירים תחרותיים ומבחר רחב.",
+      "latest": "2026-12"
      },
      {
       "topic": "packaging",
       "direction": "positive",
       "reports": "several",
       "text": "Items arrive well packed.",
-      "text_he": "הפריטים מגיעים ארוזים היטב."
+      "text_he": "המוצרים מגיעים ארוזים היטב.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "international",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers in Ireland, Serbia and the US got their orders without trouble.",
+      "text_he": "קונים באירלנד, בסרביה ובארה\"ב קיבלו את ההזמנות בלי בעיות.",
+      "latest": "2026-12"
      },
      {
       "topic": "delivery",
       "direction": "negative",
       "reports": "several",
-      "text": "Late orders and parcels lost by the courier.",
-      "text_he": "הזמנות שמאחרות וחבילות שאבדו אצל חברת השליחויות.",
+      "text": "Late orders, pre-orders among them, and parcels lost by the courier.",
+      "text_he": "הזמנות שאיחרו, גם הזמנות מוקדמות, וחבילות שאבדו אצל השליח.",
       "latest": "2026-12"
      },
      {
       "topic": "refund",
       "direction": "negative",
       "reports": "several",
-      "text": "Some refunds took a long time.",
-      "text_he": "חלק מההחזרים התעכבו זמן רב."
+      "text": "Some refunds took weeks, and some were given as store points.",
+      "text_he": "חלק מההחזרים ארכו שבועות, וחלק ניתנו כנקודות בחנות.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Replacements for lost, wrong or damaged items were slow to come.",
+      "text_he": "תחליפים לפריטים שאבדו, נשלחו בטעות או ניזוקו הגיעו לאט.",
+      "latest": "2026-12"
      },
      {
       "topic": "preorder",
       "direction": "negative",
-      "reports": "several",
-      "text": "Some pre-orders arrived late.",
-      "text_he": "חלק מההזמנות המוקדמות הגיעו באיחור."
+      "reports": "one",
+      "text": "A buyer says that a paid pre-order was never sent, and that months of messages brought no refund.",
+      "text_he": "קונה כותב שהזמנה מוקדמת ששולמה לא נשלחה, ושחודשים של פניות לא הביאו החזר.",
+      "latest": "2026-07"
      }
     ],
     "caution": {
@@ -8902,10 +8922,10 @@
      "en": "The page does not show how many reviews are bad.",
      "he": "בעמוד לא רואים כמה מהביקורות שליליות."
     },
-    "as_of": "2026-12-24T17:00:00Z",
-    "checked_at": "2026-12-24T17:00:29Z",
+    "as_of": "2026-12-29T13:23:19Z",
+    "checked_at": "2026-12-29T13:23:19Z",
     "rating": 4.8,
-    "count": 50486,
+    "count": 50583,
     "history": [
      {
       "as_of": "2026-03-30T00:00:00Z",
@@ -13410,7 +13430,7 @@
  },
  {
   "supplier": "rising-sun-fpv",
-  "checked_at": "2026-12-25T14:05:04Z",
+  "checked_at": "2026-12-29T13:23:19Z",
   "reviews": [
    {
     "platform": "google",
@@ -13434,8 +13454,8 @@
     "count": 729,
     "invited": true,
     "themes": [],
-    "checked_at": "2026-12-25T14:05:04Z",
-    "as_of": "2026-12-25T14:05:04Z",
+    "checked_at": "2026-12-29T13:23:19Z",
+    "as_of": "2026-12-29T13:23:19Z",
     "caution": {
      "en": "A rating from Judge.me, which the shop uses to ask buyers for reviews. Only the rating and the number were readable.",
      "he": "דירוג מ-Judge.me, שהחנות משתמשת בו כדי לבקש ביקורות מקונים. אפשר היה לקרוא רק את הדירוג ואת המספר."
@@ -19696,7 +19716,7 @@
  },
  {
   "supplier": "the-lab-gamestore-gr",
-  "checked_at": "2026-12-28T19:14:27Z",
+  "checked_at": "2026-12-29T13:23:19Z",
   "reviews": [
    {
     "platform": "google",
@@ -19716,13 +19736,13 @@
    {
     "platform": "other",
     "url": "https://www.bestprice.gr/m/14971/thelabgamestore.html",
-    "rating": 4.7,
+    "rating": 4.5,
     "scale": 5,
-    "count": 3,
+    "count": 2,
     "invited": null,
     "themes": [],
-    "checked_at": "2026-12-28T19:14:27Z",
-    "as_of": "2026-12-28T19:14:27Z",
+    "checked_at": "2026-12-29T13:23:19Z",
+    "as_of": "2026-12-29T13:23:19Z",
     "caution": {
      "en": "Very few reviews, so the rating says little.",
      "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
@@ -19767,6 +19787,15 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2024-12-31"
+   },
+   {
+    "url": "https://riftindex.com/stores/16909-the-lab-game-store",
+    "checked_at": "2026-12-29T13:23:19Z",
+    "kind": "third_party_report",
+    "text": "A list of Riftbound card game stores shows it at the same address, with tournaments held there in November and December 2026.",
+    "text_he": "רשימה של חנויות משחק הקלפים Riftbound מציגה אותה באותה כתובת, עם טורנירים שנערכו בה בנובמבר ובדצמבר 2026.",
+    "topic": "premises",
+    "direction": "supports"
    }
   ],
   "risks": [],
