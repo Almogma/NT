@@ -4,7 +4,7 @@ Shopify refuses most of what the monitoring asks of product pages on its servers
 
 ## What it does
 
-A Worker of its own, `tcg-ma-catalog`, on Cloudflare's free plan with its own D1 database. Every five minutes it asks the catalog about the 60 addresses in `measure.json`, without a key, and notes when an answer changed. It has no address of its own and sends nothing to anyone.
+A Worker of its own, `tcg-ma-catalog`, on Cloudflare's free plan with its own D1 database. Every five minutes it asks the catalog about the 34 addresses in `measure.json`, without a key, and notes when an answer changed. It has no address of its own and sends nothing to anyone.
 
 `moves` holds, for each change, the last look before it (`before_at`) and the look that saw it (`at`). Compared with our own readings of the same page, it shows how late the catalog is. What the answer changed to is not kept, and each row is deleted after three days. The bot will use the catalog only if changes arrive within ten minutes.
 
@@ -12,7 +12,7 @@ A Worker of its own, `tcg-ma-catalog`, on Cloudflare's free plan with its own D1
 
 - Price and availability may be kept for ten minutes. So `state` is one row that every round replaces, and an older one is not used. No price is kept at all.
 - No standing database of products and no passing on. So nothing of it goes to `live-data`, the site or this repository.
-- Without a key a request holds ten addresses. The first refusal ends a round, and nothing works around it.
+- Without a key a request holds ten addresses. The first refusal ends a round, and nothing works around it. With 12 requests in a round, Shopify refused after 5 to 7 (429, 29 December 2026), so a round has four.
 - The documents don't say whether stock alerts for one person are allowed. Shopify is asked before anything runs for good.
 
 ## Asking
