@@ -37,8 +37,10 @@ test("an opening is noted once, between the two looks that saw it", async () => 
   await measure({ DB }, NOW, answers(false));
   await measure({ DB }, NOW + 5 * MINUTES, answers(true));
   await measure({ DB }, NOW + 10 * MINUTES, answers(true));
-  expect(db.prepare("SELECT * FROM moves").all()).toMatchObject([{ url: first, open: 1, before_at: NOW, at: NOW + 5 * MINUTES }]);
+  expect(db.prepare("SELECT * FROM moves").all()).toMatchObject([{ url: first, before_at: NOW, at: NOW + 5 * MINUTES }]);
   expect(db.prepare("SELECT at FROM state").all()).toHaveLength(1);
+  await measure({ DB }, NOW + 4 * 24 * 60 * MINUTES, answers(true));
+  expect(db.prepare("SELECT * FROM moves").all()).toHaveLength(0);
 });
 
 test("what is older than ten minutes is not compared with", async () => {

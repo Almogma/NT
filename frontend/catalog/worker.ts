@@ -19,6 +19,8 @@ const PROFILE = "https://shopify.dev/ucp/agent-profiles/examples/2026-08-25/vali
 const MOST = 10;
 /** Shopify allows no price or availability to be kept for longer. */
 const KEPT = 10 * 60_000;
+/** Until then a change was compared with our own reading of the page. */
+const COMPARED = 3 * 24 * 60 * 60_000;
 
 /** `country` decides which shops the catalog shows, so a shop is asked for in its own. Without the filter what is sold out is left out. */
 export const question = (country: string, ids: string[]): object => ({
@@ -59,10 +61,11 @@ export async function measure(env: Env, now: number, ask: typeof fetch = fetch):
   // One row for them all, because the free plan counts the rows that are written.
   const last = await env.DB.prepare("SELECT at, open FROM state WHERE at >= ?").bind(now - KEPT).first<{ at: number; open: string }>();
   const before = new Map(Object.entries(last ? (JSON.parse(last.open) as Record<string, boolean>) : {}));
-  // Only that it opened or closed is noted, and between which two looks: no price and no product.
+  // Only that the answer changed is noted, and between which two looks. What it changed to would be availability, which may not be kept.
   const moved = read.filter((r) => before.has(r.url) && before.get(r.url) !== r.open);
   await env.DB.batch([
-    ...moved.map((r) => env.DB.prepare("INSERT INTO moves VALUES (?, ?, ?, ?)").bind(r.url, Number(r.open), last!.at, now)),
+    ...moved.map((r) => env.DB.prepare("INSERT INTO moves VALUES (?, ?, ?)").bind(r.url, last!.at, now)),
+    env.DB.prepare("DELETE FROM moves WHERE at < ?").bind(now - COMPARED),
     env.DB.prepare("DELETE FROM state"),
     env.DB.prepare("INSERT INTO state VALUES (?, ?)").bind(now, JSON.stringify(Object.fromEntries(read.map((r) => [r.url, r.open])))),
     env.DB.prepare("INSERT OR REPLACE INTO rounds VALUES (?, ?, ?, ?)").bind(now, asked, read.length, status),
