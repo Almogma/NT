@@ -32,6 +32,10 @@ test("the cover is whole, credited and said to be unofficial", async ({ page }) 
   expect(await cover.evaluate((x: HTMLImageElement) => x.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator(".cover-credit")).toContainText("MASASHI KISHIMOTO");
   await expect(page.locator(".cover-credit")).toContainText("not an official Bandai site");
+  // The owner found the first version too big: what follows must show on the first screen.
+  const screen = page.viewportSize()!.height;
+  expect((await page.locator(".hero").boundingBox())!.height).toBeLessThan(420);
+  expect((await page.locator(".doors").boundingBox())!.y).toBeLessThan(screen);
 });
 
 test("the logo stands beside the name TCG MA, and every page says the site is unofficial", async ({ page }) => {

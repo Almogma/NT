@@ -185,19 +185,21 @@ export const command: View = {
     const main = productById.get(mainProduct)!;
     const stores = radar();
 
-    const pictured = Boolean(setOfProduct.get(main.id)?.picture);
+    const picture = setOfProduct.get(main.id)?.picture;
+    // The owner's poster, or the next set's own picture. A picture that was cut out has no frame of its own, so it stands in the drawn scene.
+    const front = cover ?? (picture && !picture.cut_out ? { src: `./sets/${picture.file}`, width: 640, height: 480 } : null);
     return html`
-      <section class="hero ${cover && "has-cover"}">
-        ${!cover && heroScene()}
+      <section class="hero ${front && `marquee ${front.width > front.height ? "marquee-wide" : ""}`}">
+        ${front ? html`<img class="marquee-back" src="${front.src}" alt="" aria-hidden="true" />` : heroScene()}
         <div class="hero-text">
           <div class="hero-head"><p class="eyebrow">${t(game.launch ? "command.eyebrow" : "command.eyebrow.next")}</p>
           <h1 tabindex="-1">${t(game.launch ? "command.headline" : "command.headline.next")}</h1></div>
           <div class="hero-body"><div class="counts">${launch && count(now, launch)}${launchJa && count(now, launchJa)}</div>
           <p class="hero-actions"><a class="button primary" href="#/products?id=${main.id}">${icon("cards")}${t("home.view")}</a><a class="button" href="#/launch">${icon("rocket")}${t("nav.launch")}</a><a class="button" href="#/alerts?product=${main.id}">${icon("bell")}${t("home.alert")}</a></p></div>
         </div>
-        ${cover
-          ? html`<img class="cover" src="${cover.src}" width="${cover.width}" height="${cover.height}" alt="${t("home.cover.alt")}" fetchpriority="high" />`
-          : html`<div class="hero-art ${pictured && "hero-picture"}" aria-hidden="true">${!pictured && productArt(main, "booster_box")}${productArt(main)}</div>`}
+        ${front
+          ? html`<div class="marquee-card"><img class="cover" src="${front.src}" width="${front.width}" height="${front.height}" alt="${cover ? t("home.cover.alt") : ""}" fetchpriority="high" /></div>`
+          : html`<div class="hero-art ${picture && "hero-picture"}" aria-hidden="true">${!picture && productArt(main, "booster_box")}${productArt(main)}</div>`}
       </section>
       ${cover && html`<p class="cover-credit">${t("home.cover.credit")} <bdi lang="ja" dir="ltr">${cover.credit}</bdi></p>`}
       ${doors()}

@@ -1145,33 +1145,32 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 .ask-try .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 700px) { .facts-list li { grid-template-columns: 1fr; } }
 
-/* The cover. The poster stands whole and unchanged, and its own two colours run on behind the text, in both themes. */
-.hero.has-cover { --split: 50%; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; min-height: 0; box-shadow: 0 14px 40px #0002; color: #1a0b02; background: linear-gradient(#eb5f00 var(--split), #f0eeef var(--split)); }
-[dir="rtl"] .hero.has-cover { --split: 53.75%; }
-.cover { display: block; height: clamp(440px, 42vw, 560px); width: auto; }
-.has-cover .hero-text { display: grid; grid-template-rows: var(--split) minmax(0, 1fr); padding-block: 0; background: none; max-width: none; }
-.has-cover .hero-head { align-self: end; padding-bottom: 22px; }
-.has-cover .hero-head h1 { font-size: clamp(2.2rem, 1rem + 3.4vw, 4.2rem); line-height: 1.02; margin: 0; max-width: 14ch; }
-.has-cover .eyebrow { opacity: 1; margin: 0 0 8px; }
-.has-cover .counts { margin-top: 20px; }
-.has-cover .hero-actions { margin: 18px 0 12px; }
-.has-cover .button.primary { background: #1a0b02; border-color: #1a0b02; color: #fff; }
-.has-cover .button:not(.primary) { background: #fff; border-color: #1a0b0240; color: #1a0b02; }
-.cover-credit { margin: 10px 6px 0; font-size: 0.8rem; line-height: 1.45; color: var(--ink-2); }
+/* The marquee. The poster, or the next set's picture, stands whole as a card on a deck, and lights the dark room behind it. The same in both themes. */
+.hero.marquee { --deck: color-mix(in srgb, var(--accent) 70%, #000); grid-template-columns: minmax(0, 1fr) auto; min-height: 0; color: #fff; background: #0d0b0e; border-color: #ffffff1f; box-shadow: 0 18px 44px #0004; }
+.marquee-back { position: absolute; z-index: -2; inset: -12%; width: 124%; height: 124%; max-width: none; object-fit: cover; filter: blur(34px) saturate(1.5); }
+.marquee::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(to left, #0d0b0e00, #0d0b0e8c 45%, #0d0b0ed9 80%); }
+[dir="rtl"] .marquee::before { background: linear-gradient(to right, #0d0b0e00, #0d0b0e8c 45%, #0d0b0ed9 80%); }
+.marquee .hero-text { max-width: none; padding: 24px clamp(20px, 2.6vw, 40px); background: none; }
+.marquee .eyebrow { margin: 0 0 4px; opacity: 1; color: #ffffffd9; }
+.marquee h1 { margin: 0; font-size: clamp(1.6rem, 0.7rem + 1.7vw, 2.5rem); line-height: 1.12; text-wrap: balance; }
+.marquee .counts { gap: 10px; margin-top: 18px; }
+.marquee .count { gap: 12px; margin: 0; padding: 9px 16px; border: 1px solid #ffffff2e; border-radius: 16px; background: #ffffff14; font-size: 0.92rem; line-height: 1.35; }
+.marquee .count strong { font-size: 2.1rem; }
+.marquee .count span { max-width: 11.5em; text-wrap: balance; }
+.marquee .hero-actions { margin: 18px 0 0; gap: 8px; }
+.marquee .hero-actions .button { padding-inline: 14px; font-size: 0.94rem; }
+.marquee .button.primary { background: #fff; border-color: #fff; color: #17120f; }
+.marquee .button:not(.primary) { background: #ffffff14; border-color: #ffffff40; color: #fff; }
+.marquee :is(a, button):focus-visible { outline-color: #fff; }
+.marquee-card { position: relative; margin: 24px clamp(26px, 2.6vw, 64px); rotate: -3deg; }
+[dir="rtl"] .marquee-card { rotate: 3deg; }
+.marquee-card::before, .marquee-card::after { content: ""; position: absolute; z-index: -1; inset: 0; border: 1px solid #ffffff59; border-radius: 14px; background: linear-gradient(140deg, var(--deck), #17131a 75%); box-shadow: 0 10px 24px #0007; }
+.marquee-card::before { rotate: 7deg; translate: 12px 4px; }
+.marquee-card::after { rotate: -7deg; translate: -12px 4px; }
+.cover { display: block; height: clamp(236px, 21vw, 292px); width: auto; max-width: min(100%, 27vw, 340px); object-fit: cover; border: 3px solid #fff; border-radius: 14px; box-shadow: 0 18px 40px #000a; }
+.marquee-wide .cover { height: auto; width: clamp(240px, 27vw, 340px); }
+.cover-credit { margin: 8px 6px 0; font-size: 0.75rem; line-height: 1.4; color: var(--ink-2); }
 .cover-credit + .next-step { margin-top: 14px; }
-.has-cover .hero-text { container-type: inline-size; }
-@container (max-width: 470px) {
-  .has-cover .hero-head h1 { font-size: 2.5rem; }
-  .has-cover .count strong { font-size: 2.6rem; }
-  .has-cover .count-ja strong { font-size: 1.8rem; }
-  .has-cover .hero-actions .button { padding-inline: 12px; font-size: 0.95rem; }
-}
-@media (max-width: 680px) {
-  .hero.has-cover { grid-template-columns: minmax(0, 1fr); background: #f0eeef; }
-  .cover { order: -1; width: 100%; height: auto; max-width: 480px; margin-inline: auto; }
-  .has-cover .hero-text { display: block; container-type: normal; padding: 18px 20px 20px; }
-  .has-cover .hero-head { padding: 0; }
-}
 .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 fieldset.stack { min-width: 0; margin: 0; padding: 0; border: 0; }
 fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
@@ -1657,21 +1656,26 @@ footer [data-rates] { margin: 0 0 6px; }
   .products:not(.row-scroll) .figures { gap: 6px 10px; font-size: 0.92rem; }
   .products:not(.row-scroll) .figure-price { order: -1; grid-column: 1 / -1; }
   .products:not(.row-scroll) .figure-missing { display: none; }
-  /* The poster stays whole, beside the days left, so what follows is near. */
-  .hero.has-cover { grid-template-columns: minmax(0, 1fr) 42%; gap: 0 14px; padding-inline-start: 16px; }
-  .hero:not(.has-cover) .counts { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-  .hero:not(.has-cover) .count { gap: 8px; font-size: 0.88rem; }
-  .hero:not(.has-cover) .count strong { font-size: 2rem; }
+  /* The picture stays whole, beside the title, so what follows is near. */
+  .hero.marquee { grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; padding: 16px; }
+  .marquee.marquee::before { background: linear-gradient(#0d0b0e4d, #0d0b0ec7 52%); }
+  .marquee :is(.hero-text, .hero-body) { display: contents; }
+  .marquee .hero-head { align-self: center; }
+  .marquee h1 { font-size: 1.45rem; }
+  .marquee .eyebrow { font-size: 0.86rem; }
+  .marquee-card { grid-column: 2; grid-row: 1; margin: 6px 16px 8px; }
+  .cover { height: auto; width: 112px; max-width: none; border-width: 2px; border-radius: 10px; }
+  .marquee-wide .cover { width: 164px; }
+  .marquee-card::before, .marquee-card::after { border-radius: 10px; }
+  .marquee .counts { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .marquee .count { gap: 8px; padding: 8px 10px; font-size: 0.8rem; }
+  .marquee .count strong { font-size: 1.6rem; }
+  .marquee .hero-actions { grid-column: 1 / -1; margin-top: 12px; gap: 8px; }
+  .marquee .hero-actions .button { flex: 1 1 auto; justify-content: center; gap: 6px; padding-inline: 8px; font-size: 0.84rem; white-space: nowrap; }
+  .marquee .hero-actions .primary { flex-basis: 100%; }
+  .hero:not(.marquee) .counts { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .hero:not(.marquee) .count { gap: 8px; font-size: 0.88rem; }
+  .hero:not(.marquee) .count strong { font-size: 2rem; }
   .hero-picture .art.picture { aspect-ratio: 16 / 9; }
-  .has-cover .cover { order: 0; grid-column: 2; grid-row: 1 / 3; width: 100%; }
-  .has-cover :is(.hero-text, .hero-body) { display: contents; }
-  .has-cover .hero-head { align-self: end; padding-top: 14px; }
-  .has-cover .hero-head h1 { font-size: 1.45rem; }
-  .has-cover .eyebrow { font-size: 0.86rem; margin-bottom: 4px; }
-  .has-cover .counts { align-self: start; gap: 8px; margin-top: 10px; }
-  .has-cover .count { gap: 8px; font-size: 0.84rem; }
-  .has-cover .count strong, .has-cover .count-ja strong { font-size: 1.7rem; }
-  .has-cover .hero-actions { grid-column: 1 / -1; margin: 12px 0 14px; padding-inline-end: 16px; gap: 8px; }
-  .has-cover .hero-actions .button { padding-inline: 11px; font-size: 0.9rem; }
   .cover-credit { margin-top: 8px; font-size: 0.72rem; }
 }
