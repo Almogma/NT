@@ -182,11 +182,25 @@ export class Store {
   }
   /** Only the hash of a link is kept, until it is used or its time is over. */
   async invite(hash: string, until: number, now: number): Promise<void> {
-    await this.db.batch([this.db.prepare("DELETE FROM meta WHERE key LIKE 'invite:%' AND CAST(value AS INTEGER) <= ?").bind(now), this.db.prepare("INSERT INTO meta VALUES (?, ?)").bind(`invite:${hash}`, String(until))]);
+    // Who was refused may ask again after a new invite.
+    await this.db.batch([this.db.prepare("DELETE FROM meta WHERE key LIKE 'asked:%' OR (key LIKE 'invite:%' AND CAST(value AS INTEGER) <= ?)").bind(now), this.db.prepare("INSERT INTO meta VALUES (?, ?)").bind(`invite:${hash}`, String(until))]);
   }
   /** True for one caller only, however many press at the same time. */
   async takeInvite(hash: string, now: number): Promise<boolean> {
     return (await this.db.prepare("DELETE FROM meta WHERE key = ? AND CAST(value AS INTEGER) > ?").bind(`invite:${hash}`, now).run()).meta.changes > 0;
+  }
+  /** Uses up the invite that ends first, whoever holds it. */
+  useInvite = (now: number): Promise<unknown> => this.db.prepare("DELETE FROM meta WHERE key = (SELECT key FROM meta WHERE key LIKE 'invite:%' AND CAST(value AS INTEGER) > ? ORDER BY CAST(value AS INTEGER) LIMIT 1)").bind(now).run();
+  /** True the first time only, so that nobody can knock again and again. */
+  async knock(chat: number, name: string, most: number): Promise<boolean> {
+    return (await this.db.prepare("INSERT OR IGNORE INTO meta SELECT ?, ? WHERE (SELECT COUNT(*) FROM meta WHERE key LIKE 'asked:%') < ?").bind(`asked:${chat}`, name, most).run()).meta.changes > 0;
+  }
+  /** The name of who asked to join, or null when nobody did or it was answered. */
+  async answerKnock(chat: number): Promise<string | null> {
+    const row = await this.db.prepare("SELECT value FROM meta WHERE key = ? AND value <> ''").bind(`asked:${chat}`).first<{ value: string }>();
+    // An empty name stays, as the sign that it was answered.
+    if (!row || !(await this.db.prepare("UPDATE meta SET value = '' WHERE key = ? AND value <> ''").bind(`asked:${chat}`).run()).meta.changes) return null;
+    return row.value;
   }
   admit = (chat: number, name: string, now: number): Promise<unknown> => this.db.prepare("INSERT OR IGNORE INTO friends (chat, name, since) VALUES (?, ?, ?)").bind(chat, name, new Date(now).toISOString()).run();
   /** Nothing of a friend who was removed stays. */

@@ -1,7 +1,7 @@
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { TelegramError, type Call } from "./api";
-import { exampleEvent } from "./examples";
+import { exampleCard, exampleEvent } from "./examples";
 import { Store } from "./store";
 import type { Event } from "./types";
 import schema from "./schema.sql?raw";
@@ -87,6 +87,7 @@ test("an invite lets in one friend, once, and tells the owner", async () => {
 test("a link ends after a day, and a stranger gets nothing", async () => {
   const code = await link();
   await write(`/start ${code}`, DANA, "Dana", NOW + 25 * 3_600_000);
+  await env.DB.prepare("DELETE FROM meta WHERE key LIKE 'invite:%'").run();
   await write("/start join_00000000000000000000000000000000", STRANGER);
   expect(await store.friends()).toEqual([]);
   calls = [];
@@ -202,4 +203,45 @@ test("there is room for a few friends only", async () => {
   await write("/invite", OWNER);
   expect(texts(OWNER).at(-1)).toContain(String(MOST_FRIENDS));
   expect(texts(OWNER).at(-1)).not.toContain("join_");
+});
+
+test("a friend who only pressed Start is let in by the owner, and sees at once what can be ordered", async () => {
+  files.cards = { ...(files.cards as object), cards: [exampleCard(new Date(NOW))] };
+  await write("/start", STRANGER);
+  expect(texts(STRANGER).at(-1)).toContain("בוט פרטי");
+  await link();
+  calls = [];
+  await write("/start", DANA);
+  await write("/cases", DANA);
+  expect(texts(OWNER)).toHaveLength(1);
+  expect(texts(OWNER)[0]).toContain("Dana &lt;b&gt;");
+  expect(calls.find((c) => c.body.chat_id === OWNER)!.body.reply_markup.inline_keyboard[0].map((b: { callback_data: string }) => b.callback_data)).toEqual([`fr:yes:${DANA}`, `fr:no:${DANA}`]);
+  await tap(`fr:yes:${DANA}`, DANA);
+  await tap(`fr:yes:${STRANGER}`, OWNER);
+  expect(await store.friends()).toEqual([]);
+  calls = [];
+  await tap(`fr:yes:${DANA}`, OWNER);
+  expect((await store.friends()).map((f) => f.chat)).toEqual([DANA]);
+  expect(texts(DANA)).toHaveLength(3);
+  expect(texts(DANA)[0]).toContain("ברוך הבא");
+  expect(texts(DANA)[2]).toContain("אפשר להזמין עכשיו");
+  // The invite is used up, and the round-up does not come twice.
+  calls = [];
+  await clock(1);
+  await write("/start", STRANGER);
+  expect(texts(DANA)).toHaveLength(0);
+  expect(texts(OWNER)).toHaveLength(0);
+});
+
+test("who was refused stays out and cannot ask again", async () => {
+  await link();
+  await write("/start", STRANGER);
+  await tap(`fr:no:${STRANGER}`, OWNER);
+  calls = [];
+  await write("/start", STRANGER);
+  await tap(`fr:yes:${STRANGER}`, OWNER);
+  expect(await store.friends()).toEqual([]);
+  expect(texts(OWNER)).toHaveLength(1);
+  expect(texts(OWNER)[0]).toContain("כבר טופלה");
+  expect(texts(STRANGER).at(-1)).toContain("בוט פרטי");
 });

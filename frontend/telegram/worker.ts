@@ -12,7 +12,7 @@ import { RADAR, extraOffers, radarCommand } from "./radar";
 import { mailMessage, readMail } from "./mail";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, links, renderEvent, type Button, type Message } from "./render";
-import { ALL_COMMANDS, FRIEND_COMMANDS, OWNER_ONLY, briefing, card, categoriesPage, friendsPage, invitePage, mailPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
+import { ALL_COMMANDS, FRIEND_COMMANDS, OWNER_ONLY, briefing, card, categoriesPage, friendsPage, invitePage, mailPage, menu, open, postAnswer, press, prices, proposal, roundup, say, settingsPage, shop, type World } from "./screens";
 import { DEFAULTS, decode, type Settings } from "./settings";
 import { FriendStore, Store, shared, type Friend, type MarkKind, type Memory } from "./store";
 import type { Cards, Event, Health, Outbox } from "./types";
@@ -72,12 +72,42 @@ async function invite(store: Store, settings: Settings, now: number): Promise<Me
   return invitePage(settings, `${BOT}?start=join_${code}`);
 }
 
+const nameOf = ({ from }: NonNullable<Update["message"]>): string => [from?.first_name, from?.last_name].filter(Boolean).join(" ").replace(/[\p{C}\s]+/gu, " ").trim().slice(0, 40) || "Telegram";
+
+const MOST_KNOCKS = 5;
+/** While an invite is open, somebody who came without its link is not lost: the owner is asked, once for each chat. */
+async function knock(to: Omit<Sender, "chat">, owner: Memory, message: NonNullable<Update["message"]>, now: number): Promise<boolean> {
+  const { settings, meta } = owner;
+  if (!meta.entries().some(([key, until]) => key.startsWith("invite:") && Number(until) > now)) return false;
+  const { id } = message.chat;
+  if (meta.has(`asked:${id}`)) return meta.get(`asked:${id}`) !== "";
+  const name = nameOf(message);
+  if (!(await to.store.knock(id, name, MOST_KNOCKS))) return false;
+  const who = new Voice(settings).keep(escape(name)) + (message.from?.username ? ` (@${escape(message.from.username)})` : "");
+  await send({ ...to, chat: Number(meta.get("owner")) }, {
+    text: say(settings, "knock.asks", { name: who }), photo: null,
+    buttons: [[{ text: say(settings, "knock.yes"), callback_data: `fr:yes:${id}`, style: "primary" }, { text: say(settings, "knock.no"), callback_data: `fr:no:${id}` }]],
+  });
+  return true;
+}
+
+/** The first screen shows at once what can be ordered, before any news came. */
+async function welcome(env: Env, to: Omit<Sender, "chat">, { chat, store, memory }: Friend, now: number): Promise<void> {
+  const here: Sender = { ...to, chat, store };
+  await send(here, { text: say(memory.settings, "welcome"), photo: null, buttons: [] });
+  const world = await worldOf(env, store, memory, now, { news: true, health: true });
+  await send(here, menu(world));
+  if (!world.found) return; // the clock brings the round-up later
+  await send(here, roundup(world, now - 24 * 3_600_000));
+  const slot = roundDue(memory.settings, undefined, now);
+  if (slot) await store.put("round", `${slot} ${now}`);
+}
+
 /** Says whether the chat was let in. The link is used up only then. */
 async function join(to: Omit<Sender, "chat">, owner: Memory, message: NonNullable<Update["message"]>, code: string, now: number): Promise<boolean> {
   const { store } = to;
   if ((await store.friends()).length >= MOST_FRIENDS || !(await store.takeInvite(await sha256(code), now))) return false;
-  const { first_name = "", last_name = "" } = message.from ?? {};
-  const name = [first_name, last_name].join(" ").replace(/[\p{C}\s]+/gu, " ").trim().slice(0, 40) || "Telegram";
+  const name = nameOf(message);
   await store.admit(message.chat.id, name, now);
   const { settings, meta } = owner;
   // The friend is in, also when the owner cannot be told.
@@ -134,7 +164,7 @@ interface Entity {
   url?: string;
 }
 interface Update {
-  message?: { message_id: number; reply_to_message?: { message_id: number }; text?: string; caption?: string; entities?: Entity[]; caption_entities?: Entity[]; chat: { id: number; type: string }; from?: { id: number; first_name?: string; last_name?: string } };
+  message?: { message_id: number; reply_to_message?: { message_id: number }; text?: string; caption?: string; entities?: Entity[]; caption_entities?: Entity[]; chat: { id: number; type: string }; from?: { id: number; first_name?: string; last_name?: string; username?: string } };
   callback_query?: { id: string; data?: string; from: { id: number }; message?: { message_id: number; photo?: unknown[]; chat: { id: number; type: string }; reply_markup?: { inline_keyboard: Button[][] } } };
 }
 
@@ -166,17 +196,17 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
     }
     let friend = await store.friend(chat);
     if (!friend && command === "start" && argument.startsWith("join_")) {
-      if (!(await join(to, memory, message, argument.slice(5), now))) return void (await reply(text("invite.bad")));
+      if (!(await join(to, memory, message, argument.slice(5), now))) return void (await reply(text((await knock(to, memory, message, now)) ? "knock.sent" : "invite.bad")));
       friend = await store.friend(chat);
     }
-    if (!friend) return void (command === "start" && (await reply(text("private"))));
+    if (!friend) {
+      const asked = await knock(to, memory, message, now);
+      return void ((asked || command === "start") && (await reply(text(asked ? "knock.sent" : "private"))));
+    }
     if (friend.blocked) await store.unblock(chat);
     // From here on all that is read and written is the friend's own.
     ({ store, memory } = friend);
-    if (command === "start" && argument.startsWith("join_")) {
-      await reply(text("welcome"));
-      return void (await reply((await page(env, store, memory, "menu", 0, now))!));
-    }
+    if (command === "start" && argument.startsWith("join_")) return void (await welcome(env, to, friend, now));
     if (OWNER_ONLY.has(command.toLowerCase())) return void (await reply(text("unknown")));
   }
   if (command === "start" && argument.startsWith("join_")) return void (await reply(text("invite.own")));
@@ -256,6 +286,21 @@ export async function onPress(env: Env, to: Omit<Sender, "chat">, query: NonNull
   if (what === "fr") {
     if (!isOwner) return void (await answer());
     if (id === "new") return void (await Promise.all([answer(), send(here, await invite(store, memory.settings, now))]));
+    if (id === "yes" || id === "no") {
+      const chat = Number(list);
+      const { settings } = memory;
+      const done = async (key: "friends.joined" | "knock.refused" | "knock.over" | "invite.full", name = ""): Promise<unknown> =>
+        Promise.all([answer(), edit(here, message.message_id, { text: say(settings, key, { name: new Voice(settings).keep(escape(name)), n: MOST_FRIENDS }), photo: null, buttons: [] })]);
+      if (id === "yes" && (await store.friends()).length >= MOST_FRIENDS) return void (await done("invite.full"));
+      const name = await store.answerKnock(chat);
+      if (name === null) return void (await done("knock.over"));
+      if (id === "no") return void (await done("knock.refused", name));
+      await store.admit(chat, name, now);
+      await store.useInvite(now);
+      await done("friends.joined", name);
+      const friend = await store.friend(chat);
+      return void (friend && (await welcome(env, to, friend, now)));
+    }
     if (id === "del") await store.dismiss(Number(list));
     const shown = friendsPage(memory.settings, await store.friends(), id === "ask" ? Number(list) : undefined);
     return void (await (id === "del" ? Promise.all([answer(say(memory.settings, "friends.removed")), edit(here, message.message_id, shown)]) : show(shown)));
