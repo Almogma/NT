@@ -45656,5 +45656,113 @@
     ],
     "discovered_at": "2026-12-28T21:05:00Z",
     "verified_at": "2026-12-28T21:05:00Z"
+  },
+  {
+    "id": "lazarus-games",
+    "name": "Lazarus Games",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://lazarus-games.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "sales@lazarusgames.com",
+        "source": {
+          "url": "https://lazarus-games.com/policies/terms-of-service",
+          "checked_at": "2026-12-29T03:04:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+1 717-623-7979",
+        "source": {
+          "url": "https://lazarus-games.com/policies/terms-of-service",
+          "checked_at": "2026-12-29T03:04:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://lgsdrops.com/price/bandai-naruto-nt01-box",
+        "checked_at": "2026-12-29T03:04:00Z",
+        "kind": "third_party_report",
+        "text": "A US price tracker lists its NT-01 booster box. A person has to check the price and whether it can be ordered.",
+        "text_he": "אתר מעקב מחירים אמריקאי מציג אצלה בוקס NT-01. אדם צריך לבדוק את המחיר ואם אפשר להזמין.",
+        "quote": null
+      },
+      {
+        "url": "https://thecardshopfinder.com/pa/harrisburg/lazarus-games/",
+        "checked_at": "2026-12-29T03:04:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.6 from 227 reviews on Google, according to a shop directory.",
+        "text_he": "דירוג 4.6 מ-227 ביקורות בגוגל, לפי מדריך חנויות.",
+        "quote": null
+      },
+      {
+        "url": "https://lazarus-games.com/policies/terms-of-service",
+        "checked_at": "2026-12-29T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms bar automated reading, so only a person may check its pages.",
+        "text_he": "התנאים שלה אוסרים קריאה אוטומטית, ולכן רק אדם רשאי לבדוק את העמודים שלה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Harrisburg",
+    "premises": [
+      {
+        "url": "https://lazarus-games.com/policies/terms-of-service",
+        "checked_at": "2026-12-29T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Harrisburg.",
+        "text_he": "יש לה חנות בהאריסבורג, פנסילבניה.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Harrisburg"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://lazarus-games.com/policies/terms-of-service",
+        "checked_at": "2026-12-29T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "May cancel or change an order, and may refuse orders that look like they come from resellers.",
+        "text_he": "יכולה לבטל או לשנות הזמנה, ולסרב להזמנות שנראות כמו של סוחרים.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-29T03:04:00Z",
+    "verified_at": "2026-12-29T03:04:00Z"
   }
 ]
