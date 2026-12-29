@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The owner of the bot can let friends in: `/invite` makes a link that works once, and `/friends` shows and removes them. Each friend has settings, saved offers and stock alerts of their own
 - The top of the home screen is compact, and the same in both games: the poster, or the next set's picture, is a card on a deck, whole as before, and its colours light the dark banner behind it. What follows shows on the first screen
 - Behind the same password as the orders stands a summary of every reliable store the owner may buy from: what it answered, the next step, whose turn it is and the date ([how](ORDERS.md))
 - What a store adds is followed without anyone asking. Once one product page of a store is read, the monitoring reads its other products too. `python -m ntintel.watch_coverage` names the reliable stores that nobody decided on yet. Six more stores with Naruto are read, and at 13 reliable stores without it the page where it would appear
