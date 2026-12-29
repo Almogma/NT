@@ -8,7 +8,7 @@ import { icon, type Icon } from "../../src/icons";
 import { SITE, hash, links, picture, premium, web } from "../render";
 import { CURRENCIES, DEFAULTS } from "../settings";
 import { ships } from "../shipping";
-import { HOT, OPEN, TRUSTED, best, isBlister, isCase, isNaruto, reliable, trusted } from "../trust";
+import { HOT, OPEN, TRUSTED, best, isBlister, isCase, isNaruto, orderable, reliable, trusted } from "../trust";
 import type { Card, Cards } from "../types";
 import { Voice } from "../words";
 import { hear, inside, mountLinks, tell } from "./telegram";
@@ -23,7 +23,7 @@ const he = language === "he";
 const say = (en: string, hebrew: string): string => (he ? hebrew : en);
 
 const LISTS = {
-  cases: { name: say("Cases", "קייסים"), icon: "box", of: (c: Card) => isNaruto(c) && isCase(c) && OPEN.has(c.purchase.state) },
+  cases: { name: say("Cases", "קייסים"), icon: "box", of: (c: Card) => isNaruto(c) && isCase(c) },
   boxes: { name: say("Boxes", "בוקסים"), icon: "layers", of: (c: Card) => isNaruto(c) && c.product.unit === "booster_box" },
   hot: { name: say("Hot", "חמות"), icon: "flame", of: (c: Card) => isNaruto(c) && HOT.has(c.tier) },
   all: { name: say("All", "הכול"), icon: "grid", of: isNaruto },
@@ -98,7 +98,7 @@ const large = (c: Card): Html => {
 // ---------- The page ----------
 
 function shown(): Card[] {
-  const found = data!.cards.filter((c) => c.active && reliable(c.supplier) && LISTS[list].of(c) && (!edition || c.product.language === edition));
+  const found = data!.cards.filter((c) => orderable(c) && reliable(c.supplier) && LISTS[list].of(c) && (!edition || c.product.language === edition));
   const cheap = (a: Card, b: Card): number => (a.price.ils ?? 1e9) - (b.price.ils ?? 1e9);
   return found.toSorted((a, b) => (sort === "price" ? cheap(a, b) : best(a, b)));
 }
@@ -107,7 +107,7 @@ function draw(): void {
   if (!data) return;
   const found = shown();
   const good = found;
-  const near = list === "hot" && !found.length ? data.cards.filter((c) => c.active && isNaruto(c) && c.tier === "interesting" && reliable(c.supplier)).toSorted(best).slice(0, 3) : [];
+  const near = list === "hot" && !found.length ? data.cards.filter((c) => orderable(c) && isNaruto(c) && c.tier === "interesting" && reliable(c.supplier)).toSorted(best).slice(0, 3) : [];
   const press = (kind: string, value: string, label: string, on: boolean): Html => html`<button type="button" data-${new Html(kind)}="${value}" aria-pressed="${String(on)}">${label}</button>`;
   app.innerHTML = String(html`
     <header>
@@ -126,7 +126,7 @@ function draw(): void {
       </section>
       ${near.length > 0 && html`<section><h2>${icon("target")}${say("The closest ones", "הכי קרובות לזה")}<span>${near.length}</span></h2><ul class="cards">${near.map(large)}</ul></section>`}
     </main>
-    <footer>${say("Only shops with a score of 70 or more. An unofficial app. Shops are read in rounds, not in real time.", "מוצגות רק חנויות עם ציון 70 ומעלה. אפליקציה לא רשמית. החנויות נקראות בסבבים, לא בזמן אמת.")}</footer>
+    <footer>${say("Only what can be ordered now, at shops with a score of 70 or more. An unofficial app. Shops are read in rounds, not in real time.", "מוצג רק מה שאפשר להזמין עכשיו, בחנויות עם ציון 70 ומעלה. אפליקציה לא רשמית. החנויות נקראות בסבבים, לא בזמן אמת.")}</footer>
     <dialog aria-label="${say("Offer", "הצעה")}"></dialog>`);
 }
 

@@ -1,7 +1,7 @@
 /** What the owner asked of the bot. The site packs it into a link, and the bot keeps the only true copy. */
 import { ABOUT_OFFERS, CATEGORY_IDS, MODES, about, isCategory, type Category, type Mode } from "./categories";
 import { ships } from "./shipping";
-import { vouched } from "./trust";
+import { usable, vouched } from "./trust";
 import type { Event } from "./types";
 
 export const LANGUAGES = ["he", "en"] as const;
@@ -125,6 +125,7 @@ export function decide(event: Event, settings: Settings, marks: Marks, now: numb
   if (shop && marks.muted.has(shop) && event.category !== "risk") return no("muted");
   // A shop without a good score is never told of, not even when its product is followed.
   if (!vouched(event) && event.category !== "risk") return no("credibility");
+  if (!usable(event)) return no("stock");
   const wanted = card && (marks.followed.has(card.product.id) || marks.saved.has(card.id));
   if (!wanted) {
     // A price drop of a sealed case is news for whoever asked for sealed cases only.

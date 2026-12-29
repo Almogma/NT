@@ -205,7 +205,7 @@ def test_an_unrated_shop_is_told_of_only_once_it_is_credible(days, data, shop):
 
 
 @pytest.mark.parametrize(
-    ("state", "said"), [("sold_out", "sold out"), ("unknown", "stock not stated")]
+    ("state", "said"), [("in_stock", "in stock"), ("preorder", "open for pre-order")]
 )
 def test_a_shop_that_gets_its_score_after_it_was_added_is_told_once(days, state, said):
     days.check()
@@ -229,19 +229,42 @@ def test_a_shop_that_gets_its_score_after_it_was_added_is_told_once(days, state,
     assert [a.title.en for a in told.also] == [f"Box is back: {said}"]
     assert said_of(offer, [new, told]) == []
     assert said_of(offer, []) == []
-    for silent in ({"route": "none"}, {"credibility": 69}, {"unit": None}):
+    closed = ({"state": "sold_out"}, {"state": "unknown"}, {"state": "announced"})
+    for silent in ({"route": "none"}, {"credibility": 69}, {"unit": None}, *closed):
         assert said_of(offer.model_copy(update=silent), [new]) == []
 
 
-def test_a_new_listing_is_told_even_when_its_stock_is_not_stated(days):
+@pytest.mark.parametrize("state", ["in_stock", "preorder", "sold_out", "announced", "unknown"])
+def test_only_what_can_be_ordered_is_told(days, state):
+    """The owner asked for this on 29 December, after sold out offers came as new ones."""
     days.check()
     shown = next(o for o in days.files.opportunities.items if o.unit == "booster_box")
-    good = {"credibility": 89, "gates": [], "state": "unknown", "route": "direct"}
+    good = {"credibility": 89, "gates": [], "state": state, "route": "direct"}
     offer = shown.model_copy(update=good)
     about = {"supplier": offer.supplier, "product": offer.product, "unit": offer.unit}
-    for kind, told in (("new_listing", True), ("price_down", False)):
+    for kind in ("new_listing", "price_down", "good_price", "deadline"):
         [made] = make([item(kind=kind, **about)], ranked=[offer])
-        assert ("push" in made.tags) is told
+        assert ("push" in made.tags) is (state in ("in_stock", "preorder"))
+
+
+@pytest.mark.parametrize("before", ["sold_out", "announced", "unknown"])
+def test_a_deck_that_was_first_seen_closed_is_told_when_it_opens(days, data, before):
+    deck = next(o for o in data.offers if o.unit == "starter_deck" and o.supplier)
+    good = {deck.supplier: Rating(89, "excellent", identity=1.0, researched=True)}
+
+    def become(state):
+        about = (deck.supplier, deck.product, deck.unit)
+        offers = [
+            o.model_copy(update={"state": state}) if (o.supplier, o.product, o.unit) == about else o
+            for o in data.offers
+        ]
+        days.data = data.model_copy(update={"offers": offers, "watch": []})
+        days.check(hours=1, ratings=good)
+        return [e for e in pushes(days, deck.supplier) if e.card and e.key.endswith(about[2])]
+
+    told = {e.id for e in become(before)}
+    new = [e for e in become("preorder") if e.id not in told]
+    assert deck.product in {e.card["product"]["id"] for e in new}
 
 
 def test_a_first_page_at_a_credible_shop_is_told_even_without_its_package():
