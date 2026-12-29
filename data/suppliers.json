@@ -46141,7 +46141,7 @@
     "website": "https://bangerpack.com/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -46211,22 +46211,14 @@
     "sells_cases": null,
     "links": [],
     "shipping": {
-      "status": "inquiry",
+      "status": "no",
       "evidence": [
         {
-          "url": "https://bangerpack.com/returns",
-          "checked_at": "2026-12-29T06:46:00Z",
-          "kind": "retailer_page",
-          "text": "Says it ships from Sweden across Europe, without a list of countries. Israel is not mentioned.",
-          "text_he": "כותבת שהיא שולחת משוודיה ברחבי אירופה, בלי רשימת מדינות. ישראל לא מוזכרת.",
-          "quote": null
-        },
-        {
           "url": "https://bangerpack.se/sidor/vanliga-fragor",
-          "checked_at": "2026-12-29T06:55:05Z",
+          "checked_at": "2026-12-29T06:55:00Z",
           "kind": "retailer_page",
-          "text": "Its questions page says it delivers only to certain EU countries, Germany among them, and not outside the EU.",
-          "text_he": "בעמוד השאלות כתוב שהיא שולחת רק לחלק ממדינות האיחוד האירופי, ובהן גרמניה, ולא מחוץ לאיחוד.",
+          "text": "Delivers only to certain EU countries, Germany among them, and not outside the EU, so not to Israel or the US.",
+          "text_he": "שולחת רק לחלק ממדינות האיחוד האירופי, ובהן גרמניה, ולא מחוץ לאיחוד, ולכן לא לישראל ולא לארה\"ב.",
           "quote": null
         }
       ],
@@ -46236,7 +46228,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://bangerpack.se/sidor/vanliga-fragor",
+            "checked_at": "2026-12-29T06:55:00Z",
+            "kind": "retailer_page",
+            "text": "Does not deliver outside the EU.",
+            "text_he": "לא שולחת מחוץ לאיחוד האירופי.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -46428,5 +46433,280 @@
     ],
     "discovered_at": "2026-12-29T06:46:00Z",
     "verified_at": "2026-12-29T06:46:00Z"
+  },
+  {
+    "id": "varma-cards-my",
+    "name": "Varma Cards",
+    "country": "MY",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.varmacards.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+60 11-3718 3088",
+        "source": {
+          "url": "https://www.google.com/maps/search/Varma+Cards+Malaysia",
+          "checked_at": "2026-12-29T09:07:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.varmacards.com/collections/naruto-card-game",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for Bandai's English NT-01 box at RM 550 and three starter decks at RM 80 each.",
+        "text_he": "לוקחת הזמנות מוקדמות לבוקס NT-01 באנגלית של Bandai ב-550 רינגיט, ולשלוש חפיסות התחלה ב-80 רינגיט כל אחת.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/Varma+Cards+Malaysia",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.6 from only 9 reviews on Google.",
+        "text_he": "דירוג 4.6 מ-9 ביקורות בלבד בגוגל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.varmacards.com/legal/terms-of-service",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms of service link leads to a page that does not exist, and the site names no company.",
+        "text_he": "הקישור לתנאי השימוש שלה מוביל לעמוד שלא קיים, והאתר לא מציין שם של חברה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Johor Bahru",
+    "premises": [
+      {
+        "url": "https://www.google.com/maps/search/Varma+Cards+Malaysia",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Johor Bahru.",
+        "text_he": "יש לה חנות בג'והור באהרו.",
+        "quote": null,
+        "use": "store",
+        "country": "MY",
+        "city": "Johor Bahru"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "dragon_ball"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+          "checked_at": "2026-12-29T09:07:00Z",
+          "kind": "retailer_page",
+          "text": "Names no delivery countries. Prices can be shown in Malaysian or Singapore money.",
+          "text_he": "לא מציינת מדינות למשלוח. אפשר לראות מחירים בכסף של מלזיה או של סינגפור.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+          "checked_at": "2026-12-29T09:07:00Z",
+          "kind": "retailer_page",
+          "text": "Takes bank transfer.",
+          "text_he": "מקבלת העברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full when ordering, and cannot be cancelled or refunded.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בעת ההזמנה, ואי אפשר לבטל אותה או לקבל החזר.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2026-12-29T09:07:00Z",
+    "verified_at": "2026-12-29T09:07:00Z"
+  },
+  {
+    "id": "chao-hub-au",
+    "name": "Chao Hub",
+    "country": "AU",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://chaohubrosebery.com.au/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "chaohubptyltd@gmail.com",
+        "source": {
+          "url": "https://chaohubrosebery.com.au/",
+          "checked_at": "2026-12-29T09:07:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+61 493 105 439",
+        "source": {
+          "url": "https://chaohubrosebery.com.au/",
+          "checked_at": "2026-12-29T09:07:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://chaohubrosebery.com.au/product/naruto-card-game-starter-deck-display-naruto-uzumaki-st-01-preorder/",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for a display of six Naruto ST-01 starter decks at AUD 500, until 6 January 2027. No booster box was found.",
+        "text_he": "לוקחת הזמנות מוקדמות לדיספליי של שש חפיסות התחלה ST-01 של נארוטו ב-500 דולר אוסטרלי, עד 6 בינואר 2027. לא נמצא בוקס.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/Chao+Hub+Rosebery",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 3.8 from only 6 reviews on Google.",
+        "text_he": "דירוג 3.8 מ-6 ביקורות בלבד בגוגל.",
+        "quote": null
+      },
+      {
+        "url": "https://chaohubrosebery.com.au/terms-of-service",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Chao Hub Pty Ltd, ABN 91 685 030 513.",
+        "text_he": "מציינת את החברה Chao Hub Pty Ltd, מספר ABN 91 685 030 513.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Rosebery",
+    "premises": [
+      {
+        "url": "https://chaohubrosebery.com.au/terms-of-service",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Rosebery.",
+        "text_he": "יש לה חנות ברוזברי.",
+        "quote": null,
+        "use": "store",
+        "country": "AU",
+        "city": "Rosebery"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "gundam"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://chaohubrosebery.com.au/terms-of-service",
+          "checked_at": "2026-12-29T09:07:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers only inside Australia, so not to Israel or the US.",
+          "text_he": "שולחת רק בתוך אוסטרליה, ולכן לא לישראל ולא לארה\"ב.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://chaohubrosebery.com.au/terms-of-service",
+            "checked_at": "2026-12-29T09:07:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers only inside Australia.",
+            "text_he": "שולחת רק בתוך אוסטרליה.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://chaohubrosebery.com.au/terms-of-service",
+          "checked_at": "2026-12-29T09:07:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa and Mastercard.",
+          "text_he": "מקבלת Visa ו-Mastercard.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://chaohubrosebery.com.au/terms-of-service",
+          "checked_at": "2026-12-29T09:07:00Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal.",
+          "text_he": "מקבלת PayPal.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://chaohubrosebery.com.au/terms-of-service",
+        "checked_at": "2026-12-29T09:07:00Z",
+        "kind": "retailer_page",
+        "text": "If an item becomes unavailable after the order, the full amount is refunded.",
+        "text_he": "אם מוצר כבר לא זמין אחרי ההזמנה, מוחזר כל הסכום.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-29T09:07:00Z",
+    "verified_at": "2026-12-29T09:07:00Z"
   }
 ]

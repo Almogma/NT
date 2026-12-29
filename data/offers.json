@@ -3392,5 +3392,85 @@
     "url": "https://bangerpack.com/trading-card-games/naruto-card-game/naruto-card-game-gaara-starter-deck",
     "checked_at": "2026-12-29T06:46:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "varma-cards-my",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 550,
+      "currency": "MYR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Paid in full when ordering, with no cancelling and no refund.",
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+    "checked_at": "2026-12-29T09:07:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "varma-cards-my",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 80,
+      "currency": "MYR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Paid in full when ordering, with no cancelling and no refund.",
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-st-01-english-starter-deck-pre-order-",
+    "checked_at": "2026-12-29T09:07:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "varma-cards-my",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 80,
+      "currency": "MYR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Paid in full when ordering, with no cancelling and no refund.",
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-sasuke-uchiha-st-02-english-starter-deck-pre-order-",
+    "checked_at": "2026-12-29T09:07:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "varma-cards-my",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 80,
+      "currency": "MYR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Paid in full when ordering, with no cancelling and no refund.",
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-gaara-st-03-english-starter-deck-pre-order-",
+    "checked_at": "2026-12-29T09:07:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "chao-hub-au",
+    "product": "st-01-en",
+    "unit": "starter_display",
+    "price": {
+      "amount": 500,
+      "currency": "AUD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "A display of six decks. Orders close on 6 January 2027. Delivery only inside Australia.",
+    "url": "https://chaohubrosebery.com.au/product/naruto-card-game-starter-deck-display-naruto-uzumaki-st-01-preorder/",
+    "checked_at": "2026-12-29T09:07:00Z",
+    "status": "unverified"
   }
 ]
