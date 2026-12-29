@@ -888,7 +888,9 @@ class Review:
             # The radar tells of every game's boxes and cases. A shop on Shopify would pay for them
             # with the turns of what is told anyway, so only shops with a server of their own.
             sealed = item.unit in BOXES and not _shares_a_limit(watch)
-            if (item.unit in outbox.TOLD or sealed) and outbox.trusted(item) and reaches:
+            # A new shop's page only gives a price until its answer was compared with the page.
+            tested = watch.status_reliable or not _shares_a_limit(watch)
+            if (item.unit in outbox.TOLD or sealed) and outbox.trusted(item) and reaches and tested:
                 awaited = item.state == "sold_out" and (item.credibility or 0) >= AWAITED
                 single = item.unit not in outbox.WANTED
                 quick[watch.id] = (

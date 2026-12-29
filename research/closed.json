@@ -1,165 +1,706 @@
 [
-  {"host": "ebay.com", "reason": "Its user agreement bars robots and AI agents without permission."},
-  {"host": "ebay.co.uk", "reason": "Its user agreement bars robots and AI agents without permission."},
-  {"host": "ebay.de", "reason": "Its user agreement bars robots and AI agents without permission."},
-  {"host": "ebay.fr", "reason": "Its user agreement bars robots and AI agents without permission."},
-  {"host": "ebay.it", "reason": "Its user agreement bars robots and AI agents without permission."},
-  {"host": "ebay.es", "reason": "Its user agreement bars robots and AI agents without permission."},
-  {"host": "ebay.ca", "reason": "Its user agreement bars robots and AI agents without permission."},
-  {"host": "ebay.com.au", "reason": "Its user agreement bars robots and AI agents without permission."},
-  {"host": "tcgisland.com", "reason": "Its terms bar automated tools."},
-  {"host": "mythicvault.com", "reason": "The site refuses automated reading of every page."},
-  {"host": "mythicvault.co.uk", "reason": "Its terms bar crawling."},
-  {"host": "arcanecafe.com", "reason": "Its terms bar robots and any automated system."},
-  {"host": "skyfoxgames.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "teostore.it", "reason": "Its terms bar crawling and scraping."},
-  {"host": "401games.ca", "reason": "Its terms bar crawling and scraping."},
-  {"host": "player1.co.il", "reason": "Its terms bar collecting information with automated tools."},
-  {"host": "trinityhobby.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "newrealmgames.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "dragoneyegaming.net", "reason": "Its terms bar crawling and scraping."},
-  {"host": "up-next.com.hk", "reason": "Its terms bar crawling and scraping."},
-  {"host": "japan-figure.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "jumpichiban.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "game-academia.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "tcghobby.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "tcg-corner.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "japanesetcgsupply.co.uk", "reason": "Its terms bar crawling and scraping."},
-  {"host": "pixel-hub.co.uk", "reason": "Its terms bar crawling and scraping."},
-  {"host": "hypevault.co", "reason": "Its terms bar crawling and scraping."},
-  {"host": "ccorea.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "krystalkollectz.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "pokioh.shop", "reason": "Its terms bar crawling and scraping."},
-  {"host": "manyrealms.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "hopeclubshop.ca", "reason": "Its terms bar crawling and scraping."},
-  {"host": "bluemistcollectibles.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "ozziecollectables.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "retrogamingofdenver.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "ktcg.kr", "reason": "Its terms bar robots and any automatic device."},
-  {"host": "thesixtcgsmarkham.ca", "reason": "Its terms bar automated systems and scraping tools."},
-  {"host": "ronintcg.it", "reason": "Its terms bar automated extraction of data."},
-  {"host": "thecardvault.co.uk", "reason": "Its robots.txt refuses automated reading."},
-  {"host": "dacardworld.com", "reason": "Its terms bar robots, spiders and scrapers without written permission."},
-  {"host": "acardtcg.com", "reason": "Its terms bar web spiders and scraping."},
-  {"host": "mypops.ca", "reason": "Its terms bar crawling and scraping."},
-  {"host": "escollectible.com", "reason": "Its terms bar spiders, crawling and scraping."},
-  {"host": "boardgamebliss.com", "reason": "Its terms bar scraping and automated collection of product data."},
-  {"host": "destocktcg.fr", "reason": "Its terms bar bots, automated tools and monitoring of prices or stock."},
-  {"host": "anime-market.co.il", "reason": "Its terms bar robots, spiders and crawlers."},
-  {"host": "pokezone.co.il", "reason": "Its terms bar automated systems, robots and scraping, except for search engines."},
-  {"host": "queenscards.com", "reason": "Its terms bar collecting data with software."},
-  {"host": "coolam.co.il", "reason": "Leads to queenscards.com, whose terms bar collecting data with software."},
-  {"host": "pokecards.co.il", "reason": "Its terms bar scraping and automatic collection of content and prices."},
-  {"host": "animanga-israel.com", "reason": "Its terms bar collecting data with software."},
-  {"host": "gamenerdz.com", "reason": "Its terms bar robots and any collection of listings or prices."},
-  {"host": "cartamagica.com", "reason": "Its robots.txt refuses our reader."},
-  {"host": "nakamastcg.com", "reason": "Its robots.txt refuses our reader."},
-  {"host": "themanalounge.com", "reason": "Its robots.txt refuses our reader."},
-  {"host": "firestormcards.co.uk", "reason": "Its robots.txt refuses our reader."},
-  {"host": "gamestimeaversa.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "isengard.com.cy", "reason": "Its terms bar robots or scraping."},
-  {"host": "spellboundgames.co.uk", "reason": "Its terms bar robots or scraping."},
-  {"host": "nerdragegaming.com", "reason": "Its robots.txt refuses our reader."},
-  {"host": "t.me", "reason": "Telegram's content terms bar scraping, indexing and collecting what is on it."},
-  {"host": "facebook.com", "reason": "Its robots.txt bars automated reading without written permission."},
-  {"host": "instagram.com", "reason": "Its robots.txt bars automated reading without written permission."},
-  {"host": "opshop.it", "reason": "Its terms bar scraping that burdens the service or breaks the law, and publishing its content. Treated as closed to be safe."},
-  {"host": "heavyarm-asia.com", "reason": "Its terms bar data mining and extraction."},
-  {"host": "cartellgames.com.au", "reason": "Its terms bar robots and AI tools."},
-  {"host": "thekavecollectibles.com", "reason": "Its terms bar automated reading."},
-  {"host": "collectorsemporium.com", "reason": "Its terms bar automated reading. The owner also left this shop out: research/excluded.json."},
-  {"host": "popcollectibles.ca", "reason": "Its terms bar automated reading."},
-  {"host": "x-playground.com", "reason": "Its terms bar automated reading."},
-  {"host": "pushas.com", "reason": "Its terms bar automated reading."},
-  {"host": "tcglegit.com", "reason": "Its terms bar automated reading."},
-  {"host": "metagames.toys", "reason": "Its terms bar automated reading."},
-  {"host": "midwestpoke.com", "reason": "Its terms bar automated reading."},
-  {"host": "grailborne.com.au", "reason": "Its terms bar automated reading."},
-  {"host": "88cardhouse.com", "reason": "Its terms bar automated reading."},
-  {"host": "collectorstore.com", "reason": "Its terms bar automated reading."},
-  {"host": "ptccollectibles.com", "reason": "Its terms bar automated reading."},
-  {"host": "itstimecards.com", "reason": "Its terms bar automated reading."},
-  {"host": "cardshq.com", "reason": "Its terms bar automated reading."},
-  {"host": "frankscardshopnj.com", "reason": "Its terms bar automated reading."},
-  {"host": "dxgamesllc.com", "reason": "Its terms bar automated reading."},
-  {"host": "tcgultra.com", "reason": "Its terms bar automated reading without permission."},
-  {"host": "tefudagames.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "cardboardcollectible.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "stompinggroundstcg.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "gtgames.ca", "reason": "Its terms bar robots or scraping."},
-  {"host": "masterofgames.es", "reason": "Its terms make a user answer for damage from robots and crawlers. Treated as closed to be safe."},
-  {"host": "ninpostore.com", "reason": "Its terms bar automated reading."},
-  {"host": "carddynasty.ca", "reason": "Its terms bar automated reading."},
-  {"host": "titantoyz.com", "reason": "Its terms bar automated reading."},
-  {"host": "nexus-entertainment.com", "reason": "Its terms bar automated reading."},
-  {"host": "jandjgamingfactory.com", "reason": "Its terms bar automated reading."},
-  {"host": "uturitrading.com", "reason": "Its terms bar automated reading."},
-  {"host": "herotcg.eu", "reason": "Its terms bar automated reading."},
-  {"host": "collectorscache.com", "reason": "Its robots.txt or its protection keeps programs out."},
-  {"host": "wargenwargames.com", "reason": "Its robots.txt or its protection keeps programs out."},
-  {"host": "blowoutcards.com", "reason": "Its robots.txt or its protection keeps programs out."},
-  {"host": "bigbadtoystore.com", "reason": "Its terms bar automated reading."},
-  {"host": "itsukijapan.com", "reason": "Its terms bar automated reading."},
-  {"host": "sakurascardshop.com", "reason": "Its terms bar automated reading."},
-  {"host": "japantradingcardstore.com", "reason": "Its terms bar automated reading."},
-  {"host": "doublesleeved.co.uk", "reason": "Its terms bar automated reading."},
-  {"host": "goblingaming.co.uk", "reason": "Its robots.txt keeps programs out of its policy pages, so its terms can't be read. Treated as closed to be safe."},
-  {"host": "tcgplayer.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "evlutcg.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "gchobby.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "tradeshop.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "doubleinfinitygaming.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "hobby-addicts.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "meccha-japan.com", "reason": "Its robots.txt refused the page reader."},
-  {"host": "cardboardhousetcg.com", "reason": "Its robots.txt refused the page reader."},
-  {"host": "actionfiguresjapan.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "p-bandai.com", "reason": "The terms of its European site bar robots and automated devices, and those of its American, Singaporean and Australian sites could not be read on 2026-12-25."},
-  {"host": "risingsunfpv.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "plugstarsath.com", "reason": "Its terms bar crawling."},
-  {"host": "fujicardshop.com", "reason": "Its terms bar scraping."},
-  {"host": "toysonejapan.com", "reason": "Its terms bar scraping."},
-  {"host": "cardtrader.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "crystallotus.eu", "reason": "Its terms bar crawling and scraping."},
-  {"host": "altairtcg.com", "reason": "Its terms bar robots and AI agents."},
-  {"host": "carousell.sg", "reason": "Its terms bar robots or scraping."},
-  {"host": "kryptonitekollectibles.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "zcgamestcg.com", "reason": "Its terms bar robots or scraping."},
-  {"host": "dreamwizards.com", "reason": "Its robots.txt refuses programs."},
-  {"host": "tcgcollectors.com.au", "reason": "Its robots.txt refuses programs."},
-  {"host": "manacore.ca", "reason": "Its terms bar robots, scraping and AI tools."},
-  {"host": "playhoboken.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "wargamesusa.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "vortexgame.store", "reason": "Its terms bar crawling and scraping."},
-  {"host": "rappcollect.com", "reason": "Its terms bar spidering, crawling and scraping."},
-  {"host": "topcutcomics.com", "reason": "Its terms bar spidering, crawling and scraping."},
-  {"host": "toysplanets.be", "reason": "Its robots.txt bars ClaudeBot by name."},
-  {"host": "exburst.dev", "reason": "Its robots.txt bars ClaudeBot by name."},
-  {"host": "doescards.ca", "reason": "Its terms bar robots, scraping and data gathering tools."},
-  {"host": "magonerd.com", "reason": "Its terms bar collecting its catalogue, prices or stock with automated programs."},
-  {"host": "cardscentral.com", "reason": "Its terms bar automated scripts, bots and scrapers."},
-  {"host": "railwaycityhobbies.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "hfxgames.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "alphaomegahobby.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "shopverse.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "waylandgames.co.uk", "reason": "Its terms bar data mining, scraping and any automated tool."},
-  {"host": "bruteforcemtg.com", "reason": "Its robots.txt refuses the reader of the research."},
-  {"host": "fusiongamingonline.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "kollectkorner.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "gamekastle.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "deckoutgaming.ca", "reason": "Its terms bar crawling and scraping."},
-  {"host": "tcgsealedalerts.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "redriotgames.ca", "reason": "Its terms bar crawling and scraping."},
-  {"host": "xraygamestcg.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "pvpshoppe.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "blackflamecollectibles.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "gxgamers.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "pegasuscollectables.gr", "reason": "Its robots.txt refuses AI programs, ClaudeBot among them."},
-  {"host": "pokeninjapan.store", "reason": "Its terms bar crawling and scraping."},
-  {"host": "lazarus-games.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "thekartoues.co", "reason": "Its terms bar crawling and scraping."},
-  {"host": "lafortalezadelahermandad.com", "reason": "Its robots.txt refuses AI programs, ClaudeBot among them."},
-  {"host": "chillnbattle.com", "reason": "Its terms bar automated copying."},
-  {"host": "yuranka.com", "reason": "Its terms bar crawling and scraping."},
-  {"host": "beyondverse.it", "reason": "Its full terms are on a site that refuses programs, so they could not be read. Treated as closed to be safe."},
-  {"host": "sagaconcepts.com", "reason": "Its terms bar automated access, robots and scrapers."}
+  {
+    "host": "ebay.com",
+    "reason": "Its user agreement bars robots and AI agents without permission."
+  },
+  {
+    "host": "ebay.co.uk",
+    "reason": "Its user agreement bars robots and AI agents without permission."
+  },
+  {
+    "host": "ebay.de",
+    "reason": "Its user agreement bars robots and AI agents without permission."
+  },
+  {
+    "host": "ebay.fr",
+    "reason": "Its user agreement bars robots and AI agents without permission."
+  },
+  {
+    "host": "ebay.it",
+    "reason": "Its user agreement bars robots and AI agents without permission."
+  },
+  {
+    "host": "ebay.es",
+    "reason": "Its user agreement bars robots and AI agents without permission."
+  },
+  {
+    "host": "ebay.ca",
+    "reason": "Its user agreement bars robots and AI agents without permission."
+  },
+  {
+    "host": "ebay.com.au",
+    "reason": "Its user agreement bars robots and AI agents without permission."
+  },
+  {
+    "host": "tcgisland.com",
+    "reason": "Its terms bar automated tools."
+  },
+  {
+    "host": "mythicvault.com",
+    "reason": "The site refuses automated reading of every page."
+  },
+  {
+    "host": "mythicvault.co.uk",
+    "reason": "Its terms bar crawling."
+  },
+  {
+    "host": "arcanecafe.com",
+    "reason": "Its terms bar robots and any automated system."
+  },
+  {
+    "host": "skyfoxgames.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "teostore.it",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "401games.ca",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "player1.co.il",
+    "reason": "Its terms bar collecting information with automated tools."
+  },
+  {
+    "host": "trinityhobby.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "newrealmgames.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "dragoneyegaming.net",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "up-next.com.hk",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "japan-figure.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "jumpichiban.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "game-academia.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "tcghobby.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "tcg-corner.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "japanesetcgsupply.co.uk",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "pixel-hub.co.uk",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "hypevault.co",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "ccorea.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "krystalkollectz.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "pokioh.shop",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "manyrealms.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "hopeclubshop.ca",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "bluemistcollectibles.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "ozziecollectables.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "retrogamingofdenver.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "ktcg.kr",
+    "reason": "Its terms bar robots and any automatic device."
+  },
+  {
+    "host": "thesixtcgsmarkham.ca",
+    "reason": "Its terms bar automated systems and scraping tools."
+  },
+  {
+    "host": "ronintcg.it",
+    "reason": "Its terms bar automated extraction of data."
+  },
+  {
+    "host": "thecardvault.co.uk",
+    "reason": "Its robots.txt refuses automated reading."
+  },
+  {
+    "host": "dacardworld.com",
+    "reason": "Its terms bar robots, spiders and scrapers without written permission."
+  },
+  {
+    "host": "acardtcg.com",
+    "reason": "Its terms bar web spiders and scraping."
+  },
+  {
+    "host": "mypops.ca",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "escollectible.com",
+    "reason": "Its terms bar spiders, crawling and scraping."
+  },
+  {
+    "host": "boardgamebliss.com",
+    "reason": "Its terms bar scraping and automated collection of product data."
+  },
+  {
+    "host": "destocktcg.fr",
+    "reason": "Its terms bar bots, automated tools and monitoring of prices or stock."
+  },
+  {
+    "host": "anime-market.co.il",
+    "reason": "Its terms bar robots, spiders and crawlers."
+  },
+  {
+    "host": "pokezone.co.il",
+    "reason": "Its terms bar automated systems, robots and scraping, except for search engines."
+  },
+  {
+    "host": "queenscards.com",
+    "reason": "Its terms bar collecting data with software."
+  },
+  {
+    "host": "coolam.co.il",
+    "reason": "Leads to queenscards.com, whose terms bar collecting data with software."
+  },
+  {
+    "host": "pokecards.co.il",
+    "reason": "Its terms bar scraping and automatic collection of content and prices."
+  },
+  {
+    "host": "animanga-israel.com",
+    "reason": "Its terms bar collecting data with software."
+  },
+  {
+    "host": "gamenerdz.com",
+    "reason": "Its terms bar robots and any collection of listings or prices."
+  },
+  {
+    "host": "cartamagica.com",
+    "reason": "Its robots.txt refuses our reader."
+  },
+  {
+    "host": "nakamastcg.com",
+    "reason": "Its robots.txt refuses our reader."
+  },
+  {
+    "host": "themanalounge.com",
+    "reason": "Its robots.txt refuses our reader."
+  },
+  {
+    "host": "firestormcards.co.uk",
+    "reason": "Its robots.txt refuses our reader."
+  },
+  {
+    "host": "gamestimeaversa.com",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "isengard.com.cy",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "spellboundgames.co.uk",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "nerdragegaming.com",
+    "reason": "Its robots.txt refuses our reader."
+  },
+  {
+    "host": "t.me",
+    "reason": "Telegram's content terms bar scraping, indexing and collecting what is on it."
+  },
+  {
+    "host": "facebook.com",
+    "reason": "Its robots.txt bars automated reading without written permission."
+  },
+  {
+    "host": "instagram.com",
+    "reason": "Its robots.txt bars automated reading without written permission."
+  },
+  {
+    "host": "opshop.it",
+    "reason": "Its terms bar scraping that burdens the service or breaks the law, and publishing its content. Treated as closed to be safe."
+  },
+  {
+    "host": "heavyarm-asia.com",
+    "reason": "Its terms bar data mining and extraction."
+  },
+  {
+    "host": "cartellgames.com.au",
+    "reason": "Its terms bar robots and AI tools."
+  },
+  {
+    "host": "thekavecollectibles.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "collectorsemporium.com",
+    "reason": "Its terms bar automated reading. The owner also left this shop out: research/excluded.json."
+  },
+  {
+    "host": "popcollectibles.ca",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "x-playground.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "pushas.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "tcglegit.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "metagames.toys",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "midwestpoke.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "grailborne.com.au",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "88cardhouse.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "collectorstore.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "ptccollectibles.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "itstimecards.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "cardshq.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "frankscardshopnj.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "dxgamesllc.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "tcgultra.com",
+    "reason": "Its terms bar automated reading without permission."
+  },
+  {
+    "host": "tefudagames.com",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "cardboardcollectible.com",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "stompinggroundstcg.com",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "gtgames.ca",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "masterofgames.es",
+    "reason": "Its terms make a user answer for damage from robots and crawlers. Treated as closed to be safe."
+  },
+  {
+    "host": "ninpostore.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "carddynasty.ca",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "titantoyz.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "nexus-entertainment.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "jandjgamingfactory.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "uturitrading.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "herotcg.eu",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "collectorscache.com",
+    "reason": "Its robots.txt or its protection keeps programs out."
+  },
+  {
+    "host": "wargenwargames.com",
+    "reason": "Its robots.txt or its protection keeps programs out."
+  },
+  {
+    "host": "blowoutcards.com",
+    "reason": "Its robots.txt or its protection keeps programs out."
+  },
+  {
+    "host": "bigbadtoystore.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "itsukijapan.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "sakurascardshop.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "japantradingcardstore.com",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "doublesleeved.co.uk",
+    "reason": "Its terms bar automated reading."
+  },
+  {
+    "host": "goblingaming.co.uk",
+    "reason": "Its robots.txt keeps programs out of its policy pages, so its terms can't be read. Treated as closed to be safe."
+  },
+  {
+    "host": "tcgplayer.com",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "evlutcg.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "gchobby.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "tradeshop.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "doubleinfinitygaming.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "hobby-addicts.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "meccha-japan.com",
+    "reason": "Its robots.txt refused the page reader."
+  },
+  {
+    "host": "cardboardhousetcg.com",
+    "reason": "Its robots.txt refused the page reader."
+  },
+  {
+    "host": "actionfiguresjapan.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "p-bandai.com",
+    "reason": "The terms of its European site bar robots and automated devices, and those of its American, Singaporean and Australian sites could not be read on 2026-12-25."
+  },
+  {
+    "host": "risingsunfpv.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "plugstarsath.com",
+    "reason": "Its terms bar crawling."
+  },
+  {
+    "host": "fujicardshop.com",
+    "reason": "Its terms bar scraping."
+  },
+  {
+    "host": "toysonejapan.com",
+    "reason": "Its terms bar scraping."
+  },
+  {
+    "host": "cardtrader.com",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "crystallotus.eu",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "altairtcg.com",
+    "reason": "Its terms bar robots and AI agents."
+  },
+  {
+    "host": "carousell.sg",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "kryptonitekollectibles.com",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "zcgamestcg.com",
+    "reason": "Its terms bar robots or scraping."
+  },
+  {
+    "host": "dreamwizards.com",
+    "reason": "Its robots.txt refuses programs."
+  },
+  {
+    "host": "tcgcollectors.com.au",
+    "reason": "Its robots.txt refuses programs."
+  },
+  {
+    "host": "manacore.ca",
+    "reason": "Its terms bar robots, scraping and AI tools."
+  },
+  {
+    "host": "playhoboken.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "wargamesusa.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "vortexgame.store",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "rappcollect.com",
+    "reason": "Its terms bar spidering, crawling and scraping."
+  },
+  {
+    "host": "topcutcomics.com",
+    "reason": "Its terms bar spidering, crawling and scraping."
+  },
+  {
+    "host": "toysplanets.be",
+    "reason": "Its robots.txt bars ClaudeBot by name."
+  },
+  {
+    "host": "exburst.dev",
+    "reason": "Its robots.txt bars ClaudeBot by name."
+  },
+  {
+    "host": "doescards.ca",
+    "reason": "Its terms bar robots, scraping and data gathering tools."
+  },
+  {
+    "host": "magonerd.com",
+    "reason": "Its terms bar collecting its catalogue, prices or stock with automated programs."
+  },
+  {
+    "host": "cardscentral.com",
+    "reason": "Its terms bar automated scripts, bots and scrapers."
+  },
+  {
+    "host": "railwaycityhobbies.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "hfxgames.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "alphaomegahobby.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "shopverse.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "waylandgames.co.uk",
+    "reason": "Its terms bar data mining, scraping and any automated tool."
+  },
+  {
+    "host": "bruteforcemtg.com",
+    "reason": "Its robots.txt refuses the reader of the research."
+  },
+  {
+    "host": "fusiongamingonline.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "kollectkorner.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "gamekastle.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "deckoutgaming.ca",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "tcgsealedalerts.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "redriotgames.ca",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "xraygamestcg.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "pvpshoppe.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "blackflamecollectibles.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "gxgamers.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "pegasuscollectables.gr",
+    "reason": "Its robots.txt refuses AI programs, ClaudeBot among them."
+  },
+  {
+    "host": "pokeninjapan.store",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "lazarus-games.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "thekartoues.co",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "lafortalezadelahermandad.com",
+    "reason": "Its robots.txt refuses AI programs, ClaudeBot among them."
+  },
+  {
+    "host": "chillnbattle.com",
+    "reason": "Its terms bar automated copying."
+  },
+  {
+    "host": "yuranka.com",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "beyondverse.it",
+    "reason": "Its full terms are on a site that refuses programs, so they could not be read. Treated as closed to be safe."
+  },
+  {
+    "host": "sagaconcepts.com",
+    "reason": "Its terms bar automated access, robots and scrapers."
+  },
+  {
+    "host": "gametradersinglefarm.com.au",
+    "reason": "Its terms bar crawling."
+  },
+  {
+    "host": "otakumart.co.nz",
+    "reason": "Its terms bar scraping."
+  },
+  {
+    "host": "tokyotoys.com",
+    "reason": "Its terms bar scraping."
+  },
+  {
+    "host": "kitadex.com",
+    "reason": "Its terms bar bots."
+  },
+  {
+    "host": "fpvfaster.com.au",
+    "reason": "Its terms bar crawling."
+  },
+  {
+    "host": "shop.greengatehobbies.com",
+    "reason": "Its terms bar crawling."
+  },
+  {
+    "host": "hobbygamesbg.com",
+    "reason": "Its terms bar extracting data."
+  },
+  {
+    "host": "fridamstore.com",
+    "reason": "Its terms bar scraping."
+  },
+  {
+    "host": "gtm.hk",
+    "reason": "Its terms bar building a database by systematic download."
+  },
+  {
+    "host": "industria61.com",
+    "reason": "Its terms bar extracting data with software."
+  },
+  {
+    "host": "colecciona.mx",
+    "reason": "Its terms bar bots and scraping."
+  },
+  {
+    "host": "gameshack.ca",
+    "reason": "Its terms allow shopping only, and no copying of information."
+  },
+  {
+    "host": "southernhobby.com",
+    "reason": "Its robots.txt refuses its Naruto category."
+  }
 ]
