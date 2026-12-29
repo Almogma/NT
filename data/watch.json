@@ -2286,7 +2286,7 @@
     "terms_checked_at": "2026-12-29T13:15:00Z",
     "terms_note": "Terms say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
-    "status_reliable": false
+    "status_reliable": true
   },
   {
     "id": "shop-tcg-royal-si",
