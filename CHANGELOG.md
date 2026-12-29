@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- News reaches the bot right after it is published, without waiting for the bot's next look, and a short pass that found an opening ends soon after it. A small Worker measures how fresh Shopify's official catalog is ([how](CATALOG.md))
 - One Piece has the 4th Anniversary Set, English and Japanese. The English one is read at three stores and told in the bot like blisters. The Chinese zodiac set is never taken for it
 - My orders open inside the app, in both games, with a password the owner chooses. They are kept outside the site and this repository, and the number of tries is limited ([how](ORDERS.md))
 - The bot does less work each minute. Its queue holds three days instead of seven, apart from news of new shops and what was told, and has no spaces, and the bot writes only the news it does not have yet. A pull request from a branch of this repository is checked once, by its push, so the checks leave more machines to the monitoring

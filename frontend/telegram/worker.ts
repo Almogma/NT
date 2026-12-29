@@ -12,7 +12,7 @@ import { hash, links, renderEvent, type Button, type Message } from "./render";
 import { ALL_COMMANDS, briefing, card, categoriesPage, mailPage, menu, open, postAnswer, press, prices, proposal, say, settingsPage, shop, type World } from "./screens";
 import { DEFAULTS, decode, type Settings } from "./settings";
 import { Store, type MarkKind } from "./store";
-import type { Cards, Health, Outbox } from "./types";
+import type { Cards, Event, Health, Outbox } from "./types";
 import { Voice, type Word } from "./words";
 
 export interface Env {
@@ -195,6 +195,42 @@ async function register(call: Call, token: string, address: string, meta: Map<st
   await store.put("registered", done);
 }
 
+// ---------- News that the monitoring brings itself ----------
+
+const MOST_NEWS = 1_000_000;
+const CLOCKS = 5 * 60_000;
+/** The key of the monitoring's signature. Like Telegram's secret it follows from the token, which both sides have. */
+async function signed(token: string, body: string, given: string): Promise<boolean> {
+  const algorithm = { name: "HMAC", hash: "SHA-256" };
+  const first = await crypto.subtle.importKey("raw", utf8(token), algorithm, false, ["sign"]);
+  const key = await crypto.subtle.importKey("raw", await crypto.subtle.sign("HMAC", first, utf8("tcg-ma event")), algorithm, false, ["verify"]);
+  if (!/^[0-9a-f]{64}$/.test(given)) return false;
+  return crypto.subtle.verify("HMAC", key, Uint8Array.from(given.match(/../g)!, (b) => parseInt(b, 16)), utf8(body));
+}
+/** The same events as in outbox.json, a little earlier. They have the same ids, so whichever comes second adds nothing. */
+export async function onEvents(env: Env, to: Omit<Sender, "chat">, token: string, request: Request, now: number): Promise<number> {
+  if (Number(request.headers.get("content-length") ?? 0) > MOST_NEWS) return 413;
+  const text = await request.text();
+  if (!(await signed(token, text, request.headers.get("x-signature") ?? ""))) return 403;
+  const { sent_at, events, radar } = JSON.parse(text) as { sent_at: string; events: Event[]; radar: Event[] };
+  // A message that was caught on its way may not be played again later.
+  if (!(Math.abs(now - Date.parse(sent_at)) < CLOCKS)) return 403;
+  const { store } = to;
+  const memory = await store.memory();
+  const chat = Number(memory.meta.get("owner"));
+  const from = memory.meta.get("from");
+  if (!chat || !from) return 503;
+  const since = from > newsSince(now) ? from : newsSince(now);
+  await store.add(events, since);
+  const radarSince = Number(memory.meta.get(RADAR));
+  if (Number.isFinite(radarSince) && radar.length) {
+    await store.cancelOldRadar(radar);
+    await store.add(extraOffers(radar, radarSince, now), newsSince(now));
+  }
+  if (await store.due(now)) await deliver({ ...to, chat }, await worldOf(env, store, memory, now, {}), radarSince);
+  return 200;
+}
+
 const RESTART = 30 * 60_000;
 const QUICK = 3 * 60_000;
 /** With a key for GitHub: every three minutes a short look at the awaited pages, or, when the monitoring stopped, a whole pass that starts its chain again. The Worker reads no shop itself. */
@@ -319,6 +355,14 @@ export default {
       return Response.json(record, { headers: { "access-control-allow-origin": "https://almogma.github.io", "cache-control": "public, max-age=60" } });
     }
     if (pathname === "/mail" && request.method === "POST" && token) return new Response(null, { status: await onMail(env, { call: caller(token), store: new Store(env.DB) }, request, Date.now()) });
+    if (pathname === "/event" && request.method === "POST" && token) {
+      // What failed is still in the published file, which the clock reads.
+      const status = await onEvents(env, { call: caller(token), store: new Store(env.DB) }, token, request, Date.now()).catch((error: unknown) => {
+        console.error(error instanceof Error ? error.message : "error");
+        return 500;
+      });
+      return new Response(null, { status });
+    }
     if (pathname !== "/telegram" || request.method !== "POST" || !token) return new Response(null, { status: 404 });
     const [given, right] = await Promise.all([sha256(request.headers.get("x-telegram-bot-api-secret-token") ?? ""), webhookSecret(token).then(sha256)]);
     if (given !== right) return new Response(null, { status: 403 });
