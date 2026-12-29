@@ -20209,5 +20209,231 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "bangerpack-se",
+  "checked_at": "2026-12-29T06:55:05Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://se.trustpilot.com/review/bangerpack.se",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 4,
+    "recent_count": 4,
+    "one_star_percent": 0,
+    "as_of": "2026-10-11T14:36:00Z",
+    "checked_at": "2026-10-11T14:36:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery, with parcels arriving undamaged.",
+      "text_he": "משלוח מהיר, והחבילות הגיעו בלי נזק.",
+      "latest": "2026-09"
+     }
+    ],
+    "caution": {
+     "en": "Very few reviews, so the rating says little.",
+     "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/SE/vat/556824423901",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for White Tree AB, as the store states.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם White Tree AB, כמו שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://bangerpack.com/sidor/terms-and-conditions",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "supplier_document",
+    "text": "The terms name White Tree AB with an address in Helsingborg, a company number and a VAT number.",
+    "text_he": "התקנון מציין את White Tree AB עם כתובת בהלסינגבורג, מספר חברה ומספר מע\"מ.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.bolagsfakta.se/5568244239-White_Tree_AB",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "third_party_report",
+    "text": "A Swedish company directory lists White Tree AB as active, at the address the store gives.",
+    "text_he": "מדריך חברות שוודי מציג את White Tree AB כפעילה, בכתובת שהחנות מציינת.",
+    "topic": "address",
+    "direction": "supports"
+   },
+   {
+    "url": "https://krafman.se/white-tree-ab/5568244239/sammanfattning",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "third_party_report",
+    "text": "The company dates from 2010, but reported almost no sales for the financial years 2024 and 2025. The card shop is therefore new, whatever the company's age.",
+    "text_he": "החברה קיימת מ-2010, אבל דיווחה כמעט בלי מכירות בשנות הכספים 2024 ו-2025. לכן חנות הקלפים חדשה, גם אם החברה ותיקה.",
+    "topic": "community",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://se.trustpilot.com/review/www.roligaprylar.se",
+    "checked_at": "2026-10-22T01:18:00Z",
+    "kind": "third_party_report",
+    "text": "The store says it grew out of earlier shops, among them Roliga Prylar, which is rated 1.9 from 34 reviews, with claims of late and missing orders from 2018 to 2022. It is not confirmed that the same company runs both.",
+    "text_he": "החנות מספרת שצמחה מחנויות קודמות, ובהן Roliga Prylar, שמדורגת 1.9 מ-34 ביקורות, עם טענות על הזמנות שאיחרו או לא הגיעו בשנים 2018 עד 2022. לא אושר שאותה חברה מפעילה את שתיהן.",
+    "topic": "community",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/bangerpack.com",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "third_party_report",
+    "text": "The address bangerpack.com was registered on 2026-08-12.",
+    "text_he": "הכתובת bangerpack.com נרשמה בתאריך 2026-08-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-08-12"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "el-duelista-es",
+  "checked_at": "2026-12-29T06:55:05Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://es.trustpilot.com/review/elduelista.com",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 445,
+    "recent_count": 4,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery, with careful packing.",
+      "text_he": "משלוח מהיר ואריזה קפדנית.",
+      "latest": "2025-12"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly staff who answer questions.",
+      "text_he": "צוות ידידותי שעונה על שאלות.",
+      "latest": "2025-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A pre-order arrived within two days, while other shops were late.",
+      "text_he": "הזמנה מוקדמת הגיעה תוך יומיים, בזמן שחנויות אחרות איחרו.",
+      "latest": "2025-06"
+     },
+     {
+      "topic": "refund",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A missing item was refunded before the buyer asked.",
+      "text_he": "החזר על פריט חסר ניתן עוד לפני שהקונה ביקש.",
+      "latest": "2025-12"
+     },
+     {
+      "topic": "international",
+      "direction": "positive",
+      "reports": "one",
+      "text": "An order sent abroad was well packed and shipped quickly.",
+      "text_he": "הזמנה לחו\"ל נארזה היטב ונשלחה מהר.",
+      "latest": "2025-02"
+     },
+     {
+      "topic": "international",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A parcel to Colombia had not arrived after two weeks. The store said that delivery to Latin America takes one to two months.",
+      "text_he": "חבילה לקולומביה לא הגיעה אחרי שבועיים. החנות כתבה שמשלוח לאמריקה הלטינית אורך חודש עד חודשיים.",
+      "latest": "2025-08"
+     }
+    ],
+    "checked_at": "2026-12-29T06:55:05Z",
+    "as_of": "2026-12-29T06:55:05Z",
+    "caution": {
+     "en": "The store invites its buyers to review. The newest review seen is from December 2025.",
+     "he": "החנות מזמינה את הקונים לכתוב ביקורת. הביקורת החדשה ביותר שנראתה היא מדצמבר 2025."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://www.planomato.com/es/valladolid/n/el-duelista-cartas-torneos",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 122,
+    "as_of": "2026-12-29T06:46:00Z",
+    "checked_at": "2026-12-29T06:46:00Z",
+    "themes": [],
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/E72637093",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active. For Spain it does not show who holds it.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל. בספרד הוא לא מציג את שם הבעלים.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "supplier_document",
+    "text": "The terms name El Duelista E.S.P.J. with a tax number, and an address in Valladolid.",
+    "text_he": "התקנון מציין את El Duelista E.S.P.J. עם מספר מס וכתובת בוויאדוליד.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://tradematches.app/herramientas/tiendas-tcg",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "third_party_report",
+    "text": "A directory of Spanish card shops with Pokémon events lists the store at C. Marina de Escobar 6, Valladolid.",
+    "text_he": "מדריך של חנויות קלפים בספרד עם אירועי Pokémon מציג את החנות ב-C. Marina de Escobar 6, ויאדוליד.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.einforma.com/informacion-empresa/duelista-espj",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "third_party_report",
+    "text": "A Spanish business information service lists El Duelista ESPJ in Valladolid, founded in October 2022.",
+    "text_he": "שירות מידע עסקי בספרד מציג את El Duelista ESPJ בוויאדוליד, שנוסדה באוקטובר 2022.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2022-10-01"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/elduelista.com",
+    "checked_at": "2026-12-29T06:55:05Z",
+    "kind": "third_party_report",
+    "text": "The address elduelista.com was registered on 2020-02-04.",
+    "text_he": "הכתובת elduelista.com נרשמה בתאריך 2020-02-04.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2020-02-04"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
