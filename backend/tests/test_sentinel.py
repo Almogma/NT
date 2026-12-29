@@ -83,3 +83,21 @@ def test_public_identity_includes_false_reliability_and_excludes_non_products(da
     assert "offer" not in menu and "status_reliable" not in menu
     legacy = {k: v for k, v in product.items() if k not in {"offer", "status_reliable"}}
     assert cloud.SourceHealth.model_validate(legacy).model_dump() == legacy
+
+
+def test_a_refusal_by_shopify_does_not_cost_a_page_its_turn(dataset, monkeypatch):
+    monkeypatch.setattr(cloud, "QUICK_PAGES", 4)
+    urgent = [listing(f"shop{n}", folder="products") for n in range(4)]
+    refused = listing("refused", folder="products")
+    broken = listing("broken", folder="products")
+    run = check(dataset, [*urgent, refused, broken])
+    run.sentinel = True
+    for page, status in ((refused, 429), (broken, 500)):
+        source = run.state.sources[page.id]
+        source.last_attempt_at = NOW - 200 * MINUTE
+        source.last_status, source.failures, source.last_error = status, 3, "failed"
+        source.next_run_at = NOW + 20 * MINUTE
+    pages = run._due_quickly()
+    assert pages[0] == refused
+    assert broken not in pages
+    assert len(pages) == 4

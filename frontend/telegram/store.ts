@@ -13,15 +13,39 @@ export interface Row {
 export type MarkKind = "followed" | "saved" | "muted";
 export const WAITING = "('new', 'later', 'retry', 'sending')";
 
-export class Store {
-  constructor(private readonly db: D1Database) {}
+/** What the monitoring may tell the owner but not pass on, for a source whose terms say so. */
+export const shared = (event: Event): boolean => !event.tags?.includes("owner-only");
 
-  async memory(): Promise<{ meta: Map<string, string>; settings: Settings; marks: Marks }> {
+interface Settled {
+  id: string;
+  status: Status;
+  next_at?: number;
+  message_id?: number | null;
+  alone?: boolean;
+  failed?: boolean;
+  note?: string | null;
+}
+const SETTLE = "status = ?, next_at = ?, message_id = COALESCE(?, message_id), alone = ?, sent_at = CASE WHEN ? THEN ? ELSE sent_at END, attempts = attempts + ?, note = ?";
+const settled = (r: Settled, now: number): (string | number | null)[] => [r.status, r.next_at ?? 0, r.message_id ?? null, Number(r.alone ?? false), Number(r.status === "sent"), now, Number(r.failed ?? false), r.note ?? null, r.id];
+
+export interface Memory {
+  meta: Map<string, string>;
+  settings: Settings;
+  marks: Marks;
+}
+function remembered(meta: { key: string; value: string }[], marks: { kind: MarkKind; id: string }[]): Memory {
+  const found = new Map(meta.map((r) => [r.key, r.value]));
+  const of = (kind: MarkKind): Set<string> => new Set(marks.filter((r) => r.kind === kind).map((r) => r.id));
+  const stored = found.get("settings");
+  return { meta: found, settings: restore(stored ? JSON.parse(stored) : null), marks: { followed: of("followed"), saved: of("saved"), muted: of("muted") } };
+}
+
+export class Store {
+  constructor(protected readonly db: D1Database) {}
+
+  async memory(): Promise<Memory> {
     const [meta, marks] = await this.db.batch<{ key: string; value: string; kind: MarkKind; id: string }>([this.db.prepare("SELECT key, value FROM meta"), this.db.prepare("SELECT kind, id FROM marks")]);
-    const found = new Map(meta!.results.map((r) => [r.key, r.value]));
-    const of = (kind: MarkKind): Set<string> => new Set(marks!.results.filter((r) => r.kind === kind).map((r) => r.id));
-    const stored = found.get("settings");
-    return { meta: found, settings: restore(stored ? JSON.parse(stored) : null), marks: { followed: of("followed"), saved: of("saved"), muted: of("muted") } };
+    return remembered(meta!.results, marks!.results);
   }
   put = (key: string, value: string): Promise<unknown> => this.db.prepare("INSERT INTO meta VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value").bind(key, value).run();
   drop = (key: string): Promise<unknown> => this.db.prepare("DELETE FROM meta WHERE key = ?").bind(key).run();
@@ -44,12 +68,20 @@ export class Store {
       .all<{ id: string }>();
     const unknown = new Set(results.map((r) => r.id));
     const rows = events.filter((e) => unknown.has(e.id)).map((e) => ({ id: e.id, key: e.key, at: e.at, category: e.category, json: JSON.stringify(e) }));
+    const open = new Set(events.filter(shared).map((e) => e.id));
     for (let i = 0; i < rows.length; i += 100) {
-      await this.db
-        .prepare(`INSERT OR IGNORE INTO events (id, key, at, category, json, status)
-          SELECT value->>'id', value->>'key', value->>'at', value->>'category', value->>'json', CASE WHEN value->>'at' < ? THEN 'old' ELSE 'new' END FROM json_each(?)`)
-        .bind(since, JSON.stringify(rows.slice(i, i + 100)))
-        .run();
+      const some = rows.slice(i, i + 100);
+      await this.db.batch([
+        this.db
+          .prepare(`INSERT OR IGNORE INTO events (id, key, at, category, json, status)
+            SELECT value->>'id', value->>'key', value->>'at', value->>'category', value->>'json', CASE WHEN value->>'at' < ? THEN 'old' ELSE 'new' END FROM json_each(?)`)
+          .bind(since, JSON.stringify(some)),
+        // Each friend hears of what is new since they came.
+        this.db
+          .prepare(`INSERT OR IGNORE INTO inbox (chat, id, status)
+            SELECT f.chat, e.id, 'new' FROM json_each(?) AS n JOIN events AS e ON e.id = n.value JOIN friends AS f WHERE e.status <> 'old' AND e.at >= f.since AND f.blocked = 0`)
+          .bind(JSON.stringify(some.map((r) => r.id).filter((id) => open.has(id)))),
+      ]);
     }
   }
   /** Takes what is due, so that a second run beside this one leaves it alone. A run that broke off gives it back after ten minutes. */
@@ -108,16 +140,10 @@ export class Store {
   async due(now: number): Promise<boolean> {
     return (await this.db.prepare(`SELECT 1 AS yes FROM events WHERE status IN ${WAITING} AND next_at <= ? LIMIT 1`).bind(now).first()) !== null;
   }
-  async settle(rows: { id: string; status: Status; next_at?: number; message_id?: number | null; alone?: boolean; failed?: boolean; note?: string | null }[], now: number): Promise<void> {
-    if (!rows.length) return;
-    await this.db.batch(
-      rows.map((r) =>
-        this.db
-          .prepare("UPDATE events SET status = ?, next_at = ?, message_id = COALESCE(?, message_id), alone = ?, sent_at = CASE WHEN ? THEN ? ELSE sent_at END, attempts = attempts + ?, note = ? WHERE id = ?")
-          .bind(r.status, r.next_at ?? 0, r.message_id ?? null, Number(r.alone ?? false), Number(r.status === "sent"), now, Number(r.failed ?? false), r.note ?? null, r.id),
-      ),
-    );
+  async settle(rows: Settled[], now: number): Promise<void> {
+    if (rows.length) await this.db.batch(rows.map((r) => this.update(r, now)));
   }
+  protected update = (r: Settled, now: number): D1PreparedStatement => this.db.prepare(`UPDATE events SET ${SETTLE} WHERE id = ?`).bind(...settled(r, now));
   earlier = (key: string): Promise<{ id: string; message_id: number; alone: number; json: string } | null> =>
     this.db.prepare("SELECT id, message_id, alone, json FROM events WHERE key = ? AND message_id IS NOT NULL ORDER BY sent_at DESC LIMIT 1").bind(key).first();
   async since(iso: string): Promise<Event[]> {
@@ -134,6 +160,114 @@ export class Store {
     const row = await this.db
       .prepare(`SELECT SUM(status = 'sent' AND sent_at > ?1) AS sent, SUM(status IN ${WAITING}) AS waiting, SUM(status = 'dead' AND at > ?2) AS failed FROM events`)
       .bind(now - 86_400_000, new Date(now - 86_400_000).toISOString())
+      .first<{ sent: number | null; waiting: number | null; failed: number | null }>();
+    return { sent: row?.sent ?? 0, waiting: row?.waiting ?? 0, failed: row?.failed ?? 0 };
+  }
+
+  // ---------- Friends ----------
+
+  async friends(): Promise<Friend[]> {
+    const [friends, meta, marks] = await this.db.batch<FriendRow & { key: string; value: string; kind: MarkKind; id: string }>([
+      this.db.prepare("SELECT chat, name, since, blocked FROM friends ORDER BY since"), this.db.prepare("SELECT chat, key, value FROM friend_meta"), this.db.prepare("SELECT chat, kind, id FROM friend_marks"),
+    ]);
+    return friends!.results.map(({ chat, name, since, blocked }) => {
+      const own = <T extends { chat: number }>(rows: T[]): T[] => rows.filter((r) => r.chat === chat);
+      return { chat, name, since, blocked: Boolean(blocked), store: new FriendStore(this.db, chat), memory: remembered(own(meta!.results), own(marks!.results)) };
+    });
+  }
+  friend = async (chat: number): Promise<Friend | null> => (await this.friends()).find((f) => f.chat === chat) ?? null;
+  /** Those with news that is due. */
+  async waiting(now: number): Promise<Set<number>> {
+    return new Set((await this.db.prepare(`SELECT DISTINCT chat FROM inbox WHERE status IN ${WAITING} AND next_at <= ?`).bind(now).all<{ chat: number }>()).results.map((r) => r.chat));
+  }
+  /** Only the hash of a link is kept, until it is used or its time is over. */
+  async invite(hash: string, until: number, now: number): Promise<void> {
+    await this.db.batch([this.db.prepare("DELETE FROM meta WHERE key LIKE 'invite:%' AND CAST(value AS INTEGER) <= ?").bind(now), this.db.prepare("INSERT INTO meta VALUES (?, ?)").bind(`invite:${hash}`, String(until))]);
+  }
+  /** True for one caller only, however many press at the same time. */
+  async takeInvite(hash: string, now: number): Promise<boolean> {
+    return (await this.db.prepare("DELETE FROM meta WHERE key = ? AND CAST(value AS INTEGER) > ?").bind(`invite:${hash}`, now).run()).meta.changes > 0;
+  }
+  admit = (chat: number, name: string, now: number): Promise<unknown> => this.db.prepare("INSERT OR IGNORE INTO friends (chat, name, since) VALUES (?, ?, ?)").bind(chat, name, new Date(now).toISOString()).run();
+  /** Nothing of a friend who was removed stays. */
+  dismiss = (chat: number): Promise<unknown> => this.db.batch(["friends", "friend_meta", "friend_marks", "inbox"].map((table) => this.db.prepare(`DELETE FROM ${table} WHERE chat = ?`).bind(chat)));
+  /** Who blocked the bot gets nothing until they write to it again, and then only what is new. */
+  block = (chat: number): Promise<unknown> => this.db.batch([this.db.prepare("UPDATE friends SET blocked = 1 WHERE chat = ?").bind(chat), this.db.prepare(`UPDATE inbox SET status = 'skipped', note = 'blocked' WHERE chat = ? AND status IN ${WAITING}`).bind(chat)]);
+  unblock = (chat: number): Promise<unknown> => this.db.prepare("UPDATE friends SET blocked = 0 WHERE chat = ?").bind(chat).run();
+}
+
+type FriendRow = { chat: number; name: string; since: string; blocked: number };
+export interface Friend {
+  chat: number;
+  name: string;
+  since: string;
+  blocked: boolean;
+  store: FriendStore;
+  memory: Memory;
+}
+
+/** The same memory for one friend: whatever concerns a person is theirs, and the news is shared. */
+export class FriendStore extends Store {
+  constructor(db: D1Database, readonly chat: number) {
+    super(db);
+  }
+
+  override async memory(): Promise<Memory> {
+    const [meta, marks] = await this.db.batch<{ key: string; value: string; kind: MarkKind; id: string }>([this.db.prepare("SELECT key, value FROM friend_meta WHERE chat = ?").bind(this.chat), this.db.prepare("SELECT kind, id FROM friend_marks WHERE chat = ?").bind(this.chat)]);
+    return remembered(meta!.results, marks!.results);
+  }
+  override put = (key: string, value: string): Promise<unknown> => this.db.prepare("INSERT INTO friend_meta VALUES (?, ?, ?) ON CONFLICT (chat, key) DO UPDATE SET value = excluded.value").bind(this.chat, key, value).run();
+  override drop = (key: string): Promise<unknown> => this.db.prepare("DELETE FROM friend_meta WHERE chat = ? AND key = ?").bind(this.chat, key).run();
+  override async toggle(kind: MarkKind, id: string, now: number): Promise<boolean> {
+    const gone = await this.db.prepare("DELETE FROM friend_marks WHERE chat = ? AND kind = ? AND id = ?").bind(this.chat, kind, id).run();
+    if (gone.meta.changes) return false;
+    await this.db.prepare("INSERT OR IGNORE INTO friend_marks VALUES (?, ?, ?, ?)").bind(this.chat, kind, id, now).run();
+    return true;
+  }
+
+  override async take(now: number, most: number): Promise<Row[]> {
+    const { results } = await this.db
+      .prepare(`UPDATE inbox SET status = 'sending', next_at = ?1, note = status WHERE chat = ?2 AND id IN (
+          SELECT i.id FROM inbox AS i JOIN events AS e ON e.id = i.id WHERE i.chat = ?2 AND i.status IN ${WAITING} AND i.next_at <= ?3 ORDER BY e.at LIMIT ?4)
+        RETURNING id, (SELECT key FROM events WHERE events.id = inbox.id) AS key, (SELECT json FROM events WHERE events.id = inbox.id) AS json, note AS status, attempts`)
+      .bind(now + 600_000, this.chat, now, most)
+      .all<Row>();
+    return results;
+  }
+  override since = async (iso: string): Promise<Event[]> => (await super.since(iso)).filter(shared);
+  override async due(now: number): Promise<boolean> {
+    return (await this.db.prepare(`SELECT 1 AS yes FROM inbox WHERE chat = ? AND status IN ${WAITING} AND next_at <= ? LIMIT 1`).bind(this.chat, now).first()) !== null;
+  }
+  protected override update = (r: Settled, now: number): D1PreparedStatement => this.db.prepare(`UPDATE inbox SET ${SETTLE} WHERE id = ? AND chat = ?`).bind(...settled(r, now), this.chat);
+  override earlier = (key: string): Promise<{ id: string; message_id: number; alone: number; json: string } | null> =>
+    this.db.prepare("SELECT i.id, i.message_id, i.alone, e.json FROM events AS e JOIN inbox AS i ON i.id = e.id AND i.chat = ? WHERE e.key = ? AND i.message_id IS NOT NULL ORDER BY i.sent_at DESC LIMIT 1").bind(this.chat, key).first();
+
+  override async reminders(now: number) {
+    const { results } = await this.db.prepare(`SELECT i.id, i.message_id, i.sent_at, e.json FROM inbox AS i JOIN events AS e ON e.id = i.id
+      WHERE i.chat = ? AND i.status = 'sent' AND i.alone = 1 AND i.note = 'pending-ack'
+      AND i.sent_at BETWEEN ? AND ? ORDER BY i.sent_at DESC LIMIT 10`)
+      .bind(this.chat, now - 900_000, now - 120_000)
+      .all<{ id: string; message_id: number; sent_at: number; json: string }>();
+    return results;
+  }
+  override async acknowledge(messageId: number): Promise<boolean> {
+    const change = await this.db.prepare(`UPDATE inbox SET note = 'acknowledged'
+      WHERE chat = ? AND status = 'sent' AND message_id = ? AND note = 'pending-ack'`).bind(this.chat, messageId).run();
+    return change.meta.changes > 0;
+  }
+  override async claimReminder(id: string, since: number): Promise<boolean> {
+    const change = await this.db.prepare(`UPDATE inbox SET note = 'reminder-claimed'
+      WHERE chat = ?1 AND id = ?2 AND status = 'sent' AND note = 'pending-ack'
+      AND EXISTS (SELECT 1 FROM friends WHERE chat = ?1)
+      AND (SELECT value FROM friend_meta WHERE chat = ?1 AND key = 'reminders_since') = ?3
+      AND EXISTS (SELECT 1 FROM friend_meta WHERE chat = ?1 AND key = 'radar_since')`)
+      .bind(this.chat, id, String(since)).run();
+    return change.meta.changes === 1;
+  }
+  override async delivery(now: number): Promise<{ sent: number; waiting: number; failed: number }> {
+    const row = await this.db
+      .prepare(`SELECT SUM(i.status = 'sent' AND i.sent_at > ?1) AS sent, SUM(i.status IN ${WAITING}) AS waiting, SUM(i.status = 'dead' AND e.at > ?2) AS failed FROM inbox AS i JOIN events AS e ON e.id = i.id WHERE i.chat = ?3`)
+      .bind(now - 86_400_000, new Date(now - 86_400_000).toISOString(), this.chat)
       .first<{ sent: number | null; waiting: number | null; failed: number | null }>();
     return { sent: row?.sent ?? 0, waiting: row?.waiting ?? 0, failed: row?.failed ?? 0 };
   }

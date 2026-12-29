@@ -43,7 +43,7 @@
     "note": "Opens 19:00 and closes 23:00 Japan time.",
     "source": {
       "url": "https://www.bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
-      "checked_at": "2026-12-26T10:24:30Z",
+      "checked_at": "2026-12-29T00:52:00Z",
       "kind": "official_statement"
     },
     "opens_at": "2027-01-08T19:00:00+09:00",
@@ -196,10 +196,10 @@
     "kind": "deadline",
     "language": "en",
     "status": "unverified",
-    "note": "Singapore shop. Its checkout ships only within Singapore. The page still showed the pre-order a day later.",
+    "note": "Singapore shop. Its checkout ships only within Singapore. The deadline has passed, and the page now takes only requests to order, without a promise of stock.",
     "source": {
       "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-      "checked_at": "2026-12-29T10:26:00Z",
+      "checked_at": "2026-12-29T16:29:00Z",
       "kind": "retailer_page"
     }
   },
@@ -214,7 +214,7 @@
     "note": "Hong Kong shop, Japanese edition. Closed at 20:00 Hong Kong time, and no longer takes orders.",
     "source": {
       "url": "https://www.pochacards.com/shop/box-nt-01",
-      "checked_at": "2026-12-28T16:28:00Z",
+      "checked_at": "2026-12-29T16:29:00Z",
       "kind": "retailer_page"
     },
     "closes_at": "2026-12-26T20:00:00+08:00",

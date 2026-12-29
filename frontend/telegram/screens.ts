@@ -16,6 +16,8 @@ export interface World {
   health: Health | null;
   /** News of the last day, newest first. */
   recent: Event[];
+  /** Asked by a friend and not by the owner. */
+  friend?: boolean;
   delivery: { sent: number; waiting: number; failed: number };
   now: number;
 }
@@ -130,8 +132,25 @@ const texts = {
   "set.bad": ["This settings link is not valid.", "קישור ההגדרות הזה לא תקין."],
 
   "help.text": ["Commands work at any hour. You can also forward a sale post here, to see what it leaves out and what is risky. The post is not kept. The bot never buys, pays or writes to a shop.", "הפקודות עובדות בכל שעה. אפשר גם להעביר לכאן פוסט מכירה, ולקבל מה חסר בו ומה מסוכן. הפוסט לא נשמר. הבוט אף פעם לא קונה, לא משלם ולא כותב לחנויות."],
-  "paired": ["Connected. Only this chat can use the bot.", "מחובר. רק הצ'אט הזה יכול להשתמש בבוט."],
-  "private": ["This is a private bot.", "זה בוט פרטי."],
+  "paired": ["Connected. Only this chat can use the bot, and friends you invite with /invite.", "מחובר. רק הצ'אט הזה יכול להשתמש בבוט, וגם חברים שתזמין עם /invite."],
+  "private": ["This is a private bot. To join, ask its owner for an invite link.", "זה בוט פרטי. כדי להצטרף צריך לבקש מבעל הבוט קישור הזמנה."],
+  "invite": ["➕ Invite a friend", "➕ הזמנת חבר"],
+  "invite.text": ["Send this link to one friend. It works once, within 24 hours. Whoever opens it first gets in, so send it only to them.", "את הקישור הזה שולחים לחבר אחד. הוא עובד פעם אחת, במשך 24 שעות. מי שפותח אותו ראשון נכנס, ולכן כדאי לשלוח רק לחבר עצמו."],
+  "invite.share": ["Join my card alerts bot", "הזמנה לבוט התראות הקלפים שלי"],
+  "invite.send": ["📤 Send to a friend", "📤 שליחה לחבר"],
+  "invite.bad": ["This link was used already, or its time is over. Ask for a new one.", "הקישור הזה כבר נוצל, או שהזמן שלו עבר. צריך לבקש קישור חדש."],
+  "invite.own": ["This link is for a friend. You are in already, so it was not used up.", "הקישור הזה מיועד לחבר. אתה כבר בפנים, ולכן הוא לא נוצל."],
+  "invite.full": ["There are {n} friends already, and that is the most. /friends removes one.", "כבר יש {n} חברים, וזה המקסימום. אפשר להסיר חבר ב-/friends."],
+  "welcome": ["Welcome! New offers will arrive here by themselves. Your settings and saved offers are yours alone.", "ברוך הבא! הצעות חדשות יגיעו לכאן מעצמן. ההגדרות וההצעות ששומרים הם רק שלך."],
+  "friends": ["👥 Friends", "👥 חברים"],
+  "friends.none": ["Nobody was invited yet.", "עוד לא הוזמן אף אחד."],
+  "friends.lead": ["They get the same alerts, with settings of their own. Press a name to remove it.", "הם מקבלים את אותן התראות, עם הגדרות משלהם. לחיצה על שם מסירה אותו."],
+  "friends.since": ["since {day}", "מאז {day}"],
+  "friends.blocked": ["blocked the bot", "חסם את הבוט"],
+  "friends.joined": ["{name} joined the bot. /friends shows everyone.", "{name} הצטרף לבוט. את כולם רואים ב-/friends."],
+  "friends.ask": ["Remove {name}? Their settings and saved offers are deleted. They can come back only with a new link.", "להסיר את {name}? ההגדרות וההצעות השמורות שלו יימחקו. הוא יוכל לחזור רק עם קישור חדש."],
+  "friends.remove": ["Yes, remove", "כן, להסיר"],
+  "friends.removed": ["Removed", "הוסר"],
   "post.title": ["The post you sent", "הפוסט ששלחת"],
   "post.other": ["I found nothing about the Naruto game in this text. Forward a sale post, or open the menu.", "לא מצאתי בטקסט משהו על המשחק של נארוטו. אפשר להעביר לכאן פוסט מכירה, או לפתוח את התפריט."],
   "post.empty": ["I read text only. Copy the words of the post and send them here.", "אני קורא רק טקסט. אפשר להעתיק את מילות הפוסט ולשלוח לכאן."],
@@ -180,15 +199,36 @@ const plain = (text: string, buttons: Button[][]): Message => ({ text, photo: nu
 export const COMMANDS = ["hot", "latest", "english", "japanese", "israel", "usa", "shipmycards", "cases", "onepiece", "prices", "drops", "restocks", "suppliers", "releases", "watchlist", "status", "daily", "settings", "help"] as const satisfies readonly Text[];
 export type Command = (typeof COMMANDS)[number];
 /** With the one that is no page: it makes a key. */
-export const ALL_COMMANDS = [...COMMANDS, "mail", "stock", "urgent", "monitorhealth", "radar", "reminders", "ack", "track", "tracking", "untrack"] as const satisfies readonly Text[];
+export const ALL_COMMANDS = [...COMMANDS, "mail", "invite", "friends", "stock", "urgent", "monitorhealth", "radar", "reminders", "ack", "track", "tracking", "untrack"] as const satisfies readonly Text[];
 
 export function menu(w: World): Message {
   const v = voice(w);
   const rows: Command[][] = [["hot", "latest"], ["english", "japanese", "cases"], ["prices", "drops", "restocks"], ["israel", "usa", "shipmycards"], ["onepiece"], ["suppliers", "releases"], ["watchlist", "daily"], ["status", "settings"]];
+  const people: Button[][] = w.friend ? [] : [[{ text: say(w.settings, "friends"), callback_data: "fr" }]];
   return plain(
     assemble(v, [[`🍥 ${bold(say(w.settings, "menu.title"))}`], [say(w.settings, "menu.lead")], w.data.generated_at ? [`🕐 ${say(w.settings, "menu.updated", { when: v.moment(w.data.generated_at) })}`] : []]),
-    [...rows.map((r) => r.map((c) => go(w, c, `l:${c}:0`))), [{ text: v.t("button.app"), web_app: { url: links.app(w.settings, "cases") }, style: "primary" }], [{ text: say(w.settings, "site"), url: SITE }]],
+    [...rows.map((r) => r.map((c) => go(w, c, `l:${c}:0`))), ...people, [{ text: v.t("button.app"), web_app: { url: links.app(w.settings, "cases") }, style: "primary" }], [{ text: say(w.settings, "site"), url: SITE }]],
   );
+}
+
+/** What only the owner may do. */
+export const OWNER_ONLY = new Set<string>(["mail", "invite", "friends"]);
+export const FRIEND_COMMANDS = ALL_COMMANDS.filter((c) => !OWNER_ONLY.has(c));
+
+export function invitePage(settings: Settings, link: string): Message {
+  const share = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(say(settings, "invite.share"))}`;
+  return plain(assemble(new Voice(settings), [[bold(say(settings, "invite"))], [say(settings, "invite.text")], [`<code>${escape(link)}</code>`]]), [[{ text: say(settings, "invite.send"), url: share, style: "primary" }]]);
+}
+export function friendsPage(settings: Settings, friends: { chat: number; name: string; since: string; blocked: boolean }[], asked?: number): Message {
+  const v = new Voice(settings);
+  const one = friends.find((f) => f.chat === asked);
+  if (one) return plain(say(settings, "friends.ask", { name: bold(v.keep(escape(one.name))) }), [[{ text: say(settings, "friends.remove"), callback_data: `fr:del:${one.chat}`, style: "danger" }, { text: v.t("button.back"), callback_data: "fr" }]]);
+  const rows = friends.map((f) => `• ${bold(v.keep(escape(f.name)))} · ${say(settings, "friends.since", { day: v.day(f.since) })}${f.blocked ? ` · ${say(settings, "friends.blocked")}` : ""}`);
+  return plain(assemble(v, [[bold(say(settings, "friends"))], rows.length ? [say(settings, "friends.lead")] : [say(settings, "friends.none")], rows]), [
+    ...friends.map((f): Button[] => [{ text: `✖️ ${f.name}`, callback_data: `fr:ask:${f.chat}` }]),
+    [{ text: say(settings, "invite"), callback_data: "fr:new", style: "primary" }],
+    [{ text: v.t("button.menu"), callback_data: "m" }],
+  ]);
 }
 
 /** The state of the shops' mails, or a new key, which is shown once and kept nowhere. */
@@ -202,7 +242,7 @@ export function mailPage(settings: Settings, state: { ready: boolean; last: numb
 
 export function help(w: World): Message {
   const v = voice(w);
-  return plain(assemble(v, [[bold(say(w.settings, "help"))], ALL_COMMANDS.map((c) => `/${c} · ${say(w.settings, c).replace(/^\S+ /, "")}`), [say(w.settings, "help.text")]]), [menuRow(w)]);
+  return plain(assemble(v, [[bold(say(w.settings, "help"))], (w.friend ? FRIEND_COMMANDS : ALL_COMMANDS).map((c) => `/${c} · ${say(w.settings, c).replace(/^\S+ /, "")}`), [say(w.settings, "help.text")]]), [menuRow(w)]);
 }
 
 // ---------- Offers ----------

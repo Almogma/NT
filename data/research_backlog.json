@@ -1846,5 +1846,38 @@
     "next_step": "Do not prepay before it names its company, its refund rules and its delivery countries.",
     "next_step_he": "לא לשלם מראש לפני שהוא מציין את שם החברה, כללי ההחזר ומדינות המשלוח.",
     "found_at": "2026-12-29T15:05:00Z"
+  },
+  {
+    "id": "ony-tcg",
+    "name": "ONY TCG",
+    "country": null,
+    "website": "https://onytcg.com/",
+    "reason": "Found by search as a shop with a page for the English NT-01 box. The page could not be read, so nothing about it is confirmed.",
+    "reason_he": "נמצאה בחיפוש כחנות עם עמוד לבוקס NT-01 באנגלית. העמוד לא נפתח לקריאה, ולכן שום פרט לא מאומת.",
+    "next_step": "Try the site again, then read who runs it, the price, stock and shipping.",
+    "next_step_he": "לנסות שוב את האתר, ואז לקרוא מי מפעיל אותו, מה המחיר והמלאי ולאן הוא שולח.",
+    "found_at": "2026-12-29T16:30:13Z"
+  },
+  {
+    "id": "fantasiastore-it",
+    "name": "Fantasiastore",
+    "country": "IT",
+    "website": "https://www.fantasiastore.it/",
+    "reason": "Trustpilot shows it beside Il Covo del Nerd, with a rating of 4.8 from about 13,000 reviews. Its own site was not read, and no Naruto listing was seen.",
+    "reason_he": "Trustpilot מציג אותה ליד Il Covo del Nerd, עם דירוג 4.8 מכ-13,000 ביקורות. האתר שלה עוד לא נקרא, ולא נראתה הצעה של נארוטו.",
+    "next_step": "Read its terms, then look for Bandai's Naruto and shipping to Israel.",
+    "next_step_he": "לקרוא את התנאים שלה, ואז לחפש את נארוטו של Bandai ומשלוח לישראל.",
+    "found_at": "2026-12-29T16:30:13Z"
+  },
+  {
+    "id": "dungeondice-it",
+    "name": "DungeonDice",
+    "country": "IT",
+    "website": "https://www.dungeondice.it/",
+    "reason": "Trustpilot shows it beside Il Covo del Nerd, with a rating of 4.9 from about 15,000 reviews. Its own site was not read, and no Naruto listing was seen.",
+    "reason_he": "Trustpilot מציג אותה ליד Il Covo del Nerd, עם דירוג 4.9 מכ-15,000 ביקורות. האתר שלה עוד לא נקרא, ולא נראתה הצעה של נארוטו.",
+    "next_step": "Read its terms, then look for Bandai's Naruto and shipping to Israel.",
+    "next_step_he": "לקרוא את התנאים שלה, ואז לחפש את נארוטו של Bandai ומשלוח לישראל.",
+    "found_at": "2026-12-29T16:30:13Z"
   }
 ]

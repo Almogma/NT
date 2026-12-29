@@ -24,11 +24,11 @@
       "currency": "EUR"
     },
     "state": "preorder",
-    "quantity": 50,
+    "quantity": 53,
     "max_per_customer": null,
     "note": "The page gives a release date of 2 July 2027 and delivery 4 to 12 weeks after release. The shop may cut quantities or cancel.",
     "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
-    "checked_at": "2026-12-28T15:11:00Z",
+    "checked_at": "2026-12-29T16:29:00Z",
     "status": "unverified"
   },
   {
@@ -382,7 +382,7 @@
     "max_per_customer": null,
     "note": "A free waiting list, not a sale. No price or quantity has been announced.",
     "url": "https://jctstore.jp/en/box/naruto-card-game-premium-card-collection-vol-00-chakra-set",
-    "checked_at": "2026-12-28T07:48:00Z",
+    "checked_at": "2026-12-29T16:29:00Z",
     "status": "unverified"
   },
   {
@@ -510,7 +510,7 @@
     "max_per_customer": null,
     "note": "Announced, not open for orders. Pre-orders depend on how many boxes the distributor supplies.",
     "url": "https://dracoon.nl/product/naruto-card-game-nt-01-booster-display/",
-    "checked_at": "2026-12-28T08:33:00Z",
+    "checked_at": "2026-12-29T12:21:00Z",
     "status": "unverified"
   },
   {
@@ -651,10 +651,11 @@
     "state": "unknown",
     "quantity": null,
     "max_per_customer": null,
-    "note": "The page still shows a pre-order, but its own closing date, 28 December 2026, has passed. Allocation is not guaranteed.",
+    "note": "The pre-order has closed. The page now takes only requests to order, which are not confirmed orders and do not promise stock.",
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-    "checked_at": "2026-12-29T10:26:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-29T16:29:00Z",
+    "status": "unverified",
+    "title": "[RTO] NARUTO CARD GAME Booster Pack ENTER: Naruto Uzumaki [NT-01] [ENG]"
   },
   {
     "supplier": "brints",
@@ -667,10 +668,11 @@
     "state": "unknown",
     "quantity": null,
     "max_per_customer": null,
-    "note": "The page still shows a pre-order, but its own closing date, 28 December 2026, has passed. Allocation is not guaranteed.",
+    "note": "The pre-order has closed. The page now takes only requests to order, which are not confirmed orders and do not promise stock.",
     "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
-    "checked_at": "2026-12-29T10:26:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-29T16:29:00Z",
+    "status": "unverified",
+    "title": "[RTO] NARUTO CARD GAME Booster Pack ENTER: Naruto Uzumaki [NT-01] [ENG]"
   },
   {
     "supplier": "tcg-europe",
@@ -1055,7 +1057,7 @@
     "max_per_customer": null,
     "note": "Pre-orders closed on 26 December 2026 at 20:00 Hong Kong time.",
     "url": "https://www.pochacards.com/shop/box-nt-01",
-    "checked_at": "2026-12-28T16:28:00Z",
+    "checked_at": "2026-12-29T16:29:00Z",
     "status": "unverified",
     "title": "NT-01 火影忍者咭牌遊戲 補充包第一彈 漩渦鳴人登場！（日版原盒／原箱）"
   },
@@ -1326,7 +1328,7 @@
     "max_per_customer": null,
     "note": "Pre-orders closed on 26 December 2026 at 20:00 Hong Kong time.",
     "url": "https://www.pochacards.com/shop/box-nt-01",
-    "checked_at": "2026-12-28T16:28:00Z",
+    "checked_at": "2026-12-29T16:29:00Z",
     "status": "unverified"
   },
   {
@@ -1391,7 +1393,7 @@
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
     "url": "https://www.primegame.it/Product/149612/Naruto_Card_Game_Beginners_Deck_Naruto_Uzumaki_ST-01_ENG",
-    "checked_at": "2026-12-28T10:29:39Z",
+    "checked_at": "2026-12-29T16:29:00Z",
     "status": "unverified",
     "title": "Naruto Card Game Beginners Deck Naruto Uzumaki [ST-01] ENG"
   },
@@ -1408,7 +1410,7 @@
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
     "url": "https://www.primegame.it/Product/149614/Naruto_Card_Game_Beginners_Deck_Sasuke_Uchiha_ST-02_ENG",
-    "checked_at": "2026-12-28T10:29:39Z",
+    "checked_at": "2026-12-29T16:29:00Z",
     "status": "unverified",
     "title": "Naruto Card Game Beginners Deck Sasuke Uchiha [ST-02] ENG"
   },
@@ -1425,7 +1427,7 @@
     "max_per_customer": null,
     "note": "Marked unavailable. The page does not say if pre-orders will open.",
     "url": "https://www.primegame.it/Product/149616/Naruto_Card_Game_Beginners_Deck_Gaara_ST-03_ENG",
-    "checked_at": "2026-12-28T10:29:39Z",
+    "checked_at": "2026-12-29T16:29:00Z",
     "status": "unverified",
     "title": "Naruto Card Game Beginners Deck Gaara [ST-03] ENG"
   },
@@ -3103,12 +3105,12 @@
       "amount": 2160,
       "currency": "SGD"
     },
-    "state": "unknown",
+    "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
-    "note": "Marked as a pre-order and also as sold out. It cannot be cancelled. Ask before relying on it.",
+    "note": "Shown as sold out, and its pre-order deadline, 28 December 2026, has passed. Orders could not be cancelled.",
     "url": "https://avol.sg/products/naruto-trading-card-game",
-    "checked_at": "2026-12-28T08:54:00Z",
+    "checked_at": "2026-12-29T16:29:00Z",
     "status": "unverified"
   },
   {
@@ -3236,8 +3238,9 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
-    "checked_at": "2026-12-28T12:03:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-29T16:29:00Z",
+    "status": "unverified",
+    "title": "Box Naruto Card Game Enter：Naruto Uzumaki [NT-01] ENG"
   },
   {
     "supplier": "game-nerdz",
@@ -3498,13 +3501,14 @@
       "amount": 150,
       "currency": "USD"
     },
-    "state": "preorder",
+    "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
-    "note": "A buyer who cancels may get back only half of the payment.",
+    "note": "The page address says set 02, but the page itself names NT01, first edition. A buyer who cancels may get back only half of the payment.",
     "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
-    "checked_at": "2026-12-29T10:19:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-29T16:29:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game NT01 Booster Box (1st Edition) | EN | Pre-Order"
   },
   {
     "supplier": "onytcg",
@@ -3586,5 +3590,90 @@
     "url": "https://lgsdrops.com/price/bandai-naruto-nt01-box",
     "checked_at": "2026-12-29T12:06:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "hobbydigi",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 559.9,
+      "currency": "HKD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders closed on 25 December 2026 at 18:00. A second listing, marked coming soon and without a price, does not promise stock.",
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-original-box-of-24-stock-guaranteed",
+    "checked_at": "2026-12-29T16:29:00Z",
+    "status": "unverified",
+    "title": "[日文版] Bandai NARUTO火影忍者卡牌遊戲 卡牌遊戲 擴充包 - NT01-漩渦鳴人登場 (原盒24件) (保証有貨)"
+  },
+  {
+    "supplier": "hobbydigi",
+    "product": "nt-01-ja",
+    "unit": "booster_case",
+    "price": {
+      "amount": 6599.9,
+      "currency": "HKD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders closed on 25 December 2026 at 18:00. A second listing, marked coming soon and without a price, does not promise stock.",
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-stock-guaranteed",
+    "checked_at": "2026-12-29T16:29:00Z",
+    "status": "unverified",
+    "title": "[日文版] Bandai NARUTO火影忍者卡牌遊戲 卡牌遊戲 擴充包 - NT01-漩渦鳴人登場 (原箱12盒) (保証有貨)"
+  },
+  {
+    "supplier": "hobbydigi",
+    "product": "st-01-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 129.9,
+      "currency": "HKD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders closed on 25 December 2026 at 18:00. A second listing, marked coming soon and without a price, does not promise stock.",
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-starter-deck-st01-uzumaki-naruto-stock-guaranteed",
+    "checked_at": "2026-12-29T16:29:00Z",
+    "status": "unverified",
+    "title": "[日文版] Bandai NARUTO火影忍者卡牌遊戲 卡牌遊戲 起始牌組 - ST01-渦卷鳴門 (保証有貨)"
+  },
+  {
+    "supplier": "hobbydigi",
+    "product": "st-02-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 129.9,
+      "currency": "HKD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders closed on 25 December 2026 at 18:00. A second listing, marked coming soon and without a price, does not promise stock.",
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-starter-deck-st02-uchiha-sasuke-stock-guaranteed",
+    "checked_at": "2026-12-29T16:29:00Z",
+    "status": "unverified",
+    "title": "[日文版] Bandai NARUTO火影忍者卡牌遊戲 卡牌遊戲 起始牌組 - ST02-內輪佐助 (保証有貨)"
+  },
+  {
+    "supplier": "hobbydigi",
+    "product": "st-03-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 129.9,
+      "currency": "HKD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Pre-orders closed on 25 December 2026 at 18:00. A second listing, marked coming soon and without a price, does not promise stock.",
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-starter-deck-st03-gaara-stock-guaranteed",
+    "checked_at": "2026-12-29T16:29:00Z",
+    "status": "unverified",
+    "title": "[日文版] Bandai NARUTO火影忍者卡牌遊戲 卡牌遊戲 起始牌組 - ST03-我愛羅 (保証有貨)"
   }
 ]

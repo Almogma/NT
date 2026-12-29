@@ -34,11 +34,16 @@ def rotate(
         source, watch = sources[name], watches[name]
         if source.last_attempt_at and now - source.last_attempt_at <= OVERDUE:
             break
-        if source.next_run_at and source.next_run_at > now:
-            continue
-        if not watch.offer or not watch.status_reliable or source.failures or source.last_error:
+        if not watch.offer or not watch.status_reliable:
             continue
         pool = shared(watch)
+        # A refusal by Shopify speaks of the machine and not of the page, so it costs no turn. The
+        # caller has already left out the shops that asked for a pause.
+        if not (pool and source.last_status == 429):
+            if source.failures or source.last_error:
+                continue
+            if source.next_run_at and source.next_run_at > now:
+                continue
         if watch.url.host in hosts or taken[pool] >= budget // 4:
             continue
         hosts.add(watch.url.host)

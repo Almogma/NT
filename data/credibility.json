@@ -1951,7 +1951,7 @@
  },
  {
   "supplier": "hobbydigi",
-  "checked_at": "2026-12-25T04:31:42Z",
+  "checked_at": "2026-12-29T16:29:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -2006,6 +2006,16 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2017-06-22"
+   },
+   {
+    "url": "https://www.hobbydigi.com/zh_hant_hk/contact-us",
+    "checked_at": "2026-12-29T16:29:00Z",
+    "kind": "retailer_page",
+    "text": "The contact page names HobbyDigi Limited, with full addresses in Hong Kong and Malaysia.",
+    "text_he": "בדף יצירת הקשר מופיעים השם HobbyDigi Limited וכתובות מלאות בהונג קונג ובמלזיה.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
    }
   ],
   "risks": [],
@@ -3193,11 +3203,7 @@
    {
     "platform": "other",
     "url": "https://www.opinamos.io/nosolomerch",
-    "rating": 1.0,
     "scale": 5,
-    "count": 4,
-    "recent_count": 0,
-    "one_star_percent": 100,
     "invited": false,
     "themes": [
      {
@@ -3218,12 +3224,16 @@
       "latest": "2025-10"
      }
     ],
-    "checked_at": "2026-12-24T10:25:00Z",
-    "as_of": "2026-12-24T10:25:00Z",
     "caution": {
      "en": "Only four reviews, all from February to October 2025. This site checks its reviews by hand, but it is a small one.",
      "he": "רק ארבע ביקורות, כולן מפברואר עד אוקטובר 2025. האתר הזה בודק ביקורות ידנית, אבל הוא קטן."
-    }
+    },
+    "as_of": "2026-12-29T07:45:00Z",
+    "checked_at": "2026-12-29T16:29:14Z",
+    "rating": 1.0,
+    "count": 4,
+    "recent_count": 0,
+    "one_star_percent": 100
    }
   ],
   "findings": [
@@ -5983,11 +5993,7 @@
    {
     "platform": "trustpilot",
     "url": "https://it.trustpilot.com/review/onepikassaiyan.com",
-    "rating": 4.6,
     "scale": 5,
-    "count": 59,
-    "recent_count": 20,
-    "one_star_percent": 2,
     "invited": true,
     "themes": [
      {
@@ -6025,12 +6031,16 @@
       "cards": true
      }
     ],
-    "checked_at": "2026-12-24T10:25:00Z",
-    "as_of": "2026-12-24T10:25:00Z",
     "caution": {
      "en": "The page is under the store's earlier address, onepikassaiyan.com. Most reviewers were invited by the store.",
      "he": "העמוד רשום על הכתובת הקודמת של החנות, onepikassaiyan.com. רוב הכותבים הוזמנו לכתוב על ידי החנות."
-    }
+    },
+    "as_of": "2026-12-29T16:29:13Z",
+    "checked_at": "2026-12-29T16:29:13Z",
+    "rating": 4.6,
+    "count": 59,
+    "recent_count": 20,
+    "one_star_percent": 2
    }
   ],
   "findings": [
@@ -7841,7 +7851,7 @@
  },
  {
   "supplier": "cards-hive-gr",
-  "checked_at": "2026-12-28T18:55:28Z",
+  "checked_at": "2026-12-29T16:29:00Z",
   "reviews": [],
   "findings": [
    {
@@ -7874,7 +7884,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-29T16:29:00Z"
+   }
+  ]
  },
  {
   "supplier": "buzzer-gr",
@@ -10372,11 +10388,7 @@
    {
     "platform": "trustpilot",
     "url": "https://it.trustpilot.com/review/ilcovodelnerd.com",
-    "rating": 4.6,
     "scale": 5,
-    "count": 2851,
-    "recent_count": 632,
-    "one_star_percent": 4,
     "themes": [
      {
       "topic": "delivery",
@@ -10411,8 +10423,22 @@
       "latest": "2026-12"
      }
     ],
-    "checked_at": "2026-12-24T15:26:00Z",
-    "as_of": "2026-12-24T15:26:00Z"
+    "as_of": "2026-12-29T16:29:13Z",
+    "checked_at": "2026-12-29T16:29:13Z",
+    "rating": 4.6,
+    "count": 2853,
+    "recent_count": 633,
+    "one_star_percent": 4,
+    "history": [
+     {
+      "as_of": "2026-12-24T15:26:00Z",
+      "checked_at": "2026-12-24T15:26:00Z",
+      "rating": 4.6,
+      "count": 2851,
+      "recent_count": 632,
+      "one_star_percent": 4
+     }
+    ]
    }
   ],
   "findings": [
