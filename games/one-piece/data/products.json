@@ -4858,5 +4858,69 @@
         "kind": "retailer_page"
       }
     ]
+  },
+  {
+    "id": "op-14-blister-en",
+    "code": "OP-14",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Booster Pack The Azure Sea's Seven",
+    "name_ja": null,
+    "release_date": "2026-01-16",
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "One booster pack of 12 cards, sealed in a hanging card package",
+        "status": "unverified",
+        "source": {
+          "url": "https://www.mghcollectibles.com/product-page/one-piece-the-azure-sea-s-seven-op-14-sleeved-booster-pack",
+          "checked_at": "2026-12-30T07:36:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster.",
+    "sources": [
+      {
+        "url": "https://www.mghcollectibles.com/product-page/one-piece-the-azure-sea-s-seven-op-14-sleeved-booster-pack",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "retailer_page"
+      }
+    ]
+  },
+  {
+    "id": "eb-05-blister-en",
+    "code": "EB-05",
+    "language": "en",
+    "kind": "blister",
+    "name": "Sleeved Booster Pack Heroines Edition Vol. 2",
+    "name_ja": null,
+    "release_date": "2026-10-30",
+    "msrp": null,
+    "status": "unverified",
+    "official_url": null,
+    "contents": [
+      {
+        "text": "One booster pack of 12 cards, sealed in a hanging card package",
+        "status": "unverified",
+        "source": {
+          "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+          "checked_at": "2026-12-30T07:36:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "units": [],
+    "note": "The English edition calls it a sleeved booster.",
+    "sources": [
+      {
+        "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "retailer_page"
+      }
+    ]
   }
 ]

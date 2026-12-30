@@ -48207,5 +48207,187 @@
     ],
     "discovered_at": "2026-12-30T04:28:00Z",
     "verified_at": "2026-12-30T04:28:00Z"
+  },
+  {
+    "id": "mgh-collectibles",
+    "name": "MGH Collectibles",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.mghcollectibles.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "mghcollectibles@gmail.com",
+        "source": {
+          "url": "https://www.mghcollectibles.com/contact-us",
+          "checked_at": "2026-12-30T07:36:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+1 848-325-8850",
+        "source": {
+          "url": "https://www.mghcollectibles.com/contact-us",
+          "checked_at": "2026-12-30T07:36:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.mghcollectibles.com/category/one-piece",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "retailer_page",
+        "text": "Sells single English sleeved boosters of One Piece OP-14 to OP-18 and EB-05, in stock at USD 10.95 to 14.95.",
+        "text_he": "מוכרת בוסטרים מוסלבים בודדים באנגלית של One Piece, מ-OP-14 עד OP-18 וגם EB-05, במלאי ב-10.95 עד 14.95 דולר.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/MGH+Collectibles+1865+State+Route+35+Wall+Township+NJ",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.8 from 37 reviews on Google.",
+        "text_he": "דירוג 4.8 מ-37 ביקורות בגוגל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.mghcollectibles.com/pre-order-policy",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company MGH Collectibles LLC.",
+        "text_he": "מציינת את החברה MGH Collectibles LLC.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Wall Township",
+    "premises": [
+      {
+        "url": "https://www.google.com/maps/search/MGH+Collectibles+1865+State+Route+35+Wall+Township+NJ",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Wall Township.",
+        "text_he": "יש לה חנות בוול טאונשיפ, ניו ג'רזי.",
+        "quote": null,
+        "use": "store",
+        "country": "US",
+        "city": "Wall Township"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.mghcollectibles.com/return-policy",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "retailer_page",
+        "text": "All sales are final, with no returns.",
+        "text_he": "כל המכירות סופיות, בלי החזרות.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.mghcollectibles.com/return-policy",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "retailer_page",
+        "text": "An order can be cancelled only before it ships, for a 5% fee. The fee is waived when the shop lacks the stock.",
+        "text_he": "אפשר לבטל הזמנה רק לפני המשלוח, בעמלה של 5%. העמלה לא נגבית כשחסר מלאי בחנות.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-30T07:36:00Z",
+    "verified_at": "2026-12-30T07:36:00Z"
+  },
+  {
+    "id": "fsx-collectibles",
+    "name": "FSX Collectibles",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.fsxcollectibles.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "fsx@fsxcollectibles.com",
+        "source": {
+          "url": "https://www.fsxcollectibles.com/",
+          "checked_at": "2026-12-30T07:36:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.fsxcollectibles.com/",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "retailer_page",
+        "text": "Lists single sleeved boosters of One Piece OP-18 at USD 7.77 and OP-17 at USD 10.47, both in stock.",
+        "text_he": "מציגה בוסטרים מוסלבים בודדים של One Piece: OP-18 ב-7.77 דולר ו-OP-17 ב-10.47 דולר, שניהם במלאי.",
+        "quote": null
+      },
+      {
+        "url": "https://www.fsxcollectibles.com/",
+        "checked_at": "2026-12-30T07:36:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company FSX Collectibles LLC, without an address.",
+        "text_he": "מציינת את החברה FSX Collectibles LLC, בלי כתובת.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": null,
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-30T07:36:00Z",
+    "verified_at": "2026-12-30T07:36:00Z"
   }
 ]

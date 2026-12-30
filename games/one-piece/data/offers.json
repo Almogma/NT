@@ -2235,7 +2235,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://playshop.fr/products/one-piece-blister-la-domination-de-dieu-op-18",
-    "checked_at": "2026-12-24T11:13:00Z",
+    "checked_at": "2026-12-30T07:36:00Z",
     "status": "unverified",
     "title": "Blister - La Domination de Dieu / OP-18"
   },
@@ -2249,7 +2249,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
-    "checked_at": "2026-12-24T11:13:00Z",
+    "checked_at": "2026-12-30T07:36:00Z",
     "status": "unverified",
     "title": "Case Blister - La Domination de Dieu / OP-18"
   },
@@ -2433,7 +2433,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
-    "checked_at": "2026-12-24T13:42:41Z",
+    "checked_at": "2026-12-30T07:36:00Z",
     "status": "unverified",
     "title": "Case Blister - Les Sept de la Mer d'Azur / OP14-EB04"
   },
@@ -3665,5 +3665,213 @@
     "checked_at": "2026-12-28T20:22:00Z",
     "status": "unverified",
     "title": "Coffret Japanese 4th Anniversary Set EN - One Piece CG"
+  },
+  {
+    "supplier": "mgh-collectibles",
+    "product": "op-18-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 10.95,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "mgh-collectibles",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 11.95,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-the-world-s-strongest-warriors-op-17-sleeved-booster-pack",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "mgh-collectibles",
+    "product": "op-16-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 12.95,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-tcg-the-time-of-battle-op16-sleeved-booster-pack",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "mgh-collectibles",
+    "product": "op-15-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 14.95,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-tcg-adventure-on-kami-s-island-op15-eb04-sleeved-booster-pack",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "mgh-collectibles",
+    "product": "op-14-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 14.95,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-the-azure-sea-s-seven-op-14-sleeved-booster-pack",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "mgh-collectibles",
+    "product": "eb-05-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 14.95,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "fsx-collectibles",
+    "product": "op-18-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 7.77,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.fsxcollectibles.com/product-page/the-dominance-of-god-op-18",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "fsx-collectibles",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 10.47,
+      "currency": "USD"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.fsxcollectibles.com/",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "playshop",
+    "product": "op-10-blister-fr",
+    "unit": "blister_case",
+    "price": {
+      "amount": 179.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-sang-royal-op-10",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "playshop",
+    "product": "op-11-blister-fr",
+    "unit": "blister_case",
+    "price": {
+      "amount": 269.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-des-poings-vifs-comme-l-eclair-op-11",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "playshop",
+    "product": "eb-03-blister-fr",
+    "unit": "blister_case",
+    "price": {
+      "amount": 249.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-eb-03",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "playshop",
+    "product": "eb-02-blister-fr",
+    "unit": "blister_case",
+    "price": {
+      "amount": 449.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-anime-25th-collection-eb-02",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "playshop",
+    "product": "op-09-blister-fr",
+    "unit": "blister_case",
+    "price": {
+      "amount": 349.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-nouveaux-empereurs-op-09",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "status": "unverified"
   }
 ]
