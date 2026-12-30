@@ -6,7 +6,7 @@ import { renderBundle, renderEvent, type Message } from "./render";
 import { briefing, roundup, type World } from "./screens";
 import { covers, dayIn, decide, hourIn, type Settings } from "./settings";
 import type { Row, Store } from "./store";
-import type { Event, Health } from "./types";
+import type { Event } from "./types";
 
 const HOUR = 3_600_000;
 const NEWS_FOR = 3 * 24 * HOUR; // older news is history, as in the monitoring
@@ -181,23 +181,6 @@ export async function round(to: Sender, world: World, slot: string, last: string
   const before = Number(last?.split(" ")[2] ?? 0);
   await send(to, roundup(world, Math.max(before, world.now - 24 * HOUR)));
   await to.store.put("round", `${slot} ${world.now}`);
-}
-
-/** Says once that the monitoring stopped, and once that it is back. */
-export async function watch(to: Sender, settings: Settings, health: Health | null, meta: Map<string, string>, now: number): Promise<boolean> {
-  const last = health?.worker.last_ok_at;
-  if (!last) return false;
-  const limit = (health.stopped_after_minutes ?? 90) * 60_000;
-  const stopped = now - Date.parse(last) > limit;
-  const known = meta.get("stopped_since");
-  if (stopped === Boolean(known)) return stopped;
-  const title = stopped
-    ? { en: "The monitoring stopped. New offers will not arrive until it is back.", he: "הניטור נעצר. הצעות חדשות לא יגיעו עד שיחזור." }
-    : { en: "The monitoring is back. What was missed is being checked now.", he: "הניטור חזר לפעול. מה שהתפספס נבדק עכשיו." };
-  const at = stopped ? last : new Date(now).toISOString();
-  if (settings.categories.includes("health")) await send(to, renderEvent({ id: "watch", key: "health:monitor", at, category: "health", priority: 1, title }, settings));
-  await (stopped ? to.store.put("stopped_since", last) : to.store.drop("stopped_since"));
-  return stopped;
 }
 
 export const newsSince = (now: number): string => new Date(now - NEWS_FOR).toISOString();
