@@ -21407,5 +21407,293 @@
     "checked_at": "2026-12-30T07:43:43Z"
    }
   ]
+ },
+ {
+  "supplier": "gamelife-it",
+  "checked_at": "2026-12-30T09:29:14Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/www.gamelife.it",
+    "rating": 1.6,
+    "scale": 5,
+    "count": 1571,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers describe pre-orders that came late, up to three weeks after release, and some that were cancelled.",
+      "text_he": "קונים מתארים הזמנות מוקדמות שהגיעו באיחור, עד שלושה שבועות אחרי היציאה, וכאלה שבוטלו.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several online orders came with items missing or with the wrong product.",
+      "text_he": "כמה הזמנות באתר הגיעו עם פריטים חסרים או עם מוצר לא נכון.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers say gift cards were blocked for weeks and that messages went unanswered.",
+      "text_he": "קונים כותבים שכרטיסי מתנה נחסמו לשבועות, ושפניות נשארו בלי מענה.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-30T09:29:14Z",
+    "as_of": "2026-12-30T09:29:14Z",
+    "caution": {
+     "en": "The page says the chain invited no reviews lately, so unhappy buyers may be over-represented.",
+     "he": "העמוד מציין שהרשת לא הזמינה ביקורות לאחרונה, ולכן ייתכן שקונים לא מרוצים מיוצגים בו יותר."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/GameLife+Milano",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 512,
+    "as_of": "2026-12-30T09:12:00Z",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "themes": [],
+    "caution": {
+     "en": "The rating of one shop, at Via Torino in Milan. Three others in the area have 3.6 to 3.9. It is not about online orders.",
+     "he": "הדירוג של סניף אחד, בוויה טורינו במילאנו. שלושה סניפים אחרים באזור מדורגים 3.6 עד 3.9. הוא לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/03217130966",
+    "checked_at": "2026-12-30T09:29:14Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names GAMELIFE S.R.L., Piazza Castello 21, Milan, and the number is valid.",
+    "text_he": "מרשם המע\"מ האירופי מציין את GAMELIFE S.R.L., Piazza Castello 21, מילאנו, והמספר תקף.",
+    "topic": "registration",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://it.trustpilot.com/review/www.gamelife.it",
+    "checked_at": "2026-12-30T09:29:14Z",
+    "kind": "third_party_report",
+    "text": "Trustpilot says the chain has not answered any of its negative reviews.",
+    "text_he": "ב-Trustpilot כתוב שהרשת לא ענתה לאף אחת מהביקורות השליליות.",
+    "rule": "complaints_unanswered",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "kortingopspeelgoed-nl",
+  "checked_at": "2026-12-30T09:29:14Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.webwinkelkeur.nl/webshop/Kortingopspeelgoed-nl_1206720/reviews",
+    "rating": 9.6,
+    "scale": 10,
+    "count": 700,
+    "recent_count": 49,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe fast delivery and orders without trouble.",
+      "text_he": "קונים מתארים משלוח מהיר והזמנות בלי בעיות.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says the product's box arrived already opened. The shop answered and offered help.",
+      "text_he": "קונה אחד כותב שאריזת המוצר הגיעה פתוחה. החנות ענתה והציעה עזרה.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-30T09:29:14Z",
+    "as_of": "2026-12-30T09:29:14Z",
+    "caution": {
+     "en": "Reviews from WebwinkelKeur and Bol.com, mostly about toys. The ones we read say nothing about cards or pre-orders.",
+     "he": "ביקורות מ-WebwinkelKeur ומ-Bol.com, רובן על צעצועים. באלה שקראנו אין דבר על קלפים או על הזמנות מוקדמות."
+    }
+   },
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/Kortingopspeelgoed.nl+Kerk-Avezaath",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 13,
+    "as_of": "2026-12-30T09:12:00Z",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "themes": []
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/NL/vat/001914201B46",
+    "checked_at": "2026-12-30T09:29:14Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names the business KROON SPEELGOED in Kerk-Avezaath, and the number is valid.",
+    "text_he": "מרשם המע\"מ האירופי מציין את העסק KROON SPEELGOED ב-Kerk-Avezaath, והמספר תקף.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.webwinkelkeur.nl/webshop/Kortingopspeelgoed-nl_1206720",
+    "checked_at": "2026-12-30T09:29:14Z",
+    "kind": "third_party_report",
+    "text": "A Dutch shop quality mark lists it as an approved member since 27 August 2019. Its last legal check was in September 2024.",
+    "text_he": "תו איכות הולנדי לחנויות מציג אותה כחברה מאושרת מאז 27 באוגוסט 2019. הבדיקה המשפטית האחרונה הייתה בספטמבר 2024.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2019-08-27"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "speelgoed-westland",
+  "checked_at": "2026-12-30T09:29:14Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/Speelgoed+Westland+Van+de+Kasteelestraat+22+'s-Gravenzande",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 61,
+    "as_of": "2026-12-30T09:28:00Z",
+    "checked_at": "2026-12-30T09:28:00Z",
+    "themes": [],
+    "caution": {
+     "en": "The rating of the physical shop, listed there as Top 1 Toys Westland. It is not about online orders.",
+     "he": "הדירוג של החנות הפיזית, שמופיעה שם בשם Top 1 Toys Westland. הוא לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/NL/vat/005086436B38",
+    "checked_at": "2026-12-30T09:29:14Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names the business BMJ SPEELGOED at Van de Kasteelestraat 22, 's-Gravenzande, and the number is valid.",
+    "text_he": "מרשם המע\"מ האירופי מציין את העסק BMJ SPEELGOED ב-Van de Kasteelestraat 22, 's-Gravenzande, והמספר תקף.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://sgravenzande.nu/ondernemers/speelgoed-westland/",
+    "checked_at": "2026-12-30T09:29:14Z",
+    "kind": "third_party_report",
+    "text": "The town's shop guide lists the toy shop in the centre and says it has been there for almost 25 years.",
+    "text_he": "מדריך החנויות של העיירה מציג את חנות הצעצועים במרכז, וכותב שהיא פועלת כמעט 25 שנה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-30T09:29:14Z"
+   }
+  ]
+ },
+ {
+  "supplier": "importpokecoree-fr",
+  "checked_at": "2026-12-30T09:29:14Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.trustindex.io/reviews/importpokecoree.com",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 708,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise careful packing.",
+      "text_he": "קונים משבחים אריזה קפדנית.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe parcels that arrived on time.",
+      "text_he": "קונים מתארים חבילות שהגיעו בזמן.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-30T09:29:14Z",
+    "as_of": "2026-12-30T09:29:14Z",
+    "caution": {
+     "en": "659 of the reviews come from eBay and 49 from Google. Many of the eBay ones are automatic, and none that we read is about a pre-order on its own site.",
+     "he": "659 מהביקורות הן מ-eBay ו-49 מגוגל. רבות מאלה שב-eBay אוטומטיות, ואף אחת מאלה שקראנו לא עוסקת בהזמנה מוקדמת באתר שלה."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/23999470479",
+    "checked_at": "2026-12-30T09:29:14Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names IMPORTPOKECOREE at the shop's address in Amnéville, and the number is valid.",
+    "text_he": "מרשם המע\"מ האירופי מציין את IMPORTPOKECOREE בכתובת החנות ב-Amnéville, והמספר תקף.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rubypayeur.com/societe/importpokecoree-999470479",
+    "checked_at": "2026-12-30T09:29:14Z",
+    "kind": "third_party_report",
+    "text": "A copy of the French company register shows an active company, created on 1 January 2026.",
+    "text_he": "עותק של מרשם החברות הצרפתי מציג חברה פעילה שהוקמה ב-1 בינואר 2026.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2026-01-01"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/importpokecoree.com",
+    "checked_at": "2026-12-27T11:14:00Z",
+    "kind": "third_party_report",
+    "text": "The address importpokecoree.com was registered on 2025-11-18.",
+    "text_he": "הכתובת importpokecoree.com נרשמה בתאריך 2025-11-18.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-11-18"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://importpokecoree.com/conditions-generales-de-vente/",
+    "checked_at": "2026-12-30T09:29:14Z",
+    "kind": "retailer_page",
+    "text": "A buyer who cancels a confirmed pre-order gets back only 70% of the money.",
+    "text_he": "קונה שמבטל הזמנה מוקדמת מאושרת מקבל בחזרה רק 70% מהכסף.",
+    "rule": "cancellation_fee",
+    "severity": 3
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-30T09:29:14Z"
+   }
+  ]
  }
 ]
