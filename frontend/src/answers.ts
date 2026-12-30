@@ -169,7 +169,7 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
     if (!file) return { say: t(research.loaded ? "agent.failed" : "agent.loading"), facts: [], gap: null };
     const hot = file.items.filter((i) => ["super_hot", "hot", "hot_forwarding"].includes(i.tier));
     const shown = (hot.length ? hot : file.items.filter((i) => i.stage === "active" && i.tier !== "expired" && i.tier !== "needs_verification")).slice(0, 5);
-    return { say: hot.length ? tn("ask.hot.say", hot.length) : t("ask.hot.none"), facts: shown.map((i) => ({ title: `${products.find((p) => p.id === i.product)?.code ?? i.product} ${i.unit ? kindName(i.unit) : ""}, ${i.supplier_name}`, value: t(`opp.tier.${i.tier}`), detail: t("ask.checks", { n: i.checks.filter((c) => c.passed === true).length, all: i.checks.length }), hash: `#/opportunities?id=${encodeURIComponent(i.id)}`, url: i.url, at: i.verified_at })), gap: null };
+    return { say: hot.length ? tn("ask.hot.say", hot.length) : t("ask.hot.none"), facts: shown.map((i) => ({ title: `${products.find((p) => p.id === i.product)?.code ?? i.product} ${i.unit ? kindName(i.unit) : ""}, ${i.supplier_name}`, value: t(i.grade ? `grade.${i.grade}` : `opp.tier.${i.tier}`), detail: t("ask.checks", { n: i.checks.filter((c) => c.passed === true).length, all: i.checks.length }), hash: `#/opportunities?id=${encodeURIComponent(i.id)}`, url: i.url, at: i.verified_at })), gap: null };
   },
   israel(s) {
     const found = shownSuppliers.filter((x) => shippingStatus(x) === "confirmed" && (!s.country || x.country === s.country)).toSorted(byTrust);

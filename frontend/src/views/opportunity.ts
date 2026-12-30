@@ -118,6 +118,7 @@ export function opportunityPage(i: Opportunity, all: Opportunity[]): Html {
       </div>
     </article>
     ${conflictBox(i)}
+    ${i.grade && section(t("grade.why"), html`<p>${tierTag(i)}</p>${i.grade_because?.length ? html`<ul class="points points-limit">${i.grade_because.map((x) => html`<li>${icon("question")}<span>${term("why", x)}</span></li>`)}</ul>` : html`<p>${t("grade.why.none")}</p>`}<p class="fine">${t("grade.note")}</p>`)}
     <div class="split even">
       ${section(t("hot.why"), pointList(i, "reason") || html`<p class="quiet">${t("hot.why.none")}</p>`)}
       ${section(t("hot.limits"), pointList(i, "limit") || html`<p class="quiet">${t("hot.limits.none")}</p>`)}

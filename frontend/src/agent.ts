@@ -1,6 +1,7 @@
 import { game } from "./game";
 import { inOwnersWords } from "./words";
 import type { Confidence, Finding } from "./identity";
+import type { Grade } from "./intel";
 import type { Allocation, AllocationReasonId } from "./allocation";
 import type { Language, OfferState, ShippingStatus, Verification } from "./data";
 
@@ -238,6 +239,9 @@ export interface Opportunity {
   /** How much of the weight is known, 0 to 100. */
   coverage: number;
   tier: Tier;
+  /** The class a buyer reads, and what decided it. Missing in an older file, and once the offer is over. */
+  grade?: Grade;
+  grade_because?: string[];
   /** Its last change of class, and what caused it: gates, "deadline" or "score". */
   tier_changed: { at: string; before: Tier; after: Tier; because: (GateId | "deadline" | "score")[] } | null;
   /** It needs verification, and its price makes that worth the work. */

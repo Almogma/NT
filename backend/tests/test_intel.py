@@ -1,13 +1,16 @@
 """Warning signs, the seven scores of a supplier, honest health, and the command center's file."""
 
 import json
+import re
 from datetime import date, timedelta
+from pathlib import Path
+from typing import get_args
 
 import pytest
-from pinned import pinned
+from pinned import SAMPLES, pinned
 from test_daily import NOW, OFFER, RATED, Days, edit_offer
 
-from ntintel import guard, intel
+from ntintel import grade, guard, intel
 from ntintel.cloud import gather_intelligence
 from ntintel.dataset import Finding, Payment, ReviewTheme, Risk, read_dataset
 from ntintel.dimensions import DIMENSIONS, dimensions
@@ -15,10 +18,11 @@ from ntintel.health import Channel
 from ntintel.history import Change
 from ntintel.items import Text
 from ntintel.operations import BotDelivery, Collected, operations
-from ntintel.risks import signals
+from ntintel.risks import Signal, signals
 from ntintel.rules import rules
 
 SHOP = "nosolomerch"
+GRADE = Path(grade.__file__).read_text()
 PAGE = {"url": "https://page.test/", "checked_at": NOW, "text": "Said.", "text_he": "נאמר."}
 
 
@@ -271,3 +275,25 @@ def test_research_that_learns_is_not_a_shop_that_changes():
     assert kind("israel", "no", "confirmed", "monitoring") == "shipping_policy"
     assert kind("credibility", "84", "86") is None
     assert kind("credibility", "68", "72") == "credibility"
+
+
+def test_the_samples_of_the_site_have_this_shape():
+    for name, model in {"intel": intel.Intel, "profiles": intel.Profiles}.items():
+        text = (SAMPLES / f"{name}.json").read_text()
+        kept = model.model_validate_json(text).model_dump_json(exclude_none=True)
+        assert json.loads(kept) == json.loads(text)
+
+
+def test_the_site_has_words_for_every_code_it_can_get():
+    words = (SAMPLES.parent / "messages/intel.ts").read_text()
+    codes = {
+        "event.kind": get_args(intel.EventKind),
+        "event.step": get_args(intel.NextStep),
+        "review.kind": get_args(intel.ReviewKind),
+        "grade": grade.GRADES,
+        "why": [*grade.UNPROVEN, *grade.DANGER, *re.findall(r'append\(\s*"(\w+)"', GRADE)],
+        "dim": DIMENSIONS,
+        "signal.kind": get_args(Signal.model_fields["category"].annotation),
+    }
+    said = [f'"{group}.{code}":' for group, all in codes.items() for code in all]
+    assert [key for key in said if key not in words] == []

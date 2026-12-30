@@ -1,0 +1,326 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-24T08:50:00Z",
+ "suppliers": {
+  "nosolomerch": {
+   "dimensions": [
+    {
+     "id": "business_trust",
+     "score": 70,
+     "confidence": 64,
+     "because": [
+      "legal_notice"
+     ],
+     "proof": [
+      {
+       "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+       "at": "2026-12-17T08:27:50Z"
+      }
+     ]
+    },
+    {
+     "id": "payment_safety",
+     "score": 100,
+     "confidence": 100,
+     "because": [
+      "card",
+      "paypal"
+     ],
+     "proof": [
+      {
+       "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+       "at": "2026-12-17T08:27:50Z"
+      }
+     ]
+    },
+    {
+     "id": "fulfillment_reliability",
+     "score": 8,
+     "confidence": 53,
+     "because": [
+      "delivery_good",
+      "undelivered_orders"
+     ],
+     "proof": [
+      {
+       "url": "https://www.trustpilot.com/review/nosolomerch.com",
+       "at": "2026-12-22T08:30:02Z"
+      },
+      {
+       "url": "https://www.opinamos.io/nosolomerch",
+       "at": "2026-12-23T02:31:04Z"
+      }
+     ]
+    },
+    {
+     "id": "allocation_confidence",
+     "confidence": 0,
+     "because": [],
+     "proof": []
+    },
+    {
+     "id": "pricing_competitiveness",
+     "confidence": 0,
+     "because": [],
+     "proof": []
+    },
+    {
+     "id": "shipping_suitability",
+     "score": 0,
+     "confidence": 100,
+     "because": [
+      "israel_no"
+     ],
+     "proof": [
+      {
+       "url": "https://nosolomerch.com/content/3-terminos-y-condiciones-de-uso",
+       "at": "2026-12-17T08:27:50Z"
+      }
+     ]
+    },
+    {
+     "id": "evidence_completeness",
+     "score": 52,
+     "confidence": 100,
+     "because": [
+      "no_policies"
+     ],
+     "proof": []
+    }
+   ],
+   "risks": [
+    {
+     "id": "undelivered_orders",
+     "category": "verified_complaint",
+     "severity": 4,
+     "text": "Five reports on two sites tell of paid orders, mostly pre-orders, that were not delivered in 2024 and early 2025, with no answer to messages. How they ended is not known. The four Trustpilot reviews, from October 2025 to December 2026, are good.",
+     "text_he": "חמישה דיווחים בשני אתרים מספרים על הזמנות ששולמו, רובן מוקדמות, ולא סופקו ב-2024 ובתחילת 2025, בלי מענה להודעות. לא ידוע איך זה הסתיים. ארבע הביקורות ב-Trustpilot, מאוקטובר 2025 עד דצמבר 2026, טובות.",
+     "url": "https://www.opinamos.io/nosolomerch",
+     "at": "2026-12-17T20:26:50Z",
+     "review": false
+    },
+    {
+     "id": "refund_terms_unread",
+     "category": "automated_indicator",
+     "severity": 1,
+     "at": "2026-12-17T20:26:50Z",
+     "review": false
+    }
+   ]
+  },
+  "oupi": {
+   "dimensions": [
+    {
+     "id": "business_trust",
+     "score": 91,
+     "confidence": 65,
+     "because": [
+      "legal_notice",
+      "registration"
+     ],
+     "proof": [
+      {
+       "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+       "at": "2026-12-17T08:27:50Z"
+      },
+      {
+       "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/05878983766",
+       "at": "2026-12-17T09:08:50Z"
+      }
+     ]
+    },
+    {
+     "id": "payment_safety",
+     "score": 100,
+     "confidence": 100,
+     "because": [
+      "card",
+      "paypal"
+     ],
+     "proof": [
+      {
+       "url": "https://oupi.eu/en/",
+       "at": "2026-12-17T08:27:50Z"
+      }
+     ]
+    },
+    {
+     "id": "fulfillment_reliability",
+     "score": 89,
+     "confidence": 62,
+     "because": [
+      "delivery_bad",
+      "delivery_good"
+     ],
+     "proof": [
+      {
+       "url": "https://www.trustpilot.com/review/oupi.eu",
+       "at": "2026-12-17T06:33:50Z"
+      }
+     ]
+    },
+    {
+     "id": "allocation_confidence",
+     "confidence": 0,
+     "because": [],
+     "proof": []
+    },
+    {
+     "id": "pricing_competitiveness",
+     "confidence": 0,
+     "because": [],
+     "proof": []
+    },
+    {
+     "id": "shipping_suitability",
+     "score": 100,
+     "confidence": 100,
+     "because": [
+      "israel_confirmed",
+      "us_warehouse",
+      "cost_known",
+      "tracked_or_insured"
+     ],
+     "proof": [
+      {
+       "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+       "at": "2026-12-17T08:27:50Z"
+      }
+     ]
+    },
+    {
+     "id": "evidence_completeness",
+     "score": 64,
+     "confidence": 100,
+     "because": [
+      "no_history"
+     ],
+     "proof": []
+    }
+   ],
+   "risks": []
+  },
+  "turol": {
+   "dimensions": [
+    {
+     "id": "business_trust",
+     "score": 65,
+     "confidence": 90,
+     "because": [
+      "registration",
+      "legal_notice",
+      "trading",
+      "recent_decline"
+     ],
+     "proof": [
+      {
+       "url": "https://www.trustpilot.com/review/turolgames.com",
+       "at": "2026-12-17T18:23:50Z"
+      },
+      {
+       "url": "https://www.iberinform.es/empresa/10709931/turol-games",
+       "at": "2026-12-17T18:23:50Z"
+      },
+      {
+       "url": "https://www.turolgames.com/en/content/2-aviso-legal-turol-games",
+       "at": "2026-12-17T18:23:50Z"
+      },
+      {
+       "url": "https://forum.corvusbelli.com/threads/turol-games-envios-a-todo-el-mundo-all-around-the-world.24417/",
+       "at": "2026-12-17T18:23:50Z"
+      }
+     ]
+    },
+    {
+     "id": "payment_safety",
+     "confidence": 0,
+     "because": [],
+     "proof": []
+    },
+    {
+     "id": "fulfillment_reliability",
+     "score": 55,
+     "confidence": 87,
+     "because": [
+      "delivery_bad",
+      "delivery_good",
+      "preorder_bad",
+      "refund_bad",
+      "refund_good"
+     ],
+     "proof": [
+      {
+       "url": "https://www.trustpilot.com/review/turolgames.com",
+       "at": "2026-12-17T18:24:19Z"
+      },
+      {
+       "url": "https://www.trustami.com/review/turolgames-com-rating",
+       "at": "2026-12-22T14:34:45Z"
+      }
+     ]
+    },
+    {
+     "id": "allocation_confidence",
+     "score": 15,
+     "confidence": 100,
+     "because": [
+      "depends_on_distributor",
+      "past_broken"
+     ],
+     "proof": [
+      {
+       "url": "https://www.trustami.com/review/turolgames-com-rating",
+       "at": "2026-12-17T18:23:50Z"
+      },
+      {
+       "url": "https://www.trustpilot.com/review/turolgames.com",
+       "at": "2026-12-17T18:24:19Z"
+      }
+     ]
+    },
+    {
+     "id": "pricing_competitiveness",
+     "confidence": 0,
+     "because": [],
+     "proof": []
+    },
+    {
+     "id": "shipping_suitability",
+     "score": 50,
+     "confidence": 100,
+     "because": [
+      "israel_international_unconfirmed",
+      "cost_known"
+     ],
+     "proof": [
+      {
+       "url": "https://www.turolgames.com/en/content/3-terminos-y-condiciones-de-uso",
+       "at": "2026-12-17T18:23:50Z"
+      }
+     ]
+    },
+    {
+     "id": "evidence_completeness",
+     "score": 76,
+     "confidence": 100,
+     "because": [
+      "no_payment"
+     ],
+     "proof": []
+    }
+   ],
+   "risks": [
+    {
+     "id": "recent_decline",
+     "category": "verified_complaint",
+     "severity": 4,
+     "text": "Most reviews from the last year are bad: orders that did not ship, unanswered messages and pre-orders cancelled after months. The older ones are mostly good.",
+     "text_he": "רוב הביקורות מהשנה האחרונה רעות: הזמנות שלא נשלחו, הודעות בלי מענה והזמנות מוקדמות שבוטלו אחרי חודשים. הישנות טובות ברובן.",
+     "url": "https://www.trustpilot.com/review/turolgames.com",
+     "at": "2026-12-17T18:23:50Z",
+     "review": false
+    }
+   ]
+  }
+ }
+}

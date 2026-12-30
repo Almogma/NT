@@ -8,6 +8,7 @@ import { icon } from "../icons";
 import { lifecycle } from "../lifecycle";
 import { live, liveSummary } from "../live";
 import { research } from "../research";
+import { verdictOf, verdictTag } from "./center";
 import { empty, outside, section } from "../view";
 
 /** The middle value, or null for none. */
@@ -40,6 +41,16 @@ function channel(name: (typeof CHANNELS)[number]): Html {
   return html`<div><dt>${t(`alerts.channel.${name}`)}</dt><dd class="${c?.configured && (c.last_error ? "health-failing" : "health-ok")}">${text}${sent && html` <small class="muted">${t("health.sent", { sent: formatNumber(sent.sent_24h), failed: formatNumber(sent.failed_24h) })}</small>`}</dd></div>`;
 }
 
+/** The four parts of the work, each with what was measured. A page that opens is not proof that alerts arrive. */
+function verdict(): Html | null {
+  const file = research.intel;
+  if (!file) return null;
+  const now = verdictOf(file);
+  return section(t("ops.title"), html`<p>${verdictTag(now)}</p><p class="muted">${t(now === "unknown" && file.operations.state !== "unknown" ? "ops.old" : "ops.lead")}</p>
+    <ul class="ops-steps">${file.operations.steps.map((s) => html`<li class="card"><div class="card-body"><h3>${t(`ops.step.${s.id}`)}</h3><p>${verdictTag(s.state)}</p>
+      <dl class="facts">${s.measures.map((m) => html`<div><dt>${term("ops.measure", m.id)}</dt><dd class="${(m.state === "degraded" || m.state === "down") && "bad-text"}">${m.state === "unknown" ? t("ops.state.unknown") : m.of === undefined ? formatNumber(m.value) : t("health.of", { n: formatNumber(m.value), total: formatNumber(m.of) })}</dd></div>`)}</dl></div></li>`)}</ul>`);
+}
+
 export function healthTab(): Html {
   if (live.from !== "cloud") return empty(liveSummary(), { text: t("sources.tab.health"), hash: "#/sources" }, "clock");
   const now = Date.now();
@@ -56,6 +67,7 @@ export function healthTab(): Html {
   const waiting = day && Object.values(day.topics).reduce((sum, x) => sum + x.pending, 0);
   const runs = research.runs?.runs.filter((r) => r.agent === "monitor" && age(r.started_at) < 1440) ?? [];
   return html`
+    ${verdict()}
     <p class="live-line ${live.trusted ? "live-ok" : "live-bad"}">${t(live.trusted ? "health.on" : "health.off")}</p>
     <p>${liveSummary()}</p>
     <div class="stats">

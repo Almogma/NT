@@ -4,11 +4,11 @@ type Trend = { status: string; compared: number; up: number; down: number; same:
 interface Market { units: Record<string, { trends: Record<string, Trend> }>; moves: object[] }
 const market = (): Market => structuredClone(agentFiles["market.json"]) as Market;
 
-test("the home page holds its five parts and nothing else until asked", async ({ page }) => {
+test("the home page holds its six parts and nothing else until asked", async ({ page }) => {
   await cloud(page);
   await agents(page);
   await page.goto("#/command");
-  await expect(page.locator("#main h2:visible")).toHaveText(["The market today", "Hot Opportunities", "Upcoming sets", "Reliable stores", "What is new in Naruto"]);
+  await expect(page.locator("#main h2:visible")).toHaveText(["Right now", "The market today", "Hot Opportunities", "Upcoming sets", "Reliable stores", "What is new in Naruto"]);
   await page.getByRole("button", { name: "Customise this page" }).click();
   await page.getByLabel("What changed").check();
   await page.getByLabel("Reliable stores").uncheck();

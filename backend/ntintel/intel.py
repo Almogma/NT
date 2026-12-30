@@ -28,6 +28,7 @@ from ntintel.runs import EVERY_MINUTES, Runs
 from ntintel.sites import Sites
 
 DAY = timedelta(hours=24)
+SMALLEST_MOVE = 1  # percent. A shop that rounds its price did not make it cheaper.
 EVENTS_FOR = timedelta(days=7)
 MOST_EVENTS = 150
 MOST_REVIEWS = 120
@@ -89,6 +90,7 @@ class Event(Model):
     country: str | None = None
     detected_at: AwareDatetime
     verified_at: AwareDatetime | None = None  # when its page was last read
+    field: str | None = None  # what changed, such as "israel" or "usa"
     before: str | None = None
     after: str | None = None
     price_minor: int | None = None
@@ -129,7 +131,7 @@ class AllocationRow(Model):
         "sold_out",
         "announced",
     ]
-    confidence: int | None
+    confidence: int | None = None
     guaranteed: str | None = None
     reducible: str | None = None
     refund_if_cut: str | None = None
@@ -354,6 +356,7 @@ class Builder:
         return Event(
             id=change.id,
             kind=kind,
+            field=change.field,
             title=change.title,
             product=change.product,
             unit=item.unit if item else None,
@@ -521,6 +524,8 @@ def _kind(change: Change) -> EventKind | None:
             if change.after in OPEN and change.before not in OPEN and change.before != "unknown":
                 return "preorder_opened" if change.after == "preorder" else "restock"
         case "opportunity", "price" if change.price and change.price.percent:
+            if abs(change.price.percent) < SMALLEST_MOVE:
+                return None
             return "price_drop" if change.price.percent < 0 else "price_rise"
         case "msrp", ("price" | "added") if change.after:
             return "official_price"

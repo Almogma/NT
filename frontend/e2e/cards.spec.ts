@@ -46,8 +46,8 @@ test("the menu folds to icons that keep their names", async ({ page, isMobile })
   await page.getByRole("button", { name: "Fold the menu" }).click();
   await page.reload();
   await expect(page.locator("#app")).toHaveClass(/slim/);
-  await page.locator(".rail").getByRole("link", { name: "Calendar" }).click();
-  await expect(page.locator("h1")).toHaveText("Calendar");
+  await page.locator(".rail").getByRole("link", { name: "Shipping optimizer" }).click();
+  await expect(page).toHaveURL(/#\/calculator/);
   await page.getByRole("button", { name: "Open the menu" }).click();
   await expect(page.locator("#app")).not.toHaveClass(/slim/);
 });

@@ -16,6 +16,8 @@ export interface DoorOffer {
   /** A deposit is not what the goods cost, so nothing can be worked out from it. */
   deposit: boolean;
   unit: string | null;
+  /** How many units in one order. One when left out. */
+  units?: number;
   product: ProductFacts;
   shop: Omit<ShopFacts, "rates"> & {
     rates?: readonly Rate[];
@@ -77,14 +79,14 @@ export function notesOf({ ways: found, postage_below }: Door, country: string | 
 }
 
 /** Null when there is no price to start from, or no exchange rate for it. */
-export function toDoor({ price, deposit, unit, product, shop }: DoorOffer, rates: Rates | null): Door | null {
+export function toDoor({ price, deposit, unit, units = 1, product, shop }: DoorOffer, rates: Rates | null): Door | null {
   if (deposit) return null;
   const { routeCost } = ways({ shop: () => ({ ...shop, rates: (shop.rates ?? []).map((r) => ({ url: "", checked_at: "", kind: "retailer_page", price: null, from: null, up_to: null, up_to_kg: null, ...r })) }), product: () => product });
   const israel = shop.israel === "confirmed" ? true : shop.israel === "no" || shop.israel === "forwarder" ? false : null;
   const reach: Record<Way, boolean | null> = { direct: israel, shipmycards: shop.america, redbox_us: shop.america, redbox_eu: shop.netherlands };
   // Goods that are in Israel already do not go abroad first.
   const open = WAYS.filter((w) => reach[w] && (shop.country !== "IL" || w === "direct"));
-  const purchase = { id: "door", supplier: "door", lines: [{ label: "", quantity: 1, price, product: "door", unit }], parcels: 1, domesticShipping: null, directShipping: null };
+  const purchase = { id: "door", supplier: "door", lines: [{ label: "", quantity: units, price, product: "door", unit }], parcels: 1, domesticShipping: null, directShipping: null };
   const costs = open.map((w) => routeCost([purchase], ROUTES[w], OPTIONS, rates));
   if (!routeCost([purchase], ROUTES.direct, OPTIONS, rates)) return null;
   // A gap makes a sum look low, so a way with fewer gaps comes first.

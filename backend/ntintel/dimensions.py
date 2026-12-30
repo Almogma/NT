@@ -84,7 +84,7 @@ class Dimension(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     id: DimensionId
-    score: int | None  # None: not enough is known
+    score: int | None = None  # None: not enough is known
     confidence: int  # percent: how much evidence there is
     because: list[str] = []  # what raised or lowered it, in ids
     proof: list[Proof] = []

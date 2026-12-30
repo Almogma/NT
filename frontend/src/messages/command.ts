@@ -62,6 +62,7 @@ export const command = {
   "market.window.day": ["Last day", "יממה"],
   "market.window.week": ["Last week", "שבוע"],
   "market.window.month": ["Last month", "חודש"],
+  "market.window.quarter": ["Last 90 days", "90 יום"],
   "market.trend.booster_box": ["Box prices", "מחירי בוקסים"],
   "market.trend.booster_case": ["Case prices", "מחירי קייסים"],
   "market.trend.of": ["{down} fell, {up} rose, {same} unchanged", "{down} ירדו, {up} עלו, {same} בלי שינוי"],
