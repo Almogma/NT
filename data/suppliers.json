@@ -29583,8 +29583,8 @@
       {
         "method": "paypal",
         "evidence": {
-          "url": "https://www.nobleknight.com/ordering-and-shipping",
-          "checked_at": "2026-12-23T08:21:00Z",
+          "url": "https://www.nobleknight.com/payment-information",
+          "checked_at": "2026-12-30T10:28:00Z",
           "kind": "retailer_page",
           "text": "Takes PayPal.",
           "text_he": "מקבלת PayPal.",
@@ -29594,11 +29594,11 @@
       {
         "method": "card",
         "evidence": {
-          "url": "https://www.nobleknight.com/ordering-and-shipping",
-          "checked_at": "2026-12-23T08:21:00Z",
+          "url": "https://www.nobleknight.com/payment-information",
+          "checked_at": "2026-12-30T10:28:00Z",
           "kind": "retailer_page",
-          "text": "Takes credit cards.",
-          "text_he": "מקבלת כרטיסי אשראי.",
+          "text": "Takes Visa, Mastercard, Discover and American Express.",
+          "text_he": "מקבלת Visa, ‏Mastercard, ‏Discover ו-American Express.",
           "quote": null
         }
       }
@@ -38481,14 +38481,16 @@
       "evidence": [
         {
           "url": "https://www.metagames.hu/szallitas",
-          "checked_at": "2026-10-07T19:52:00Z",
+          "checked_at": "2026-12-30T10:28:00Z",
           "kind": "retailer_page",
-          "text": "Delivers in Hungary, and quotes delivery inside the EU by email. Israel is not mentioned.",
-          "text_he": "שולחת בהונגריה, ומשלוח בתוך האיחוד האירופי בהצעת מחיר במייל. ישראל לא מוזכרת.",
-          "quote": null
+          "text": "The shipping page now names only Hungary, and no longer mentions delivery abroad.",
+          "text_he": "עמוד המשלוחים מציין עכשיו רק את הונגריה, ולא מזכיר עוד משלוח לחו\"ל.",
+          "quote": "Magyarország teljes területére szállítunk."
         }
       ],
-      "carriers": [],
+      "carriers": [
+        "GLS"
+      ],
       "cost": null,
       "delivery_time": null,
       "minimum_order": null,
@@ -38501,7 +38503,7 @@
         "method": "card",
         "evidence": {
           "url": "https://www.metagames.hu/szallitas",
-          "checked_at": "2026-10-07T19:52:00Z",
+          "checked_at": "2026-12-30T10:28:00Z",
           "kind": "retailer_page",
           "text": "Takes cards online through Barion.",
           "text_he": "מקבלת כרטיסים באתר דרך Barion.",
@@ -38512,7 +38514,7 @@
         "method": "bank_transfer",
         "evidence": {
           "url": "https://www.metagames.hu/szallitas",
-          "checked_at": "2026-12-26T09:31:19Z",
+          "checked_at": "2026-12-30T10:28:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer is among the payment methods the shop lists.",
           "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
@@ -38523,7 +38525,7 @@
         "method": "cash_on_delivery",
         "evidence": {
           "url": "https://www.metagames.hu/szallitas",
-          "checked_at": "2026-12-26T09:31:19Z",
+          "checked_at": "2026-12-30T10:28:00Z",
           "kind": "retailer_page",
           "text": "Cash on delivery is among the payment methods the shop lists.",
           "text_he": "תשלום במסירה מופיע בין אמצעי התשלום שהחנות מציגה.",
@@ -39945,7 +39947,7 @@
     "kind": "retailer",
     "website": "https://adventurecardz.de/",
     "status": "needs_verification",
-    "naruto_listed": false,
+    "naruto_listed": true,
     "ships_to_israel": null,
     "accepts_paypal": true,
     "wholesale": null,
@@ -39994,6 +39996,14 @@
         "text": "Names the company AdventureCards GbR in Hamburg, VAT number DE343202614.",
         "text_he": "מציינת את החברה AdventureCards GbR בהמבורג, מספר מע\"מ DE343202614.",
         "quote": null
+      },
+      {
+        "url": "https://adventurecardz.de/products/naruto-card-game-gaara-st-03-starter-deck-en",
+        "checked_at": "2026-12-30T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Has a page for the English Gaara starter deck, ST-03, marked \"Coming soon\". It cannot be ordered yet.",
+        "text_he": "יש לה עמוד לחפיסת ההתחלה של גאארה באנגלית, ST-03, שמסומן \"בקרוב\". עוד אי אפשר להזמין.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -40002,7 +40012,9 @@
     "bandai_games": [
       "one_piece"
     ],
-    "naruto_languages": [],
+    "naruto_languages": [
+      "en"
+    ],
     "sells_cases": null,
     "links": [
       {
@@ -47587,6 +47599,15 @@
           "checked_at": "2026-12-29T22:01:00Z",
           "kind": "retailer_page"
         }
+      },
+      {
+        "channel": "phone",
+        "value": "0766854221",
+        "source": {
+          "url": "https://www.knightlygaming.co.za/pages/contact",
+          "checked_at": "2026-12-30T10:28:00Z",
+          "kind": "retailer_page"
+        }
       }
     ],
     "claims": [
@@ -47597,10 +47618,18 @@
         "text": "Lists Bandai's NT-01 box of 24 packs, the double pack and three starter decks in English. All were sold out, with no price shown.",
         "text_he": "מציגה את בוקס NT-01 של Bandai, 24 חבילות, את המארז הכפול ושלוש חפיסות התחלה באנגלית. הכול אזל, ולא הוצג מחיר.",
         "quote": null
+      },
+      {
+        "url": "https://www.knightlygaming.co.za/pages/contact",
+        "checked_at": "2026-12-30T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Gives an address in Cape Town, 9 3rd Road, and answers by WhatsApp and email on weekdays. No company register number is shown.",
+        "text_he": "מציינת כתובת בקייפטאון, 9 3rd Road, ועונה בוואטסאפ ובמייל בימי חול. לא מוצג מספר רישום של חברה.",
+        "quote": null
       }
     ],
     "risks": [],
-    "city": null,
+    "city": "Cape Town",
     "premises": [],
     "bandai_games": [
       "one_piece"

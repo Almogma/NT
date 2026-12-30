@@ -428,7 +428,7 @@
     "max_per_customer": null,
     "note": "The page takes orders and shows 7 in stock, but is also labelled sold out. The supplier has not confirmed an allocation, so an order may be cancelled.",
     "url": "https://brickznmore.myshopify.com/products/naruto-card-game-display-01-eng-preorder-release-2027",
-    "checked_at": "2026-12-28T21:54:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "Naruto Card Game - Display 01 [ENG] PreOrder - Release: 2027"
   },
@@ -769,7 +769,7 @@
     "max_per_customer": null,
     "note": "The price rose from €350 to €550. The page still takes orders, does not say how many boxes it has, and its box picture is AI-made.",
     "url": "https://opssmarket.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
-    "checked_at": "2026-12-27T12:24:00Z",
+    "checked_at": "2026-12-29T12:21:00Z",
     "status": "unverified",
     "title": "NT01 ENTER Naruto Uzumaki Booster Box Naruto Card Game"
   },
@@ -1154,7 +1154,7 @@
     "max_per_customer": null,
     "note": "A free waiting list, not a sale. No price or quantity has been announced.",
     "url": "https://jctstore.jp/en/box/naruto-card-game-booster-nt-01-box",
-    "checked_at": "2026-12-29T04:25:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "NARUTO CARD GAME Booster Pack ENTER: Naruto Uzumaki! [NT-01] Box (Japanese Ver.)"
   },
@@ -1168,7 +1168,7 @@
     "max_per_customer": null,
     "note": "A free waiting list, not a sale. No price or quantity has been announced.",
     "url": "https://jctstore.jp/en/box/naruto-card-game-starter-deck-st-01",
-    "checked_at": "2026-12-29T04:25:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "NARUTO CARD GAME Starter Deck Naruto Uzumaki [ST-01] (Japanese Ver.)"
   },
@@ -1627,7 +1627,7 @@
     "product": "nt-01-ja",
     "unit": "booster_case",
     "price": {
-      "amount": 983,
+      "amount": 981,
       "currency": "USD"
     },
     "state": "preorder",
@@ -1635,7 +1635,7 @@
     "max_per_customer": null,
     "note": "The page names no set code, read here as NT-01. It speaks of 12 boxes in the case, but says the contents may still change.",
     "url": "https://www.kantgame21.com/prodotto/naruto-card-game-2/",
-    "checked_at": "2026-12-29T04:27:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "NARUTO CARD GAME – SEALED CASE – PRE-ORDER (jap)"
   },
@@ -1652,7 +1652,7 @@
     "max_per_customer": null,
     "note": "The page names no set code, read here as NT-01.",
     "url": "https://www.kantgame21.com/prodotto/naruto-card-game/",
-    "checked_at": "2026-12-29T04:27:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "Naruto card game booster box JAP (PRE-ORDER)"
   },
@@ -1669,7 +1669,7 @@
     "max_per_customer": null,
     "note": "Coming soon: the page offers only a notice when it can be ordered. It names no set code, read here as NT-01, and gives 30 July 2027 as the date.",
     "url": "https://aquitaz.se/en/collections/naruto-card-game-booster-box/products/naruto-card-game-naruto-booster-box-jp",
-    "checked_at": "2026-12-29T04:27:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: Naruto Booster Box (JP)"
   },
@@ -1734,7 +1734,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
-    "checked_at": "2026-12-29T04:25:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -1750,7 +1750,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-naruto-uzumaki-st-01/",
-    "checked_at": "2026-12-29T04:25:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -1766,7 +1766,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-sasuke-uchiha-st-02/",
-    "checked_at": "2026-12-29T04:25:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -1782,7 +1782,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-gaara-st-03/",
-    "checked_at": "2026-12-29T04:25:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -1798,7 +1798,7 @@
     "max_per_customer": null,
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-double-pack-set-vol-1-dp-01/",
-    "checked_at": "2026-12-29T04:25:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -2074,7 +2074,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://krucisgames.es/producto/naruto-card-game-enter-naruto-uzumaki-nt-01-caja-de-24-sobres-eng/",
-    "checked_at": "2026-12-28T12:21:00Z",
+    "checked_at": "2026-12-29T21:41:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: ENTER: Naruto Uzumaki [NT-01] – Caja de 24 sobres (ENG)"
   },
@@ -2803,7 +2803,7 @@
     "max_per_customer": null,
     "note": "Marked as a pre-order, and also with a form for a stock notice.",
     "url": "https://www.stalozaidimai.eu/en/naruto-card-game-sasuke-uchiha-st-02-beginners-deck",
-    "checked_at": "2026-12-29T04:25:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "Naruto Card Game Sasuke Uchiha ST-02 Beginners Deck"
   },
@@ -2820,7 +2820,7 @@
     "max_per_customer": null,
     "note": "Marked as a pre-order, and also with a form for a stock notice.",
     "url": "https://www.stalozaidimai.eu/en/naruto-card-game-gaara-st-03-beginners-deck",
-    "checked_at": "2026-12-29T04:25:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "Naruto Card Game Gaara ST-03 Beginners Deck"
   },
@@ -3295,7 +3295,7 @@
     "max_per_customer": null,
     "note": "The page names no edition, read here as Japanese. The order may be cancelled, and a buyer who backs out loses the deposit.",
     "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
-    "checked_at": "2026-12-29T04:29:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-01 漩渦鳴人"
   },
@@ -3312,7 +3312,7 @@
     "max_per_customer": null,
     "note": "The page names no edition, read here as Japanese. The order may be cancelled, and a buyer who backs out loses the deposit.",
     "url": "https://www.tcsundries.com/products/naruto-card-game-st-02-starter-deck-sasuke-uchiha",
-    "checked_at": "2026-12-29T04:29:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-02 宇智波佐助"
   },
@@ -3329,7 +3329,7 @@
     "max_per_customer": null,
     "note": "The page names no edition, read here as Japanese. The order may be cancelled, and a buyer who backs out loses the deposit.",
     "url": "https://www.tcsundries.com/products/naruto-card-game-st-03-starter-deck-gaara",
-    "checked_at": "2026-12-29T04:29:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-03 我愛羅"
   },
@@ -3406,12 +3406,13 @@
       "currency": "MYR"
     },
     "state": "preorder",
-    "quantity": null,
+    "quantity": 11,
     "max_per_customer": null,
     "note": "Paid in full when ordering, with no cancelling and no refund.",
     "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
-    "checked_at": "2026-12-29T09:07:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game Naruto Uzumaki NT-01 English Booster Box [Pre Order]"
   },
   {
     "supplier": "varma-cards-my",
@@ -3422,12 +3423,13 @@
       "currency": "MYR"
     },
     "state": "preorder",
-    "quantity": null,
+    "quantity": 24,
     "max_per_customer": null,
     "note": "Paid in full when ordering, with no cancelling and no refund.",
     "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-st-01-english-starter-deck-pre-order-",
-    "checked_at": "2026-12-29T09:07:00Z",
-    "status": "unverified"
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game Naruto Uzumaki ST-01 English Starter Deck [Pre Order]"
   },
   {
     "supplier": "varma-cards-my",
@@ -3474,7 +3476,7 @@
     "max_per_customer": null,
     "note": "A display of six decks. Orders close on 6 January 2027. Delivery only inside Australia.",
     "url": "https://chaohubrosebery.com.au/product/naruto-card-game-starter-deck-display-naruto-uzumaki-st-01-preorder/",
-    "checked_at": "2026-12-29T09:07:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -3699,7 +3701,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.knightlygaming.co.za/collections/naruto-card-game",
-    "checked_at": "2026-12-29T22:01:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -3712,7 +3714,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.knightlygaming.co.za/collections/naruto-card-game",
-    "checked_at": "2026-12-29T22:01:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -3725,7 +3727,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.knightlygaming.co.za/collections/naruto-card-game",
-    "checked_at": "2026-12-29T22:01:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -3738,7 +3740,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.knightlygaming.co.za/collections/naruto-card-game",
-    "checked_at": "2026-12-29T22:01:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -3751,7 +3753,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.knightlygaming.co.za/collections/naruto-card-game",
-    "checked_at": "2026-12-29T22:01:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified"
   },
   {
@@ -3778,9 +3780,9 @@
     "state": "preorder",
     "quantity": null,
     "max_per_customer": null,
-    "note": null,
+    "note": "The page shows it in stock and takes orders, does not say how many boxes there are, and describes one box of 24 packs.",
     "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
-    "checked_at": "2026-12-30T04:28:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
     "title": "Pre-Order: Bandai - Naruto Card Game NT-01 (Enter: NARUTO UZUMAKI Booster Display)"
   },
@@ -3848,9 +3850,9 @@
     "max_per_customer": null,
     "note": "The page names no language, only the Hong Kong edition, read here as Japanese. Pre-orders may close early.",
     "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/6723483255832576",
-    "checked_at": "2026-12-30T04:28:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
-    "title": "Starter Deck -宇智波佐助- [ST-02] (行版)"
+    "title": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -宇智波佐助- [ST-02] (行版) Sasuke Uchiha"
   },
   {
     "supplier": "g-point-hobby-hk",
@@ -3865,9 +3867,9 @@
     "max_per_customer": null,
     "note": "The page names no language, only the Hong Kong edition, read here as Japanese. Pre-orders may close early.",
     "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/5883593811165184",
-    "checked_at": "2026-12-30T04:28:00Z",
+    "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
-    "title": "Starter Deck -我愛羅- [ST-03] (行版)"
+    "title": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -我愛羅- [ST-03] (行版) Gaara"
   },
   {
     "supplier": "curiosity-video-games",
@@ -3948,5 +3950,189 @@
     "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-double-pack-set-vol-1-dp-01",
     "checked_at": "2026-12-30T06:05:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "turol",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 25,
+      "currency": "EUR"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page shows both pre-order and out-of-stock labels. Ask before relying on it.",
+    "url": "https://www.turolgames.com/en/naruto-tcg/136129-naruto-card-game-naruto-uzumaki-st-01-beginners-deck-english",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game Naruto Uzumaki ST-01 Beginners Deck (English)"
+  },
+  {
+    "supplier": "turol",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 25,
+      "currency": "EUR"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page shows both pre-order and out-of-stock labels. Ask before relying on it.",
+    "url": "https://www.turolgames.com/en/naruto-tcg/136130-naruto-card-game-sasuke-uchiha-st-02-beginners-deck-english",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game Sasuke Uchiha ST-02 Beginners Deck (English)"
+  },
+  {
+    "supplier": "turol",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 25,
+      "currency": "EUR"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page shows both pre-order and out-of-stock labels. Ask before relying on it.",
+    "url": "https://www.turolgames.com/en/naruto-tcg/136131-naruto-card-game-gaara-st-03-beginners-deck-english",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game Gaara ST-03 Beginners Deck (English)"
+  },
+  {
+    "supplier": "turol",
+    "product": "dp-01-en",
+    "unit": "display",
+    "price": {
+      "amount": 120,
+      "currency": "EUR"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page shows both pre-order and out-of-stock labels. Ask before relying on it.",
+    "url": "https://www.turolgames.com/en/naruto-tcg/136132-naruto-card-game-double-pack-set-vol1-dp-01-display-8-packs-english",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game Double Pack Set vol.1 DP-01 Display (8 Packs) (English)"
+  },
+  {
+    "supplier": "gamers-guild-az",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 17.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. There is a stock notice button.",
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto: Card Game - Naruto Uzumaki Starter Deck [ST-01] (Pre-Order)"
+  },
+  {
+    "supplier": "gamers-guild-az",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 17.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. There is a stock notice button.",
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-sasuke-uchiha-starter-deck-st-02",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto: Card Game - Sasuke Uchiha Starter Deck [ST-02] (Pre-Order)"
+  },
+  {
+    "supplier": "gamers-guild-az",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 17.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. There is a stock notice button.",
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-gaara-starter-deck-st-03",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto: Card Game - Gaara Starter Deck [ST-03] (Pre-Order)"
+  },
+  {
+    "supplier": "gamers-guild-az",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Out of stock. There is a stock notice button.",
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-double-pack-set-dp-01",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto: Card Game - Enter: Naruto Uzumaki Double Pack Set [DP-01] (Pre-Order)"
+  },
+  {
+    "supplier": "hobby-genki",
+    "product": "playmat-001-ja",
+    "unit": "accessory",
+    "price": {
+      "amount": 4550,
+      "currency": "JPY"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page names no language, read here as Japanese.",
+    "url": "https://hobby-genki.com/en/naruto-series/107737-naruto-card-game-official-playmat-naruto-vs-sasuke-.html",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "NARUTO Card Game Official Playmat -Naruto vs Sasuke-"
+  },
+  {
+    "supplier": "hobby-genki",
+    "product": "playmat-arriving-ja",
+    "unit": "accessory",
+    "price": {
+      "amount": 4550,
+      "currency": "JPY"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page names no language, read here as Japanese.",
+    "url": "https://hobby-genki.com/en/naruto-series/107738-naruto-card-game-official-playmat-arriving-2027-.html",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "NARUTO Card Game Official Playmat -Arriving 2027-"
+  },
+  {
+    "supplier": "adventurecardz-de",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": null,
+    "state": "announced",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "Marked \"Coming soon\" and also sold out. The page shows EUR 0.01, which is not a real price.",
+    "url": "https://adventurecardz.de/products/naruto-card-game-gaara-st-03-starter-deck-en",
+    "checked_at": "2026-12-30T10:28:00Z",
+    "status": "unverified",
+    "title": "Naruto Card Game - Gaara ST-03 Starter Deck [EN]"
   }
 ]
