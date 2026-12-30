@@ -2,14 +2,14 @@
 import { accountOf } from "../accounts";
 import { credibilityBand, moveBadge, offerTitle, place } from "../cards";
 import { monogram } from "../art";
-import { openRisks, recordOf, type ReviewProfile } from "../credibility";
+import { openRisks, recordOf, unprotected, type ReviewProfile } from "../credibility";
 import type { Language, Supplier } from "../data";
 import { EDITIONS } from "../data";
 import { formatStamp } from "../dates";
 import { STOCKS, stockOf, type Stock } from "../stock";
 import { factsOf, reaches, type Choice, type Facts } from "../explorer";
 import { html, type Html } from "../html";
-import { formatNumber, list, own, t, term, tn } from "../i18n";
+import { formatNumber, list, own, t, term, tn, tr } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { flag, kindName, language, stateName, supplierStatus, yesNo } from "../labels";
 import { reachOf, type Deal } from "../market";
@@ -116,7 +116,12 @@ export function storeCard(s: Supplier, extra?: Html | null, note?: Html | null, 
   </div></li>`;
 }
 
-export const warningPill = (): Html => html`<span class="pill pill-ask">${icon("question")}${t("order.warning")}</span>`;
+export const payPill = (s: Supplier): Html | null => unprotected(s) && html`<span class="pill pill-ask">${icon("card")}${t("unprotected.pill")}</span>`;
+/** That the money has no protection is said in words. Anything else that is known against the store is one general sign. */
+export function warningPills(s: Supplier): Html {
+  const [pay, risks] = [unprotected(s), openRisks(s, recordOf.get(s.id))];
+  return html`${payPill(s)}${risks.some((r) => r !== pay) && html`<span class="pill pill-ask">${icon("question")}${t("order.warning")}</span>`}`;
+}
 
 /** One line for a store: its score, where it is, whether it has something to order and whether that arrives. A press opens the whole card. */
 const TO = { "1": ["yes", "check", "glance.yes"], no: ["no", "cross", "glance.no"], unknown: ["none", "question", "glance.unknown"] } as const;
@@ -132,16 +137,19 @@ function reviewLink(r: ReviewProfile, _: number, all: ReviewProfile[]): Html {
   return outside(r.url, all.length === 1 ? t("reliable.source", { name }) : html`${name}: ${t("reliable.rating", { rating: formatNumber(r.rating), scale: r.scale })}, ${tn("cred.reviews.count", r.count)}`);
 }
 
-export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | "reliable" | null = null): Html {
+export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | "reliable" | "unprotected" | null = null): Html {
   const { s } = f;
+  const pay = list === "unprotected" && unprotected(s);
+  const said = (f.low ?? f.leads[0])?.offer.note;
+  const long = list === "reliable" || list === "unprotected";
   const reach = reachOf(f);
   return html`<li class="supplier order card"><details>
     <summary>${trustRing(f.trust)}
-      <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}${list === "reliable" && s.kind !== "retailer" && html`, ${kindName(s.kind)}`}</small></span>
-      <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${list === "reliable" ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${openRisks(s, recordOf.get(s.id)).length > 0 && warningPill()}${icon("chevron")}</span>
+      <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}${long && s.kind !== "retailer" && html`, ${kindName(s.kind)}`}</small></span>
+      <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${long ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${warningPills(s)}${icon("chevron")}</span>
     </summary>
     <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
-  </details>${list === "reliable" && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;
+  </details>${pay && html`<div class="row-pay">${lowPrice(f) || html`<p class="muted">${t("unprotected.price.none")}</p>`}${said && html`<p class="note">${tr(said)}</p>`}<p class="warn">${icon("card")}<span>${own(pay)} ${outside(pay.url, t("unprotected.source"))} <small>${t("date.checked", { when: formatStamp(pay.checked_at) })}</small></span></p></div>`}${long && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;
 }
 
 /** Stores under a heading for each state of their stock, those that can be ordered from first. */

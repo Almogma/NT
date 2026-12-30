@@ -30,7 +30,7 @@ import { allocationFor, allocationTag } from "./allocation";
 import { titleWarning } from "./identify";
 import { purchaseLine } from "./purchase";
 import { bandOptions, passesBand } from "./report";
-import { reachPill, stockPill, warningPill } from "./storecard";
+import { reachPill, stockPill, warningPills } from "./storecard";
 
 const TABS = {
   open: isOpen,
@@ -135,7 +135,7 @@ function orderRow({ offer: o, product, supplier, perBox }: Lead, extra: Html): H
     <summary>${trustRing(trust)}
       <span class="order-what"><b class="lead-name">${offerTitle(product, o.unit)}</b> ${language(product.language)}<small>${flag(supplier.country)} <bdi>${supplier.name}</bdi></small></span>
       <span class="order-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong></span>
-      <span class="tags">${trustWord(trust.band)}${stockPill(stockOf(o))}${reachPill(reachOf(factsOf(supplier)))}${o.price && known(measured) && premiumBadge(measured)}${risks.length > 0 && warningPill()}${followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>`}${icon("chevron")}</span>
+      <span class="tags">${trustWord(trust.band)}${stockPill(stockOf(o))}${reachPill(reachOf(factsOf(supplier)))}${o.price && known(measured) && premiumBadge(measured)}${warningPills(supplier)}${followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>`}${icon("chevron")}</span>
     </summary>
     <div class="order-more">
       <p class="tags">${state(o.state)}${o.price && !known(measured) && premiumBadge(measured)}${moveBadge(o)}${perBox !== null && o.unit === "booster_case" && html`<span class="tag">${t("price.perbox", { price: formatAbout(perBox, currency) })}</span>`}${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${accountOf(supplier.id)?.to_buy === "required" && html`<span class="tag">${icon("card")}${t("accounts.buy.required")}</span>`}</p>

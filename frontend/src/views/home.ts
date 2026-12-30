@@ -20,7 +20,7 @@ import { trustRing, trustWord } from "../signs";
 import { stockOf } from "../stock";
 import { channelById } from "../posts";
 import { empty, link, outside, section, segments } from "../view";
-import { reachPill, stockPill } from "./storecard";
+import { payPill, reachPill, stockPill } from "./storecard";
 
 const n = formatNumber;
 const oneDecimal = (x: number): string => n(Math.abs(Math.round(x * 10) / 10));
@@ -96,7 +96,7 @@ function dealCard(d: Deal): Html {
     <span class="deal-art">${productArt(product, o.unit)}</span>
     <div class="deal-what"><h4>${outside(o.url, offerTitle(product, o.unit))} ${language(product.language)}</h4>
       <p><a href="#/suppliers?id=${supplier.id}">${flag(supplier.country)} ${supplier.name}</a> <span class="muted">${t("deal.trust", { n: n(d.facts.trust.score!) })}</span> ${trustWord(d.facts.trust.band)}</p>
-      <p class="tags">${reachPill(d.reach)}</p></div>
+      <p class="tags">${reachPill(d.reach)}${payPill(d.facts.s)}</p></div>
     <div class="deal-price"><strong>${showPrice(o.price!)}</strong>
       ${d.gap !== null && premiumBadge(d.measured)}
       <small>${reference}</small>

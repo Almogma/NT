@@ -3,7 +3,7 @@ import { accountOf } from "./accounts";
 import { landedUnit } from "./assumptions";
 import { priceMove } from "./cards";
 import { collections } from "./collections";
-import { credibilityOf, recordOf, RULES, type Assessment } from "./credibility";
+import { credibilityOf, recordOf, RULES, unprotected, type Assessment } from "./credibility";
 import { EDITIONS, offers, productById, products, suppliers, type Product, type Supplier } from "./data";
 import { accepts, destinationsOf, type Place, type PlaceAnswer } from "./destinations";
 import { passesChecked } from "./freshness";
@@ -12,6 +12,7 @@ import { EDITION_WORDS, kindName, countryWords } from "./labels";
 import { messages } from "./messages";
 import { deals } from "./mine";
 import { toLead, byPrice, type Lead } from "./offers";
+import { bands } from "./msrp";
 import { estimateOf, known, offerPremium } from "./premiums";
 import { research } from "./research";
 import { isListed } from "./sites";
@@ -67,6 +68,11 @@ const scored = (f: Facts, least: number): boolean => f.trust.score !== null && f
 const released = (asked: (p: Product) => boolean): boolean => products.some((p) => asked(p) && isReleased(p));
 /** Whether "In stock" also has to count pre-orders, because nothing that is asked for can be on a shelf yet. */
 export const onlyPreorders = (params: URLSearchParams): boolean => !released(askedFor(params));
+
+/** Reliable, but nobody has read yet how one pays there. That is neither good news nor bad. */
+export const payUnknown = (): Facts[] => suppliers.map(factsOf).filter((f) => scored(f, RELIABLE_SCORE) && !f.s.payments.length && f.s.accepts_paypal === null && !unprotected(f.s));
+/** Whether what can still be bought costs no more than "slightly above" the reference. Null when there is no price to compare. */
+export const fairPrice = (f: Facts): boolean | null => (f.premium === null ? null : f.premium <= bands().edges[0]);
 
 /** What the listings say. A price that nobody can pay is still shown, but it is not compared with anything. */
 function goodsOf(s: Supplier, leads: Lead[], preorders: boolean): Pick<Facts, "leads" | "open" | "low" | "stock" | "ready" | "premium" | "landed" | "left"> {
@@ -180,7 +186,9 @@ const ASK: Record<string, (f: Facts, value: string) => boolean> = {
   edition: (f, v) => edition(f, v),
   stock: (f, v) => f.stock === v,
   ready: (f) => f.ready !== null && scored(f, READY_SCORE),
-  reliable: (f, v) => scored(f, RELIABLE_SCORE) && (f.reviews !== null) === (v === "1"),
+  // A store that only takes payments without protection stands in a list of its own.
+  reliable: (f, v) => scored(f, RELIABLE_SCORE) && !unprotected(f.s) && (f.reviews !== null) === (v === "1"),
+  unprotected: (f) => scored(f, RELIABLE_SCORE) && unprotected(f.s) !== null,
   // A store that lists Naruto may carry a set that nobody has looked for there yet.
   set: (f) => f.s.naruto_listed || f.leads.length > 0,
   sells: (f, v) => SELLS[v]?.(f) ?? true,
