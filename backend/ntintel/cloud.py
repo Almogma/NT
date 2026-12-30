@@ -55,6 +55,7 @@ from ntintel.dataset import (
     Supplier,
     Watch,
     WatchedOffer,
+    comes_later,
     find_problems,
     read_dataset,
 )
@@ -104,6 +105,7 @@ STALE_AFTER = timedelta(days=7)
 SHOP_PAGES = 28 if GAME.id == "naruto" else 10
 OTHERS_SHARE = 3  # one in so many turns is for pages that are not urgent
 ASKED_AGAIN = 8  # refused pages in one pass, read last and only where Shopify answers
+LATER = timedelta(hours=6)  # what a page of cards that are not in English lets others go first
 SITEMAPS = 4  # in one pass, after everything else: Shopify must not refuse the stock pages for them
 SITEMAP_AFTER = 2  # pages of Shopify in a short pass, which show that it answers this machine
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
@@ -448,6 +450,11 @@ class Pass:
         shop = self.shops.get((watch.url.host or "").removeprefix("www."))
         return self.habits.lead(shop, self.now)
 
+    def _yields(self, watch: Watch) -> timedelta:
+        """English cards first. A fixed wait and not a rank, or the others would never be read."""
+        product = self.products.get(watch.offer.product) if watch.offer else None
+        return LATER if product and comes_later(product.language) else timedelta()
+
     def _longest(self, watch: Watch) -> datetime:
         """What sorts pages by how long they waited."""
         asked = self.state.sources[watch.id].last_attempt_at
@@ -583,7 +590,9 @@ class Pass:
                 w.id in refused,
                 not self.state.sources[w.id].hinted,
                 self._pace(w) >= 1,
-                at - self._lead(w) if (at := self.state.sources[w.id].next_run_at) else first,
+                at - self._lead(w) + self._yields(w)
+                if (at := self.state.sources[w.id].next_run_at)
+                else first,
             )
         )
         left_out = {w.id for w in shops} - {w.id for w in self._turns(shops, refused)}
@@ -608,7 +617,9 @@ class Pass:
         never = datetime.min.replace(tzinfo=UTC)
         again = sorted(
             (w for w in shops if w.id in refused),
-            key=lambda w: self.state.sources[w.id].last_attempt_at or never,
+            key=lambda w: (
+                at + self._yields(w) if (at := self.state.sources[w.id].last_attempt_at) else never
+            ),
         )[:ASKED_AGAIN]
         return [w for w in shops if w in first or w in kept or w in again]
 
@@ -1744,7 +1755,14 @@ def _at_credible_shops(
         if o.origin == "offer" and o.unit in units and outbox.trusted(o) and o.route != "none"
         if now - o.verified_at <= SEEN_LATELY
     ]
-    listed.sort(key=lambda o: (o.route not in REACH, o.route != "direct", premium_of(o) or 0))
+    listed.sort(
+        key=lambda o: (
+            comes_later(o.language),
+            o.route not in REACH,
+            o.route != "direct",
+            premium_of(o) or 0,
+        )
+    )
     offers = [o for o in listed if o.state in OPEN and not refused(o, now)]
     return offers, [o for o in listed if o.state == "sold_out" and o.monitored]
 
@@ -1848,7 +1866,8 @@ def _news_since(files: daily.Files, since: datetime) -> list[outbox.Event]:
     # What a new shop sells says that it is new.
     sold = {e.card["supplier"]["id"] for e in found.values() if e.card}
     told = [e for e in found.values() if e.category != "new_supplier" or e.ref not in sold]
-    return sorted(told, key=lambda e: e.at, reverse=True)
+    told.sort(key=lambda e: e.at, reverse=True)
+    return sorted(told, key=outbox.later)
 
 
 def share_with_bot(files: daily.Files, parent: Path, now: datetime) -> None:

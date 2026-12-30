@@ -70,6 +70,9 @@ list goes on.
    offer for it. Open the product's page and record the offer. When the page does not answer, record it with state
    `unknown` and no price, and say in the note that only the shop's list was seen. The product in brackets is a guess
    from the link: check it, and leave out a product of an older Naruto game.
+   **English cards come first** in this whole list, by the owner's rule of 30 December 2026. French gets no priority:
+   take listings of French cards, and searches in French, only after the English ones are done. Record what you find
+   with its true language all the same.
 4. **Search** for each keyword, and for news of the last days about the game: pre-orders, sealed cases,
    wholesale, allocations, registration of interest, distributors, restocks, new products. Search in the
    language of the keyword. Limit some searches to x.com, reddit.com, facebook.com or instagram.com:

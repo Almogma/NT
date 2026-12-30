@@ -46,6 +46,9 @@ For each listing that changed:
 Write what looks wrong in the data as one line in `/mnt/project-files/naruto-watch/doubts.md`: the listing's id, the
 page, what is wrong and why you think so. The next web research checks it. Don't add a line that is already there.
 
+Judge listings of English cards first, and name them first in what you write. The owner wants mainly English, and French
+has no priority. Always say the language of the cards.
+
 ## 3. Tell the owner, or not
 
 Write only when it helps the owner to decide or act: something worth buying opened, dropped or is about to close, an

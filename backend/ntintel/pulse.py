@@ -18,7 +18,7 @@ from pathlib import Path
 from ntintel.closed import why_closed
 from ntintel.cloud import Live, Problem
 from ntintel.connectors import OPEN
-from ntintel.dataset import Dataset, Supplier, read_dataset
+from ntintel.dataset import Dataset, Supplier, comes_later, read_dataset
 from ntintel.history import Change, Changes
 from ntintel.items import Item, money
 from ntintel.opportunities import Opportunities, Opportunity
@@ -82,8 +82,9 @@ def pulse(
     return "\n".join(lines).rstrip()
 
 
-def _order(item: Opportunity) -> tuple[bool, float]:
-    return item.state not in OPEN, item.market_gap if item.market_gap is not None else 1000
+def _order(item: Opportunity) -> tuple[bool, bool, float]:
+    gap = item.market_gap if item.market_gap is not None else 1000
+    return item.state not in OPEN, comes_later(item.language), gap
 
 
 def _section(title: str, rows: Iterable[str]) -> list[str]:

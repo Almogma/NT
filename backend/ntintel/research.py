@@ -32,7 +32,14 @@ from ntintel.closed import why_closed
 from ntintel.cloud import Live, State
 from ntintel.connectors import product_slug, read_codes
 from ntintel.credibility import credibility
-from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
+from ntintel.dataset import (
+    DATA_DIR,
+    Dataset,
+    Topic,
+    comes_later,
+    find_problems,
+    read_dataset,
+)
 from ntintel.freshness import Freshness, Record, note, overdue
 from ntintel.games import GAME, data_file, data_path
 from ntintel.identity import check_offer, identify
@@ -165,7 +172,8 @@ def due(
     sellers = {o.supplier for o in items if o.id in first}
     open_ = [r for r in records if r.record == "opportunity" and r.ref in hot and r not in waiting]
     open_ += [r for r in waiting if r.record == "opportunity"]
-    open_.sort(key=lambda r: first.get(r.ref, len(first)))
+    foreign = {o.id for o in items if comes_later(o.language)}
+    open_.sort(key=lambda r: (r.ref in foreign, first.get(r.ref, len(first))))
 
     rows = asked.waiting(asked_about, data)
     section(f"Shops the owner asked the bot about ({len(rows)} in all)", rows[:ASKED])

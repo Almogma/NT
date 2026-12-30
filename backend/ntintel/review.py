@@ -31,7 +31,7 @@ from ntintel.cloud import (
     _shares_a_limit,
 )
 from ntintel.connectors import OPEN, is_opening, is_reopening, is_restock
-from ntintel.dataset import Dataset, Watch
+from ntintel.dataset import Dataset, Watch, comes_later
 from ntintel.games import GAME
 from ntintel.hot import CREDIBLE_SHOP, UNITS, Reviews, good_price, premium_of, read_reviews, refused
 from ntintel.items import Text, listing_title, money
@@ -917,9 +917,9 @@ class Review:
             if openings and (watch.kind == "official_site" or self._language(watch) in openings):
                 pace[watch.id] = FASTER
                 if watch.kind == "official_site":
-                    quick[watch.id] = (False, False, False, 0)
+                    quick[watch.id] = (False, False, False, False, 0)
             if watch.connector == "shop_page":  # a shop where the game may appear at any moment
-                quick[watch.id] = (False, True, False, 0)
+                quick[watch.id] = (False, True, False, False, 0)
             if not watch.offer:
                 continue
             key = (watch.offer.supplier, watch.offer.product, watch.offer.unit)
@@ -940,6 +940,7 @@ class Review:
                     single,
                     not awaited,
                     item.route == "none",
+                    comes_later(item.language),
                     -(item.credibility or 0),
                 )
             if item.tier in HOT:

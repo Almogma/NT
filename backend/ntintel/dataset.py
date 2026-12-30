@@ -32,6 +32,14 @@ EvidenceKind = Literal[
 ]
 Verification = Literal["unverified", "corroborated", "verified"]
 Language = Literal["en", "ja", "fr"]
+
+
+def comes_later(language: str | None) -> bool:
+    """The owner's rule of 30 December 2026: English cards first, and no priority for French.
+    What names no language is not held back."""
+    return language not in ("en", None)
+
+
 Currency = Annotated[str, Field(pattern=r"^[A-Z]{3}$")]
 Country = Annotated[str, Field(pattern=r"^[A-Z]{2}$")]
 

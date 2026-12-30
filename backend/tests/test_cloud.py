@@ -792,3 +792,22 @@ def test_a_short_pass_ends_soon_after_a_sale_opened(site, monkeypatch):
 
     assert len(read("OutOfStock")) == 2
     assert read("InStock") == [site.urls[first]]
+
+
+def test_pages_of_cards_that_are_not_in_english_wait_longer_but_get_their_turn(site):
+    products = {p.id: p for p in site.data.products}
+    state = State()
+    every = Pass(site.data, None, state, None, START)
+    every._due()
+    pages = [w for w in every.watched if w.offer]
+    foreign = next(w for w in pages if products[w.offer.product].language != "en")
+    state.pace = {w.id: 0.5 for w in pages}
+
+    def turn_after(waited: float) -> bool:
+        for watch in every.watched:
+            state.sources[watch.id].next_run_at = START - timedelta(hours=1)
+        state.sources[foreign.id].next_run_at = START - timedelta(hours=waited)
+        return foreign in Pass(site.data, None, state, None, START, shop_pages=2)._due()
+
+    assert not turn_after(waited=2)
+    assert turn_after(waited=9)
