@@ -7,5 +7,45 @@
     "far_below": -40,
     "low_credibility": 40,
     "fresh_hours": 36
+  },
+  "dimensions": {
+    "business_trust": {
+      "identity": 0.45,
+      "history": 0.35,
+      "contact": 0.2
+    },
+    "fulfillment_reliability": {
+      "fulfilment": 0.6,
+      "reviews": 0.4
+    },
+    "risk_cost": {
+      "1": 4,
+      "2": 8,
+      "3": 18,
+      "4": 35,
+      "5": 60
+    },
+    "gap_span": [
+      -20,
+      40
+    ]
+  },
+  "risks": {
+    "young_domain_days": 365,
+    "price_too_low": -40,
+    "term_change_days": 14,
+    "one_star_percent": 40,
+    "one_star_least": 10,
+    "review_from_severity": 3
+  },
+  "operations": {
+    "read_hours": 24,
+    "read_share_ok": 80,
+    "read_share_down": 25,
+    "failing_share_ok": 15,
+    "failing_share_down": 90,
+    "checked_share_ok": 80,
+    "passes_share_ok": 70,
+    "bot_silent_minutes": 120
   }
 }

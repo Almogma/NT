@@ -25,6 +25,7 @@ from ntintel.cloud import ISRAEL
 from ntintel.direct import address
 from ntintel.health import Health
 from ntintel.items import Text
+from ntintel.operations import BotDelivery
 from ntintel.runs import write
 
 FILE = "watchdog.json"
@@ -73,7 +74,14 @@ class Told(Model):
 
 class Watchdog(Model):
     checked_at: AwareDatetime | None = None
+    delivery: BotDelivery | None = None  # counts only, of the last answer
     faults: list[Told] = []
+
+
+class Counted(Model):
+    sent: int = 0
+    waiting: int = 0
+    failed: int = 0
 
 
 class Bot(Model):
@@ -82,6 +90,7 @@ class Bot(Model):
     connected: bool
     last_run_at: AwareDatetime | None = None
     owner_failed_at: AwareDatetime | None = None  # since when Telegram takes no message for them
+    delivery: Counted | None = None  # of the last 24 hours
 
 
 def ask(client: httpx.Client, token: str, sleep: Callable = clock.sleep) -> Bot | None:
@@ -176,7 +185,13 @@ def main() -> int:
 
     memory = read(FILE, Watchdog) or Watchdog()
     with httpx.Client(timeout=15, follow_redirects=False) as client:
-        down = faults(ask(client, token), read("health.json", Health), now)
+        bot = ask(client, token)
+        down = faults(bot, read("health.json", Health), now)
+        if bot and bot.delivery:
+            told = bot.delivery
+            memory.delivery = BotDelivery(
+                at=now, sent_24h=told.sent, waiting=told.waiting, failed_24h=told.failed
+            )
         senders = alerts.configured(alerts.environment(), client)
         senders = {n: s for n, s in senders.items() if n in ("telegram", "discord")}
         problems = follow(memory, down, senders, now)

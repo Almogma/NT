@@ -23,7 +23,12 @@ from ntintel.msrp import estimated_price, official_price
 from ntintel.opportunities import Opportunities, Opportunity, shekels
 
 CURRENCY = "USD"
-WINDOWS = {"day": timedelta(days=1), "week": timedelta(days=7), "month": timedelta(days=30)}
+WINDOWS = {
+    "day": timedelta(days=1),
+    "week": timedelta(days=7),
+    "month": timedelta(days=30),
+    "quarter": timedelta(days=90),
+}
 ENOUGH = 3  # listings, before their changes are called a trend
 KEEP = WINDOWS["month"]
 CLOSED = ("announced", "interest_list", "sold_out")
@@ -50,6 +55,7 @@ class Trends(Model):
     day: Trend
     week: Trend
     month: Trend
+    quarter: Trend
 
 
 class Summary(Model):
@@ -78,12 +84,24 @@ class PriceReference(Model):
     kind: Literal["official", "estimate"]
 
 
+class Activity(Model):
+    """How lively one package's market is, in the last 30 days or since we began to look."""
+
+    sellers: int  # shops that sell it now
+    countries: int
+    spread: float | None  # percent: from the lowest price to the highest, over the median
+    opened: int  # times that orders opened, a restock included
+    sold_out: int
+    open_hours: float | None  # the median time a listing stayed open, of those that closed
+
+
 class Group(Summary):
     product: str
     unit: str
     language: Language
     prices: PriceRange | None
     reference: PriceReference | None
+    activity: Activity
 
 
 class About(Model):
@@ -203,6 +221,7 @@ def build(
                 language=members[0].item.language,
                 prices=_range(members, rates),
                 reference=_reference(data, product, unit),
+                activity=_activity(members, rates, now),
             )
             for (product, unit), members in sorted(groups.items())
         ],
@@ -330,6 +349,28 @@ def _openings(listing: Listing, now: datetime) -> Iterable[Opening]:
                 at=after.first_at,
                 url=after.url or listing.item.url,
             )
+
+
+def _activity(listings: list[Listing], rates: Rates, now: datetime) -> Activity:
+    selling = [x.item for x in listings if _is_open(x.item)]
+    turned = [opening for x in listings for opening in _openings(x, now)]
+    stayed = []
+    for listing in listings:
+        known = [r for r in listing.states if r.value in (*OPEN, *CLOSED)]
+        for after, before in zip(known, known[1:], strict=False):
+            if after.value == "sold_out" and before.value in OPEN and now - after.first_at <= KEEP:
+                stayed.append((after.first_at - before.first_at).total_seconds() / 3600)
+    prices = _range(listings, rates)
+    return Activity(
+        sellers=len({i.supplier for i in selling}),
+        countries=len({i.country for i in selling if i.country}),
+        spread=round((prices.high - prices.low) / prices.median * 100, 1)
+        if prices and prices.count > 1
+        else None,
+        opened=sum(o.after in OPEN for o in turned),
+        sold_out=sum(o.after == "sold_out" for o in turned),
+        open_hours=round(median(stayed), 1) if stayed else None,
+    )
 
 
 def _deals(listings: list[Listing]) -> list[Deal]:

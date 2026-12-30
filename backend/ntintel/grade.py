@@ -5,17 +5,14 @@ A low price never makes up for a doubt: what is known against the seller or miss
 decides first, and the price only after it. The limits are in data/intelligence.json.
 """
 
-import json
 from datetime import datetime, timedelta
-from functools import cache
 from typing import TYPE_CHECKING, Literal, get_args
-
-from pydantic import BaseModel, ConfigDict
 
 from ntintel.connectors import OPEN
 from ntintel.credibility import PROTECTION
-from ntintel.dataset import DATA_DIR, Supplier
+from ntintel.dataset import Supplier
 from ntintel.hot import measured, premium_of, refused
+from ntintel.rules import Grades, rules
 
 if TYPE_CHECKING:
     from ntintel.opportunities import Opportunity
@@ -45,23 +42,6 @@ UNPROVEN = (
 DANGER = ("supplier_high_risk", "preorders_broken")
 
 
-class Limits(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    min_credibility: int  # of a strong offer
-    max_premium: int  # percent above the reference price
-    max_market_gap: int  # percent from the median of other shops, where there is no reference
-    far_below: int  # percent: so low that it is a warning at a shop that is not credible
-    low_credibility: int  # below it a shop is a risk, whatever it asks
-    fresh_hours: int
-
-
-@cache
-def grade_limits() -> Limits:
-    rules = json.loads((DATA_DIR / "intelligence.json").read_text("utf-8"))
-    return Limits.model_validate(rules["grades"])
-
-
 def protected(supplier: Supplier | None) -> bool | None:
     """Whether a buyer can get money back through the way of paying. None when it is not known."""
     if supplier is None:
@@ -80,7 +60,7 @@ def value_of(item: "Opportunity") -> float | None:
     return piece.gap if piece else None
 
 
-def dangers(item: "Opportunity", supplier: Supplier | None, limits: Limits) -> list[str]:
+def dangers(item: "Opportunity", supplier: Supplier | None, limits: Grades) -> list[str]:
     found = [g for g in DANGER if g in item.gates]
     score = item.credibility
     trusted = score is not None and score >= limits.min_credibility
@@ -95,7 +75,7 @@ def dangers(item: "Opportunity", supplier: Supplier | None, limits: Limits) -> l
 
 
 def doubts(
-    item: "Opportunity", supplier: Supplier | None, limits: Limits, now: datetime
+    item: "Opportunity", supplier: Supplier | None, limits: Grades, now: datetime
 ) -> list[str]:
     """What keeps an offer of a decent shop below "strong"."""
     found = []
@@ -122,10 +102,10 @@ def doubts(
 
 
 def grade(
-    item: "Opportunity", supplier: Supplier | None, now: datetime, limits: Limits | None = None
+    item: "Opportunity", supplier: Supplier | None, now: datetime, limits: Grades | None = None
 ) -> tuple[Grade | None, list[str]]:
     """The class, and what decided it. None once the offer is over."""
-    limits = limits or grade_limits()
+    limits = limits or rules().grades
     if item.tier == "expired":
         return None, []
     if danger := dangers(item, supplier, limits):

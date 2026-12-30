@@ -7,8 +7,9 @@ from test_daily import NOW
 from test_hot import SURE, data, edit, edit_offer, official, rank, ship, shop  # noqa: F401
 
 from ntintel.dataset import Money, read_dataset
-from ntintel.grade import GRADES, grade_limits
+from ntintel.grade import GRADES
 from ntintel.opportunities import Rating
+from ntintel.rules import rules
 from ntintel.value import Measure, measure
 
 BOX = "nt-01-en"
@@ -127,7 +128,7 @@ def test_one_doubt_lowers_the_grade_whatever_the_price(data, why):  # noqa: F811
 
 
 def test_only_a_fresh_reading_is_strong(data):  # noqa: F811
-    late = NOW + timedelta(hours=grade_limits().fresh_hours + 1)
+    late = NOW + timedelta(hours=rules().grades.fresh_hours + 1)
     item, _ = rank(data, now=late)
     assert item.grade == "interesting" and "not_recent" in item.grade_because
 
