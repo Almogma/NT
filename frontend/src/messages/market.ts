@@ -83,8 +83,6 @@ export const market = {
   "prices.norate": ["No rate", "אין שער"],
   "prices.rates": ["Exchange rates from {source}, dated {date}.", "שערי חליפין מ-{source}, בתאריך {date}."],
   "prices.rates.none": ["Exchange rates are not loaded. You can enter your own in the calculator.", "שערי החליפין לא נטענו. אפשר להזין שערים משלך במחשבון."],
-  "prices.landed.help": ["The estimate adds what you entered in the calculator. Not included yet: {missing}.", "ההערכה מוסיפה את מה שהזנת במחשבון. עדיין לא כלולים: {missing}."],
-  "prices.landed.full": ["The estimate adds the shipping, fees and tax you entered in the calculator.", "ההערכה מוסיפה את המשלוח, העמלות והמיסים שהזנת במחשבון."],
   "prices.cheapest": ["Cheapest box", "הבוקס הזול"],
   "prices.stores": ["Stores with a price", "חנויות עם מחיר"],
   "prices.editions.lead": ["Prices of the two editions stay apart, because they are different products.", "המחירים של שתי המהדורות מוצגים בנפרד, כי אלה מוצרים שונים."],

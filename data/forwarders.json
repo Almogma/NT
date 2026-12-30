@@ -989,9 +989,53 @@
         "text": "Charges by real weight or by volume (centimetres multiplied, divided by 5,000), whichever is higher. Joining parcels costs $3 each, and storage is free for 21 days.",
         "text_he": "גובה לפי המשקל בפועל או לפי הנפח (מכפלת הסנטימטרים חלקי 5,000), הגבוה מביניהם. איחוד חבילות עולה 3 דולר לחבילה, והאחסון חינם ל-21 ימים.",
         "quote": null
+      },
+      {
+        "url": "https://redboxparcel.com/redboxPricing",
+        "checked_at": "2026-12-30T10:30:00Z",
+        "kind": "retailer_page",
+        "text": "From the US to the door: $27 up to 1 kg, $37 up to 2 kg, $47 up to 3 kg, $61 up to 5 kg, $95 up to 10 kg.",
+        "text_he": "מארה\"ב ועד הבית: 27 דולר עד 1 ק\"ג, 37 עד 2 ק\"ג, 47 עד 3 ק\"ג, 61 עד 5 ק\"ג ו-95 עד 10 ק\"ג.",
+        "quote": null
       }
     ],
-    "tariff": [],
+    "tariff": [
+      {
+        "url": "https://redboxparcel.com/redboxPricing",
+        "checked_at": "2026-12-30T10:30:00Z",
+        "kind": "retailer_page",
+        "text": "Joining parcels costs $3 for each one.",
+        "text_he": "איחוד חבילות עולה 3 דולר לכל חבילה.",
+        "quote": null,
+        "kind_of_fee": "consolidation",
+        "basis": "parcel",
+        "amount": {
+          "amount": 3,
+          "currency": "USD"
+        },
+        "plan": null,
+        "warehouse": null,
+        "free_days": null,
+        "up_to": null,
+        "unclear": false
+      },
+      {
+        "url": "https://redboxparcel.com/redboxPricing",
+        "checked_at": "2026-12-30T10:30:00Z",
+        "kind": "retailer_page",
+        "text": "Storage is free for 21 days, and then costs $4 a week.",
+        "text_he": "האחסון חינם ל-21 ימים, ואחר כך עולה 4 דולר לשבוע.",
+        "quote": null,
+        "kind_of_fee": "storage",
+        "basis": "days",
+        "amount": null,
+        "plan": null,
+        "warehouse": null,
+        "free_days": 21,
+        "up_to": null,
+        "unclear": false
+      }
+    ],
     "restrictions": [
       {
         "url": "https://redboxparcel.com/TnC.pdf",
@@ -1018,7 +1062,255 @@
         "quote": null
       }
     ],
-    "verified_at": "2026-12-30T10:00:00Z"
+    "verified_at": "2026-12-30T10:30:00Z",
+    "postage": [
+      {
+        "url": "https://redboxparcel.com/redboxPricing",
+        "checked_at": "2026-12-30T10:30:00Z",
+        "kind": "retailer_page",
+        "text": "From Western Europe to the door, by weight or volume, up to 20 kg. Taxes and state fees are extra.",
+        "text_he": "ממערב אירופה ועד הבית, לפי משקל או נפח, עד 20 ק\"ג. מסים ואגרות מדינה בנפרד.",
+        "quote": null,
+        "warehouse": "NL",
+        "currency": "USD",
+        "volume_divisor": 5000,
+        "steps": [
+          {
+            "up_to_kg": 0.25,
+            "amount": 21,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 0.5,
+            "amount": 23.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 1,
+            "amount": 25.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 1.5,
+            "amount": 30,
+            "per_100g": 0.9
+          },
+          {
+            "up_to_kg": 4,
+            "amount": 50,
+            "per_100g": 0.8
+          },
+          {
+            "up_to_kg": 5,
+            "amount": 52,
+            "per_100g": 0.8
+          },
+          {
+            "up_to_kg": 10,
+            "amount": 77,
+            "per_100g": 0.5
+          },
+          {
+            "up_to_kg": 11,
+            "amount": 84,
+            "per_100g": 0.7
+          },
+          {
+            "up_to_kg": 12,
+            "amount": 90,
+            "per_100g": 0.6
+          },
+          {
+            "up_to_kg": 13,
+            "amount": 95,
+            "per_100g": 0.5
+          },
+          {
+            "up_to_kg": 14,
+            "amount": 101,
+            "per_100g": 0.6
+          },
+          {
+            "up_to_kg": 16,
+            "amount": 111,
+            "per_100g": 0.5
+          },
+          {
+            "up_to_kg": 17,
+            "amount": 117,
+            "per_100g": 0.6
+          },
+          {
+            "up_to_kg": 18,
+            "amount": 122,
+            "per_100g": 0.5
+          },
+          {
+            "up_to_kg": 19,
+            "amount": 128,
+            "per_100g": 0.6
+          },
+          {
+            "up_to_kg": 20,
+            "amount": 133,
+            "per_100g": 0.5
+          }
+        ]
+      },
+      {
+        "url": "https://redboxparcel.com/redboxPricing",
+        "checked_at": "2026-12-30T10:30:00Z",
+        "kind": "retailer_page",
+        "text": "From the US to the door, by weight or volume, up to 20 kg. Taxes and state fees are extra.",
+        "text_he": "מארה\"ב ועד הבית, לפי משקל או נפח, עד 20 ק\"ג. מסים ואגרות מדינה בנפרד.",
+        "quote": null,
+        "warehouse": "US",
+        "currency": "USD",
+        "volume_divisor": 5000,
+        "steps": [
+          {
+            "up_to_kg": 0.25,
+            "amount": 21,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 0.5,
+            "amount": 24,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 1,
+            "amount": 27,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 4,
+            "amount": 57,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 5,
+            "amount": 61,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 7,
+            "amount": 71,
+            "per_100g": 0.5
+          },
+          {
+            "up_to_kg": 8,
+            "amount": 78.5,
+            "per_100g": 0.75
+          },
+          {
+            "up_to_kg": 9,
+            "amount": 88,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 10,
+            "amount": 95,
+            "per_100g": 0.75
+          },
+          {
+            "up_to_kg": 11,
+            "amount": 105,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 11.1,
+            "amount": 105.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 12,
+            "amount": 114,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 12.1,
+            "amount": 114.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 13,
+            "amount": 123,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 13.1,
+            "amount": 123.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 14,
+            "amount": 132,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 14.1,
+            "amount": 132.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 15,
+            "amount": 141,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 15.1,
+            "amount": 141.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 16,
+            "amount": 150,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 16.1,
+            "amount": 150.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 17,
+            "amount": 159,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 17.1,
+            "amount": 159.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 18,
+            "amount": 168,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 18.1,
+            "amount": 168.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 19,
+            "amount": 177,
+            "per_100g": 1
+          },
+          {
+            "up_to_kg": 19.1,
+            "amount": 177.5,
+            "per_100g": 0
+          },
+          {
+            "up_to_kg": 20,
+            "amount": 186,
+            "per_100g": 1
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "dealtas",

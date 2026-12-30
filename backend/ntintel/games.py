@@ -18,6 +18,7 @@ SHARED = {
     "accounts",
     "forwarders",
     "import_rules",
+    "parcels",
     "scoring",
     "monitoring",
 }

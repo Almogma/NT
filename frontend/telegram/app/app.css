@@ -58,6 +58,11 @@ h2 span { margin-inline-start: auto; color: var(--ink-3); font-size: 0.95rem; fo
 .cost b { font-size: 2.1rem; font-weight: 720; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .cost small { font-size: 1rem; }
 
+.home { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; font-size: 0.98rem; }
+.home .icon { flex: none; margin-top: 3px; color: var(--accent); }
+.without { display: block; color: var(--ink-3); font-weight: 400; }
+details summary { color: var(--ink-2); font-weight: 600; cursor: pointer; }
+
 .gauge { display: grid; gap: 7px; }
 .track { position: relative; display: block; height: 7px; border-radius: 9px; background: linear-gradient(90deg, #3f9c68, #cfa548 50%, #c4574a); }
 [dir="rtl"] .track { background: linear-gradient(270deg, #3f9c68, #cfa548 50%, #c4574a); }

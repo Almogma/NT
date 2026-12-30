@@ -5,6 +5,7 @@ import "@fontsource-variable/rubik";
 import "./app.css";
 import { Html, html } from "../../src/html";
 import { icon, type Icon } from "../../src/icons";
+import { doorLine, doorText } from "../door";
 import { SITE, hash, links, picture, premium, web } from "../render";
 import { CURRENCIES, DEFAULTS } from "../settings";
 import { ships } from "../shipping";
@@ -75,6 +76,16 @@ function gauge(c: Card): Html | false {
   return html`<div class="gauge ${kind}"><span class="track"><i style="inset-inline-start:${at}%"></i></span><span class="says">${text}</span></div>`;
 }
 
+/** The line of a push, without its picture and its bold letters. */
+const home = (c: Card): Html | false => { const text = doorLine(voice, c)?.replace(/^🏠 |<\/?b>/g, ""); return text ? html`<span class="home">${icon("home")}${text}</span>` : false; };
+function homeFull(c: Card): Html | false {
+  const door = doorText(voice, c);
+  return door !== null && html`<h3>${door.title}</h3>${door.none && html`<p>${door.none}</p>`}
+    <dl>${door.ways.map((w) => html`<div><dt>${w.name}</dt><dd>${w.sum}${w.without && html`<small class="without">${w.without}</small>`}</dd></div>`)}</dl>
+    ${door.made && html`<details><summary>${door.made.title}</summary><dl>${door.made.parts.map((p) => html`<div><dt>${p.name}</dt><dd>${p.price}</dd></div>`)}</dl></details>`}
+    ${door.notes.length > 0 && html`<ul class="points">${door.notes.map((n) => html`<li>${icon("question")}${n}</li>`)}</ul>`}`;
+}
+
 const chip = (label: string, answer: boolean | null): Html => {
   const [kind, mark, means] = answer === null ? ["unknown", "question", say("not known", "לא ידוע")] as const : answer ? ["yes", "check", say("ships", "שולחת")] as const : ["no", "cross", say("does not ship", "לא שולחת")] as const;
   return html`<span class="chip ${kind}">${icon(mark)}${label}<span class="sr">: ${means}</span></span>`;
@@ -88,6 +99,7 @@ const large = (c: Card): Html => {
     <span class="body">
       <span class="what">${name(c)}${c.product.language_stated === false && html` · ${voice.site("lang.unstated")}`}</span>
       <span class="cost">${cost ? html`<b>${cost.main}</b>${cost.other && html`<small>${cost.other}</small>`}` : html`<small>${voice.t("price.none")}</small>`}</span>
+      ${home(c)}
       ${gauge(c)}
       <span class="shop">${ring(score(c))}<span><b>${c.supplier?.name}</b><small>${flag(c.supplier?.country)}${place(c.supplier?.country)}</small></span></span>
       ${shipping(c)}
@@ -163,6 +175,7 @@ function openOffer(id: string): void {
       <span class="shop">${ring(score(c))}<span><b>${shop?.name}</b><small>${flag(shop?.country)}${[place(shop?.country), shop?.city].filter(Boolean).join(" · ")}</small></span></span>
       ${shipping(c)}
       <dl>${facts.filter(([, x]) => x).map(([k, x]) => html`<div><dt>${k}</dt><dd>${x}</dd></div>`)}</dl>
+      ${homeFull(c)}
       ${why.length > 0 && html`<h3>${voice.t("why")}</h3><ul class="points good">${why.map((x) => html`<li>${icon("check")}${x}</li>`)}</ul>`}
       ${but.length > 0 && html`<h3>${voice.t("watch")}</h3><ul class="points">${but.map((x) => html`<li>${icon("question")}${x}</li>`)}</ul>`}
       <div class="actions">

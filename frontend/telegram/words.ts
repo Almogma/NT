@@ -2,6 +2,7 @@
 import { agent } from "../src/messages/agent";
 import { allocation } from "../src/messages/allocation";
 import { common } from "../src/messages/common";
+import { door } from "../src/messages/door";
 import { identity } from "../src/messages/identity";
 import { CATEGORIES, isCategory } from "./categories";
 import type { Settings } from "./settings";
@@ -19,13 +20,6 @@ export const words = {
   "reference.estimate": ["Our estimate: {price}. Bandai has published no price yet", "אומדן שלנו: {price}. Bandai עוד לא פרסמה מחיר"],
   "price.none": ["No price shown yet", "עוד לא מוצג מחיר"],
   "price.deposit": ["deposit only", "מקדמה בלבד"],
-  "landed": ["Known cost up to Israel: {price}", "עלות ידועה עד ישראל: {price}"],
-  "landed.without": ["without {parts}", "לא כולל {parts}"],
-  "part.shipping": ["shipping", "משלוח"],
-  "part.payment_fee": ["payment fee", "עמלת תשלום"],
-  "part.taxes": ["taxes", "מסים"],
-  "part.duty": ["customs duty", "מכס"],
-  "part.vat": ["VAT", "מע״מ"],
   "credibility": ["Credibility {n}/100", "אמינות {n}/100"],
   "credibility.none": ["No credibility score yet", "אין עדיין ציון אמינות"],
   "reviews": ["⭐ {rating} ({n} reviews)", "⭐ {rating} ({n} ביקורות)"],
@@ -122,7 +116,7 @@ export const words = {
   "button.health": ["🩺 Monitoring status", "🩺 מצב הניטור"],
 } as const satisfies Record<string, readonly [string, string]>;
 
-const table: Record<string, readonly [string, string]> = { ...common, ...identity, ...allocation, ...agent, ...words };
+const table: Record<string, readonly [string, string]> = { ...common, ...identity, ...allocation, ...agent, ...door, ...words };
 export type Word = keyof typeof words;
 type Values = Record<string, string | number>;
 
@@ -136,7 +130,7 @@ export class Voice {
   constructor(
     private readonly settings: Pick<Settings, "language" | "currency">,
     /** Shekels for one unit of each currency. */
-    private readonly rates: Record<string, number> = {},
+    readonly rates: Record<string, number> = {},
   ) {
     this.he = settings.language === "he";
     this.locale = this.he ? "he-IL" : "en-GB";

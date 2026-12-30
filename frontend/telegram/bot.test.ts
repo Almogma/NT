@@ -136,7 +136,7 @@ test("an alert has the lines that the owner asked for, in their order, under a l
   expect(m.large).toBe(true);
   expect(m.text.split("\n").map((l) => l.replace(/<[^>]*>/g, ""))).toEqual([
     "🇯🇵 Tom &amp; &lt;Jerry&gt; · 🟢 Back in stock / Pre-order open", expect.stringContaining("ENTER: Naruto Uzumaki"), "💰 ₪327 · $109 USD · NT-01 English",
-    "🎯 6% below our estimate", "🛡 92/100 · 🚚 Israel ✅ USA ✅",
+    "🎯 6% below our estimate", "🏠 At least ₪437 to your door directly from the store (estimate without shipping to your door)", "🛡 92/100 · 🚚 Israel ✅ USA ✅",
   ]);
   expect(m.text).toMatch(/<a href="https:[^"]+">/);
   expect(m.buttons.map((r) => r.length)).toEqual([2]);
@@ -151,6 +151,30 @@ test("an alert has the lines that the owner asked for, in their order, under a l
   expect([long.large, long.text.includes("blockquote")]).toEqual([long.text.replace(/<[^>]*>/g, "").length <= 1024, true]);
   const closed = offer("offer:x");
   expect(renderEvent(news("x", "sold_out", { card: { ...closed, purchase: { ...closed.purchase, state: "sold_out" } } }), settings({ language: "en" })).text).toContain("🔴 <b>Update / Sold out</b>");
+});
+
+test("every push says what the offer costs at the owner's door, by the cheapest known way", () => {
+  const card = offer("offer:x");
+  const shop = { ...card.supplier!, country: "FR" };
+  const blisters: Card = {
+    ...card, supplier: shop, product: { ...card.product, language: "fr", unit: "blister_case", holds: [{ kind: "blister_case", contains: "blister", quantity: 24 }] },
+    price: { ...card.price, minor: 18000, currency: "EUR", ils: 630 },
+    shipping: { israel: "no", usa: "no", shipmycards: "no", netherlands: true, rates: [{ to: "NL", price: { amount: 10, currency: "EUR" } }] },
+  };
+  const he = settings({ language: "he" });
+  const push = (c: Card, ended = false) => renderEvent(news("x", "restock", { card: c }), he, { rates: data.rates }, ended).text.replace(/<[^>]*>|[\u2066-\u2069\u200F]/g, "");
+  // (630 + 35 + 26.4 × 3) × 1.18 + 21
+  expect(push(blisters)).toContain("🏠 ≈ ₪899 עד הבית דרך Redbox באירופה (הערכה)");
+  expect(push(blisters, true)).not.toContain("🏠");
+  expect(push({ ...blisters, shipping: { ...blisters.shipping, rates: [] } })).toMatch(/🏠 לפחות ₪\d+ .*לא כולל משלוח מהחנות למחסן/);
+  expect(push({ ...blisters, shipping: { ...blisters.shipping, netherlands: false, rates: [] } })).toContain("🏠 לא נמצאה דרך עד הבית");
+  expect(push({ ...blisters, shipping: { ...blisters.shipping, netherlands: undefined, rates: undefined } })).toContain("🏠 המחיר עד הבית לא ידוע");
+  expect(push({ ...blisters, price: { ...blisters.price, kind: "deposit" } })).not.toContain("🏠");
+  expect(renderBundle([news("x", "restock", { card: blisters })], he, { rates: data.rates }).text).toContain("🏠 ≈");
+  const full = renderCard(blisters, he, { rates: data.rates }).text;
+  for (const part of ["עד הבית, הערכה ליחידה אחת", "ממה מורכב המחיר", "הביטוח של Redbox לא מכסה קלפי אספנות", "עמלות כרטיס והמרה לא כלולות"]) expect(full).toContain(part);
+  // A reader without a rate for the chosen currency sees shekels.
+  expect(renderEvent(news("x", "restock", { card: blisters }), settings({ language: "en", currency: "JPY" }), { rates: { EUR: 3.5, USD: 3 } }).text).toContain("≈ <b>₪899</b> to your door");
 });
 
 test("a photo that cannot be fetched does not hold the news back, and other failures are kept", async () => {

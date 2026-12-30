@@ -2,6 +2,7 @@
 import { CHECKS, FACTORS, type FactorId, type FactorScore, type GateId, type Opportunity, type Said, type Tier, HOT_TIERS } from "../agent";
 import { monogram, productArt } from "../art";
 import { offerName, trustLink } from "../cards";
+import { doorLine, type Asked } from "../doors";
 import { productById, supplierById } from "../data";
 import { formatDate, formatStamp, relativeDays, today } from "../dates";
 import { minorToMoney, priceOf, reached, wishes } from "../hotprefs";
@@ -74,6 +75,7 @@ export function reviewsLine(i: Opportunity): Html {
 const ROUTE: Record<Opportunity["route"], Tone> = { direct: "yes", us_forwarding: "maybe", none: "no", unknown: "maybe" };
 export const routeSign = (i: Opportunity): Html => sign("plane", t(i.route === "us_forwarding" ? "hot.route.us" : "card.israel"), ROUTE[i.route], t(`hot.route.${i.route}`));
 
+export const askedOf = (i: Opportunity): Asked => ({ price: priceOf(i), price_kind: i.price_kind, product: i.product, unit: i.unit, supplier: i.supplier, state: i.state });
 /** The asking price, what it was before, and how it stands against Bandai's. */
 export function priceBlock(i: Opportunity): Html {
   const asked = priceOf(i);
@@ -84,6 +86,7 @@ export function priceBlock(i: Opportunity): Html {
   return html`<div class="card-price"><strong>${asked ? showPrice(asked) : t("price.none")}</strong>
       ${before && html`<s><span class="sr">${t("card.previous")}: </span>${showPrice(before)}</s>`}
       ${old && Math.round(old.percent) !== 0 && html`<span class="move move-${old.percent < 0 ? "down" : "up"}">${icon(old.percent < 0 ? "down" : "up")}${formatNumber(Math.abs(Math.round(old.percent)))}%</span>`}</div>
+    ${doorLine(askedOf(i))}
     ${against && html`<p class="msrp-line">${premiumBadge(against)}${known(against) && html`<span class="muted">${t(`hot.msrp.${against.reference.basis}`, { price: priceText(against.reference) })}</span>`}${estimate && html`<span class="muted">${t("hot.msrp.estimate", { price: priceText(estimate.estimate) })}</span>`}</p>`}`;
 }
 

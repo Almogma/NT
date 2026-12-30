@@ -1,0 +1,113 @@
+[
+  {
+    "id": "booster-box-en",
+    "url": "https://bartostore.es/en/product/one-piece-op-19-booster-box-ingles/",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "The shop lists an English One Piece box of 24 packs at 0.9 kg and 20 x 18 x 9 cm.",
+    "text_he": "החנות רושמת לבוקס One Piece באנגלית, 24 חבילות, 0.9 ק\"ג ו-20 על 18 על 9 ס\"מ.",
+    "quote": null,
+    "unit": "booster_box",
+    "language": "en",
+    "kg": 0.9,
+    "cm": [
+      20,
+      18,
+      9
+    ]
+  },
+  {
+    "id": "booster-box-ja",
+    "url": "https://www.jtoys.com.au/product/japanese-one-piece-card-game-op17-the-worlds-strongest-warriors-booster-box/",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "The shop lists a Japanese One Piece box at 0.771 kg and 14.6 x 7.5 x 7.5 cm.",
+    "text_he": "החנות רושמת לבוקס One Piece ביפנית 0.771 ק\"ג ו-14.6 על 7.5 על 7.5 ס\"מ.",
+    "quote": null,
+    "unit": "booster_box",
+    "language": "ja",
+    "kg": 0.771,
+    "cm": [
+      14.6,
+      7.5,
+      7.5
+    ]
+  },
+  {
+    "id": "booster-case-en",
+    "url": "https://rollntrade.com/product/one-piece-card-game-op-13-booster-box-case-12-boxes/",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "The shop lists an English One Piece case of 12 boxes at 8.405 kg and 29 x 25 x 15 cm.",
+    "text_he": "החנות רושמת לקייס One Piece באנגלית, 12 בוקסים, 8.405 ק\"ג ו-29 על 25 על 15 ס\"מ.",
+    "quote": null,
+    "unit": "booster_case",
+    "language": "en",
+    "kg": 8.405,
+    "cm": [
+      29,
+      25,
+      15
+    ]
+  },
+  {
+    "id": "starter-deck",
+    "url": "https://rollntrade.com/product/one-piece-card-game-st-32-starter-deck/",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "The shop lists a One Piece starter deck at 0.15 kg and 18 x 4 x 12 cm.",
+    "text_he": "החנות רושמת לחפיסת פתיחה של One Piece ‏0.15 ק\"ג ו-18 על 4 על 12 ס\"מ.",
+    "quote": null,
+    "unit": "starter_deck",
+    "language": null,
+    "kg": 0.15,
+    "cm": [
+      18,
+      4,
+      12
+    ]
+  },
+  {
+    "id": "double-pack",
+    "url": "https://danphans.co.uk/product/one-piece-card-game-double-pack-set-vol-6-dp-06/",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "The shop lists a One Piece double pack at 0.2 kg.",
+    "text_he": "החנות רושמת לחבילה כפולה של One Piece ‏0.2 ק\"ג.",
+    "quote": null,
+    "unit": "double_pack",
+    "language": null,
+    "kg": 0.2,
+    "cm": null
+  },
+  {
+    "id": "blister-case-fr",
+    "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "The shop lists a case of 24 blisters at 1.1 kg and 18 x 18 x 11 cm.",
+    "text_he": "החנות רושמת לקייס של 24 בליסטרים 1.1 ק\"ג ו-18 על 18 על 11 ס\"מ.",
+    "quote": null,
+    "unit": "blister_case",
+    "language": "fr",
+    "kg": 1.1,
+    "cm": [
+      18,
+      18,
+      11
+    ]
+  },
+  {
+    "id": "blister",
+    "url": "https://ilantcgbelgium.com/produit/casebox-blister-op-17/",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "One of the 24 blisters in a case that the shop lists at 1.1 kg.",
+    "text_he": "אחד מ-24 הבליסטרים בקייס שהחנות רושמת לו 1.1 ק\"ג.",
+    "quote": null,
+    "unit": "blister",
+    "language": null,
+    "kg": 0.046,
+    "cm": null
+  }
+]

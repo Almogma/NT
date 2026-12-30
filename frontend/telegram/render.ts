@@ -2,6 +2,7 @@
 import { PICTURES } from "./pictures";
 import type { Marks, Settings } from "./settings";
 import { about } from "./categories";
+import { doorLine, doorSum, doorText, type DoorText } from "./door";
 import { ships } from "./shipping";
 import { ONE_PIECE, OPEN, TRUSTED, trusted } from "./trust";
 import type { Card, Change, Event, ListedShop, Said } from "./types";
@@ -98,7 +99,6 @@ function priceLines(v: Voice, card: Card, full: boolean, told = false): (string 
     before && `${price.minor < before.minor ? "📉" : "📈"} ${arrow(v, v.money(before), v.money(now))}${price.change === null ? "" : ` (${v.keep(`${price.change > 0 ? "+" : "−"}${v.number(Math.abs(price.change), 1)}%`)})`}`,
     against && `🎯 ${against}`,
     full && price.reference ? `🏷 ${v.t(`reference.${price.reference.kind}`, { price: v.both(price.reference) })}` : null,
-    full && price.landed_ils !== null ? `🧾 ${v.t("landed", { price: v.about(price.landed_ils) ?? v.money({ minor: Math.round(price.landed_ils) * 100, currency: "ILS" }) })}${price.landed_unknown.length ? `, ${v.t("landed.without", { parts: v.list(price.landed_unknown.map((p) => v.site(`part.${p}`) ?? p)) })}` : ""}` : null,
   ];
 }
 
@@ -124,6 +124,9 @@ export function shippingLine(v: Voice, s: { israel: string | null; usa: string |
   const cost = v.about(s.cost_ils);
   return `🚚 ${(["israel", "usa", "shipmycards"] as const).map((to) => `${v.t(`to.${to}`)} ${mark(s[to])}`).join(" · ")}${cost ? ` · ${v.t("shipping.cost", { price: cost })}` : ""}`;
 }
+
+const doorWays = ({ title, ways, none }: DoorText): string[] => [`🏠 ${bold(title)}`, ...ways.map((w) => `• ${w.name}: ${bold(w.sum)}${w.without ? ` (${w.without})` : ""}`), ...(none ? [none] : [])];
+const doorMore = ({ made, notes }: DoorText): string[] => [...(made ? [bold(made.title), ...made.parts.map((p) => `• ${p.name}: ${p.price}`)] : []), ...notes.map((n) => `ℹ️ ${n}`)];
 
 function purchaseLines(v: Voice, { purchase: p }: Card, full: boolean): (string | null)[] {
   return [
@@ -187,8 +190,10 @@ export function cardBody(v: Voice, card: Card, settings: Settings, told = false)
   const but = said(v, "limit", seen.but, full ? 8 : 4).map((r) => `• ${r}`);
   const sources = seen.sources.map(web).filter((u) => u !== null).slice(0, 4);
   const checked = joined([`🕐 ${v.t("checked", { when: v.moment(seen.verified_at) })}`, seen.score !== null && v.t("score", { n: seen.score })]);
-  if (settings.detail === "short") return [productLines(v, card), priceLines(v, card, false, told).slice(0, 3), [shopLines(v, card.supplier)[0] ?? null, shopLines(v, card.supplier)[1] ?? null, shippingLine(v, card.shipping)], [checked]];
+  if (settings.detail === "short") return [productLines(v, card), [...priceLines(v, card, false, told).slice(0, 3), told ? null : doorLine(v, card)], [shopLines(v, card.supplier)[0] ?? null, shopLines(v, card.supplier)[1] ?? null, shippingLine(v, card.shipping)], [checked]];
+  const door = doorText(v, card);
   const more = [
+    ...(door ? doorMore(door) : []),
     ...(full ? [] : priceLines(v, card, true).slice(3)),
     ...(full ? [] : purchaseLines(v, card, true).slice(3)),
     but.length ? bold(v.t("watch")) : null,
@@ -199,6 +204,7 @@ export function cardBody(v: Voice, card: Card, settings: Settings, told = false)
     productLines(v, card),
     priceLines(v, card, full, told),
     [...shopLines(v, card.supplier), shippingLine(v, card.shipping)],
+    door ? doorWays(door) : [],
     purchaseLines(v, card, full),
     why.length ? [bold(v.t("why")), ...why] : [],
     more.some(Boolean) ? [FOLD, ...more] : [],
@@ -276,6 +282,7 @@ function alertLines(v: Voice, event: Event, card: Card, settings: Settings, ende
     joined([`💰 ${cost}`, [product.code && `<code>${escape(product.code)}</code>`, v.language(product)].filter(Boolean).join(" ")]),
     settings.detail !== "short" && told ? `${event.category === "price_rise" ? "📈" : "📉"} ${told}` : null,
     settings.detail !== "short" && price.premium !== null && price.premium <= 0 && premium(v, card) ? `🎯 ${premium(v, card)}` : null,
+    closed ? null : doorLine(v, card),
     event.tags?.includes("radar") && open ? `📡 ${v.moment(card.verification.verified_at)}` : null,
     purchase.deadline && open ? `⏳ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null,
     `🛡 ${shop?.credibility == null ? v.t("credibility.none") : `${shop.credibility}/100`} · 🚚 ${(["israel", "usa"] as const).map((to) => `${v.t(`to.${to}`)} ${mark(shipping[to])}`).join(" ")}`,
@@ -348,7 +355,7 @@ export function renderPage(card: Card, settings: Settings, context: Context, hea
       [head],
       warning(v, card),
       [`${bold(joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.language(product)]) || v.keep(escape(product.name)))}`],
-      [amount ? `💰 ${v.price(amount, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && premium(v, card) && `🎯 ${premium(v, card)}`],
+      [amount ? `💰 ${v.price(amount, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && premium(v, card) && `🎯 ${premium(v, card)}`, doorLine(v, card)],
       shop ? [`🏪 ${bold(shopName(v, shop.name))}${shop.country ? ` · ${v.country(shop.country) ?? ""}` : ""}`, score === null ? null : `🛡 ${meter(score)} ${v.keep(`${score}/100`)}`] : [],
       [shippingLine(v, card.shipping), `📦 ${v.state(purchase.state)}`, purchase.deadline ? `⏰ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null],
       [`🕐 ${v.t("checked", { when: v.moment(card.verification.verified_at) })}`],
@@ -365,7 +372,7 @@ export function renderBundle(events: Event[], settings: Settings, context: Conte
   const rows = shown.map((e, i) => {
     const { icon } = v.category(e.category);
     if (!e.card) return `${i + 1}. ${icon} ${headline(v, e)}`;
-    return `${i + 1}. ${icon} ${line(v, e.card)}`;
+    return `${i + 1}. ${icon} ${line(v, e.card)}${doorSum(v, e.card) ? ` · ${doorSum(v, e.card)}` : ""}`;
   });
   const open = shown.flatMap((e, i): Button[] => {
     if (e.card && e.tags?.includes("radar-only") && web(e.card.url)) return [{ text: `${i + 1}`, url: e.card.url }];

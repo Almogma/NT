@@ -1,10 +1,10 @@
-import { landedUnit } from "../assumptions";
 import { offerLanguage, offerTitle } from "../cards";
 import { bars } from "../charts";
 import { offers, products } from "../data";
 import { formatDate, formatStamp } from "../dates";
+import { doorLine } from "../doors";
 import { html, type Html } from "../html";
-import { formatNumber, list, t, tn, tr } from "../i18n";
+import { formatNumber, t, tn, tr } from "../i18n";
 import { age, countryName, flag, languageName, productLabel, state } from "../labels";
 import { formatAbout, formatMoney, priceText, rates, showPrice } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
@@ -45,11 +45,10 @@ function chart(leads: Lead[], label: string): Html {
 function table(rows: Lead[]): Html {
   const currency = displayCurrency();
   return html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("prices.table")}"><table class="price-table">
-    <thead><tr><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("hunter.state")}</th><th class="num">${t("hunter.price")}</th><th class="num">${t("prices.perbox", { currency })}</th><th class="num">${t("prices.perpack")}</th><th>${t("msrp.against")}</th><th class="num">${t("hunter.landed")}</th><th>${t("hunter.checked")}</th><th><span class="sr">${t("nav.calculator")}</span></th></tr></thead>
+    <thead><tr><th>${t("filter.product")}</th><th>${t("hunter.shop")}</th><th>${t("hunter.state")}</th><th class="num">${t("hunter.price")}</th><th class="num">${t("prices.perbox", { currency })}</th><th class="num">${t("prices.perpack")}</th><th>${t("msrp.against")}</th><th>${t("door.short")}</th><th>${t("hunter.checked")}</th><th><span class="sr">${t("nav.calculator")}</span></th></tr></thead>
     <tbody>${rows.map((l) => {
       const { offer: o, product: p, supplier: s, perBox } = l;
       const each = packs(l);
-      const cost = o.price && landedUnit(o.price);
       return html`<tr>
         <td>${outside(o.url, offerTitle(p, o.unit))} ${offerLanguage(p, o)}${o.note && html`<p class="note">${tr(o.note)}</p>`}</td>
         <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block">${countryName(s.country)}</small></td>
@@ -58,7 +57,7 @@ function table(rows: Lead[]): Html {
         <td class="num" data-label="${t("hunter.perbox")}">${perBox !== null ? formatMoney(perBox, currency) : o.price && isBoxed(o.unit) && html`<span class="muted">${t("prices.norate")}</span>`}</td>
         <td class="num" data-label="${t("prices.perpack")}">${perBox !== null && each && formatMoney(perBox / each, currency)}</td>
         <td data-label="${t("msrp.against")}">${o.price && premiumBadge(offerPremium(o))}</td>
-        <td class="num" data-label="${t("hunter.landed")}">${cost && formatAbout(cost.total, "ILS")}</td>
+        <td data-label="${t("door.short")}">${doorLine(o)}</td>
         <td class="checked">${formatStamp(o.checked_at)} ${age(o.checked_at)}</td>
         <td>${o.price && html`<a class="button small" href="#/calculator?add=${offerKey(o)}">${t("do.calculate")}</a>`}</td>
       </tr>`;
@@ -92,7 +91,6 @@ export const pricesView: View = {
     const rows = offers.filter((o) => (!product || o.product === product) && (only !== "open" || isOpen(o)) && (!params.has("instock") || inStock(o))).map((o) => toLead(o)).toSorted(byPrice);
     const boxes = rows.map((l) => l.perBox).filter((x) => x !== null);
     const [low, middle, high] = [boxes[0], boxes[Math.floor((boxes.length - 1) / 2)], boxes.at(-1)];
-    const missing = [...new Set(rows.flatMap((l) => (l.offer.price && landedUnit(l.offer.price)?.missing) || []))];
     const now = rates();
     const figure = (label: string, value: number, sub: string | null) => html`<div class="stat"><span>${label}</span><strong>${formatAbout(value, currency)}</strong><small>${sub}</small></div>`;
     const above = (value: number) => (value > low! ? t("prices.spread", { n: Math.round((value / low! - 1) * 100) }) : null);
@@ -127,7 +125,7 @@ export const pricesView: View = {
                   ${section(t("prices.chart", { currency }), chart(rows, t("prices.chart", { currency })))}`}
                 ${table(rows.slice(0, FIRST))}
                 ${rows.length > FIRST && html`<details class="orders-rest"><summary>${tn("prices.rest", rows.length - FIRST)}</summary>${table(rows.slice(FIRST))}</details>`}
-                <p class="fine">${missing.length ? t("prices.landed.help", { missing: list(missing.map((m) => t(`cost.${m}`))) }) : t("prices.landed.full")}</p>`}
+                <p class="fine">${t("door.note")}</p>`}
       <p class="fine">${now?.date ? t("prices.rates", { source: now.source, date: formatDate(now.date) }) : html`<a href="#/calculator">${t("prices.rates.none")}</a>`}</p>
     `;
   },

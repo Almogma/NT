@@ -15,7 +15,7 @@ from ntintel.games import GAME
 from ntintel.hot import CREDIBLE_SHOP, Reviews, boosts, premium_of, read_reviews
 from ntintel.items import Text
 from ntintel.opportunities import Opportunity, Rating, shekels
-from ntintel.shipping import reaches_warehouse
+from ntintel.shipping import reaches_netherlands, reaches_warehouse
 
 CURRENCIES = ("USD", "EUR", "JPY", "GBP")
 Card = dict[str, Any]
@@ -97,6 +97,7 @@ class Deck:
                 # Only where the shop's page does not name it, as few offers do.
                 **({} if item.language_stated else {"language_stated": False}),
                 "unit": item.unit,
+                **({"holds": holds} if (holds := _holds(product, item.unit)) else {}),
             },
             "supplier": {
                 "id": item.supplier,
@@ -129,6 +130,9 @@ class Deck:
                 "usa": shop.get("usa"),
                 "shipmycards": shop.get("shipmycards"),
                 "cost_ils": _round(landed.shipping_ils) if paid else None,
+                # For the price to the door, which the bot works out with the site's own sums.
+                # A field is left out when it has no value, to keep the file small.
+                **_door(supplier),
             },
             "purchase": {
                 "state": item.state,
@@ -220,6 +224,32 @@ def _is_measure(card: Card, cards: list[Card]) -> bool:
 
     having = [c for c in cards if same(c) and c["price"]["reference"]]
     return bool(having) and having[0] is card and not any(map(_is_shown, having))
+
+
+def _holds(product, unit: str | None) -> list[Card]:
+    """What is inside, down to the smallest item, because a case weighs what its boxes weigh."""
+    found = []
+    while step := next((u for u in product.units if u.kind == unit), None):
+        if any(row["kind"] == step.kind for row in found):
+            break
+        found.append({"kind": step.kind, "contains": step.contains, "quantity": step.quantity})
+        unit = step.contains
+    return found
+
+
+def _door(supplier: Supplier | None) -> Card:
+    if supplier is None:
+        return {}
+    netherlands = reaches_netherlands(supplier)
+    skip = {"kind", "checked_at", "url"}
+    rates = [
+        rate.model_dump(mode="json", by_alias=True, exclude=skip, exclude_none=True)
+        for rate in supplier.shipping.rates
+    ]
+    return {
+        **({} if netherlands is None else {"netherlands": netherlands}),
+        **({"rates": rates} if rates else {}),
+    }
 
 
 def _said(said) -> Card:

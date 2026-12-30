@@ -6,7 +6,7 @@ import pytest
 from ntintel import daily, history, shipnews, shipping
 from ntintel.agent import read_settings
 from ntintel.connectors import Unreadable
-from ntintel.dataset import find_problems
+from ntintel.dataset import find_problems, read_dataset
 from ntintel.opportunities import Rating
 from ntintel.review import review
 from tests.test_cloud import Site
@@ -223,3 +223,49 @@ def test_two_shops_with_news_in_one_week_are_both_told_of():
         SHOP: ["ships_israel_new"],
         "another": ["shipmycards_confirmed"],
     }
+
+
+def test_whether_a_dutch_address_can_receive_is_said_only_with_a_reason():
+    evidence = {"text": "x", "url": "https://shop.test/", "checked_at": "2026-12-30T10:00:00Z"}
+    plain = next(s for s in read_dataset().suppliers if s.id == SHOP)
+
+    def ask(country="FR", **more):
+        base = {"shipmycards": None, "europe": None, "rates": []}
+        record = plain.model_dump() | {"country": country}
+        record["shipping"] = record["shipping"] | base | more
+        return shipping.reaches_netherlands(type(plain)(**record))
+
+    europe = {"answer": "yes", "evidence": [evidence | {"kind": "retailer_page"}]}
+    refuses = {"status": "restricted", "evidence": europe["evidence"]}
+    listed = {"to": "NL", "price": None, "from": None, "up_to": None, "up_to_kg": None}
+    listed |= {"url": "https://shop.test/", "checked_at": evidence["checked_at"]}
+    listed |= {"kind": "retailer_page"}
+    assert ask() is None and ask(country="NL") is True
+    assert ask(europe=europe) is None  # Europe is named, and no country in it
+    assert ask(europe=europe | {"netherlands": "yes"}) is True
+    assert ask(europe=europe | {"netherlands": "no"}) is False
+    assert ask(europe=europe | {"answer": "no"}) is False
+    assert ask(rates=[listed]) is True
+    assert ask(country="NL", shipmycards=refuses) is False
+
+
+def test_the_price_to_israel_depends_on_the_value_of_the_order():
+    plain = next(s for s in read_dataset().suppliers if s.id == SHOP)
+    about = {"url": "https://shop.test/", "checked_at": "2026-12-30T10:00:00Z"}
+    about |= {"kind": "retailer_page", "to": "IL", "up_to_kg": None}
+
+    def euro(amount):
+        return {"amount": amount, "currency": "EUR"}
+
+    rates = [
+        about | {"price": euro(20), "from": None, "up_to": euro(100)},
+        about | {"price": None, "from": euro(101), "up_to": euro(500)},
+    ]
+    record = plain.model_dump()
+    record["shipping"] |= {"rates": rates}
+    shop = type(plain)(**record)
+
+    def price(goods):
+        return shipping.israel_price(shop, goods, lambda m: m.amount * 4)
+
+    assert (price(300), price(1200), price(4000)) == (80, 0, None)

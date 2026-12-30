@@ -1,5 +1,5 @@
-import { landedUnit } from "../assumptions";
 import { accountOf } from "../accounts";
+import { doorLine } from "../doors";
 import { leadTable, moveBadge, offerLanguage, offerTitle, place } from "../cards";
 import { EDITIONS, offers, products, type Offer } from "../data";
 import { formatStamp } from "../dates";
@@ -55,8 +55,6 @@ const chosen = (params: URLSearchParams): Offer[] => {
 function compareTable(leads: Lead[], params: URLSearchParams): Html {
   const best = Math.min(...leads.map((l) => l.converted ?? Infinity));
   const row = (label: string, cell: (l: Lead) => Html | string) => html`<tr><th scope="row">${label}</th>${leads.map((l) => html`<td>${cell(l)}</td>`)}</tr>`;
-  const landed = leads.map((l) => l.offer.price && landedUnit(l.offer.price));
-  const missing = [...new Set(landed.flatMap((c) => c?.missing ?? []))];
   return section(
     `${t("hunter.compare")}: ${offerTitle(leads[0]!.product, leads[0]!.offer.unit)}, ${languageName(leads[0]!.product.language)}`,
     html`${leads.length === 1 && html`<p class="quiet">${t("hunter.compare.one")}</p>`}
@@ -66,7 +64,7 @@ function compareTable(leads: Lead[], params: URLSearchParams): Html {
         ${row(t("filter.country"), (l) => html`${flag(l.supplier.country)} ${place(l.supplier)}`)}
         ${row(t("hunter.price"), (l) => (l.offer.price ? html`<b class="${l.converted === best && "best"}">${showPrice(l.offer.price)}</b>` : t("price.none")))}
         ${row(t("msrp.against"), (l) => premiumBadge(offerPremium(l.offer)))}
-        <tr><th scope="row">${t("hunter.landed")}</th>${landed.map((c) => html`<td>${c ? formatAbout(c.total, "ILS") : "–"}</td>`)}</tr>
+        ${row(t("door.title"), (l) => doorLine(l.offer) || "–")}
         ${row(t("hunter.state"), (l) => state(l.offer.state))}
         ${row(t("co.title"), (l) => purchaseLine(l.offer))}
         ${row(t("allocation.confidence"), (l) => allocationTag(allocationFor(l.offer)))}
@@ -77,7 +75,7 @@ function compareTable(leads: Lead[], params: URLSearchParams): Html {
         ${row(t("hunter.checked"), (l) => formatStamp(l.offer.checked_at))}
       </tbody>
     </table></div>
-    <p class="fine">${missing.length ? t("prices.landed.help", { missing: list(missing.map((m) => t(`cost.${m}`))) }) : t("prices.landed.full")}</p>`,
+    <p class="fine">${t("door.note")}</p>`,
     { text: t("do.clear"), hash: link("hunter", params, { compare: "" }) },
     "compare-block",
   );
@@ -135,6 +133,7 @@ function orderRow({ offer: o, product, supplier, perBox }: Lead, extra: Html): H
     <summary>${trustRing(trust)}
       <span class="order-what"><b class="lead-name">${offerTitle(product, o.unit)}</b> ${offerLanguage(product, o)}<small>${flag(supplier.country)} <bdi>${supplier.name}</bdi></small></span>
       <span class="order-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong></span>
+      ${doorLine(o)}
       <span class="tags">${trustWord(trust.band)}${stockPill(stockOf(o))}${reachPill(reachOf(factsOf(supplier)))}${o.price && known(measured) && premiumBadge(measured)}${warningPills(supplier)}${followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>`}${icon("chevron")}</span>
     </summary>
     <div class="order-more">

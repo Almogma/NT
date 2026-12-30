@@ -3194,7 +3194,485 @@
             "text_he": "מפרסמת מחירי משלוח לכ-35 מדינות באירופה, והולנד ביניהן."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "IL",
+          "price": {
+            "amount": 35,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": {
+            "amount": 90,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 42,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 90,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 150,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 54,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 150,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 250,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 75,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 250,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 300,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 96,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 300,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 350,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 108,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 350,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 400,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 144,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 400,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 500,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 152,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 500,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 800,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 254,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 800,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 1900,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 318,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 1900,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 3000,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 424,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 3000,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 5000,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 636,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 5000,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 7000,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 742,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 7000,
+            "currency": "EUR"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 68,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": {
+            "amount": 150,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 96,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 150,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 350,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 108,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 350,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 400,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 144,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 400,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 500,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 152,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 500,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 800,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 254,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 800,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 1900,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 318,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 1900,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 3000,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 424,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 3000,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 5000,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 636,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 5000,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 7000,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 742,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 7000,
+            "currency": "EUR"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 13.85,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": {
+            "amount": 60,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 12.85,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 90,
+            "currency": "EUR"
+          },
+          "up_to": {
+            "amount": 100,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 5.75,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 150,
+            "currency": "EUR"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -4025,7 +4503,48 @@
             "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 285,
+            "currency": "CAD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://bananagames.ca/en-us/pages/international-shipping",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 19.99,
+            "currency": "CAD"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 1,
+          "url": "https://bananagames.ca/en-us/pages/international-shipping",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 29.99,
+            "currency": "CAD"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://bananagames.ca/en-us/pages/international-shipping",
+          "checked_at": "2026-12-28T10:29:39Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -9312,7 +9831,35 @@
           "text_he": "הכנה של יום עד 2 ימי עסקים, ואז 2 עד 6 ימי עסקים בדרך, לכל היעדים.",
           "quote": "2 – 6 Business days (Monday to Friday)."
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://tcg-korea.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 20,
+            "currency": "USD"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://tcg-korea.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -9690,7 +10237,22 @@
             "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 12.9,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://s-games.at/policies/shipping-policy",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -10504,7 +11066,35 @@
             "text_he": "שולחת בתוך הולנד ב-5.99 אירו, וחינם מעל 200 אירו, וגם לבלגיה, ללוקסמבורג, לגרמניה ולצרפת."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": null,
+          "from": {
+            "amount": 200,
+            "currency": "EUR"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://dracoon.nl/klantenservice/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 5.99,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://dracoon.nl/klantenservice/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -12123,7 +12713,22 @@
             "quote": null
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "IL",
+          "price": {
+            "amount": 40,
+            "currency": "ILS"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://anime-market.co.il/policies/shipping-policy",
+          "checked_at": "2026-09-29T23:57:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [],
     "terms": [
@@ -12278,7 +12883,35 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "rates": [
+        {
+          "to": "IL",
+          "price": null,
+          "from": {
+            "amount": 500,
+            "currency": "ILS"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://tcgisrael.co.il/products/op-14-the-azure-seas-seven-booster-box-japanese",
+          "checked_at": "2026-12-24T11:36:05Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 35,
+            "currency": "ILS"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://tcgisrael.co.il/products/op-14-the-azure-seas-seven-booster-box-japanese",
+          "checked_at": "2026-12-24T11:36:05Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -12439,7 +13072,22 @@
             "quote": null
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "IL",
+          "price": null,
+          "from": {
+            "amount": 399,
+            "currency": "ILS"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.pokezone.co.il/contract",
+          "checked_at": "2026-12-23T19:00:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -12566,7 +13214,22 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "rates": [
+        {
+          "to": "IL",
+          "price": {
+            "amount": 59,
+            "currency": "ILS"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://pokecards.co.il/c/one-piece",
+          "checked_at": "2026-12-23T19:00:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -13345,6 +14008,21 @@
           "text_he": "שולחת כל הזמנה מבריטניה.",
           "quote": "All orders shipped from the UK."
         }
+      ],
+      "rates": [
+        {
+          "to": "US",
+          "price": {
+            "amount": 49.99,
+            "currency": "GBP"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://pixel-hub.co.uk/policies/shipping-policy",
+          "checked_at": "2026-12-24T07:53:00Z",
+          "kind": "retailer_page"
+        }
       ]
     },
     "payments": [
@@ -13828,7 +14506,35 @@
           "text_he": "בדרך כלל 3 עד 7 ימי עסקים אחרי היציאה.",
           "quote": "typically takes 3-7 business days, depending on destination and customs clearance."
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "IL",
+          "price": null,
+          "from": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://kimstcgstore.com/pages/shipping-policy",
+          "checked_at": "2026-12-23T20:38:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 300,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://kimstcgstore.com/pages/shipping-policy",
+          "checked_at": "2026-12-24T08:22:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -15825,7 +16531,22 @@
             "quote": null
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://help.dacardworld.com/en/articles/880704",
+          "checked_at": "2026-12-24T07:41:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [],
     "terms": [],
@@ -20674,7 +21395,22 @@
             "text_he": "מחירון המשלוחים כולל את רוב מדינות האיחוד האירופי. להולנד המשלוח עולה החל מ-30 זלוטי."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 34,
+            "currency": "PLN"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://rgfk.pl/content/1-koszty-dostawy",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -21072,7 +21808,22 @@
             "quote": null
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "IL",
+          "price": {
+            "amount": 30,
+            "currency": "ILS"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://player1.co.il/shipping/",
+          "checked_at": "2026-12-07T16:33:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -23993,7 +24744,22 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "rates": [
+        {
+          "to": "IL",
+          "price": null,
+          "from": {
+            "amount": 999,
+            "currency": "ILS"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://popimon.co.il/policies/terms-of-service",
+          "checked_at": "2026-12-24T11:32:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -24140,7 +24906,35 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "rates": [
+        {
+          "to": "IL",
+          "price": null,
+          "from": {
+            "amount": 799,
+            "currency": "ILS"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.kaboom.co.il/shipping-and-returns",
+          "checked_at": "2026-12-24T11:34:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 35,
+            "currency": "ILS"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.kaboom.co.il/shipping-and-returns",
+          "checked_at": "2026-12-24T11:34:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -24420,7 +25214,22 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "rates": [
+        {
+          "to": "IL",
+          "price": {
+            "amount": 35,
+            "currency": "ILS"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://popiece.co.il/privacy/",
+          "checked_at": "2026-12-24T11:34:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -24578,7 +25387,35 @@
             "quote": "If you are using a freight forwarding company (or similar service), we are not responsible for any damages"
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 75,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.gamenerdz.com/shipping-returns",
+          "checked_at": "2026-10-26T17:07:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 6,
+            "currency": "USD"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.gamenerdz.com/shipping-returns",
+          "checked_at": "2026-10-26T17:07:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [],
     "terms": [
@@ -24812,7 +25649,22 @@
             "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 175,
+            "currency": "CAD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.hobbiesville.com/pages/shipping-information",
+          "checked_at": "2026-12-24T12:58:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -25134,7 +25986,22 @@
             "quote": null
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "IL",
+          "price": null,
+          "from": {
+            "amount": 600,
+            "currency": "ILS"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://gumgumcards.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T12:53:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -27063,7 +27930,139 @@
             "text_he": "יש מחיר לכל שאר מדינות האיחוד האירופי, ולכן גם להולנד: החל מ-22 אירו עד 1 ק\"ג."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 22,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 1,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 30,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 2,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 38,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 3,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 4,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 52,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 5,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 58,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 6,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 65,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 7,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 62,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 8,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 68,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 9,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 68,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 10,
+          "url": "https://gamescape.gr/en/shipping-methods/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -28151,7 +29150,48 @@
           "text_he": "7 עד 15 ימי עסקים.",
           "quote": null
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": {
+            "amount": 25,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 2,
+          "url": "https://bartostore.es/envios-y-devoluciones/",
+          "checked_at": "2026-12-24T16:29:29Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 30,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 5,
+          "url": "https://bartostore.es/envios-y-devoluciones/",
+          "checked_at": "2026-12-24T16:29:29Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 50,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://bartostore.es/envios-y-devoluciones/",
+          "checked_at": "2026-12-24T16:29:29Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -28364,7 +29404,22 @@
             "text_he": "ברשימת המדינות שבקופה יש רק ארה\"ב, ולכן לא הולנד או מדינה אחרת באיחוד האירופי."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://theawesomecardshop.com/policies/shipping-policy",
+          "checked_at": "2026-11-30T15:26:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -28995,7 +30050,22 @@
           "text_he": "חינם מעל 199 דולר בארה\"ב היבשתית.",
           "quote": null
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 199,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.steelcitycollectibles.com/shipping-information",
+          "checked_at": "2026-12-24T16:31:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -29884,7 +30954,22 @@
           "text_he": "חינם מעל 59 דולר, ומתחת לזה החל מ-5.99 דולר.",
           "quote": null
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 59,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.miniaturemarket.com/utility/customer-service",
+          "checked_at": "2026-12-24T03:26:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -30071,7 +31156,22 @@
           "text_he": "חינם מ-149 דולר ב-48 המדינות היבשתיות, ומתחת לזה עד 9.95 דולר.",
           "quote": null
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 149,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.nobleknight.com/ordering-and-shipping",
+          "checked_at": "2026-12-23T08:21:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -30239,7 +31339,35 @@
           "text_he": "15 דולר קנדי במחיר אחיד, וחינם מעל 500 דולר אמריקאי.",
           "quote": null
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 500,
+            "currency": "CAD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://carddynasty.ca/policies/shipping-policy",
+          "checked_at": "2026-12-24T21:34:20Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 15,
+            "currency": "CAD"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://carddynasty.ca/policies/shipping-policy",
+          "checked_at": "2026-12-24T21:34:20Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -30392,7 +31520,22 @@
           "text_he": "חינם מעל 250 דולר, ומתחת לזה לפי משקל.",
           "quote": null
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 250,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://titantoyz.com/policies/shipping-policy",
+          "checked_at": "2026-12-24T21:35:50Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -30596,7 +31739,22 @@
           "text_he": "חינם מ-195 דולר.",
           "quote": null
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 195,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.potomacdist.com/detail.asp?itemid=opp1bc",
+          "checked_at": "2026-12-24T21:46:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -30794,7 +31952,73 @@
             "text_he": "מפרסמת מחירי משלוח למדינות באיחוד האירופי. להולנד הם מתחילים ב-3.95 אירו בהזמנה מתחת ל-90 אירו."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "IL",
+          "price": {
+            "amount": 29,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": {
+            "amount": 60,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+          "checked_at": "2026-12-24T21:56:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 39,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": {
+            "amount": 120,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+          "checked_at": "2026-12-24T21:56:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 48,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": {
+            "amount": 200,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+          "checked_at": "2026-12-24T21:56:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 70,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": {
+            "amount": 300,
+            "currency": "EUR"
+          },
+          "up_to_kg": null,
+          "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+          "checked_at": "2026-12-24T21:56:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -32099,7 +33323,80 @@
             "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 12.5,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://otakura.com/en/pages/shipping-policy",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 999.99,
+            "currency": "EUR"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://otakura.com/en/pages/shipping-policy",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 24.9,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 500,
+            "currency": "EUR"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://otakura.com/en/pages/shipping-policy",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 30,
+            "currency": "EUR"
+          },
+          "from": {
+            "amount": 300,
+            "currency": "EUR"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://otakura.com/en/pages/shipping-policy",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 35,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://otakura.com/en/pages/shipping-policy",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -39586,7 +40883,22 @@
             "text_he": "בטבלת המחירים מופיעות רוב מדינות האיחוד האירופי. חבילה עד 2 ק\"ג להולנד עולה 13.99 אירו."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 13.99,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 2,
+          "url": "https://trader-online.de/en/shipping-and-charges/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -39876,7 +41188,22 @@
             "text_he": "שולחת בתוך הולנד, המדינה שלה, ב-5.95 אירו. לא מצוין משלוח למדינה אחרת."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 5.95,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://arlytrading.nl/levertijd-en-verzendkosten/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -40720,7 +42047,22 @@
             "text_he": "שולחת בתוך גרמניה, ולאוסטריה ולהולנד ב-15.99 אירו."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 15.99,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://adventurecardz.de/policies/shipping-policy",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -41586,7 +42928,35 @@
             "text_he": "מפרסמת מחירי משלוח למדינות באיחוד האירופי, ומציינת את הולנד."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "IL",
+          "price": {
+            "amount": 35,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 1,
+          "url": "https://www.lacitedesnuages.be/en/delivery",
+          "checked_at": "2026-12-27T00:03:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "IL",
+          "price": {
+            "amount": 41,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 2,
+          "url": "https://www.lacitedesnuages.be/en/delivery",
+          "checked_at": "2026-12-27T00:03:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -44031,7 +45401,22 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 19.65,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 1.3,
+          "url": "https://cardlantis.de/policies/shipping-policy",
+          "checked_at": "2026-12-28T07:57:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -44300,7 +45685,22 @@
             "text_he": "שולחת קלפים לכל מדינות האיחוד האירופי חוץ מצרפת. עד 2 ק\"ג להולנד עולים 20 אירו."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 20,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": 2,
+          "url": "https://phoenixtcg.eu/policies/shipping-policy",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -44805,7 +46205,35 @@
             "text_he": "שולחת רק לקנדה ולארה\"ב, ולכן לא להולנד או למדינה אחרת באיחוד האירופי."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 199,
+            "currency": "CAD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://kingdomtitans.ca/policies/shipping-policy",
+          "checked_at": "2026-12-28T08:54:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 12.99,
+            "currency": "CAD"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://kingdomtitans.ca/policies/shipping-policy",
+          "checked_at": "2026-12-28T08:54:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -44974,7 +46402,22 @@
             "text_he": "שולחת בתוך האיחוד האירופי עם FedEx. העמוד לא מונה מדינות, אבל הולנד נמצאת באיחוד. מצוינים מחירים של 20 ו-35 אירו."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 20,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://animeworld.gr/methodoi-apostolis/",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -45326,7 +46769,35 @@
           "text_he": "6.99 דולר למוצרים אטומים, או חינם מ-150 דולר.",
           "quote": null
         }
-      }
+      },
+      "rates": [
+        {
+          "to": "US",
+          "price": null,
+          "from": {
+            "amount": 150,
+            "currency": "USD"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.coolstuffinc.com/shipping-policy",
+          "checked_at": "2026-12-28T12:33:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "US",
+          "price": {
+            "amount": 6.99,
+            "currency": "USD"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.coolstuffinc.com/shipping-policy",
+          "checked_at": "2026-12-28T12:33:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [],
     "terms": [
@@ -49539,7 +51010,35 @@
             "text_he": "שולחת בתוך הולנד ב-6.95 אירו ולבלגיה ב-8.95 אירו, וחינם מ-150 אירו."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": null,
+          "from": {
+            "amount": 150,
+            "currency": "EUR"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        },
+        {
+          "to": "NL",
+          "price": {
+            "amount": 6.95,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+          "checked_at": "2026-12-30T10:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {

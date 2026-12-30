@@ -236,3 +236,14 @@ def test_a_shop_the_owner_left_out_cannot_return(data, name):
     back = row.model_copy(update={"website": HttpUrl(f"https://store.{host}/shop")})
     problems = find_problems(data.model_copy(update={name: [back, *getattr(data, name)[1:]]}))
     assert any("the owner left this shop out" in p for p in problems)
+
+
+def test_postage_belongs_to_a_warehouse_and_goes_up_with_the_weight():
+    data = read_dataset()
+    redbox = next(f for f in data.forwarders if f.id == "redbox-parcel")
+    [first, *_] = redbox.postage
+    wrong = first.model_copy(update={"warehouse": "JP", "steps": first.steps[::-1]})
+    broken = redbox.model_copy(update={"postage": [wrong]})
+    problems = find_problems(data.model_copy(update={"forwarders": [broken]}))
+    assert "forwarder redbox-parcel: postage from a warehouse it does not have" in problems
+    assert "forwarder redbox-parcel: postage steps are not in order" in problems

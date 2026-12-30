@@ -1,19 +1,19 @@
 /** One opportunity in full: the evidence behind every claim, the whole cost, and what to do next. */
 import { CHECKS, type CheckId, type GateId, type HotCheck, type Opportunity } from "../agent";
-import { landedUnit } from "../assumptions";
 import { productArt } from "../art";
 import { leadTable, trustLink } from "../cards";
 import { recordOf } from "../credibility";
+import { doorDetails } from "../doors";
 import { offers, productById, supplierById, type Claim } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { minorToMoney, priceOf } from "../hotprefs";
 import { html, type Html } from "../html";
-import { formatNumber, list, own, t, term } from "../i18n";
+import { formatNumber, own, t, term } from "../i18n";
 import { icon } from "../icons";
 import { countryName, flag, kindName, language, languageName, seal, state } from "../labels";
 import { needFreshness, recordsOf } from "../lifecycle";
 import { live } from "../live";
-import { convert, formatPrice, rates, showPrice } from "../money";
+import { convert, showPrice } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead } from "../offers";
 import { officialPrice, premiumDetails } from "../premiums";
 import { stage } from "../signs";
@@ -24,7 +24,7 @@ import { conflictBox, freshSection } from "./fresh";
 import { historyOf } from "./history";
 import { titleCheck } from "./identify";
 import { historySection } from "./news";
-import { deadlineTag, evidenceStrip, factorList, gateText, ils, measured, opportunityCard, opportunityName, pointList, priceBlock, reviewsLine, scoreRing, tierTag } from "./oppcard";
+import { askedOf, deadlineTag, evidenceStrip, factorList, gateText, ils, measured, opportunityCard, opportunityName, pointList, priceBlock, reviewsLine, scoreRing, tierTag } from "./oppcard";
 import { purchaseSection } from "./purchase";
 import { review } from "./report";
 
@@ -48,26 +48,12 @@ const GATE_OF: Record<GateId, CheckId | null> = {
   preorders_broken: null, not_comparable: "price", low_coverage: null, msrp_estimated: null, small_unit: null, terms_unread: null,
 };
 
-/** Every part of the cost, and in plain words the parts nobody knows. */
+/** The whole cost to the door on every way, and in plain words the parts nobody knows. */
 function costs(i: Opportunity): Html {
-  const asked = priceOf(i);
-  if (!asked) return html`<p class="quiet">${t("price.none")}</p>`;
-  const cost = landedUnit(asked);
-  const known = i.prices.landed;
+  if (!priceOf(i)) return html`<p class="quiet">${t("price.none")}</p>`;
   const listing = offers.find((o) => o.supplier === i.supplier && o.product === i.product && o.unit === i.unit && o.price);
-  const row = (name: string, value: Html | string | null) => html`<div><dt>${name}</dt><dd>${value ?? html`<span class="muted">${t("unknown")}</span>`}</dd></div>`;
-  if (!cost) return html`<p class="quiet">${t("price.norates")}</p>`;
-  const shipping = known?.shipping_ils ?? null;
-  const missing = cost.missing.filter((p) => p !== "shipping" || shipping === null);
-  return html`<dl class="facts cost">
-      ${row(t("hot.cost.goods"), html`<b>${ils(cost.goods)}</b>${asked.currency !== "ILS" && html` <span class="muted">(${formatPrice(asked)})</span>`}`)}
-      ${row(t("hot.cost.shipping"), shipping === null ? null : ils(shipping))}
-      ${row(t("hot.cost.fees"), cost.fees === null ? null : ils(cost.fees))}
-      ${row(t("hot.cost.duty"), cost.duty === null ? null : ils(cost.duty))}
-      ${row(t("hot.cost.vat"), cost.vat === null ? null : ils(cost.vat))}
-      <div class="sum"><dt>${t(missing.length ? "hot.cost.sofar" : "hot.cost.total")}</dt><dd><b>${ils(cost.total + (shipping ?? 0))}</b></dd></div></dl>
-    ${missing.length > 0 && html`<p class="warn">${icon("question")}<span>${t("hot.cost.missing", { parts: list(missing.map((p) => t(`hot.cost.part.${p}`))) })}</span></p>`}
-    <p class="fine">${t("hot.cost.note")} ${rates()?.date && t("msrp.converted", { date: formatDate(rates()!.date) })}</p>
+  const why = i.price_kind === "deposit" ? "door.deposit" : supplierById.has(i.supplier ?? "") ? "price.norates" : "door.unsaid";
+  return html`${doorDetails(askedOf(i)) || html`<p class="quiet">${t(why)}</p>`}
     ${listing && html`<p class="link-row"><a class="button small" href="#/calculator?add=${offerKey(listing)}">${icon("calculator")}${t("do.calculate")}</a><a class="button small" href="#/calculator?view=routes&add=${offerKey(listing)}">${icon("plane")}${t("calc.view.routes")}</a></p>`}`;
 }
 

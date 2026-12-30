@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
 /** Of the site's many texts the bot uses a few groups. The rest would only make it heavier to start. */
-const USED = /^(opp\.(reason|limit|tier)|state|kind|lang|allocation\.level)\./;
+const USED = /^(opp\.(reason|limit|tier)|door|state|kind|lang|allocation\.level)\./;
 
 /** One file for Cloudflare: `npm run build:bot`, then publish dist-bot/worker.js. */
 export default defineConfig({
