@@ -21162,5 +21162,117 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "shinkuro-club",
+  "checked_at": "2026-12-30T04:52:37Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.atlanticstation.com/shop/shinkuro-club/",
+    "checked_at": "2026-12-30T04:52:37Z",
+    "kind": "third_party_report",
+    "text": "The Atlantic Station shopping centre in Atlanta lists it as an anime clothing store in Suite 10140, formerly called ChibiBytes.",
+    "text_he": "מרכז הקניות Atlantic Station באטלנטה מציג אותה כחנות לבגדי אנימה ביחידה 10140, שנקראה בעבר ChibiBytes.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/shinkuroclub.com",
+    "checked_at": "2026-12-30T04:52:37Z",
+    "kind": "third_party_report",
+    "text": "The address shinkuroclub.com was registered on 2026-06-05.",
+    "text_he": "הכתובת shinkuroclub.com נרשמה בתאריך 2026-06-05.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-06-05"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/shinkuroclub.com",
+    "checked_at": "2026-12-30T04:52:37Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in June 2026, and no independent reviews were found under this name or the former one.",
+    "text_he": "הכתובת נרשמה ביוני 2026, ולא נמצאו ביקורות עצמאיות בשם הזה או בשם הקודם.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-30T04:52:37Z"
+   }
+  ]
+ },
+ {
+  "supplier": "g-point-hobby-hk",
+  "checked_at": "2026-12-30T04:52:37Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://gowherehou.com/listing/g-point-%E9%81%8A%E6%88%B2%E7%86%B1%E9%BB%9E/",
+    "rating": 4.6,
+    "scale": 5,
+    "count": 26,
+    "themes": [],
+    "checked_at": "2026-12-30T04:52:37Z",
+    "as_of": "2026-12-30T04:52:37Z",
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://gowherehou.com/listing/g-point-%E9%81%8A%E6%88%B2%E7%86%B1%E9%BB%9E/",
+    "checked_at": "2026-12-30T04:52:37Z",
+    "kind": "third_party_report",
+    "text": "A Hong Kong guide lists its shop at Shop 24, 1/F, Fuk Yan Computer Centre, Sham Shui Po.",
+    "text_he": "מדריך של הונג קונג מציג את החנות שלה ב-Shop 24, 1/F, Fuk Yan Computer Centre, שאם שווי פו.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.findglocal.com/HK/Sham-Shui-Po/100914990009283/G-POINT-%E9%81%8A%E6%88%B2%E7%86%B1%E9%BB%9E",
+    "checked_at": "2026-12-30T04:52:37Z",
+    "kind": "third_party_report",
+    "text": "Its page warns that other accounts pretend to be the shop. Only the phone, WhatsApp, website and Facebook page it names are its own.",
+    "text_he": "העמוד שלה מזהיר שחשבונות אחרים מתחזים לחנות. רק הטלפון, הוואטסאפ, האתר ועמוד הפייסבוק שהיא מציינת שייכים לה.",
+    "topic": "community",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://hypestat.com/info/gpointhobby.store",
+    "checked_at": "2026-12-30T04:52:37Z",
+    "kind": "third_party_report",
+    "text": "A website statistics page from February 2020 already describes its shop site.",
+    "text_he": "עמוד סטטיסטיקה של אתרים מפברואר 2020 כבר מתאר את אתר החנות.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2020-02-29"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "checked_at": "2026-12-30T04:28:00Z",
+    "kind": "retailer_page",
+    "text": "A buyer who cancels loses the deposit, about half of the price of a box.",
+    "text_he": "קונה שמבטל מאבד את המקדמה, כמחצית ממחיר הבוקס.",
+    "rule": "cancellation_fee",
+    "severity": 3
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-30T04:52:37Z"
+   }
+  ]
  }
 ]

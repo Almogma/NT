@@ -48175,6 +48175,15 @@
         "text_he": "המקומות מוגבלים, וההזמנה המוקדמת עלולה להיסגר לפני הזמן.",
         "quote": "因預訂名額有限，如額滿有可能提前結束",
         "topic": "preorder"
+      },
+      {
+        "url": "https://www.gpointhobby.store/returnpolicy",
+        "checked_at": "2026-12-30T04:52:37Z",
+        "kind": "retailer_page",
+        "text": "Returns and refunds are accepted only for damaged or incomplete goods, reported within 7 days.",
+        "text_he": "החזרה וזיכוי רק על מוצר פגום או חסר, בפנייה תוך 7 ימים.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-30T04:28:00Z",
