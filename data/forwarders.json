@@ -976,10 +976,18 @@
     "fees": [
       {
         "url": "https://redboxparcel.com/redboxPricing",
-        "checked_at": "2026-12-30T09:54:00Z",
+        "checked_at": "2026-12-30T10:00:00Z",
         "kind": "retailer_page",
-        "text": "Charges by real or volume weight, whichever is higher. The page read gives no prices from Europe.",
-        "text_he": "גובה לפי המשקל בפועל או לפי הנפח, הגבוה מביניהם. בעמוד שנקרא אין מחירים מאירופה.",
+        "text": "From Western Europe to a pickup point in Israel: $19.50 up to 1 kg, $24 up to 1.5 kg, $28 up to 2 kg, $36 up to 3 kg. Home delivery costs $6 more. From 4.1 to 20 kg only to the door: $52 up to 5 kg, $77 up to 10 kg.",
+        "text_he": "ממערב אירופה לנקודת איסוף בישראל: ‏19.50 דולר עד 1 ק\"ג, 24 דולר עד 1.5 ק\"ג, 28 דולר עד 2 ק\"ג, 36 דולר עד 3 ק\"ג. שליח עד הבית מוסיף 6 דולר. מ-4.1 עד 20 ק\"ג רק עד הבית: 52 דולר עד 5 ק\"ג, 77 דולר עד 10 ק\"ג.",
+        "quote": null
+      },
+      {
+        "url": "https://redboxparcel.com/redboxPricing",
+        "checked_at": "2026-12-30T10:00:00Z",
+        "kind": "retailer_page",
+        "text": "Charges by real weight or by volume (centimetres multiplied, divided by 5,000), whichever is higher. Joining parcels costs $3 each, and storage is free for 21 days.",
+        "text_he": "גובה לפי המשקל בפועל או לפי הנפח (מכפלת הסנטימטרים חלקי 5,000), הגבוה מביניהם. איחוד חבילות עולה 3 דולר לחבילה, והאחסון חינם ל-21 ימים.",
         "quote": null
       }
     ],
@@ -1000,9 +1008,17 @@
         "text": "No parcel over 20 kg or larger than 60 x 40 x 40 cm. More than a reasonable quantity, or a value over $1,000, counts as a commercial import.",
         "text_he": "לא מקבלת חבילה מעל 20 ק\"ג או גדולה מ-60 על 40 על 40 ס\"מ. כמות מעבר לסביר, או שווי מעל 1,000 דולר, נחשבים ליבוא מסחרי.",
         "quote": null
+      },
+      {
+        "url": "https://redboxparcel.com/redboxPricing",
+        "checked_at": "2026-12-30T10:00:00Z",
+        "kind": "retailer_page",
+        "text": "A parcel worth over $250 is delivered only to the door, for $6 more.",
+        "text_he": "חבילה בשווי מעל 250 דולר נשלחת רק עד הבית, בתוספת 6 דולר.",
+        "quote": null
       }
     ],
-    "verified_at": "2026-12-30T09:54:00Z"
+    "verified_at": "2026-12-30T10:00:00Z"
   },
   {
     "id": "dealtas",
