@@ -51529,7 +51529,21 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://importpokecoree.com/faq/",
+            "checked_at": "2026-12-30T15:04:00Z",
+            "kind": "retailer_page",
+            "text": "Gives delivery times of 3 to 7 days for Europe. The page does not name the countries.",
+            "text_he": "מציינת זמני משלוח של 3 עד 7 ימים לאירופה. העמוד לא מפרט את המדינות.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -51608,5 +51622,112 @@
     ],
     "discovered_at": "2026-12-30T09:12:00Z",
     "verified_at": "2026-12-30T09:12:00Z"
+  },
+  {
+    "id": "hamacards-fr",
+    "name": "HamaCards",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.hamacards.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.hamacards.com/produit/blister-one-piece-op10-sang-royal-francais/",
+        "checked_at": "2026-12-30T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Sells French One Piece blisters. OP-10 can be ordered at EUR 7.90. An order of 24 or more comes as a sealed supplier carton while stock lasts.",
+        "text_he": "מוכרת בליסטרים בצרפתית של One Piece. אפשר להזמין את OP-10 ב-7.90 אירו. הזמנה של 24 ומעלה מגיעה כקייס סגור של הספק, כל עוד יש מלאי.",
+        "quote": null
+      },
+      {
+        "url": "https://www.trustpilot.com/review/hamacards.com",
+        "checked_at": "2026-12-30T15:04:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.8 from 261 reviews on Trustpilot, 1% of them with one star.",
+        "text_he": "דירוג 4.8 מ-261 ביקורות ב-Trustpilot, מהן 1% עם כוכב אחד.",
+        "quote": null
+      },
+      {
+        "url": "https://www.hamacards.com/conditions-generales-de-vente/",
+        "checked_at": "2026-12-30T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name HamaCards, SIRET number 94150632100012.",
+        "text_he": "בתנאים מופיעים השם HamaCards ומספר SIRET 94150632100012.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Rozérieulles",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.hamacards.com/conditions-generales-de-vente/",
+          "checked_at": "2026-12-30T15:04:00Z",
+          "kind": "retailer_page",
+          "text": "Accepts bank cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.hamacards.com/conditions-generales-de-vente/",
+          "checked_at": "2026-12-30T15:04:00Z",
+          "kind": "retailer_page",
+          "text": "Accepts PayPal, which it may turn off for pre-orders.",
+          "text_he": "מקבלת PayPal, ויכולה לבטל אותו בהזמנות מוקדמות.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.hamacards.com/conditions-generales-de-vente/",
+        "checked_at": "2026-12-30T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "If a pre-order cannot be supplied, the buyer is refunded in full to the original payment method, unless they agree to a voucher.",
+        "text_he": "אם אי אפשר לספק הזמנה מוקדמת, הקונה מקבל החזר מלא לאמצעי התשלום המקורי, אלא אם הסכים לשובר.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.hamacards.com/conditions-generales-de-vente/",
+        "checked_at": "2026-12-30T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Cancelling before shipping needs the shop's consent. A consumer can still withdraw within 14 days, pre-orders included.",
+        "text_he": "ביטול לפני המשלוח דורש את הסכמת החנות. צרכן עדיין יכול לחזור בו תוך 14 יום, גם בהזמנה מוקדמת.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-30T15:04:00Z",
+    "verified_at": "2026-12-30T15:04:00Z"
   }
 ]
