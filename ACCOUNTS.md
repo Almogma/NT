@@ -42,6 +42,21 @@ No store was found to state that it accepts forwarding addresses. Some terms bar
 
 Each reading of a price is kept with its kind: guest, registered, paid membership, wholesale or quantity. Savings are shown only against a guest price in the same currency.
 
+## What reaches the owner without a signed-in program
+
+| Source | What it can show | How it runs |
+|---|---|---|
+| Public product pages of shops that allow it | Price, stock, limits for guests | The scheduled monitor |
+| Shop newsletters and alerts in the owner's mailbox | Offers and early access that a shop sends to members | Claude reads the mailbox on a schedule that the owner set. An offer becomes a lead, and is published only after a public page confirms it |
+| Account mail | A request to confirm an address, a security notice, a restriction | The same reading. The status on the private page changes and the owner is told in the private chat |
+| The owner's own visit | Member prices, limits, wholesale | Entered by hand on the private page |
+
+The robots.txt files of NoSoloMerch and Gameology keep programs out of the account and cart pages (read 24 December 2026). So no program signs in there.
+
+A password, a code, a CAPTCHA and a link that confirms an address are always left to the owner. Codes, member prices and the names of shops that wait for a sign-in never go to the public site, `live-data`, the logs of GitHub Actions or a shared channel. The Telegram bot sends from GitHub Actions, whose logs are public, so account notices do not go through it.
+
+Shopify shops also publish an interface for shopping assistants (`/agents.md`, `/api/ucp/mcp`). [Shopify's API terms](https://www.shopify.com/legal/api-terms) bar systematic collection and storing of shop data through it, so it is not a source for the monitor.
+
 ## Checking a cart by hand
 
 A listing does not prove that a purchase is possible. No program opens a cart: robots.txt bars it at every shop read so far, and a form filled by a program is not a guest's order. So the owner does it:
