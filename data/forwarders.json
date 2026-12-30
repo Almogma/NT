@@ -855,42 +855,58 @@
     "evidence": [
       {
         "url": "https://www.mailboxde.com/israel.html",
-        "checked_at": "2026-12-26T22:35:00Z",
+        "checked_at": "2026-12-30T09:54:00Z",
         "kind": "retailer_page",
         "text": "Gives an address in Germany and lists postage prices to Israel.",
         "text_he": "נותנת כתובת בגרמניה ומפרסמת מחירי משלוח לישראל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.trustpilot.com/review/mailboxde.com",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 3.8 from 393 reviews on Trustpilot.",
+        "text_he": "דירוג 3.8 מ-393 ביקורות ב-Trustpilot.",
         "quote": null
       }
     ],
     "fees": [
       {
         "url": "https://www.mailboxde.com/israel.html",
-        "checked_at": "2026-12-26T22:35:00Z",
+        "checked_at": "2026-12-30T09:54:00Z",
         "kind": "retailer_page",
-        "text": "Postage to Israel for 1 kg: EUR 28.05 to 31.22 by Deutsche Post, EUR 22.04 by Czech Post.",
-        "text_he": "משלוח לישראל ל-1 ק\"ג: ‏28.05 עד 31.22 אירו ב-Deutsche Post, ‏22.04 אירו ב-Czech Post.",
+        "text": "Postage to Israel by Deutsche Post: EUR 28.05 to 31.22 for 1 kg and EUR 39.58 to 40.51 for 5 kg. By Czech Post, up to 2 kg: EUR 22.04 for 1 kg and EUR 33.87 for 2 kg.",
+        "text_he": "משלוח לישראל ב-Deutsche Post: ‏28.05 עד 31.22 אירו ל-1 ק\"ג, ו-39.58 עד 40.51 אירו ל-5 ק\"ג. ב-Czech Post, עד 2 ק\"ג: ‏22.04 אירו ל-1 ק\"ג ו-33.87 אירו ל-2 ק\"ג.",
         "quote": null
       },
       {
-        "url": "https://www.mailboxde.com/pricelist.html",
-        "checked_at": "2026-12-26T22:35:00Z",
+        "url": "https://www.mailboxde.com/faq.html",
+        "checked_at": "2026-12-30T09:54:00Z",
         "kind": "retailer_page",
-        "text": "Handling, the customs declaration and the identity check cost extra.",
-        "text_he": "טיפול בחבילה, הצהרת מכס ואימות זהות עולים בנפרד.",
+        "text": "For parcels that leave the EU: EUR 3.24 for forwarding and EUR 2.20 for the customs declaration. The online identity check costs EUR 0.80.",
+        "text_he": "לחבילות שיוצאות מהאיחוד האירופי: 3.24 אירו על ההעברה ו-2.20 אירו על הצהרת המכס. אימות הזהות המקוון עולה 0.80 אירו.",
         "quote": null
       }
     ],
     "restrictions": [
       {
         "url": "https://www.mailboxde.com/israel.html",
-        "checked_at": "2026-12-26T22:35:00Z",
+        "checked_at": "2026-12-30T09:54:00Z",
         "kind": "retailer_page",
         "text": "A shipment to Israel may be worth up to EUR 1,000. Deutsche Post parcels are insured up to EUR 500, Czech Post ones up to EUR 100.",
         "text_he": "משלוח לישראל יכול להיות בשווי עד 1,000 אירו. ב-Deutsche Post יש ביטוח עד 500 אירו, וב-Czech Post עד 100 אירו.",
         "quote": null
+      },
+      {
+        "url": "https://www.mailboxde.com/prohibited-goods.html",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "retailer_page",
+        "text": "Bars works and collections of special cultural or historic value. The page does not name trading cards, so ask first.",
+        "text_he": "אוסרת יצירות ואוספים בעלי ערך תרבותי או היסטורי מיוחד. קלפי אספנות לא מוזכרים בעמוד, ולכן כדאי לשאול קודם.",
+        "quote": null
       }
     ],
-    "verified_at": "2026-12-26T22:35:00Z",
+    "verified_at": "2026-12-30T09:54:00Z",
     "tariff": []
   },
   {
@@ -929,5 +945,113 @@
     ],
     "verified_at": "2026-12-26T22:35:00Z",
     "tariff": []
+  },
+  {
+    "id": "redbox-parcel",
+    "name": "Redbox Parcel",
+    "website": "https://redboxparcel.com/",
+    "warehouses": [
+      "US",
+      "NL"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://redboxparcel.com/home",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "retailer_page",
+        "text": "An Israeli company that forwards parcels to Israel from the US and from a warehouse in the Netherlands.",
+        "text_he": "חברה ישראלית שמעבירה חבילות לישראל מארה\"ב וממחסן בהולנד.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/redbox+parcel+%D7%99%D7%A9%D7%A8%D7%90%D7%9C",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.3 from 121 reviews on Google.",
+        "text_he": "דירוג 4.3 מ-121 ביקורות בגוגל.",
+        "quote": null
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://redboxparcel.com/redboxPricing",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "retailer_page",
+        "text": "Charges by real or volume weight, whichever is higher. The page read gives no prices from Europe.",
+        "text_he": "גובה לפי המשקל בפועל או לפי הנפח, הגבוה מביניהם. בעמוד שנקרא אין מחירים מאירופה.",
+        "quote": null
+      }
+    ],
+    "tariff": [],
+    "restrictions": [
+      {
+        "url": "https://redboxparcel.com/TnC.pdf",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "retailer_page",
+        "text": "Its insurance does not cover collectible cards.",
+        "text_he": "הביטוח שלה לא מכסה קלפי אספנות.",
+        "quote": null
+      },
+      {
+        "url": "https://redboxparcel.com/TnC.pdf",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "retailer_page",
+        "text": "No parcel over 20 kg or larger than 60 x 40 x 40 cm. More than a reasonable quantity, or a value over $1,000, counts as a commercial import.",
+        "text_he": "לא מקבלת חבילה מעל 20 ק\"ג או גדולה מ-60 על 40 על 40 ס\"מ. כמות מעבר לסביר, או שווי מעל 1,000 דולר, נחשבים ליבוא מסחרי.",
+        "quote": null
+      }
+    ],
+    "verified_at": "2026-12-30T09:54:00Z"
+  },
+  {
+    "id": "dealtas",
+    "name": "DealTas",
+    "website": "https://www.dealtas.com/",
+    "warehouses": [
+      "US",
+      "DE"
+    ],
+    "ships_to_israel": true,
+    "evidence": [
+      {
+        "url": "https://www.dealtas.com/",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "retailer_page",
+        "text": "Forwards parcels to Israel from the US and Europe.",
+        "text_he": "מעבירה חבילות לישראל מארה\"ב ומאירופה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.ynet.co.il/economy/article/rk00efjlzyg",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "third_party_report",
+        "text": "Israeli press reported in October 2024 that its European address is in Germany.",
+        "text_he": "בעיתונות הישראלית דווח באוקטובר 2024 שהכתובת האירופית שלה נמצאת בגרמניה.",
+        "quote": null
+      }
+    ],
+    "fees": [
+      {
+        "url": "https://www.dealtas.com/page/faq",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "retailer_page",
+        "text": "Shipping from Europe costs at least $25. The page read gives no price by weight from Europe.",
+        "text_he": "משלוח מאירופה עולה לפחות 25 דולר. בעמוד שנקרא אין מחיר לפי משקל מאירופה.",
+        "quote": null
+      }
+    ],
+    "tariff": [],
+    "restrictions": [
+      {
+        "url": "https://www.dealtas.com/page/terms",
+        "checked_at": "2026-12-30T09:54:00Z",
+        "kind": "retailer_page",
+        "text": "A commercial shipment costs $60 more to clear. Cover is up to $100 on two of its three services, and more can be bought.",
+        "text_he": "שחרור של משלוח מסחרי עולה 60 דולר נוספים. הכיסוי הוא עד 100 דולר בשניים משלושת השירותים שלה, ואפשר לקנות יותר.",
+        "quote": null
+      }
+    ],
+    "verified_at": "2026-12-30T09:54:00Z"
   }
 ]

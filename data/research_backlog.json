@@ -1978,5 +1978,38 @@
     "next_step": "Find out which countries it ships to, and look for the first Naruto product.",
     "next_step_he": "לברר לאילו מדינות היא שולחת, ולבדוק מתי יעלה מוצר הנארוטו הראשון.",
     "found_at": "2026-12-30T09:26:00Z"
+  },
+  {
+    "id": "poke-geek-fr",
+    "name": "Poké-Geek",
+    "country": "FR",
+    "website": "https://www.poke-geek.fr/",
+    "reason": "A French card shop that delivers to France, Europe and other countries it does not name. Trustpilot shows 4.7 from 194 reviews. Its French One Piece OP-11 blister, EUR 5.99, is sold out.",
+    "reason_he": "חנות קלפים צרפתית ששולחת לצרפת, לאירופה ולמדינות נוספות שהיא לא מפרטת. ב-Trustpilot 4.7 מ-194 ביקורות. הבליסטר בצרפתית של One Piece OP-11, ב-5.99 אירו, אזל.",
+    "next_step": "Ask if it ships to Israel, and look for blisters again.",
+    "next_step_he": "לשאול אם היא שולחת לישראל, ולבדוק שוב אם יש בליסטרים.",
+    "found_at": "2026-12-30T09:54:00Z"
+  },
+  {
+    "id": "baroncollections-fr",
+    "name": "BaronCollections",
+    "country": "FR",
+    "website": "https://baroncollections.fr/",
+    "reason": "A Paris company with French One Piece blisters of PRB-01 and OP-09, both sold out at EUR 8.90. It speaks of worldwide pickup points without naming countries.",
+    "reason_he": "חברה מפריז עם בליסטרים בצרפתית של One Piece, ‏PRB-01 ו-OP-09, ששניהם אזלו ב-8.90 אירו. היא מזכירה נקודות איסוף בעולם בלי לפרט מדינות.",
+    "next_step": "Look for reviews, and find out if it ships to Israel.",
+    "next_step_he": "לחפש ביקורות, ולברר אם היא שולחת לישראל.",
+    "found_at": "2026-12-30T09:54:00Z"
+  },
+  {
+    "id": "boutique-carte-one-piece",
+    "name": "Boutique Carte One Piece",
+    "country": "FR",
+    "website": "https://onepiece-cards.com/",
+    "reason": "A shop of a company in Lyon with French One Piece blisters of OP-11 and PRB-01, both sold out. Its terms cover mainland France; buyers abroad arrange delivery by e-mail.",
+    "reason_he": "חנות של חברה מליון עם בליסטרים בצרפתית של One Piece, ‏OP-11 ו-PRB-01, ששניהם אזלו. התקנון חל על צרפת, וקונים מחו\"ל מתאמים משלוח במייל.",
+    "next_step": "Look for reviews, and ask about delivery to Israel.",
+    "next_step_he": "לחפש ביקורות, ולשאול על משלוח לישראל.",
+    "found_at": "2026-12-30T09:54:00Z"
   }
 ]
