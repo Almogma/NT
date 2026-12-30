@@ -4202,5 +4202,53 @@
     "url": "https://www.hamacards.com/produit/blister-one-piece-prb-01-the-best-francais/",
     "checked_at": "2026-12-30T15:04:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "baruzcard",
+    "product": "op-14-blister-en",
+    "unit": "blister_case",
+    "price": {
+      "amount": 1080,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "checked_at": "2026-12-30T18:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "baruzcard",
+    "product": "op-13-blister-en",
+    "unit": "blister_case",
+    "price": {
+      "amount": 859.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will-case-144-paper-sleeves",
+    "checked_at": "2026-12-30T18:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "baruzcard",
+    "product": "op-13-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 10.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will",
+    "checked_at": "2026-12-30T18:04:00Z",
+    "status": "unverified"
   }
 ]

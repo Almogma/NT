@@ -2000,5 +2000,16 @@
     "next_step": "Look for reviews, and ask about delivery to Israel.",
     "next_step_he": "לחפש ביקורות, ולשאול על משלוח לישראל.",
     "found_at": "2026-12-30T09:54:00Z"
+  },
+  {
+    "id": "sbustiamo-it",
+    "name": "Sbustiamo",
+    "country": "IT",
+    "website": "https://sbustiamo.it/",
+    "reason": "An Italian card shop with English One Piece sleeved boosters: a bundle of 24 of OP-18 at EUR 179.90 and single OP-10 packs at EUR 7.74. Its checkout delivers only in Italy, and no reviews of it were found.",
+    "reason_he": "חנות קלפים איטלקית עם בוסטרים מוסלבים באנגלית של One Piece: חבילה של 24 מ-OP-18 ב-179.90 אירו, ובודדים מ-OP-10 ב-7.74 אירו. הקופה שלה שולחת רק בתוך איטליה, ולא נמצאו עליה ביקורות.",
+    "next_step": "Look for reviews, and check whether the checkout adds other countries.",
+    "next_step_he": "לחפש ביקורות, ולבדוק אם נוספו לקופה מדינות אחרות.",
+    "found_at": "2026-12-30T18:04:00Z"
   }
 ]
