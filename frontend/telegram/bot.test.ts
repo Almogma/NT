@@ -1061,3 +1061,19 @@ test("the health page shows since when nothing reaches the owner", async () => {
   expect((await run(93))[0]).toContain("הניטור נעצר");
   expect(await shown()).toBeNull();
 });
+
+test("English offers stand before others of the same list, which stay and say their language", () => {
+  const as = (id: string, language: string, premium: number) => offer(id, { product: { ...exampleCard().product, language, unit: "booster_box", id: `nt-01-${language}` }, price: { ...exampleCard().price, premium, change: premium }, verification: { ...exampleCard().verification, found_at: new Date(NOW).toISOString() } });
+  // The French one is the better bargain.
+  const cards = [as("offer:fr", "fr", -30), as("offer:en", "en", -5)];
+  const mine = world({ data: { ...data, cards } });
+  expect(offerList(mine, "latest", 0).text).toContain("אנגלית");
+  expect(offerList(mine, "latest", 1).text).toContain("צרפתית");
+  expect(offerList(mine, "drops", 0).text).toContain("אנגלית");
+  expect(offerList(mine, "drops", 1).text).toContain("צרפתית");
+  for (const text of [roundup(mine, NOW).text, renderBundle(cards.map((card) => news(card.id, "restock", { card })), settings()).text]) {
+    expect(text).toContain("צרפתית");
+    expect(text.indexOf("אנגלית")).toBeLessThan(text.indexOf("צרפתית"));
+  }
+  expect(prices(mine, null).buttons[0]![0]!.text).toContain("אנגלית");
+});

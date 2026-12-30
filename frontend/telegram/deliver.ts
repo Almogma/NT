@@ -5,6 +5,7 @@ import { EXTRA, opening } from "./radar";
 import { renderBundle, renderEvent, type Message } from "./render";
 import { briefing, roundup, type World } from "./screens";
 import { covers, dayIn, decide, hourIn, type Settings } from "./settings";
+import { englishFirst } from "./trust";
 import type { Row, Store } from "./store";
 import type { Event } from "./types";
 
@@ -115,7 +116,7 @@ export async function deliver(to: Sender, world: World, radarSince = NaN, meta: 
     await store.settle([{ id: row.id, status: "skipped", note: because }], now);
   }
 
-  due.sort((a, b) => a.event.priority - b.event.priority || a.event.at.localeCompare(b.event.at));
+  due.sort((a, b) => a.event.priority - b.event.priority || englishFirst(a.event.card, b.event.card) || a.event.at.localeCompare(b.event.at));
   const single = due.length > ONE_BY_ONE ? due.filter((d) => d.event.critical) : due;
   const together = due.filter((d) => !single.includes(d));
   for (const [i, one] of single.entries()) {

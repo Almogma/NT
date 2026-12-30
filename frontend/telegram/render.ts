@@ -4,7 +4,7 @@ import type { Marks, Settings } from "./settings";
 import { about } from "./categories";
 import { doorLine, doorSum, doorText, type DoorText } from "./door";
 import { ships } from "./shipping";
-import { ONE_PIECE, OPEN, TRUSTED, trusted } from "./trust";
+import { ONE_PIECE, OPEN, TRUSTED, englishFirst, trusted } from "./trust";
 import type { Card, Change, Event, ListedShop, Said } from "./types";
 import { Voice, escape, type Word } from "./words";
 
@@ -368,7 +368,7 @@ export function renderPage(card: Card, settings: Settings, context: Context, hea
 /** Several pieces of news that waited, in one message with a button for each offer. */
 export function renderBundle(events: Event[], settings: Settings, context: Context = {}): Message {
   const v = new Voice(settings, context.rates);
-  const shown = events.toSorted((a, b) => a.priority - b.priority).slice(0, 10);
+  const shown = events.toSorted((a, b) => a.priority - b.priority || englishFirst(a.card, b.card)).slice(0, 10);
   const rows = shown.map((e, i) => {
     const { icon } = v.category(e.category);
     if (!e.card) return `${i + 1}. ${icon} ${headline(v, e)}`;

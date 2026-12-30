@@ -18,9 +18,11 @@ export const orderable = (card: Card): boolean => card.active && OPEN.has(card.p
 export const usable = (event: Event): boolean => !event.card || orderable(event.card) || event.category === "risk" || event.category === "sold_out";
 const TIERS = ["super_hot", "hot", "hot_forwarding", "interesting", "standard", "needs_verification", "expired"];
 export const HOT = new Set(TIERS.slice(0, 3));
-/** What has no open question first. Among them what can be ordered now, then the better class and the higher score. */
+/** The owner buys mainly English cards, so these stand first everywhere. The other languages are shown after them, none before another. */
+export const englishFirst = (a: Card | null | undefined, b: Card | null | undefined): number => Number(b?.product.language === "en") - Number(a?.product.language === "en");
+/** English first, then what has no open question. Among them what can be ordered now, then the better class and the higher score. */
 export const best = (a: Card, b: Card): number =>
-  Number(trusted(b)) - Number(trusted(a)) || Number(OPEN.has(b.purchase.state)) - Number(OPEN.has(a.purchase.state)) || TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || (b.verification.score ?? 0) - (a.verification.score ?? 0);
+  englishFirst(a, b) || Number(trusted(b)) - Number(trusted(a)) || Number(OPEN.has(b.purchase.state)) - Number(OPEN.has(a.purchase.state)) || TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || (b.verification.score ?? 0) - (a.verification.score ?? 0);
 export const ONE_PIECE = "one-piece";
 /** The owner collects Naruto, and of One Piece only blisters, single or by the case, and the 4th Anniversary Set, the one premium product followed there. */
 export const isNaruto = (card: Pick<Card, "game">): boolean => (card.game ?? "naruto") === "naruto";
