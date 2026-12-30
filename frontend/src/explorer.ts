@@ -21,7 +21,7 @@ import { blocked, bookmarks } from "./store";
 import { outOfFive, storeChecked } from "./stores";
 import { isGoods, plain, sellsTyped, typedWords } from "./typed";
 
-export const DESTINATION_CHOICES = ["all", "israel", "usa", "shipmycards", "both", "verify"] as const;
+export const DESTINATION_CHOICES = ["all", "israel", "usa", "europe", "shipmycards", "both", "verify"] as const;
 export type Choice = (typeof DESTINATION_CHOICES)[number];
 
 export interface Reviews {
@@ -133,7 +133,7 @@ export const reaches = (f: Facts, place: Place): "1" | "no" | "unknown" => {
 };
 export const goesTo = (f: Facts, choice: Choice): boolean => {
   switch (choice) {
-    case "israel": case "usa": case "shipmycards": return reaches(f, choice) === "1";
+    case "israel": case "usa": case "europe": case "shipmycards": return reaches(f, choice) === "1";
     case "both": return reaches(f, "israel") === "1" && reaches(f, "shipmycards") === "1";
     case "verify": return reaches(f, "israel") === "unknown" || reaches(f, "usa") === "unknown";
     default: return true;
@@ -170,6 +170,9 @@ export const PRICE_CHOICES = ["below", "25", "50", "100"] as const;
 const ASK: Record<string, (f: Facts, value: string) => boolean> = {
   israel: (f, v) => reaches(f, "israel") === v,
   usa: (f, v) => reaches(f, "usa") === v,
+  europe: (f, v) => reaches(f, "europe") === v,
+  // An old yes about Europe has to be checked again, and so has what it says of one country.
+  netherlands: (f) => reaches(f, "europe") === "1" && f.to.europe.netherlands === "yes",
   shipmycards: (f, v) => reaches(f, "shipmycards") === v,
   arizona: (f, v) => reaches(f, "arizona") === v,
   shipcheck: (f) => f.to.israel.status === "verified" || f.to.usa.status === "verified" || f.to.shipmycards.status === "verified",
@@ -222,7 +225,7 @@ export function answers(params: URLSearchParams): Map<string, string[]> {
 
 const LANGUAGES = ["en", "he", "ja"].map((l) => new Intl.DisplayNames([l], { type: "region" }));
 const both = (key: string): string => ((messages as unknown as Record<string, readonly string[]>)[key] ?? []).join(" ");
-const PLACE_WORDS: Record<string, string> = { israel: "israel ישראל イスラエル", usa: "usa united states america ארהב ארצות הברית アメリカ", shipmycards: "shipmycards" };
+const PLACE_WORDS: Record<string, string> = { israel: "israel ישראל イスラエル", usa: "usa united states america ארהב ארצות הברית アメリカ", europe: "europe eu אירופה ヨーロッパ", shipmycards: "shipmycards" };
 const texts = new Map<string, string>();
 /** Everything a store can be found by, in Hebrew, English and Japanese at once. */
 function haystack(f: Facts): string {
@@ -239,7 +242,7 @@ function haystack(f: Facts): string {
     texts.set(s.id, text);
   }
   // Shipping answers change while the page is open, so they are not kept.
-  return `${text} ${(["israel", "usa", "shipmycards"] as const).filter((p) => reaches(f, p) === "1").map((p) => PLACE_WORDS[p]).join(" ")}`;
+  return `${text} ${(["israel", "usa", "europe", "shipmycards"] as const).filter((p) => reaches(f, p) === "1").map((p) => PLACE_WORDS[p]).join(" ")}`;
 }
 
 /** `without` leaves one question out, to count what each of its answers would show. */
@@ -264,7 +267,7 @@ export const WEIGHTS = { shipping: 40, trust: 30, products: 20, price: 10 } as c
 const REACH = { verified: 1, policy: 0.85, reverify: 0.5, restricted: 0.3, inquiry: 0.3, login: 0.3, unknown: 0.2, unsupported: 0 } as const;
 const GOODS: Record<Stock, number> = { open: 1, lapsed: 0.7, soon: 0.6, unknown: 0.4, out: 0.2, none: 0 };
 export function fit(f: Facts, choice: Choice): number {
-  const places: Place[] = choice === "usa" ? ["usa"] : choice === "shipmycards" ? ["shipmycards"] : choice === "both" ? ["israel", "shipmycards"] : ["israel"];
+  const places: Place[] = choice === "usa" || choice === "europe" ? [choice] : choice === "shipmycards" ? ["shipmycards"] : choice === "both" ? ["israel", "shipmycards"] : ["israel"];
   const reach = places.reduce((n, p) => n + REACH[f.to[p].status], 0) / places.length;
   const goods = GOODS[f.stock];
   // A price counts only beside a store that has a score, so a cheap unknown store gains nothing by it.

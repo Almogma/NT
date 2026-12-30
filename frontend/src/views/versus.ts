@@ -13,7 +13,7 @@ import { offerPremium, premiumBadge } from "../premiums";
 import { takesPaypal } from "../stores";
 import { empty, header, link } from "../view";
 import { allocationTags } from "./allocation";
-import { originLine, routeOf, statusPill } from "./delivery";
+import { netherlands, originLine, routeOf, statusPill } from "./delivery";
 import { credibilityBadge } from "./report";
 import { editionsOf, reviewFigure, stockPill } from "./storecard";
 
@@ -35,6 +35,7 @@ const ROWS: Record<"where" | "trust" | "goods" | "money", Row[]> = {
     [() => t("loc.origin"), (f) => originLine(f.s)],
     [() => t("place.israel"), (f) => statusPill(f.to.israel)],
     [() => t("place.usa"), (f) => statusPill(f.to.usa)],
+    [() => t("place.europe"), (f) => html`${statusPill(f.to.europe)} ${netherlands(f.to.europe)}`],
     [() => t("place.shipmycards"), (f) => statusPill(f.to.shipmycards)],
     [() => t("route.title"), (f) => html`${t(`route.${routeOf(f, "israel").kind}`)}`],
     [() => t("reach.cost"), (f) => maybe(f.to.israel.cost && own(f.to.israel.cost))],

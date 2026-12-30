@@ -125,7 +125,7 @@ export function warningPills(s: Supplier): Html {
 
 /** One line for a store: its score, where it is, whether it has something to order and whether that arrives. A press opens the whole card. */
 const TO = { "1": ["yes", "check", "glance.yes"], no: ["no", "cross", "glance.no"], unknown: ["none", "question", "glance.unknown"] } as const;
-const toPill = (f: Facts, place: "israel" | "usa"): Html => {
+const toPill = (f: Facts, place: "israel" | "usa" | "europe"): Html => {
   const [tone, sign, said] = TO[reaches(f, place)];
   return html`<span class="pill pill-${tone}">${icon(sign)}${t("reliable.to", { place: t(`place.${place}`), answer: t(said) })}</span>`;
 };
@@ -146,7 +146,7 @@ export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | 
   return html`<li class="supplier order card"><details>
     <summary>${trustRing(f.trust)}
       <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}${long && s.kind !== "retailer" && html`, ${kindName(s.kind)}`}</small></span>
-      <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${EDITIONS.filter((l) => f.leads.some((x) => x.product.language === l)).map((l) => language(l))}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${long ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${warningPills(s)}${icon("chevron")}</span>
+      <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${EDITIONS.filter((l) => f.leads.some((x) => x.product.language === l)).map((l) => language(l))}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${long ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${toPill(f, "europe")}${warningPills(s)}${icon("chevron")}</span>
     </summary>
     <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
   </details>${pay && html`<div class="row-pay">${lowPrice(f) || html`<p class="muted">${t("unprotected.price.none")}</p>`}${said && html`<p class="note">${tr(said)}</p>`}<p class="warn">${icon("card")}<span>${own(pay)} ${outside(pay.url, t("unprotected.source"))} <small>${t("date.checked", { when: formatStamp(pay.checked_at) })}</small></span></p></div>`}${long && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;

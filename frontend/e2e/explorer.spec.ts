@@ -8,7 +8,7 @@ test("a card answers where to, how reliable, and opens the evidence of each dest
   await openRows(page);
   const card = page.locator("#main .supplier").first();
   await expect(card.locator(".rely .ring")).toBeVisible();
-  await expect(card.locator(".dest-place")).toHaveText(["Israel", "USA", "ShipMyCards"]);
+  await expect(card.locator(".dest-place")).toHaveText(["Israel", "USA", "Europe", "ShipMyCards"]);
   await expect(card.locator(".dest .pill-yes").first()).toBeVisible();
   await card.locator(".dest").first().click();
   const sheet = page.locator("#sheet");
@@ -47,7 +47,7 @@ test("a yes for ShipMyCards that follows from the USA says so, and a refusal sta
   await derived.click();
   await expect(page.locator("#sheet")).toContainText("The store did not name the warehouse itself.");
   await page.goto("./#/suppliers?id=blue-mist-collectibles");
-  await expect(page.locator(".dest").nth(2)).toContainText("Not supported");
+  await expect(page.locator('[data-dest="blue-mist-collectibles:shipmycards"]')).toContainText("Not supported");
 });
 
 test("pressing a destination filters at once, with the number it promised, and is remembered", async ({ page }) => {
@@ -66,7 +66,7 @@ test("pressing a destination filters at once, with the number it promised, and i
 
 test("every number on the dashboard shows exactly that many stores", async ({ page }) => {
   await page.goto("./#/suppliers");
-  await expect(page.locator(".dash a")).toHaveCount(12);
+  await expect(page.locator(".dash a")).toHaveCount(13);
   const tiles = await page.locator(".dash a").evaluateAll((all) => all.map((a) => [a.getAttribute("href")!, Number(a.querySelector("b")!.textContent)] as const));
   for (const [hash, n] of tiles) {
     await page.goto(`./${hash}`);
@@ -265,4 +265,17 @@ test("In stock says so when no reliable store has any, and explains why pre-orde
   await expect(page.locator('[data-stock="open"]')).toHaveCount(0);
   await openFilters(page);
   await expect(page.locator("#explorer [name=ready]")).toBeChecked();
+});
+
+test("says under each store whether it ships to Europe, and narrows the list by it", async ({ page }) => {
+  await page.goto("./#/suppliers?to=europe");
+  const row = page.locator("#main li.supplier", { hasText: "Dracoon" });
+  await expect(row.locator("summary .pill", { hasText: "Europe: Yes" })).toBeVisible();
+  await expect(page.locator("#main li.supplier").filter({ visible: true })).toHaveCount(2);
+  await row.locator("summary").first().click();
+  await row.locator(".dest", { hasText: "Europe" }).click();
+  await expect(page.getByRole("dialog")).toContainText("The Netherlands: yes");
+  await expect(page.getByRole("dialog").locator('a[href^="https://dracoon.nl/"]').first()).toBeVisible();
+  await page.goto("./#/suppliers?netherlands=1");
+  await expect(page.locator("#main li.supplier").filter({ visible: true })).toHaveCount(1);
 });
