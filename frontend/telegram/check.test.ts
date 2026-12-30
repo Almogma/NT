@@ -48,7 +48,7 @@ beforeEach(async () => {
     shops: [
       shop("good"),
       shop("bad", { score: 37, advice: "no", because: ["preorders"], warnings: [{ text: "Orders <never> came", text_he: "הזמנות <לא> הגיעו", url: "https://reviews.example/bad" }] }),
-      shop("soso", { score: 72, advice: "careful", because: ["few_reviews"] }),
+      shop("soso", { score: 72, advice: "careful", because: ["few_reviews", "orders_unknown"] }),
       shop("dim", { score: null, advice: "unknown", because: ["payment_unknown"], rating: null, reviews: null }),
       shop("stall", { site: "linktr.ee/stall", score: null, advice: "unknown" }),
       shop("mine", { site: "mine.myshopify.com" }),
@@ -97,6 +97,7 @@ test("a link to a known shop gets its score, its warning signs and an advice", a
   expect(bad).not.toContain("אפשר לשלם שם");
   const soso = await write("soso.example");
   expect(soso).toContain("רק בזהירות");
+  expect(soso).toContain("לא מצאנו מידע על הזמנות אונליין");
   expect(soso).toContain("לא בהעברה");
   expect(await asks()).toEqual([]);
 });

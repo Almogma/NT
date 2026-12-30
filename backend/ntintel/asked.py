@@ -42,7 +42,14 @@ from ntintel.sites import Check, Outside, Sites, domain_of, inspect, known_domai
 log = logging.getLogger(__name__)
 
 Advice = Literal["ok", "careful", "no", "unknown"]
-Reason = Literal["middling_score", "few_reviews", "no_protection", "payment_unknown", "preorders"]
+Reason = Literal[
+    "middling_score",
+    "few_reviews",
+    "orders_unknown",
+    "no_protection",
+    "payment_unknown",
+    "preorders",
+]
 PREORDERS = {"preorders_cancelled", "cancelled_preorder", "cancels_paid_orders", "allocations_cut"}
 CAREFUL_FROM = 3  # the severity of a risk
 WARNINGS = 4  # shown for one shop
@@ -128,6 +135,9 @@ def advise(
         because.append("middling_score")
     if found.score is not None and few_reviews(record):
         because.append("few_reviews")
+    # A good score can rest on the ratings of a physical store, which say nothing about sending.
+    if found.score is not None and found.categories["fulfilment"].value is None:
+        because.append("orders_unknown")
     if "irreversible_payment_only" in rules or (methods and not protected):
         because.append("no_protection")
     elif not protected:

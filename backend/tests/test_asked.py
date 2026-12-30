@@ -9,7 +9,7 @@ from test_sites import World
 from ntintel import asked, research
 from ntintel.agent import read_settings
 from ntintel.asked import Asked, AskedFile
-from ntintel.credibility import Assessment
+from ntintel.credibility import Assessment, Category
 from ntintel.dataset import Risk, read_dataset
 from ntintel.sites import LIMITS
 
@@ -33,8 +33,8 @@ def shop(data):
     return found.model_copy(update={"risks": [], "payments": [], "accepts_paypal": True})
 
 
-def scored(score):
-    return Assessment(score, 80, "credible", 0, {}, True)
+def scored(score, orders=0.9):
+    return Assessment(score, 80, "credible", 0, {"fulfilment": Category(orders, 0.5)}, True)
 
 
 def risk(shop, rule, severity):
@@ -59,6 +59,7 @@ def test_the_advice_follows_the_evidence(shop):
     assert advice(shop, 90, accepts_paypal=None)[1] == ["few_reviews", "payment_unknown"]
     assert advice(shop, 90, [("preorders_cancelled", 2)])[1] == ["few_reviews", "preorders"]
     assert asked.advise(shop, None, scored(90), blocked=True)[0] == "no"
+    assert "orders_unknown" in asked.advise(shop, None, scored(90, None))[1]
 
 
 def test_no_shop_is_recommended_against_its_score_or_risks(data):
@@ -67,6 +68,8 @@ def test_no_shop_is_recommended_against_its_score_or_risks(data):
     for row in rows:
         if row.advice in ("ok", "careful"):
             assert row.score is not None and row.score >= 60
+        if "orders_unknown" in row.because:
+            assert row.advice != "ok"
         if row.score is None:
             assert row.advice in ("unknown", "no")
         assert len(row.warnings) <= asked.WARNINGS
