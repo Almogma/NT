@@ -22,10 +22,12 @@ const FOLDERS = [ORDERS, STOCK, DEALS, ACCOUNTS].concat(LETTERS);
 const DAY = 86400000;
 
 const CARDS = /naruto|one ?piece|\btcg\b|card game|\b(nt|op|eb|st|dp)-?\d{2}\b|booster/i;
+// Notices of social networks name accounts, not products.
+const SOCIAL = /[@.](instagram|facebookmail|x|twitter|tiktok|youtube|reddit|redditmail|discord|telegram)\.(com|org)$/;
 const ORDER = /\border\s*(#|no\b|number)?\s*#?\d|order (confirm|shipped|update|cancel)|your (order|payment|invoice|refund|shipment)|\b(invoice|receipt|refund|tracking|shipped|out for delivery)\b|אישור הזמנה/i;
 const ACCOUNT = /is your code|your (\S+ )?code\b|(verification|login|access|security|sign.?in) code|verif|passwor|has[łl]|sign.?in|log.?in\b|welcome to|bienvenid|witaj|account|registration|confirm your (\S+ ){0,3}subscription|portfolio export/i;
 const NOTICE = /back in stock|re-?stock|in stock|now (available|live)|notif|on the (\w+ )?list|aanmelding|produktinformation|naskladn|disponible|de retour|verfügbar|auf lager|skladem|入荷|pre-?orders? (is |are )?(now )?open/i;
-const AUTOMATIC = /auto(matic|matisch|-)?[ -]?(reply|response|antwoord|antwort)|réponse automatique|(request|ticket|email|message) received|received your (e-?mail|message|request)|accusé de réception|demande reçue/i;
+const AUTOMATIC = /auto(matic|matisch|-)?[ -]?(reply|response|antwoord|antwort)|réponse automatique|(request|ticket|email|message) received|received your (e-?mail|message|request)|accusé de réception|demande reçue|assistenza ordini/i;
 // The start of a receipt that a help desk sends by itself. Its headers don't tell: the same desk marks people's answers as automatic too.
 const RECEIPT = /(we('|’)?ve|we have|has been|was) (successfully )?received|out of (the )?office|(aim|try|do our best) to (get back|respond|reply)|automat(ic|ed) (reply|response|message)|avons bien reçu/i;
 const ANSWERS = /^\s*(re|aw|sv|vs|r|antw)\s*:/i;
@@ -40,6 +42,7 @@ function folderOf(thread, shops, known, now) {
   const subject = mails[0].subject;
   const theirs = mails.filter((m) => !m.mine);
   const wrote = mails.some((m) => m.mine);
+  if (SOCIAL.test(address_(mails[0].from))) return null;
   const shop = shopOf_(mails, shops, known);
   if (!shop && !CARDS.test(subject)) return null;
   if (wrote) {
@@ -98,7 +101,7 @@ function install() {
   remove();
   ScriptApp.newTrigger('sortNew').timeBased().everyMinutes(10).create();
   ScriptApp.newTrigger('sortAll').timeBased().everyDays(1).atHour(4).create();
-  sortAll();
+  sort_('newer_than:1y', false);
 }
 
 /** Stops it. */
@@ -111,9 +114,9 @@ function sortNew() {
   sort_('newer_than:2d', true);
 }
 
-/** Everything, once a day: scores change without any new mail. */
+/** All that is in the folders, once a day: scores change without any new mail. */
 function sortAll() {
-  sort_('newer_than:1y', false);
+  sort_('{newer_than:4d ' + FOLDERS.map((f) => 'label:"' + TOP + '/' + f + '"').join(' ') + '}', false);
 }
 
 /** Run by hand to see what would move, without moving it. */
