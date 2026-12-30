@@ -59,6 +59,14 @@ await page.evaluate(() => { window.claude.use().then((db) => db.doc("addresses/i
 await page.waitForFunction(() => document.querySelector("#addresses bdi"));
 assert.equal(await page.evaluate(() => window.hit), undefined);
 
+// Each forwarding warehouse has a card of its own, and saving one leaves the others alone.
+assert.equal(await page.locator("#addresses [data-addr]").count(), 4);
+await page.locator("[data-addr=redbox-us]").click();
+await page.locator("#d-city").fill("Sample Warehouse");
+await page.locator("#form .go").click();
+await page.waitForFunction(() => window.saved.addresses["redbox-us"]?.city === "Sample Warehouse");
+assert.deepEqual(Object.keys((await saved()).addresses).sort(), ["israel", "redbox-us"]);
+
 // A cart check keeps only what was seen. An empty one is not saved.
 await page.locator("#add-cart").click();
 await page.locator("#form .go").click();
