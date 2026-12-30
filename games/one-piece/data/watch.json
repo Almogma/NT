@@ -3507,5 +3507,59 @@
     "sold_out_words": [
       "Sold out"
     ]
+  },
+  {
+    "id": "shop-baruzcard-op-14-blister-case-en",
+    "name": "BaruzCard, OP-14 blister case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "baruzcard",
+      "product": "op-14-blister-en",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://baruzcard.it/policies/terms-of-service",
+    "terms_checked_at": "2026-12-28T12:40:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "shop-baruzcard-op-13-blister-case-en",
+    "name": "BaruzCard, OP-13 blister case",
+    "kind": "retailer",
+    "connector": "product_page",
+    "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will-case-144-paper-sleeves",
+    "every_minutes": 180,
+    "offer": {
+      "supplier": "baruzcard",
+      "product": "op-13-blister-en",
+      "unit": "blister_case"
+    },
+    "terms_url": "https://baruzcard.it/policies/terms-of-service",
+    "terms_checked_at": "2026-12-28T12:40:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": false
+  },
+  {
+    "id": "list-baruzcard-op-cases",
+    "name": "BaruzCard, One Piece sealed cases",
+    "kind": "retailer",
+    "connector": "collection_page",
+    "url": "https://baruzcard.it/collections/sealed-case-op",
+    "every_minutes": 60,
+    "offer": null,
+    "terms_url": "https://baruzcard.it/policies/terms-of-service",
+    "terms_checked_at": "2026-12-28T12:40:00Z",
+    "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
+    "allowed": true,
+    "status_reliable": true,
+    "sold_out_words": [
+      "Esaurito",
+      "Sold out"
+    ]
   }
 ]

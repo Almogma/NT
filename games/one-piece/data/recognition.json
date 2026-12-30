@@ -25,7 +25,7 @@
     ],
     [
       "accessory",
-      "play ?mats?|プレイマット|(card )?sleeves?(?![a-z])|スリーブ|משטח משחק"
+      "play ?mats?|プレイマット|(card )?(?<!paper )sleeves?(?![a-z])|スリーブ|משטח משחק"
     ],
     [
       "double_pack",
@@ -33,7 +33,7 @@
     ],
     [
       "blister",
-      "blisters?(?![a-z])|sleeved boosters?(?![a-z])|ブリスター|בליסטר"
+      "blisters?(?![a-z])|sleeved boosters?(?![a-z])|paper sleeves?(?![a-z])|ブリスター|בליסטר"
     ],
     [
       "starter_deck",

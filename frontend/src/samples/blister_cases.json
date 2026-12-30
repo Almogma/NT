@@ -241,6 +241,55 @@
           "kind": "retailer_page"
         }
       ]
+    },
+    {
+      "id": "op-19-en",
+      "code": "OP-19",
+      "language": "en",
+      "kind": "booster_pack",
+      "name": "op-19-en",
+      "name_ja": null,
+      "release_date": null,
+      "msrp": null,
+      "status": "unverified",
+      "official_url": null,
+      "contents": [],
+      "units": [
+        {
+          "kind": "booster_box",
+          "contains": "booster_pack",
+          "quantity": 24,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        },
+        {
+          "kind": "booster_case",
+          "contains": "booster_box",
+          "quantity": 12,
+          "status": "unverified",
+          "sources": [
+            {
+              "url": "https://shop.example/x",
+              "checked_at": "2026-12-24T11:00:00Z",
+              "kind": "retailer_page"
+            }
+          ]
+        }
+      ],
+      "note": null,
+      "sources": [
+        {
+          "url": "https://shop.example/x",
+          "checked_at": "2026-12-24T11:00:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     }
   ],
   "cases": [
@@ -355,6 +404,24 @@
       "product": "op-18-blister-en",
       "unit": "blister",
       "comparable": true
+    },
+    {
+      "title": "One Piece OP18 The Dominance of God Paper Sleeve Sealed Box 144 Blister ENG",
+      "product": "op-18-blister-en",
+      "unit": "blister_case",
+      "comparable": true
+    },
+    {
+      "title": "One Piece OP18 Paper Sleeve Booster ENG",
+      "product": "op-18-blister-en",
+      "unit": "blister",
+      "comparable": true
+    },
+    {
+      "title": "One Piece OP19 Paper Sleeve Booster Case 144 Paper Sleeves ENG",
+      "product": null,
+      "unit": "blister_case",
+      "comparable": false
     }
   ]
 }

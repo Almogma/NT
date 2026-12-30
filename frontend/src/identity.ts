@@ -190,10 +190,7 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
     const spelled = listing.code ? [...plain(listing.code).matchAll(pattern(rules.codes))] : text.all(rules.codes);
     const codes = [...new Set(spelled.map((m) => `${m[1]}-${m[2]}`.toUpperCase()))];
     const byCode = new Map(catalogue.filter((p) => p.code && p.kind !== "blister").map((p) => [p.code!, p]));
-    // A code in the title settles it, whatever the address says about another product.
-    const places = search(rules.codes, text.places[0]) ? text.places.slice(0, 1) : text.places;
-    const kinds = rules.kinds as [string, string][];
-    let kind = places.map((place) => kinds.find(([, source]) => search(source, place))?.[0]).find(Boolean) ?? null;
+    let kind = kindOf();
 
     if (!text.find(rules.game) && !held && !codes.some((c) => c.startsWith(`${rules.own_code}-`))) {
       warn("not_this_game");
@@ -316,10 +313,19 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
     return unit;
   }
 
+  /** A code in the title settles it, whatever the address says about another product. */
+  function kindOf(): string | null {
+    const places = search(rules.codes, text.places[0]) ? text.places.slice(0, 1) : text.places;
+    const kinds = rules.kinds as [string, string][];
+    return places.map((place) => kinds.find(([, source]) => search(source, place))?.[0]).find(Boolean) ?? null;
+  }
+
   /** A code that is not in the catalogue yet still tells a case from a box. */
   function newProduct(): void {
     const code = warnings.find((w) => w.id === "code_unknown")?.value;
-    const kind = code ? (rules.code_kinds as Record<string, string>)[code.split("-")[0]!] : undefined;
+    let kind = code ? (rules.code_kinds as Record<string, string>)[code.split("-")[0]!] : undefined;
+    // A set that is known, but not yet as a blister: the first case of one must not go unnamed.
+    if (warnings.some((w) => w.id === "code_and_name") && kindOf() === "blister") kind = "blister";
     if (kind) result.unit = listing.unit ?? statedPackage(kind, []);
   }
 
