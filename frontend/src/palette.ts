@@ -1,6 +1,6 @@
 import { isDark, otherLang, setTheme, switchLang } from "./actions";
 import { agenda } from "./agenda";
-import { offerTitle } from "./cards";
+import { offerName } from "./cards";
 import { offers, products, suppliers } from "./data";
 import { formatRange } from "./dates";
 import { html, type Html } from "./html";
@@ -52,7 +52,7 @@ function index(): Entry[] {
     ...CURRENCIES.filter((c) => c !== displayCurrency()).map((code): Entry => ({ id: `cmd:${code}`, group: "command", label: t("search.cmd.currency", { code }), detail: "", run: () => { save("currency", code); rerender(); } })),
     ...products.map((p): Entry => ({ id: `product:${p.id}`, group: "product", label: `${p.code ? `${p.code} ` : ""}${p.name}`, detail: [languageName(p.language), kindName(p.kind), p.name_ja].filter(Boolean).join(", "), words: `${p.kind.replaceAll("_", " ")} ${p.language === "en" ? "english אנגלית" : "japanese יפנית"} naruto נארוטו ${p.name.includes("Sasuke") ? "סאסקה" : ""} ${p.name.includes("Gaara") ? "גארה" : ""}`, hash: `#/products?id=${p.id}`, ready: offers.some((o) => o.product === p.id && inStock(o)) })),
     ...suppliers.map((s): Entry => ({ id: `supplier:${s.id}`, group: "supplier", label: s.name, detail: [kindName(s.kind), s.city, s.country ? countryName(s.country) : s.region].filter(Boolean).join(", "), words: `${countryWords(s.country)} ${s.kind}`, hash: `#/suppliers?id=${s.id}`, ready: storeHas(s.id) })),
-    ...offers.map((o): Entry => { const l = toLead(o); return { id: `offer:${offerKey(o)}`, group: "offer", label: `${offerTitle(l.product, o.unit)}, ${l.supplier.name}`, detail: [o.price ? priceText(o.price) : t("price.none"), stateName(o.state), languageName(l.product.language)].join(", "), words: `${countryWords(l.supplier.country)} ${l.product.name} ${o.unit.replaceAll("_", " ")}`, hash: `#/hunter?product=${o.product}&unit=${o.unit}&state=all`, ready: inStock(o) }; }),
+    ...offers.map((o): Entry => { const l = toLead(o); return { id: `offer:${offerKey(o)}`, group: "offer", label: `${offerName(l.product, o.unit, o)}, ${l.supplier.name}`, detail: [o.price ? priceText(o.price) : t("price.none"), stateName(o.state), languageName(l.product.language)].join(", "), words: `${countryWords(l.supplier.country)} ${l.product.name} ${o.unit.replaceAll("_", " ")}`, hash: `#/hunter?product=${o.product}&unit=${o.unit}&state=all`, ready: inStock(o) }; }),
     ...agenda().filter((e) => e.origin !== "personal").map((e): Entry => ({ id: `event:${e.id}`, group: "event", label: tr(e.title), detail: formatRange(e.start, e.end), hash: `#/calendar?view=list&id=${e.id}` })),
     ...deals.map((d): Entry => ({ id: `deal:${d.id}`, group: "deal", label: d.supplierName, detail: t(`stage.${d.stage}`), words: d.log.map((l) => l.text).join(" "), hash: `#/crm?id=${d.id}` })),
     ...channels.map((c): Entry => ({ id: `channel:${c.id}`, group: "post", label: c.name, detail: [term("platform", c.platform), c.country && countryName(c.country)].filter(Boolean).join(", "), words: countryWords(c.country), hash: `#/feed?tab=channels&q=${encodeURIComponent(c.name)}` })),

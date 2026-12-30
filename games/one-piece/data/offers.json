@@ -3330,7 +3330,8 @@
     "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
     "checked_at": "2026-12-24T19:41:55Z",
     "status": "unverified",
-    "title": "One Piece Emperors in the New World (OP-09) Sleeved Booster Pack"
+    "title": "One Piece Emperors in the New World (OP-09) Sleeved Booster Pack",
+    "language_stated": false
   },
   {
     "supplier": "awesome-card-shop",
@@ -3347,7 +3348,8 @@
     "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
     "checked_at": "2026-12-24T19:41:25Z",
     "status": "unverified",
-    "title": "One Piece The World's Strongest Warriors (OP-17) Sleeved Booster Pack"
+    "title": "One Piece The World's Strongest Warriors (OP-17) Sleeved Booster Pack",
+    "language_stated": false
   },
   {
     "supplier": "awesome-card-shop",
@@ -3361,7 +3363,8 @@
     "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
     "checked_at": "2026-12-24T19:39:40Z",
     "status": "unverified",
-    "title": "One Piece The Dominance of God (OP-18) Sleeved Booster Pack"
+    "title": "One Piece The Dominance of God (OP-18) Sleeved Booster Pack",
+    "language_stated": false
   },
   {
     "supplier": "pullnbangrz",
@@ -3429,7 +3432,8 @@
     "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
     "checked_at": "2026-12-24T19:41:25Z",
     "status": "unverified",
-    "title": "One Piece OP-16 Blister Pack"
+    "title": "One Piece OP-16 Blister Pack",
+    "language_stated": false
   },
   {
     "supplier": "steel-city-collectibles",
@@ -3443,7 +3447,8 @@
     "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-144-pack-case",
     "checked_at": "2026-10-23T17:26:00Z",
     "status": "unverified",
-    "title": "One Piece The World's Strongest Warriors Sleeved Booster 144-Pack Case"
+    "title": "One Piece The World's Strongest Warriors Sleeved Booster 144-Pack Case",
+    "language_stated": false
   },
   {
     "supplier": "steel-city-collectibles",
@@ -3460,7 +3465,8 @@
     "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-pack",
     "checked_at": "2026-12-24T19:59:10Z",
     "status": "unverified",
-    "title": "One Piece The World's Strongest Warriors Sleeved Booster Pack"
+    "title": "One Piece The World's Strongest Warriors Sleeved Booster Pack",
+    "language_stated": false
   },
   {
     "supplier": "steel-city-collectibles",
@@ -3477,7 +3483,8 @@
     "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
     "checked_at": "2026-12-24T19:59:10Z",
     "status": "unverified",
-    "title": "One Piece Heroines Sleeved Booster Pack"
+    "title": "One Piece Heroines Sleeved Booster Pack",
+    "language_stated": false
   },
   {
     "supplier": "miniature-market",
@@ -3776,7 +3783,8 @@
     "note": null,
     "url": "https://www.fsxcollectibles.com/product-page/the-dominance-of-god-op-18",
     "checked_at": "2026-12-30T07:36:00Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "fsx-collectibles",
@@ -3792,7 +3800,8 @@
     "note": null,
     "url": "https://www.fsxcollectibles.com/",
     "checked_at": "2026-12-30T07:36:00Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "playshop",

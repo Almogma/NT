@@ -128,6 +128,7 @@ export const common = {
   "lang.en": ["English", "אנגלית"],
   "lang.ja": ["Japanese", "יפנית"],
   "lang.fr": ["French", "צרפתית"],
+  "lang.unstated": ["language not stated by the store", "השפה לא כתובה בחנות"],
   "edition.en": ["English edition", "מהדורה אנגלית"],
   "edition.ja": ["Japanese edition", "מהדורה יפנית"],
 

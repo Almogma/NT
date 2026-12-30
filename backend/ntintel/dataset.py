@@ -457,6 +457,7 @@ class Offer(Model):
     status: Verification
     title: str | None = Field(None, min_length=3, max_length=200)  # as the shop prints it
     price_kind: Literal["full", "deposit"] = "full"  # what `price` buys
+    language_stated: bool = True  # false when the shop's page does not say which language it sells
 
 
 class Event(Model):

@@ -1,6 +1,6 @@
 /** The same purchase on each way to Israel, side by side. The sums are in routes.ts; the shop's items come from the calculator. */
 import { draft, setDraft } from "../assumptions";
-import { offerTitle } from "../cards";
+import { offerName } from "../cards";
 import { forwarders, importRules, offers, productById, supplierById, type Money, type Offer } from "../data";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t } from "../i18n";
@@ -122,7 +122,7 @@ function items(s: Setup): Html {
         ${money(t("routes.direct"), `${p.id}:direct`, shop.direct, fallback, rate ? `${t("routes.rate")}: ${priceText(rate.price)}` : undefined)}
         ${money(t("routes.domestic"), `${p.id}:domestic`, shop.domestic, fallback)}</div></fieldset>`;
   })}
-  <div class="add"><label>${t("calc.add")}<select data-route-offer>${options([["", t("calc.add.choose")], ...listed.map((o): [string, string] => [offerKey(o), `${offerTitle(productById.get(o.product)!, o.unit)}, ${supplierById.get(o.supplier)!.name}, ${priceText(o.price!)}`])], "")}</select></label></div>
+  <div class="add"><label>${t("calc.add")}<select data-route-offer>${options([["", t("calc.add.choose")], ...listed.map((o): [string, string] => [offerKey(o), `${offerName(productById.get(o.product)!, o.unit, o)}, ${supplierById.get(o.supplier)!.name}, ${priceText(o.price!)}`])], "")}</select></label></div>
   <p class="fine">${t("routes.private")}</p>`;
 }
 
@@ -228,7 +228,7 @@ export function mountRoutes(root: HTMLElement): void {
       store("warehouses", "result");
     } else if ("routeOffer" in data && field.value) {
       const o = listing(field.value)!;
-      draft.lines.push({ label: `${offerTitle(productById.get(o.product)!, o.unit)}, ${supplierById.get(o.supplier)!.name}`, quantity: 1, price: o.price!, offer: offerKey(o) });
+      draft.lines.push({ label: `${offerName(productById.get(o.product)!, o.unit, o)}, ${supplierById.get(o.supplier)!.name}`, quantity: 1, price: o.price!, offer: offerKey(o) });
       kept(setDraft(draft));
       draw(s, "items", "result");
     }

@@ -1,4 +1,4 @@
-import { offerTitle } from "../cards";
+import { offerName } from "../cards";
 import { monitoring, offers, products, researchBacklog, suppliers, watch, type MonitoringSource, type Watch } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
@@ -52,14 +52,14 @@ function quality(): Html {
   return html`
     <p class="muted">${t("quality.lead")}</p>
     <div class="stats">${(["fresh", "aging", "stale"] as Freshness[]).map((f) => html`<div class="stat"><span>${t(`quality.${f}`)}</span><strong>${formatNumber(by[f]?.length ?? 0)}</strong><small>${t(`quality.${f}.help`)}</small></div>`)}</div>
-    ${section(t("quality.recheck"), old.length ? html`<ul class="claims">${old.map((o) => { const l = toLead(o); return html`<li>${outside(o.url, `${offerTitle(l.product, o.unit)}, ${l.supplier.name}`)} ${age(o.checked_at)} <span class="muted">${t("date.checked", { when: formatStamp(o.checked_at) })}</span></li>`; })}</ul>` : html`<p class="quiet">${t("quality.recheck.none")}</p>`)}
+    ${section(t("quality.recheck"), old.length ? html`<ul class="claims">${old.map((o) => { const l = toLead(o); return html`<li>${outside(o.url, `${offerName(l.product, o.unit, o)}, ${l.supplier.name}`)} ${age(o.checked_at)} <span class="muted">${t("date.checked", { when: formatStamp(o.checked_at) })}</span></li>`; })}</ul>` : html`<p class="quiet">${t("quality.recheck.none")}</p>`)}
     ${live.connected && section(t("quality.problems"), live.problems.length ? html`<ul class="claims">${live.problems.map((p) => html`<li><b>${term("quality.problem", p.kind)}</b> ${outside(p.url, html`<bdi>${p.record}</bdi>`)} <span class="muted">${formatDate(p.since)}</span></li>`)}</ul>` : html`<p class="quiet">${t("quality.problems.none")}</p>`)}
     ${section(t("quality.gaps"), html`
       ${gap(t("quality.gap.shipping"), suppliers.filter((s) => !["confirmed", "no", "forwarder"].includes(shippingStatus(s))), "suppliers")}
       ${gap(t("quality.gap.payment"), suppliers.filter((s) => !s.payments.length && s.accepts_paypal === null), "suppliers")}
       ${gap(t("quality.gap.country"), suppliers.filter((s) => !s.country), "suppliers")}
       ${gap(t("quality.gap.packaging"), products.filter((p) => !p.units.length && ["booster_pack", "starter_deck", "double_pack"].includes(p.kind)).map((p) => ({ id: p.id, name: `${p.code ?? p.name} ${term("lang", p.language)}` })), "products")}
-      ${gap(t("quality.gap.price"), offers.filter((o) => !o.price).map((o) => toLead(o)).map((l) => ({ id: l.supplier.id, name: `${l.supplier.name}, ${offerTitle(l.product, l.offer.unit)}` })), "suppliers")}`)}
+      ${gap(t("quality.gap.price"), offers.filter((o) => !o.price).map((o) => toLead(o)).map((l) => ({ id: l.supplier.id, name: `${l.supplier.name}, ${offerName(l.product, l.offer.unit, l.offer)}` })), "suppliers")}`)}
   `;
 }
 

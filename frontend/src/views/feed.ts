@@ -5,7 +5,7 @@ import { allPosts, findOf, finds } from "../finds";
 import { html, type Html } from "../html";
 import { formatNumber, own, pick, t, term } from "../i18n";
 import { icon, platformIcon, type Icon } from "../icons";
-import { countryName, countryWords, flag, language, languageName, seal } from "../labels";
+import { countryName, countryWords, flag, language, languageName, productLabel, seal } from "../labels";
 import { live, liveSummary, type FeedItem } from "../live";
 import { itemPremium } from "../premiums";
 import { storeHas } from "../stock";
@@ -99,7 +99,7 @@ function updates(params: URLSearchParams): Html {
       <details class="more-filters" ${set > 0 && "open"}><summary>${t("feed.more")}${set > 0 && html` <span class="tab-count">${set}</span>`}</summary><div>
         ${select(t("channels.platform"), "platform", [all, ...(live.connected ? [["monitor", t("feed.platform.monitor")] as [string, string]] : []), ...(finds.length ? [["mine", t("feed.mine")] as [string, string]] : []), ...[...new Set(used.map((c) => c.platform))].map((p): [string, string] => [p, t(`platform.${p}`)])], params)}
         ${select(t("filter.country"), "country", [all, ...countries.map((c): [string, string] => [c, countryName(c)])], params)}
-        ${select(t("filter.product"), "product", [all, ...about.map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
+        ${select(t("filter.product"), "product", [all, ...about.map((p): [string, string] => [p.id, productLabel(p)])], params)}
         ${select(t("feed.trust"), "status", [all, ...(["verified", "corroborated", "unverified"] as const).map((s): [string, string] => [s, t(`seal.${s}`)])], params)}
         ${select(t("feed.when"), "when", [all, ["7", t("feed.when.7")], ["30", t("feed.when.30")]], params)}
         <label class="toggle"><input type="checkbox" name="open" value="1" ${params.has("open") && "checked"} /><span>${t("feed.open.only")}</span></label>

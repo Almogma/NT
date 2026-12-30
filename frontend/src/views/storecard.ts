@@ -1,6 +1,6 @@
 /** The store card, the same on every page. It answers who, from where, to where, how reliable, what and for how much. */
 import { accountOf } from "../accounts";
-import { credibilityBand, moveBadge, offerTitle, place } from "../cards";
+import { credibilityBand, moveBadge, offerLanguage, offerName, offerTitle, place } from "../cards";
 import { monogram } from "../art";
 import { openRisks, recordOf, unprotected, type ReviewProfile } from "../credibility";
 import type { Language, Supplier } from "../data";
@@ -47,7 +47,7 @@ export function stockBox(f: Facts, some = LINES): Html | null {
   if (f.stock === "none") return null;
   const lines = f.leads.toSorted((a, b) => STOCKS.indexOf(stockOf(a.offer)) - STOCKS.indexOf(stockOf(b.offer))).map(({ offer: o, product }) => {
     const stock = stockOf(o);
-    return html`<li><span>${outside(o.url, offerTitle(product, o.unit))} ${language(product.language)}</span>
+    return html`<li><span>${outside(o.url, offerTitle(product, o.unit))} ${offerLanguage(product, o)}</span>
       ${(f.leads.length > 1 || stock === "open" || o.state === "interest_list") && html`<span class="pill pill-${STOCK_TONE[stock]}">${icon(STOCK_ICON[stock])}${stock === "lapsed" ? t("stock.lapsed") : stateName(o.state)}</span>`}
       <small>${o.price ? html`${stock === "out" ? t("stock.price.out") : t("stock.price")} ${priceText(o.price)}. ` : null}${t("date.checked", { when: formatStamp(o.checked_at) })}</small></li>`;
   });
@@ -68,7 +68,7 @@ export function goods(f: Facts): Html {
 
 /** Only for something that may still be ordered. The price of a sold out listing stands beside its state instead. */
 export const lowPrice = (f: Facts): Html | false | null => f.low && stockOf(f.low.offer) !== "out" && html`<div class="low">
-  <span class="muted">${t("fact.price")}: ${offerTitle(f.low.product, f.low.offer.unit)}${f.low.offer.quantity !== null && html`, ${tn("offer.listed", f.low.offer.quantity)}`}</span>
+  <span class="muted">${t("fact.price")}: ${offerName(f.low.product, f.low.offer.unit, f.low.offer)}${f.low.offer.quantity !== null && html`, ${tn("offer.listed", f.low.offer.quantity)}`}</span>
   <b>${showPrice(f.low.offer.price!)}</b><span class="tags">${premiumBadge(offerPremium(f.low.offer))}${moveBadge(f.low.offer)}</span>
   ${f.landed !== null && html`<small class="muted">${t("fact.landed")}: ${formatAbout(f.landed, "ILS")}</small>`}</div>`;
 
@@ -146,7 +146,7 @@ export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | 
   return html`<li class="supplier order card"><details>
     <summary>${trustRing(f.trust)}
       <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}${long && s.kind !== "retailer" && html`, ${kindName(s.kind)}`}</small></span>
-      <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${long ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${warningPills(s)}${icon("chevron")}</span>
+      <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${EDITIONS.filter((l) => f.leads.some((x) => x.product.language === l)).map((l) => language(l))}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${long ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${warningPills(s)}${icon("chevron")}</span>
     </summary>
     <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
   </details>${pay && html`<div class="row-pay">${lowPrice(f) || html`<p class="muted">${t("unprotected.price.none")}</p>`}${said && html`<p class="note">${tr(said)}</p>`}<p class="warn">${icon("card")}<span>${own(pay)} ${outside(pay.url, t("unprotected.source"))} <small>${t("date.checked", { when: formatStamp(pay.checked_at) })}</small></span></p></div>`}${long && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;

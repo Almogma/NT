@@ -1,6 +1,8 @@
 import { expect, test, vi } from "vitest";
 import { joined, type Collection } from "./collections";
-import { products, suppliers } from "./data";
+import { offerName } from "./cards";
+import { offers, productById, products, suppliers } from "./data";
+import { languageName } from "./labels";
 import { unprotected, type CredibilityRecord } from "./credibility";
 import { destinationsOf } from "./destinations";
 import { answers, DESTINATION_CHOICES, factsOf, fairPrice, filterSuppliers, fit, matches, onlyPreorders, READY_SCORE, RELIABLE_SCORE, SORTS, tally } from "./explorer";
@@ -111,6 +113,15 @@ test("a store is there only by a page that says so, and only in the game that th
   expect(unprotected(s, record([risk]), "one-piece")).toMatchObject(risk);
   expect(unprotected(s, record([{ ...risk, game: "naruto" }]), "naruto")).not.toBeNull();
   expect(unprotected(s, record([{ ...risk, game: "naruto" }]), "one-piece")).toBeNull();
+});
+
+test("a listing is named with its language, and says so when the store does not", () => {
+  for (const o of offers) {
+    const p = productById.get(o.product)!;
+    expect(offerName(p, o.unit, o)).toContain(languageName(p.language));
+    expect(offerName(p, o.unit, { language_stated: false })).toMatch(/not stated by the store/);
+    expect(offerName(p, o.unit, {})).not.toMatch(/not stated/);
+  }
 });
 
 test("a price is reasonable up to the edge of slightly above, and unknown without a price", () => {

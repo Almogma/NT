@@ -5,7 +5,7 @@
 import { agenda } from "./agenda";
 import { allPosts } from "./finds";
 import { landedUnit } from "./assumptions";
-import { offerTitle } from "./cards";
+import { offerName } from "./cards";
 import { credibilityOf } from "./credibility";
 import { offers, products, shownSuppliers, type Claim, type Language, type Offer, type Supplier } from "./data";
 import { daysBetween, formatDate, relativeDays, today } from "./dates";
@@ -90,7 +90,7 @@ const priced = (l: Lead): string => {
   return l.offer.price ? priceText(l.offer.price) : t("price.none");
 };
 const offerFact = (l: Lead, value = priced(l)): Fact => ({
-  title: `${offerTitle(l.product, l.offer.unit)}, ${languageName(l.product.language)}, ${l.supplier.name}`, value,
+  title: `${offerName(l.product, l.offer.unit, l.offer)}, ${l.supplier.name}`, value,
   detail: [l.supplier.country && countryName(l.supplier.country), stateName(l.offer.state), trust(l.supplier), t(`ship.${shippingStatus(l.supplier)}`)].filter(Boolean).join(", "),
   hash: `#/suppliers?id=${l.supplier.id}`, url: l.offer.url, at: l.offer.checked_at,
 });
@@ -113,7 +113,7 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
       return { say: t("ask.cheapest.none"), facts: known.map((l) => offerFact(l)), gap: known.length ? t("ask.cheapest.closed") : null };
     }
     const rated = leads.find((l) => credibilityOf(l.supplier.id).score !== null);
-    const say = [t("ask.cheapest.say", { store: best.supplier.name, item: offerTitle(best.product, best.offer.unit), price: priced(best) })];
+    const say = [t("ask.cheapest.say", { store: best.supplier.name, item: offerName(best.product, best.offer.unit, best.offer), price: priced(best) })];
     if (rated !== best) say.push(rated ? t("ask.cheapest.rated", { store: rated.supplier.name, price: priced(rated) }) : t("ask.cheapest.unrated"));
     return { say: say.join(" "), facts: leads.map((l) => offerFact(l)), gap: t("ask.cheapest.gap") };
   },

@@ -8,7 +8,7 @@ import { html, type Html } from "../html";
 import { formatNumber, list, t, tn } from "../i18n";
 import { icon } from "../icons";
 import { availability, byBand, byCountry, days, money, myNumbers, payments, pricesByCountry, type Day } from "../insights";
-import { countryName, flag, languageName } from "../labels";
+import { countryName, flag, languageName, productLabel } from "../labels";
 import { live } from "../live";
 import { lifecycle, needFreshness } from "../lifecycle";
 import { deals } from "../mine";
@@ -45,7 +45,7 @@ function market(params: URLSearchParams): Html {
     ${card(t("an.countries"), t("an.countries.say", { countries: list(countries.filter((c) => c.stores === first.stores).map((c) => countryName(c.country))), n: n(first.stores), total: n(countries.reduce((sum, c) => sum + c.israel, 0)) }),
       bars(countries.slice(0, 12).map((c) => bar(html`${flag(c.country)} <a href="#/suppliers?country=${c.country}">${countryName(c.country)}</a>`, c.stores, n(c.stores), t("an.countries.bar", { n: n(c.stores), israel: n(c.israel) }))), t("an.countries")), { text: t("nav.map"), hash: "#/map" })}
     ${card(t("an.prices"), !cheapest ? t("an.prices.none") : prices.length === 1 ? t("an.prices.one", { country: countryName(cheapest.country), price: formatAbout(cheapest.middle, currency) }) : t("an.prices.say", { country: countryName(cheapest.country), price: formatAbout(cheapest.middle, currency), n: tn("an.listings", cheapest.listings) }),
-      html`${boxed.length > 0 && html`<form class="filters" data-filters><input type="hidden" name="view" value="${params.get("view") ?? ""}" />${stockToggle(params)}${boxed.length > 1 && select(t("filter.product"), "product", boxed.map((p): [string, string] => [p === boxed[0] ? "" : p.id, `${p.code ?? p.name}, ${languageName(p.language)}`]), params)}</form>`}
+      html`${boxed.length > 0 && html`<form class="filters" data-filters><input type="hidden" name="view" value="${params.get("view") ?? ""}" />${stockToggle(params)}${boxed.length > 1 && select(t("filter.product"), "product", boxed.map((p): [string, string] => [p === boxed[0] ? "" : p.id, productLabel(p)]), params)}</form>`}
         ${prices.length > 0 && bars(prices.map((p) => bar(html`${flag(p.country)} ${countryName(p.country)} <small class="muted">${tn("an.listings", p.listings)}</small>`, p.middle, formatAbout(p.middle, currency), formatMoney(p.middle, currency))), t("an.prices"))}`,
       { text: t("nav.prices"), hash: `#/prices${product ? `?product=${product.id}` : ""}` }, t("an.prices.note"))}
     ${card(t("an.bands"), t("an.bands.say", { good: n((bands.get("high") ?? 0) + (bands.get("credible") ?? 0)), unrated: n(bands.get("unrated") ?? 0) }),
