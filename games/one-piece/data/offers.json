@@ -3873,5 +3873,22 @@
     "url": "https://playshop.fr/products/one-piece-case-blister-les-nouveaux-empereurs-op-09",
     "checked_at": "2026-12-30T07:36:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "kingdultes",
+    "product": "op-18-blister-fr",
+    "unit": "blister",
+    "price": {
+      "amount": 6.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": 6,
+    "note": null,
+    "url": "https://www.kingdultes.com/products/op18-boost-blister-kd",
+    "checked_at": "2026-12-30T09:01:00Z",
+    "status": "unverified",
+    "title": "One Piece Card Game OP-18 La Domination de Dieu - Booster sous blister"
   }
 ]
