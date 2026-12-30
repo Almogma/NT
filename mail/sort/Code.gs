@@ -80,6 +80,7 @@ function shopOf_(mails, shops, known) {
   const others = mails.map((m) => (m.mine ? [m.to] : [m.from, m.reply])).flat().filter(Boolean);
   for (const other of others) {
     const id = known[address_(other)];
+    if (id === '-') return { id, credibility: 0 }; // the owner knows it as a danger
     if (id) return shops.find((s) => s.id === id) || { id, credibility: null };
   }
   for (const other of others) {
