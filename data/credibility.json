@@ -21836,5 +21836,205 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "nox-collectibles-it",
+  "checked_at": "2026-12-30T21:16:21Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://it.trustpilot.com/review/noxcollectibles.it",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 140,
+    "recent_count": 55,
+    "one_star_percent": 1,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe parcels that arrive on time.",
+      "text_he": "קונים מתארים חבילות שמגיעות בזמן.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many praise the packing.",
+      "text_he": "רבים משבחים את האריזה.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe kind and professional sellers, also in live streams.",
+      "text_he": "קונים מתארים מוכרים אדיבים ומקצועיים, גם בשידורים חיים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says an order was cancelled without a reason.",
+      "text_he": "קונה אחד כותב שהזמנה שלו בוטלה בלי סיבה.",
+      "latest": "2026-08"
+     }
+    ],
+    "checked_at": "2026-12-30T21:16:21Z",
+    "as_of": "2026-12-30T21:16:21Z",
+    "caution": {
+     "en": "None of the reviews we read is about a pre-order.",
+     "he": "אף אחת מהביקורות שקראנו לא עוסקת בהזמנה מוקדמת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/IT/vat/02969070180",
+    "checked_at": "2026-12-30T21:16:21Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names NOX COLLECTIBLES, a limited company in Zinasco, and the number is valid.",
+    "text_he": "מרשם המע\"מ האירופי מציין את NOX COLLECTIBLES, חברה בע\"מ ב-Zinasco, והמספר תקף.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://it.trustpilot.com/review/noxcollectibles.it?page=6",
+    "checked_at": "2026-12-30T21:16:21Z",
+    "kind": "third_party_report",
+    "text": "Its oldest Trustpilot review is from September 2024.",
+    "text_he": "הביקורת הישנה ביותר עליה ב-Trustpilot היא מספטמבר 2024.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-09-01"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tbhstore-nl",
+  "checked_at": "2026-12-30T21:16:21Z",
+  "reviews": [
+   {
+    "platform": "other",
+    "url": "https://www.webwinkelkeur.nl/webshop/TBHstore_1211593/reviews",
+    "rating": 9.8,
+    "scale": 10,
+    "count": 379,
+    "recent_count": 126,
+    "one_star_percent": 1,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise quick delivery and careful packing.",
+      "text_he": "קונים משבחים משלוח מהיר ואריזה קפדנית.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says they heard nothing after ordering.",
+      "text_he": "קונה אחד כותב שלא קיבל שום עדכון אחרי ההזמנה.",
+      "latest": "2026-12"
+     }
+    ],
+    "checked_at": "2026-12-30T21:16:21Z",
+    "as_of": "2026-12-30T21:16:21Z",
+    "caution": {
+     "en": "Reviews from WebwinkelKeur, which shops invite buyers to write. Those we read do not mention pre-orders.",
+     "he": "ביקורות מ-WebwinkelKeur, שחנויות מזמינות קונים לכתוב. באלה שקראנו לא מוזכרות הזמנות מוקדמות."
+    }
+   },
+   {
+    "platform": "trustpilot",
+    "url": "https://nl.trustpilot.com/review/tbhstore.nl",
+    "rating": 3.8,
+    "scale": 5,
+    "count": 77,
+    "recent_count": 47,
+    "one_star_percent": 19,
+    "themes": [
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers say the shop cancelled their card pre-orders, two of them in February 2026 and one in September. Others got theirs weeks or months late.",
+      "text_he": "קונים כותבים שהחנות ביטלה להם הזמנות מוקדמות של קלפים, שניים מהם בפברואר 2026 ואחד בספטמבר. אחרים קיבלו באיחור של שבועות או חודשים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many others describe friendly service and good updates.",
+      "text_he": "רבים אחרים מתארים שירות אדיב ועדכונים טובים.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers say orders come well packed.",
+      "text_he": "קונים כותבים שההזמנות מגיעות ארוזות היטב.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-30T21:16:21Z",
+    "as_of": "2026-12-30T21:16:21Z",
+    "caution": {
+     "en": "The shop answers most negative reviews. One reviewer says they were threatened with legal steps over a review.",
+     "he": "החנות עונה לרוב הביקורות השליליות. מבקר אחד כותב שאיימו עליו בצעדים משפטיים בגלל ביקורת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/NL/vat/858150281B01",
+    "checked_at": "2026-12-30T21:16:21Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names the business TBH in Ede, and the number is valid.",
+    "text_he": "מרשם המע\"מ האירופי מציין את העסק TBH ב-Ede, והמספר תקף.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://drimble.nl/bedrijf/ede/38420562/tbh.html",
+    "checked_at": "2026-12-30T21:16:21Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Dutch company register shows an active business named TBH in Ede, registered on 1 November 2017.",
+    "text_he": "עותק של מרשם החברות ההולנדי מציג עסק פעיל בשם TBH ב-Ede, שנרשם ב-1 בנובמבר 2017.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2017-11-01"
+   },
+   {
+    "url": "https://www.webwinkelkeur.nl/webshop/TBHstore_1211593",
+    "checked_at": "2026-12-30T21:16:21Z",
+    "kind": "third_party_report",
+    "text": "A Dutch shop quality mark lists it as an approved member since March 2021. Its last legal check was in September 2022.",
+    "text_he": "תו איכות הולנדי לחנויות מציג אותה כחברה מאושרת מאז מרץ 2021. הבדיקה המשפטית האחרונה הייתה בספטמבר 2022.",
+    "topic": "community",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://nl.trustpilot.com/review/tbhstore.nl",
+    "checked_at": "2026-12-30T21:16:21Z",
+    "kind": "third_party_report",
+    "text": "Several buyers, as late as September 2026, say the shop cancelled their pre-orders.",
+    "text_he": "כמה קונים, עד ספטמבר 2026, כותבים שהחנות ביטלה להם הזמנות מוקדמות.",
+    "rule": "preorders_cancelled",
+    "severity": 3
+   }
+  ],
+  "searched": []
  }
 ]

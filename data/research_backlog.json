@@ -2011,5 +2011,16 @@
     "next_step": "Look for reviews, and check whether the checkout adds other countries.",
     "next_step_he": "לחפש ביקורות, ולבדוק אם נוספו לקופה מדינות אחרות.",
     "found_at": "2026-12-30T18:04:00Z"
+  },
+  {
+    "id": "gamestore-bolzano-it",
+    "name": "GameStore Bolzano",
+    "country": "IT",
+    "website": "https://store49033681.company.site/",
+    "reason": "A video game shop in Bolzano, founded in 2002, with single One Piece sleeved boosters of OP-17 and OP-18 at EUR 9.99, both shown as available. The card language is not stated on the pages. It delivers only in Italy.",
+    "reason_he": "חנות משחקי וידאו מבולצאנו שבאיטליה, שנוסדה ב-2002, עם בוסטרים מוסלבים בודדים של One Piece, ‏OP-17 ו-OP-18, ב-9.99 אירו. שניהם מוצגים כזמינים. שפת הקלפים לא כתובה בעמודים. היא שולחת רק בתוך איטליה.",
+    "next_step": "Look for reviews, and find out the language of the packs.",
+    "next_step_he": "לחפש ביקורות, ולברר באיזו שפה החבילות.",
+    "found_at": "2026-12-30T21:05:00Z"
   }
 ]
