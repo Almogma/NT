@@ -155,7 +155,8 @@ def advise(
         or worst >= RULES["severe_from"]
         or supplier.status in ("high_risk", "blacklisted")
     ):
-        return "no", [r for r in because if r != "middling_score"]
+        # The other reasons say how to buy there after all.
+        return "no", [r for r in because if r == "no_protection"]
     if found.score is None:
         return "unknown", because
     if worst >= CAREFUL_FROM or {*because} - {"payment_unknown"}:

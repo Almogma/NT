@@ -70,6 +70,8 @@ def test_no_shop_is_recommended_against_its_score_or_risks(data):
             assert row.score is not None and row.score >= 60
         if "orders_unknown" in row.because:
             assert row.advice != "ok"
+        if row.advice == "no":
+            assert {*row.because} <= {"no_protection"}
         if row.score is None:
             assert row.advice in ("unknown", "no")
         assert len(row.warnings) <= asked.WARNINGS
