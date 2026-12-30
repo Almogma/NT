@@ -10670,6 +10670,19 @@
             "text_he": "שולחת לרוב מדינות האיחוד האירופי ולנורווגיה. העמוד לא מפרט לאילו."
           }
         ]
+      },
+      "shipmycards": {
+        "status": "unsupported",
+        "evidence": [
+          {
+            "url": "https://alphaspel.se/international-orders/",
+            "checked_at": "2026-12-30T11:16:00Z",
+            "kind": "retailer_page",
+            "text": "Does not deliver to forwarding centers or to addresses of logistics companies.",
+            "text_he": "לא שולחת למרכזי שילוח או לכתובות של חברות לוגיסטיקה.",
+            "quote": "We do not offer delivery to forwarding centers, parcel lockers requiring special routing, or third-party logistics addresses."
+          }
+        ]
       }
     },
     "payments": [

@@ -52,3 +52,7 @@ dl.f.k-parts>div{display:grid;grid-template-columns:1fr auto;gap:2px 14px}dl.f .
 .k-pills{gap:6px}.k-shop{align-content:start}.k-note{background:var(--up);border-radius:10px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .k-view{display:flex}.k-view button:first-child{border-start-end-radius:0;border-end-end-radius:0}.k-view button:last-child{border-start-start-radius:0;border-end-start-radius:0;border-inline-start:0;min-width:44px}
 .k-in{list-style:none;margin:0;padding:0;display:grid;gap:4px}.k-in li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-block:4px}.k-in button{min-width:44px}
+.k-figure{display:grid;justify-content:start;align-content:start;justify-items:start;text-align:start;gap:2px;border-radius:14px!important;padding:14px 16px!important}.k-figure span{font-weight:400}
+#desk .k-first .k-figure[aria-pressed=true]{background:#fff;color:#160a02;border-color:#160a02}
+.k-checks{display:grid;gap:10px}.k-check3{display:grid;grid-template-columns:62px 1fr;gap:10px;border-top:1px solid var(--line);padding-top:10px}.k-check3 dd{text-align:start;display:grid;gap:4px;justify-items:start}
+.k-wallet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,46%),1fr));gap:12px;align-items:end}.k-wallet label>span{color:var(--ink);font-weight:600}

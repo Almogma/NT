@@ -327,6 +327,32 @@ await page.waitForFunction(() => Object.keys(JSON.parse(localStorage.db)).some((
 await go("suppliers");
 assert.match(await page.locator("#desk a", { hasText: "Pirates" }).getAttribute("href"), /\/NT\/one-piece\/#\/suppliers\?israel=1$/);
 
+// Ready to order: a store that was added, what works for the owner, and what they saw at the store.
+await page.evaluate(() => { const all = JSON.parse(localStorage.db); all["addresses/israel"] = { name: "Sample", line1: "1 Sample St", city: "Sample", zip: "1", country: "Sample", phone: "1" }; all["replies/gameology"] = { ...all["replies/gameology"], ships_to_israel: true }; localStorage.db = JSON.stringify(all); dispatchEvent(new Event("storage")); });
+await go("ready");
+await page.locator("#k-readyadd").selectOption("banana-games");
+await page.waitForFunction(() => JSON.parse(localStorage.db)["settings/ready.banana-games"]?.list === "in");
+const banana = page.locator('#desk [data-shop="banana-games"]');
+await banana.waitFor();
+assert.doesNotMatch(await banana.locator(".k-pills").innerText(), /מוכן/);
+await page.locator("#k-way-card").selectOption("yes");
+await page.locator("#k-way-paypal").selectOption("yes");
+await page.waitForFunction(() => JSON.parse(localStorage.db)["settings/wallet"]?.paypal === "yes");
+assert.equal((await db())["settings/wallet"].card, "yes");
+await act("ready", "banana-games");
+await fill({ guest: "yes", pay: "yes", forwarder: "yes" });
+await submit();
+now = await db();
+assert.deepEqual(["guest", "pay", "forwarder", "on"].map((k) => now["settings/ready.banana-games"][k]), ["yes", "yes", "yes", "2026-12-24"]);
+await act("ready", "banana-games");
+await page.locator("#k-out").check();
+await submit();
+await banana.waitFor({ state: "detached" });
+await page.locator("#desk details summary").last().click();
+await act("readyback", "banana-games");
+await page.waitForFunction(() => JSON.parse(localStorage.db)["settings/ready.banana-games"].list === "");
+await sound();
+
 // The accounts screens still work, and one language switch moves everything.
 await go("accounts");
 assert.ok(await page.locator("#accounts h1").isVisible());
@@ -338,7 +364,7 @@ assert.equal((await db())["settings/prefs"].language, "en");
 const barriers = [];
 for (const [name, width] of [["desktop", 1200], ["pane", 720], ["phone", 360]]) {
   await page.setViewportSize({ width, height: 900 });
-  for (const tab of ["home", "orders", "quotes", "plan", "compare", "suppliers", "risk", "data"]) {
+  for (const tab of ["home", "ready", "orders", "quotes", "plan", "compare", "suppliers", "risk", "data"]) {
     await go(tab);
     if (tab === "compare") await page.locator("#desk .k-compare article").last().locator("details").evaluateAll((all) => all.forEach((d) => (d.open = true)));
     await sound();
@@ -365,7 +391,7 @@ await page.waitForFunction(() => Object.values(JSON.parse(localStorage.db)).some
 assert.match(await page.locator("#desk .k-quote", { hasText: "OP-19" }).first().innerText(), /OP-19 English\n.*over the official price/);
 
 // Delete everything: the store accounts stay.
-await page.evaluate(() => { const all = JSON.parse(localStorage.db); for (const k of ["accounts/gameology", "replies/gameology"]) delete all[k]; all["accounts/shop"] = { status: "active" }; localStorage.db = JSON.stringify(all); });
+await page.evaluate(() => { const all = JSON.parse(localStorage.db); for (const k of ["accounts/gameology", "replies/gameology", "addresses/israel"]) delete all[k]; all["accounts/shop"] = { status: "active" }; localStorage.db = JSON.stringify(all); });
 await go("data");
 await page.locator("#k-wipe").fill("delete");
 await act("wipe");
