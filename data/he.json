@@ -315,5 +315,7 @@
   "The page contradicts itself: it says 72 are available and has an order button, but the English version is marked sold out or unavailable.": "העמוד סותר את עצמו: כתוב שיש 72 זמינים ויש כפתור הזמנה, אבל הגרסה האנגלית מסומנת כאזלה או לא זמינה.",
   "The page data marks it out of stock, while the text still speaks of an open pre-order. The page names no language, only the Hong Kong edition, read here as Japanese.": "בנתוני העמוד המוצר מסומן כאזל, אבל הטקסט עדיין מדבר על הזמנה מוקדמת פתוחה. לא כתובה שפה, רק שזו מהדורת הונג קונג, וכאן היא נקראת כיפנית.",
   "The page names no language, only the Hong Kong edition, read here as Japanese. Pre-orders may close early.": "לא כתובה שפה, רק שזו מהדורת הונג קונג, וכאן היא נקראת כיפנית. ההזמנה המוקדמת עלולה להיסגר לפני הזמן.",
-  "The shop sends an invoice by hand. For this item it takes only ACH, cash, check, Bitcoin or store credit, not cards. Requests are due by 3 January 2027.": "החנות שולחת חשבונית ידנית. למוצר הזה היא מקבלת רק ACH, מזומן, צ'ק, ביטקוין או זיכוי לחנות, ולא כרטיסים. בקשות מתקבלות עד 3 בינואר 2027."
+  "The shop sends an invoice by hand. For this item it takes only ACH, cash, check, Bitcoin or store credit, not cards. Requests are due by 3 January 2027.": "החנות שולחת חשבונית ידנית. למוצר הזה היא מקבלת רק ACH, מזומן, צ'ק, ביטקוין או זיכוי לחנות, ולא כרטיסים. בקשות מתקבלות עד 3 בינואר 2027.",
+  "Marked \"Coming soon\" and also sold out. The page shows EUR 0.01, which is not a real price.": "מסומן \"בקרוב\" וגם אזל. בעמוד מופיע 0.01 אירו, וזה לא מחיר אמיתי.",
+  "The page shows it in stock and takes orders, does not say how many boxes there are, and describes one box of 24 packs.": "לפי העמוד הוא במלאי ואפשר להזמין. לא כתוב כמה בוקסים יש, והתיאור הוא של בוקס אחד של 24 חבילות."
 }

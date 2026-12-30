@@ -12603,11 +12603,7 @@
    {
     "platform": "trustpilot",
     "url": "https://it.trustpilot.com/review/kantgame21.com",
-    "rating": 4.8,
     "scale": 5,
-    "count": 38,
-    "recent_count": 10,
-    "one_star_percent": 0,
     "invited": false,
     "themes": [
      {
@@ -12635,12 +12631,16 @@
       "latest": "2026-11"
      }
     ],
-    "checked_at": "2026-12-24T23:49:00Z",
-    "as_of": "2026-12-24T23:49:00Z",
     "caution": {
      "en": "All reviews give five stars. Of the 20 we read, 12 are from writers with a single review, eight are from April 2025, and none speaks of a pre-order.",
      "he": "כל הביקורות נותנות חמישה כוכבים. מתוך 20 שקראנו, 12 הן של כותבים עם ביקורת אחת בלבד, שמונה הן מאפריל 2025, ואף אחת לא מדברת על הזמנה מוקדמת."
-    }
+    },
+    "as_of": "2026-12-30T10:29:12Z",
+    "checked_at": "2026-12-30T10:29:12Z",
+    "rating": 4.8,
+    "count": 38,
+    "recent_count": 10,
+    "one_star_percent": 0
    }
   ],
   "findings": [
