@@ -1912,5 +1912,27 @@
     "next_step": "A person can read its terms and look for reviews.",
     "next_step_he": "אדם יכול לקרוא את התנאים ולחפש ביקורות.",
     "found_at": "2026-12-30T03:04:00Z"
+  },
+  {
+    "id": "vault-theory-tcg",
+    "name": "Vault Theory TCG",
+    "country": "US",
+    "website": "https://vaulttheorytcg.com/",
+    "reason": "Sells single sleeved One Piece OP-18 boosters and ships abroad where checkout offers it. It names no company or address, and no reviews were found.",
+    "reason_he": "מוכרת בוסטרים מוסלבים בודדים של One Piece OP-18, ושולחת לחו\"ל כשהקופה מציעה זאת. לא מצוינות חברה או כתובת, ולא נמצאו ביקורות.",
+    "next_step": "Look for the company and for reviews.",
+    "next_step_he": "לחפש את החברה וביקורות.",
+    "found_at": "2026-12-30T07:36:00Z"
+  },
+  {
+    "id": "the-card-exchange",
+    "name": "The Card Exchange",
+    "country": "US",
+    "website": "https://thecardexchange.io/",
+    "reason": "An online card shop in South Florida with sleeved One Piece boosters. Ships only inside the US.",
+    "reason_he": "חנות קלפים מקוונת בדרום פלורידה עם בוסטרים מוסלבים של One Piece. שולחת רק בתוך ארה\"ב.",
+    "next_step": "Read its policies and look for reviews.",
+    "next_step_he": "לקרוא את המדיניות שלה ולחפש ביקורות.",
+    "found_at": "2026-12-30T07:36:00Z"
   }
 ]
