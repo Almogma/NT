@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- What a store's list shows and nobody recorded is on the research's list of work, so that its page is read and it gets an offer
 - At five stores one request to the store's ordinary list shows which products it marks as sold out. When a mark appears or goes away, the product's own page is read next, and only that page makes news. The idea comes from the owner's earlier GnzBot
 - The owner of the bot can let friends in: `/invite` makes a link that works once, and `/friends` shows and removes them. Each friend has settings, saved offers and stock alerts of their own
 - The top of the home screen is compact, and the same in both games: the poster, or the next set's picture, is a card on a deck, whole as before, and its colours light the dark banner behind it. What follows shows on the first screen

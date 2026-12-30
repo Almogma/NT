@@ -29,12 +29,13 @@ from pydantic import HttpUrl, TypeAdapter
 from ntintel import trust
 from ntintel.agent import AgentSettings, read_settings, turn_number
 from ntintel.closed import why_closed
-from ntintel.cloud import Live
+from ntintel.cloud import Live, State
+from ntintel.connectors import product_slug, read_codes
 from ntintel.credibility import credibility
 from ntintel.dataset import DATA_DIR, Dataset, Topic, find_problems, read_dataset
 from ntintel.freshness import Freshness, Record, note, overdue
 from ntintel.games import GAME, data_file, data_path
-from ntintel.identity import check_offer
+from ntintel.identity import check_offer, identify
 from ntintel.opportunities import HOT, Opportunities, Opportunity
 from ntintel.outbox import trusted
 from ntintel.runs import Failure, Run, identity, write
@@ -83,6 +84,8 @@ MOST_ADDED = 60  # of one kind in one run; more than this means something went w
 MOST_CHANGED = 150
 
 UNRATED = 8  # stores without a score, a few in each run
+UNRECORDED = 8  # products that only a shop's list showed
+PRODUCT_LISTS = ("collection_page", "product_sitemap", "shop_page")
 PLACES, SEARCHES, LISTINGS, SUPPLIERS, REVIEWS, OFFICIAL, CHANNELS, BACKLOG = (
     4,
     8,
@@ -122,6 +125,7 @@ def due(
     records: Iterable[Record],
     now: datetime,
     ranked: Opportunities | None = None,
+    state: State | None = None,
 ) -> str:
     """The work of one run. Every record and every place gets its turn."""
     number = turn_number(settings.research, now)
@@ -177,6 +181,8 @@ def due(
             if (found := check_offer(data, o)) and not found.comparable
         ],
     )
+    found = _unrecorded(data, state) if state else []
+    section(f"On a shop's list but not recorded ({len(found)} in all)", turn(found, UNRECORDED))
     section(f"Listings to read again ({len(open_)} are due)", map(_line, _pages(open_)[:LISTINGS]))
     suppliers: dict[str, list[Record]] = {}
     for record in waiting:
@@ -223,6 +229,41 @@ def due(
         [f"{b.id} ({b.country}) {b.website}: {b.next_step}" for b in turn(backlog, BACKLOG)],
     )
     return "\n".join(lines)
+
+
+def _site(url: object) -> str:
+    return _plain(str(url)).partition("/")[0]
+
+
+def _unrecorded(data: Dataset, state: State) -> list[str]:
+    """Products of this game that a watched list showed and no offer speaks of.
+
+    The list's link is all that is known, so the research opens the product's page. Older games
+    of the same name are left out: a link must name a code, or the game as Bandai does.
+    """
+    offers = {(o.supplier, o.product, o.unit) for o in data.offers}
+    pages = {(_site(o.url), product_slug(o.url.path or "")) for o in data.offers}
+    shops = {_site(s.website): s for s in data.suppliers if s.website}
+    rows: dict[tuple[str, str], str] = {}
+    for watch in data.watch:
+        source = state.sources.get(watch.id)
+        if watch.connector not in PRODUCT_LISTS or not source or why_closed(str(watch.url)):
+            continue
+        site = _site(watch.url)
+        shop = shops.get(site)
+        for link in source.known or []:
+            slug = product_slug(link)
+            words = slug.replace("-", " ")
+            item = identify(data, words, country=shop.country if shop else None)
+            named = read_codes(words) or "card game" in words
+            if not item.product or not named or (site, slug) in pages:
+                continue
+            if shop and (shop.id, item.product, item.unit) in offers:
+                continue
+            where = link if link.startswith("http") else f"{slug} on {watch.url}"
+            what = f"{item.product} {item.unit or 'unit unclear'}, {item.confidence}"
+            rows.setdefault((site, slug), f"{shop.id if shop else site} ({what}) {where}")
+    return [*rows.values()]
 
 
 def _unrated(data: Dataset, now: datetime) -> list[str]:
@@ -433,8 +474,10 @@ def main() -> int:
             live = _load(place, "live.json", Live)
             fresh = _load(place, "freshness.json", Freshness)
             ranked = _load(place, "opportunities.json", Opportunities)
+            state = _load(place, "state.json", State)
             records = fresh.records if fresh else []
-            print(due(read_dataset(), read_settings(), live, records, datetime.now(UTC), ranked))
+            now = datetime.now(UTC)
+            print(due(read_dataset(), read_settings(), live, records, now, ranked, state))
         case ["note", topic, ref, ("ok" | "unreachable" | "barred" | "unclear") as answer]:
             data = read_dataset()
             topic = TypeAdapter(Topic).validate_python(topic)
