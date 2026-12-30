@@ -39,7 +39,7 @@ function planCard(plan: Plan, budget: number, best: Plan, same: Goal[]): Html {
     <ul class="plan-orders">${plan.orders.map((o) => {
       const offer = offers.find((x) => offerKey(x) === o.candidate.id)!;
       const store = supplierById.get(offer.supplier)!;
-      const way = doorFor({ ...offer, units: o.units })!.ways.find((w) => o.sure === !w.missing.length)!;
+      const way = doorFor({ ...offer, units: o.units })!.ways.find((w) => !o.sure || !w.missing.length)!;
       return html`<li><b>${n(o.units)} ×</b> <span>${outside(offer.url, offerName(productById.get(offer.product)!, offer.unit, offer))}<small class="block"><a href="#/suppliers?id=${store.id}">${store.name}</a> ${flag(store.country)} ${t("deal.trust", { n: n(o.candidate.score) })}. ${priceText(offer.price!)}. ${t(`door.way.${way.way}`)}${offer.max_per_customer === null && o.units > 1 && html`. ${t("launch.limit.none")}`}</small></span><b>${sum(o.total, o.sure)}</b></li>`;
     })}</ul>
     ${gives.length > 0 && html`<h4>${t("budget.gives")}</h4><ul class="points points-limit">${gives.map((g) => html`<li>${icon("question")}<span>${g}</span></li>`)}</ul>`}

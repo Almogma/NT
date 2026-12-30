@@ -23,7 +23,8 @@ export function pool(product: string, least: number, gaps: boolean, risky: boole
     const { score } = facts.trust;
     const cost = (units: number) => {
       // The best way for this many. A way with a gap counts only when the reader accepts gaps.
-      const way = doorFor({ ...o, units })?.ways.find((w) => gaps || !w.missing.length);
+      const ways = doorFor({ ...o, units })?.ways;
+      const way = ways?.find((w) => !w.missing.length) ?? (gaps ? ways?.[0] : undefined);
       return way ? { total: way.total, sure: !way.missing.length } : null;
     };
     const door = doorFor({ ...o, units: 1 });
