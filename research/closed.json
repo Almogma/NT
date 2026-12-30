@@ -734,5 +734,17 @@
   {
     "host": "magicomens.com",
     "reason": "Its terms bar spidering, crawling and scraping (section 12)."
+  },
+  {
+    "host": "kantokorner.fr",
+    "reason": "Its terms bar scraping and robots."
+  },
+  {
+    "host": "dropstore.com.au",
+    "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "tabletcg.com",
+    "reason": "Its terms bar robots and AI tools."
   }
 ]
