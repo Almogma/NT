@@ -758,5 +758,9 @@
   {
     "host": "joueclub.fr",
     "reason": "Its terms bar any use of its content."
+  },
+  {
+    "host": "strikegames.shop",
+    "reason": "Its terms bar scraping and robots."
   }
 ]
