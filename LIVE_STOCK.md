@@ -37,6 +37,27 @@ A longer regular check interval can produce a gap on the radar. A minute of disp
 does not guarantee that a particular store was checked during that minute.
 Game Nerdz remains search-only under the existing project rules.
 
+## Learned hours
+
+`rhythm.py` learns at what hours each store puts goods up. It makes no request of its own. It keeps
+three kinds of evidence apart in `openings.json`, from the last 180 days:
+
+- `page`: when a product's page went up, where the page itself says so (`published_at`, at some
+  Shopify stores). Orders may open later, and a store that hides a page and shows it again moves it.
+- `reading`: closed at one reading and open at the next, at pages whose stock is reliable. When more
+  than two hours passed between the two, it is kept and not counted, because the hour is not known.
+- `discord`: when a followed store announced that something can be ordered. Only the time is kept.
+
+The first of each day counts, on the store's own clock. Hours are told only from five different days,
+when a window of 4 or 8 hours holds more of them than chance would explain (5%, after counting every
+window that was tried). On 30 December 2026 no store had that yet.
+
+In its hours a store's page counts as having waited 15 minutes longer, and in its other hours a little
+less, so that a day adds up to the same. Only the order inside a rank changes, in short passes, whole
+passes and the sitemaps. Overdue pages and pages that a list called for stay ahead, a page that fails
+gets nothing, and every limit stays. Without learned hours the order is exactly what it was. Deleting
+`openings.json` from `live-data` starts the learning again.
+
 ## Private alerts
 
 See [Telegram activation and rollback](RADAR_TELEGRAM.md). The paired owner opts in separately.

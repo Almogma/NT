@@ -15,6 +15,8 @@ import { recordsOf } from "../lifecycle";
 import { live } from "../live";
 import { balance, deals } from "../mine";
 import { formatMoney } from "../money";
+import { openingHours } from "../openings";
+import { research } from "../research";
 import { channels, posts } from "../social";
 import { blocked, load } from "../store";
 import { takesPaypal } from "../stores";
@@ -89,6 +91,7 @@ const PARTS: Record<Tab, (s: Supplier) => Html> = {
         <div><dt>${t("supplier.cases")}</dt><dd>${yesNo(s.sells_cases)}</dd></div>
         <div><dt>${t("supplier.tcgplus")}</dt><dd>${yesNo(s.requires_tcg_plus)}</dd></div>
       </dl>`)}
+      ${openingHours(research.openings, s.id)}
       ${contact(s)}
     </div></div>
     ${supplierAllocation(s)}`,

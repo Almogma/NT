@@ -2,6 +2,7 @@
 import { fetchChanges, fetchOpportunities, fetchReportIndex, fetchRuns, type Changes, type Opportunities, type ReportIndex, type Runs } from "./agent";
 import { blocked } from "./store";
 import { fetchMarket, type MarketFile } from "./marketfile";
+import { fetchOpenings, type Openings } from "./openings";
 import { fetchSites, type Sites } from "./sites";
 import { fetchTrust, type Trust } from "./trust";
 
@@ -17,6 +18,7 @@ export const research = {
   trust: null as Trust | null,
   sites: null as Sites | null,
   market: null as MarketFile | null,
+  openings: null as Openings | null,
 };
 
 /** Without what comes from a store the user blocked. */
@@ -26,14 +28,15 @@ const shown = <T extends { items: { supplier: string | null }[] }>(file: T | nul
 /** True when there is something new to show. */
 export async function refresh(): Promise<boolean> {
   const before = JSON.stringify(research);
-  const answers = await Promise.allSettled([fetchOpportunities(), fetchRuns(), fetchChanges(), fetchReportIndex(), fetchTrust(), fetchSites(), fetchMarket()]);
-  const [opportunities, runs, changes, reports, trust, sites, market] = answers.map((a) => (a.status === "fulfilled" ? a.value : undefined));
+  const answers = await Promise.allSettled([fetchOpportunities(), fetchRuns(), fetchChanges(), fetchReportIndex(), fetchTrust(), fetchSites(), fetchMarket(), fetchOpenings()]);
+  const [opportunities, runs, changes, reports, trust, sites, market, openings] = answers.map((a) => (a.status === "fulfilled" ? a.value : undefined));
   if (opportunities !== undefined) research.opportunities = shown(opportunities as Opportunities | null);
   if (runs !== undefined) research.runs = runs as Runs | null;
   if (changes !== undefined) research.changes = shown(changes as Changes | null);
   if (reports !== undefined) research.reports = reports as ReportIndex | null;
   if (trust !== undefined) research.trust = trust as Trust | null;
   if (sites !== undefined) research.sites = sites as Sites | null;
+  if (openings !== undefined) research.openings = openings as Openings | null;
   if (market !== undefined) {
     const file = market as MarketFile | null;
     research.market = file && { ...file, moves: file.moves.filter((m) => !blocked.has(m.supplier)), openings: file.openings.filter((o) => !blocked.has(o.supplier)) };
