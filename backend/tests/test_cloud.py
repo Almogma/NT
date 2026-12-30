@@ -8,6 +8,7 @@ from pinned import pinned
 
 from ntintel.alerts import Settings
 from ntintel.cloud import (
+    ASKED_AGAIN,
     ISRAEL,
     SITEMAPS,
     Live,
@@ -246,6 +247,27 @@ def test_a_shop_that_starts_to_sell_the_game_is_told_from_its_sitemap(site):
     found = [i for _ in range(6) for i in pass_with(*old, "naruto-card-game-nt-01").found]
     [item] = [i for i in found if i.kind == "new_listing"]
     assert item.url == f"{home}/products/naruto-card-game-nt-01"
+
+
+def test_a_refused_page_is_asked_again_however_many_others_are_due(site):
+    state = State()
+    every = Pass(site.data, None, state, None, START)
+    every._due()
+    pages = [
+        w for w in every.watched if w.connector == "product_page" and "/products/" in w.url.path
+    ]
+    refused = {}
+    for n, watch in enumerate({w.url: w for w in pages}.values()):
+        if len(refused) == ASKED_AGAIN + 2:
+            break
+        refused[watch.id] = state.sources[watch.id]
+        refused[watch.id].last_status = 429
+        refused[watch.id].last_attempt_at = START - timedelta(days=9, hours=-n)
+        refused[watch.id].next_run_at = START - timedelta(days=8)
+    order = [w.id for w in Pass(site.data, None, state, None, START, shop_pages=6)._due()]
+    again = [i for i in order if i in refused]
+    assert set(again) == set([*refused][:ASKED_AGAIN])  # those that waited longest
+    assert order.index(again[0]) >= 6  # after the others
 
 
 def test_urgent_pages_leave_turns_for_the_others(site):
