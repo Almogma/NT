@@ -7,7 +7,7 @@ import { allPosts } from "./finds";
 import { landedUnit } from "./assumptions";
 import { offerName } from "./cards";
 import { credibilityOf } from "./credibility";
-import { mainProduct, offers, products, shownSuppliers, type Money, type Claim, type Language, type Offer, type Supplier } from "./data";
+import { mainProduct, offers, productById, products, shownSuppliers, type Money, type Claim, type Language, type Offer, type Supplier } from "./data";
 import { daysBetween, formatDate, relativeDays, today } from "./dates";
 import { formatNumber, own, t, tn } from "./i18n";
 import { openReviews, verdictOf } from "./intel";
@@ -175,7 +175,7 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
   },
   budget(s) {
     const sum = budgetIn(s.text ?? "");
-    const product = products.find((p) => p.code === s.product && (!s.language || p.language === s.language))?.id ?? mainProduct;
+    const product = products.find((p) => p.code && p.code === (s.product ?? productById.get(mainProduct)!.code) && p.language === (s.language ?? "en"))?.id ?? mainProduct;
     const budget = sum && convert(sum, "ILS");
     if (!sum || budget === null) return { say: t(sum ? "calc.norate" : "ask.budget.sum"), facts: [], gap: null };
     const { in: usable, out } = pool(product, 70, false, false);
