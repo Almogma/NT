@@ -3,7 +3,7 @@
 A program that stopped cannot say so. Every pass writes when it ran and when the next is due, and
 whoever reads the file, the site or the bot's Worker, sees that the next one did not come. The parts
 of a pass that fail while it goes on are told by the pass itself, once when it starts and once when
-it ends. Only what was measured is here.
+it ends. Only what was measured is here. The bot is looked after from outside, in guard.py.
 """
 
 from collections.abc import Iterable
@@ -22,6 +22,9 @@ DAY = timedelta(hours=24)
 KEEP_DELIVERIES = timedelta(days=7)
 OFFICIAL_FAILURES = 3  # in a row, of every page of Bandai's
 MOST_SHOPS = 0.9  # of the shops' pages failing at once
+# All awaited pages of a reliable shop. That Shopify refuses for some hours is no fault.
+UNREAD_AFTER = timedelta(hours=12)
+NAMED = 5  # shops in one message
 
 Part = Literal["monitoring", "official", "shops", "research", "telegram"]
 WORDS: dict[Part, tuple[Text, Text]] = {
@@ -104,6 +107,13 @@ class Incident(Model):
     what: Text
 
 
+class Unread(Model):
+    """A reliable shop whose awaited pages could not be read for long. It was told once."""
+
+    shop: str
+    since: AwareDatetime | None  # the last good reading, or none ever
+
+
 class Counts(Model):
     stores: int
     products: int
@@ -124,6 +134,8 @@ class Health(Model):
     usage: list[Usage] = []
     counts: Counts | None = None
     incidents: list[Incident] = []  # newest first
+    quick_ok_at: AwareDatetime | None = None  # the last short pass, which the bot's Worker starts
+    unread: list[Unread] = []
 
 
 def begin(before: Health | None, now: datetime) -> Health:
@@ -131,7 +143,22 @@ def begin(before: Health | None, now: datetime) -> Health:
     return Health(
         worker=Worker(last_ok_at=now, next_at=after),
         incidents=before.incidents if before else [],
+        quick_ok_at=before.quick_ok_at if before else None,
+        unread=before.unread if before else [],
     )
+
+
+def follow_shops(
+    health: Health, read: dict[str, datetime | None], now: datetime
+) -> tuple[list[Unread], list[str]]:
+    """From the newest good reading of each reliable shop: which are unread for long since this
+    pass, and which are read again. One that is not awaited any more leaves without a word."""
+    late = {s: at for s, at in read.items() if at is None or now - at > UNREAD_AFTER}
+    known = {u.shop for u in health.unread}
+    new = [Unread(shop=s, since=at) for s, at in late.items() if s not in known]
+    back = [u.shop for u in health.unread if u.shop in read and u.shop not in late]
+    health.unread = [*(u for u in health.unread if u.shop in late), *new]
+    return new, back
 
 
 def follow(health: Health, down: dict[Part, bool], now: datetime) -> list[tuple[Incident, bool]]:

@@ -756,6 +756,8 @@ class Review:
         record = system.begin(before, self.now)
         if self.pass_.quick and before:  # it can't hide that the whole passes stopped
             record.worker = before.worker
+        if self.pass_.quick:
+            record.quick_ok_at = self.now
         self.live.health = self.files.health = record
         gap = None if self.pass_.quick else system.note_gap(record, before, self.now)
         if gap:
@@ -765,6 +767,8 @@ class Review:
             self._add_health("monitoring", title)
         for incident, over in system.follow(record, self._down(), self.now):
             self._add_health(incident.part, system.WORDS[incident.part][over])
+        if GAME.id == "naruto":
+            self._follow_shops(record)
 
         sources = [(w, self.state.sources[w.id]) for w in self.pass_.watched]
         news = [s.last_checked_at for w, s in sources if w.offer or w.kind == "official_site"]
@@ -780,6 +784,45 @@ class Review:
             sources_waiting=waiting,
             pending_verification=ranked.counts.get("needs_verification", 0) if ranked else 0,
         )
+
+    def _follow_shops(self, record: system.Health) -> None:
+        """The reliable shops that the owner counts on. Of a shop one page is enough."""
+        read: dict[str, datetime | None] = {}
+        for watch in self.pass_.watched:
+            source = self.state.sources[watch.id]
+            if not (watch.offer and watch.status_reliable and watch.id in self.state.quick):
+                continue
+            at, shop = source.last_checked_at, watch.offer.supplier
+            if at is None and source.failures < system.OFFICIAL_FAILURES:
+                continue  # A new page, which has not had its chances yet.
+            read[shop] = max(filter(None, (at, read.get(shop))), default=None)
+        new, back = system.follow_shops(record, read, self.now)
+
+        def names(shops: list[str], more: str) -> str:
+            known = [self.pass_.suppliers[s].name for s in shops]
+            rest = len(known) - system.NAMED
+            return ", ".join(known[: system.NAMED]) + (more.format(n=rest) if rest > 0 else "")
+
+        if new:
+            shops = [u.shop for u in new]
+            hours = int(system.UNREAD_AFTER.total_seconds() // 3600)
+            self._add_health(
+                "unread",
+                Text(
+                    en=f"Not read for over {hours} hours: {names(shops, ' and {n} more')}. "
+                    "Their stock is not known now. The checks go on.",
+                    he=f"לא נקראו כבר יותר מ-{hours} שעות: {names(shops, ' ועוד {n}')}. "
+                    "המלאי שם לא ידוע כרגע. הבדיקות ממשיכות.",
+                ),
+            )
+        if back:
+            self._add_health(
+                "read_again",
+                Text(
+                    en=f"Read again: {names(back, ' and {n} more')}",
+                    he=f"נקראות שוב: {names(back, ' ועוד {n}')}",
+                ),
+            )
 
     def _down(self) -> dict[system.Part, bool]:
         """Every part whose state this pass can tell."""
@@ -801,7 +844,7 @@ class Review:
             down["telegram"] = telegram.last_error is not None
         return down
 
-    def _add_health(self, part: system.Part, title: Text) -> None:
+    def _add_health(self, part: str, title: Text) -> None:
         self.pass_._add(
             f"health:{part}",
             kind="health",
