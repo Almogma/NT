@@ -240,6 +240,15 @@ def _by_barcode(data: Dataset, text: _Text, barcode: str | None, warnings: list[
     return None
 
 
+def _kind(rules: dict, text: _Text) -> str | None:
+    """A code in the title settles it, whatever the address says about another product."""
+    places = text.places[:1] if _pattern(rules["codes"]).search(text.places[0]) else text.places
+    return next(
+        (k for place in places for k, source in rules["kinds"] if _pattern(source).search(place)),
+        None,
+    )
+
+
 def _by_name(data: Dataset, rules: dict, text: _Text, code: str | None, held, result: Identity):
     """The product without its edition, and whether that rests on more than there being only one."""
     warnings, reasons = result.warnings, result.reasons
@@ -247,12 +256,7 @@ def _by_name(data: Dataset, rules: dict, text: _Text, code: str | None, held, re
     spelled = _pattern(rules["codes"]).finditer(_plain(code)) if code else text.all(rules["codes"])
     codes = [*dict.fromkeys(f"{m[1]}-{m[2]}".upper() for m in spelled)]
     catalogue = {p.code: p for p in data.products if p.code and p.kind != "blister"}
-    # A code in the title settles it, whatever the address says about another product.
-    places = text.places[:1] if _pattern(rules["codes"]).search(text.places[0]) else text.places
-    kind = next(
-        (k for place in places for k, source in rules["kinds"] if _pattern(source).search(place)),
-        None,
-    )
+    kind = _kind(rules, text)
 
     if not named and not held and not any(c.startswith(f"{rules['own_code']}-") for c in codes):
         warnings.append(Finding("not_this_game"))
@@ -395,6 +399,9 @@ def _new_product(rules: dict, text: _Text, unit: str | None, result: Identity) -
     """A code that is not in the catalogue yet still tells a case from a box."""
     code = next((w.value for w in result.warnings if w.id == "code_unknown"), None)
     kind = rules["code_kinds"].get(code.split("-")[0]) if code else None
+    # A set that is known, but not yet as a blister: the first case of one must not go unnamed.
+    if any(w.id == "code_and_name" for w in result.warnings) and _kind(rules, text) == "blister":
+        kind = "blister"
     if kind:
         result.unit = unit or _stated_package(kind, {}, rules, text, result.warnings)
 
