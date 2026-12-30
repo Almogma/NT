@@ -47666,5 +47666,149 @@
     "terms": [],
     "discovered_at": "2026-12-29T22:01:00Z",
     "verified_at": "2026-12-29T22:01:00Z"
+  },
+  {
+    "id": "rogerz-dk",
+    "name": "Rogerz",
+    "country": "DK",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://rogerz.dk/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "kontakt@rogerz.dk",
+        "source": {
+          "url": "https://dk.trustpilot.com/review/rogerz.dk",
+          "checked_at": "2026-12-30T03:04:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+45 70 60 82 10",
+        "source": {
+          "url": "https://dk.trustpilot.com/review/rogerz.dk",
+          "checked_at": "2026-12-30T03:04:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://rogerz.dk/en/products/naruto-card-game-st01-naruto-uzumaki-starter-deck",
+        "checked_at": "2026-12-30T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's ST-01 starter deck with a waiting list. It has no price, because the shop is still waiting for its supplier's allocation.",
+        "text_he": "מציגה את חפיסת ההתחלה ST-01 של Bandai עם רשימת המתנה. אין מחיר, כי החנות עוד מחכה להקצאה מהספק.",
+        "quote": null
+      },
+      {
+        "url": "https://dk.trustpilot.com/review/rogerz.dk",
+        "checked_at": "2026-12-30T03:04:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.7 from 374 reviews on Trustpilot, 146 of them in the last year.",
+        "text_he": "דירוג 4.7 מ-374 ביקורות ב-Trustpilot, 146 מהן בשנה האחרונה.",
+        "quote": null
+      },
+      {
+        "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+        "checked_at": "2026-12-30T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Rogerz ApS, number CVR 44612453.",
+        "text_he": "מציינת את החברה Rogerz ApS, מספר CVR 44612453.",
+        "quote": null
+      },
+      {
+        "url": "https://rogerz.dk/en/pages/om-os",
+        "checked_at": "2026-12-30T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "Runs three shops around Copenhagen, one of them in Field's.",
+        "text_he": "מפעילה שלוש חנויות באזור קופנהגן, אחת מהן ב-Field's.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Copenhagen",
+    "premises": [
+      {
+        "url": "https://rogerz.dk/en/pages/om-os",
+        "checked_at": "2026-12-30T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Copenhagen.",
+        "text_he": "יש לה חנות בקופנהגן.",
+        "quote": null,
+        "use": "store",
+        "country": "DK",
+        "city": "Copenhagen"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+          "checked_at": "2026-12-30T03:04:00Z",
+          "kind": "retailer_page",
+          "text": "Ships with GLS in 1 to 3 business days. The terms do not name the countries it delivers to.",
+          "text_he": "שולחת עם GLS תוך 1 עד 3 ימי עסקים. בתנאים לא מצוין לאילו מדינות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+          "checked_at": "2026-12-30T03:04:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Visa, Mastercard and MobilePay.",
+          "text_he": "מקבלת Visa, Mastercard ו-MobilePay.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+        "checked_at": "2026-12-30T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "Charges the card only when the order ships.",
+        "text_he": "מחייבת את הכרטיס רק כשההזמנה נשלחת.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+        "checked_at": "2026-12-30T03:04:00Z",
+        "kind": "retailer_page",
+        "text": "Goods can be returned within 14 days of delivery. The buyer pays the return shipping.",
+        "text_he": "אפשר להחזיר מוצרים בתוך 14 יום מהמסירה. הקונה משלם על המשלוח חזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-30T03:04:00Z",
+    "verified_at": "2026-12-30T03:04:00Z"
   }
 ]

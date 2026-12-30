@@ -3753,5 +3753,18 @@
     "url": "https://www.knightlygaming.co.za/collections/naruto-card-game",
     "checked_at": "2026-12-29T22:01:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "rogerz-dk",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": null,
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://rogerz.dk/en/products/naruto-card-game-st01-naruto-uzumaki-starter-deck",
+    "checked_at": "2026-12-30T03:04:00Z",
+    "status": "unverified"
   }
 ]
