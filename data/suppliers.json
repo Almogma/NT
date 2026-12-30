@@ -13899,7 +13899,7 @@
     "status": "needs_verification",
     "naruto_listed": true,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -13998,7 +13998,41 @@
       "insurance": null,
       "tracking": null
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://masterpacks.pt/pt/faq",
+          "checked_at": "2026-12-30T08:05:54Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://masterpacks.pt/pt/faq",
+          "checked_at": "2026-12-30T08:05:54Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods the shop lists.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://masterpacks.pt/pt/faq",
+          "checked_at": "2026-12-30T08:05:54Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is among the payment methods the shop lists.",
+          "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://masterpacks.pt/pt/produto/trading-card-games/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-bandai-3050",
@@ -30255,7 +30289,52 @@
         }
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.philibertnet.com/en/content/5-secure-payment",
+          "checked_at": "2026-10-16T13:18:00Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.philibertnet.com/en/content/5-secure-payment",
+          "checked_at": "2026-10-16T13:18:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods the shop lists.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.philibertnet.com/en/content/5-secure-payment",
+          "checked_at": "2026-10-16T13:18:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among the payment methods the shop lists.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://www.philibertnet.com/en/content/5-secure-payment",
+          "checked_at": "2026-10-16T13:18:00Z",
+          "kind": "retailer_page",
+          "text": "Klarna is among the payment methods the shop lists.",
+          "text_he": "Klarna מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://www.philibertnet.com/fr/content/3-conditions-generales-de-ventes",
