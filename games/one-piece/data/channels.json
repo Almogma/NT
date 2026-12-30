@@ -990,5 +990,449 @@
         "checked_at": "2026-12-23T19:11:00Z"
       }
     ]
+  },
+  {
+    "id": "dc-fantasiacards",
+    "platform": "discord",
+    "name": "FantasiaCards",
+    "url": "https://discord.gg/TSAaeSrGqa",
+    "country": "DE",
+    "languages": [
+      "de"
+    ],
+    "owner": "retailer",
+    "supplier": "fantasiacards",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "329020487185203201",
+    "access": "join",
+    "audience": {
+      "count": 1789,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://fantasiacards.de/",
+        "checked_at": "2026-12-30T10:25:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-gameology",
+    "platform": "discord",
+    "name": "Gameology Hang Out",
+    "url": "https://discord.gg/nNa4ePKakE",
+    "country": "AU",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "gameology",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "746932723595214911",
+    "access": "join",
+    "audience": {
+      "count": 2540,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://www.gameology.com.au/",
+        "checked_at": "2026-12-30T10:25:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-alphaspel",
+    "platform": "discord",
+    "name": "Alphaspel",
+    "url": "https://discord.gg/4aZJQy3",
+    "country": "SE",
+    "languages": [
+      "sv"
+    ],
+    "owner": "retailer",
+    "supplier": "alphaspel",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "645950032373088256",
+    "access": "join",
+    "audience": {
+      "count": 3125,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://alphaspel.se/",
+        "checked_at": "2026-12-30T10:25:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-gamers-guild-az",
+    "platform": "discord",
+    "name": "Gamers Guild USA",
+    "url": "https://discord.gg/gamersguildaz",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "gamers-guild-az",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "825895002344783912",
+    "access": "join",
+    "audience": {
+      "count": 9480,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://www.gamersguildusa.com/",
+        "checked_at": "2026-12-30T10:25:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-p-rex-hobby",
+    "platform": "discord",
+    "name": "P-Rex",
+    "url": "https://discord.gg/vQXWd7Bua8",
+    "country": "CA",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "p-rex-hobby",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "1143805043192119316",
+    "access": "join",
+    "audience": {
+      "count": 306,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://www.prexhobby.com/",
+        "checked_at": "2026-12-30T10:25:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-trinity-hobby",
+    "platform": "discord",
+    "name": "Trinity Hobby",
+    "url": "https://discord.gg/qgfeTHwR3G",
+    "country": "CA",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "trinity-hobby",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "924773679651508234",
+    "access": "join",
+    "audience": {
+      "count": 1791,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://trinityhobby.com/",
+        "checked_at": "2026-12-23T21:12:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-many-realms",
+    "platform": "discord",
+    "name": "Many Realms Nexus",
+    "url": "https://discord.gg/manyrealms",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "many-realms",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "1355242690345963650",
+    "access": "join",
+    "audience": {
+      "count": 22293,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://manyrealms.com/",
+        "checked_at": "2026-12-23T21:12:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-blue-mist-collectibles",
+    "platform": "discord",
+    "name": "Blue Mist Collectibles",
+    "url": "https://discord.gg/hdmDrf6zst",
+    "country": "US",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "blue-mist-collectibles",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "1323153004240699424",
+    "access": "join",
+    "audience": {
+      "count": 238,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://bluemistcollectibles.com/",
+        "checked_at": "2026-12-23T20:38:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-ozzie-collectables",
+    "platform": "discord",
+    "name": "Ozzie TCG Community",
+    "url": "https://discord.gg/aR9tbEkr7r",
+    "country": "AU",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "ozzie-collectables",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "1384062740762722455",
+    "access": "join",
+    "audience": {
+      "count": 630,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://www.ozziecollectables.com/",
+        "checked_at": "2026-12-23T22:26:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-le-coin-des-barons",
+    "platform": "discord",
+    "name": "LeCoinDesBarons",
+    "url": "https://discord.gg/CRDTYrNZjq",
+    "country": "FR",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": "le-coin-des-barons",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "964207949084000266",
+    "access": "join",
+    "audience": {
+      "count": 1727,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://www.lecoindesbarons.com/",
+        "checked_at": "2026-12-24T10:28:00Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-japan-figure",
+    "platform": "discord",
+    "name": "Japan Figure",
+    "url": "https://discord.gg/q7agttERWc",
+    "country": "JP",
+    "languages": [
+      "en"
+    ],
+    "owner": "retailer",
+    "supplier": "japan-figure",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "1126365241140334732",
+    "access": "join",
+    "audience": {
+      "count": 1454,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://japan-figure.com/",
+        "checked_at": "2026-12-23T19:17:30Z"
+      }
+    ]
+  },
+  {
+    "id": "dc-ilan-tcg-belgium",
+    "platform": "discord",
+    "name": "Ilan TCG Belgium",
+    "url": "https://discord.gg/2UbeqhWSkN",
+    "country": "BE",
+    "languages": [
+      "fr"
+    ],
+    "owner": "retailer",
+    "supplier": "ilan-tcg-belgium",
+    "topics": [
+      "tcg"
+    ],
+    "uses": [
+      "announcements"
+    ],
+    "monitoring": "authorization",
+    "monitoring_source": "discord",
+    "server": "1523083170407387338",
+    "access": "join",
+    "audience": {
+      "count": 94,
+      "as_of": "2026-12-30"
+    },
+    "status": "confirmed",
+    "note": null,
+    "discovered_at": "2026-12-30T10:25:00Z",
+    "evidence": [
+      {
+        "text": "Linked from the shop's own website",
+        "text_he": "מקושר מהאתר של החנות",
+        "url": "https://ilantcgbelgium.com/",
+        "checked_at": "2026-12-24T12:00:00Z"
+      }
+    ]
   }
 ]

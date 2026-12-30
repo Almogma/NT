@@ -94,7 +94,10 @@ export const words = {
 
   "button.details": ["📋 All the details", "📋 כל הפרטים"],
   "button.app": ["✨ Open the full view", "✨ פתיחת התצוגה המלאה"],
-  "mail.from": ["Mail from {name}", "מייל מ-{name}"],
+  "mail.stock": ["{name} wrote about stock", "{name} כתבו על מלאי"],
+  "mail.news": ["{name} wrote about Naruto or blisters", "{name} כתבו על נארוטו או בליסטרים"],
+  "mail.unread": ["This is what the shop's mail says. We did not check the stock ourselves yet.", "כך כתוב במייל של החנות. את המלאי עוד לא בדקנו בעצמנו."],
+  "mail.test": ["A test: shops' mails reach the bot", "בדיקה: המיילים של החנויות מגיעים לבוט"],
   "button.to_shop": ["🛒 Shop", "🛒 לחנות"],
   "button.more": ["📋 Details", "📋 פרטים"],
   "button.buy": ["🛒 To the shop's page", "🛒 לעמוד בחנות"],

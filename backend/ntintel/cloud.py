@@ -986,6 +986,7 @@ class Pass:
 
     def take_posts(self, posts: list[social.Followed]) -> None:
         """Announcements from Discord servers the owner follows. Their text stays private."""
+        shops = {c.server: c.supplier for c in self.data.channels if c.server}
         for post in posts:
             found = identify(self.data, post.text)
             if {w.id for w in found.warnings} & {"other_game", "not_this_game"}:
@@ -994,6 +995,7 @@ class Pass:
             product = self.products.get(found.product or "") if sure else None
             codes = [product.code] if product and product.code else []
             suffix = f" ({codes[0]})" if codes else ""
+            selling = found.product and social.subject(post.text) in ("preorder", "restock")
             item = self._add(
                 f"discord:{post.id}",
                 kind="social_post",
@@ -1004,7 +1006,8 @@ class Pass:
                 url=post.url,
                 source="discord",
                 status="unverified",
-                priority=1 if found.unit == "booster_case" else 2,
+                priority=1 if found.unit == "booster_case" else 2 if selling else 3,
+                supplier=shops.get(post.guild),
                 product=product.id if product else None,
                 unit=found.unit,
                 language=product.language if product else None,

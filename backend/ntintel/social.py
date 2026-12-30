@@ -87,6 +87,7 @@ class Followed:
     url: str
     server: str
     text: str
+    guild: str = ""  # Discord's number of the server it came from
 
 
 CROSSPOST = 1 << 1  # the message flag that marks a copy from a followed channel
@@ -135,4 +136,5 @@ def _followed(row: dict) -> Followed | None:
         url=f"https://discord.com/channels/{where}",
         server=(row.get("author") or {}).get("name") or (row.get("author") or {})["username"],
         text="\n".join(part for part in parts if part),
+        guild=str(origin["guild_id"]),
     )
