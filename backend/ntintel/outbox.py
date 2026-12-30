@@ -16,7 +16,7 @@ from ntintel.connectors import OPEN, is_opening, is_restock
 from ntintel.games import GAME, HOME
 from ntintel.history import Change, digest
 from ntintel.hot import CREDIBLE_SHOP, FAR_BELOW, UNITS, premium_of
-from ntintel.items import Item, Text
+from ntintel.items import Item, Text, in_language
 from ntintel.opportunities import Opportunity
 
 SITE = f"{HOME}{GAME.path}"
@@ -384,6 +384,8 @@ def build(
         near = offer or at_url.get(first.url)
         if first.kind == "deadline" and near:
             event.card = card(near)
+        elif not offer and first.unit and first.language:
+            event.title = in_language(first.title, first.language)
         event.tags = _tags(event, near, first)
         rise = rises.get(first.supplier or "") if first.kind == "record_changed" else None
         if rise and not offer:
@@ -411,7 +413,15 @@ def build(
                 ),
                 url=f"{SITE}#/suppliers?id={shop}",
                 supplier=shops[shop],
-                also=[Also(title=_with_state(label(o), o.state), url=page(o)) for o in sold[shop]],
+                also=[
+                    Also(
+                        title=in_language(
+                            _with_state(label(o), o.state), o.language, o.language_stated
+                        ),
+                        url=page(o),
+                    )
+                    for o in sold[shop]
+                ],
                 game=GAME.id,
             )
         )
@@ -530,8 +540,16 @@ def _gather(events: list[Event], now: datetime) -> list[Event]:
     return events
 
 
+def full_title(event: Event) -> Text:
+    """With the language, for a line that stands without the card of its offer."""
+    product = (event.card or {}).get("product")
+    if not product:
+        return event.title
+    return in_language(event.title, product["language"], product.get("language_stated", True))
+
+
 def _join(leader: Event, event: Event) -> None:
-    leader.also += [Also(title=event.title, url=event.url), *event.also]
+    leader.also += [Also(title=full_title(event), url=event.url), *event.also]
     event.also = []
     event.tags.remove("push")
     if event.category in LOUD:

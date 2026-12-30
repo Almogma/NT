@@ -40,7 +40,7 @@ export interface Card {
   tier: string;
   active: boolean;
   url: string;
-  product: { id: string; name: string; name_he?: string | null; code: string | null; language: string; unit: string | null };
+  product: { id: string; name: string; name_he?: string | null; code: string | null; language: string; /** False when the shop's page does not name the language. */ language_stated?: boolean; unit: string | null };
   supplier: Shop | null;
   price: {
     minor: number | null;

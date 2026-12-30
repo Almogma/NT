@@ -86,7 +86,7 @@ const large = (c: Card): Html => {
   return html`<li><button type="button" class="card" data-offer="${hash(c.id)}">
     <span class="photo"><img src="${photo(c)}" alt="" width="1280" height="720" /><span class="state ${OPEN.has(c.purchase.state) && "open"}">${voice.state(c.purchase.state)}</span><span class="edition">${voice.edition(c.product.language)}</span></span>
     <span class="body">
-      <span class="what">${name(c)}</span>
+      <span class="what">${name(c)}${c.product.language_stated === false && html` · ${voice.site("lang.unstated")}`}</span>
       <span class="cost">${cost ? html`<b>${cost.main}</b>${cost.other && html`<small>${cost.other}</small>`}` : html`<small>${voice.t("price.none")}</small>`}</span>
       ${gauge(c)}
       <span class="shop">${ring(score(c))}<span><b>${c.supplier?.name}</b><small>${flag(c.supplier?.country)}${place(c.supplier?.country)}</small></span></span>
@@ -157,7 +157,7 @@ function openOffer(id: string): void {
     <img class="top" src="${photo(c)}" alt="" width="1280" height="720" />
     <div class="body">
       ${!trusted(c) && html`<p class="caution">${voice.t(score(c) === null ? "warn.unscored" : score(c)! < TRUSTED ? "warn.low" : "warn.open")}</p>`}
-      <span class="what">${name(c)} · ${voice.edition(c.product.language)}</span>
+      <span class="what">${name(c)} · ${voice.language(c.product)}</span>
       <span class="cost">${cost ? html`<b>${cost.main}</b>${cost.other && html`<small>${cost.other}</small>`}` : html`<small>${voice.t("price.none")}</small>`}</span>
       ${gauge(c)}
       <span class="shop">${ring(score(c))}<span><b>${shop?.name}</b><small>${flag(shop?.country)}${[place(shop?.country), shop?.city].filter(Boolean).join(" · ")}</small></span></span>

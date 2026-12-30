@@ -5,12 +5,13 @@ import { CATEGORY_IDS, MODES } from "./categories";
 import { deliver, edit, roundDue, send, type Sender } from "./deliver";
 import { exampleCard, exampleEvent } from "./examples";
 import { PICTURES } from "./pictures";
-import { hash, picture, renderBundle, renderCard, renderEvent, web } from "./render";
+import { hash, headline, line, picture, renderBundle, renderCard, renderEvent, renderPage, web } from "./render";
 import { COMMANDS, briefing, offerList, open, press, prices, roundup, settingsPage, type World } from "./screens";
 import { DEFAULTS, decide, decode, encode, modeOf, nextHour, type Marks, type Settings } from "./settings";
 import { Store } from "./store";
 import type { Card, Cards, Event } from "./types";
 import schema from "./schema.sql?raw";
+import { Voice } from "./words";
 import { mailMessage, shopOf } from "./mail";
 import worker, { onEvents, onMail, onMessage, onPress, sha256, tick, webhookSecret, type Env } from "./worker";
 
@@ -926,4 +927,15 @@ test("news that waited is not sent when its offer closed meanwhile", async () =>
   await store.add([first, closed], "");
   await deliver(to, world({}));
   expect(calls).toHaveLength(0);
+});
+
+test("the language stands beside every offer, also in a line without its card, and whether the shop names it", () => {
+  const unsaid = offer("offer:u", { product: { ...exampleCard().product, code: "OP-18", unit: "blister", language: "ja", language_stated: false } });
+  const v = new Voice(settings());
+  const told = "יפנית (השפה לא כתובה בחנות)";
+  const event = news("u", "restock", { card: unsaid });
+  for (const text of [line(v, unsaid), renderEvent(event, settings()).text, renderPage(unsaid, settings(), {}, "").text, renderCard(unsaid, settings()).text, headline(v, event)]) expect(text).toContain(told);
+  expect(headline(v, news("a", "restock"))).toBe("חדשות a · אנגלית");
+  expect(headline(v, news("b", "new_supplier", { card: null }))).toBe("חדשות b");
+  expect(line(v, offer("offer:a"))).not.toContain("לא כתובה");
 });

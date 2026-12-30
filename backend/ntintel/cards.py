@@ -94,6 +94,8 @@ class Deck:
                 "name_he": self.hebrew.get(product.name),
                 "code": product.code,
                 "language": item.language,
+                # Only where the shop's page does not name it, as few offers do.
+                **({} if item.language_stated else {"language_stated": False}),
                 "unit": item.unit,
             },
             "supplier": {

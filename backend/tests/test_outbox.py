@@ -226,7 +226,7 @@ def test_a_shop_that_gets_its_score_after_it_was_added_is_told_once(days, state,
 
     [told] = said_of(offer, [new])
     assert (told.key, told.tags) == (f"credible:{offer.supplier}", ["push", "trusted"])
-    assert [a.title.en for a in told.also] == [f"Box is back: {said}"]
+    assert [a.title.en for a in told.also] == [f"Box is back: {said} · English"]
     assert said_of(offer, [new, told]) == []
     assert said_of(offer, []) == []
     closed = ({"state": "sold_out"}, {"state": "unknown"}, {"state": "announced"})
@@ -296,6 +296,21 @@ def test_each_product_of_a_shop_has_its_own_message_up_to_a_few():
     told = [e for e in box.events if "push" in e.tags]
     assert [e.id for e in told] == ["e0", "e1", "e2"]
     assert [len(e.also) for e in told] == [2, 0, 0]
+
+
+def test_a_title_without_its_card_says_the_language(days):
+    news = item(kind="msrp_published", product="nt-01-en", unit="booster_box", language="ja")
+    assert make([news])[0].title.he.endswith(" · יפנית")
+    product = {"language": "en", "language_stated": False, "unit": "blister", "code": "OP-18"}
+    one = event(card={"product": product, "supplier": {"id": "s"}})
+    said = "אנגלית (השפה לא כתובה בחנות)"
+    assert outbox.full_title(one).he.endswith(f" · {said}")
+    days.check()
+    card = days.files.cards.cards[0]
+    assert "language_stated" not in card["product"]
+    card = card | {"product": card["product"] | product}
+    assert said in discord.offer(card, "he", "")["description"]
+    assert f"בליסטר OP-18 {said}" in discord._line(card, "he")
 
 
 def test_a_deck_at_a_credible_shop_is_told_too(days):
