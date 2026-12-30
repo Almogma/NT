@@ -497,10 +497,12 @@ test("a shop's mail becomes one push, however often it is sent", async () => {
   expect(JSON.stringify([(await env.DB.prepare("SELECT * FROM mails").all()).results, [...(await store.memory()).meta]])).not.toMatch(/Back in|news@/);
 });
 
-test("a stranger's mail cannot write links, tags or hidden signs", () => {
-  const m = mailMessage({ id: "x", from: '"<b>Bank</b>" <a@evil.example>', subject: `<a href="https://evil.example">win</a> https://evil.example \u202Eabc\n${"x".repeat(500)}`, at: new Date(NOW).toISOString() }, data, settings({ language: "en" }), none.muted)!;
+const told = (more: object, cards = data): string | null => mailMessage({ id: "x", from: "Tom <news@shop.example>", subject: "NT-01 back in stock", at: new Date(NOW).toISOString(), ...more }, cards, settings({ language: "en" }), none.muted)?.text ?? null;
+
+test("a mail cannot write links, tags or hidden signs, and a stranger's is not told", () => {
+  const m = mailMessage({ id: "x", from: '"<b>Bank</b>" <a@shop.example>', subject: `<a href="https://evil.example">win</a> https://evil.example \u202Eabc\n${"x".repeat(500)}`, at: new Date(NOW).toISOString() }, data, settings({ language: "en" }), none.muted)!;
   wellFormed(m.text);
-  expect(m.buttons).toEqual([]);
+  expect(JSON.stringify(m.buttons)).not.toContain("evil");
   expect(m.text).not.toMatch(/<a |\u202E/);
   expect(m.text.replace(/<code>.*?<\/code>/g, "")).not.toContain("evil");
   expect(Math.max(...m.text.split("\n").map((l) => l.length))).toBeLessThan(260);
@@ -508,22 +510,38 @@ test("a stranger's mail cannot write links, tags or hidden signs", () => {
   expect([at("shop.example"), at("mail.shop.example"), at("notshop.example"), at("shop.example.evil.example"), at("ebay.example", "https://ebay.example/str/tom")]).toEqual(["shop", "shop", null, null, null]);
 });
 
-test("only the owner gets a mail key, once, and only its hash stays", async () => {
-  await write("/mail new", 7);
+test("the shop is known by its address, by where answers go, or by its name, and needs a score of 70", () => {
+  expect(told({ from: "Someone <a@sender.example>" })).toBeNull();
+  expect(told({ from: "Someone <a@sender.example>", reply: "Tom <hi@shop.example>" })).toContain("Tom &amp; &lt;Jerry&gt;");
+  expect(told({ from: '"Tom & <Jerry>" <a@sender.example>' })).toContain("wrote about stock");
+  expect(told({ from: "Tom <a@sender.example>" })).toBeNull();
+  expect(told({ subject: "Weekend news" })).toContain("wrote about Naruto");
+  expect(told({}, { ...data, suppliers: [{ ...data.suppliers[0]!, credibility: 69 }] })).toBeNull();
+  expect(told({ id: "test-1", from: "x <test@example.com>" })).toContain("A test");
+});
+
+test("the button leads to the product of the mail, at the address we know", () => {
+  const mine = data.cards.map((c, i) => ({ ...c, url: `https://shop.example/${i}`, supplier: { ...c.supplier!, id: "shop" } }));
+  const button = (subject: string, cards = mine) => mailMessage({ id: "x", from: "a@shop.example", subject, at: new Date(NOW).toISOString() }, { ...data, cards }, settings(), none.muted)!.buttons[0]![0]!.url;
+  expect(button("NT-01 back in stock")).toBe("https://shop.example/0");
+  expect(button("NT-01 sealed case is back")).toBe("https://shop.example/1");
+  expect(button("Weekend news")).toBe("https://shop.example/");
+  expect(button("Weekend news", [mine[0]!])).toBe("https://shop.example/0");
+});
+
+test("only the owner connects the mails, with the fingerprint of the script's key", async () => {
+  const print = await sha256("k");
+  await write(`/mail ${print}`, 7);
   expect((await store.memory()).meta.has("mail_key")).toBe(false);
   calls = [];
   await write("/mail");
-  expect(calls[0]!.body.text).toContain("/mail new");
-  await write("/mail new");
-  const text = calls[1]!.body.text as string;
-  const key = /<code>([0-9a-f]{64})<\/code>/.exec(text)![1]!;
-  expect(text).toContain("<code>https://bot.example/mail</code>");
-  expect((await store.memory()).meta.get("mail_key")).toBe(await sha256(key));
-  expect(await post(mail({}, key))).toBe(200);
+  expect(calls[0]!.body.text).toContain("<code>https://bot.example/mail</code>");
+  await write(`/mail ${print}`);
+  expect(calls[1]!.body.text).not.toContain(print);
+  expect(await post(mail())).toBe(200);
+  expect(await post(mail({ id: "m2", from: "x <a@stranger.example>" }))).toBe(200);
   await write("/mail");
-  expect(calls.at(-1)!.body.text).not.toContain(key);
-  await write("/mail new");
-  expect(await post(mail({ id: "m2" }, key))).toBe(401);
+  expect(calls.at(-1)!.body.text).toContain("<code>stranger.example</code>");
   expect((await worker.fetch(new Request("https://bot.example/mail"), env)).status).toBe(404);
 });
 

@@ -175,13 +175,11 @@ const texts = {
   "tracking": ["📋 My radar filters", "📋 מסנני המלאי שלי"],
   "untrack": ["➖ Remove a radar filter", "➖ הסרת מסנן מלאי"],
   "mail": ["📬 Shops' mails", "📬 מיילים מחנויות"],
-  "mail.none": ["Not connected yet. /mail new makes a key for the script in your Google account.", "עוד לא מחובר. הפקודה /mail new יוצרת מפתח לתוכנית שבחשבון Google שלך."],
-  "mail.ready": ["A key exists. Last mail: {when}. /mail new makes another key, and the old one stops working.", "יש מפתח. מייל אחרון: {when}. הפקודה /mail new יוצרת מפתח אחר, והקודם מפסיק לעבוד."],
+  "mail.none": ["Not connected yet. The script in your Google account needs this address, and gives a /mail command to send here.", "עוד לא מחובר. התוכנית שבחשבון Google שלך צריכה את הכתובת הזאת, והיא נותנת פקודת /mail לשלוח לכאן."],
+  "mail.ready": ["Connected. Last mail: {when}.", "מחובר. מייל אחרון: {when}."],
+  "mail.passed": ["Last mail that was not passed on: from {name}. The shop is unknown, muted or scored below 70.", "המייל האחרון שלא הועבר: מ-{name}. החנות לא מוכרת, מושתקת או עם ציון מתחת ל-70."],
   "mail.never": ["none yet", "עוד לא הגיע"],
-  "mail.key": ["Paste these two into the script. The key is shown only this once, and any earlier key no longer works.", "את שני אלה מדביקים בתוכנית. המפתח מוצג רק הפעם, ומפתח קודם כבר לא עובד."],
   "mail.address": ["Address", "כתובת"],
-  "mail.secret": ["Key", "מפתח"],
-  "mail.hide": ["After pasting, delete this message. Whoever has the key can send you pushes in the shops' name.", "אחרי ההדבקה כדאי למחוק את ההודעה הזאת. מי שמחזיק במפתח יכול לשלוח לך פושים בשם החנויות."],
   "unknown": ["I don't know this command.", "אני לא מכיר את הפקודה הזאת."],
   "toast.saved": ["Saved", "נשמר"],
   "toast.unsaved": ["Removed from the list", "הוסר מהרשימה"],
@@ -237,13 +235,15 @@ export function friendsPage(settings: Settings, friends: { chat: number; name: s
   ]);
 }
 
-/** The state of the shops' mails, or a new key, which is shown once and kept nowhere. */
-export function mailPage(settings: Settings, state: { ready: boolean; last: number | null } | { address: string; key: string }): Message {
+/** The state of the shops' mails. Without a key it shows the address that the script needs. */
+export function mailPage(settings: Settings, state: { ready: boolean; address: string; last: number | null; passed?: string }): Message {
   const v = new Voice(settings);
-  const title = [bold(say(settings, "mail"))];
-  if (!("key" in state)) return plain(assemble(v, [title, [state.ready ? say(settings, "mail.ready", { when: state.last ? v.moment(new Date(state.last).toISOString()) : say(settings, "mail.never") }) : say(settings, "mail.none")]]), []);
-  const field = (name: Text, value: string): string[] => [`${bold(say(settings, name))}`, `<code>${escape(value)}</code>`];
-  return plain(assemble(v, [title, [say(settings, "mail.key")], field("mail.address", state.address), field("mail.secret", state.key), [say(settings, "mail.hide")]]), []);
+  const code = (value: string): string => `<code>${escape(value)}</code>`;
+  return plain(assemble(v, [
+    [bold(say(settings, "mail"))],
+    state.ready ? [say(settings, "mail.ready", { when: state.last ? v.moment(new Date(state.last).toISOString()) : say(settings, "mail.never") })] : [say(settings, "mail.none"), code(state.address)],
+    state.passed ? [say(settings, "mail.passed", { name: code(state.passed) })] : [],
+  ]), []);
 }
 
 export function help(w: World): Message {

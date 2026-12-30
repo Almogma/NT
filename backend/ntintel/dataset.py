@@ -590,6 +590,8 @@ class Channel(Model):
     # What the platform permits, not what is running. Running monitors are in watch.json.
     monitoring: Literal["automatic", "authorization", "manual"]
     monitoring_source: Slug | None
+    # Discord's number of the server, which names the shop of an announcement copied from there.
+    server: str | None = Field(default=None, pattern=r"^\d{15,20}$")
     access: Literal["public", "join", "unknown"]
     audience: Audience | None
     # confirmed: the owner's own site links to it. backlog: not yet worth relying on.

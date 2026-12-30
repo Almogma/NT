@@ -9,7 +9,7 @@ import { remind, reminderCommand, REMINDERS } from "./reminders";
 import { trackingCommand } from "./tracking";
 import { stockCommand, isStockCommand } from "./stock";
 import { RADAR, extraOffers, radarCommand } from "./radar";
-import { mailMessage, readMail } from "./mail";
+import { mailMessage, readMail, strangerOf } from "./mail";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, links, renderEvent, type Button, type Message } from "./render";
 import { ALL_COMMANDS, FRIEND_COMMANDS, OWNER_ONLY, briefing, card, categoriesPage, friendsPage, invitePage, mailPage, menu, open, postAnswer, press, prices, proposal, roundup, say, settingsPage, shop, type World } from "./screens";
@@ -242,10 +242,9 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
   if (name === "invite") return void (await reply(await invite(store, memory.settings, now)));
   if (name === "friends") return void (await reply(friendsPage(memory.settings, await store.friends())));
   if (name === "mail") {
-    if (argument.toLowerCase() !== "new") return void (await reply(mailPage(memory.settings, { ready: memory.meta.has("mail_key"), last: await store.lastMail() })));
-    const key = hex(crypto.getRandomValues(new Uint8Array(32)).buffer);
-    await store.put("mail_key", await sha256(key));
-    return void (await reply(mailPage(memory.settings, { address: new URL("/mail", env.ADDRESS).href, key })));
+    // The script in the owner's Google account made the key. Only its fingerprint comes here.
+    if (/^[0-9a-f]{64}$/i.test(argument)) await store.put("mail_key", argument.toLowerCase());
+    return void (await reply(mailPage(memory.settings, { ready: memory.meta.has("mail_key") || argument.length === 64, address: new URL("/mail", env.ADDRESS).href, last: await store.lastMail(), passed: memory.meta.get("mail_passed") })));
   }
   if (!command) {
     // A sale post the owner forwarded or pasted. It is answered and forgotten. An address behind words is only in the entities.
@@ -511,6 +510,7 @@ export async function onMail(env: Env, to: Omit<Sender, "chat">, request: Reques
   try {
     const message = mailMessage(mail, (await published<Cards>(env, "cards")) ?? NO_DATA, memory.settings, memory.marks.muted);
     if (message) await send({ ...to, chat }, message);
+    else await store.put("mail_passed", strangerOf(mail));
     return 200;
   } catch (error) {
     await store.returnMail(mail.id);

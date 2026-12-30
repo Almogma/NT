@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- What shops announce themselves reaches the bot. Mails about Naruto or blisters from stores scored 70 or more come as a push within about a minute, with a button to the product at the address we know; the script in the owner's Google account now makes its key by itself and leaves out signup confirmations and answers ([how](MAIL.md)). Announcement channels of twelve reliable stores' Discord servers are recognised by server, read every three minutes once the owner follows them, and pushed only when the store speaks of orders or stock ([how](SOCIAL.md))
 - Every listing says which language it is in, wherever it is named, and a list of stores says it for what was searched, so a blister is never just "a blister". Where the store's page does not name the language, that is said beside it (`language_stated`)
 - Reliable stores that only take payments without protection have a list of their own on the stores page, in both games, grouped by whether the price is reasonable, each with the page that says so. They left the list of reliable stores and carry a mark wherever they are shown. A risk can say which game it holds for
 - What a store's list shows and nobody recorded is on the research's list of work, so that its page is read and it gets an offer

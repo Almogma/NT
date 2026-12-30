@@ -247,6 +247,8 @@ def wanted(
             return False
         if first.kind == "new_supplier":
             return first.supplier in selling
+        if first.kind == "social_post":  # the shop's own words that something can be ordered
+            return first.priority < 3 and first.unit in (None, *TOLD)
         # The first page of a product is told before anybody read its stock, so that a sale that
         # opens with it is not missed. One that names no package is told too: it may be a box.
         listed = first.unit in TOLD or (first.unit is None and first.product is not None)

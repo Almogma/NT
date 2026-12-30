@@ -84,6 +84,8 @@ jobs:
           SHOPS_BUSY: ${{ runner.temp }}/shops-busy
           NT_STOCK_SENTINEL: ${{ vars.NT_STOCK_SENTINEL || 'true' }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_READ_TOKEN: ${{ secrets.DISCORD_READ_TOKEN }}
+          DISCORD_READ_CHANNEL: ${{ secrets.DISCORD_READ_CHANNEL }}
         run: |
           failed=0
           while read -r game folder; do
