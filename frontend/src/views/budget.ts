@@ -11,6 +11,7 @@ import { flag, productLabel } from "../labels";
 import { convert, CURRENCIES, formatMoney, priceText, rates } from "../money";
 import { offerKey } from "../offers";
 import { LEFT_OUT, pool } from "../plans";
+import { stockOf } from "../stock";
 import { boxesIn } from "../units";
 import { link, options, outside, section, select } from "../view";
 
@@ -48,7 +49,10 @@ function planCard(plan: Plan, budget: number, best: Plan, same: Goal[]): Html {
 
 export function budgetPage(params: URLSearchParams): Html {
   const known = products.filter((p) => offers.some((o) => o.product === p.id && boxesIn(o.unit, p)));
-  const product = known.some((p) => p.id === params.get("product")) ? params.get("product")! : mainProduct;
+  // The main set, or the set with the most open offers when the main one has none.
+  const open = Map.groupBy(offers.filter((o) => stockOf(o) === "open" && boxesIn(o.unit, productById.get(o.product)!)), (o) => o.product);
+  const busiest = [...open].toSorted((a, b) => b[1].length - a[1].length)[0]?.[0];
+  const product = known.some((p) => p.id === params.get("product")) ? params.get("product")! : open.has(mainProduct) ? mainProduct : (busiest ?? mainProduct);
   const currency = CURRENCIES.find((c) => c === params.get("in")) ?? "ILS";
   const amount = Number(params.get("budget")) || 0;
   const least = Number(SCORES.find((s) => s === params.get("score")) ?? 70);
