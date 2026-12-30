@@ -10303,7 +10303,17 @@
     "direction": "supports"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://actionfiguremania.it/content/termini-e-condizioni-di-uso.html",
+    "checked_at": "2026-12-30T08:05:54Z",
+    "kind": "retailer_page",
+    "text": "For trading cards only, the shop takes nothing but a bank transfer. A pre-order needs a deposit, which is lost if the buyer cancels, and the balance is due within 7 days of arrival. Other goods can be paid by PayPal or card.",
+    "text_he": "רק על קלפי משחק: החנות מקבלת אך ורק העברה בנקאית. בהזמנה מוקדמת משלמים מקדמה שלא חוזרת אם הקונה מבטל, ואת היתרה בתוך 7 ימים מההגעה. על שאר המוצרים אפשר לשלם ב-PayPal או בכרטיס אשראי.",
+    "rule": "irreversible_payment_only",
+    "severity": 3
+   }
+  ],
   "searched": [
    {
     "place": "trustpilot",
@@ -19429,8 +19439,8 @@
     "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
     "checked_at": "2026-12-30T06:12:15Z",
     "kind": "retailer_page",
-    "text": "The Naruto box can only be paid by US bank payment, cash, check, Bitcoin or store credit. Cards are refused for it, so a buyer abroad would have no payment protection.",
-    "text_he": "על בוקס הנארוטו אפשר לשלם רק בהעברה בנקאית אמריקאית, מזומן, צ'ק, ביטקוין או זיכוי לחנות. כרטיס אשראי לא מתקבל עליו, ולכן לקונה מחו\"ל לא תהיה הגנה על התשלום.",
+    "text": "For the Naruto box only: the shop takes US bank payment (ACH), cash, check, Bitcoin or store credit, and refuses cards. A buyer abroad would have no payment protection. Other goods can be paid by card or PayPal.",
+    "text_he": "רק על בוקס הנארוטו: החנות מקבלת העברה בנקאית אמריקאית (ACH), מזומן, צ'ק, ביטקוין או זיכוי לחנות, ולא כרטיס אשראי. לקונה מחו\"ל לא תהיה הגנה על התשלום. על שאר המוצרים אפשר לשלם בכרטיס אשראי או ב-PayPal.",
     "rule": "irreversible_payment_only",
     "severity": 3,
     "game": "naruto"
