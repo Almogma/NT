@@ -939,3 +939,83 @@ test("the language stands beside every offer, also in a line without its card, a
   expect(headline(v, news("b", "new_supplier", { card: null }))).toBe("חדשות b");
   expect(line(v, offer("offer:a"))).not.toContain("לא כתובה");
 });
+
+const at = (minute: number) => new Date(NOW + minute * 60_000).toISOString();
+const state = (whole: number, quick?: number | null) => ({ worker: { status: "ok", last_ok_at: at(whole), next_at: null }, stopped_after_minutes: 90, ...(quick !== undefined && { quick_ok_at: quick === null ? null : at(quick) }) });
+/** What the owner is told in each minute, with GitHub's answer to a start. */
+const minutes = (status: number) => {
+  const usual = fetch;
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => (url.endsWith("/dispatches") ? new Response(null, { status }) : usual(url, init)));
+  return async (minute: number, key = "k") => {
+    calls = [];
+    await tick({ ...env, GITHUB_TOKEN: key }, env.ADDRESS, NOW + minute * 60_000, call);
+    return calls.filter((c) => c.method === "sendMessage").map((c) => c.body.text as string);
+  };
+};
+
+test("a stop of the short checks alone is told once, and so is their return", async () => {
+  const run = minutes(204);
+  files.health = state(0, null);
+  expect(await run(31)).toEqual([]);
+  files.health = state(0);
+  expect(await run(32)).toEqual([]);
+  files.health = state(28, 5);
+  expect(await run(35)).toEqual([]);
+  const [said, ...more] = await run(36);
+  expect(more).toEqual([]);
+  expect(said).toContain("הבדיקות הקצרות נעצרו");
+  expect(said).toContain("17:05");
+  expect(said).toContain("ביקשתי מ-GitHub");
+  expect(await run(37)).toEqual([]);
+  files.health = state(28, 38);
+  expect((await run(39))[0]).toContain("הקצרות חזרו");
+  expect(await run(40)).toEqual([]);
+});
+
+test("a whole stop says since when and what came of starting it again, and gives the short checks time afterwards", async () => {
+  const run = minutes(403);
+  files.health = state(0, 0);
+  const said = await run(91);
+  expect(said).toHaveLength(1);
+  expect(said[0]).toContain("17:00");
+  expect(said[0]).toContain("403");
+  files.health = state(100, 0);
+  expect((await run(101)).join()).toContain("הניטור חזר");
+  expect((await run(120)).join()).not.toContain("הקצרות");
+  expect((await run(132)).join()).toContain("הקצרות נעצרו");
+});
+
+test("without a key a stop says that nothing can be started", async () => {
+  files.health = state(0);
+  expect((await minutes(204)(91, ""))[0]).toContain("אין לבוט מפתח");
+});
+
+test("a status file that cannot be read is told once after half an hour, and does not hide a known stop", async () => {
+  const run = minutes(204);
+  expect(await run(0)).toEqual([]);
+  files.health = state(0);
+  expect(await run(5)).toEqual([]);
+  delete files.health;
+  expect(await run(10)).toEqual([]);
+  expect(await run(40)).toEqual([]);
+  expect((await run(41))[0]).toContain("לא נקרא מאז");
+  expect(await run(42)).toEqual([]);
+  files.health = state(40);
+  expect((await run(43))[0]).toContain("נקרא שוב");
+  expect(await run(44)).toEqual([]);
+});
+
+test("the health page shows since when nothing reaches the owner", async () => {
+  const shown = async () => ((await (await worker.fetch(new Request("https://bot.example/health"), env)).json()) as { owner_failed_at: string | null }).owner_failed_at;
+  const run = minutes(204);
+  files.health = state(0);
+  await store.put("registered", "x");
+  await run(1);
+  expect(await shown()).toBeNull();
+  const broken: Call = async (method) => { if (method.startsWith("send")) throw new TelegramError("blocked", 403); return {} as never; };
+  for (const minute of [91, 92]) await tick(env, env.ADDRESS, NOW + minute * 60_000, broken);
+  expect(await shown()).toBe(at(91));
+  // It was not taken, so it is told now.
+  expect((await run(93))[0]).toContain("הניטור נעצר");
+  expect(await shown()).toBeNull();
+});
