@@ -103,6 +103,7 @@ STALE_AFTER = timedelta(days=7)
 # Of all shops together, in one pass. The games are read one after another from one address.
 SHOP_PAGES = 28 if GAME.id == "naruto" else 10
 OTHERS_SHARE = 3  # one in so many turns is for pages that are not urgent
+ASKED_AGAIN = 8  # refused pages in one pass, read last and only where Shopify answers
 SITEMAPS = 4  # in one pass, after everything else: Shopify must not refuse the stock pages for them
 SITEMAP_AFTER = 2  # pages of Shopify in a short pass, which show that it answers this machine
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
@@ -571,14 +572,20 @@ class Pass:
         """The shops' pages of this pass, from all that are due in their order.
 
         What is urgent comes first, but when there is more of it than a pass can read it would
-        come first in every pass, and the other pages would never be read again.
+        come first in every pass, and the other pages would never be read again. The same holds
+        for the pages that were refused: some are asked again on top, those that waited longest.
         """
         if self.shop_pages is None:
             return shops
         others = [w for w in shops if w.id not in refused and self._pace(w) >= 1]
         kept = others[: self.shop_pages // OTHERS_SHARE]
         first = [w for w in shops if w not in kept][: self.shop_pages - len(kept)]
-        return [w for w in shops if w in first or w in kept]
+        never = datetime.min.replace(tzinfo=UTC)
+        again = sorted(
+            (w for w in shops if w.id in refused),
+            key=lambda w: self.state.sources[w.id].last_attempt_at or never,
+        )[:ASKED_AGAIN]
+        return [w for w in shops if w in first or w in kept or w in again]
 
     def _was_refused(self, watch: Watch) -> bool:
         return _shares_a_limit(watch) and self.state.sources[watch.id].last_status == 429
