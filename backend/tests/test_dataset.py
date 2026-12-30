@@ -3,7 +3,14 @@ from datetime import UTC, datetime
 import pytest
 from pydantic import HttpUrl, ValidationError
 
-from ntintel.dataset import Dataset, Destination, excluded_hosts, find_problems, read_dataset
+from ntintel.dataset import (
+    Dataset,
+    Destination,
+    EuropeDelivery,
+    excluded_hosts,
+    find_problems,
+    read_dataset,
+)
 
 
 @pytest.fixture(scope="module")
@@ -193,6 +200,33 @@ def test_delivery_in_the_usa_is_no_evidence_for_a_narrower_destination(place):
     others = [broken if s is supplier else s for s in data.suppliers]
     problems = find_problems(data.model_copy(update={"suppliers": others}))
     assert f"supplier {supplier.id}: the evidence for {place} never mentions it" in problems
+
+
+@pytest.mark.parametrize(
+    ("said", "answer", "netherlands", "problem"),
+    [
+        ("Ships worldwide.", "yes", None, "the evidence for Europe never names it"),
+        ("Ships to the whole EU.", "yes", "yes", "the evidence never names the Netherlands"),
+        ("Italy only.", "no", None, None),
+        ("All 27 EU countries, the Netherlands included.", "yes", "yes", None),
+        ("The Netherlands only.", "no", "yes", "a shop that delivers to the Netherlands"),
+    ],
+)
+def test_an_answer_about_europe_rests_on_a_page_that_names_it(
+    data, said, answer, netherlands, problem
+):
+    supplier = next(s for s in data.suppliers if s.shipping.usa)
+    claim = supplier.shipping.usa.evidence[0].model_copy(update={"text": said})
+    europe = EuropeDelivery(answer=answer, netherlands=netherlands, evidence=[claim])
+    shipping = supplier.shipping.model_copy(update={"europe": europe})
+    changed = supplier.model_copy(update={"shipping": shipping})
+    others = [changed if s is supplier else s for s in data.suppliers]
+    found = [
+        p
+        for p in find_problems(data.model_copy(update={"suppliers": others}))
+        if p.startswith(f"supplier {supplier.id}:")
+    ]
+    assert [problem in p for p in found] == ([True] if problem else [])
 
 
 @pytest.mark.parametrize("name", ["suppliers", "research_backlog"])

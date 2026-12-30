@@ -11,8 +11,8 @@ import { openSheet } from "../sheet";
 import { sourceLink } from "../view";
 import { deliveryNote } from "./glance";
 
-/** The three that every card answers. The Arizona address is asked about inside the last one. */
-export const ON_CARD = ["israel", "usa", "shipmycards"] as const satisfies Place[];
+/** Those that every card answers. The Arizona address is asked about inside the last one. */
+export const ON_CARD = ["israel", "usa", "europe", "shipmycards"] as const satisfies Place[];
 export const SIGN = {
   verified: "check", policy: "check", restricted: "sliders", inquiry: "mail", login: "card", unsupported: "cross", reverify: "clock", unknown: "question",
 } as const satisfies Record<PlaceStatus, Icon>;
@@ -21,16 +21,18 @@ export const TONE = {
   verified: "yes", policy: "yes", restricted: "ask", inquiry: "ask", login: "ask", reverify: "ask", unsupported: "no", unknown: "none",
 } as const satisfies Record<PlaceStatus, string>;
 
-export const placeSign = (place: Place): Html | null => (place === "shipmycards" ? icon("box") : flag(place === "israel" ? "IL" : "US"));
+export const placeSign = (place: Place): Html | null => (place === "shipmycards" ? icon("box") : flag(({ israel: "IL", usa: "US", europe: "EU", arizona: "US" } as const)[place]));
 /** An answer that follows from the USA says so, so it never passes for the store's own word. */
 export const statusText = (a: PlaceAnswer): string => t(a.fromUsa && accepts(a) ? "reach.usa" : a.fromUsa && a.status === "unsupported" ? "reach.usa.no" : `reach.${a.status}`);
+/** Which countries of Europe a page means is often left out, so one of them is always answered apart. */
+export const netherlands = (a: PlaceAnswer): string | null => (accepts(a) && a.netherlands !== undefined ? t(`reach.netherlands.${a.netherlands ?? "unsaid"}`) : null);
 export const statusPill = (a: PlaceAnswer): Html => html`<span class="pill pill-${TONE[a.status]}">${icon(SIGN[a.status])}${statusText(a)}</span>`;
 
 /** An unknown answer says what little is known, such as that the store ships abroad without naming Israel. */
 const hint = (s: Supplier, place: Place, a: PlaceAnswer): string | null => (a.status === "unknown" && (place === "israel" || place === "usa") ? deliveryNote(s, place) : null);
 const row = (s: Supplier, place: Place, a: PlaceAnswer): Html => html`<li><button type="button" class="dest" data-dest="${s.id}:${place}">
   <span class="dest-place">${placeSign(place)}${t(`place.${place}`)}</span>${statusPill(a)}
-  <small>${hint(s, place, a) ?? (a.checkedAt ? t("reach.checked", { when: formatDate(a.checkedAt.slice(0, 10)) }) : t("reach.never"))}</small><span class="sr">${t("reach.open", { name: s.name })}</span></button></li>`;
+  <small>${netherlands(a) && `${netherlands(a)}. `}${hint(s, place, a) ?? (a.checkedAt ? t("reach.checked", { when: formatDate(a.checkedAt.slice(0, 10)) }) : t("reach.never"))}</small><span class="sr">${t("reach.open", { name: s.name })}</span></button></li>`;
 export const destinationRows = (f: Facts): Html => html`<ul class="dests" aria-label="${t("reach.title")}">${ON_CARD.map((place) => row(f.s, place, f.to[place]))}</ul>`;
 
 const claims = (all: Claim[]): Html => html`<ul class="claims">${all.map((c) => html`<li>${own(c)}${c.quote && html`<blockquote dir="auto">${c.quote}</blockquote>`} ${sourceLink(c)}</li>`)}</ul>`;
@@ -40,6 +42,7 @@ const maybe = (c: Claim | null): Html => (c ? html`${own(c)} ${sourceLink(c)}` :
 export function placeDetails(a: PlaceAnswer): Html {
   return html`<p>${statusPill(a)}</p>
     <p>${a.fromUsa && accepts(a) ? t("reach.usa.why") : a.fromUsa && a.status === "unsupported" ? t("reach.usa.no.why") : t(`reach.${a.status}.why`, { before: a.before ? t(`reach.${a.before}`) : "" })}</p>
+    ${netherlands(a) && html`<p>${netherlands(a)}</p>`}
     <dl class="facts"><div><dt>${t("reach.cost")}</dt><dd>${maybe(a.cost)}</dd></div><div><dt>${t("reach.time")}</dt><dd>${maybe(a.deliveryTime)}</dd></div></dl>
     ${a.evidence.length > 0 && html`<h3>${t("reach.evidence")}</h3>${claims(a.evidence)}`}`;
 }
@@ -61,7 +64,7 @@ export interface Route {
 }
 /** Only what a page confirms is a route. ShipMyCards stands on the way to Israel only when the store ships to American addresses and does not refuse it. */
 export function routeOf(f: Facts, choice: Choice): Route {
-  const place = choice === "usa" || choice === "shipmycards" ? choice : "israel";
+  const place = choice === "usa" || choice === "europe" || choice === "shipmycards" ? choice : "israel";
   const answer = f.to[place];
   if (accepts(answer)) return { place, kind: "direct", answer };
   if (place === "israel" && accepts(f.to.shipmycards)) return { place, kind: "forward", answer: f.to.shipmycards };
