@@ -10,9 +10,11 @@ import { trackingCommand } from "./tracking";
 import { stockCommand, isStockCommand } from "./stock";
 import { RADAR, extraOffers, radarCommand } from "./radar";
 import { mailMessage, readMail, strangerOf } from "./mail";
+import { check, followUp, isTime, linkIn, plainAnswer, toPass, type Ask, type Asker, type Shops } from "./check";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, links, renderEvent, type Button, type Message } from "./render";
 import { ALL_COMMANDS, FRIEND_COMMANDS, OWNER_ONLY, briefing, card, categoriesPage, friendsPage, invitePage, mailPage, menu, open, postAnswer, press, prices, proposal, roundup, say, settingsPage, shop, type World } from "./screens";
+import { readPost } from "./post";
 import { DEFAULTS, decode, type Settings } from "./settings";
 import { FriendStore, Store, shared, type Friend, type MarkKind, type Memory } from "./store";
 import type { Cards, Event, Health, Outbox } from "./types";
@@ -247,10 +249,22 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
     if (/^[0-9a-f]{64}$/i.test(argument)) await store.put("mail_key", argument.toLowerCase());
     return void (await reply(mailPage(memory.settings, { ready: memory.meta.has("mail_key") || argument.length === 64, address: new URL("/mail", env.ADDRESS).href, last: await store.lastMail(), passed: memory.meta.get("mail_passed") })));
   }
+  const behind = (message.entities ?? message.caption_entities ?? []).flatMap((e) => e.url ?? []);
+  const wrote = message.text ?? message.caption ?? "";
+  if (name === "check") {
+    const asked = wrote.replace(/^\S+\s*/, "");
+    if (!asked && !behind.length) return void (await reply(plainAnswer(memory.settings, "ask")));
+    return void (await reply(await check(store, chat, memory.settings, await published<Shops>(env, "shops"), linkIn(asked, behind, true).found, !isOwner, now)));
+  }
   if (!command) {
+    const link = linkIn(wrote, behind);
+    // Nothing but an address: a question about the shop, and not a post.
+    // So is a page that was shared with its title, unless the title speaks of our game: then it may be a sale.
+    const only = link.alone || (link.found && !readPost(wrote, { products: [], shops: [] }).about);
+    if (only && link.found) return void (await reply(await check(store, chat, memory.settings, await published<Shops>(env, "shops"), link.found, !isOwner, now)));
     // A sale post the owner forwarded or pasted. It is answered and forgotten. An address behind words is only in the entities.
-    const post = [message.text ?? message.caption ?? "", ...(message.entities ?? message.caption_entities ?? []).flatMap((e) => e.url ?? [])].join("\n").trim();
-    return void (await reply(post ? postAnswer(await worldOf(env, store, memory, now, {}), post) : text("post.empty")));
+    const post = [wrote, ...behind].join("\n").trim();
+    return void (await reply(post ? postAnswer(await worldOf(env, store, memory, now, {}), post, link.found?.host) : text("post.empty")));
   }
   await reply((await page(env, store, memory, command.toLowerCase(), 0, now)) ?? text("unknown"));
 }
@@ -326,6 +340,7 @@ export async function onPress(env: Env, to: Omit<Sender, "chat">, query: NonNull
     case "c": return void (await show(card(await world(), id, list, at)));
     case "p": return void (await show(prices(await world(), id)));
     case "s": return void (await show(shop(await world(), id, list, at)));
+    case "ck": return void (await Promise.all([answer(), send(here, await check(store, here.chat, memory.settings, await published<Shops>(env, "shops"), linkIn(id, [], true).found, !isOwner, now))]));
     case "sc": return void (await show(categoriesPage(blank(memory, now))));
     case "st": {
       const next = press(memory.settings, id, list);
@@ -407,8 +422,10 @@ export async function onEvents(env: Env, to: Omit<Sender, "chat">, token: string
 const RESTART = 30 * 60_000;
 const QUICK = 3 * 60_000;
 /** With a key for GitHub: every three minutes a short look at the awaited pages, or, when the monitoring stopped, a whole pass that starts its chain again. The Worker reads no shop itself. */
-async function start(env: Env, to: Sender, settings: Settings, meta: Map<string, string>, stopped: boolean, now: number): Promise<Asked> {
-  const [workflow, mark, every, body] = stopped ? (["monitor.yml", "started_at", RESTART, { inputs: { planned: "true" } }] as const) : (["quick.yml", "quick_at", QUICK, {}] as const);
+async function start(env: Env, to: Sender, settings: Settings, meta: Map<string, string>, stopped: boolean, now: number, asks: Ask[] = []): Promise<Asked> {
+  // Addresses that passed the test of a host name, and nothing else that anybody wrote.
+  const waiting = toPass(asks, now);
+  const [workflow, mark, every, body] = stopped ? (["monitor.yml", "started_at", RESTART, { inputs: { planned: "true" } }] as const) : (["quick.yml", "quick_at", QUICK, waiting.length ? { inputs: { asked: waiting.join(" ") } } : {}] as const);
   const key = env.GITHUB_TOKEN?.trim();
   if (!key) return "no key";
   const said = `${mark}_answer`;
@@ -490,11 +507,13 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   const slot = roundDue(memory.settings, memory.meta.get("round"), now);
   const world = digest || slot || (await store.due(now)) ? await worldOf(env, store, memory, now, { news: digest || slot !== null, health: true }) : { ...blank(memory, now), health: await published<Health>(env, "health") };
   const problems: unknown[] = [];
+  // Questions about shops may never stand in the way of the news.
+  const asks = await store.asks().catch((error: unknown) => (problems.push(error), []));
   // One that fails must not hold back the others.
   for (const step of [
     async () => {
       const seen = await look(to, world.health, memory.meta, now);
-      await tell(to, memory.settings, seen, await start(env, to, memory.settings, memory.meta, seen.stopped, now));
+      await tell(to, memory.settings, seen, await start(env, to, memory.settings, memory.meta, seen.stopped, now, asks));
     },
     () => deliver(to, world, radarSince, memory.meta),
     () => remind(to, memory, now, (path) => published(env, path)),
@@ -504,6 +523,13 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   ]) await step().catch((error: unknown) => problems.push(error));
   await store.put("ticked_at", String(now));
   await serve(env, call, store, friends, now, true).catch((error: unknown) => problems.push(error));
+  if (isTime(asks, Number(memory.meta.get("asks_at") ?? 0), now)) {
+    const people = new Map<number, Asker>([[chat, { to, settings: memory.settings, friend: false }]]);
+    for (const f of friends) if (!f.blocked) people.set(f.chat, { to: { call, chat: f.chat, store: f.store }, settings: f.memory.settings, friend: true });
+    await store.put("asks_at", String(now));
+    const shops = await published<Shops>(env, "shops");
+    if (shops) await followUp(store, asks, shops, people, now).catch((error: unknown) => problems.push(error));
+  }
   for (const p of problems) console.error(p instanceof Error ? p.message : "error");
 }
 

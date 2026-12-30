@@ -5,6 +5,11 @@ name: Quick check
 # It starts nothing itself, so the chain of whole passes goes on as if it were not there.
 on:
   workflow_dispatch:
+    inputs:
+      asked:
+        description: Addresses of shops that the bot was asked about and that are not recorded, with spaces between
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -75,6 +80,15 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: timeout 45 uv run --no-sync python -m ntintel.direct "$RUNNER_TEMP/live"
+      # What the bot answers about a shop, and a first look at the websites of the shops it was asked about.
+      - name: Answer what the bot was asked
+        continue-on-error: true
+        working-directory: backend
+        env:
+          ASKED: ${{ inputs.asked }}
+        run: |
+          set -f
+          timeout 60 uv run --no-sync python -m ntintel.asked "$RUNNER_TEMP/live" $ASKED
       - name: Check the awaited pages of the other games
         continue-on-error: true
         working-directory: backend

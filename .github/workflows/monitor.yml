@@ -104,6 +104,10 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: uv run --no-sync python -m ntintel.guard "$RUNNER_TEMP/live"
+      - name: Prepare the bot's answers about shops
+        continue-on-error: true
+        working-directory: backend
+        run: timeout 60 uv run --no-sync python -m ntintel.asked "$RUNNER_TEMP/live"
       - name: Publish this pass
         env:
           GITHUB_TOKEN: ${{ github.token }}

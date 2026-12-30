@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Send the bot a link to a shop and it answers with the score, the warning signs and whether to pay there, also when the score is low. A shop without a score is never called safe: its website gets a first check from outside, it goes first in the research, and the bot writes by itself when there is a result ([how](TELEGRAM.md))
 - Every store says whether it also ships to Europe, and whether that includes the Netherlands, with the page that says so, in both games. The stores page can be narrowed by it. Where no page answered yet, it says so (`shipping.europe`)
 - What shops announce themselves reaches the bot. Mails about Naruto or blisters from stores scored 70 or more come as a push within about a minute, with a button to the product at the address we know; the script in the owner's Google account now makes its key by itself and leaves out signup confirmations and answers ([how](MAIL.md)). Announcement channels of twelve reliable stores' Discord servers are recognised by server, read every three minutes once the owner follows them, and pushed only when the store speaks of orders or stock ([how](SOCIAL.md))
 - Every listing says which language it is in, wherever it is named, and a list of stores says it for what was searched, so a blister is never just "a blister". Where the store's page does not name the language, that is said beside it (`language_stated`)
