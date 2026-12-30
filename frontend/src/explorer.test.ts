@@ -1,8 +1,9 @@
 import { expect, test, vi } from "vitest";
 import { joined, type Collection } from "./collections";
 import { products, suppliers } from "./data";
+import { unprotected, type CredibilityRecord } from "./credibility";
 import { destinationsOf } from "./destinations";
-import { answers, DESTINATION_CHOICES, factsOf, filterSuppliers, fit, matches, onlyPreorders, READY_SCORE, RELIABLE_SCORE, SORTS, tally } from "./explorer";
+import { answers, DESTINATION_CHOICES, factsOf, fairPrice, filterSuppliers, fit, matches, onlyPreorders, READY_SCORE, RELIABLE_SCORE, SORTS, tally } from "./explorer";
 import { setOf } from "./stock";
 
 vi.setSystemTime(new Date("2026-12-24T09:00:00Z"));
@@ -85,10 +86,36 @@ test("In stock shows only stores with a score of 65 or more that have stock, fro
 
 test("the reliable list asks for a score of 70 and for reviews, and counts apart those that only have the score", () => {
   const all = matches(new URLSearchParams());
-  const good = all.filter((f) => f.trust.score !== null && f.trust.score >= 70 && f.s.status !== "high_risk" && f.s.status !== "blacklisted");
+  const good = all.filter((f) => f.trust.score !== null && f.trust.score >= 70 && f.s.status !== "high_risk" && f.s.status !== "blacklisted" && !unprotected(f.s));
   expect(RELIABLE_SCORE).toBe(70);
   expect(ask("reliable=1").toSorted()).toEqual(good.filter((f) => f.reviews).map((f) => f.s.id).toSorted());
   expect(ask("reliable=no").toSorted()).toEqual(good.filter((f) => !f.reviews).map((f) => f.s.id).toSorted());
+});
+
+test("reliable stores that only take payments without protection have a list of their own", () => {
+  const found = matches(new URLSearchParams("unprotected=1"));
+  const reliable = new Set([...ask("reliable=1"), ...ask("reliable=no")]);
+  for (const f of found) {
+    expect(f.trust.score, f.s.id).toBeGreaterThanOrEqual(RELIABLE_SCORE);
+    expect(unprotected(f.s)!.url, f.s.id).toMatch(/^https:/);
+    expect(reliable.has(f.s.id), f.s.id).toBe(false);
+  }
+});
+
+test("a store is there only by a page that says so, and only in the game that the page is about", () => {
+  const s = { ...suppliers[0]!, risks: [], payments: [], accepts_paypal: null };
+  const risk = { rule: "irreversible_payment_only", severity: 3, url: "https://a.example/pay", checked_at: "2026-12-24T08:00:00Z", kind: "retailer_page", text: "Bank transfer only." };
+  const record = (risks: object[]) => ({ supplier: s.id, checked_at: "", reviews: [], findings: [], risks, searched: [] }) as unknown as CredibilityRecord;
+  expect(unprotected(s, record([]))).toBeNull();
+  expect(unprotected(s, record([{ ...risk, rule: "no_refunds" }]))).toBeNull();
+  expect(unprotected(s, record([risk]), "one-piece")).toMatchObject(risk);
+  expect(unprotected(s, record([{ ...risk, game: "naruto" }]), "naruto")).not.toBeNull();
+  expect(unprotected(s, record([{ ...risk, game: "naruto" }]), "one-piece")).toBeNull();
+});
+
+test("a price is reasonable up to the edge of slightly above, and unknown without a price", () => {
+  const f = factsOf(suppliers[0]!);
+  expect([null, -4, 25, 25.1].map((premium) => fairPrice({ ...f, premium }))).toEqual([null, true, true, false]);
 });
 
 test("an open pre-order counts as stock only until the first product is out", () => {

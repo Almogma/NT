@@ -8,6 +8,7 @@ import credibilityJson from "../../data/credibility.json";
 import rulesJson from "../../data/scoring.json";
 import { supplierById, type Claim, type Risk, type Supplier } from "./data";
 import { today } from "./dates";
+import { game } from "./game";
 import { load, save } from "./store";
 
 export type ReviewTopic = "delivery" | "international" | "packaging" | "sealed" | "preorder" | "allocation" | "refund" | "cancellation" | "authenticity" | "price" | "service";
@@ -99,6 +100,10 @@ const namedByBandai = (s: Supplier): boolean => s.status === "verified_supplier"
 /** A high price is not a sign of dishonesty, so price rules never lower credibility. */
 export const openRisks = (s: Supplier, record?: CredibilityRecord): Risk[] =>
   [...s.risks, ...(record?.risks ?? [])].filter((r) => !rulesJson.price_rules.includes(r.rule));
+
+/** The page that says a buyer of this game can only pay in ways that never bring the money back. Methods nobody read say nothing. */
+export const unprotected = (s: Supplier, record = recordOf.get(s.id), here = game.id): Risk | null =>
+  openRisks(s, record).find((r) => r.rule === "irreversible_payment_only" && (!r.game || r.game === here)) ?? null;
 
 export function assess(s: Supplier, record: CredibilityRecord | undefined, day: string, weights: Weights = rulesJson.weights): Assessment {
   const categories: Record<CategoryName, Category> = {

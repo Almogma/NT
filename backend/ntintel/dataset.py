@@ -222,6 +222,7 @@ class Claim(Source):
 class Risk(Claim):
     rule: str
     severity: int = Field(ge=1, le=5)
+    game: Slug | None = None  # the only game whose products it holds for; none is the whole store
 
 
 class Link(Model):

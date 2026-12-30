@@ -145,6 +145,29 @@ for (const path of ["", "one-piece/"]) {
     await expect(page).not.toHaveURL(/reliable=1|sells=/);
   });
 
+  test(`reliable stores without payment protection stand apart, with the reason and its source, in ${path || "naruto"}`, async ({ page }) => {
+    await page.goto(`${path}#/suppliers?to=all`);
+    const button = page.locator("[data-unprotected]");
+    const promised = Number(await button.locator("b").innerText());
+    if (!path) expect(promised).toBeGreaterThan(0);
+    await button.click();
+    await expect(button).toHaveAttribute("aria-current", "true");
+    await expect(page.locator(".reliable-head .warn")).toContainText("no card company or PayPal will return the money");
+    const rows = page.locator("#main .supplier");
+    await expect(rows).toHaveCount(promised);
+    if (!promised) await expect(page.locator("#main")).toContainText("No reliable store is known");
+    for (const row of await rows.all()) {
+      expect(Number(/(\d+) of 100/.exec((await row.locator("> details > summary").textContent())!)![1])).toBeGreaterThanOrEqual(70);
+      await expect(row.locator("> details > summary")).toContainText("Payment not protected");
+      expect(await row.locator('.row-pay .warn a[href^="http"]').count()).toBe(1);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    await page.locator("[data-reliable]").click();
+    await expect(page).toHaveURL(/reliable=1/);
+    await expect(page).not.toHaveURL(/unprotected=1/);
+    await expect(page.locator("#main .supplier .pill", { hasText: "Payment not protected" })).toHaveCount(0);
+  });
+
   test(`In stock lists only stores scored 65 or more, from high to low, in ${path || "naruto"}`, async ({ page }) => {
     await page.goto(`${path}#/suppliers?to=all`);
     const button = page.locator("[data-ready]");

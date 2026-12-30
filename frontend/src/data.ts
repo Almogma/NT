@@ -69,6 +69,8 @@ export interface Claim extends Source {
 export interface Risk extends Claim {
   rule: string;
   severity: number;
+  /** The only game whose products it holds for. Left out when it holds for the whole store. */
+  game?: string | null;
 }
 export type SupplierStatus =
   | "verified_supplier"

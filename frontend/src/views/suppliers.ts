@@ -5,7 +5,7 @@ import { credibilityOf, RULES } from "../credibility";
 import { EDITIONS, supplierById, suppliers, type Supplier } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import {
-  answers, DESTINATION_CHOICES, factsOf, matches, PRICE_CHOICES, sorted, onlyPreorders, READY_SCORE, RELIABLE_GOAL, RELIABLE_SCORE, SORTS, tally, WEIGHTS, type Choice, type Facts,
+  answers, DESTINATION_CHOICES, factsOf, fairPrice, matches, PRICE_CHOICES, sorted, onlyPreorders, payUnknown, READY_SCORE, RELIABLE_GOAL, RELIABLE_SCORE, SORTS, tally, WEIGHTS, type Choice, type Facts,
 } from "../explorer";
 import { checkedOptions } from "../freshness";
 import { needFreshness } from "../lifecycle";
@@ -15,6 +15,7 @@ import { icon } from "../icons";
 import { languageName, countryName, flag, kindName, language, supplierStatusName, yesNo } from "../labels";
 import type { SavedList } from "../lists";
 import { priceText } from "../money";
+import { bands } from "../msrp";
 import { displayCurrency } from "../offers";
 import { offerPremium, premiumBadge } from "../premiums";
 import { blocked, load, save } from "../store";
@@ -49,6 +50,7 @@ function destinations(params: URLSearchParams): Html {
 
 const isReady = (params: URLSearchParams): boolean => answers(params).has("ready");
 const isReliable = (params: URLSearchParams): boolean => (answers(params).get("reliable") ?? []).join() === "1";
+const isUnprotected = (params: URLSearchParams): boolean => answers(params).has("unprotected");
 const count = (params: URLSearchParams, change: Record<string, string>): number => matches(new URLSearchParams(link("suppliers", params, change).split("?")[1])).length;
 /** Where a store is and where it ships are two questions, and the two that are asked most. Each number is what a press shows. */
 function quick(params: URLSearchParams): Html {
@@ -59,13 +61,16 @@ function quick(params: URLSearchParams): Html {
     return html`<a href="${hash}" data-destination="${change.to}" ${change.country && "data-local"} ${on && html`aria-current="true"`}>${mark}<span>${label}</span><b>${formatNumber(matches(new URLSearchParams(hash.split("?")[1])).length)}</b></a>`;
   };
   const kept = local ? "" : (params.get("country") ?? "");
-  const listed = isReady(params) || isReliable(params);
-  const [ready, reliable] = [isReady(params), isReliable(params)];
-  const toReliable = { reliable: "1", sort: "trust", ready: "", stock: "" };
+  const listed = isReady(params) || isReliable(params) || isUnprotected(params);
+  const [ready, reliable, bare] = [isReady(params), isReliable(params), isUnprotected(params)];
+  // Each of the three is a list of its own, so choosing one leaves the others.
+  const none = { reliable: "", unprotected: "", ready: "", stock: "" };
+  const [toReliable, toBare] = [{ ...none, reliable: "1", sort: "trust" }, { ...none, unprotected: "1", sells: "", sort: "trust" }];
   return html`<nav class="quick" aria-label="${t("quick.label")}">
     <a class="quick-ready" data-reliable href="${link("suppliers", params, reliable ? { reliable: "", sells: "", sort: "" } : toReliable)}" ${reliable && html`aria-current="true"`}>${icon("shield")}<span>${t("quick.reliable")}</span><b>${formatNumber(count(params, reliable ? {} : toReliable))}</b></a>
-    <a class="quick-ready" data-ready href="${link("suppliers", params, ready ? { ready: "", sort: "" } : { ready: "1", sort: "trust", stock: "" })}" ${ready && html`aria-current="true"`}>${icon("check")}<span>${t("quick.ready")}</span><b>${formatNumber(tally(ready ? params : new URLSearchParams(link("suppliers", params, { stock: "" }).split("?")[1]), "ready", ["1"]).get("1")!)}</b></a>
-    ${pick(icon("globe"), t("to.all"), { to: "all", country: kept, ...(listed && { ready: "", reliable: "", sells: "", sort: "" }) }, to === "all" && !local && !listed)}
+    <a class="quick-ready" data-ready href="${link("suppliers", params, ready ? { ready: "", sort: "" } : { ready: "1", sort: "trust", stock: "", unprotected: "" })}" ${ready && html`aria-current="true"`}>${icon("check")}<span>${t("quick.ready")}</span><b>${formatNumber(tally(ready ? params : new URLSearchParams(link("suppliers", params, { stock: "", unprotected: "" }).split("?")[1]), "ready", ["1"]).get("1")!)}</b></a>
+    <a class="quick-ready" data-unprotected href="${link("suppliers", params, bare ? { unprotected: "", sort: "" } : toBare)}" ${bare && html`aria-current="true"`}>${icon("card")}<span>${t("quick.unprotected")}</span><b>${formatNumber(count(params, bare ? {} : toBare))}</b></a>
+    ${pick(icon("globe"), t("to.all"), { to: "all", country: kept, ...(listed && { ready: "", reliable: "", unprotected: "", sells: "", sort: "" }) }, to === "all" && !local && !listed)}
     ${pick(flag("IL"), t("quick.local"), { to: "all", country: "IL" }, local)}
     ${pick(icon("plane"), t("dash.israel"), { to: "israel", country: kept }, to === "israel" && !local)}
     ${pick(icon("box"), t("home.reach.shipmycards"), { to: "shipmycards", country: kept }, to === "shipmycards" && !local)}</nav>`;
@@ -75,16 +80,23 @@ function reliableHead(params: URLSearchParams): Html {
   const all = matches(new URLSearchParams({ reliable: "1" })).length;
   const here = matches(new URLSearchParams({ reliable: "1", sells: "naruto" })).length;
   const waiting = matches(new URLSearchParams({ reliable: "no" })).length;
+  const bare = matches(new URLSearchParams({ unprotected: "1" })).length;
   const game = (answers(params).get("sells") ?? []).includes("naruto");
   const choice = (sells: string, label: string, on: boolean) => html`<a class="button" href="${link("suppliers", params, { sells })}" ${on && html`aria-current="true"`}>${label} <b>${formatNumber(count(params, { sells }))}</b></a>`;
   return html`<section class="reliable-head card" aria-label="${t("quick.reliable")}">
     <p class="reliable-count"><b>${t("reliable.count", { n: here, goal: RELIABLE_GOAL })}</b></p>
     <span class="meter" aria-hidden="true"><i style="width:${Math.min(100, (100 * here) / RELIABLE_GOAL)}%"></i></span>
     <p>${tn("reliable.more", all - here)}</p>
-    <p class="fine">${t("reliable.why", { n: RELIABLE_SCORE })}${waiting > 0 && html` ${tn("reliable.waiting", waiting)}`}</p>
+    <p class="fine">${t("reliable.why", { n: RELIABLE_SCORE })}${waiting > 0 && html` ${tn("reliable.waiting", waiting)}`}${bare > 0 && html` <a href="${link("suppliers", new URLSearchParams(), { unprotected: "1", sort: "trust" })}">${tn("reliable.unprotected", bare)}</a>`}</p>
     <div class="switch" role="group" aria-label="${t("reliable.which")}">${choice("", t("reliable.all"), !game)}${choice("naruto", t("reliable.game"), game)}</div>
   </section>`;
 }
+/** What the list is, and what it asks of the buyer, before any store in it. */
+const unprotectedHead = (waiting = payUnknown().length): Html => html`<section class="reliable-head card" aria-label="${t("quick.unprotected")}">
+    <p class="reliable-count"><b>${t("unprotected.title")}</b></p>
+    <p class="warn">${icon("card")}<span>${t("unprotected.warn")}</span></p>
+    <p class="fine">${t("unprotected.why", { n: RELIABLE_SCORE })}${waiting > 0 && html` ${tn("unprotected.waiting", waiting)}`}</p>
+  </section>`;
 const openOnly = (params: URLSearchParams): Html => {
   const on = (answers(params).get("stock") ?? []).join() === "open";
   return html`<a class="button small" data-stock="open" href="${link("suppliers", params, { stock: on ? "" : "open" })}" ${on && html`aria-current="true"`}>${icon("check")}${t("stock.open")} <b>${formatNumber(tally(params, "stock", ["open"]).get("open")!)}</b></a>`;
@@ -142,7 +154,7 @@ function facets(params: URLSearchParams, shown: number): Html {
       <label>${t("stock.set")} <select name="set">${options([["", t("stock.set.all")], ...[...SETS].toReversed().map(([id, p]): [string, string] => [id, p.code ? `${p.code} ${p.name}` : p.name])], askedSet(params) ?? "")}</select></label>
       <label>${t("filter.sort")} <select name="sort">${SORTS.map((s) => html`<option value="${s}" ${s === (params.get("sort") ?? "") && "selected"}>${t(`sort.${s || "groups"}`)}</option>`)}</select></label>
       ${select(t("cred.filter"), "trust", bandOptions(), params)}
-      ${boxes("reliable", [["1", t("quick.reliable")]])}${boxes("ready", [["1", t("quick.ready")]])}${words("stock", STOCKS, (v) => t(`stock.${v as "open"}`), t("stock.label"))}<p class="fine">${t("stock.help")}</p></div>
+      ${boxes("reliable", [["1", t("quick.reliable")]])}${boxes("unprotected", [["1", t("quick.unprotected")]])}${boxes("ready", [["1", t("quick.ready")]])}${words("stock", STOCKS, (v) => t(`stock.${v as "open"}`), t("stock.label"))}<p class="fine">${t("stock.help")}</p></div>
     ${group("shipping", html`${reach("israel")}${reach("usa")}${reach("shipmycards")}${boxes("shipcheck", [["1", t("facet.shipcheck")]])}`)}
     ${group("origin", html`${boxes("origin", [...some(all.flatMap((f) => f.origins)).map(land), ["unknown", t("facet.origin.unknown")]])}${boxes("country", countries.map(land), t("facet.country"), 6)}`)}
     ${group("supplier", html`${words("verified", ["listed", "bandai", "check"], said("facet.verified"), t("facet.verified"))}
@@ -227,7 +239,7 @@ const views = (): Html | false => {
 const FIRST = 20;
 function cards(shown: Facts[], params: URLSearchParams): Html {
   const [chosen, to, sort] = [picked(params), choiceOf(params), params.get("sort")];
-  const lines = (all: Facts[]) => html`<ul class="orders">${all.map((f) => storeRow(f, compareButton(f.s, chosen), to, isReliable(params) ? "reliable" : isReady(params) ? "ready" : null))}</ul>`;
+  const lines = (all: Facts[]) => html`<ul class="orders">${all.map((f) => storeRow(f, compareButton(f.s, chosen), to, isReliable(params) ? "reliable" : isUnprotected(params) ? "unprotected" : isReady(params) ? "ready" : null))}</ul>`;
   const grid = (all: Facts[]) => html`${lines(all.slice(0, FIRST))}${all.length > FIRST && html`<details class="orders-rest"><summary>${tn("stores.more", all.length - FIRST)}</summary>${lines(all.slice(FIRST))}</details>`}`;
   if (sort === "status") return html`${STATUS_GROUPS.map(([key, test]) => {
     const group = shown.filter((f) => test(f.s));
@@ -240,6 +252,10 @@ function cards(shown: Facts[], params: URLSearchParams): Html {
     const [here, others] = [shown.filter((f) => f.s.naruto_listed || f.leads.length > 0), shown.filter((f) => !f.s.naruto_listed && !f.leads.length)];
     return html`${([["reliable.game", null, here], ["reliable.other", "reliable.other.why", others]] as const).map(([title, why, group]) => group.length > 0 && html`<h2 class="group-title">${t(title)} <span class="tab-count">${group.length}</span></h2>${why && html`<p class="group-why">${t(why)}</p>`}${lines(group)}`)}`;
   }
+  if (isUnprotected(params)) return html`${([["fair", true], ["high", false], ["unknown", null]] as const).map(([name, fair]) => {
+    const group = shown.filter((f) => fairPrice(f) === fair);
+    return group.length > 0 && html`<h2 class="group-title">${t(`unprotected.${name}`)} <span class="tab-count">${group.length}</span></h2><p class="group-why">${t(`unprotected.${name}.why`, { n: bands().edges[0] })}</p>${lines(group)}`;
+  })}`;
   if (isReady(params) && sort !== "best") return grid(shown);
   if (!sort || sort === "groups") return html`${GROUPS.map(([key, n, test]) => {
     const group = shown.filter((f) => f.stock !== "none").filter((f) => test(f.s, f.trust.score));
@@ -265,6 +281,7 @@ export const suppliersView: View = {
       ${header(t("nav.suppliers"), t("explore.lead"))}
       ${quick(params)}
       ${isReliable(params) && reliableHead(params)}
+      ${isUnprotected(params) && unprotectedHead()}
       ${trustLegend()}
       <div class="explorer">
         ${facets(params, shown.length)}
@@ -279,7 +296,7 @@ export const suppliersView: View = {
           ${params.get("sort") === "best" && html`<details class="how-best"><summary>${t("sort.why")}</summary><p class="fine">${t("sort.why.text", { ...WEIGHTS, place: t(`place.${to === "usa" ? "usa" : to === "shipmycards" ? "shipmycards" : "israel"}`) })}</p></details>`}
           ${askedSet(params) && params.get("sort") !== "best" && !answers(params).has("stock") && shown.length > 0 && !shown.some((f) => f.stock === "open") && html`<p class="notice no-open">${icon("clock")}<span>${t("stock.noopen")}</span></p>`}
           ${layout === "map" && mapSwitch(params, shown)}
-          ${!shown.length ? empty(isReady(params) ? t("quick.ready.none", { n: READY_SCORE }) : t("suppliers.none"), { text: t("do.clear.filters"), hash: "#/suppliers?to=all" }) : layout === "table" ? table(shown, picked(params)) : cards(shown, params)}
+          ${!shown.length ? empty(isUnprotected(params) ? t("unprotected.none") : isReady(params) ? t("quick.ready.none", { n: READY_SCORE }) : t("suppliers.none"), { text: t("do.clear.filters"), hash: "#/suppliers?to=all" }) : layout === "table" ? table(shown, picked(params)) : cards(shown, params)}
           <details class="orders-rest numbers"><summary>${t("quick.numbers")}</summary>${dashboard(params)}${destinations(params)}</details>
           <p><a href="#/map?tab=forwarders">${t("ship.forwarders")}</a></p>
         </div>

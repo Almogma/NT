@@ -19432,7 +19432,8 @@
     "text": "The Naruto box can only be paid by US bank payment, cash, check, Bitcoin or store credit. Cards are refused for it, so a buyer abroad would have no payment protection.",
     "text_he": "על בוקס הנארוטו אפשר לשלם רק בהעברה בנקאית אמריקאית, מזומן, צ'ק, ביטקוין או זיכוי לחנות. כרטיס אשראי לא מתקבל עליו, ולכן לקונה מחו\"ל לא תהיה הגנה על התשלום.",
     "rule": "irreversible_payment_only",
-    "severity": 3
+    "severity": 3,
+    "game": "naruto"
    }
   ],
   "searched": [

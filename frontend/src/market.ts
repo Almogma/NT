@@ -1,6 +1,6 @@
 /** What the market asks today for sealed boxes and cases. */
 import { offers, products, type Offer, type OfferState, type Product } from "./data";
-import { credibilityOf, RULES } from "./credibility";
+import { credibilityOf, RULES, unprotected } from "./credibility";
 import { factsOf, reaches, type Facts } from "./explorer";
 import { median } from "./insights";
 import { toLead, type Lead } from "./offers";
@@ -107,5 +107,5 @@ export function nextSets(today: string, all: Product[] = products): NextSet[] {
 const STOCK_ORDER = ["open", "lapsed", "soon", "unknown", "out", "none"];
 /** Rated credible or better, and known to sell this game. Those that can sell now and reach the owner come first. */
 export const reliableStores = (all: Facts[]): Facts[] =>
-  all.filter((f) => isCredible(f.s.id) && (f.s.naruto_listed || f.leads.length > 0))
+  all.filter((f) => isCredible(f.s.id) && !unprotected(f.s) && (f.s.naruto_listed || f.leads.length > 0))
     .toSorted((a, b) => STOCK_ORDER.indexOf(a.stock) - STOCK_ORDER.indexOf(b.stock) || REACH.indexOf(reachOf(a)) - REACH.indexOf(reachOf(b)) || b.trust.score! - a.trust.score! || b.trust.coverage - a.trust.coverage);

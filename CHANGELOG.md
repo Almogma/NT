@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reliable stores that only take payments without protection have a list of their own on the stores page, in both games, grouped by whether the price is reasonable, each with the page that says so. They left the list of reliable stores and carry a mark wherever they are shown. A risk can say which game it holds for
 - What a store's list shows and nobody recorded is on the research's list of work, so that its page is read and it gets an offer
 - At five stores one request to the store's ordinary list shows which products it marks as sold out. When a mark appears or goes away, the product's own page is read next, and only that page makes news. The idea comes from the owner's earlier GnzBot
 - The owner of the bot can let friends in: `/invite` makes a link that works once, and `/friends` shows and removes them. Each friend has settings, saved offers and stock alerts of their own

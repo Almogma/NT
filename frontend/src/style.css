@@ -1561,6 +1561,8 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .reliable-count { font-size: 1.1rem; }
 .reliable-head .meter { display: block; }
 .reliable-head .switch { justify-self: start; flex-wrap: wrap; }
+.row-pay { display: grid; gap: 8px; padding: 0 14px 12px; }
+.row-pay .warn { margin: 0; }
 .row-reviews { display: grid; gap: 4px; padding: 0 14px 12px; }
 .row-reviews p { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
 .row-reviews a { padding-block: 4px; }
