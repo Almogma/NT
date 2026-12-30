@@ -1,4 +1,4 @@
-import type { Language, OfferState, SupplierStatus, Verification } from "./data";
+import type { Language, OfferState, Product, SupplierStatus, Verification } from "./data";
 import { html, type Html } from "./html";
 import { locale, t, term, tn, type CountKey } from "./i18n";
 import { icon } from "./icons";
@@ -31,6 +31,8 @@ export const language = (code: Language | string): Html => html`<span class="lan
 export const kindName = (kind: string): string => term("kind", kind);
 /** Inside a sentence, where English wants lower case. */
 export const kindInText = (kind: string): string => kindName(kind).toLowerCase();
+/** "OP-18 blister, French". A set and its blisters share one code, so a blister says that it is one. */
+export const productLabel = (p: Product): string => `${p.code ?? p.name}${p.kind === "blister" && p.code ? ` ${kindInText(p.kind)}` : ""}, ${languageName(p.language)}`;
 
 /** "24 booster packs", "1 booster box". */
 export function countOf(quantity: number, kind: string): string {

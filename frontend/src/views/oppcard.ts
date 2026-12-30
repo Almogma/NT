@@ -1,7 +1,7 @@
 /** One opportunity as a card: what it costs, what was checked, why it stands out and what speaks against it. */
 import { CHECKS, FACTORS, type FactorId, type FactorScore, type GateId, type Opportunity, type Said, type Tier, HOT_TIERS } from "../agent";
 import { monogram, productArt } from "../art";
-import { offerTitle, trustLink } from "../cards";
+import { offerName, trustLink } from "../cards";
 import { productById, supplierById } from "../data";
 import { formatDate, formatStamp, relativeDays, today } from "../dates";
 import { minorToMoney, priceOf, reached, wishes } from "../hotprefs";
@@ -20,7 +20,7 @@ export const opportunityHash = (i: Opportunity): string => `#/opportunities?id=$
 /** "NT-01 booster box", for other pages. */
 export const opportunityName = (item: Opportunity): string => {
   const product = productById.get(item.product);
-  return product ? (item.unit ? offerTitle(product, item.unit) : (product.code ?? product.name)) : item.product;
+  return product ? (item.unit ? offerName(product, item.unit) : (product.code ?? product.name)) : item.product;
 };
 export const measured = (i: Opportunity): Result | null => {
   const price = priceOf(i);

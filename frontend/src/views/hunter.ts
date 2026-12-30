@@ -1,6 +1,6 @@
 import { landedUnit } from "../assumptions";
 import { accountOf } from "../accounts";
-import { leadTable, moveBadge, offerTitle, place } from "../cards";
+import { leadTable, moveBadge, offerLanguage, offerTitle, place } from "../cards";
 import { EDITIONS, offers, products, type Offer } from "../data";
 import { formatStamp } from "../dates";
 import { game } from "../game";
@@ -8,7 +8,7 @@ import { html, type Html } from "../html";
 import { factsOf } from "../explorer";
 import { formatNumber, list, own, t, tn, tr } from "../i18n";
 import { icon } from "../icons";
-import { age, countryName, flag, kindName, language, languageName, state, yesNo } from "../labels";
+import { age, countryName, flag, kindName, languageName, productLabel, state, yesNo } from "../labels";
 import { isCredible, reachOf } from "../market";
 import { formatAbout, showPrice } from "../money";
 import { byPrice, comparable, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
@@ -133,7 +133,7 @@ function orderRow({ offer: o, product, supplier, perBox }: Lead, extra: Html): H
   const risks = openRisks(supplier, recordOf.get(supplier.id));
   return html`<li class="lead order card"><details>
     <summary>${trustRing(trust)}
-      <span class="order-what"><b class="lead-name">${offerTitle(product, o.unit)}</b> ${language(product.language)}<small>${flag(supplier.country)} <bdi>${supplier.name}</bdi></small></span>
+      <span class="order-what"><b class="lead-name">${offerTitle(product, o.unit)}</b> ${offerLanguage(product, o)}<small>${flag(supplier.country)} <bdi>${supplier.name}</bdi></small></span>
       <span class="order-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong></span>
       <span class="tags">${trustWord(trust.band)}${stockPill(stockOf(o))}${reachPill(reachOf(factsOf(supplier)))}${o.price && known(measured) && premiumBadge(measured)}${warningPills(supplier)}${followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>`}${icon("chevron")}</span>
     </summary>
@@ -207,7 +207,7 @@ export const hunterView: View = {
           <input type="hidden" name="compare" value="${params.get("compare")}" />
           ${select(t("hunter.state"), "state", (Object.keys(TABS) as Tab[]).map((key): [string, string] => [key === usualTab(params) ? "" : key, `${t(`hunter.tab.${key}`)} (${formatNumber(wanted.filter((l) => TABS[key](l.offer)).length)})`]), params)}
           ${select(t("filter.sort"), "sort", [["", t("order.sort.trust")], ["price", t("order.sort.price")]], params)}
-          ${select(t("filter.product"), "product", [all, ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
+          ${select(t("filter.product"), "product", [all, ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, productLabel(p)])], params)}
           ${select(t("filter.language"), "language", [all, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
           <label class="toggle"><input type="checkbox" name="israel" value="1" ${params.has("israel") && "checked"} /><span>${icon("plane")}${t("suppliers.israel")}</span></label>
           <details class="more-filters" ${rare > 0 && "open"}><summary>${t("feed.more")}${rare > 0 && html` <span class="tab-count">${rare}</span>`}</summary><div>

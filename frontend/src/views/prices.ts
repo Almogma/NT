@@ -1,11 +1,11 @@
 import { landedUnit } from "../assumptions";
-import { offerTitle } from "../cards";
+import { offerLanguage, offerTitle } from "../cards";
 import { bars } from "../charts";
 import { offers, products } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, list, t, tn, tr } from "../i18n";
-import { age, countryName, flag, language, languageName, state } from "../labels";
+import { age, countryName, flag, languageName, productLabel, state } from "../labels";
 import { formatAbout, formatMoney, priceText, rates, showPrice } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
 import { offerPremium, estimateTable, officialTable, premiumBadge } from "../premiums";
@@ -51,7 +51,7 @@ function table(rows: Lead[]): Html {
       const each = packs(l);
       const cost = o.price && landedUnit(o.price);
       return html`<tr>
-        <td>${outside(o.url, offerTitle(p, o.unit))} ${language(p.language)}${o.note && html`<p class="note">${tr(o.note)}</p>`}</td>
+        <td>${outside(o.url, offerTitle(p, o.unit))} ${offerLanguage(p, o)}${o.note && html`<p class="note">${tr(o.note)}</p>`}</td>
         <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block">${countryName(s.country)}</small></td>
         <td>${state(o.state)}${o.quantity !== null && html`<small class="block">${tn("offer.listed", o.quantity)}</small>`}${o.max_per_customer !== null && html`<small class="block">${t("offer.max", { n: o.max_per_customer })}</small>`}</td>
         <td class="num" data-label="${t("hunter.price")}">${o.price ? showPrice(o.price) : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
@@ -102,7 +102,7 @@ export const pricesView: View = {
       ${tabs(t("prices.tabs"), [view("", t("prices.tab.all")), view("countries", t("prices.tab.countries")), view("editions", t("prices.tab.editions")), view("msrp", t("msrp.tab")), view("official", t("msrp.tab.official")), view("history", t("prices.tab.history"))])}
       <form class="filters" data-filters>
         <input type="hidden" name="tab" value="${tab}" />
-        ${tab !== "editions" && tab !== "official" && select(t("filter.product"), "product", [["", t("filter.all")], ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
+        ${tab !== "editions" && tab !== "official" && select(t("filter.product"), "product", [["", t("filter.all")], ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, productLabel(p)])], params)}
         ${tab !== "history" && tab !== "official" && select(t("filter.show"), "only", [["", t("prices.only.all")], ["open", t("prices.only.open")]], params)}
         ${tab === "msrp" && againstFilters(params)}
         ${tab !== "history" && tab !== "official" && stockToggle(params)}

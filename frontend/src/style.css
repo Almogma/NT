@@ -300,6 +300,8 @@ section.open-block { background: none; border: 0; box-shadow: none; padding: 0; 
 .lang { font-weight: 650; }
 .lang-en { background: var(--cool-soft); color: var(--cool); }
 .lang-fr { background: var(--raised); color: var(--ink-2); }
+.lang-unstated { color: var(--warn); font-size: 0.86rem; font-weight: 550; }
+.corner .lang-unstated { padding: 2px 9px; border-radius: 8px; background: var(--warn-soft); }
 .lang-ja { background: var(--violet-soft); color: var(--violet); }
 .state-preorder, .state-in_stock { background: var(--good-soft); color: var(--good); }
 .state-sold_out { background: var(--bad-soft); color: var(--bad); }

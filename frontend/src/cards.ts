@@ -8,7 +8,7 @@ import { monogram, productArt } from "./art";
 import { html, type Html } from "./html";
 import { formatNumber, own, pick, t, term, tn, tr } from "./i18n";
 import { icon } from "./icons";
-import { age, countryName, flag, kindInText, kindName, language, seal, state, yesNo } from "./labels";
+import { age, countryName, flag, kindInText, kindName, language, languageName, seal, state, yesNo } from "./labels";
 import { live } from "./live";
 import { followsOffer } from "./mine";
 import { formatAbout, formatMoney, priceText, showPrice } from "./money";
@@ -28,6 +28,12 @@ export const place = (s: Supplier): string =>
 
 /** "NT-01 booster box", in either language. */
 export const offerTitle = (product: Product, unit: string): string => `${product.code ?? product.name} ${kindInText(unit)}`;
+/** The same with its language, for a line that shows no language of its own. With the listing it also tells when the store does not name it. */
+export const offerName = (product: Product, unit: string, o?: Pick<Offer, "language_stated">): string =>
+  `${offerTitle(product, unit)}, ${languageName(product.language)}${o?.language_stated === false ? ` (${t("lang.unstated")})` : ""}`;
+/** The language of one listing, as sure as the store's page makes it. */
+export const offerLanguage = (product: Product, o: Pick<Offer, "language_stated">): Html =>
+  html`${language(product.language)}${o.language_stated === false && html` <span class="lang-unstated">${t("lang.unstated")}</span>`}`;
 
 /** What the store asked before, when the monitoring has followed this listing long enough to know. */
 export function priceMove(o: Offer): { before: number; percent: number; at: string } | "same" | null {
@@ -62,7 +68,7 @@ export function leadCard({ offer: o, product, supplier, perBox }: Lead, extra?: 
   const measured = offerPremium(o);
   const [ship, paypal] = [shippingStatus(supplier), takesPaypal(supplier)];
   return html`<li class="lead card">
-    ${stage(product.language, html`<span class="lead-art">${productArt(product, o.unit)}</span>`, { start: language(product.language), end: followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>` })}
+    ${stage(product.language, html`<span class="lead-art">${productArt(product, o.unit)}</span>`, { start: offerLanguage(product, o), end: followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>` })}
     <div class="card-body">
       <p class="tags">${state(o.state)}${o.unit === "booster_case" && html`<span class="tag">${icon("box")}${t("card.sealed")}</span>`}${age(o.checked_at)}</p>
       <h3 class="card-title">${outside(o.url, offerTitle(product, o.unit), "lead-name")}</h3>
@@ -93,7 +99,7 @@ export function leadTable(leads: Lead[], extra?: (l: Lead) => Html): Html {
       const { offer: o, product, supplier } = l;
       const move = priceMove(o);
       return html`<tr class="lead">
-        <td>${outside(o.url, offerTitle(product, o.unit), "lead-name")} ${language(product.language)}</td>
+        <td>${outside(o.url, offerTitle(product, o.unit), "lead-name")} ${offerLanguage(product, o)}</td>
         <td>${flag(supplier.country)} <a href="#/suppliers?id=${supplier.id}">${supplier.name}</a><small class="block muted">${place(supplier)}</small></td>
         <td>${trustLink(supplier)}</td>
         <td>${state(o.state)}</td>
@@ -179,7 +185,7 @@ export function changeRow(c: Change, badges?: Html | null): Html | null {
     const product = productById.get(productId!);
     const supplier = supplierById.get(supplierId!);
     if (!product || !supplier) return null; // The listing has since left the data.
-    name = t("change.offer", { item: offerTitle(product, unit), shop: supplier.name });
+    name = t("change.offer", { item: offerName(product, unit), shop: supplier.name });
     hash = `#/hunter?product=${product.id}&state=all`;
     picture = productArt(product, unit);
   } else if (c.kind === "supplier_new") {
@@ -197,7 +203,7 @@ export function changeRow(c: Change, badges?: Html | null): Html | null {
   } else {
     const product = products.find((p) => p.id === c.id);
     if (!product) return null;
-    name = `${product.code ?? ""} ${product.name}`.trim();
+    name = `${product.code ?? ""} ${product.name}, ${languageName(product.language)}`.trim();
     hash = `#/products?id=${product.id}`;
     picture = productArt(product);
   }

@@ -70,7 +70,7 @@ function row(r: Row) {
   return html`<li class="radar-item">
     <div class="radar-identity">
       <div class="radar-meta"><bdi>${shop.name}</bdi> · ${countryName(shop.country)}</div>
-      <h2><bdi>${product.code ?? product.name}</bdi> · ${kindName(offer.unit)} · ${languageName(product.language)}</h2>
+      <h2><bdi>${product.code ?? product.name}</bdi> · ${kindName(offer.unit)} · ${languageName(product.language)}${offer.language_stated === false && html` <small>(${t("lang.unstated")})</small>`}</h2>
       <a href="#/suppliers?report=${shop.id}">${words("Credibility", "אמינות")} ${score === null ? "—" : html`<bdi>${score}/100</bdi>`}</a> ${trustWord(credibilityOf(shop.id).band)}
       · ${term("ship", shippingStatus(shop))}
     </div>
@@ -138,7 +138,7 @@ export const radar: View = {
       <form data-filters class="radar-filters">
         <input type="hidden" name="show" value="${current}">
         ${select(words("Shop","חנות"), "shop", choices(all.map((r) => [r.shop.id, r.shop.name])), params)}
-        ${select(words("Product","מוצר"), "product", choices(all.map((r) => [r.product.id, r.product.id.toUpperCase()])), params)}
+        ${select(words("Product","מוצר"), "product", choices(all.map((r) => [r.product.id, `${r.product.code ?? r.product.name}, ${kindName(r.product.kind)}, ${languageName(r.product.language)}`])), params)}
         <label><input type="checkbox" name="trusted" value="1" ${params.has("trusted") && "checked"}> ${words("Credible shops only", "חנויות אמינות בלבד")}</label>
         <details class="more-filters" ${set > 0 && "open"}><summary>${t("feed.more")}${set > 0 && html` <span class="tab-count">${set}</span>`}</summary><div>
           ${select(words("Unit","אריזה"), "unit", choices(all.map((r) => [r.offer.unit, kindName(r.offer.unit)])), params)}

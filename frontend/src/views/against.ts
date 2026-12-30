@@ -1,6 +1,6 @@
 /** The part of the prices page that measures listings against Bandai's official prices. */
 import { landedUnit } from "../assumptions";
-import { offerTitle, place } from "../cards";
+import { offerLanguage, offerTitle, place } from "../cards";
 import { products, type Product } from "../data";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t } from "../i18n";
@@ -48,7 +48,7 @@ function line({ lead: { offer: o, product: p, supplier: s }, premium: m, landed 
   const tax = landed && (landed.duty === null && landed.vat === null ? null : (landed.duty ?? 0) + (landed.vat ?? 0));
   return html`<tr>
     <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block muted">${place(s)}</small></td>
-    <td>${outside(o.url, offerTitle(p, o.unit))} ${language(p.language)}</td>
+    <td>${outside(o.url, offerTitle(p, o.unit))} ${offerLanguage(p, o)}</td>
     ${cell(t("msrp.against"), known(m) || estimateOf(m) ? premiumDetails(m) : html`<span class="muted">${t("product.msrp.none")}</span>`)}
     ${cell(t("msrp.col.price"), showPrice(o.price!), true)}
     ${cell(t("msrp.col.premium"), premiumBadge(m))}

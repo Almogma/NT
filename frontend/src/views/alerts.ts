@@ -13,7 +13,7 @@ import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, list, pick, t, term, tn } from "../i18n";
 import { icon, type Icon } from "../icons";
-import { countryName, kindName, languageName } from "../labels";
+import { countryName, kindName, languageName, productLabel } from "../labels";
 import { live } from "../live";
 import { CURRENCIES, formatPrice } from "../money";
 import { displayCurrency } from "../offers";
@@ -39,7 +39,7 @@ function describe(r: Rule): Html {
   const parts = [
     r.kinds.length ? list(r.kinds.map((k) => term("item", k))) : t("alerts.rule.kinds.all"),
     t(`alerts.rule.priority.${r.priority}`),
-    ...r.products.map((id) => products.find((p) => p.id === id)).filter((p) => p !== undefined).map((p) => `${p.code ?? p.name}, ${languageName(p.language)}`),
+    ...r.products.map((id) => products.find((p) => p.id === id)).filter((p) => p !== undefined).map((p) => productLabel(p)),
     ...r.suppliers.map((id) => suppliers.find((s) => s.id === id)?.name ?? id),
     ...r.countries.map(countryName), ...r.languages.map(languageName), ...r.units.map(kindName),
     ...(r.max_price ? [`${t("alerts.rule.maxprice")} ${formatPrice(r.max_price)}`] : []),
@@ -129,7 +129,7 @@ function editRule(rule: Rule, index: number | null): void {
     <p class="muted">${t("alerts.rule.none")}</p>
     ${group(t("alerts.rule.kinds"), "kinds", ITEM_KINDS.map((k): [string, string] => [k, term("item", k)]), rule.kinds, true)}
     ${group(t("alerts.rule.tiers"), "tiers", HOT_TIERS.map((x): [string, string] => [x, t(`opp.tier.${x}`)]), rule.tiers ?? [])}
-    ${group(t("watch.products"), "products", products.map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`]), rule.products)}
+    ${group(t("watch.products"), "products", products.map((p): [string, string] => [p.id, productLabel(p)]), rule.products)}
     ${group(t("alerts.rule.units"), "units", [...new Set(offers.map((o) => o.unit))].map((u): [string, string] => [u, kindName(u)]), rule.units)}
     ${group(t("filter.language"), "languages", EDITIONS.map((l): [string, string] => [l, languageName(l)]), rule.languages)}
     ${group(t("watch.countries"), "countries", countries.map((c): [string, string] => [c, countryName(c)]), rule.countries)}

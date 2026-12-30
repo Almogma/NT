@@ -1,6 +1,6 @@
 /** How sure it is that a store will get the goods: a line for a card and the whole account for a page. */
 import { ALLOCATION_QUESTIONS, allocationOf, allocationTerms, type Allocation, type AllocationReason } from "../allocation";
-import { offerTitle } from "../cards";
+import { offerName } from "../cards";
 import { offers, productById, type Offer, type Supplier } from "../data";
 import { html, Html } from "../html";
 import { formatNumber, own, t, term, type Key } from "../i18n";
@@ -50,6 +50,6 @@ export function supplierAllocation(s: Supplier): Html | null {
   })) as Offer[][];
   const body = !groups.length ? account(allocationFor({ supplier: s.id, product: "", state: "unknown" }), false)
     : groups.length === 1 ? account(allocationFor(groups[0]![0]!), listed.some((o) => o.quantity !== null))
-    : html`${groups.map((group, i) => html`<details ${i === 0 && "open"}><summary>${allocationTag(allocationFor(group[0]!))} ${group.map((o) => offerTitle(productById.get(o.product)!, o.unit)).join(", ")}</summary>${account(allocationFor(group[0]!), group.some((o) => o.quantity !== null))}</details>`)}`;
+    : html`${groups.map((group, i) => html`<details ${i === 0 && "open"}><summary>${allocationTag(allocationFor(group[0]!))} ${group.map((o) => offerName(productById.get(o.product)!, o.unit, o)).join(", ")}</summary>${account(allocationFor(group[0]!), group.some((o) => o.quantity !== null))}</details>`)}`;
   return section(t("allocation.confidence"), html`${body}<p><button type="button" class="small" data-inquire="${s.id}">${icon("mail")}${t("allocation.ask")}</button></p>`, null, "sure-block");
 }

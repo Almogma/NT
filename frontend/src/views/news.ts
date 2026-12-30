@@ -1,5 +1,5 @@
 /** One change, whoever noticed it, and the "what changed" block of the Command Center. */
-import { changeRow, offerTitle } from "../cards";
+import { changeRow, offerName } from "../cards";
 import { previousVisit } from "../activity";
 import { events, offers, productById, supplierById } from "../data";
 import { ago, formatDate, formatStamp } from "../dates";
@@ -10,7 +10,7 @@ import { icon } from "../icons";
 import { formatMoney } from "../money";
 import { allNews, newsSince, periodName, PERIODS, TOPIC_ICON, TOPICS, type News, type Period } from "../news";
 import { offerKey } from "../offers";
-import { seal } from "../labels";
+import { languageName, seal } from "../labels";
 import { link, outside, section } from "../view";
 import { changeText, sides } from "./changes";
 import { evidenceBox } from "./evidence";
@@ -49,14 +49,14 @@ export function factsOf(n: News): Facts | null {
   if (unit) {
     const product = productById.get(productId!);
     const supplier = supplierById.get(supplierId!);
-    return product && supplier ? { ...whole, title: t("change.offer", { item: offerTitle(product, unit), shop: supplier.name }), hash: `#/suppliers?id=${supplier.id}`, url: offers.find((o) => offerKey(o) === c.id)?.url ?? null } : null;
+    return product && supplier ? { ...whole, title: t("change.offer", { item: offerName(product, unit), shop: supplier.name }), hash: `#/suppliers?id=${supplier.id}`, url: offers.find((o) => offerKey(o) === c.id)?.url ?? null } : null;
   }
   const supplier = supplierById.get(c.id);
   if (supplier) return { ...whole, title: supplier.name, hash: `#/suppliers?id=${supplier.id}`, url: supplier.website };
   const event = events.find((e) => e.id === c.id);
   if (event) return { ...whole, title: tr(event.title), hash: `#/calendar?month=${event.start.slice(0, 7)}`, url: event.source.url };
   const product = productById.get(c.id);
-  return product ? { ...whole, title: `${product.code ?? ""} ${product.name}`.trim(), hash: `#/products?id=${product.id}`, url: product.sources[0]?.url ?? null } : null;
+  return product ? { ...whole, title: `${product.code ?? ""} ${product.name}, ${languageName(product.language)}`.trim(), hash: `#/products?id=${product.id}`, url: product.sources[0]?.url ?? null } : null;
 }
 
 const percentBadge = (f: Facts): Html | false => f.percent !== null && Math.round(f.percent * 10) !== 0 && html`<span class="move move-${f.percent < 0 ? "down" : "up"}">${icon(f.percent < 0 ? "down" : "up")}${formatNumber(Math.abs(Math.round(f.percent * 10) / 10))}%</span>`;

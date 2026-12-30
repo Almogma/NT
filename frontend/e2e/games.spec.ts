@@ -120,6 +120,20 @@ test("stores that stand in Israel are one press away, apart from those that ship
   await expect(page.locator("#main .supplier")).toHaveCount(promised);
 });
 
+test("every blister says its language, in the orders and beside the store", async ({ page }) => {
+  await page.goto("one-piece/#/hunter?q=blister&state=all");
+  const orders = page.locator("#main .order");
+  await expect(orders.first()).toBeVisible();
+  expect(await orders.count()).toBeGreaterThan(20);
+  await expect(orders.filter({ hasNot: page.locator("summary .lang") })).toHaveCount(0);
+  await expect(orders.locator("summary .lang-unstated").first()).toHaveText("language not stated by the store");
+  await page.goto("one-piece/#/suppliers?q=blister");
+  const stores = page.locator("#main .supplier");
+  await expect(stores.first()).toBeVisible();
+  expect(await stores.count()).toBeGreaterThan(5);
+  await expect(stores.filter({ hasNot: page.locator("summary .lang") })).toHaveCount(0);
+});
+
 for (const path of ["", "one-piece/"]) {
   test(`the reliable list shows every store with its reviews and their source in ${path || "naruto"}`, async ({ page }) => {
     await page.goto(`${path}#/suppliers?to=all`);
