@@ -2,7 +2,8 @@
  * Files the mail about cards into folders (Gmail labels) and takes it out of the inbox. See MAIL.md.
  *
  * It runs in the owner's own Google account, apart from ../Code.gs. Its permission is wide, reading and
- * sending included, because Google has no narrower one that can move mail. The code asks only for headers, and has no line that sends, deletes or marks anything as read or spam.
+ * sending included, because Google has no narrower one that can move mail. The code asks only for headers
+ * and Gmail's short preview, and has no line that sends, deletes or marks anything as read or spam.
  * Mail that is not about cards is left as it is, and so is every label that is not in FOLDERS.
  * The scores come from what the app publishes. Addresses of shops that write from a mailbox of their own
  * (Gmail and such) are kept in the script's properties, never in this file.
@@ -13,7 +14,7 @@ const TOP = 'קלפים';
 const ORDERS = 'הזמנות ותשלומים';
 const STOCK = 'חזר למלאי';
 const DEALS = 'מבצעים וניוזלטרים';
-const ACCOUNTS = 'חשבונות והרשמות';
+const ACCOUNTS = 'הרשמות ואישורים אוטומטיים';
 const TRUST = { yes: 'חנויות אמינות', no: 'חנויות לא אמינות', unknown: 'חנויות שעוד לא נבדקו' };
 const ANSWER = { yes: 'ענו', no: 'לא ענו' };
 const LETTERS = Object.values(TRUST).flatMap((t) => Object.values(ANSWER).map((a) => t + '/' + a));
@@ -25,6 +26,8 @@ const ORDER = /\border\s*(#|no\b|number)?\s*#?\d|order (confirm|shipped|update|c
 const ACCOUNT = /is your code|your (\S+ )?code\b|(verification|login|access|security|sign.?in) code|verif|passwor|has[łl]|sign.?in|log.?in\b|welcome to|bienvenid|witaj|account|registration|confirm your (\S+ ){0,3}subscription|portfolio export/i;
 const NOTICE = /back in stock|re-?stock|in stock|now (available|live)|notif|on the (\w+ )?list|aanmelding|produktinformation|naskladn|disponible|de retour|verfügbar|auf lager|skladem|入荷|pre-?orders? (is |are )?(now )?open/i;
 const AUTOMATIC = /auto(matic|matisch|-)?[ -]?(reply|response|antwoord|antwort)|réponse automatique|(request|ticket|email|message) received|received your (e-?mail|message|request)|accusé de réception|demande reçue/i;
+// The start of a receipt that a help desk sends by itself. Its headers don't tell: the same desk marks people's answers as automatic too.
+const RECEIPT = /(we('|’)?ve|we have|has been|was) (successfully )?received|out of (the )?office|(aim|try|do our best) to (get back|respond|reply)|automat(ic|ed) (reply|response|message)|avons bien reçu/i;
 const ANSWERS = /^\s*(re|aw|sv|vs|r|antw)\s*:/i;
 
 /** Where a conversation belongs, or null to leave it alone. `thread`: { labels: [names], mails: [{ from, to, reply, subject, auto, mine, at }] }. */
@@ -46,8 +49,8 @@ function folderOf(thread, shops, known, now) {
     if (!mails[0].mine && ORDER.test(subject)) return ORDERS;
     return letters_(shop, theirs.some((m) => !m.auto));
   }
+  if (mails[0].auto) return ACCOUNTS;
   if (ANSWERS.test(subject)) return letters_(shop, true);
-  if (AUTOMATIC.test(subject) || mails[0].auto) return letters_(shop, false);
   if (ORDER.test(subject)) return ORDERS;
   // A code is needed at once, so these stay in the inbox for a day.
   if (ACCOUNT.test(subject)) return now - mails[mails.length - 1].at > DAY ? ACCOUNTS : null;
@@ -154,7 +157,7 @@ function sort_(query, changedOnly, dry) {
           console.log(folder + ' | ' + thread.mails[0].subject);
           continue;
         }
-        Gmail.Users.Threads.modify({ addLabelIds: [labels.ids[want]], removeLabelIds: ['INBOX'].concat(extra.map((l) => labels.ids[l])) }, 'me', id);
+        patient_(() => Gmail.Users.Threads.modify({ addLabelIds: [labels.ids[want]], removeLabelIds: ['INBOX'].concat(extra.map((l) => labels.ids[l])) }, 'me', id));
       }
       page = list.nextPageToken;
     } while (page);
@@ -166,11 +169,21 @@ function sort_(query, changedOnly, dry) {
   }
 }
 
+/** Gmail limits how much is asked in a minute. */
+function patient_(ask) {
+  for (let again = 0; ; again++) {
+    try {
+      return ask();
+    } catch (error) {
+      if (again > 3 || !/quota|rate/i.test(String(error))) throw error;
+      Utilities.sleep(20000);
+    }
+  }
+}
+
 function read_(id, me, names) {
-  const thread = Gmail.Users.Threads.get('me', id, {
-    format: 'metadata',
-    metadataHeaders: ['From', 'To', 'Reply-To', 'Subject', 'Auto-Submitted', 'X-Autoreply', 'X-Auto-Response-Suppress'],
-  });
+  const metadataHeaders = ['From', 'To', 'Reply-To', 'Subject', 'Auto-Submitted', 'X-Autoreply'];
+  const thread = patient_(() => Gmail.Users.Threads.get('me', id, { format: 'metadata', metadataHeaders }));
   const raw = (thread.messages || []).filter((m) => (m.labelIds || []).indexOf('DRAFT') < 0);
   const ids = new Set(raw.flatMap((m) => m.labelIds || []));
   return {
@@ -187,7 +200,7 @@ function read_(id, me, names) {
         reply: h('reply-to'),
         subject,
         mine: address_(from) === me,
-        auto: /^auto-/i.test(h('auto-submitted')) || !!h('x-autoreply') || AUTOMATIC.test(subject) || /^(mailer-daemon|postmaster)@|^auto-?reply@/.test(address_(from)),
+        auto: /^auto-replied/i.test(h('auto-submitted')) || !!h('x-autoreply') || AUTOMATIC.test(subject) || RECEIPT.test((m.snippet || '').replace(/&#39;/g, "'")) || /^(mailer-daemon|postmaster)@|^auto-?reply@/.test(address_(from)),
         at: Number(m.internalDate),
       };
     }),
