@@ -91,6 +91,17 @@ jobs:
             NT_GAME=$game timeout 240 uv run --no-sync python -m ntintel.cloud "$RUNNER_TEMP/live/$folder" < /dev/null || { echo "::warning::$game was not read"; failed=1; }
           done < <(uv run --no-sync python -m ntintel.games)
           exit $failed
+      # The bot cannot say that it stopped. This does, to Discord and past the bot to Telegram.
+      - name: Look after the bot
+        if: ${{ !cancelled() && steps.load.outcome == 'success' }}
+        continue-on-error: true
+        timeout-minutes: 3
+        working-directory: backend
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: uv run --no-sync python -m ntintel.guard "$RUNNER_TEMP/live"
       - name: Publish this pass
         env:
           GITHUB_TOKEN: ${{ github.token }}
