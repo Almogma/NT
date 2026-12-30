@@ -48468,5 +48468,338 @@
     "terms": [],
     "discovered_at": "2026-12-30T07:36:00Z",
     "verified_at": "2026-12-30T07:36:00Z"
+  },
+  {
+    "id": "gamelife-it",
+    "name": "GameLife",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.gamelife.it/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.gamelife.it/ccop0107-carte-one-piece-op-17-blister-eng",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "retailer_page",
+        "text": "Sells an English blister of One Piece OP-17 at EUR 19.99. The English blisters of OP-16 and PRB-02 are sold out.",
+        "text_he": "מוכרת בליסטר באנגלית של One Piece OP-17 ב-19.99 אירו. הבליסטרים באנגלית של OP-16 ו-PRB-02 אזלו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/GameLife+Milano",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "third_party_report",
+        "text": "A chain of game shops. Its shop at Via Torino in Milan is rated 4.7 from 512 reviews on Google; three others in and near Milan are rated 3.6 to 3.9.",
+        "text_he": "רשת חנויות משחקים. הסניף בוויה טורינו במילאנו מדורג 4.7 מ-512 ביקורות בגוגל, ושלושה סניפים אחרים במילאנו ובסביבתה מדורגים 3.6 עד 3.9.",
+        "quote": null
+      },
+      {
+        "url": "https://www.gamelife.it/condizioni-utilizzo",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company Gamelife Srl, VAT number 03217130966.",
+        "text_he": "מציינת את החברה Gamelife Srl, מספר עוסק 03217130966.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Milan",
+    "premises": [
+      {
+        "url": "https://www.google.com/maps/search/GameLife+Milano",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Milan.",
+        "text_he": "יש לה חנות במילאנו.",
+        "quote": null,
+        "use": "store",
+        "country": "IT",
+        "city": "Milan"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.gamelife.it/spedizione",
+          "checked_at": "2026-12-30T09:12:00Z",
+          "kind": "retailer_page",
+          "text": "The delivery page names delivery only within Italy, so not to Israel.",
+          "text_he": "עמוד המשלוחים מציין משלוח רק בתוך איטליה, כלומר לא לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-30T09:12:00Z",
+    "verified_at": "2026-12-30T09:12:00Z"
+  },
+  {
+    "id": "kortingopspeelgoed-nl",
+    "name": "Kortingopspeelgoed.nl",
+    "country": "NL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.kortingopspeelgoed.nl/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@kortingopspeelgoed.nl",
+        "source": {
+          "url": "https://www.kortingopspeelgoed.nl/algemene-voorwaarden",
+          "checked_at": "2026-12-30T09:12:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.kortingopspeelgoed.nl/product/23945916/one-piece-the-world-s-strongest-warriors-op17-sleeved-booster-pack",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "retailer_page",
+        "text": "Sells single sleeved boosters of One Piece OP-17 at EUR 16.95, in stock. The source does not name the language.",
+        "text_he": "מוכרת בוסטרים מוסלבים בודדים של One Piece OP-17 ב-16.95 אירו, במלאי. המקור לא מציין את השפה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/Kortingopspeelgoed.nl+Kerk-Avezaath",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.7 from 13 reviews on Google.",
+        "text_he": "דירוג 4.7 מ-13 ביקורות בגוגל.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Kerk-Avezaath",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+          "checked_at": "2026-12-30T09:12:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers only to the Netherlands and Belgium, so not to Israel.",
+          "text_he": "שולחת רק להולנד ולבלגיה, כלומר לא לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-30T09:12:00Z",
+    "verified_at": "2026-12-30T09:12:00Z"
+  },
+  {
+    "id": "speelgoed-westland",
+    "name": "Speelgoed Westland",
+    "country": "NL",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://speelgoedwestland.nl/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@speelgoedwestland.nl",
+        "source": {
+          "url": "https://speelgoedwestland.nl/policies/terms-of-service",
+          "checked_at": "2026-12-30T09:12:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://speelgoedwestland.nl/products/one-piece-card-game-op18-the-dominance-of-god-sleeved-booster",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "retailer_page",
+        "text": "Lists single sleeved boosters of One Piece OP-18 at EUR 6.99 and OP-17 at EUR 11.99, both sold out. The source does not name the language.",
+        "text_he": "מציגה בוסטרים מוסלבים בודדים של One Piece: OP-18 ב-6.99 אירו ו-OP-17 ב-11.99 אירו, ושניהם אזלו. המקור לא מציין את השפה.",
+        "quote": null
+      },
+      {
+        "url": "https://speelgoedwestland.nl/policies/terms-of-service",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "retailer_page",
+        "text": "Names the company BMJ Speelgoed, registration number 94466351.",
+        "text_he": "מציינת את החברה BMJ Speelgoed, מספר רישום 94466351.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "'s-Gravenzande",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://speelgoedwestland.nl/policies/shipping-policy",
+          "checked_at": "2026-12-30T09:12:00Z",
+          "kind": "retailer_page",
+          "text": "The delivery page names 16 European countries and does not include Israel.",
+          "text_he": "עמוד המשלוחים מציין 16 מדינות באירופה, וישראל לא ביניהן.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2026-12-30T09:12:00Z",
+    "verified_at": "2026-12-30T09:12:00Z"
+  },
+  {
+    "id": "importpokecoree-fr",
+    "name": "Importpokecorée",
+    "country": "FR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://importpokecoree.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "contact@importpokecoree.com",
+        "source": {
+          "url": "https://importpokecoree.com/mentions-legales/",
+          "checked_at": "2026-12-30T09:12:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://importpokecoree.com/collection/autre-tcg/scelle-one-piece/",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "retailer_page",
+        "text": "Lists French One Piece blisters: cases of 24 of OP-14 at EUR 159.90, OP-15 at EUR 164.90 and OP-16 at EUR 167.90. All are sold out.",
+        "text_he": "מציגה בליסטרים בצרפתית של One Piece: קייסים של 24 מ-OP-14 ב-159.90 אירו, OP-15 ב-164.90 אירו ו-OP-16 ב-167.90 אירו. כולם אזלו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.trustindex.io/reviews/importpokecoree.com",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "third_party_report",
+        "text": "Trustindex shows 5.0 from 708 reviews, of which 659 are from eBay and 49 from Google.",
+        "text_he": "Trustindex מציג 5.0 מ-708 ביקורות, מהן 659 מ-eBay ו-49 מגוגל.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Amnéville",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://importpokecoree.com/faq/",
+          "checked_at": "2026-12-30T09:12:00Z",
+          "kind": "retailer_page",
+          "text": "Gives delivery times of 7 to 14 days for international orders, without naming the countries.",
+          "text_he": "מציינת זמני משלוח של 7 עד 14 ימים להזמנות בינלאומיות, בלי לפרט את המדינות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://importpokecoree.com/conditions-generales-de-vente/",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "retailer_page",
+        "text": "A confirmed pre-order that the buyer cancels is refunded at 70%.",
+        "text_he": "הזמנה מוקדמת מאושרת שהקונה מבטל מוחזרת ב-70%.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://importpokecoree.com/conditions-generales-de-vente/",
+        "checked_at": "2026-12-30T09:12:00Z",
+        "kind": "retailer_page",
+        "text": "A 5% restocking fee is taken from refunds on returned goods.",
+        "text_he": "מההחזר על סחורה שמוחזרת יורדת עמלה של 5%.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-30T09:12:00Z",
+    "verified_at": "2026-12-30T09:12:00Z"
   }
 ]
