@@ -746,5 +746,17 @@
   {
     "host": "tabletcg.com",
     "reason": "Its terms bar robots and AI tools."
+  },
+  {
+    "host": "prixtcg.fr",
+    "reason": "Its legal notice bars automated extraction."
+  },
+  {
+    "host": "king-jouet.com",
+    "reason": "Its terms bar reusing or linking to its content without written consent."
+  },
+  {
+    "host": "joueclub.fr",
+    "reason": "Its terms bar any use of its content."
   }
 ]

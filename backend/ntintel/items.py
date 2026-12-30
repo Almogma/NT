@@ -105,6 +105,13 @@ UNITS = {
     "double_case": Text(en="double pack case", he="קייס חבילות כפולות"),
 }
 
+EDITIONS = {
+    "en": Text(en="English", he="אנגלית"),
+    "ja": Text(en="Japanese", he="יפנית"),
+    "fr": Text(en="French", he="צרפתית"),
+}
+UNSTATED = Text(en="language not stated by the store", he="השפה לא כתובה בחנות")
+
 CHANGES = {
     "preorder_open": Text(en="orders are open", he="ההזמנות נפתחו"),
     "restock": Text(en="available again", he="חזר למלאי"),
@@ -112,6 +119,17 @@ CHANGES = {
     "price_down": Text(en="price down", he="המחיר ירד"),
     "price_up": Text(en="price up", he="המחיר עלה"),
 }
+
+
+def in_language(title: Text, language: str, stated: bool = True) -> Text:
+    """A title that names a product, with the language of its cards."""
+    name = EDITIONS.get(language, Text(en=language, he=language))
+    en, he = (
+        (name.en, name.he)
+        if stated
+        else (f"{name.en} ({UNSTATED.en})", f"{name.he} ({UNSTATED.he})")
+    )
+    return Text(en=f"{title.en} · {en}", he=f"{title.he} · {he}")
 
 
 def money(minor: int | None, currency: str | None) -> str | None:

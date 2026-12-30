@@ -1,6 +1,6 @@
 /** The bot's own pages: menu, lists, a shop, prices, settings, status and the daily briefing. Pure, like the messages. */
 import { CATEGORIES, CATEGORY_IDS, MODES, about, isCategory, type Category, type Mode } from "./categories";
-import { SITE, assemble, bold, chunk, hash, joined, line, links, picture, premium, renderCard, renderPage, reopened, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
+import { SITE, assemble, bold, chunk, hash, headline, joined, line, links, picture, premium, renderCard, renderPage, reopened, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
 import { MISSING, VERDICTS, WARNINGS, measured, readPost } from "./post";
 import { CURRENCIES, DESTINATIONS, DETAILS, FREQUENCIES, dayIn, encode, modeOf, type Marks, type Settings } from "./settings";
 import { ships } from "./shipping";
@@ -351,7 +351,7 @@ export function prices(w: World, product: string | null): Message {
     const s = c.supplier;
     return [
       `${i + 1}. ${bold(v.both({ minor: c.price.minor!, currency: c.price.currency! }, c.price.ils))}${premium(v, c) ? ` · ${premium(v, c)}` : ""}`,
-      joined([s && shopName(v, s.name), s && (s.credibility === null ? v.t("credibility.none") : v.t("credibility", { n: s.credibility }))]),
+      joined([s && shopName(v, s.name), s && (s.credibility === null ? v.t("credibility.none") : v.t("credibility", { n: s.credibility })), c.product.language_stated === false && v.site("lang.unstated")]),
       shippingLine(v, { ...c.shipping, cost_ils: null }),
     ];
   });
@@ -464,12 +464,12 @@ export function roundup(w: World, since: number): Message {
     ...plain(
       assemble(v, [
         [`🧭 ${bold(say(w.settings, "round.title"))} · ${v.moment(new Date(w.now).toISOString())}`],
-        news.length ? [bold(say(w.settings, "round.news")), ...shown.map((e) => `${v.category(e.category).icon} ${escape(v.pick(e.title))}`), news.length > shown.length ? say(w.settings, "round.more", { n: news.length - shown.length }) : ""].filter(Boolean) : [say(w.settings, "round.quiet", { when: v.moment(last) })],
+        news.length ? [bold(say(w.settings, "round.news")), ...shown.map((e) => `${v.category(e.category).icon} ${headline(v, e)}`), news.length > shown.length ? say(w.settings, "round.more", { n: news.length - shown.length }) : ""].filter(Boolean) : [say(w.settings, "round.quiet", { when: v.moment(last) })],
         ...(now.length ? [] : [[say(w.settings, "round.none")]]),
         ...(now.length ? [[bold(say(w.settings, "round.now"))], ...now.map(row)] : []),
         ...(blisters.length ? [[bold(say(w.settings, "onepiece"))], ...blisters.map(row)] : []),
         [`👀 ${say(w.settings, "round.watched", { open: count((s) => OPEN.has(s)), soon: count((s) => !OPEN.has(s) && s !== "sold_out"), out: count((s) => s === "sold_out") })}`],
-        next.map((c) => `⏰ ${v.day(c.purchase.deadline!)}: ${say(w.settings, "digest.closes", { name: joined([escape(c.product.code ?? c.product.name), v.unit(c.product.unit)]), shop: shopName(v, c.supplier?.name ?? "") })}`),
+        next.map((c) => `⏰ ${v.day(c.purchase.deadline!)}: ${say(w.settings, "digest.closes", { name: joined([escape(c.product.code ?? c.product.name), v.unit(c.product.unit), v.language(c.product)]), shop: shopName(v, c.supplier?.name ?? "") })}`),
       ]),
       [all.map((c, i) => ({ text: `${i + 1}`, callback_data: `c:${hash(c.id)}` })), [{ text: v.t("button.app"), web_app: { url: links.app(w.settings, "boxes") }, style: "primary" }], menuRow(w)],
     ),
@@ -491,7 +491,7 @@ export function briefing(w: World, example = false): Message {
   const until = dayIn(w.now + AHEAD);
   const dates = [
     ...w.data.releases.filter((r) => r.date >= today && r.date <= until).map((r) => ({ date: r.date, text: releaseTitle(w, r) })),
-    ...w.data.cards.filter((c) => orderable(c) && isNaruto(c) && reliable(c.supplier) && c.purchase.deadline && c.purchase.deadline >= today && c.purchase.deadline <= until).map((c) => ({ date: c.purchase.deadline!, text: say(w.settings, "digest.closes", { name: joined([escape(c.product.code ?? c.product.name), v.unit(c.product.unit)]), shop: shopName(v, c.supplier?.name ?? "") }) })),
+    ...w.data.cards.filter((c) => orderable(c) && isNaruto(c) && reliable(c.supplier) && c.purchase.deadline && c.purchase.deadline >= today && c.purchase.deadline <= until).map((c) => ({ date: c.purchase.deadline!, text: say(w.settings, "digest.closes", { name: joined([escape(c.product.code ?? c.product.name), v.unit(c.product.unit), v.language(c.product)]), shop: shopName(v, c.supplier?.name ?? "") }) })),
   ].toSorted((a, b) => a.date.localeCompare(b.date)).slice(0, 6);
   const failed = w.health?.counts?.sources_failing;
   return plain(
@@ -499,7 +499,7 @@ export function briefing(w: World, example = false): Message {
       [example && `🧪 <i>${v.t("example")}</i>`, `📰 ${bold(say(w.settings, "digest.title"))} · ${v.day(new Date(w.now).toISOString())}`].filter((r): r is string => Boolean(r)),
       summary.length ? summary : [say(w.settings, "digest.quiet")],
       worth.length ? [bold(say(w.settings, "digest.best")), ...worth.map((e, i) => `${i + 1}. ${line(v, e.card!)}`)] : [],
-      plainNews.map((e) => `${v.category(e.category).icon} ${escape(v.pick(e.title))}`),
+      plainNews.map((e) => `${v.category(e.category).icon} ${headline(v, e)}`),
       dates.length ? [bold(say(w.settings, "digest.dates")), ...dates.map((d) => `📅 ${v.day(d.date)}: ${d.text}`)] : [],
       failed ? [`⚠️ ${say(w.settings, "digest.failed", { n: failed })}`] : [],
     ]),

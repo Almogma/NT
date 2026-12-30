@@ -26,7 +26,7 @@ from ntintel.dataset import Language
 from ntintel.games import GAME
 from ntintel.items import Item, Kind, Text, premium_text
 from ntintel.msrp import within_premium
-from ntintel.outbox import Event
+from ntintel.outbox import Event, full_title
 
 CHANNELS = ("telegram", "discord", "email", "web_push")
 SITE = f"https://almogma.github.io/NT/{GAME.path}"
@@ -261,14 +261,14 @@ def of_events(events: list[Event], language: str) -> Message:
     embeds = tuple(discord.event(e, language, large) for e in events)
     lines = []
     for event in events:
-        lines += [f"• {getattr(event.title, language)}", event.url]
+        lines += [f"• {getattr(full_title(event), language)}", event.url]
         lines += [f"  {getattr(a.title, language)}" for a in event.also]
     [first, *others] = events
     if others or first.also:
         title = WORDS[language]["many"].format(n=len(events) + sum(len(e.also) for e in events))
         return Message(title, "\n".join(lines), SITE, embeds)
     body = getattr(first.details, language) if first.details else ""
-    return Message(getattr(first.title, language), body, first.url, embeds)
+    return Message(getattr(full_title(first), language), body, first.url, embeds)
 
 
 def _more(item: Item, language: str, quotes: Mapping[str, str]) -> list[str]:
