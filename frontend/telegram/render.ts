@@ -77,7 +77,7 @@ const COLOUR: Record<string, Button["style"]> = { super_hot: "success", hot_deal
 
 export const shopName = (v: Voice, name: string): string => v.keep(escape(name));
 export function productLines(v: Voice, { product }: Card): string[] {
-  return [bold(v.keep(escape((v.he && product.name_he) || product.name))), joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.edition(product.language)])];
+  return [bold(v.keep(escape((v.he && product.name_he) || product.name))), joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.language(product)])];
 }
 
 export function premium(v: Voice, { price }: Card): string | null {
@@ -273,7 +273,7 @@ function alertLines(v: Voice, event: Event, card: Card, settings: Settings, ende
   return [
     joined([shop && `${v.flag(shop.country) || "🏪"} ${bold(shopName(v, shop.name))}`, `${open ? "🟢" : closed ? "🔴" : "🟡"} ${bold(status)}`]),
     url ? `<a href="${escape(url)}">${title}</a>` : title,
-    joined([`💰 ${cost}`, [product.code && `<code>${escape(product.code)}</code>`, v.edition(product.language)].filter(Boolean).join(" ")]),
+    joined([`💰 ${cost}`, [product.code && `<code>${escape(product.code)}</code>`, v.language(product)].filter(Boolean).join(" ")]),
     settings.detail !== "short" && told ? `${event.category === "price_rise" ? "📈" : "📉"} ${told}` : null,
     settings.detail !== "short" && price.premium !== null && price.premium <= 0 && premium(v, card) ? `🎯 ${premium(v, card)}` : null,
     event.tags?.includes("radar") && open ? `📡 ${v.moment(card.verification.verified_at)}` : null,
@@ -347,7 +347,7 @@ export function renderPage(card: Card, settings: Settings, context: Context, hea
     text: assemble(v, [
       [head],
       warning(v, card),
-      [`${bold(joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.edition(product.language)]) || v.keep(escape(product.name)))}`],
+      [`${bold(joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.language(product)]) || v.keep(escape(product.name)))}`],
       [amount ? `💰 ${v.price(amount, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && premium(v, card) && `🎯 ${premium(v, card)}`],
       shop ? [`🏪 ${bold(shopName(v, shop.name))}${shop.country ? ` · ${v.country(shop.country) ?? ""}` : ""}`, score === null ? null : `🛡 ${meter(score)} ${v.keep(`${score}/100`)}`] : [],
       [shippingLine(v, card.shipping), `📦 ${v.state(purchase.state)}`, purchase.deadline ? `⏰ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null],
@@ -364,7 +364,7 @@ export function renderBundle(events: Event[], settings: Settings, context: Conte
   const shown = events.toSorted((a, b) => a.priority - b.priority).slice(0, 10);
   const rows = shown.map((e, i) => {
     const { icon } = v.category(e.category);
-    if (!e.card) return `${i + 1}. ${icon} ${escape(v.pick(e.title))}`;
+    if (!e.card) return `${i + 1}. ${icon} ${headline(v, e)}`;
     return `${i + 1}. ${icon} ${line(v, e.card)}`;
   });
   const open = shown.flatMap((e, i): Button[] => {
@@ -378,10 +378,13 @@ export function renderBundle(events: Event[], settings: Settings, context: Conte
 /** An offer in two short lines, for lists. */
 export function line(v: Voice, card: Card): string {
   const { price, product, supplier } = card;
-  const name = joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.edition(product.language)]) || v.keep(escape(product.name));
+  const name = joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.language(product)]) || v.keep(escape(product.name));
   const amount = price.minor !== null && price.currency ? bold(v.both({ minor: price.minor, currency: price.currency }, price.ils)) : v.t("price.none");
   const where = supplier ? `${shopName(v, supplier.name)}${supplier.credibility === null ? "" : ` (${supplier.credibility}/100)`}` : null;
   return `${bold(name)}\n${v.he ? "\u200F" : ""}${joined([amount, premium(v, card)])}\n${v.he ? "\u200F" : ""}${joined([where, v.state(card.purchase.state)])}`;
 }
+
+/** The title of news in one line, where no card says the language. */
+export const headline = (v: Voice, { title, card }: Event): string => joined([escape(v.pick(title)), card && v.language(card.product)]);
 
 export const chunk = <T>(items: T[], size: number): T[][] => Array.from({ length: Math.ceil(items.length / size) }, (_, i) => items.slice(i * size, (i + 1) * size));

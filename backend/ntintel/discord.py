@@ -12,8 +12,8 @@ from zoneinfo import ZoneInfo
 
 from ntintel.connectors import OPEN, is_reopening
 from ntintel.games import HOME, ROOT
-from ntintel.items import UNITS, Item, money
-from ntintel.outbox import SITE, Event
+from ntintel.items import UNITS, UNSTATED, Item, money
+from ntintel.outbox import SITE, Event, full_title
 
 NAME, ICON = "TCG MA", f"{HOME}icon-512.png"
 PICTURES = ROOT / "frontend" / "public" / "bot"  # drawn for the bot, and published with the site
@@ -44,6 +44,7 @@ WORDS = {
     "en": {
         "ja": "Japanese",
         "fr": "French",
+        "unstated": UNSTATED.en,
         "en": "English",
         "none": "No price shown yet",
         "deposit": "deposit only",
@@ -100,6 +101,7 @@ WORDS = {
     "he": {
         "ja": "יפנית",
         "fr": "צרפתית",
+        "unstated": UNSTATED.he,
         "en": "אנגלית",
         "none": "עוד לא מוצג מחיר",
         "deposit": "מקדמה בלבד",
@@ -327,7 +329,7 @@ def _price(card: Card, words: Mapping[str, str], was: str | None) -> list[str]:
         f"**{ils or own}**" if now else words["none"],
         own if ils else None,
         words["deposit"] if price["kind"] == "deposit" else None,
-        " ".join(filter(None, (code, words[product["language"]]))),
+        " ".join(filter(None, (code, _edition(product, words)))),
     ]
     lines = [f"💰 {' · '.join(filter(None, parts))}"]
     if now is None:
@@ -383,6 +385,11 @@ def _escaped(text: str, whole: bool = False) -> str:
     return quote(text, safe=":/?#&=%+,;@!~." if whole else "")
 
 
+def _edition(product: Card, words: Mapping[str, str]) -> str:
+    name = words[product["language"]]
+    return name if product.get("language_stated", True) else f"{name} ({words['unstated']})"
+
+
 def _quality(price: Card) -> int:
     premium = price["premium"]
     if price["minor"] is None or premium is None:
@@ -421,6 +428,7 @@ def _line(card: Card, language: str, ships: bool = False) -> str:
     cost = _ltr(f"₪{price['ils']:,}") if price["ils"] is not None else WORDS[language]["none"]
     shop = f"[{plain(card['supplier']['name'])}]({_escaped(card['url'], whole=True)})"
     kind = f"{getattr(unit, language) if unit else ''} {card['product']['code'] or ''}".strip()
+    kind = " ".join(filter(None, (kind, _edition(card["product"], WORDS[language]))))
     parts = [f"• {kind}", shop, f"**{cost}**", f"🛡 {card['supplier']['credibility']}"]
     if ships:
         to = card["shipping"]["israel"]
@@ -457,7 +465,7 @@ def roundup(told: Roundup, language: str) -> Embed:
     if told.news:
         parts.append([f"**{words['round_missed' if told.first else 'round_news']}**"])
         for news in told.news[:ALSO]:
-            title = plain(getattr(news.title, language))
+            title = plain(getattr(full_title(news), language))
             when = f"{news.at.astimezone(ISRAEL):%H:%M}"
             parts[-1].append(f"• {when} [{title}]({_escaped(news.url, whole=True)})")
         if (left := len(told.news) - ALSO) > 0:

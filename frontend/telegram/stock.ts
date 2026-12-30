@@ -105,7 +105,7 @@ async function summary(command: Command, game: string, voice: Voice, now: number
   }).sort((a, b) => (urgent ? 0 : inStock(b.c) - inStock(a.c)) || b.order - a.order);
   if (!rows.length) return voice.he ? "אין תוצאות שאומתו לאחרונה" : "No recently confirmed matches";
   const lines = rows.slice(0, 4).map(({ c, at }) => {
-    const name = [c.product.code ?? c.product.id, voice.unit(c.product.unit), voice.edition(c.product.language)].join(" ");
+    const name = [c.product.code ?? c.product.id, voice.unit(c.product.unit), voice.language(c.product)].join(" ");
     const price = c.price.minor && c.price.currency ? voice.money({ minor: c.price.minor, currency: c.price.currency }) : "";
     const amount = price && c.price.kind === "deposit" ? (voice.he ? "מקדמה " : "Deposit ") + price : price;
     const title = escape(voice.keep(name));

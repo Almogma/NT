@@ -5,7 +5,7 @@ import { common } from "../src/messages/common";
 import { identity } from "../src/messages/identity";
 import { CATEGORIES, isCategory } from "./categories";
 import type { Settings } from "./settings";
-import type { Amount } from "./types";
+import type { Amount, Card } from "./types";
 
 export const words = {
   "above.official": ["{n}% above the official price", "{n}% מעל המחיר הרשמי"],
@@ -213,6 +213,8 @@ export class Voice {
   }
   unit = (id: string | null): string | null => (id ? (this.site(`kind.${id}`) ?? id.replaceAll("_", " ")) : null);
   edition = (id: string): string => this.site(`lang.${id}`) ?? id;
+  /** The language of an offer, and that the shop does not name it. */
+  language = ({ language, language_stated }: Card["product"]): string => this.edition(language) + (language_stated === false ? ` (${this.site("lang.unstated")})` : "");
   state = (id: string): string => this.site(`state.${id}`) ?? id.replaceAll("_", " ");
   list = (items: string[]): string => new Intl.ListFormat(this.locale, { type: "conjunction" }).format(items);
 }

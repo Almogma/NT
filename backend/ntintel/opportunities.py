@@ -111,6 +111,7 @@ class Opportunity(Model):
     country: str | None
     product: str
     language: Language
+    language_stated: bool = True  # false when the shop's page does not name it
     unit: str | None
     state: str
     price_minor: int | None
@@ -378,6 +379,7 @@ class Ranking:
             country=supplier.country,
             product=offer.product,
             language=product.language,
+            language_stated=offer.language_stated,
             unit=offer.unit,
             state=state,
             price_minor=price,
