@@ -1967,5 +1967,16 @@
     "next_step": "Look again for One Piece and Naruto.",
     "next_step_he": "לבדוק שוב אם נוספו One Piece ונארוטו.",
     "found_at": "2026-12-30T09:12:00Z"
+  },
+  {
+    "id": "realm-hoppers",
+    "name": "Realm Hoppers",
+    "country": "CA",
+    "website": "https://www.realmhoppers.com/",
+    "reason": "An online shop in London, Ontario, whose menu says that Bandai's Naruto Card Game is coming soon. Google shows 4.5 from 32 reviews. Pre-orders are final sale.",
+    "reason_he": "חנות מקוונת בלונדון שבאונטריו, קנדה, שבתפריט שלה כתוב שמשחק הקלפים של נארוטו מבית Bandai יגיע בקרוב. בגוגל 4.5 מ-32 ביקורות. הזמנות מוקדמות סופיות.",
+    "next_step": "Find out which countries it ships to, and look for the first Naruto product.",
+    "next_step_he": "לברר לאילו מדינות היא שולחת, ולבדוק מתי יעלה מוצר הנארוטו הראשון.",
+    "found_at": "2026-12-30T09:26:00Z"
   }
 ]
