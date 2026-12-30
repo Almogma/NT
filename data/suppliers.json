@@ -51636,7 +51636,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://www.hamacards.com/nous-contacter",
+        "source": {
+          "url": "https://www.hamacards.com/nous-contacter",
+          "checked_at": "2026-12-30T15:14:54Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.hamacards.com/produit/blister-one-piece-op10-sang-royal-francais/",

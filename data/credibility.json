@@ -21695,5 +21695,93 @@
     "checked_at": "2026-12-30T09:29:14Z"
    }
   ]
+ },
+ {
+  "supplier": "hamacards-fr",
+  "checked_at": "2026-12-30T15:14:54Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://fr.trustpilot.com/review/hamacards.com",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 261,
+    "recent_count": 107,
+    "one_star_percent": 1,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe fast, tracked parcels. One waited longer because of a supply shortage.",
+      "text_he": "קונים מתארים משלוח מהיר עם מעקב. אחד חיכה יותר בגלל מחסור אצל הספק.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Many praise careful packing.",
+      "text_he": "רבים משבחים אריזה קפדנית.",
+      "latest": "2026-11"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer's parcel was lost by the carrier, and the buyer and the shop disagree on who is responsible.",
+      "text_he": "חבילה של קונה אחד אבדה אצל חברת המשלוחים, והקונה והחנות חלוקים על האחריות.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers call the shop serious and quick to answer.",
+      "text_he": "קונים כותבים שהחנות רצינית ועונה מהר.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-30T15:14:54Z",
+    "as_of": "2026-12-30T15:14:54Z",
+    "caution": {
+     "en": "None of the reviews we read is about a pre-order.",
+     "he": "אף אחת מהביקורות שקראנו לא עוסקת בהזמנה מוקדמת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FR/vat/31941506321",
+    "checked_at": "2026-12-30T15:14:54Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names HamaCards at the address in the shop's terms, in Rozérieulles, and the number is valid.",
+    "text_he": "מרשם המע\"מ האירופי מציין את HamaCards בכתובת שבתנאי החנות, ב-Rozérieulles, והמספר תקף.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.northdata.com/HamaCards%20SAS,%20Roz%C3%A9rieulles/Siren%20941506321",
+    "checked_at": "2026-12-30T15:14:54Z",
+    "kind": "third_party_report",
+    "text": "A copy of the French company register shows HamaCards SAS, with a first entry on 24 February 2025.",
+    "text_he": "עותק של מרשם החברות הצרפתי מציג את HamaCards SAS, עם רישום ראשון ב-24 בפברואר 2025.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-02-24"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/hamacards.com",
+    "checked_at": "2026-10-10T08:35:00Z",
+    "kind": "third_party_report",
+    "text": "The address hamacards.com was registered on 2023-03-20.",
+    "text_he": "הכתובת hamacards.com נרשמה בתאריך 2023-03-20.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-03-20"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
