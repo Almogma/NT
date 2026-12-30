@@ -23,6 +23,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 | `app/`, `../tg/` | The designed page that opens inside Telegram: `https://almogma.github.io/NT/tg/`. It reads `cards.json` and holds nothing private. |
 | `door.ts` | The price to the owner's door in every push, by the same sums as the site (`src/door.ts`, see [PURCHASING.md](PURCHASING.md)). |
 | `mail.ts` | Turns the headings of shops' "back in stock" mails into a push. |
+| `check.ts` | Answers "may I pay at this shop?" for a link, and follows up on shops without a score. |
 | `post.ts` | Reads a sale post with fixed rules. |
 | `worker.ts`, `index.ts` | The Worker itself. |
 | `draw-pictures.mjs` | Makes `public/bot/*.jpg` from the site's own drawings, over the official picture of a set where the owner chose one (`sets.json`), because Telegram shows no SVG. Run it after a product is added, and then once more with `VITE_GAME=one-piece`. |
@@ -40,6 +41,16 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 - **What is sent** until the owner chooses otherwise (`DEFAULTS` in `settings.ts`): good deals, listings, openings, restocks and price drops, order deadlines, new shops, shipping, official and other Naruto news. The monitoring marks what matters with the tag `push`; the rest is only in the lists. Each kind has a switch in `/settings`.
 - **One Piece** comes as blisters, single or by the case, and the 4th Anniversary Set (`isBlister` in `trust.ts`), with its own list (`/onepiece`) and its own switch.
 - **A round-up** comes at 8, 11, 14, 17, 20 and 23 o'clock (`ROUNDS` in `deliver.ts`): what is new since the last one, what can be ordered, what is watched and what closes soon. It always comes with a sound, so that silence never looks like a fault. The bot makes it itself and skips events tagged `roundup`, which are for Discord.
+
+## A shop by its link
+
+Send the bot a link to a shop, or `/check example.com`. The answer has the score, the warning signs with their sources, and an advice: fine to pay by card or PayPal, only with care, do not pay, or not enough is known. The advice follows fixed rules (`advise` in `backend/ntintel/asked.py`) and is made with every pass, in `shops.json` on `live-data`. Here a low score is told, unlike in every list. The shop is found by its registered domain, so an address that only contains a shop's name is not that shop.
+
+- **A shop without a score is never called safe.** It enters the table `asks`. The Worker hands its host name to `quick.yml` as the input `asked`, together with the short pass that it starts anyway. GitHub checks the website from outside, without opening a page of it: lists of dangerous sites, the certificate, the age of the address, and whether it resembles a known one. That result comes to whoever asked, usually within a quarter of an hour.
+- **Then the research.** The shop stands first in the list of the research that runs every six hours (`research/AGENT.md`), and the bot writes by itself when there is a score. After a month without enough evidence it says so and stops.
+- A person may have ten shops waiting (`MOST_ASKED`). Marketplaces, social networks and short links are explained and not checked, because there the seller counts and not the site.
+- **Public:** `asked.json` holds the host name, the time and the checks, and nothing about who asked.
+- Nobody opens the link: not the Worker, and not GitHub.
 
 ## Security
 

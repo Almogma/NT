@@ -34,7 +34,7 @@ git fetch origin claude/project-thread-d43y0l live-data
 git checkout -B BRANCH origin/claude/project-thread-d43y0l   # the branch this session was given
 date -u +%FT%TZ                      # the start time for the record
 mkdir -p /tmp/live
-for f in live freshness opportunities state; do git show origin/live-data:$f.json > /tmp/live/$f.json; done
+for f in live freshness opportunities state asked; do git show origin/live-data:$f.json > /tmp/live/$f.json || rm /tmp/live/$f.json; done
 cd backend && uv sync --locked && uv run python -m ntintel.research due /tmp/live
 ```
 
@@ -53,6 +53,12 @@ list goes on.
 0. **Doubts of the three-hour pass** (`research/PULSE.md`), if `/mnt/project-files/naruto-watch/doubts.md` exists: each
    line names a listing and what looks wrong with it. Treat it as a lead, not a fact. Read the page, correct the
    record or leave it, and delete the line. This file is outside the repository, so nothing of it is published.
+   **Shops the owner asked the bot about** come first of all: somebody is deciding whether to pay there. Look for all that
+   a score needs (company, reviews, payment, policies, age; see point 6), and record the shop in `suppliers.json` and
+   `credibility.json`, also when what you found speaks against it. This holds for a shop that does not sell the game too:
+   then `naruto_listed` is `false`. A shop marked `DO NOT OPEN` is judged by other pages only. When too little can be
+   read, record what there is: the bot goes on saying that it is not known, and never that it is safe. An address that is
+   no shop at all gets one line in the run's `errors`, and nothing else.
 1. **Problems the monitoring found.** Read the page again and correct the record. `shipping_page_changed` and
    `shipping_differs` name a supplier: read its shipping rules in full, correct every shipping fact below, and note
    `shipping SUPPLIER ok`, which closes the problem.

@@ -131,7 +131,7 @@ const texts = {
   "set.applied": ["The settings were saved", "ההגדרות נשמרו"],
   "set.bad": ["This settings link is not valid.", "קישור ההגדרות הזה לא תקין."],
 
-  "help.text": ["Commands work at any hour. You can also forward a sale post here, to see what it leaves out and what is risky. The post is not kept. The bot never buys, pays or writes to a shop.", "הפקודות עובדות בכל שעה. אפשר גם להעביר לכאן פוסט מכירה, ולקבל מה חסר בו ומה מסוכן. הפוסט לא נשמר. הבוט אף פעם לא קונה, לא משלם ולא כותב לחנויות."],
+  "help.text": ["Commands work at any hour. Send a link to a shop to hear its score, its warning signs and whether to pay there. The address of a shop we do not know goes on the public list of shops to check, without who asked. You can also forward a sale post here, to see what it leaves out and what is risky. The post is not kept. The bot never buys, pays or writes to a shop.", "הפקודות עובדות בכל שעה. אפשר לשלוח קישור לחנות, ולקבל ציון, סימני אזהרה והמלצה אם לשלם שם. כתובת של חנות לא מוכרת נכנסת לרשימת הבדיקה הציבורית, בלי מי ששאל. אפשר גם להעביר לכאן פוסט מכירה, ולקבל מה חסר בו ומה מסוכן. הפוסט לא נשמר. הבוט אף פעם לא קונה, לא משלם ולא כותב לחנויות."],
   "paired": ["Connected. Only this chat can use the bot, and friends you invite with /invite.", "מחובר. רק הצ'אט הזה יכול להשתמש בבוט, וגם חברים שתזמין עם /invite."],
   "private": ["This is a private bot. To join, ask its owner for an invite link.", "זה בוט פרטי. כדי להצטרף צריך לבקש מבעל הבוט קישור הזמנה."],
   "invite": ["➕ Invite a friend", "➕ הזמנת חבר"],
@@ -174,6 +174,7 @@ const texts = {
   "track": ["🎯 Add a radar filter", "🎯 הוספת מסנן מלאי"],
   "tracking": ["📋 My radar filters", "📋 מסנני המלאי שלי"],
   "untrack": ["➖ Remove a radar filter", "➖ הסרת מסנן מלאי"],
+  "check": ["🔎 Check a shop by its link", "🔎 בדיקת חנות לפי קישור"],
   "mail": ["📬 Shops' mails", "📬 מיילים מחנויות"],
   "mail.none": ["Not connected yet. The script in your Google account needs this address, and gives a /mail command to send here.", "עוד לא מחובר. התוכנית שבחשבון Google שלך צריכה את הכתובת הזאת, והיא נותנת פקודת /mail לשלוח לכאן."],
   "mail.ready": ["Connected. Last mail: {when}.", "מחובר. מייל אחרון: {when}."],
@@ -203,7 +204,7 @@ const plain = (text: string, buttons: Button[][]): Message => ({ text, photo: nu
 export const COMMANDS = ["hot", "latest", "english", "japanese", "israel", "usa", "shipmycards", "cases", "onepiece", "prices", "drops", "restocks", "suppliers", "releases", "watchlist", "status", "daily", "settings", "help"] as const satisfies readonly Text[];
 export type Command = (typeof COMMANDS)[number];
 /** With the one that is no page: it makes a key. */
-export const ALL_COMMANDS = [...COMMANDS, "mail", "invite", "friends", "stock", "urgent", "monitorhealth", "radar", "reminders", "ack", "track", "tracking", "untrack"] as const satisfies readonly Text[];
+export const ALL_COMMANDS = [...COMMANDS, "check", "mail", "invite", "friends", "stock", "urgent", "monitorhealth", "radar", "reminders", "ack", "track", "tracking", "untrack"] as const satisfies readonly Text[];
 
 export function menu(w: World): Message {
   const v = voice(w);
@@ -574,7 +575,7 @@ export function proposal(proposed: Settings): Message {
 // ---------- A post the owner sent ----------
 
 /** What a forwarded post leaves out and what is risky in it, beside our own prices. */
-export function postAnswer(w: World, text: string): Message {
+export function postAnswer(w: World, text: string, host = ""): Message {
   const v = voice(w);
   const s = w.settings;
   const read = readPost(text, { products: w.data.products, shops: w.data.suppliers.map((x) => ({ id: x.id, name: x.name, site: x.url })) }, new Date(w.now));
@@ -611,6 +612,8 @@ export function postAnswer(w: World, text: string): Message {
     ]),
     [
       [...(post.product ? [{ text: v.t("button.compare"), url: links.prices(post.product) }] : []), ...(post.shop ? [{ text: v.t("button.shop"), callback_data: `s:${post.shop}` }] : [])],
+      // A button holds 64 bytes.
+      host && host.length <= 60 ? [{ text: say(s, "check"), callback_data: `ck:${host}` }] : [],
       menuRow(w),
     ],
   );

@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
-from ntintel import alerts, cards, daily, discord, outbox, shipping, social
+from ntintel import alerts, cards, daily, discord, outbox, rhythm, shipping, social
 from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import Intervals, read_settings
@@ -334,7 +334,9 @@ class Pass:
         quick: bool = False,
         radar_priority: str = "",
         sentinel: bool = False,
+        habits: rhythm.Rhythm | None = None,
     ) -> None:
+        self.habits = habits or rhythm.Rhythm()
         self.quick = quick
         self.sentinel = sentinel
         if sentinel:
@@ -365,6 +367,18 @@ class Pass:
             for w in data.watch
             if w.allowed and w.publish and (not quick or w.id in state.sources)
         ]
+        self.shops = {  # by website, also for the pages that are not about one offer
+            **{
+                (s.website.host or "").removeprefix("www."): s.id
+                for s in data.suppliers
+                if s.website
+            },
+            **{
+                (w.url.host or "").removeprefix("www."): w.offer.supplier
+                for w in data.watch
+                if w.offer
+            },
+        }
         self.shipping_differs: list[str] = []
         self.read: list[Watch] = []  # tried in this pass
         self.pages: dict[str, str | Exception] = {}  # by address, for this pass only
@@ -427,6 +441,18 @@ class Pass:
     def _cooling(self, watch: Watch) -> bool:
         return self.sentinel and self.state.host_retry_at.get(watch.url.host, self.now) > self.now
 
+    def _lead(self, watch: Watch) -> timedelta:
+        """In the hours when its shop puts goods up, a page's turn comes earlier. See rhythm.py."""
+        if self.state.sources[watch.id].failures:
+            return timedelta()
+        shop = self.shops.get((watch.url.host or "").removeprefix("www."))
+        return self.habits.lead(shop, self.now)
+
+    def _longest(self, watch: Watch) -> datetime:
+        """What sorts pages by how long they waited."""
+        asked = self.state.sources[watch.id].last_attempt_at
+        return asked - self._lead(watch) if asked else datetime.min.replace(tzinfo=UTC)
+
     def _due_quickly(self) -> list[Watch]:
         """A few pages, the most awaited first, and of those the ones that waited longest.
 
@@ -451,6 +477,7 @@ class Pass:
             self.intervals.quick,
             rank,
             _shares_a_limit,
+            self._lead,
         )
         if self.sentinel:
             queue = rotate(
@@ -506,7 +533,7 @@ class Pass:
             and not self._cooling(w)
             and (self.state.sources[w.id].next_run_at or first) <= self.now + EARLY
         ]
-        due.sort(key=lambda w: self.state.sources[w.id].last_attempt_at or first)
+        due.sort(key=self._longest)
         return due[:SITEMAPS]
 
     def _list_due(self, watched: Iterable[Watch]) -> Watch | None:
@@ -521,9 +548,7 @@ class Pass:
                 self._was_refused(w) or (self.state.sources[w.id].next_run_at or first) <= self.now
             )
         ]
-        return min(
-            due, key=lambda w: self.state.sources[w.id].last_attempt_at or first, default=None
-        )
+        return min(due, key=self._longest, default=None)
 
     def _shopify_answers(self) -> bool:
         """Did it answer in this pass, and refuse nothing?"""
@@ -558,7 +583,7 @@ class Pass:
                 w.id in refused,
                 not self.state.sources[w.id].hinted,
                 self._pace(w) >= 1,
-                self.state.sources[w.id].next_run_at or first,
+                at - self._lead(w) if (at := self.state.sources[w.id].next_run_at) else first,
             )
         )
         left_out = {w.id for w in shops} - {w.id for w in self._turns(shops, refused)}
@@ -755,6 +780,8 @@ class Pass:
         assert ref is not None
         product = self.products[ref.product]
         released = bool(product.release_date and product.release_date <= self.now.date())
+        if went_up := rhythm.published(page, self.now):
+            self._note_opening(watch, went_up, "page")
         closed = bool(watch.sold_out_words) and says_sold_out(page, watch.sold_out_words)
         try:
             now = read_listing(page, released=released, shared=self._shared(watch))
@@ -780,6 +807,8 @@ class Pass:
         if now == before:
             return
         history.points.append(Point(at=self.now, **vars(now)))
+        if watch.status_reliable and before.state in CLOSED and now.state in OPEN:
+            self._note_opening(watch, self.now, "reading", source.last_checked_at)
         del history.points[:-HISTORY_POINTS]
         change = describe_change(before, now)
         if (before.state, now.state in OPEN) == ("unknown", True) and source.last_checked_at:
@@ -821,6 +850,22 @@ class Pass:
             previous_price_minor=before.price_minor if kind.startswith("price_") else None,
             currency=now.currency,
         )
+
+    def _note_opening(
+        self,
+        watch: Watch,
+        at: datetime,
+        source: Literal["page", "reading"],
+        after: datetime | None = None,
+    ) -> None:
+        ref = watch.offer
+        assert ref is not None
+        if source == "reading" and after is None:
+            return  # A person read the earlier one, so nobody knows since when it is open.
+        opening = rhythm.Opening(
+            product=ref.product, unit=ref.unit, after=after, at=at, source=source
+        )
+        self.habits.note(ref.supplier, opening)
 
     def _shared(self, watch: Watch) -> Literal["single", "case"] | None:
         """Which of the two this watch is about, where a box and its case share a page."""
@@ -996,6 +1041,14 @@ class Pass:
             codes = [product.code] if product and product.code else []
             suffix = f" ({codes[0]})" if codes else ""
             selling = found.product and social.sells(post.text)
+            if selling and (shop := shops.get(post.guild)):
+                opening = rhythm.Opening(
+                    product=product.id if product else None,
+                    unit=found.unit,
+                    at=social.posted_at(post.id),
+                    source="discord",
+                )
+                self.habits.note(shop, opening)
             item = self._add(
                 f"discord:{post.id}",
                 kind="social_post",
@@ -2041,6 +2094,8 @@ def main() -> int:
         files.store()
         log.info("paused in data/agent.json: no page was read")
         return 0
+    root = directory if checks_stores else directory.parent
+    habits = rhythm.load(root)
     hosts = {w.url.host for w in data.watch if w.allowed and w.publish and w.url.host}
     shared = {w.url.host for w in data.watch if w.url.host and _shares_a_limit(w)}
     problems: list[str] = []
@@ -2063,6 +2118,7 @@ def main() -> int:
             quick=quick,
             radar_priority=env.get("NT_RADAR_PRIORITY", ""),
             sentinel=env.get("NT_STOCK_SENTINEL") == "true",
+            habits=habits,
         )
         _read_discord(run, client, env, problems)
         run.run()
@@ -2110,6 +2166,11 @@ def main() -> int:
             except alerts.AlertError as error:
                 problems.append(f"discord: {error}")
     store(directory, run.live, run.state)
+    if habits:
+        habits.learn({s.id: s.country for s in data.suppliers}, run.now)
+        run_log.write(root / rhythm.FILE, habits)
+    else:
+        problems.append(f"{rhythm.FILE} is damaged: the shops' hours were not learned.")
     if not checks_stores:
         files.sites = None  # it stays in the one place where the site reads it
     files.store()
