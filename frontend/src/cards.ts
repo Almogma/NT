@@ -13,6 +13,7 @@ import { live } from "./live";
 import { followsOffer } from "./mine";
 import { formatAbout, formatMoney, priceText, showPrice } from "./money";
 import { officialPrices } from "./msrp";
+import { doorLine } from "./doors";
 import { displayCurrency, isOpen, offerKey, toLead, type Lead } from "./offers";
 import { bestPremium, known, offerPremium, officialPrice, premiumBadge, premiumDetails } from "./premiums";
 import { sign, stage, stars, toneOf, trustRing } from "./signs";
@@ -73,7 +74,7 @@ export function leadCard({ offer: o, product, supplier, perBox }: Lead, extra?: 
       <p class="tags">${state(o.state)}${o.unit === "booster_case" && html`<span class="tag">${icon("box")}${t("card.sealed")}</span>`}${age(o.checked_at)}</p>
       <h3 class="card-title">${outside(o.url, offerTitle(product, o.unit), "lead-name")}</h3>
       <div class="card-store"><div><a href="#/suppliers?id=${supplier.id}">${supplier.name}</a><p class="muted">${flag(supplier.country)} ${place(supplier)}</p></div>${trustLink(supplier)}</div>
-      <div class="card-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong></div>
+      <div class="card-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong></div>${doorLine(o)}
       <p class="tags">${o.price && premiumBadge(measured)}${moveBadge(o)}
         ${perBox !== null && o.unit === "booster_case" && html`<span class="tag">${t("price.perbox", { price: formatAbout(perBox, currency) })}</span>`}
         ${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${accountOf(supplier.id)?.to_buy === "required" && html`<a class="tag" href="#/suppliers?id=${supplier.id}">${icon("card")}${t("accounts.buy.required")}</a>`}</p>
@@ -103,7 +104,7 @@ export function leadTable(leads: Lead[], extra?: (l: Lead) => Html): Html {
         <td>${flag(supplier.country)} <a href="#/suppliers?id=${supplier.id}">${supplier.name}</a><small class="block muted">${place(supplier)}</small></td>
         <td>${trustLink(supplier)}</td>
         <td>${state(o.state)}</td>
-        <td class="num" data-label="${t("hunter.price")}">${o.price ? showPrice(o.price) : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
+        <td class="num" data-label="${t("hunter.price")}">${o.price ? html`${showPrice(o.price)}${doorLine(o)}` : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
         <td data-label="${t("card.previous")}">${o.price && (move === "same" ? html`<span class="muted">${t("card.move.same", { date: formatDate(live.history.find((h) => h.supplier === o.supplier && h.product === o.product && h.unit === o.unit)!.points[0]!.at) })}</span>` : (moveBadge(o) ?? html`<span class="muted">${t("card.move.unknown")}</span>`))}</td>
         <td data-label="${t("msrp.official")}">${o.price && premiumBadge(offerPremium(o))}</td>
         <td data-label="${t("card.israel")}">${t(`ship.${shippingStatus(supplier)}`)}</td>

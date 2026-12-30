@@ -126,7 +126,7 @@ function items(s: Setup): Html {
   <p class="fine">${t("routes.private")}</p>`;
 }
 
-const carriers = [...new Set(importRules.map((r) => r.carrier).filter((c) => c !== null))];
+const carriers = [...new Set(importRules.map((r) => r.carrier).filter((c) => c !== null && !forwarders.some((f) => f.id === c)))] as string[];
 const terms = (s: Setup): Html => html`<div class="fields">
   <label>${t("routes.purpose")}<select data-set="purpose">${options((["personal", "resale"] as const).map((p): [string, string] => [p, t(`routes.purpose.${p}`)]), s.purpose)}</select></label>
   <label>${t("routes.carrier")}<select data-set="carrier">${options([["", t("routes.carrier.none")], ...carriers.map((c): [string, string] => [c, c.toUpperCase()])], s.carrier ?? "")}</select></label>

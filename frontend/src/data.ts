@@ -111,6 +111,8 @@ export interface Shipping {
   tracking: Claim | null;
   /** What the shop charges to send one order to Israel. */
   israel_rate?: { price: Money; source: Source } | null;
+  /** Prices from the shop's own page, in the order they are tried. */
+  rates?: ShippingRate[];
   /** Whether the shop delivers inside the USA. Missing until a page that answers it was read. */
   usa?: { answer: "yes" | "no"; evidence: Claim[]; cost?: Claim | null; delivery_time?: Claim | null } | null;
   /** Whether the shop delivers to EU countries beyond its own. A page may name Europe without saying which countries. */
@@ -122,6 +124,16 @@ export interface Shipping {
   origins?: Origin[];
   /** Never in the files. The last automatic looks failed, so the answers above must be checked again. */
   reverify?: boolean;
+}
+/** A published price of sending one order to a country. */
+export interface ShippingRate extends Source {
+  to: "IL" | "US" | "NL";
+  /** Null when it is free. */
+  price: Money | null;
+  /** The order's value it holds for, both ends included. Null when there is no limit. */
+  from: Money | null;
+  up_to: Money | null;
+  up_to_kg: number | null;
 }
 export interface DestinationRecord {
   status: "verified" | "policy" | "unsupported" | "restricted" | "inquiry" | "login";
@@ -210,6 +222,25 @@ export interface ForwarderFee extends Claim {
   /** The page does not say plainly that the fee applies, or that it is fixed. */
   unclear: boolean;
 }
+/** What a forwarder charges from one warehouse to the door in Israel, by weight. */
+export interface Postage extends Claim {
+  warehouse: string;
+  currency: string;
+  /** Cubic centimetres that count as one kilogram. */
+  volume_divisor: number;
+  /** Lightest first. Within a step every 100 grams less than its top cost `per_100g` less. */
+  steps: { up_to_kg: number; amount: number; per_100g: number }[];
+}
+/** What one unit weighs, as a shop states it. */
+export interface Parcel extends Claim {
+  id: string;
+  unit: string;
+  /** Null when the language does not matter. */
+  language: Language | null;
+  kg: number;
+  /** Length, width and height. */
+  cm: [number, number, number] | null;
+}
 /** An Israeli import threshold, tax or clearance fee. */
 export interface ImportRule extends Claim {
   id: string;
@@ -232,6 +263,7 @@ export interface Forwarder {
   evidence: Claim[];
   fees: Claim[];
   tariff?: ForwarderFee[];
+  postage?: Postage[];
   restrictions: Claim[];
   verified_at: string;
 }
@@ -384,12 +416,7 @@ export const lastChecked = [
   .toSorted()
   .at(-1)!;
 
-/** How many boxes a unit holds, or null when it is not a whole number of boxes. */
-export function boxesIn(unit: string, product: Product): number | null {
-  if (unit === "booster_box") return 1;
-  if (unit === "booster_case") return product.units.find((u) => u.kind === unit)?.quantity ?? null;
-  return null;
-}
+export { boxesIn } from "./units";
 
 /** What a product is sold in: a set of packs also comes by the box and by the case. */
 export function unitsOf(product: Product): string[] {

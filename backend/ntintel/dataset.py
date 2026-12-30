@@ -251,6 +251,21 @@ class IsraelRate(Model):
     source: Source
 
 
+class ShippingRate(Source):
+    """A price a shop publishes for sending one order to a country. The first that fits holds."""
+
+    # A dump of the dataset names the field in Python's way, and is read again.
+    model_config = ConfigDict(
+        extra="forbid", frozen=True, validate_by_name=True, validate_by_alias=True
+    )
+
+    to: Literal["IL", "US", "NL"]
+    price: Money | None  # None when it is free
+    from_: Money | None = Field(alias="from")  # the order's value it holds for, both ends included
+    up_to: Money | None
+    up_to_kg: float | None = Field(gt=0)
+
+
 class Delivery(Model):
     """Whether a shop delivers inside one country, and the pages that say so."""
 
@@ -306,6 +321,7 @@ class Shipping(Model):
     carriers: list[str] = []
     cost: Claim | None = None
     israel_rate: IsraelRate | None = None
+    rates: list[ShippingRate] = []
     usa: Delivery | None = None
     europe: EuropeDelivery | None = None
     arizona: Destination | None = None
@@ -408,6 +424,31 @@ class ForwarderFee(Claim):
     unclear: bool = False  # the page does not say plainly that the fee applies, or that it is fixed
 
 
+class PostageStep(Model):
+    up_to_kg: float = Field(gt=0)
+    amount: float = Field(gt=0)  # at the step's own top
+    per_100g: float = Field(ge=0)  # how much less every 100 grams below it costs
+
+
+class Postage(Claim):
+    """What a forwarder charges from one warehouse to the door in Israel, by weight or volume."""
+
+    warehouse: Country
+    currency: Currency
+    volume_divisor: int = Field(gt=0)  # cubic centimetres that count as one kilogram
+    steps: list[PostageStep] = Field(min_length=1)
+
+
+class Parcel(Claim):
+    """What one unit weighs, as a shop states it for that kind of product."""
+
+    id: str
+    unit: str
+    language: Language | None  # None when it does not matter
+    kg: float = Field(gt=0)
+    cm: tuple[float, float, float] | None
+
+
 class ImportRule(Claim):
     """An Israeli import threshold, tax or clearance fee."""
 
@@ -432,6 +473,7 @@ class Forwarder(Model):
     evidence: list[Claim] = Field(min_length=1)
     fees: list[Claim] = []
     tariff: list[ForwarderFee] = []
+    postage: list[Postage] = []
     restrictions: list[Claim] = []
     verified_at: AwareDatetime
 
@@ -944,6 +986,7 @@ class Dataset(Model):
     accounts: list[AccountAccess] = []
     checkouts: list[Checkout] = []
     import_rules: list[ImportRule] = []
+    parcels: list[Parcel] = []
     listings: list[Listing] = []
     sets: list[SetProfile] = []
 
@@ -1157,6 +1200,12 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
                 fee.free_days
             ):
                 problems.append(f"forwarder {f.id}: {fee.kind_of_fee} fee is incomplete")
+        for postage in f.postage:
+            if postage.warehouse not in f.warehouses:
+                problems.append(f"forwarder {f.id}: postage from a warehouse it does not have")
+            tops = [step.up_to_kg for step in postage.steps]
+            if tops != sorted(set(tops)):
+                problems.append(f"forwarder {f.id}: postage steps are not in order")
     needed = {"vat": "percent", "vat_exempt": "up_to_usd", "duty_exempt": "up_to_usd"}
     for rule in data.import_rules:
         if rule.topic != "resale" and getattr(rule, needed.get(rule.topic, "over_usd")) is None:
@@ -1683,11 +1732,12 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             *s.premises,
             *(d for d in details if d),
             *([shipping.israel_rate.source] if shipping.israel_rate else []),
+            *shipping.rates,
             *(p.evidence for p in s.payments),
             *s.terms,
         ]
     for f in data.forwarders:
-        found += [*f.evidence, *f.fees, *f.tariff, *f.restrictions]
+        found += [*f.evidence, *f.fees, *f.tariff, *f.postage, *f.restrictions]
     for c in data.credibility:
         found += [*c.findings, *c.risks]
     found += [answer.source for row in data.allocations for answer in row.answers]
@@ -1695,7 +1745,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
         found += _account_claims(a)
     found += [f.source for c in data.checkouts for f in c.facts]
     found += [e.source for e in data.events]
-    found += data.import_rules
+    found += [*data.import_rules, *data.parcels]
     found += [c for x in data.listings for c in x.claims]
     found += [s.source for s in data.sets]
     return found

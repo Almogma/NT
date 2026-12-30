@@ -12,7 +12,7 @@ The same code serves several games. Each game has its own data and is built into
 
 ## What is shared and what is not
 
-**Shared files**, always read from `data/`: `suppliers`, `credibility`, `accounts`, `forwarders`, `import_rules`, `scoring`, `monitoring`. They are about stores, money and shipping. The Hebrew of these files stays in `data/he.json`, and every game reads it too.
+**Shared files**, always read from `data/`: `suppliers`, `credibility`, `accounts`, `forwarders`, `import_rules`, `parcels`, `scoring`, `monitoring`. They are about stores, money and shipping. The Hebrew of these files stays in `data/he.json`, and every game reads it too.
 
 **Files of each game**: products, prices, offers, dates, news, channels, watched pages, recognition rules, agent settings and the rest. A game that lacks one fails to build, so it can never show another game's facts.
 

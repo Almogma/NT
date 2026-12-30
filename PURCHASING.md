@@ -26,9 +26,19 @@ The plan for the specification of 24 December 2026: from finding an offer to rec
 | 2 | `checkout.ts`, `checkout.py`, `checkouts.json` | A line on every offer, "Can it be bought?" on an opportunity, a filter and a comparison row in the Pre-order Hunter |
 | 3 | `allocation.ts`, `allocation.py`, `allocations.json` | A tag on every offer, a section on opportunities and stores, orders, both comparisons and the launch center |
 | 4, 6, 7, 10 | `frontend/desk/` | The owner's private page ([PRIVATE.md](PRIVATE.md)), linked from Deals and allocations |
-| 5 | `routes.ts`, `forwarders.json`, `import_rules.json` | Calculator, "Compare routes" |
+| 5 | `ways.ts` (the sums), `routes.ts`, `door.ts`, `forwarders.json`, `import_rules.json`, `parcels.json`, `shipping.rates` in `suppliers.json` | Calculator, "Compare routes"; the price to the door beside every offer and in every push of the bot |
 | 8 | `evidence.py`, `evidence.ts`, files on the `live-data` branch | Sources, "Evidence vault"; a panel on stores, products, opportunities, changes and orders |
 | 9 | `launch.ts`, `events.json` | Launch center |
+
+## The price to the door
+
+`door.ts` works out what one unit costs by the time it is at a door in Israel, and puts the best way first: straight from the shop, through ShipMyCards, or through Redbox in the USA or the Netherlands. The site (`doors.ts`) and the bot (`telegram/door.ts`) both use it, and its sums are those of `ways.ts`, which "Compare routes" uses too. There is no second calculation.
+
+- A way is open only when the shop is known to deliver there and does not refuse forwarders. Goods of a shop in Israel take only the direct way, with no import taxes.
+- A part that nobody published is named and never counted as nothing, and the sum then says "at least". A way with fewer gaps comes first, and among equals the lower sum.
+- Shipping from the shop is `shipping.rates`: the first row of a country that fits the value and the weight of the order. Redbox's is `postage` in `forwarders.json`, by the weights in `parcels.json`. ShipMyCards does not publish its postage, so the page says below which price it would win.
+- Taxes and fees are the rows of `import_rules.json`. Duty above $500 stays missing, because the rate for cards is not verified. Fees of the buyer's own card are named and not counted.
+- Redbox's insurance does not cover trading cards, and the page says so.
 
 ## Rules for this work
 

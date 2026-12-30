@@ -866,6 +866,12 @@ dialog::backdrop { background: #0a0705a6; backdrop-filter: blur(3px); }
 .points-reason .icon { color: var(--good); }
 .points-limit { color: var(--ink-2); } .points-limit .icon { color: var(--warn); }
 .card-price s { color: var(--ink-3); }
+/* The price to the door stands beside the price of the store, and smaller than it. */
+.door-line { display: flex; align-items: flex-start; gap: 7px; font-size: 0.93rem; font-weight: 600; color: var(--ink); }
+.door-line .icon { flex: none; margin-top: 0.2em; color: var(--accent); }
+.door-line.none { color: var(--ink-3); font-weight: 400; } .door-line.none .icon { color: inherit; }
+td .door-line { font-size: 0.86rem; min-width: 13em; text-align: start; white-space: normal; }
+.order summary .door-line { grid-column: 1 / -1; }
 .msrp-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.9rem; }
 .card-store > .monogram + div { flex: 1; }
 .card-title small { font: 400 0.88rem var(--text); }

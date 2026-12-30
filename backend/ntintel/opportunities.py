@@ -48,7 +48,7 @@ from ntintel.hot import (
 from ntintel.identity import check_offer
 from ntintel.items import money
 from ntintel.msrp import estimated_premium, estimated_price, official_price, premium
-from ntintel.shipping import reaches_warehouse
+from ntintel.shipping import israel_price, reaches_warehouse
 
 Tier = Literal[
     "super_hot",
@@ -547,8 +547,11 @@ class Ranking:
             )
         if price:
             supplier = self.suppliers.get(item.supplier or "")
-            rate = supplier.shipping.israel_rate if supplier else None
-            freight = shekels(*_minor(rate.price), self.rates) if rate else None
+            freight = (
+                israel_price(supplier, price, lambda m: shekels(*_minor(m), self.rates))
+                if supplier
+                else None
+            )
             prices.landed = Landed(
                 goods_ils=round(price, 2),
                 shipping_ils=None if freight is None else round(freight, 2),

@@ -10,14 +10,14 @@ A page that does not answer never changes what is known. It is marked to be veri
 import hashlib
 import json
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from datetime import datetime, timedelta
 from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.connectors import Unreadable, read_lines
-from ntintel.dataset import Claim, Dataset, Delivery, Supplier
+from ntintel.dataset import Claim, Dataset, Delivery, Money, Supplier
 
 COUNTRIES, PAGE = "shipping_countries", "shipping_page"
 CONNECTORS = (COUNTRIES, PAGE)
@@ -65,6 +65,31 @@ def reaches_warehouse(supplier: Supplier) -> bool:
     if said:
         return said.status in ("verified", "policy")
     return usa.answer == "yes" if usa else supplier.country == "US"
+
+
+def reaches_netherlands(supplier: Supplier) -> bool | None:
+    """Whether a forwarder's Dutch address can receive from the shop. None when it is not known."""
+    said, europe = supplier.shipping.shipmycards, supplier.shipping.europe
+    if said and said.status in ("unsupported", "restricted"):
+        return False  # It refuses forwarding companies, whichever they are.
+    if europe and europe.netherlands:
+        return europe.netherlands == "yes"
+    if europe and europe.answer == "no":
+        return False
+    listed = any(rate.to == "NL" for rate in supplier.shipping.rates)
+    return True if listed or supplier.country == "NL" else None
+
+
+def israel_price(supplier: Supplier, goods: float, ils: Callable[[Money], float | None]):
+    """What the shop charges to send goods worth so many shekels to Israel, or None."""
+    listed = [r for r in supplier.shipping.rates if r.to == "IL"]
+    for rate in listed:
+        low = ils(rate.from_) if rate.from_ else 0
+        high = ils(rate.up_to) if rate.up_to else float("inf")
+        if rate.up_to_kg is None and low is not None and high is not None and low <= goods <= high:
+            return ils(rate.price) if rate.price else 0
+    only = supplier.shipping.israel_rate
+    return ils(only.price) if only and not listed else None
 
 
 # ---------- Reading ----------

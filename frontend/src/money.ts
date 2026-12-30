@@ -1,19 +1,16 @@
 import type { Money } from "./data";
+import { exchange, type Rates } from "./exchange";
 import { html, type Html } from "./html";
 import { lang, locale } from "./i18n";
 import { load, save } from "./store";
+
+export type { Rates };
 
 export const CURRENCIES = ["USD", "ILS", "EUR", "JPY", "GBP", "AUD", "CAD", "SGD", "MYR", "PHP", "HKD", "THB"];
 
 /** Stores ask in these too. They are converted, and not offered as a currency to show prices in. */
 const ASKED_IN = ["PLN", "SEK", "NOK", "DKK", "CHF", "MXN", "NZD", "KRW", "TWD"];
 
-/** ILS value of one unit of each currency, with where it came from. */
-export interface Rates {
-  ilsPer: Record<string, number>;
-  date: string;
-  source: string;
-}
 
 interface Row {
   date: string;
@@ -62,12 +59,7 @@ export async function refreshRates(): Promise<void> {
   save("rates", feed);
 }
 
-export function convert(money: Money, to: string, table = rates()): number | null {
-  if (money.currency === to) return money.amount;
-  const from = table?.ilsPer[money.currency];
-  const target = table?.ilsPer[to];
-  return from && target ? (money.amount * from) / target : null;
-}
+export const convert = (money: Money, to: string, table = rates()): number | null => exchange(money, to, table);
 
 /** Keeps an amount in one piece when it stands inside text of the other direction. */
 const isolate = (text: string): string => (lang() === "he" ? `\u2068${text}\u2069` : text);

@@ -192,5 +192,81 @@
     "up_to_usd": null,
     "measured_on": "cif",
     "carrier": "dhl"
+  },
+  {
+    "url": "https://redboxparcel.com/redboxPricing",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "Redbox collects a computer fee of ₪21 above $100.",
+    "text_he": "רדבוקס גובה אגרת מחשב של 21 ש״ח מעל 100 דולר.",
+    "quote": null,
+    "id": "redbox-computer-100",
+    "topic": "clearance",
+    "percent": null,
+    "fee": {
+      "amount": 21,
+      "currency": "ILS"
+    },
+    "over_usd": 100,
+    "up_to_usd": 1000,
+    "measured_on": "cif",
+    "carrier": "redbox-parcel"
+  },
+  {
+    "url": "https://redboxparcel.com/redboxPricing",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "Redbox collects a computer fee of ₪42 above $1,000.",
+    "text_he": "רדבוקס גובה אגרת מחשב של 42 ש״ח מעל 1,000 דולר.",
+    "quote": null,
+    "id": "redbox-computer-1000",
+    "topic": "clearance",
+    "percent": null,
+    "fee": {
+      "amount": 42,
+      "currency": "ILS"
+    },
+    "over_usd": 1000,
+    "up_to_usd": null,
+    "measured_on": "cif",
+    "carrier": "redbox-parcel"
+  },
+  {
+    "url": "https://redboxparcel.com/redboxPricing",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "Redbox collects a security fee of ₪49 above $500.",
+    "text_he": "רדבוקס גובה אגרת ביטחון של 49 ש״ח מעל 500 דולר.",
+    "quote": null,
+    "id": "redbox-security",
+    "topic": "clearance",
+    "percent": null,
+    "fee": {
+      "amount": 49,
+      "currency": "ILS"
+    },
+    "over_usd": 500,
+    "up_to_usd": null,
+    "measured_on": "cif",
+    "carrier": "redbox-parcel"
+  },
+  {
+    "url": "https://redboxparcel.com/redboxPricing",
+    "checked_at": "2026-12-30T10:30:00Z",
+    "kind": "retailer_page",
+    "text": "Redbox charges $65 to release goods worth over $1,000. Airport storage is extra.",
+    "text_he": "רדבוקס גובה 65 דולר על שחרור סחורה בשווי מעל 1,000 דולר. אחסנה בשדה התעופה בנפרד.",
+    "quote": null,
+    "id": "redbox-release",
+    "topic": "clearance",
+    "percent": null,
+    "fee": {
+      "amount": 65,
+      "currency": "USD"
+    },
+    "over_usd": 1000,
+    "up_to_usd": null,
+    "measured_on": "goods",
+    "carrier": "redbox-parcel"
   }
 ]

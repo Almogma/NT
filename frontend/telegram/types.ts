@@ -1,3 +1,5 @@
+import type { Rate } from "../src/door";
+
 /** What the monitoring publishes for the bot on the live-data branch. Null means not known, and is never guessed. */
 export interface Words {
   en: string;
@@ -32,6 +34,10 @@ export interface Shipping {
   usa: string | null;
   shipmycards: string | null;
   cost_ils?: number | null;
+  /** Whether a forwarder's address in the Netherlands can receive from it. Missing means not known. */
+  netherlands?: boolean | null;
+  /** What the shop publishes for sending one order. A price that is missing means free. */
+  rates?: Rate[] | null;
 }
 export interface Card {
   id: string;
@@ -40,7 +46,7 @@ export interface Card {
   tier: string;
   active: boolean;
   url: string;
-  product: { id: string; name: string; name_he?: string | null; code: string | null; language: string; /** False when the shop's page does not name the language. */ language_stated?: boolean; unit: string | null };
+  product: { id: string; name: string; name_he?: string | null; code: string | null; language: string; /** False when the shop's page does not name the language. */ language_stated?: boolean; unit: string | null; /** What is inside it, level by level. A case weighs what its boxes weigh. */ holds?: { kind: string; contains: string; quantity: number }[] };
   supplier: Shop | null;
   price: {
     minor: number | null;

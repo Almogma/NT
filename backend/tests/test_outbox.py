@@ -16,7 +16,7 @@ from ntintel import alerts, cloud, daily, discord, health, outbox
 from ntintel.alerts import AlertError
 from ntintel.cards import Cards
 from ntintel.cloud import Pass
-from ntintel.dataset import Money, read_dataset
+from ntintel.dataset import Money, ShippingRate, read_dataset
 from ntintel.fetch import FetchError, Unchanged
 from ntintel.games import GAME
 from ntintel.history import Change
@@ -749,6 +749,26 @@ def test_another_game_adds_only_what_was_asked_for(days, tmp_path, monkeypatch):
         assert len(both.cards.cards) == len(main.cards) + 1
         [told] = [e for e in both.outbox.events if e.game == "one-piece"]
         assert told.id == "p" and {*told.tags} == {"push", "one_piece"}
+
+
+def test_a_card_carries_what_the_price_to_the_door_needs_and_nothing_empty(days, data):
+    skyfox = next(s for s in data.suppliers if s.id == "skyfox")
+    about = {"url": "https://shop.test/", "checked_at": NOW, "kind": "retailer_page"}
+    free = {"to": "NL", "price": None, "from": {"amount": 150, "currency": "EUR"}}
+    rate = ShippingRate(**about | free | {"up_to": None, "up_to_kg": None})
+    known = skyfox.model_copy(
+        update={"shipping": skyfox.shipping.model_copy(update={"rates": [rate]})}
+    )
+    shops = [known if s.id == "skyfox" else s for s in data.suppliers]
+    days.data = sell(data.model_copy(update={"suppliers": shops}), "skyfox", 4000)
+    days.check(ratings=GOOD)
+    cards = days.files.cards.cards
+    mine = next(c for c in cards if c["supplier"]["id"] == "skyfox")
+    said = [{"to": "NL", "from": {"amount": 150.0, "currency": "EUR"}}]
+    assert mine["shipping"]["rates"] == said and mine["shipping"]["netherlands"] is True
+    assert mine["product"]["holds"][-1]["contains"] == "booster_pack"
+    others = [c["shipping"] for c in cards if c is not mine]
+    assert all(s.get("rates") != [] and s.get("netherlands", 0) is not None for s in others)
 
 
 def test_the_test_message_shows_a_real_offer_of_a_credible_shop(days):

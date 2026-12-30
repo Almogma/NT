@@ -1,0 +1,68 @@
+/** The price to the door beside the offers of the site. The sums are in door.ts. */
+import { productById, supplierById, type Money, type Offer, type Supplier } from "./data";
+import { formatDate } from "./dates";
+import { accepts, destinationsOf, type PlaceAnswer } from "./destinations";
+import { notesOf, reachesAmerica, toDoor, type Door, type DoorWay } from "./door";
+import { html, type Html } from "./html";
+import { list, t } from "./i18n";
+import { icon } from "./icons";
+import { priceText, rates } from "./money";
+import { sourceLink } from "./view";
+
+export interface Asked {
+  price: Money | null;
+  price_kind?: Offer["price_kind"];
+  product: string;
+  unit: string | null;
+  supplier: string | null;
+  state?: string | null;
+}
+
+const said = (a: PlaceAnswer): boolean | null => (accepts(a) ? true : a.status === "unsupported" || a.status === "restricted" ? false : null);
+/** The same answers as reaches_netherlands in backend/ntintel/shipping.py. */
+function reachesNetherlands(s: Supplier, europe: PlaceAnswer, refuses: boolean): boolean | null {
+  if (refuses || europe.status === "unsupported") return false;
+  if (europe.netherlands) return europe.netherlands === "no" ? false : accepts(europe) ? true : null;
+  return s.country === "NL" || s.shipping.rates?.some((r) => r.to === "NL") ? true : null;
+}
+
+export function doorFor({ price, price_kind, product, unit, supplier }: Asked): Door | null {
+  const [p, s] = [productById.get(product), supplierById.get(supplier ?? "")];
+  if (!price || !p || !s) return null;
+  const to = destinationsOf(s);
+  const refuses = ["unsupported", "restricted"].includes(s.shipping.shipmycards?.status ?? "");
+  return toDoor({
+    price, deposit: price_kind === "deposit", unit, product: p,
+    shop: { country: s.country, israel: s.shipping.status, rates: s.shipping.rates ?? [], israel_rate: s.shipping.israel_rate, america: refuses ? false : reachesAmerica(said(to.shipmycards), said(to.usa), s.country), netherlands: reachesNetherlands(s, to.europe, refuses) },
+  }, rates());
+}
+
+const shekels = (amount: number): string => priceText({ amount: Math.round(amount), currency: "ILS" });
+const without = ({ missing }: DoorWay): string => list(missing.map((k) => t(`door.part.${k}`)));
+
+/** One line beside a price that can be paid. */
+export function doorLine(asked: Asked): Html | false {
+  // What is sold out has no price to pay.
+  const door = asked.state === "sold_out" ? null : doorFor(asked);
+  if (!door) return false;
+  const [best] = door.ways;
+  const text = best
+    ? t(best.missing.length ? "door.best.atleast" : "door.best", { price: shekels(best.total), way: t(`door.way.${best.way}`), parts: without(best) })
+    : t(door.closed ? "door.none" : "door.unsaid");
+  return html`<span class="door-line ${!best && "none"}">${icon("home")}<span>${text}</span></span>`;
+}
+
+/** Every way, what the best one is made of, and what the sums do not hold. */
+export function doorDetails(asked: Asked): Html | false {
+  const door = doorFor(asked);
+  if (!door) return false;
+  const [best] = door.ways;
+  if (!best) return html`<p class="quiet">${t(door.closed ? "door.closed" : "door.unknown")}</p>`;
+  return html`<p class="muted">${t("door.title")}</p>
+    <dl class="facts cost door-ways">${door.ways.map((w) => html`<div class="${w === best && "best"}"><dt>${t(`door.way.${w.way}`)}</dt><dd><b>${t(w.missing.length ? "door.sum.atleast" : "door.sum", { price: shekels(w.total) })}</b>${w.missing.length > 0 && html`<small class="block muted">${t("door.missing.short", { parts: without(w) })}</small>`}</dd></div>`)}</dl>
+    <h3>${t("door.breakdown", { way: t(`door.way.${best.way}`) })}</h3>
+    <dl class="facts cost">${best.parts.map((p) => html`<div><dt>${t(`door.part.${p.key}`)}</dt><dd>${shekels(p.ils!)} ${p.sources.filter((s) => s.url).map((s) => sourceLink(s))}</dd></div>`)}
+      <div class="sum"><dt>${t(best.missing.length ? "hot.cost.sofar" : "hot.cost.total")}</dt><dd><b>${shekels(best.total)}</b></dd></div></dl>
+    <ul class="points points-limit">${notesOf(door, supplierById.get(asked.supplier ?? "")?.country ?? null).map((n) => html`<li>${icon("question")}<span>${t(`door.${n}`, { price: shekels(door.postage_below ?? 0) })}</span></li>`)}</ul>
+    ${rates()?.date && html`<p class="fine">${t("msrp.converted", { date: formatDate(rates()!.date) })}</p>`}`;
+}
