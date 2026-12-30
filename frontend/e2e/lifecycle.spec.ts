@@ -86,3 +86,12 @@ test("a copy from before runs listed their workers and changes their method stil
   await page.goto("#/changes?since=30");
   await expect(page.locator(".news-card").first()).toBeVisible();
 });
+
+test("a store's page says when it puts goods up, or that it is too early to say", async ({ page }) => {
+  const shop = { zone: "Europe/Madrid", days: 7, opened: 2, window: { start: 14, hours: 4, inside: 6 }, openings: [] };
+  await agents(page, { "openings.json": { version: 1, needed: 5, shops: { nosolomerch: shop, turol: { ...shop, days: 2, opened: 0, window: null } } } });
+  await page.goto("#/suppliers?id=nosolomerch");
+  await expect(page.getByText("6 of the 7 days we know")).toBeVisible();
+  await page.goto("#/suppliers?id=turol");
+  await expect(page.getByText("Days known so far: 2. Days needed: 5.")).toBeVisible();
+});

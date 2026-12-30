@@ -265,6 +265,11 @@ export const explorer = {
   "versus.money": ["Prices and payment", "מחירים ותשלום"],
   "versus.listed": ["{game} products listed", "מוצרי {game} שמוצגים"],
 
+  "open.title": ["When it puts goods up", "מתי החנות מעלה מוצרים"],
+  "open.hours": ["Usually between {from} and {to}, on your clock: {inside} of the {days} days we know. We check this store earlier in those hours.", "בדרך כלל בין {from} ל-{to} לפי השעון שלך: {inside} מתוך {days} הימים שידועים לנו. בשעות האלה החנות נבדקת מוקדם יותר בתור."],
+  "open.early": ["Too early to say. Days known so far: {days}. Days needed: {needed}.", "מוקדם לדעת. ימים שידועים עד עכשיו: {days}. ימים שצריך: {needed}."],
+  "open.scattered": ["No hours stand out. Days known so far: {days}.", "אין שעות שבולטות. ימים שידועים עד עכשיו: {days}."],
+  "open.how": ["Counted by when product pages went up, which may be before orders opened. Days on which an opening itself was seen: {opened}.", "הספירה היא לפי השעה שבה עלו דפי מוצרים, ולפעמים הדף עולה לפני שההזמנות נפתחות. ימים שבהם נראתה הפתיחה עצמה: {opened}."],
   "tab.overview": ["Overview", "סקירה"],
   "tab.products": ["Products", "מוצרים"],
   "tab.shipping": ["Shipping", "משלוח"],

@@ -25,6 +25,7 @@ def prioritize(
     interval: int,
     rank: Mapping[str, int],
     shares_a_limit: Callable[[Watch], bool],
+    lead: Callable[[Watch], timedelta] = lambda _: timedelta(),
 ) -> list[str]:
     """Give preferred pages a bounded head start. An older page still gets its turn.
 
@@ -32,6 +33,7 @@ def prioritize(
     shop has only a few turns in a pass and its decks must not take them from its boxes.
     The caller retains its own due checks, URL deduplication, host and platform limits.
     In particular no preference can add a page to the short-pass queue.
+    `lead` is the head start in the hours when the shop usually puts goods up, or a delay in others.
     """
     preferred = {part.strip() for part in preference.split(",") if part.strip()}
     if not preferred or preferred == {OFF}:
@@ -59,7 +61,7 @@ def prioritize(
         ref = watch.offer
         if not source.last_attempt_at:
             return rank[name], float("-inf")
-        waited = (now - source.last_attempt_at).total_seconds()
+        waited = (now - source.last_attempt_at + lead(watch)).total_seconds()
         # A preferred listing gets one interval, a sold-out one gets two.
         # A recent reopening adds one more, including short-lived restocks.
         boost = 0

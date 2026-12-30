@@ -6,6 +6,7 @@ A post the owner forwards to the Telegram bot is read by frontend/telegram/post.
 
 import re
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
@@ -112,6 +113,11 @@ class Followed:
 
 CROSSPOST = 1 << 1  # the message flag that marks a copy from a followed channel
 DISCORD = "https://discord.com/api/v10"
+
+
+def posted_at(message: str) -> datetime:
+    """Discord's message numbers begin with the time, in milliseconds since 2015."""
+    return datetime.fromtimestamp(((int(message) >> 22) + 1_420_070_400_000) / 1000, UTC)
 
 
 class DiscordError(Exception):
