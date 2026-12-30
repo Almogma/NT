@@ -4,7 +4,7 @@
  */
 import { TelegramError, caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
-import { briefingDue, daily, deliver, edit, newsSince, round, roundDue, send, watch, type Sender } from "./deliver";
+import { briefingDue, daily, deliver, edit, newsSince, round, roundDue, send, type Sender } from "./deliver";
 import { remind, reminderCommand, REMINDERS } from "./reminders";
 import { trackingCommand } from "./tracking";
 import { stockCommand, isStockCommand } from "./stock";
@@ -16,6 +16,7 @@ import { ALL_COMMANDS, FRIEND_COMMANDS, OWNER_ONLY, briefing, card, categoriesPa
 import { DEFAULTS, decode, type Settings } from "./settings";
 import { FriendStore, Store, shared, type Friend, type MarkKind, type Memory } from "./store";
 import type { Cards, Event, Health, Outbox } from "./types";
+import { look, noticing, tell, type Asked } from "./watch";
 import { Voice, escape, type Word } from "./words";
 
 export interface Env {
@@ -399,7 +400,7 @@ export async function onEvents(env: Env, to: Omit<Sender, "chat">, token: string
     await store.cancelOldRadar(radar);
     await store.add(extraOffers(radar, wanted, now), newsSince(now));
   }
-  if (await store.due(now)) await deliver({ ...to, chat }, await worldOf(env, store, memory, now, {}), Number(memory.meta.get(RADAR)), memory.meta);
+  if (await store.due(now)) await deliver(noticing({ ...to, chat }, memory.meta, now), await worldOf(env, store, memory, now, {}), Number(memory.meta.get(RADAR)), memory.meta);
   await serve(env, to.call, store, friends, now);
   return 200;
 }
@@ -407,22 +408,33 @@ export async function onEvents(env: Env, to: Omit<Sender, "chat">, token: string
 const RESTART = 30 * 60_000;
 const QUICK = 3 * 60_000;
 /** With a key for GitHub: every three minutes a short look at the awaited pages, or, when the monitoring stopped, a whole pass that starts its chain again. The Worker reads no shop itself. */
-async function start(env: Env, to: Sender, settings: Settings, meta: Map<string, string>, stopped: boolean, now: number): Promise<void> {
+async function start(env: Env, to: Sender, settings: Settings, meta: Map<string, string>, stopped: boolean, now: number): Promise<Asked> {
   const [workflow, mark, every, body] = stopped ? (["monitor.yml", "started_at", RESTART, { inputs: { planned: "true" } }] as const) : (["quick.yml", "quick_at", QUICK, {}] as const);
   const key = env.GITHUB_TOKEN?.trim();
-  if (!key || now - Number(meta.get(mark) ?? 0) < every) return;
+  if (!key) return "no key";
+  const said = `${mark}_answer`;
+  const before = meta.get(said);
+  if (now - Number(meta.get(mark) ?? 0) < every) return Number(before ?? 204);
   await to.store.put(mark, String(now));
   const answer = await fetch(`https://api.github.com/repos/Almogma/NT/actions/workflows/${workflow}/dispatches`, {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, accept: "application/vnd.github+json", "user-agent": "tcg-ma-bot", "content-type": "application/json" },
     body: JSON.stringify({ ref: "claude/project-thread-d43y0l", ...body }),
-  });
-  if (answer.ok) return void (meta.has("key_refused") && (await to.store.drop("key_refused")));
-  console.error(`GitHub did not start ${workflow}: ${answer.status}`);
+    signal: AbortSignal.timeout(10_000),
+  }).catch(() => null);
+  const status = answer?.status ?? 0;
+  if (before !== String(status)) await to.store.put(said, String(status));
+  if (answer?.ok) {
+    if (meta.has("key_refused")) await to.store.drop("key_refused");
+    return status;
+  }
+  console.error(`GitHub did not start ${workflow}: ${status}`);
   // The key ends after some months, and only the owner can make a new one. Said once for each refusal in a row.
-  if (![401, 403].includes(answer.status) || meta.has("key_refused")) return;
+  // A stop has its own words for it.
+  if (stopped || ![401, 403].includes(status) || meta.has("key_refused")) return status;
   await to.call("sendMessage", { chat_id: to.chat, text: say(settings, "key.refused") });
   await to.store.put("key_refused", String(now));
+  return status;
 }
 
 /** The news, or null when nothing changed. GitHub's file host may keep an old copy for five minutes; with a key its API gives the newest at once. */
@@ -456,7 +468,7 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   }
   const chat = Number(memory.meta.get("owner"));
   if (!chat) return;
-  const to: Sender = { call, chat, store };
+  const to = noticing({ call, chat, store }, memory.meta, now);
   const friends = await store.friends();
   const radarSince = Number(memory.meta.get(RADAR));
   const wanted = radarFrom([memory, ...friends.map((f) => f.memory)]);
@@ -481,7 +493,10 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   const problems: unknown[] = [];
   // One that fails must not hold back the others.
   for (const step of [
-    async () => start(env, to, memory.settings, memory.meta, await watch(to, memory.settings, world.health, memory.meta, now), now),
+    async () => {
+      const seen = await look(to, world.health, memory.meta, now);
+      await tell(to, memory.settings, seen, await start(env, to, memory.settings, memory.meta, seen.stopped, now));
+    },
     () => deliver(to, world, radarSince, memory.meta),
     () => remind(to, memory, now, (path) => published(env, path)),
     async () => { if (digest) await daily(to, world); },
@@ -528,7 +543,8 @@ export default {
       const store = new Store(env.DB);
       const { meta } = await store.memory();
       const last = Number(meta.get("ticked_at") ?? 0);
-      const record = { connected: Boolean(token && meta.get("owner")), last_run_at: last ? new Date(last).toISOString() : null, delivery: await store.delivery(Date.now()) };
+      const lost = Number(meta.get("owner_failed_at") ?? 0);
+      const record = { connected: Boolean(token && meta.get("owner")), last_run_at: last ? new Date(last).toISOString() : null, owner_failed_at: lost ? new Date(lost).toISOString() : null, delivery: await store.delivery(Date.now()) };
       return Response.json(record, { headers: { "access-control-allow-origin": "https://almogma.github.io", "cache-control": "public, max-age=60" } });
     }
     if (pathname === "/mail" && request.method === "POST" && token) return new Response(null, { status: await onMail(env, { call: caller(token), store: new Store(env.DB) }, request, Date.now()) });

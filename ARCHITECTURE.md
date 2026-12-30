@@ -37,6 +37,7 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 | `outbox.json` | `outbox.py` | One event for each thing that happened, for three days, or seven when it is about a new shop or was told. The bot sends from it |
 | `cards.json` | `cards.py` | The open offers of shops scored 70 or more, as the bot shows them. For a product that none of them sells, one other offer gives its reference price |
 | `health.json` | `health.py` | When the last pass ran, when the next is due, and what failed. Also in live.json |
+| `watchdog.json` | `guard.py` | Which faults of the bot were told, and since when |
 | `runs.json` | `runs.py` | Real runs of both agents, failures too |
 
 ### eBay
@@ -83,6 +84,7 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - **Shops and Bandai are polled.** None of them offers a public feed of changes, so nothing here learns of a change before it reads the page again. `latency_minutes` in `health.json` is the measured age of the readings.
 - **Events** are the owner's commands and buttons in Telegram, which arrive at the bot's Worker at once, and a finished research run, which starts a pass itself.
 - **A pass can't report that it did not come.** `health.json` says when the next is due, and the site and the Worker compare that with the clock. After 75 minutes the monitoring counts as stopped. The first pass after a gap records it as an incident.
+- **The bot can't report that it stopped.** So every whole pass asks its Worker for `/health` (`guard.py`) and tells Discord, and Telegram without the Worker, once when the bot, its messages or the short passes stop and once when they are back. `watchdog.json` remembers what was told. A reliable shop whose awaited pages were not read for 12 hours is told in the same way, through the outbox.
 - **Nothing is lost between a pass and a message.** An event is written before it is sent and keeps its id, so a sender that was down finds what it missed and one that notes the ids it sent repeats nothing. If the machine stops before it publishes, the next pass finds the same changes again.
 - **One sender.** `alerts.telegram` in `data/agent.json` says who sends to Telegram: `github`, this job, or `worker`, the bot.
 

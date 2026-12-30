@@ -396,6 +396,24 @@ def test_a_gap_between_passes_is_told_by_the_first_one_after_it(days):
     assert (told.category, told.critical) == ("health", True)
 
 
+def test_a_reliable_shop_that_is_not_read_for_long_is_told(days, data):
+    shops = {w.offer.supplier for w in data.watch if w.offer}
+    ratings = {s: Rating(90, "excellent", identity=1.0, researched=True) for s in shops}
+    days.check(hours=1, ratings=ratings)
+    days.check(hours=1, ratings=ratings)
+    awaited = [w for w in days.data.watch if w.id in days.state.quick and w.offer]
+    shop = next(w.offer.supplier for w in awaited if w.status_reliable)
+    name = next(s.name for s in data.suppliers if s.id == shop)
+    pages = [w.id for w in data.watch if w.offer and w.offer.supplier == shop]
+    for page in pages:
+        days.state.sources[page].last_checked_at = days.now - timedelta(hours=13)
+    run = days.check(hours=1, ratings=ratings)
+    [told] = [i for i in run.found if i.source == "health:unread"]
+    assert name in told.title.he and shop in [u.shop for u in days.live.health.unread]
+    [event] = [e for e in days.files.outbox.events if e.key == "health:unread"]
+    assert event.category == "health" and "push" in event.tags
+
+
 def test_a_part_that_fails_is_told_once_and_so_is_its_return():
     record = health.begin(None, NOW)
     assert health.follow(record, {"official": False}, NOW) == []

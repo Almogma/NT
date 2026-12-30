@@ -1,0 +1,147 @@
+import json
+from datetime import UTC, datetime, timedelta
+
+import httpx
+import pytest
+
+from ntintel import guard, health
+from ntintel.alerts import AlertError
+from ntintel.guard import Bot, Watchdog
+
+NOW = datetime(2026, 12, 30, 12, 0, tzinfo=UTC)
+TOKEN = "1:secret"
+
+
+def minutes(n: float) -> datetime:
+    return NOW - timedelta(minutes=n)
+
+
+def bot(last: float = 1, failed: float | None = None, connected: bool = True) -> Bot:
+    since = None if failed is None else minutes(failed)
+    return Bot(connected=connected, last_run_at=minutes(last), owner_failed_at=since)
+
+
+def monitoring(quick: float | None) -> health.Health:
+    record = health.begin(None, NOW)
+    record.quick_ok_at = None if quick is None else minutes(quick)
+    return record
+
+
+@pytest.mark.parametrize(
+    "answer, quick, down",
+    [
+        (bot(), 5, {}),
+        (bot(), None, {}),  # no short pass was recorded yet
+        (None, 5, {"bot": None}),
+        (bot(connected=False), 5, {"bot": None}),
+        (bot(last=40), 90, {"bot": minutes(40)}),  # the cause, and not what follows from it
+        (bot(failed=2), 5, {}),
+        (bot(failed=25), 5, {"sending": minutes(25)}),
+        (bot(), 90, {"quick": minutes(90)}),
+    ],
+)
+def test_what_is_down(answer, quick, down):
+    assert guard.faults(answer, monitoring(quick), NOW) == down
+
+
+class Channels:
+    def __init__(self) -> None:
+        self.said: list[tuple[str, str]] = []
+        self.broken: set[str] = set()
+
+    def senders(self) -> dict:
+        def sender(name):
+            def send(message):
+                if name in self.broken:
+                    raise AlertError("the service answered 500")
+                self.said.append((name, f"{message.title} {message.body}"))
+
+            return send
+
+        return {name: sender(name) for name in ("telegram", "discord")}
+
+    def after(self, memory, down, now) -> list[tuple[str, str]]:
+        self.said = []
+        guard.follow(memory, down, self.senders(), now)
+        return self.said
+
+
+def test_a_fault_is_told_once_on_each_channel_and_so_is_its_end():
+    memory, channels = Watchdog(), Channels()
+    first = channels.after(memory, {"bot": minutes(40)}, NOW)
+    assert [name for name, _ in first] == ["telegram", "discord"]
+    assert "הפסיק לעבוד" in first[0][1] and "13:20" in first[0][1]  # Israel time
+    memory = Watchdog.model_validate_json(memory.model_dump_json())
+    assert channels.after(memory, {"bot": minutes(40)}, NOW + timedelta(minutes=30)) == []
+    back = channels.after(memory, {}, NOW + timedelta(hours=1))
+    assert [name for name, _ in back] == ["telegram", "discord"] and "חזר לעבוד" in back[0][1]
+    assert channels.after(memory, {}, NOW + timedelta(hours=2)) == [] and not memory.faults
+
+
+def test_a_channel_that_was_down_is_told_later():
+    memory, channels = Watchdog(), Channels()
+    channels.broken = {"telegram"}
+    assert [n for n, _ in channels.after(memory, {"bot": None}, NOW)] == ["discord"]
+    channels.broken = set()
+    assert [n for n, _ in channels.after(memory, {"bot": None}, NOW)] == ["telegram"]
+    channels.broken = {"discord"}
+    assert [n for n, _ in channels.after(memory, {}, NOW)] == ["telegram"]
+    channels.broken = set()
+    assert [n for n, _ in channels.after(memory, {}, NOW)] == ["discord"]
+
+
+def test_short_checks_are_told_to_discord_and_never_as_back_while_the_bot_is_down():
+    memory, channels = Watchdog(), Channels()
+    assert [n for n, _ in channels.after(memory, {"quick": minutes(90)}, NOW)] == ["discord"]
+    said = channels.after(memory, {"bot": None}, NOW)
+    assert len(said) == 2 and all("הבוט" in text for _, text in said)
+    assert any("הקצרות חזרו" in text for _, text in channels.after(memory, {}, NOW))
+
+
+def client(status: int, webhook: str = "https://bot.example/telegram") -> tuple:
+    asked: list[str] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        asked.append(request.url.path)
+        if request.url.host == "api.telegram.org":
+            return httpx.Response(200, json={"ok": True, "result": {"url": webhook}})
+        return httpx.Response(status, content=bot().model_dump_json())
+
+    return httpx.Client(transport=httpx.MockTransport(answer)), asked
+
+
+def test_the_bot_is_asked_again_before_it_counts_as_stopped():
+    good, asked = client(200)
+    assert guard.ask(good, TOKEN) == bot() and asked[-1] == "/health"
+    waits: list[int] = []
+    bad, asked = client(500)
+    assert guard.ask(bad, TOKEN, waits.append) is None
+    assert waits == [*guard.ASKED_AGAIN] and asked.count("/health") == 3
+    lost, _ = client(200, webhook="")
+    assert guard.ask(lost, TOKEN, waits.append) is None
+
+
+def test_the_file_keeps_neither_the_token_nor_the_address(tmp_path, monkeypatch, capsys):
+    http, _ = client(500)
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", TOKEN)
+    for name in ("TELEGRAM_CHAT_ID", "DISCORD_WEBHOOK_URL"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(guard.httpx, "Client", lambda **_: http)
+    monkeypatch.setattr(guard.clock, "sleep", lambda _: None)
+    monkeypatch.setattr(guard.sys, "argv", ["guard", str(tmp_path)])
+    monkeypatch.setattr(guard, "ask", lambda c, t: guard.Bot(connected=False))
+    assert guard.main() == 0
+    text = (tmp_path / guard.FILE).read_text() + capsys.readouterr().out
+    assert json.loads((tmp_path / guard.FILE).read_text())["faults"][0]["fault"] == "bot"
+    assert TOKEN not in text and "bot.example" not in text
+
+
+def test_a_shop_is_told_once_when_it_is_unread_for_long_and_once_when_it_is_read():
+    record = health.begin(None, NOW)
+    read = {"new": minutes(5), "old": NOW - timedelta(hours=13), "never": None}
+    new, back = health.follow_shops(record, read, NOW)
+    assert [u.shop for u in new] == ["old", "never"] and back == []
+    record = health.begin(record, NOW)
+    assert health.follow_shops(record, read, NOW) == ([], [])
+    assert health.follow_shops(record, {"old": NOW}, NOW) == ([], ["old"])
+    assert record.unread == []  # a shop that is not awaited any more leaves in silence

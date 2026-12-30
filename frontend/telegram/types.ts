@@ -147,6 +147,8 @@ export interface Health {
   worker: { status: "ok" | "late" | "stopped"; last_ok_at: string | null; next_at: string | null; down_since?: string | null };
   /** Without a pass for this long the monitoring counts as stopped. */
   stopped_after_minutes?: number | null;
+  /** The end of the last short pass, null until the first. */
+  quick_ok_at?: string | null;
   /** When something urgent should be read again, before the next pass. */
   due_at?: string | null;
   queue?: { waiting: number | null; retrying?: number | null; dead?: number | null } | null;
