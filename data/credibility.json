@@ -21284,5 +21284,117 @@
     "checked_at": "2026-12-30T04:52:37Z"
    }
   ]
+ },
+ {
+  "supplier": "mgh-collectibles",
+  "checked_at": "2026-12-30T07:43:43Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/MGH+Collectibles+1865+State+Route+35+Wall+Township+NJ",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 37,
+    "as_of": "2026-12-30T07:36:00Z",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "themes": [],
+    "caution": {
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://cardshophub.com/states/nj/wall-township/",
+    "checked_at": "2026-12-30T07:43:43Z",
+    "kind": "third_party_report",
+    "text": "A directory of card shops lists the store at 1865 NJ-35, Wall Township, New Jersey.",
+    "text_he": "מדריך של חנויות קלפים מציג את החנות ב-1865 NJ-35, Wall Township, ניו ג'רזי.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.mghcollectibles.com/pre-order-policy",
+    "checked_at": "2026-12-30T07:36:00Z",
+    "kind": "supplier_document",
+    "text": "Its policy page names the company MGH Collectibles LLC.",
+    "text_he": "עמוד המדיניות שלה מציין את החברה MGH Collectibles LLC.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/mghcollectibles.com",
+    "checked_at": "2026-12-30T07:43:43Z",
+    "kind": "third_party_report",
+    "text": "The address mghcollectibles.com was registered on 2025-01-28.",
+    "text_he": "הכתובת mghcollectibles.com נרשמה בתאריך 2025-01-28.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-01-28"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.mghcollectibles.com/return-policy",
+    "checked_at": "2026-12-30T07:43:43Z",
+    "kind": "retailer_page",
+    "text": "A buyer who cancels before shipping pays a 5% fee.",
+    "text_he": "קונה שמבטל לפני המשלוח משלם עמלה של 5%.",
+    "rule": "cancellation_fee",
+    "severity": 1
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-30T07:43:43Z"
+   }
+  ]
+ },
+ {
+  "supplier": "fsx-collectibles",
+  "checked_at": "2026-12-30T07:43:43Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/fsxcollectibles.com",
+    "checked_at": "2026-12-30T07:43:43Z",
+    "kind": "third_party_report",
+    "text": "The address fsxcollectibles.com was registered on 2026-04-08.",
+    "text_he": "הכתובת fsxcollectibles.com נרשמה בתאריך 2026-04-08.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-04-08"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/fsxcollectibles.com",
+    "checked_at": "2026-12-30T07:43:43Z",
+    "kind": "third_party_report",
+    "text": "The address was registered in April 2026, and no independent reviews could be read.",
+    "text_he": "הכתובת נרשמה באפריל 2026, ולא היו ביקורות עצמאיות שאפשר לקרוא.",
+    "rule": "new_domain",
+    "severity": 2
+   },
+   {
+    "url": "https://www.fsxcollectibles.com/",
+    "checked_at": "2026-12-30T07:43:43Z",
+    "kind": "retailer_page",
+    "text": "The site names FSX Collectibles LLC, but gives no address, state or company number.",
+    "text_he": "האתר מציין את FSX Collectibles LLC, אבל בלי כתובת, מדינה או מספר חברה.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-30T07:43:43Z"
+   }
+  ]
  }
 ]
