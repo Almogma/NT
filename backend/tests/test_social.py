@@ -2,7 +2,7 @@ import httpx
 import pytest
 from test_cloud import news, site  # noqa: F401
 
-from ntintel import social
+from ntintel import outbox, social
 from ntintel.connectors import Unreadable
 
 FEED = "feed-kunai"
@@ -88,3 +88,24 @@ def test_an_announcement_becomes_news_and_its_text_stays_private(site):  # noqa:
     assert (item.unit, item.codes, item.priority) == ("booster_case", ["NT-01"], 1)
     assert item.title.en == "Card Shop #news: new announcement on Discord (NT-01)"
     assert "Dana" not in item.model_dump_json() and run.quotes[item.id] == text
+
+
+@pytest.mark.parametrize(
+    "text, guild, score, told",
+    [
+        ("Naruto Card Game NT-01 booster box is back in stock", "123456789012345678", 84, True),
+        ("Naruto Card Game NT-01 booster box is back in stock", "123456789012345678", 69, False),
+        ("Naruto Card Game NT-01 booster box is back in stock", "999999999999999999", 84, False),
+        ("Naruto Card Game NT-01 booster box tournament", "123456789012345678", 84, False),
+    ],
+)
+def test_only_a_credible_shop_that_opens_orders_is_told(site, text, guild, score, told):  # noqa: F811
+    run = site.check({})
+    run.found.clear()
+    channel = next(c for c in run.data.channels if c.platform == "discord")
+    mine = channel.model_copy(update={"server": "123456789012345678", "supplier": "shop"})
+    run.data = run.data.model_copy(update={"channels": [mine]})
+    url = f"https://discord.com/channels/{guild}/2/3"
+    run.take_posts([social.Followed("3", url, "Card Shop #news", text, guild)])
+    [item] = run.found
+    assert outbox.wanted("social", [item], None, {"shop": {"credibility": score}}, []) is told
