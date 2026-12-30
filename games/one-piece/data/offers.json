@@ -4080,5 +4080,127 @@
     "checked_at": "2026-12-30T12:08:00Z",
     "status": "unverified",
     "title": "CaseBox Blisters OP-15"
+  },
+  {
+    "supplier": "hamacards-fr",
+    "product": "op-10-blister-fr",
+    "unit": "blister",
+    "price": {
+      "amount": 7.9,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op10-sang-royal-francais/",
+    "checked_at": "2026-12-30T15:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "hamacards-fr",
+    "product": "op-18-blister-fr",
+    "unit": "blister",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-one-piece-op18-la-domination-de-dieu-fr/",
+    "checked_at": "2026-12-30T15:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "hamacards-fr",
+    "product": "op-17-blister-fr",
+    "unit": "blister",
+    "price": null,
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op17-les-guerriers-les-plus-puissants-du-monde-fr/",
+    "checked_at": "2026-12-30T15:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "hamacards-fr",
+    "product": "op-14-blister-fr",
+    "unit": "blister",
+    "price": {
+      "amount": 7.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op14-les-sept-de-la-mer-dazur/",
+    "checked_at": "2026-12-30T15:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "hamacards-fr",
+    "product": "op-11-blister-fr",
+    "unit": "blister",
+    "price": {
+      "amount": 7.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op11-des-poings-vifs-comme-leclair-francais/",
+    "checked_at": "2026-12-30T15:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "hamacards-fr",
+    "product": "op-12-blister-fr",
+    "unit": "blister",
+    "price": {
+      "amount": 6.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op12-lheritage-du-maitre-francais/",
+    "checked_at": "2026-12-30T15:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "hamacards-fr",
+    "product": "op-09-blister-fr",
+    "unit": "blister",
+    "price": {
+      "amount": 11.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op09-les-nouveaux-empereurs-fr/",
+    "checked_at": "2026-12-30T15:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "hamacards-fr",
+    "product": "prb-01-blister-fr",
+    "unit": "blister",
+    "price": {
+      "amount": 11.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-prb-01-the-best-francais/",
+    "checked_at": "2026-12-30T15:04:00Z",
+    "status": "unverified"
   }
 ]
