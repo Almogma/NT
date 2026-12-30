@@ -109,3 +109,14 @@ def test_only_a_credible_shop_that_opens_orders_is_told(site, text, guild, score
     run.take_posts([social.Followed("3", url, "Card Shop #news", text, guild)])
     [item] = run.found
     assert outbox.wanted("social", [item], None, {"shop": {"credibility": score}}, []) is told
+
+
+def test_a_shop_says_in_its_own_language_that_something_can_be_ordered():
+    for text in (
+        "Naruto NT-01 Display wieder verfügbar!",
+        "Naruto just landed",
+        "Vorbestellung NT-01",
+    ):
+        assert social.sells(text), text
+    for text in ("NT-01 ist nicht mehr verfügbar", "Pre-orders are sold out", "Naruto tournament"):
+        assert not social.sells(text), text

@@ -72,6 +72,26 @@ def subject(title: str) -> str | None:
     return next((s for s, (words, _) in SUBJECTS.items() if _has(words, title)), None)
 
 
+# How a shop itself says that something can be ordered.
+SELLING = (
+    r"in stock|available|now live|on sale|just (?:landed|arrived|dropped)|order now"
+    r"|(?:wieder )?(?:verfügbar|auf lager|lieferbar)|jetzt bestellen"
+    r"|disponibles?|en stock|de retour|disponibil[ei]|i lager"
+)
+NOT_NOW = (
+    r"(?:not|no longer|nicht(?: mehr)?|plus|non|pas) (?:yet |encore |più )?"
+    r"(?:in stock|available|verfügbar|auf lager|lieferbar|disponib\w+)"
+    r"|sold out|ausverkauft|épuisée?s?|esaurit[oiae]"
+)
+
+
+def sells(text: str) -> bool:
+    """Whether a shop's announcement speaks of orders or stock that are open, in any of its lines
+    that does not say the opposite: one product may be sold out where another opens."""
+    lines = [line for line in re.split(r"[\n.!?]+\s", text) if not _has(NOT_NOW, line)]
+    return any(subject(x) in ("preorder", "restock") or _has(SELLING, x) for x in lines)
+
+
 def _has(words: str, text: str) -> bool:
     return re.search(rf"(?<![a-z])(?:{words})(?![a-z])", text, re.IGNORECASE) is not None
 
