@@ -4,7 +4,7 @@ test("the menu shows the main pages, and unfolds the group of the open page", as
   test.skip(isMobile, "a phone has the bottom bar");
   await page.goto("#/command");
   const rail = page.locator(".rail");
-  for (const name of ["Home", "Products", "What can be ordered", "Stores", "Live stock"]) await expect(rail.getByRole("link", { name, exact: true })).toBeVisible();
+  for (const name of ["Home", "Reliable stores", "Products", "What can be ordered", "Live stock"]) await expect(rail.getByRole("link", { name, exact: true })).toBeVisible();
   await expect(rail.getByRole("link", { name: "Calendar" })).toBeHidden();
   await rail.getByText("News and dates").click();
   await rail.getByRole("link", { name: "Calendar" }).click();
@@ -23,7 +23,7 @@ test("every page can be reached from a phone, and so can the currency", async ({
   await expect(page.locator(".order-price strong").first()).toContainText("$");
 });
 
-for (const [name, at] of [["products", 0], ["what can be ordered", 1], ["reliable stores", 2]] as const) {
+for (const [name, at] of [["products", 1], ["what can be ordered", 2]] as const) {
   test(`the home screen counts ${name} as their page does`, async ({ page }) => {
     await page.goto("#/command");
     const door = page.locator(".doors a").nth(at);

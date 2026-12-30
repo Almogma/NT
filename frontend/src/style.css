@@ -1689,3 +1689,39 @@ footer [data-rates] { margin: 0 0 6px; }
   .hero-picture .art.picture { aspect-ratio: 16 / 9; }
   .cover-credit { margin-top: 8px; font-size: 0.72rem; }
 }
+
+/* Reliable stores, by what can be ordered now. */
+.now-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+.now-title { margin: 22px 0 12px; }
+.now-title h2 { font-size: 1.35rem; }
+.now-title p { margin-top: 2px; }
+.now-stores { display: grid; gap: 12px; }
+.now-store { display: grid; grid-template-columns: minmax(240px, 2fr) minmax(0, 3fr); gap: 0 28px; padding: 14px 18px; }
+.now-side { align-self: center; }
+.now-side .now-reviews { margin-top: 10px; font-size: 0.92rem; }
+.now-head { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+.now-head h3 { font-size: 1.08rem; line-height: 1.3; }
+.now-head h3 a { color: var(--ink); text-decoration: none; }
+.now-head h3 a:hover { text-decoration: underline; }
+.now-head p { font-size: 0.9rem; }
+.now-head .tags { justify-content: flex-end; }
+.now-store .now-head .tags { grid-column: 1 / -1; justify-content: flex-start; }
+.now-goods li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 14px; align-items: center; padding: 9px 0; }
+.now-goods li + li { border-top: 1px solid var(--line); }
+.now-what b, .now-what small, .now-price small { display: block; }
+.now-what small { margin-top: 3px; }
+.now-price { text-align: end; font-variant-numeric: tabular-nums; }
+.now-price b { font: 740 1.12rem/1.3 var(--display); }
+.now-price small { color: var(--ink-2); }
+.now-store details summary { padding: 8px 0; font-weight: 650; cursor: pointer; }
+.now-lines { padding: 2px 16px; }
+.now-line + .now-line { border-top: 1px solid var(--line); }
+.now-line { padding: 10px 0; }
+.now-rule { margin: 22px 0 12px; }
+.door-first { border-color: var(--accent) !important; }
+@media (max-width: 680px) {
+  .now-line .tags { grid-column: 2 / -1; justify-content: flex-start; }
+  .now-store { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .now-deals { margin-top: 10px; border-top: 1px solid var(--line); }
+  .now-goods li { grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto; gap: 4px 10px; }
+}
