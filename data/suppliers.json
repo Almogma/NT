@@ -1148,7 +1148,20 @@
       },
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.gametrade.it/order_and_shipment",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships within the EU, the Netherlands included, for EUR 20, in 2 to 5 business days. Orders below EUR 100 are not shipped.",
+            "text_he": "שולחת בתוך האיחוד האירופי, כולל הולנד, ב-20 אירו, תוך 2 עד 5 ימי עסקים. הזמנות מתחת ל-100 אירו לא נשלחות."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -3168,6 +3181,19 @@
             "quote": "Shipping Costs to the United States"
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Gives delivery prices for about 35 European countries, the Netherlands among them.",
+            "text_he": "מפרסמת מחירי משלוח לכ-35 מדינות באירופה, והולנד ביניהן."
+          }
+        ]
       }
     },
     "payments": [
@@ -3338,6 +3364,19 @@
             "text": "The US is not in the shop's checkout country list.",
             "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://fantasiacards.de/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
       }
@@ -3973,7 +4012,20 @@
           "text_he": "הזמנות לארה״ב יוצאות מטורונטו.",
           "quote": "Ships from Toronto to the US. Duties and taxes are added at checkout."
         }
-      ]
+      ],
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://bananagames.ca/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -4171,7 +4223,20 @@
           "text_he": "שולחת מהמחסן שלה בקלייטון סאות׳, אוסטרליה.",
           "quote": "shipping directly from our warehouse each day at: 12 Eileen Rd, Clayton South VIC 3169, AU"
         }
-      ]
+      ],
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.gameology.com.au/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -4976,6 +5041,19 @@
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.sc-collection.sg/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
       }
@@ -6606,6 +6684,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://cardotaku.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
       }
     },
     "payments": [
@@ -7146,6 +7237,19 @@
             "text": "Has shipping methods for the United States only, with duties paid in advance.",
             "text_he": "יש שיטות משלוח לארה״ב בלבד, עם מסים ששולמו מראש.",
             "quote": "United States only, subject to eligibility."
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://www.nin-nin-game.com/en/content/12-Shipping-Options",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Has a delivery method for eligible European destinations. The page does not say which.",
+            "text_he": "יש שיטת משלוח ליעדים מתאימים באירופה. העמוד לא מפרט אילו."
           }
         ]
       }
@@ -8050,6 +8154,19 @@
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://solarisjapan.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
       }
@@ -9560,6 +9677,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://s-games.at/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
       }
     },
     "payments": [
@@ -9760,6 +9890,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://chococards.be/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The shop's checkout country list has only Belgium and France, so not the Netherlands.",
+            "text_he": "ברשימת המדינות שבקופה מופיעות רק בלגיה וצרפת, ולכן לא הולנד."
+          }
+        ]
       }
     },
     "payments": [
@@ -9950,6 +10093,19 @@
             "text": "Ships only within the EU and to Norway.",
             "text_he": "שולחת רק בתוך האיחוד האירופי ולנורווגיה.",
             "quote": "We currently only ship within the EU with the exception of Norway."
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://alphaspel.se/international-orders/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to most EU countries and to Norway. The page does not say which.",
+            "text_he": "שולחת לרוב מדינות האיחוד האירופי ולנורווגיה. העמוד לא מפרט לאילו."
           }
         ]
       }
@@ -10335,6 +10491,19 @@
             "quote": "Momenteel bieden wij voor een beperkt aantal landen de optie om naartoe te verzenden."
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://dracoon.nl/klantenservice/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers in the Netherlands for EUR 5.99, free above EUR 200, and to Belgium, Luxembourg, Germany and France.",
+            "text_he": "שולחת בתוך הולנד ב-5.99 אירו, וחינם מעל 200 אירו, וגם לבלגיה, ללוקסמבורג, לגרמניה ולצרפת."
+          }
+        ]
       }
     },
     "payments": [
@@ -10450,7 +10619,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://theuncommonshop.ch/versandinformationen/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Sends parcels to European countries with UPS. The page does not say which.",
+            "text_he": "שולחת חבילות למדינות באירופה עם UPS. העמוד לא מפרט לאילו."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -10581,6 +10763,19 @@
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://baruzcard.it/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
       }
@@ -10751,6 +10946,19 @@
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://metamorphcenter.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "In the EU, the shop's checkout country list has only Spain, its own country. The Netherlands is not in it.",
+            "text_he": "מתוך האיחוד האירופי מופיעה ברשימת המדינות שבקופה רק ספרד, המדינה של החנות. הולנד לא מופיעה."
           }
         ]
       }
@@ -11293,6 +11501,19 @@
           "text_he": "שולחת לארה״ב ב-34.90 אירו, ועוד 4.90 אירו לכל ק״ג.",
           "quote": null
         }
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.onytcg.it/en/spedizioni",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to all EU countries, the Netherlands included, from EUR 12.90, free from EUR 249.",
+            "text_he": "שולחת לכל מדינות האיחוד האירופי, כולל הולנד, החל מ-12.90 אירו, וחינם מ-249 אירו."
+          }
+        ]
       }
     },
     "payments": [
@@ -13270,7 +13491,20 @@
         "quote": "restricted to different zones by the manufacturers"
       },
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://www.chaoscards.co.uk/worldwide-shipping",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Gives delivery times for Europe, and lists EU countries for some brands. Parcels abroad start at GBP 9.95. Bandai cards are not mentioned.",
+            "text_he": "מציינת זמני משלוח לאירופה, ומונה מדינות באיחוד האירופי למותגים מסוימים. חבילה לחו\"ל עולה החל מ-9.95 ליש\"ט. הקלפים של בנדאי לא מוזכרים."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -13996,7 +14230,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://masterpacks.pt/pt/envios",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to Portugal, Spain and other European destinations. The page does not say which.",
+            "text_he": "שולחת לפורטוגל, לספרד וליעדים אחרים באירופה. העמוד לא מפרט לאילו."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -14161,6 +14408,19 @@
             "quote": "We do not ship to other countries."
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.stalozaidimai.eu/en/delivery",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to 25 European countries. To the Netherlands it costs EUR 10 by courier.",
+            "text_he": "שולחת ל-25 מדינות באירופה. להולנד המשלוח עולה 10 אירו עם שליח."
+          }
+        ]
       }
     },
     "payments": [
@@ -14311,6 +14571,19 @@
             "text": "The US is not in the shop's checkout country list.",
             "text_he": "ארה״ב לא מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://brintsco.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The shop's checkout country list has only Singapore, so not the Netherlands or any other EU country.",
+            "text_he": "ברשימת המדינות שבקופה יש רק סינגפור, ולכן לא הולנד או מדינה אחרת באיחוד האירופי."
           }
         ]
       }
@@ -15344,6 +15617,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://opssmarket.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
       }
     },
     "payments": [
@@ -16049,6 +16335,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://punkouter.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
       }
     },
     "payments": [
@@ -16540,6 +16839,19 @@
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://prexhobby.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The shop's checkout country list has only Canada, Indonesia and the US, so not the Netherlands or any other EU country.",
+            "text_he": "ברשימת המדינות שבקופה יש רק קנדה, אינדונזיה וארה\"ב, ולכן לא הולנד או מדינה אחרת באיחוד האירופי."
           }
         ]
       }
@@ -19915,6 +20227,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://hikarudistribution.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
       }
     },
     "payments": [
@@ -20336,7 +20661,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://rgfk.pl/content/1-koszty-dostawy",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The delivery price list covers most EU countries. To the Netherlands it costs from PLN 30.",
+            "text_he": "מחירון המשלוחים כולל את רוב מדינות האיחוד האירופי. להולנד המשלוח עולה החל מ-30 זלוטי."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -20507,6 +20845,19 @@
             "text": "Sells only to mainland Portugal and Spain.",
             "text_he": "מוכרת רק לפורטוגל ולספרד היבשתיות.",
             "quote": "Ajogar.com sells to mainland Portugal and mainland Spain."
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://ajogar.es/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The shop's checkout country list names Spain and Portugal, and has an entry for other countries without naming them.",
+            "text_he": "ברשימת המדינות שבקופה מופיעות ספרד ופורטוגל, ויש בה סעיף למדינות אחרות בלי לציין אילו."
           }
         ]
       }
@@ -21740,6 +22091,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.olli-baba.de/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
       }
     },
     "payments": [
@@ -21975,6 +22339,19 @@
             "text": "The US is on the delivery list, at 2 to 5 working days.",
             "text_he": "ארה״ב מופיעה ברשימת המשלוחים, תוך 2 עד 5 ימי עבודה.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://zatu.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
       }
@@ -22346,7 +22723,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://playshop.fr/policies/shipping-policy",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships throughout the EU. Pickup point delivery in the Netherlands, Belgium and Luxembourg is free from EUR 100.",
+            "text_he": "שולחת לכל האיחוד האירופי. משלוח לנקודת איסוף בהולנד, בבלגיה ובלוקסמבורג חינם מ-100 אירו."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -22549,6 +22939,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://www.figurines-goodies.com/content/1-livraison",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Lists only mainland France, Belgium and Luxembourg, so not the Netherlands.",
+            "text_he": "מציינת רק את צרפת, בלגיה ולוקסמבורג, ולכן לא את הולנד."
+          }
+        ]
       }
     },
     "payments": [
@@ -22698,7 +23101,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://en.fantasysphere.net/page/conditions-dutilisation",
+            "checked_at": "2026-12-24T11:13:00Z",
+            "kind": "retailer_page",
+            "text": "The terms sell to buyers who live in France, in Europe or in French overseas territories. No other country is named.",
+            "text_he": "לפי התנאים, החנות מוכרת לקונים שגרים בצרפת, באירופה או בשטחי צרפת שמעבר לים. אף מדינה אחרת לא מצוינת."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -24383,6 +24799,19 @@
           "text_he": "חינם מעל 175 דולר קנדי. מכס ומיסים בתשלום נוסף.",
           "quote": null
         }
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://hobbiesville.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
       }
     },
     "payments": [
@@ -26281,6 +26710,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://flipsidegaming.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
       }
     },
     "payments": [
@@ -26608,7 +27050,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://gamescape.gr/en/shipping-methods/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Has a rate for all other EU countries, which includes the Netherlands: from EUR 22 up to 1 kg.",
+            "text_he": "יש מחיר לכל שאר מדינות האיחוד האירופי, ולכן גם להולנד: החל מ-22 אירו עד 1 ק\"ג."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -27496,7 +27951,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
+            "checked_at": "2026-12-24T15:19:25Z",
+            "kind": "retailer_page",
+            "text": "Ships to Italy and Europe, for EUR 24.90 with DHL Express. The page does not say which countries.",
+            "text_he": "שולחת לאיטליה ולאירופה, ב-24.90 אירו עם DHL Express. העמוד לא מפרט לאילו מדינות."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -27883,6 +28351,19 @@
           "text_he": "חינם מ-200 דולר.",
           "quote": null
         }
+      },
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://theawesomecardshop.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The shop's checkout country list has only the US, so not the Netherlands or any other EU country.",
+            "text_he": "ברשימת המדינות שבקופה יש רק ארה\"ב, ולכן לא הולנד או מדינה אחרת באיחוד האירופי."
+          }
+        ]
       }
     },
     "payments": [
@@ -29205,7 +29686,20 @@
       "restrictions": null,
       "insurance": null,
       "tracking": null,
-      "reverify": false
+      "reverify": false,
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://www.kingdultes.com/pages/faq",
+            "checked_at": "2026-12-25T10:28:59Z",
+            "kind": "retailer_page",
+            "text": "Delivers only within mainland France, so not to the Netherlands or any other EU country.",
+            "text_he": "שולחת רק בתוך צרפת, ולכן לא להולנד או למדינה אחרת באיחוד האירופי."
+          }
+        ]
+      }
     }
   },
   {
@@ -30287,6 +30781,19 @@
           "text_he": "19 עד 70 אירו להזמנה של עד 300 אירו, לפני מס.",
           "quote": null
         }
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.philibertnet.com/en/content/9-shipping-and-deadlines",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Gives delivery prices for EU countries. To the Netherlands they start at EUR 3.95 below EUR 90.",
+            "text_he": "מפרסמת מחירי משלוח למדינות באיחוד האירופי. להולנד הם מתחילים ב-3.95 אירו בהזמנה מתחת ל-90 אירו."
+          }
+        ]
       }
     },
     "payments": [
@@ -31305,7 +31812,20 @@
         "quote": null
       },
       "tracking": null,
-      "reverify": false
+      "reverify": false,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://comicstores.es/especial/envios-internacionales/16/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Says it takes orders to all EU countries, which includes the Netherlands, and to the rest of Europe.",
+            "text_he": "כותבת שהיא מקבלת הזמנות לכל מדינות האיחוד האירופי, ולכן גם להולנד, ולשאר אירופה."
+          }
+        ]
+      }
     }
   },
   {
@@ -31566,6 +32086,19 @@
           "text_he": "חינם מ-999.99 אירו, ומתחת לזה 24.90 עד 35 אירו.",
           "quote": null
         }
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://otakura.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
       }
     },
     "payments": [
@@ -31962,6 +32495,19 @@
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה\"ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://japandco.net/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
       }
@@ -33081,7 +33627,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.azcardtrading.it/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -33467,7 +34026,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://kaissagames.com/b2c_gr/shipping_cost",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers in Greece, and to Cyprus for EUR 40. No other EU country is named.",
+            "text_he": "שולחת בתוך יוון, ולקפריסין ב-40 אירו. אף מדינה אחרת באיחוד האירופי לא מצוינת."
+          }
+        ]
+      }
     }
   },
   {
@@ -34029,6 +34601,19 @@
             "text": "Ships to Italy and to a named list of European countries. Israel and the US are not on it.",
             "text_he": "שולחת לאיטליה ולרשימה של מדינות באירופה. ישראל וארה\"ב לא ברשימה.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.cartemagic.com/costi-di-spedizioni/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Lists the European countries it ships to, the Netherlands among them. The price is shown before the order is confirmed.",
+            "text_he": "מונה את המדינות באירופה שהיא שולחת אליהן, והולנד ביניהן. המחיר מופיע לפני אישור ההזמנה."
           }
         ]
       }
@@ -36850,6 +37435,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://victoryroadcollections.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The shop's checkout country list has only the US, so not the Netherlands or any other EU country.",
+            "text_he": "ברשימת המדינות שבקופה יש רק ארה\"ב, ולכן לא הולנד או מדינה אחרת באיחוד האירופי."
+          }
+        ]
       }
     },
     "payments": [
@@ -36979,6 +37577,19 @@
             "text": "Its checkout ships only within the US, so not to Israel.",
             "text_he": "הקופה שלה שולחת רק בתוך ארה\"ב, ולכן לא לישראל.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://isleofgamesaz.com/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The shop's checkout country list has only the US, so not the Netherlands or any other EU country.",
+            "text_he": "ברשימת המדינות שבקופה יש רק ארה\"ב, ולכן לא הולנד או מדינה אחרת באיחוד האירופי."
           }
         ]
       }
@@ -37719,6 +38330,19 @@
             "text": "The US is in the country list of its shipping page, marked with an asterisk that is not explained.",
             "text_he": "ארה\"ב מופיעה ברשימת המדינות בעמוד המשלוחים, עם כוכבית בלי הסבר.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.najada.games/en/shopping/shipping",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The country selector for its delivery methods has the EU countries, the Netherlands among them.",
+            "text_he": "בבורר המדינות של שיטות המשלוח מופיעות מדינות האיחוד האירופי, והולנד ביניהן."
           }
         ]
       }
@@ -38782,7 +39406,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.bescards.com/policies/shipping-policy",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers in the Netherlands and Belgium for EUR 4.99, free above EUR 250. The rest of Europe goes by FedEx.",
+            "text_he": "שולחת בהולנד ובבלגיה ב-4.99 אירו, וחינם מעל 250 אירו. לשאר אירופה המשלוח עם FedEx."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -38934,6 +39571,19 @@
             "text": "Ships to the US, from EUR 29.99 for a small parcel to EUR 57.99 for up to 5 kg.",
             "text_he": "שולחת לארה\"ב, מ-29.99 אירו לחבילה קטנה ועד 57.99 אירו לחבילה של עד 5 ק\"ג.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://trader-online.de/en/shipping-and-charges/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The price table names most EU countries. A parcel of up to 2 kg to the Netherlands costs EUR 13.99.",
+            "text_he": "בטבלת המחירים מופיעות רוב מדינות האיחוד האירופי. חבילה עד 2 ק\"ג להולנד עולה 13.99 אירו."
           }
         ]
       }
@@ -39213,7 +39863,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://arlytrading.nl/levertijd-en-verzendkosten/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers in the Netherlands, its own country, for EUR 5.95. No delivery to another country is named.",
+            "text_he": "שולחת בתוך הולנד, המדינה שלה, ב-5.95 אירו. לא מצוין משלוח למדינה אחרת."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -40044,7 +40707,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://adventurecardz.de/policies/shipping-policy",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers in Germany, and to Austria and the Netherlands for EUR 15.99.",
+            "text_he": "שולחת בתוך גרמניה, ולאוסטריה ולהולנד ב-15.99 אירו."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -40181,6 +40857,19 @@
             "text": "The US is in its list of destinations. It warns that import fees may be added.",
             "text_he": "ארה\"ב מופיעה ברשימת היעדים שלה, עם אזהרה שייתכנו תשלומי יבוא.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://unicorncards.co.uk/international_shipping",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to Europe. EU orders take about 5 to 7 working days, with VAT paid in advance. No EU country is named.",
+            "text_he": "שולחת לאירופה. הזמנות לאיחוד האירופי מגיעות תוך כ-5 עד 7 ימי עסקים, והמע\"מ משולם מראש. אף מדינה באיחוד לא מצוינת."
           }
         ]
       }
@@ -40884,6 +41573,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.lacitedesnuages.be/en/delivery",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Gives delivery prices for EU countries, and names the Netherlands.",
+            "text_he": "מפרסמת מחירי משלוח למדינות באיחוד האירופי, ומציינת את הולנד."
+          }
+        ]
       }
     },
     "payments": [
@@ -41256,6 +41958,19 @@
             "text": "The US is in the shop's checkout country list.",
             "text_he": "ארה״ב מופיעה ברשימת המדינות בקופה של החנות.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://titancards.co.uk/meta.json",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and other EU countries are in the shop's checkout country list.",
+            "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
       }
@@ -42008,7 +42723,20 @@
         "quote": null
       },
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to Europe in 5 to 10 working days, from GBP 4.45, or from GBP 8.95 with tracking. No country is named.",
+            "text_he": "שולחת לאירופה תוך 5 עד 10 ימי עסקים, החל מ-4.45 ליש\"ט, או מ-8.95 ליש\"ט עם מעקב. אף מדינה לא מצוינת."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -43559,7 +44287,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://phoenixtcg.eu/policies/shipping-policy",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships cards to every EU country except France. Up to 2 kg to the Netherlands costs EUR 20.",
+            "text_he": "שולחת קלפים לכל מדינות האיחוד האירופי חוץ מצרפת. עד 2 ק\"ג להולנד עולים 20 אירו."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -44051,6 +44792,19 @@
           "text_he": "12.99 דולר קנדי, או חינם בהזמנה מעל 199 דולר קנדי.",
           "quote": null
         }
+      },
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://kingdomtitans.ca/policies/shipping-policy",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only to Canada and the US, so not to the Netherlands or any other EU country.",
+            "text_he": "שולחת רק לקנדה ולארה\"ב, ולכן לא להולנד או למדינה אחרת באיחוד האירופי."
+          }
+        ]
       }
     },
     "payments": [
@@ -44207,7 +44961,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://animeworld.gr/methodoi-apostolis/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships within the EU by FedEx. No country is named, but the Netherlands is in the EU. Prices of EUR 20 and EUR 35 are given.",
+            "text_he": "שולחת בתוך האיחוד האירופי עם FedEx. העמוד לא מונה מדינות, אבל הולנד נמצאת באיחוד. מצוינים מחירים של 20 ו-35 אירו."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -44380,6 +45147,19 @@
             "text": "Delivers only in Italy.",
             "text_he": "שולחת רק בתוך איטליה.",
             "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://sharkard.com/policies/terms-of-service",
+            "checked_at": "2026-12-28T12:03:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers only in Italy, so not to the Netherlands or any other EU country.",
+            "text_he": "שולחת רק בתוך איטליה, ולכן לא להולנד או למדינה אחרת באיחוד האירופי."
           }
         ]
       }
@@ -45429,7 +46209,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://www.epicpulls.gr/tropoi-apostolis/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers in Greece, and to Cyprus from EUR 12. For any other country it asks buyers to get in touch.",
+            "text_he": "שולחת בתוך יוון, ולקפריסין החל מ-12 אירו. לכל מדינה אחרת היא מבקשת ליצור קשר."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -45940,7 +46733,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Offers its products in the European Economic Area. Outside France, Belgium and Luxembourg, customer service sets the delivery price.",
+            "text_he": "מציעה את המוצרים באזור הכלכלי האירופי. מחוץ לצרפת, בלגיה ולוקסמבורג, שירות הלקוחות קובע את מחיר המשלוח."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -46548,6 +47354,19 @@
             "quote": null
           }
         ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://bangerpack.se/sidor/vanliga-fragor",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships from bangerpack.com to 19 other EU countries, the Netherlands among them.",
+            "text_he": "שולחת דרך bangerpack.com ל-19 מדינות אחרות באיחוד האירופי, והולנד ביניהן."
+          }
+        ]
       }
     },
     "payments": [
@@ -46694,7 +47513,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to Spain, Europe and Latin America. No other European country is named.",
+            "text_he": "שולחת לספרד, לאירופה ולאמריקה הלטינית. אף מדינה אחרת באירופה לא מצוינת."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -48694,7 +49526,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers in the Netherlands for EUR 6.95 and to Belgium for EUR 8.95, free from EUR 150.",
+            "text_he": "שולחת בתוך הולנד ב-6.95 אירו ולבלגיה ב-8.95 אירו, וחינם מ-150 אירו."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -48852,7 +49697,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://speelgoedwestland.nl/policies/shipping-policy",
+            "checked_at": "2026-12-30T10:19:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers to 16 European countries. Inside the Netherlands it costs EUR 5.95, free above EUR 50.",
+            "text_he": "שולחת ל-16 מדינות באירופה. בתוך הולנד המשלוח עולה 5.95 אירו, וחינם מעל 50 אירו."
+          }
+        ]
+      }
     },
     "payments": [],
     "terms": [
