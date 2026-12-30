@@ -4,6 +4,7 @@ import { landedUnit } from "../assumptions";
 import { trustLink } from "../cards";
 import { credibilityOf } from "../credibility";
 import { EDITIONS, productById, supplierById } from "../data";
+import { englishFirst } from "../offers";
 import { formatDate, formatStamp } from "../dates";
 import { fitsPrefs, priceOf } from "../hotprefs";
 import { html, type Html } from "../html";
@@ -63,7 +64,7 @@ const sortAsked = (params: URLSearchParams): Sort => { const s = params.get("sor
 /** What is not known goes last, whichever way the list is sorted. */
 function sorted(items: Opportunity[], sort: Sort): Opportunity[] {
   const by = SORTS[sort];
-  if (!by) return items.toSorted((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || Number(b.promising) - Number(a.promising) || b.score - a.score);
+  if (!by) return items.toSorted((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || englishFirst(productById.get(a.product), productById.get(b.product)) || Number(b.promising) - Number(a.promising) || b.score - a.score);
   return items.map((i) => [i, by(i)] as const).toSorted(([, a], [, b]) => (a === null ? 1 : 0) - (b === null ? 1 : 0) || (a ?? 0) - (b ?? 0)).map(([i]) => i);
 }
 

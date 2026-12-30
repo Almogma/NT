@@ -37,6 +37,9 @@ export function byPrice(a: Lead, b: Lead): number {
   return rank(a) - rank(b) || (a.perBox ?? a.converted ?? 0) - (b.perBox ?? b.converted ?? 0);
 }
 
+/** The owner buys mainly English cards, so these stand first. The rest are shown after them, none before another. */
+export const englishFirst = (a: Product | undefined, b: Product | undefined): number => Number(b?.language === "en") - Number(a?.language === "en");
+
 /** Offers someone can act on now. */
 export const openLeads = (all: Offer[]): Lead[] => all.filter(isOpen).map((o) => toLead(o)).toSorted(byPrice);
 

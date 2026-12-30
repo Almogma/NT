@@ -11,7 +11,7 @@ import { icon } from "../icons";
 import { age, countryName, flag, kindName, languageName, productLabel, state, yesNo } from "../labels";
 import { isCredible, reachOf } from "../market";
 import { formatAbout, showPrice } from "../money";
-import { byPrice, comparable, displayCurrency, isOpen, offerKey, toLead, type Lead } from "../offers";
+import { byPrice, comparable, displayCurrency, englishFirst, isOpen, offerKey, toLead, type Lead } from "../offers";
 import { withinPremium } from "../msrp";
 import { known, offerPremium, premiumBadge, premiumDetails } from "../premiums";
 import { isClosed, postCard } from "../posts";
@@ -119,8 +119,8 @@ const inTab = (params: URLSearchParams, leads: Lead[]): Lead[] => leads.filter((
 export const matchOffers = (params: URLSearchParams): Lead[] => inTab(params, wantedOffers(params)).filter((l) => !params.has("instock") || inStock(l.offer));
 
 const scoreOf = (l: Lead): number | null => credibilityOf(l.supplier.id).score;
-/** The most credible store first. In one store: what is open for sure, then the best price. */
-export const byTrust = (a: Lead, b: Lead): number => (scoreOf(b) ?? -1) - (scoreOf(a) ?? -1) || byStock(a, b) || byPrice(a, b);
+/** English cards first, and among them the most credible store. In one store: what is open for sure, then the best price. */
+export const byTrust = (a: Lead, b: Lead): number => englishFirst(a.product, b.product) || (scoreOf(b) ?? -1) - (scoreOf(a) ?? -1) || byStock(a, b) || byPrice(a, b);
 
 /** One line for each offer: who sells, how credible the store is, the price and whether it reaches the owner. A press opens the rest. */
 function orderRow({ offer: o, product, supplier, perBox }: Lead, extra: Html): Html {
