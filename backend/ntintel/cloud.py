@@ -995,7 +995,7 @@ class Pass:
             product = self.products.get(found.product or "") if sure else None
             codes = [product.code] if product and product.code else []
             suffix = f" ({codes[0]})" if codes else ""
-            selling = found.product and social.subject(post.text) in ("preorder", "restock")
+            selling = found.product and social.sells(post.text)
             item = self._add(
                 f"discord:{post.id}",
                 kind="social_post",
