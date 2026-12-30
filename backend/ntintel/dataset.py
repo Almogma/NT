@@ -260,6 +260,12 @@ class Delivery(Model):
     delivery_time: Claim | None = None
 
 
+class EuropeDelivery(Delivery):
+    """Whether a shop delivers to EU countries beyond its own, or to the Netherlands."""
+
+    netherlands: Literal["yes", "no"] | None = None  # None when the page does not say which
+
+
 class Destination(Model):
     """What a shop itself says about one narrower destination."""
 
@@ -301,6 +307,7 @@ class Shipping(Model):
     cost: Claim | None = None
     israel_rate: IsraelRate | None = None
     usa: Delivery | None = None
+    europe: EuropeDelivery | None = None
     arizona: Destination | None = None
     shipmycards: Destination | None = None
     origins: list[Origin] = []
@@ -1230,6 +1237,13 @@ def _on_host(url: HttpUrl, hosts: set[str]) -> bool:
     return any(f".{url.host or ''}".endswith(f".{host}") for host in hosts)
 
 
+EUROPE = re.compile(
+    r"\bEurope|\bEU\b|\b(Austria|Belgium|Bulgaria|Croatia|Cyprus|Czech|Denmark|Estonia|Finland|France"
+    r"|Germany|Greece|Hungary|Ireland|Italy|Latvia|Lithuania|Luxembourg|Malta|Netherlands|Poland"
+    r"|Portugal|Romania|Slovakia|Slovenia|Spain|Sweden)\b"
+)
+
+
 def _names_israel(claim: Claim) -> bool:
     return "israel" in claim.text.lower()
 
@@ -1259,6 +1273,15 @@ def _supplier_conflicts(supplier: Supplier) -> list[str]:
         place = getattr(supplier.shipping, name)
         if place and not any(w in c.text.lower() for c in place.evidence for w in words):
             problems.append(f"{label}: the evidence for {name} never mentions it")
+
+    if europe := supplier.shipping.europe:
+        said = " ".join(c.text for c in europe.evidence)
+        if not EUROPE.search(said):
+            problems.append(f"{label}: the evidence for Europe never names it")
+        if europe.netherlands and "netherlands" not in said.lower():
+            problems.append(f"{label}: the evidence never names the Netherlands")
+        if europe.answer == "no" and europe.netherlands == "yes":
+            problems.append(f"{label}: a shop that delivers to the Netherlands delivers to Europe")
 
     paypal = any(p.method == "paypal" for p in supplier.payments)
     if paypal and supplier.accepts_paypal is not True:
@@ -1646,7 +1669,12 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             *shipping.evidence,
             *(
                 c
-                for place in (shipping.usa, shipping.arizona, shipping.shipmycards)
+                for place in (
+                    shipping.usa,
+                    shipping.europe,
+                    shipping.arizona,
+                    shipping.shipmycards,
+                )
                 if place
                 for c in (*place.evidence, place.cost, place.delivery_time)
                 if c

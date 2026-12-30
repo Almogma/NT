@@ -1,10 +1,10 @@
 /** Whether a store delivers to each place the owner can receive at, as far as its own pages say. */
 import scoring from "../../data/scoring.json";
-import type { Claim, DestinationRecord, Supplier } from "./data";
+import type { Claim, DestinationRecord, Shipping, Supplier } from "./data";
 import { daysBetween, today } from "./dates";
 import { shippingStatus } from "./stores";
 
-export const PLACES = ["israel", "usa", "arizona", "shipmycards"] as const;
+export const PLACES = ["israel", "usa", "europe", "arizona", "shipmycards"] as const;
 export type Place = (typeof PLACES)[number];
 
 /** "verified" is the checkout itself, "policy" is what a page says. "unknown" is never a no. */
@@ -25,6 +25,8 @@ export interface PlaceAnswer {
   deliveryTime: Claim | null;
   /** The answer follows from the one about the USA. No page names this address itself. */
   fromUsa?: true;
+  /** Only for Europe: whether the Netherlands is among the countries, or null when the page does not say. */
+  netherlands?: "yes" | "no" | null;
 }
 
 const NOT_READ: PlaceAnswer = { status: "unknown", before: null, evidence: [], checkedAt: null, cost: null, deliveryTime: null };
@@ -45,12 +47,13 @@ function toIsrael(s: Supplier, now: string): PlaceAnswer {
   return answer(status, evidence, now, { cost, deliveryTime }, s.shipping.reverify);
 }
 
-function toUsa(s: Supplier, now: string): PlaceAnswer {
-  const usa = s.shipping.usa;
-  if (!usa) return NOT_READ;
-  const status = usa.answer === "no" ? "unsupported" : fromCheckout(usa.evidence) ? "verified" : "policy";
-  return answer(status, usa.evidence, now, { cost: usa.cost ?? null, deliveryTime: usa.delivery_time ?? null }, s.shipping.reverify);
+function delivery(said: Shipping["usa"], now: string, failed?: boolean): PlaceAnswer {
+  if (!said) return NOT_READ;
+  const status = said.answer === "no" ? "unsupported" : fromCheckout(said.evidence) ? "verified" : "policy";
+  return answer(status, said.evidence, now, { cost: said.cost ?? null, deliveryTime: said.delivery_time ?? null }, failed);
 }
+/** The monitoring does not read this answer, so its failed looks say nothing about it. */
+const toEurope = ({ shipping: { europe } }: Supplier, now: string): PlaceAnswer => (europe ? { ...delivery(europe, now), netherlands: europe.netherlands ?? null } : NOT_READ);
 
 const recorded = (place: DestinationRecord | null | undefined, now: string): PlaceAnswer =>
   place ? answer(place.status, place.evidence, now, { cost: place.cost ?? null, deliveryTime: place.delivery_time ?? null }) : NOT_READ;
@@ -66,8 +69,8 @@ function americanAddress(place: DestinationRecord | null | undefined, usa: Place
 }
 
 export function destinationsOf(s: Supplier, now = today()): Record<Place, PlaceAnswer> {
-  const usa = toUsa(s, now);
-  return { israel: toIsrael(s, now), usa, arizona: americanAddress(s.shipping.arizona, usa, now), shipmycards: americanAddress(s.shipping.shipmycards, usa, now) };
+  const usa = delivery(s.shipping.usa, now, s.shipping.reverify);
+  return { israel: toIsrael(s, now), usa, europe: toEurope(s, now), arizona: americanAddress(s.shipping.arizona, usa, now), shipmycards: americanAddress(s.shipping.shipmycards, usa, now) };
 }
 
 /** Only these two are a yes. An old yes has to be checked again before it counts. */
