@@ -1,5 +1,5 @@
 import { AGENTS, REPORT_SECTIONS, agentHealth } from "../agent";
-import { factsOf, goesTo, matches } from "../explorer";
+import { factsOf, goesTo } from "../explorer";
 import { officialPrices } from "../msrp";
 import { heroScene, productArt } from "../art";
 import { cover } from "../cover";
@@ -27,6 +27,7 @@ import { openSheet } from "../sheet";
 import { load, save } from "../store";
 import { listRow } from "./listrow";
 import { newsBlock } from "./news";
+import { openNow } from "./reliable";
 import { hotZone } from "./hotzone";
 import { dealBoard, gameNews, marketToday, setsBlock, storesBlock } from "./home";
 import { kept, outside, rerender, section as plainSection, type View } from "../view";
@@ -120,10 +121,10 @@ const radar = (): Html[] => shownSuppliers
   .map(({ s }) => storeCard(s));
 
 /** The four places most visits are for. Each number is what its page shows. */
-const doors = (): Html => html`<nav class="doors" aria-label="${t("home.doors")}">
+const doors = (open = openNow()): Html => html`<nav class="doors" aria-label="${t("home.doors")}">
+  <a class="door-first" href="#/reliable">${icon("shield")}<b>${t("nav.reliable")}</b><small>${open ? tn("home.doors.now", open) : t("home.doors.now.none")}</small></a>
   <a href="#/products">${icon("cards")}<b>${t("nav.products")}</b><small>${tn("home.doors.products", products.length)}</small></a>
   <a href="#/hunter?state=open">${icon("target")}<b>${t("nav.hunter")}</b><small>${tn("home.doors.open", offers.filter(isOpen).length)}</small></a>
-  <a href="#/suppliers?reliable=1&sort=trust">${icon("shield")}<b>${t("home.reliable")}</b><small>${tn("home.doors.stores", matches(new URLSearchParams({ reliable: "1" })).length)}</small></a>
   <a href="#/radar">${icon("radar")}<b>${t("nav.radar")}</b><small>${t("home.doors.radar")}</small></a>
 </nav>`;
 

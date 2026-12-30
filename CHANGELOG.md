@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Reliable stores have a page of their own (`#/reliable`), first in the menu and on the home screen: the stores that can be ordered from now, highest score first, each with what is open, its language, price and price to the door. The page with every store and filter is under "More about stores"
 - The private page has a "Ready to order" tab: for each reliable store that lists the cards, which address to use, whether an account is needed and open, whether a payment that works for the owner is accepted, and what is still missing ([how](PRIVATE.md))
 - Send the bot a link to a shop and it answers with the score, the warning signs and whether to pay there, also when the score is low. A shop without a score is never called safe: its website gets a first check from outside, it goes first in the research, and the bot writes by itself when there is a result ([how](TELEGRAM.md))
 - The monitoring learns at what hours each store puts goods up, from pages it reads anyway, and gives the store an earlier turn in those hours, without more requests. Hours are told only when at least five different days point to them; until then the store's page says how many are known ([how](LIVE_STOCK.md#learned-hours))
