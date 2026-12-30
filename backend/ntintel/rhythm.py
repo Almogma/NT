@@ -153,7 +153,10 @@ class Rhythm(Model):
 def published(page: str, now: datetime) -> datetime | None:
     """When the product's page went up, if the page says it. None when it names several times,
     because then they are of other products too."""
-    found = {datetime.fromisoformat(text) for text in PUBLISHED.findall(page)}
+    try:
+        found = {datetime.fromisoformat(text) for text in PUBLISHED.findall(page)}
+    except ValueError:  # Such as month 13. The stock on the page is still worth reading.
+        return None
     if len(found) != 1 or (at := found.pop()) > now:
         return None
     return at.astimezone(UTC)

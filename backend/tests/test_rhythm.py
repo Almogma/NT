@@ -90,6 +90,15 @@ def test_an_opening_is_noted_with_the_last_reading_that_found_it_closed(site):  
     assert len(check("140", "PreOrder")) == 1  # nothing opened, and each pass here starts anew
 
 
+@pytest.mark.parametrize("time", ["0000-00-00T00:00:00Z", "2026-13-01T00:00:00Z"])
+def test_a_time_that_does_not_exist_leaves_the_offer_readable(site, time):  # noqa: F811
+    page = shop_page("150", "PreOrder") + f'{{"published_at":"{time}"}}'
+    run = site.check({"shop-nosolomerch": page})
+    assert run.state.sources["shop-nosolomerch"].failures == 0
+    assert [o.price_minor for o in run.live.offers] == [15000]
+    assert not run.habits.shops
+
+
 def test_a_damaged_file_does_not_stop_a_pass_and_is_not_written_over(tmp_path):
     assert rhythm.load(tmp_path) == Rhythm()
     (tmp_path / rhythm.FILE).write_text("{")
