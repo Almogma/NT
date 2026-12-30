@@ -1,13 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { products, supplierById, suppliers, type Offer } from "../src/data";
+import { products, supplierById, suppliers, type Offer, type Supplier } from "../src/data";
 import type { Rates } from "../src/money";
 import { alerts, baselineOf, confirmedUnits, exposure, money, progress, purchases, ratio, timeline, unscheduled } from "./calc";
 import { LIMITS, newOrder, NO_PLAN, type Order, type SavedScenario } from "./model";
 import { doubts, earlier, fingerprint, fromClaude, fromTable, fromText, priceOf, problems, productOf, toCurrency, toDate, tidy, toLanguage, toNumber, toOrder, unitOf } from "./quotes";
+import { important, inOrder, readiness } from "./ready";
 import { blankScenario, fill, lineFrom, otherWays, outcome, reroute } from "./scenario";
 import { fromCsv, fromMail, fromXlsx, toXlsx, unzip, zip } from "./sheets";
 import { find, forSite, joinCollection, joinNote, readCollections, relation, storesFor, type Collection, type Shelf } from "./shelf";
-import { checkBackup, Clash, dealsIn, joinSettings, lock, merge, siteFile, split, unlock, Vault, type Data, type Db } from "./vault";
+import { checkBackup, Clash, dealsIn, joinSettings, lock, merge, siteFile, split, unlock, Vault, type Data, type Db, type Row } from "./vault";
 
 const rates: Rates = { ilsPer: { ILS: 1, USD: 4, EUR: 5, JPY: 0.025 }, date: "2026-12-24", source: "test" };
 // Packaging is set here, so that research cannot change what the sums should be.
@@ -403,3 +404,63 @@ describe("the owner's supplier lists", () => {
 });
 
 it("still finds the suppliers these tests use", () => expect(supplierById.has(shop.id) && supplierById.has(other.id)).toBe(true));
+
+describe("ready to order", () => {
+  const full = (id: string) => ({ id, data: { name: "Sample", line1: "1 Sample St", city: "Sample", zip: "1", country: "Sample", phone: "1" } });
+  const place = (answer: "yes" | "no", netherlands?: "yes") => ({ answer, evidence: [{ url: "https://shop.example/shipping", checked_at: new Date().toISOString(), kind: "retailer_page", text: "Sample" }], cost: null, netherlands });
+  const store = (over: object = {}): Supplier =>
+    ({ ...structuredClone(shop), id: "sample-ready", name: "Sample", status: "needs_verification", kind: "retailer", naruto_listed: true, accepts_paypal: null, ships_to_israel: null, risks: [], payments: [{ method: "paypal" }, { method: "bank_transfer" }], shipping: { ...structuredClone(shop.shipping), status: "not_investigated", evidence: [], usa: null, europe: null, arizona: null, shipmycards: null, reverify: false }, ...over }) as unknown as Supplier;
+  const sends = (s: Supplier, to: object): Supplier => ({ ...s, shipping: { ...s.shipping, ...to } }) as Supplier;
+  const all = (over: Partial<{ settings: Row[]; accounts: Row[]; addresses: Row[]; replies: Row[] }> = {}) => {
+    const r = { settings: [], accounts: [], addresses: ["israel", "us", "redbox-us", "redbox-eu"].map(full), replies: [], ...over };
+    return { ...r, relation: (id: string) => relation(id, [], r.accounts, r.replies) };
+  };
+  const wallet = { id: "wallet", data: { paypal: "yes" } };
+  const marks = (data: object) => ({ id: "ready.sample-ready", data: data as Data });
+  const told = (yes: boolean) => [{ id: "sample-ready", data: { ships_to_israel: yes } }];
+
+  it("says ready only when address, account and payment are all known to work", () => {
+    const r = readiness(store(), all({ replies: told(true), settings: [wallet, marks({ guest: "yes" })] }));
+    expect([r.address.use, r.address.state, r.account.state, r.pay.state, r.state]).toEqual(["israel", "ready", "ready", "ready", "ready"]);
+    expect(readiness(store(), all({ replies: told(true), settings: [wallet] }))).toMatchObject({ state: "unknown", account: { why: "account.unknown" } });
+    expect(readiness(store(), all({ replies: told(true), settings: [marks({ guest: "yes" })] })).pay.why).toBe("pay.wallet");
+  });
+  it("never calls a forwarder's address ready before someone read the terms", () => {
+    const american = sends(store(), { usa: place("yes") });
+    expect(readiness(american, all()).address).toMatchObject({ state: "unknown", why: "address.terms", use: "us" });
+    expect(readiness(american, all({ settings: [marks({ forwarder: "yes" })] })).address).toMatchObject({ state: "ready", use: "us" });
+    expect(readiness(american, all({ settings: [marks({ forwarder: "no" })] })).address.use).toBeNull();
+    const refuses = sends(store(), { usa: place("yes"), europe: place("yes", "yes"), shipmycards: { status: "unsupported", evidence: [] } });
+    expect(readiness(refuses, all()).address.use).toBeNull();
+    const europe = sends(store(), { europe: place("yes") });
+    expect(readiness(europe, all({ settings: [marks({ forwarder: "yes" })] })).address).toMatchObject({ state: "unknown", why: "address.netherlands", use: "redbox-eu" });
+  });
+  it("asks for an address that is not saved, or lacks a line", () => {
+    const half = full("israel");
+    half.data.phone = "";
+    expect(readiness(store(), all({ replies: told(true), addresses: [half] })).address).toMatchObject({ state: "missing", why: "address.save", use: "israel" });
+  });
+  it("follows the account the owner has", () => {
+    const at = (data: Data, settings: Row[] = []) => readiness(store(), all({ accounts: [{ id: "sample-ready", data }], settings })).account.why;
+    expect(at({ status: "created" })).toBe("account.address");
+    expect(at({ status: "active", destination: "israel" })).toBe("account.ok");
+    expect(at({ status: "failed" })).toBe("account.fix");
+    expect(at({ status: "available" }, [marks({ guest: "no" })])).toBe("account.open");
+  });
+  it("does not call a payment without protection ready", () => {
+    const bank = store({ payments: [{ method: "bank_transfer" }] });
+    expect(readiness(bank, all({ settings: [{ id: "wallet", data: { bank_transfer: "yes" } }] })).pay).toMatchObject({ state: "missing", why: "pay.unsafe" });
+    expect(readiness(store({ payments: [{ method: "paypal" }] }), all({ settings: [{ id: "wallet", data: { paypal: "no" } }] })).pay.why).toBe("pay.none");
+    expect(readiness(store({ payments: [] }), all({ settings: [wallet] })).pay.why).toBe("pay.unknown");
+  });
+  it("lists reliable stores that sell and can deliver, and what the owner added or took out", () => {
+    const s = store();
+    const ids = (records: ReturnType<typeof all>, score = 80, x = s) => important([x], records, () => score).length;
+    expect([ids(all({ replies: told(true) })), ids(all()), ids(all({ replies: told(true) }), 69), ids(all({ replies: told(true) }), 80, { ...s, kind: "distributor" })]).toEqual([1, 0, 0, 0]);
+    expect([ids(all({ settings: [marks({ list: "in" })] }), 10), ids(all({ replies: told(true), settings: [marks({ list: "out" })] }))]).toEqual([1, 0]);
+  });
+  it("puts what is open first, then what is missing", () => {
+    const r = (id: string, state: "ready" | "missing" | "unknown", open = false) => ({ id, state, open: open ? [{}] : [] }) as unknown as Parameters<typeof inOrder>[0][number];
+    expect(inOrder([r("a", "ready"), r("b", "missing"), r("c", "unknown"), r("d", "ready", true)], () => 80).map((x) => x.id)).toEqual(["d", "b", "c", "a"]);
+  });
+});

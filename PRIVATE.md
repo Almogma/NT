@@ -18,6 +18,7 @@ The public site and the page never talk to each other. The site cannot send anyt
 
 ## What it does
 
+- **Ready to order.** For each reliable store (70 and up) that lists the cards and can reach one of the saved addresses: which address to use, whether an account is needed and open, and whether a payment that works for the owner is accepted. An address of a forwarder counts as ready only after someone read that the store accepts it, and a payment without protection never does. What the owner marks is kept in `settings`: `wallet` for the ways to pay, never a number, and `ready.<store id>` for what they saw at a store.
 - **Quotes.** Pasted text, saved mail, PDF, pictures, Excel, CSV and WhatsApp exports. Claude reads them under the owner's account, or fixed rules do without it. Beside each value stands the wording it came from. The product is recognised by the same rules as on the site, and what does not fit, such as another card game, is shown. A wording that is not in the original is marked, and what came from a picture is always marked. Nothing becomes an order before the owner approves it.
 - **Orders.** What was paid or confirmed, apart from what is only being discussed. Records of one store with the same order number are shown as one order, with its goods, shipping and total. Shipping that was paid counts as money at risk. The page warns 30 days before the last day to open a payment dispute.
 - **Planning.** Targets against what was requested, confirmed, paid and received; the budget; payments by month until the last release.

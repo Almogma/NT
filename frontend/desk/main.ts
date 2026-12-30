@@ -10,6 +10,7 @@ import { baselineOf, confirmedUnits, dues, exposure, money, progress, purchaseOf
 import { approve, editInstalment, editLimits, editOrder, editPlan, editQuote, editScenario, editTarget, guard, keep, notice, open, scenarioById, sure } from "./forms";
 import { receive } from "./inbox";
 import { newOrder, type Channel, type Order, type SavedScenario } from "./model";
+import { editReady, readyActions, readyField } from "./prepare";
 import { blankScenario, fill, forwarderOf, reroute } from "./scenario";
 import { editSet, editShop, filterField, shopActions } from "./shops";
 import { joinCollection, joinNote, readCollections } from "./shelf";
@@ -47,7 +48,7 @@ function draw(): void {
   root.hidden = tab === "accounts";
   document.documentElement.classList.remove("desk-wait");
   if (tab === "accounts") return;
-  const typed = new Map([...root.querySelectorAll<HTMLInputElement>("input:not([type=file]),textarea,select")].map((f) => [f.id, f.value]));
+  const typed = new Map([...root.querySelectorAll<HTMLInputElement>("input:not([type=file]),textarea,select:not([data-way])")].map((f) => [f.id, f.value]));
   const files = new Map([...root.querySelectorAll<HTMLInputElement>("input[type=file]")].map((f) => [f.id, f]));
   const opened = new Set([...root.querySelectorAll("details")].flatMap((d, i) => (d.open ? [i] : [])));
   const same = root.dataset.tab === tab;
@@ -252,6 +253,7 @@ const actions: Record<string, (value: string, button: HTMLElement) => unknown> =
     await send(`tcg-ma-private-${today()}.json`, password ? await lock(text, password) : text);
   }),
   ...shopActions(() => draw()),
+  ...readyActions(() => draw()),
   sitefile: () => send(`tcg-ma-backup-${today()}.json`, siteFile(forTheSite(), orders(), gameOf)),
   wipe: () => ($<HTMLInputElement>("k-wipe").value.trim() !== w("d.wipe.key") ? notice(w("d.wipe.word")) : guard(async () => (await app.vault!.wipe(), notice(w("d.wiped"))))),
 };
@@ -269,6 +271,7 @@ root.addEventListener("input", (e) => {
 });
 root.addEventListener("change", (e) => {
   const f = e.target as HTMLInputElement;
+  if (f instanceof HTMLSelectElement && readyField(f)) return;
   const file = f.files?.[0];
   if (f.id === "k-file") ((ui.file = file ?? null), (root.querySelector("[data-file]")!.textContent = file?.name ?? w("q.file")));
   if (!file || (f.id !== "k-site" && f.id !== "k-restore")) return;
@@ -348,7 +351,7 @@ async function start(): Promise<void> {
   if (!db) return void ((app.failed = true), clearTimeout(late), draw());
   app.vault = new Vault(db);
   let begun = false;
-  for (const kind of [...KEPT, "history", "backups", "accounts", "replies"] as const)
+  for (const kind of [...KEPT, "history", "backups", "accounts", "addresses", "replies"] as const)
     db.collection(kind).onSnapshot(
       (snap) => {
         rows[kind] = snap.docs.map((d) => ({ id: d.id, data: d.data() as Data }));
@@ -396,6 +399,7 @@ export interface Kept {
       if (o.kind === "scenario") editScenario(d, budget());
       if (o.kind === "shop") editShop(o.id, d);
       if (o.kind === "set") editSet(o.id, d);
+      if (o.kind === "ready") editReady(o.id, d);
       if (o.kind === "quote") editQuote(o.id.split(":")[0]!, Number(o.id.split(":")[1]), d);
     }, 200);
     setTimeout(() => clearInterval(wait), 30_000);

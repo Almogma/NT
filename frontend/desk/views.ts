@@ -11,14 +11,16 @@ import { doubts, earlier, priceOf, problems, productOf, supplierOf } from "./quo
 import { above, otherWays, outcome, reroute } from "./scenario";
 import { app, bar, cash, cashOf, choose, country, day, fact, FACTS_ON, forTheSite, fromSite, he, ils, instalments, lastRelease, limits, orders, pill, plan, productName, quotes, rates, rows, say, scenarios, scores, shelf, short, stageName, sum, targets, unitName } from "./state";
 import { text } from "./forms";
+import { prepare } from "./prepare";
+import type { State } from "./ready";
 import { shops } from "./shops";
 import { w, type Word } from "./text";
 import { t as site } from "../src/i18n";
 import type { Data } from "./vault";
 
-export const PAGES = ["home", "orders", "quotes", "plan", "compare", "suppliers", "risk", "data"] as const;
+export const PAGES = ["home", "ready", "orders", "quotes", "plan", "compare", "suppliers", "risk", "data"] as const;
 export type Page = (typeof PAGES)[number];
-export const ui = { by: "supplier" as "supplier" | "country", done: false, history: 8, reading: false, file: null as File | null, shops: { by: "", to: "", q: "", shown: 24 } };
+export const ui = { by: "supplier" as "supplier" | "country", done: false, history: 8, reading: false, file: null as File | null, shops: { by: "", to: "", q: "", shown: 24 }, ready: { state: "" as State | "" | "open", shown: 24 } };
 
 export const band = (title: string, body: Html, more: { lead?: string; button?: Html } = {}): Html =>
   html`<section class="band"><div class="in"><div class="row between"><h2>${title}</h2>${more.button}</div>${more.lead && html`<p class="muted">${more.lead}</p>`}${body}</div></section>`;
@@ -243,7 +245,7 @@ function after(list: Entry[], i: number): Data | null {
   const [kind, id] = e.path.split("/") as [keyof typeof rows, string];
   return rows[kind]?.find((r) => r.id === id)?.data ?? null;
 }
-const settingName = (id: string): string => (id.startsWith("note.") ? `${w("n.title")}: ${supplierById.get(id.slice(5))?.name ?? id.slice(5)}` : id.replace(/^(site|col|view)\./, ""));
+const settingName = (id: string): string => (id === "wallet" ? w("v.wallet") : id.startsWith("ready.") ? `${w("p.ready")}: ${supplierById.get(id.slice(6))?.name ?? id.slice(6)}` : id.startsWith("note.") ? `${w("n.title")}: ${supplierById.get(id.slice(5))?.name ?? id.slice(5)}` : id.replace(/^(site|col|view)\./, ""));
 function changes(): Html {
   const list = history();
   if (!list.length) return nothing(w("d.history.none"));
@@ -268,4 +270,4 @@ function data(): Html {
     ${band(w("d.wipe"), html`<p>${w("d.wipe.text")}</p><div class="row"><label class="k-narrow">${w("d.wipe.word")}<input type="text" id="k-wipe" autocomplete="off" /></label>${button("wipe", w("d.wipe"))}</div>`)}`;
 }
 
-export const VIEWS: Record<Page, () => Html> = { home, orders: ordering, quotes: inbox, plan: planning, compare, suppliers: shops, risk, data };
+export const VIEWS: Record<Page, () => Html> = { home, ready: prepare, orders: ordering, quotes: inbox, plan: planning, compare, suppliers: shops, risk, data };

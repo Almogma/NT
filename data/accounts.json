@@ -1380,5 +1380,40 @@
       "text_he": "סעיף 9 אוסר איסוף מידע מהאתר בכלים אוטומטיים.",
       "quote": null
     }
+  },
+  {
+    "supplier": "alphaspel",
+    "to_buy": "required",
+    "audience": null,
+    "register_url": null,
+    "sign_in": "password",
+    "evidence": [
+      {
+        "url": "https://alphaspel.se/international-orders/",
+        "checked_at": "2026-12-30T11:16:00Z",
+        "kind": "retailer_page",
+        "text": "To place an order you must first register an account.",
+        "text_he": "כדי להזמין חייבים קודם לפתוח חשבון.",
+        "quote": "To place an order, you must first register an account."
+      }
+    ],
+    "benefits": [
+      {
+        "kind": "buying",
+        "free": null,
+        "evidence": {
+          "url": "https://alphaspel.se/international-orders/",
+          "checked_at": "2026-12-30T11:16:00Z",
+          "kind": "retailer_page",
+          "text": "To place an order you must first register an account.",
+          "text_he": "כדי להזמין חייבים קודם לפתוח חשבון.",
+          "quote": "To place an order, you must first register an account."
+        }
+      }
+    ],
+    "paid_membership": null,
+    "limits": [],
+    "automation": "unchecked",
+    "automation_evidence": null
   }
 ]

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The private page has a "Ready to order" tab: for each reliable store that lists the cards, which address to use, whether an account is needed and open, whether a payment that works for the owner is accepted, and what is still missing ([how](PRIVATE.md))
 - Every store says whether it also ships to Europe, and whether that includes the Netherlands, with the page that says so, in both games. The stores page can be narrowed by it. Where no page answered yet, it says so (`shipping.europe`)
 - What shops announce themselves reaches the bot. Mails about Naruto or blisters from stores scored 70 or more come as a push within about a minute, with a button to the product at the address we know; the script in the owner's Google account now makes its key by itself and leaves out signup confirmations and answers ([how](MAIL.md)). Announcement channels of twelve reliable stores' Discord servers are recognised by server, read every three minutes once the owner follows them, and pushed only when the store speaks of orders or stock ([how](SOCIAL.md))
 - Every listing says which language it is in, wherever it is named, and a list of stores says it for what was searched, so a blister is never just "a blister". Where the store's page does not name the language, that is said beside it (`language_stated`)

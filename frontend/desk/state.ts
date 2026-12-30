@@ -15,7 +15,7 @@ declare const __RATES__: Rates | null;
 declare const __FACTS__: string;
 export const FACTS_ON = __FACTS__;
 
-export const rows: Record<Kept | "history" | "backups" | "accounts" | "replies", Row[]> = { orders: [], targets: [], instalments: [], scenarios: [], quotes: [], settings: [], history: [], backups: [], accounts: [], replies: [] };
+export const rows: Record<Kept | "history" | "backups" | "accounts" | "addresses" | "replies", Row[]> = { orders: [], targets: [], instalments: [], scenarios: [], quotes: [], settings: [], history: [], backups: [], accounts: [], addresses: [], replies: [] };
 export const app: { vault: Vault | null; ready: Set<string>; failed: boolean; claude: { ask: ((prompt: string, images: Blob[]) => Promise<unknown>) | null; images: boolean }; save: ((name: string, data: string | Uint8Array<ArrayBuffer>) => Promise<void>) | null; upload: ((file: Blob) => Promise<string>) | null } = {
   vault: null, ready: new Set(), failed: false, claude: { ask: null, images: false }, save: null, upload: null,
 };
