@@ -320,5 +320,9 @@
   "Marked \"Coming soon\" and also sold out. The page shows EUR 0.01, which is not a real price.": "מסומן \"בקרוב\" וגם אזל. בעמוד מופיע 0.01 אירו, וזה לא מחיר אמיתי.",
   "The page shows it in stock and takes orders, does not say how many boxes there are, and describes one box of 24 packs.": "לפי העמוד הוא במלאי ואפשר להזמין. לא כתוב כמה בוקסים יש, והתיאור הוא של בוקס אחד של 24 חבילות.",
   "Listed for August 2027, and marked sold out. The page shows EUR 0.01, which is not a real price.": "מופיע לאוגוסט 2027, ומסומן כאזל. בעמוד כתוב 0.01 אירו, וזה לא מחיר אמיתי.",
-  "Paid when ordering. The page promises delivery by 2 July 2027 at the latest.": "משלמים בזמן ההזמנה. העמוד מבטיח משלוח עד 2 ביולי 2027 לכל המאוחר."
+  "Paid when ordering. The page promises delivery by 2 July 2027 at the latest.": "משלמים בזמן ההזמנה. העמוד מבטיח משלוח עד 2 ביולי 2027 לכל המאוחר.",
+  "The page shows a pre-order button and is also labelled sold out, so it is not clear whether it takes orders.": "בעמוד יש כפתור הזמנה מוקדמת וגם תווית \"אזל\", ולכן לא ברור אם אפשר להזמין.",
+  "The pre-order is sold out. The page gives a release date of 2 July 2027 and delivery 4 to 12 weeks after release.": "ההזמנה המוקדמת אזלה. לפי העמוד ההשקה ב-2 ביולי 2027, והמסירה 4 עד 12 שבועות אחריה.",
+  "Standard tier, with 2 left at this price. The early tier is sold out and a priority tier costs €5,760. The page also says out of stock.": "מסלול רגיל, ונותרו 2 במחיר הזה. המסלול המוקדם אזל, ומסלול עדיפות עולה 5,760 אירו. בעמוד כתוב גם שהמוצר אזל מהמלאי.",
+  "By invitation only. Read on the shop's home page.": "בהזמנה אישית בלבד. נקרא בעמוד הבית של החנות."
 }

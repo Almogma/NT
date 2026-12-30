@@ -10654,7 +10654,7 @@
       "evidence": [
         {
           "url": "https://alphaspel.se/international-orders/",
-          "checked_at": "2026-12-23T00:33:00Z",
+          "checked_at": "2026-12-30T07:43:00Z",
           "kind": "retailer_page",
           "text": "Israel is not covered: international orders go only to most EU countries and Norway.",
           "text_he": "Israel אינה נכללת: הזמנות מחוץ לשוודיה נשלחות רק לרוב מדינות האיחוד האירופי ולנורווגיה.",
@@ -10663,7 +10663,14 @@
       ],
       "carriers": [],
       "cost": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://alphaspel.se/international-orders/",
+        "checked_at": "2026-12-30T07:43:00Z",
+        "kind": "retailer_page",
+        "text": "International orders take about 1 to 2 weeks and go to a service point.",
+        "text_he": "הזמנות לחו\"ל מגיעות תוך שבוע עד שבועיים, לנקודת מסירה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -10673,7 +10680,7 @@
         "evidence": [
           {
             "url": "https://alphaspel.se/international-orders/",
-            "checked_at": "2026-12-24T01:45:00Z",
+            "checked_at": "2026-12-30T07:43:00Z",
             "kind": "retailer_page",
             "text": "Ships only within the EU and to Norway.",
             "text_he": "שולחת רק בתוך האיחוד האירופי ולנורווגיה.",
@@ -10713,10 +10720,32 @@
         "method": "card",
         "evidence": {
           "url": "https://alphaspel.se/international-orders/",
-          "checked_at": "2026-12-23T00:33:00Z",
+          "checked_at": "2026-12-30T07:43:00Z",
           "kind": "retailer_page",
           "text": "International orders are paid by Visa or Mastercard.",
           "text_he": "בהזמנות בינלאומיות משלמים ב-Visa או ב-Mastercard.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://alphaspel.se/kopvillkor/",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page",
+          "text": "Payment in advance to a Swedish bankgiro account is accepted.",
+          "text_he": "אפשר לשלם מראש לחשבון bankgiro שוודי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://alphaspel.se/kopvillkor/",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page",
+          "text": "Payment by invoice is offered to registered addresses, for a fee of SEK 20.",
+          "text_he": "אפשר לשלם בחשבונית לכתובת רשומה, בעמלה של 20 קרונות.",
           "quote": null
         }
       }
@@ -10730,6 +10759,33 @@
         "text_he": "תצוגות NT-01 מוגבלות לאחת ללקוח.",
         "quote": "Max 1 exemplar per kund",
         "topic": "allocation"
+      },
+      {
+        "url": "https://alphaspel.se/kopvillkor/",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are not binding. The price is often an estimate, and the shop does not guarantee that the goods will arrive.",
+        "text_he": "הזמנה מוקדמת לא מחייבת. המחיר הוא לעיתים קרובות הערכה, והחנות לא מבטיחה שהמוצר יגיע.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://alphaspel.se/kopvillkor/",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled until it is sent or collected.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת עד שהיא נשלחת או נאספת.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://alphaspel.se/kopvillkor/",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "14 days to withdraw from an online purchase. A return label costs SEK 100.",
+        "text_he": "14 יום לביטול רכישה מקוונת. תווית החזרה עולה 100 קרונות.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-23T19:00:00Z",
@@ -11063,7 +11119,7 @@
       "evidence": [
         {
           "url": "https://dracoon.nl/klantenservice/",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "checked_at": "2026-12-30T22:29:53Z",
           "kind": "retailer_page",
           "text": "Israel is not among the shipping countries named: Netherlands, Belgium, Luxembourg, Germany and France.",
           "text_he": "Israel אינה בין מדינות המשלוח המצוינות: הולנד, בלגיה, לוקסמבורג, גרמניה וצרפת.",
@@ -11071,18 +11127,32 @@
         }
       ],
       "carriers": [],
-      "cost": null,
+      "cost": {
+        "url": "https://dracoon.nl/klantenservice/",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "EUR 5.99 in the Netherlands, EUR 8.99 to Germany, EUR 14.03 to Luxembourg and EUR 14.39 to France.",
+        "text_he": "5.99 אירו בהולנד, 8.99 לגרמניה, 14.03 ללוקסמבורג ו-14.39 לצרפת.",
+        "quote": null
+      },
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null,
+      "tracking": {
+        "url": "https://dracoon.nl/klantenservice/",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "A tracking link is mailed when the order is sent.",
+        "text_he": "קישור למעקב נשלח במייל כשההזמנה יוצאת.",
+        "quote": null
+      },
       "usa": {
         "answer": "no",
         "evidence": [
           {
             "url": "https://dracoon.nl/klantenservice/",
-            "checked_at": "2026-12-24T07:22:00Z",
+            "checked_at": "2026-12-30T22:29:53Z",
             "kind": "retailer_page",
             "text": "Ships to a limited number of countries. The five it names are all in Europe.",
             "text_he": "שולחת למספר מוגבל של מדינות. חמש המדינות שהיא מציינת כולן באירופה.",
@@ -11096,7 +11166,7 @@
         "evidence": [
           {
             "url": "https://dracoon.nl/klantenservice/",
-            "checked_at": "2026-12-30T10:19:00Z",
+            "checked_at": "2026-12-30T22:29:53Z",
             "kind": "retailer_page",
             "text": "Delivers in the Netherlands for EUR 5.99, free above EUR 200, and to Belgium, Luxembourg, Germany and France.",
             "text_he": "שולחת בתוך הולנד ב-5.99 אירו, וחינם מעל 200 אירו, וגם לבלגיה, ללוקסמבורג, לגרמניה ולצרפת."
@@ -11114,7 +11184,7 @@
           "up_to": null,
           "up_to_kg": null,
           "url": "https://dracoon.nl/klantenservice/",
-          "checked_at": "2026-12-30T10:30:00Z",
+          "checked_at": "2026-12-30T22:29:53Z",
           "kind": "retailer_page"
         },
         {
@@ -11127,7 +11197,7 @@
           "up_to": null,
           "up_to_kg": null,
           "url": "https://dracoon.nl/klantenservice/",
-          "checked_at": "2026-12-30T10:30:00Z",
+          "checked_at": "2026-12-30T22:29:53Z",
           "kind": "retailer_page"
         }
       ]
@@ -11137,7 +11207,7 @@
         "method": "paypal",
         "evidence": {
           "url": "https://dracoon.nl/klantenservice/",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "checked_at": "2026-12-30T22:29:53Z",
           "kind": "retailer_page",
           "text": "PayPal is listed, but not for pre-order purchases.",
           "text_he": "PayPal מופיע כאמצעי תשלום, אך לא להזמנות מוקדמות.",
@@ -11148,15 +11218,76 @@
         "method": "bank_transfer",
         "evidence": {
           "url": "https://dracoon.nl/klantenservice/",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "checked_at": "2026-12-30T22:29:53Z",
           "kind": "retailer_page",
           "text": "SEPA bank transfer is listed.",
           "text_he": "העברה בנקאית SEPA מופיעה כאמצעי תשלום.",
           "quote": null
         }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://dracoon.nl/klantenservice/",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is listed.",
+          "text_he": "Apple Pay מופיע כאמצעי תשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://dracoon.nl/klantenservice/",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page",
+          "text": "Klarna is listed, but not for pre-orders.",
+          "text_he": "Klarna מופיע כאמצעי תשלום, אך לא להזמנות מוקדמות.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://dracoon.nl/klantenservice/",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page",
+          "text": "iDEAL, Bancontact, KBC and Belfius are listed.",
+          "text_he": "iDEAL, ‏Bancontact, ‏KBC ו-Belfius מופיעים כאמצעי תשלום.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://dracoon.nl/klantenservice/",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full when it is placed.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בזמן ההזמנה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://dracoon.nl/klantenservice/",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "Standard products such as boxes and starter decks can be cancelled before delivery, without giving a reason.",
+        "text_he": "מוצרים רגילים, כמו בוקסים וחפיסות פתיחה, אפשר לבטל לפני המסירה בלי לתת סיבה.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://dracoon.nl/klantenservice/",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "30 days to return goods. The buyer usually pays for the return, and sealed card products must stay sealed.",
+        "text_he": "30 יום להחזרה. הקונה משלם בדרך כלל על המשלוח חזרה, ומוצרי קלפים אטומים חייבים להישאר אטומים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T19:00:00Z",
     "verified_at": "2026-12-23T19:00:00Z"
   },
@@ -29878,6 +30009,14 @@
         "text": "Lists a single English OP-17 blister at CAD 30, sold out. The site gives no company name and no address.",
         "text_he": "מציגה בליסטר בודד של OP-17 באנגלית ב-30 דולר קנדי, אזל. באתר אין שם חברה ואין כתובת.",
         "quote": null
+      },
+      {
+        "url": "https://chasestation.ca/collections/naruto",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "Has a Naruto page, which was still empty.",
+        "text_he": "יש בחנות עמוד לנארוטו, והוא עדיין היה ריק.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -29910,9 +30049,20 @@
           "quote": null
         }
       ],
-      "carriers": [],
+      "carriers": [
+        "Canada Post",
+        "UPS",
+        "Purolator"
+      ],
       "cost": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://chasestation.ca/pages/shipping-policy",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "Orders are handled within 1 to 3 business days. Delivery times are not guaranteed.",
+        "text_he": "הזמנה מטופלת תוך 1 עד 3 ימי עסקים. זמני המסירה לא מובטחים.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -52240,6 +52390,142 @@
       "carriers": [],
       "cost": null,
       "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    }
+  },
+  {
+    "id": "kofuku-de",
+    "name": "Kofuku",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://kofuku.de/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "shop@kofuku.de",
+        "source": {
+          "url": "https://kofuku.de/policies/refund-policy",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+49 40 30744169",
+        "source": {
+          "url": "https://kofuku.de/policies/refund-policy",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://kofuku.de/",
+        "checked_at": "2026-12-30T21:20:00Z",
+        "kind": "retailer_page",
+        "text": "A card shop in Hamburg with a second store in Berlin. It sells One Piece boosters and displays, and showed an English OP-11 display at EUR 375. The Naruto display on its home page names no maker or set code, so it is not recorded as Bandai's.",
+        "text_he": "חנות קלפים בהמבורג, עם חנות נוספת בברלין. היא מוכרת בוסטרים ובוקסים של One Piece, והציגה בוקס OP-11 באנגלית ב-375 אירו. בבוקס הנארוטו שבעמוד הבית שלה לא כתובים יצרן או קוד סדרה, ולכן הוא לא נרשם כמוצר של Bandai.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Hamburg",
+    "premises": [],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "shipping_policy",
+        "url": "https://kofuku.de/pages/lieferung-versandkosten"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://kofuku.de/policies/refund-policy"
+      }
+    ],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://kofuku.de/policies/terms-of-service",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods in the terms.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום בתקנון.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://kofuku.de/policies/terms-of-service",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer in advance is among the payment methods in the terms.",
+          "text_he": "העברה בנקאית מראש מופיעה בין אמצעי התשלום בתקנון.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://kofuku.de/policies/refund-policy",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "14 days to withdraw. The buyer pays for the return. A buyer who lives outside the EU has no such right.",
+        "text_he": "14 יום לביטול. הקונה משלם על ההחזרה. לקונה שגר מחוץ לאיחוד האירופי אין זכות כזו.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-30T22:29:53Z",
+    "verified_at": "2026-12-30T22:29:53Z",
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://kofuku.de/pages/lieferung-versandkosten",
+          "checked_at": "2026-12-30T22:29:53Z",
+          "kind": "retailer_page",
+          "text": "The shipping page covers only Germany. Israel is not mentioned.",
+          "text_he": "עמוד המשלוחים עוסק רק בגרמניה. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Deutsche Post",
+        "DHL"
+      ],
+      "cost": {
+        "url": "https://kofuku.de/pages/lieferung-versandkosten",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "Within Germany: EUR 5.49 up to 1 kg, EUR 6.49 up to 3 kg and EUR 8.49 up to 31.5 kg.",
+        "text_he": "בתוך גרמניה: 5.49 אירו עד 1 ק\"ג, 6.49 עד 3 ק\"ג ו-8.49 עד 31.5 ק\"ג.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://kofuku.de/pages/lieferung-versandkosten",
+        "checked_at": "2026-12-30T22:29:53Z",
+        "kind": "retailer_page",
+        "text": "2 to 4 working days within Germany.",
+        "text_he": "2 עד 4 ימי עבודה בתוך גרמניה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,

@@ -119,7 +119,7 @@
  },
  {
   "supplier": "ace-cards-my",
-  "checked_at": "2026-12-23T20:50:00Z",
+  "checked_at": "2026-12-30T22:29:53Z",
   "reviews": [],
   "findings": [
    {
@@ -143,7 +143,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-30T22:29:53Z"
+   }
+  ]
  },
  {
   "supplier": "active-gulf",
@@ -10695,7 +10701,7 @@
  },
  {
   "supplier": "god-pack-games",
-  "checked_at": "2026-12-24T19:50:00Z",
+  "checked_at": "2026-12-30T22:29:53Z",
   "reviews": [],
   "findings": [
    {
@@ -10742,13 +10748,13 @@
    {
     "place": "trustpilot",
     "result": "nothing",
-    "checked_at": "2026-12-24T19:50:00Z"
+    "checked_at": "2026-12-30T22:29:53Z"
    }
   ]
  },
  {
   "supplier": "chase-station",
-  "checked_at": "2026-12-24T19:50:00Z",
+  "checked_at": "2026-12-30T22:29:53Z",
   "reviews": [],
   "findings": [
    {
@@ -10795,7 +10801,7 @@
    {
     "place": "trustpilot",
     "result": "nothing",
-    "checked_at": "2026-12-24T19:50:00Z"
+    "checked_at": "2026-12-30T22:29:53Z"
    }
   ]
  },
@@ -15712,7 +15718,7 @@
  },
  {
   "supplier": "red-goblin-ro",
-  "checked_at": "2026-12-26T09:31:19Z",
+  "checked_at": "2026-12-30T22:29:53Z",
   "reviews": [],
   "findings": [
    {
@@ -15726,7 +15732,13 @@
    }
   ],
   "risks": [],
-  "searched": []
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-30T22:29:53Z"
+   }
+  ]
  },
  {
   "supplier": "krucis-games",
@@ -18553,7 +18565,7 @@
  },
  {
   "supplier": "rumble-store-it",
-  "checked_at": "2026-12-28T04:30:00Z",
+  "checked_at": "2026-12-30T22:29:53Z",
   "reviews": [],
   "findings": [
    {
@@ -18590,7 +18602,7 @@
    {
     "place": "trustpilot",
     "result": "nothing",
-    "checked_at": "2026-12-28T04:30:00Z"
+    "checked_at": "2026-12-30T22:29:53Z"
    }
   ]
  },
@@ -22035,6 +22047,46 @@
     "severity": 3
    }
   ],
+  "searched": []
+ },
+ {
+  "supplier": "kofuku-de",
+  "checked_at": "2026-12-30T22:29:53Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://ca.trustpilot.com/review/kofuku.de",
+    "rating": 4.8,
+    "scale": 5,
+    "count": 92,
+    "recent_count": 10,
+    "one_star_percent": 2,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and good packing.",
+      "text_he": "משלוח מהיר ואריזה טובה."
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly staff and fair prices.",
+      "text_he": "צוות אדיב ומחירים הוגנים."
+     }
+    ],
+    "checked_at": "2026-12-30T22:29:53Z",
+    "as_of": "2026-12-30T22:29:53Z",
+    "caution": {
+     "en": "The profile was merged from another one, and only 10 reviews are from the last year. Those we read do not mention pre-orders.",
+     "he": "הפרופיל אוחד עם פרופיל אחר, ורק 10 ביקורות הן מהשנה האחרונה. באלה שקראנו לא מוזכרות הזמנות מוקדמות."
+    }
+   }
+  ],
+  "findings": [],
+  "risks": [],
   "searched": []
  }
 ]
