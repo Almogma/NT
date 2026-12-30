@@ -2,7 +2,7 @@
 import type { CloudHistory, CloudOffer, CloudSource, Live } from "../src/cloud";
 import { SITE, web, type Message } from "./render";
 import type { Settings } from "./settings";
-import { OPEN, ONE_PIECE, trusted } from "./trust";
+import { OPEN, ONE_PIECE, englishFirst, trusted } from "./trust";
 import type { Card, Cards } from "./types";
 import { escape, Voice } from "./words";
 
@@ -102,7 +102,7 @@ async function summary(command: Command, game: string, voice: Voice, now: number
     if (at === null) return [];
     const order = urgent ? opened(c, live.history ?? [], at, now) : at;
     return order === null ? [] : [{ c, at, order }];
-  }).sort((a, b) => (urgent ? 0 : inStock(b.c) - inStock(a.c)) || b.order - a.order);
+  }).sort((a, b) => englishFirst(a.c, b.c) || (urgent ? 0 : inStock(b.c) - inStock(a.c)) || b.order - a.order);
   if (!rows.length) return voice.he ? "אין תוצאות שאומתו לאחרונה" : "No recently confirmed matches";
   const lines = rows.slice(0, 4).map(({ c, at }) => {
     const name = [c.product.code ?? c.product.id, voice.unit(c.product.unit), voice.language(c.product)].join(" ");

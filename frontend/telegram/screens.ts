@@ -4,7 +4,7 @@ import { SITE, assemble, bold, chunk, hash, headline, joined, line, links, pictu
 import { MISSING, VERDICTS, WARNINGS, measured, readPost } from "./post";
 import { CURRENCIES, DESTINATIONS, DETAILS, FREQUENCIES, dayIn, encode, modeOf, type Marks, type Settings } from "./settings";
 import { ships } from "./shipping";
-import { HOT, OPEN, best, isBlister, isCase, isNaruto, orderable, reliable, trusted, usable, vouched } from "./trust";
+import { HOT, OPEN, best, englishFirst, isBlister, isCase, isNaruto, orderable, reliable, trusted, usable, vouched } from "./trust";
 import type { Card, Cards, Event, Health, ListedShop } from "./types";
 import { Voice, escape } from "./words";
 
@@ -264,12 +264,12 @@ function offers(w: World, list: string): Card[] | null {
   const open = cards.filter((c) => orderable(c) && isNaruto(c));
   switch (list) {
     case "hot": return open.filter((c) => HOT.has(c.tier)).toSorted(best);
-    case "latest": return open.filter((c) => c.verification.found_at).toSorted((a, b) => Date.parse(b.verification.found_at!) - Date.parse(a.verification.found_at!)).slice(0, 30);
+    case "latest": return open.filter((c) => c.verification.found_at).toSorted((a, b) => Date.parse(b.verification.found_at!) - Date.parse(a.verification.found_at!)).slice(0, 30).toSorted(englishFirst);
     case "english": return open.filter((c) => c.product.language === "en").toSorted(best);
     case "japanese": return open.filter((c) => c.product.language === "ja").toSorted(best);
     case "cases": return open.filter(isCase).toSorted(best);
-    case "drops": return open.filter((c) => (c.price.change ?? 0) < 0).toSorted((a, b) => Number(trusted(b)) - Number(trusted(a)) || a.price.change! - b.price.change!);
-    case "restocks": return newsCards(w, (e) => e.category === "restock" || reopened(e)).filter(orderable);
+    case "drops": return open.filter((c) => (c.price.change ?? 0) < 0).toSorted((a, b) => englishFirst(a, b) || Number(trusted(b)) - Number(trusted(a)) || a.price.change! - b.price.change!);
+    case "restocks": return newsCards(w, (e) => e.category === "restock" || reopened(e)).filter(orderable).toSorted(englishFirst);
     case "watchlist": return cards.filter((c) => w.marks.saved.has(c.id)).toSorted(best);
     default: return null;
   }
@@ -341,7 +341,7 @@ export function prices(w: World, product: string | null): Message {
   const cheap = (list: Card[]): Card[] => list.toSorted((a, b) => (a.price.ils ?? Infinity) - (b.price.ils ?? Infinity));
   const chosen = product ? [...groups].find(([key]) => hash(key) === product)?.[1] : undefined;
   if (!chosen) {
-    const ranked = [...groups].toSorted((a, b) => b[1].length - a[1].length).slice(0, 12);
+    const ranked = [...groups].toSorted((a, b) => englishFirst(a[1][0], b[1][0]) || b[1].length - a[1].length).slice(0, 12);
     return plain(assemble(v, [[bold(say(w.settings, "prices"))], [say(w.settings, ranked.length ? "prices.pick" : "empty")]]), [
       ...ranked.map(([key, list]) => [{ text: `${name(list[0]!)} (${list.length})`, callback_data: `p:${hash(key)}` }]),
       menuRow(w),
@@ -449,7 +449,7 @@ export function roundup(w: World, since: number): Message {
   const reach = (c: Card): number => (ships(c.shipping.israel) || ships(c.shipping.shipmycards) ? 2 : ships(c.shipping.israel) === false && ships(c.shipping.shipmycards) !== null ? 0 : 1);
   const buyable = (kind: (c: Card) => boolean, most: number): Card[] => w.data.cards
     .filter((c) => orderable(c) && kind(c) && reliable(c.supplier) && c.price.minor !== null && c.price.kind !== "deposit" && reach(c) > 0 && !w.marks.muted.has(c.supplier?.id ?? ""))
-    .toSorted((a, b) => Number(trusted(b)) - Number(trusted(a)) || (a.price.premium ?? 999) - (b.price.premium ?? 999) || reach(b) - reach(a) || (a.price.ils ?? 1e9) - (b.price.ils ?? 1e9))
+    .toSorted((a, b) => englishFirst(a, b) || Number(trusted(b)) - Number(trusted(a)) || (a.price.premium ?? 999) - (b.price.premium ?? 999) || reach(b) - reach(a) || (a.price.ils ?? 1e9) - (b.price.ils ?? 1e9))
     .slice(0, most);
   const now = buyable((c) => isNaruto(c) && SEALED.has(c.product.unit ?? ""), 3);
   const blisters = w.settings.categories.includes("one_piece") ? buyable(isBlister, 2) : [];
