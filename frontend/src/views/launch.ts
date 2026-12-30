@@ -1,7 +1,7 @@
 /** One release, from today to the day it is out: when orders open, who takes them, and what is still to prepare. */
 import { accountOf } from "../accounts";
 import { productArt } from "../art";
-import { offerTitle, place, trustLink } from "../cards";
+import { offerName, place, trustLink } from "../cards";
 import { productById, setOfProduct, type CalendarEvent, type Supplier } from "../data";
 import { clockIn, formatDate, formatIn, ISRAEL, today } from "../dates";
 import { targets } from "../hotprefs";
@@ -85,7 +85,7 @@ function storeCard({ supplier: s, offers }: Entry): Html {
     <div class="card-body">
       <div class="card-store"><div><h3 class="card-title"><a href="#/suppliers?id=${s.id}">${s.name}</a></h3><p class="muted">${flag(s.country)} ${place(s)}</p></div>${trustLink(s)}</div>
       <p class="tags">${supplierStatus(s.status)}${zone && html`<span class="tag">${icon("clock")}<span data-clock="${zone}">${t("launch.clock", { time: clockIn(zone) })}</span></span>`}${account && account.to_buy !== "unknown" && html`<span class="tag">${icon("card")}${t(account.to_buy === "optional" ? "launch.guest" : "accounts.buy.required")}</span>`}</p>
-      <ul class="entrant-offers">${offers.map((o) => html`<li>${outside(o.url, offerTitle(productById.get(o.product)!, o.unit), "lead-name")}<b>${o.price ? showPrice(o.price) : t("price.none")}</b>
+      <ul class="entrant-offers">${offers.map((o) => html`<li>${outside(o.url, offerName(productById.get(o.product)!, o.unit, o), "lead-name")}<b>${o.price ? showPrice(o.price) : t("price.none")}</b>
         <span class="tags">${state(o.state)}<span class="tag">${o.max_per_customer === null ? t("launch.limit.none") : t("offer.max", { n: o.max_per_customer })}</span>${allocationTag(allocationFor(o))}</span>${purchaseLine(o)}</li>`)}</ul>
       ${promise && html`<p class="fine">${own(promise)} ${sourceLink(promise)}</p>`}
       ${s.risks[0] && html`<p class="warn clamp">${icon("question")}<span>${own(s.risks[0])}</span></p>`}
@@ -129,10 +129,10 @@ function goals(release: Release): Html {
   const wanted = targets().filter((x) => ids.includes(x.product));
   const orders = deals.filter((d) => ids.includes(d.product) && d.stage !== "delivered");
   if (!wanted.length && !orders.length) return html`<p class="quiet">${t("launch.targets.none")}</p>`;
-  return html`${wanted.length > 0 && html`<ul class="plain">${wanted.map((x) => html`<li>${offerTitle(productById.get(x.product)!, x.unit)} <b>${formatPrice(x.price)}</b></li>`)}</ul>`}
+  return html`${wanted.length > 0 && html`<ul class="plain">${wanted.map((x) => html`<li>${offerName(productById.get(x.product)!, x.unit)} <b>${formatPrice(x.price)}</b></li>`)}</ul>`}
     ${orders.length > 0 && html`<h3>${t("launch.targets.deals")}</h3><ul class="plain">${orders.map((d) => {
       const { due } = balance(d);
-      return html`<li><a href="#/crm?id=${d.id}">${d.supplierName}</a>, ${offerTitle(productById.get(d.product)!, d.unit)}. ${t("launch.targets.asked")}: ${d.quantity === null ? t("unknown") : formatNumber(d.quantity)}. ${t("launch.targets.allocated")}: ${d.allocated === null ? t("unknown") : formatNumber(d.allocated)}${due !== null && html`. ${t("crm.due")}: <b>${formatMoney(due, d.currency)}</b>`}</li>`;
+      return html`<li><a href="#/crm?id=${d.id}">${d.supplierName}</a>, ${offerName(productById.get(d.product)!, d.unit)}. ${t("launch.targets.asked")}: ${d.quantity === null ? t("unknown") : formatNumber(d.quantity)}. ${t("launch.targets.allocated")}: ${d.allocated === null ? t("unknown") : formatNumber(d.allocated)}${due !== null && html`. ${t("crm.due")}: <b>${formatMoney(due, d.currency)}</b>`}</li>`;
     })}</ul>`}`;
 }
 

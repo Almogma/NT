@@ -9,7 +9,7 @@ import { fitsPrefs, priceOf } from "../hotprefs";
 import { html, type Html } from "../html";
 import { formatNumber, t, type Key } from "../i18n";
 import { icon } from "../icons";
-import { countryName, flag, language, languageName, state } from "../labels";
+import { countryName, flag, language, languageName, productLabel, state } from "../labels";
 import { convert, showPrice } from "../money";
 import { withinPremium } from "../msrp";
 import { premiumBadge } from "../premiums";
@@ -128,7 +128,7 @@ export const opportunitiesView: View = {
         ${select(t("filter.sort"), "sort", (Object.keys(SORTS) as Sort[]).map((s): [string, string] => [s === "score" ? "" : s, t(`hot.sort.${s}`)]), params)}
         ${tab === "verified" && select(t("hot.class"), "tier", [any, ...VIEWS.verified.map((x): [string, string] => [x, t(`opp.tier.${x}`)])], params)}
         ${select(t("filter.show"), "show", [any, ...SHELVES.map((x): [string, string] => [x, t(`hot.shelf.${x}`)])], params)}
-        ${select(t("filter.product"), "product", [any, ...codes.map((x): [string, string] => { const p = productById.get(x)!; return [x, `${p.code ?? p.name}, ${languageName(p.language)}`]; })], params)}
+        ${select(t("filter.product"), "product", [any, ...codes.map((x): [string, string] => { const p = productById.get(x)!; return [x, productLabel(p)]; })], params)}
         ${select(t("filter.language"), "language", [any, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
         ${select(t("filter.country"), "country", [any, ...places.map((c): [string, string] => [c, countryName(c)])], params)}
         ${select(t("cred.title"), "trust", bandOptions(), params)}

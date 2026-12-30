@@ -2,7 +2,7 @@ import { offers, products, suppliers } from "./data";
 import { alreadyKnown, newFind, putFind, readText, removeFind, type Find } from "./finds";
 import { html } from "./html";
 import { t, term } from "./i18n";
-import { countryName, kindName, languageName } from "./labels";
+import { countryName, kindName, productLabel } from "./labels";
 import { CURRENCIES } from "./money";
 import { openSheet } from "./sheet";
 import type { PostKind } from "./social";
@@ -24,7 +24,7 @@ export function editFind(find: Find | null, start: Partial<Find> = {}, onClose?:
       <label>${t("find.seller")}<input name="seller" dir="auto" maxlength="120" value="${f.seller}" /></label>
       <label>${t("filter.country")}<select name="country">${options([["", t("unknown")], ...countries], f.country ?? "")}</select></label>
       <label>${t("filter.type")}<select name="kind">${options(KINDS.map((k): [string, string] => [k, term("post.kind", k)]), f.kind)}</select></label>
-      <label>${t("filter.product")}<select name="product">${options([["", t("unknown")], ...products.map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], f.products[0] ?? "")}</select></label>
+      <label>${t("filter.product")}<select name="product">${options([["", t("unknown")], ...products.map((p): [string, string] => [p.id, productLabel(p)])], f.products[0] ?? "")}</select></label>
       <label>${t("hunter.unit")}<select name="unit">${options([["", t("unknown")], ...[...new Set(["booster_box", "booster_case", ...offers.map((o) => o.unit)])].map((u): [string, string] => [u, kindName(u)])], f.unit ?? "")}</select></label>
       ${number("quantity", t("hunter.quantity"), f.quantity, "1")}
       ${number("price", t("hunter.price"), f.price?.amount)}

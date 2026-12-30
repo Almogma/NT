@@ -1,6 +1,6 @@
 /** The five parts of the home page: the market today, prices against the reference, the next sets, reliable stores and news. */
 import { monogram, productArt } from "../art";
-import { offerTitle } from "../cards";
+import { offerLanguage, offerName, offerTitle } from "../cards";
 import { offers, productById, setOfProduct, shownSuppliers, supplierById, type Product } from "../data";
 import { daysBetween, formatDate, formatShortDate, formatStamp } from "../dates";
 import { factsOf, type Facts } from "../explorer";
@@ -8,7 +8,7 @@ import { allPosts } from "../finds";
 import { html, type Html } from "../html";
 import { formatNumber, pick, t, term, tn } from "../i18n";
 import { icon } from "../icons";
-import { flag, language, languageName, seal } from "../labels";
+import { flag, language, seal } from "../labels";
 import { live } from "../live";
 import { COMPARE, deals, nextSets, opened, quotes, reachOf, reliableStores, SEALED, within, type Deal, type NextSet, type Quote, type Sealed } from "../market";
 import { WINDOWS, type Move, type Trend, type Window } from "../marketfile";
@@ -43,7 +43,7 @@ function trendTile(unit: Sealed, trend: Trend | undefined, window: Window): Html
 const moveRow = (m: Move): Html | null => {
   const [product, supplier] = [productById.get(m.product), supplierById.get(m.supplier)];
   const minor = m.currency === "JPY" || m.currency === "KRW" ? 1 : 100;
-  return product && supplier ? html`<li>${change(m.percent)}<span>${outside(m.url, offerTitle(product, m.unit))} <small class="muted">${supplier.name}</small></span>
+  return product && supplier ? html`<li>${change(m.percent)}<span>${outside(m.url, offerName(product, m.unit))} <small class="muted">${supplier.name}</small></span>
     <span class="row-price"><s><span class="sr">${t("news.before")}: </span>${shortPrice({ amount: m.before_minor / minor, currency: m.currency })}</s> <b><span class="sr">${t("news.after")}: </span>${showPrice({ amount: m.after_minor / minor, currency: m.currency })}</b></span></li>` : null;
 };
 
@@ -94,7 +94,7 @@ function dealCard(d: Deal): Html {
   const reference = known(d.measured) ? t(`hot.msrp.${d.measured.reference.basis}`, { price: priceText(d.measured.reference) }) : e ? t("hot.msrp.estimate", { price: priceText(e.estimate) }) : t("deal.noreference");
   return html`<li class="deal">
     <span class="deal-art">${productArt(product, o.unit)}</span>
-    <div class="deal-what"><h4>${outside(o.url, offerTitle(product, o.unit))} ${language(product.language)}</h4>
+    <div class="deal-what"><h4>${outside(o.url, offerTitle(product, o.unit))} ${offerLanguage(product, o)}</h4>
       <p><a href="#/suppliers?id=${supplier.id}">${flag(supplier.country)} ${supplier.name}</a> <span class="muted">${t("deal.trust", { n: n(d.facts.trust.score!) })}</span> ${trustWord(d.facts.trust.band)}</p>
       <p class="tags">${reachPill(d.reach)}${payPill(d.facts.s)}</p></div>
     <div class="deal-price"><strong>${showPrice(o.price!)}</strong>
@@ -145,7 +145,7 @@ export function setsBlock(now: string): Html | null {
 /* Reliable stores. */
 
 function storeLine(f: Facts): Html {
-  const open = f.open.slice(0, 2).map((l) => `${offerTitle(l.product, l.offer.unit)}, ${languageName(l.product.language)}`);
+  const open = f.open.slice(0, 2).map((l) => offerName(l.product, l.offer.unit, l.offer));
   return html`<li class="card home-store"><a class="home-store-id" href="#/suppliers?id=${f.s.id}">${monogram(f.s.name)}<span><b>${f.s.name}</b><small class="muted">${flag(f.s.country)} ${f.reviews ? tn("cred.reviews.count", f.reviews.count) : t("fact.reviews.none")}</small></span></a>
     <a href="#/suppliers?report=${f.s.id}" aria-label="${t("cred.report")}, ${f.s.name}, ${n(f.trust.score!)}">${trustRing(f.trust)}</a>
     <p class="tags">${trustWord(f.trust.band)}${stockPill(f.stock)}${reachPill(reachOf(f))}</p>

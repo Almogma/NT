@@ -3,7 +3,7 @@ import { credibilityOf } from "../credibility";
 import { forwarders, offers, products, shownSuppliers, suppliers, type Supplier } from "../data";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t, tn } from "../i18n";
-import { countryName, flag, kindName, languageName, supplierStatusName } from "../labels";
+import { countryName, flag, kindName, productLabel, supplierStatusName } from "../labels";
 import { formatAbout } from "../money";
 import { displayCurrency, isOpen, toLead, type Lead } from "../offers";
 import { known, offerPremium, premiumBadge } from "../premiums";
@@ -56,7 +56,7 @@ function stores(params: URLSearchParams): Html {
   return html`
     <form class="filters" data-filters>
       ${select(t("filter.country"), "country", [all, ...[...new Set([...groups.keys(), ...(country ? [country] : [])])].map((c): [string, string] => [c, countryName(c)]).toSorted((a, b) => a[1].localeCompare(b[1]))], params)}
-      ${select(t("filter.product"), "product", [all, ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, `${p.code ?? p.name}, ${languageName(p.language)}`])], params)}
+      ${select(t("filter.product"), "product", [all, ...products.filter((p) => offers.some((o) => o.product === p.id)).map((p): [string, string] => [p.id, productLabel(p)])], params)}
       ${select(t("csv.status"), "status", [all, ...has("status").map((k): [string, string] => [k, supplierStatusName(k as Supplier["status"])])], params)}
       ${select(t("filter.type"), "kind", [all, ...has("kind").map((k): [string, string] => [k, kindName(k)])], params)}
       ${select(t("cred.filter"), "trust", bandOptions(), params)}

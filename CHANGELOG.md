@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Every listing says which language it is in, wherever it is named, and a list of stores says it for what was searched, so a blister is never just "a blister". Where the store's page does not name the language, that is said beside it (`language_stated`)
 - Reliable stores that only take payments without protection have a list of their own on the stores page, in both games, grouped by whether the price is reasonable, each with the page that says so. They left the list of reliable stores and carry a mark wherever they are shown. A risk can say which game it holds for
 - What a store's list shows and nobody recorded is on the research's list of work, so that its page is read and it gets an offer
 - At five stores one request to the store's ordinary list shows which products it marks as sold out. When a mark appears or goes away, the product's own page is read next, and only that page makes news. The idea comes from the owner's earlier GnzBot

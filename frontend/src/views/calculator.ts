@@ -1,5 +1,5 @@
 import { blank, draft, setDraft, type Draft } from "../assumptions";
-import { offerTitle } from "../cards";
+import { offerName } from "../cards";
 import { mainProduct, offers, productById, supplierById, type Money, type Offer } from "../data";
 import { formatDate } from "../dates";
 import { html, type Html } from "../html";
@@ -20,7 +20,7 @@ const parts = (missing: Part[]): string => list(missing.map((m) => t(`cost.${m}`
 
 function lineFromOffer(offer: Offer | undefined): Line | null {
   if (!offer?.price) return null;
-  return { label: `${offerTitle(productById.get(offer.product)!, offer.unit)}, ${supplierById.get(offer.supplier)!.name}`, quantity: 1, price: offer.price, offer: offerKey(offer) };
+  return { label: `${offerName(productById.get(offer.product)!, offer.unit, offer)}, ${supplierById.get(offer.supplier)!.name}`, quantity: 1, price: offer.price, offer: offerKey(offer) };
 }
 
 const currencyOptions = (selected: string) => options(CURRENCIES.map((c): [string, string] => [c, c]), selected);

@@ -262,6 +262,8 @@ export interface Offer {
   title?: string | null;
   /** What `price` buys. Left out for a full price. */
   price_kind?: "full" | "deposit";
+  /** False when the store's page does not say which language it sells. Left out when it does. */
+  language_stated?: boolean;
 }
 export interface CalendarEvent {
   id: string;
