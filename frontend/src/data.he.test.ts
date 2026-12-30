@@ -23,8 +23,8 @@ test("every claim about a store has a Hebrew version", () => {
     ...suppliers.flatMap((s) => {
       const { evidence, cost, delivery_time, minimum_order, restrictions, insurance, tracking } = s.shipping;
       const single = [cost, delivery_time, minimum_order, restrictions, insurance, tracking].filter((c) => c !== null);
-      const { usa, arizona, shipmycards, origins } = s.shipping;
-      const places = [usa, arizona, shipmycards].flatMap((p) => (p ? [...p.evidence, p.cost, p.delivery_time] : [])).filter((c) => c != null);
+      const { usa, europe, arizona, shipmycards, origins } = s.shipping;
+      const places = [usa, europe, arizona, shipmycards].flatMap((p) => (p ? [...p.evidence, p.cost, p.delivery_time] : [])).filter((c) => c != null);
       return [...places, ...(origins ?? []), ...(s.premises ?? []), ...s.claims, ...s.risks, ...s.terms, ...evidence, ...single, ...s.payments.map((p) => p.evidence)];
     }),
     ...forwarders.flatMap((f) => [...f.evidence, ...f.fees, ...(f.tariff ?? []), ...f.restrictions]),

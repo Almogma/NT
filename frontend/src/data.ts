@@ -113,6 +113,8 @@ export interface Shipping {
   israel_rate?: { price: Money; source: Source } | null;
   /** Whether the shop delivers inside the USA. Missing until a page that answers it was read. */
   usa?: { answer: "yes" | "no"; evidence: Claim[]; cost?: Claim | null; delivery_time?: Claim | null } | null;
+  /** Whether the shop delivers to EU countries beyond its own. A page may name Europe without saying which countries. */
+  europe?: { answer: "yes" | "no"; netherlands?: "yes" | "no" | null; evidence: Claim[]; cost?: Claim | null; delivery_time?: Claim | null } | null;
   /** Both are read from the shop's own words, and never worked out from its answer for the USA. */
   arizona?: DestinationRecord | null;
   shipmycards?: DestinationRecord | null;

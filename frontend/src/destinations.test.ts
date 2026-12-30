@@ -18,6 +18,15 @@ it("tells what the checkout accepts from what a page says", () => {
   expect(destinationsOf(shop({ usa: { answer: "no", evidence: [checkout] } }), NOW).usa.status).toBe("unsupported");
 });
 
+it("says apart whether Europe includes the Netherlands", () => {
+  const europe = (said: Partial<NonNullable<Shipping["europe"]>>) => destinationsOf(shop({ europe: { answer: "yes", evidence: [page], ...said } }), NOW).europe;
+  expect([europe({ netherlands: "yes" }).status, europe({ netherlands: "yes" }).netherlands]).toEqual(["policy", "yes"]);
+  expect(europe({}).netherlands).toBeNull();
+  expect(europe({ answer: "no" }).status).toBe("unsupported");
+  // Nothing about Europe says anything about the other places.
+  expect(destinationsOf(shop({ europe: { answer: "yes", evidence: [checkout] } }), NOW).israel.status).toBe("unknown");
+});
+
 it("does not take a missing answer, or a store that ships worldwide, as a no", () => {
   expect(destinationsOf(shop({ status: "international_unconfirmed", evidence: [page] }), NOW).israel.status).toBe("unknown");
   for (const a of Object.values(destinationsOf(shop({}), NOW))) expect(a.status).toBe("unknown");
