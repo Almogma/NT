@@ -762,5 +762,9 @@
   {
     "host": "strikegames.shop",
     "reason": "Its terms bar scraping and robots."
+  },
+  {
+    "host": "galatinasneakers.it",
+    "reason": "Its terms bar crawling and scraping."
   }
 ]
