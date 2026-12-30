@@ -44489,7 +44489,7 @@
     "kind": "retailer",
     "website": "https://shop.curiosityvideogames.com/",
     "status": "needs_verification",
-    "naruto_listed": false,
+    "naruto_listed": true,
     "ships_to_israel": null,
     "accepts_paypal": true,
     "wholesale": null,
@@ -44538,6 +44538,14 @@
         "text": "A shop directory shows 4.5 from 103 reviews.",
         "text_he": "מדריך חנויות מציג 4.5 מ-103 ביקורות.",
         "quote": null
+      },
+      {
+        "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
+        "checked_at": "2026-12-30T06:05:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-order requests for Bandai's NT-01 box at USD 119.76 until 3 January 2027.",
+        "text_he": "מקבלת בקשות להזמנה מוקדמת של בוקס NT-01 של Bandai ב-119.76 דולר, עד 3 בינואר 2027.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -44547,7 +44555,9 @@
       "one_piece",
       "union_arena"
     ],
-    "naruto_languages": [],
+    "naruto_languages": [
+      "en"
+    ],
     "sells_cases": null,
     "links": [],
     "shipping": {
@@ -44603,6 +44613,15 @@
         "text_he": "מכירה של מוצרי קלפים אטומים היא סופית, בלי החזרות.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
+        "checked_at": "2026-12-30T06:05:00Z",
+        "kind": "retailer_page",
+        "text": "If supply of the Naruto box is short, it divides the boxes by how much each customer supports the shop. An unused deposit is refunded.",
+        "text_he": "אם אין מספיק בוקסים של נארוטו, היא מחלקת אותם לפי מידת התמיכה של כל לקוח בחנות. פיקדון שלא נוצל מוחזר.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-28T15:04:00Z",
