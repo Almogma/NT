@@ -254,7 +254,6 @@
   "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit. The page does not state the language; the pictures show English cards.": "ההזמנה המוקדמת נסגרת ב-3 בינואר 2027, עם מקדמה של 100 פסו ליחידה. השפה לא כתובה בעמוד, ובתמונות מופיעים קלפים באנגלית.",
   "The page gives a release date of 2 July 2027 and delivery 4 to 12 weeks after release. The shop may cut quantities or cancel.": "בעמוד מופיע תאריך השקה של 2 ביולי 2027 ואספקה 4 עד 12 שבועות אחרי ההשקה. החנות רשאית לצמצם כמויות או לבטל.",
   "Marked as a pre-order with an add to cart button, and also with a button for a stock notice. Orders may be filled in part or cancelled.": "מסומן כהזמנה מוקדמת עם כפתור הוספה לעגלה, וגם עם כפתור להתראה על מלאי. ייתכן שהזמנות יתמלאו חלקית או יבוטלו.",
-  "The page contradicts itself: the price shown is €550 while its pre-order text says €350. It shows 72 available out of 1,500 it says are reserved.": "העמוד סותר את עצמו: המחיר המוצג הוא 550 אירו, אבל בטקסט של ההזמנה המוקדמת כתוב 350 אירו. לפי העמוד יש 72 זמינים מתוך 1,500 שהוא אומר ששמורים.",
   "The page takes orders and shows 7 in stock, but is also labelled sold out. The supplier has not confirmed an allocation, so an order may be cancelled.": "העמוד מקבל הזמנות ומציג 7 במלאי, אבל מופיעה בו גם תווית \"אזל\". הספק לא אישר הקצאה, ולכן הזמנה עלולה להתבטל.",
   "BANDAI CARD GAMES Fest, Orlando": "BANDAI CARD GAMES Fest, אורלנדו",
   "BANDAI CARD GAMES Fest, London": "BANDAI CARD GAMES Fest, לונדון",
@@ -312,5 +311,8 @@
   "Shown as sold out, and its pre-order deadline, 28 December 2026, has passed. Orders could not be cancelled.": "מוצג כאזל, ומועד ההזמנה המוקדמת, 28 בדצמבר 2026, עבר. אי אפשר היה לבטל הזמנות.",
   "The pre-order has closed. The page now takes only requests to order, which are not confirmed orders and do not promise stock.": "ההזמנה המוקדמת נסגרה. הדף מקבל עכשיו רק בקשות להזמנה, שאינן הזמנה מאושרת ולא מבטיחות מלאי.",
   "Pre-orders closed on 25 December 2026 at 18:00. A second listing, marked coming soon and without a price, does not promise stock.": "ההזמנה המוקדמת נסגרה ב-25 בדצמבר 2026 ב-18:00. רישום שני, שמסומן \"בקרוב\" ובלי מחיר, לא מבטיח מלאי.",
-  "Singapore shop. Its checkout ships only within Singapore. The deadline has passed, and the page now takes only requests to order, without a promise of stock.": "חנות מסינגפור. הקופה שלה שולחת רק בתוך סינגפור. המועד עבר, והדף מקבל עכשיו רק בקשות להזמנה, בלי הבטחה למלאי."
+  "Singapore shop. Its checkout ships only within Singapore. The deadline has passed, and the page now takes only requests to order, without a promise of stock.": "חנות מסינגפור. הקופה שלה שולחת רק בתוך סינגפור. המועד עבר, והדף מקבל עכשיו רק בקשות להזמנה, בלי הבטחה למלאי.",
+  "The page contradicts itself: it says 72 are available and has an order button, but the English version is marked sold out or unavailable.": "העמוד סותר את עצמו: כתוב שיש 72 זמינים ויש כפתור הזמנה, אבל הגרסה האנגלית מסומנת כאזלה או לא זמינה.",
+  "The page data marks it out of stock, while the text still speaks of an open pre-order. The page names no language, only the Hong Kong edition, read here as Japanese.": "בנתוני העמוד המוצר מסומן כאזל, אבל הטקסט עדיין מדבר על הזמנה מוקדמת פתוחה. לא כתובה שפה, רק שזו מהדורת הונג קונג, וכאן היא נקראת כיפנית.",
+  "The page names no language, only the Hong Kong edition, read here as Japanese. Pre-orders may close early.": "לא כתובה שפה, רק שזו מהדורת הונג קונג, וכאן היא נקראת כיפנית. ההזמנה המוקדמת עלולה להיסגר לפני הזמן."
 }

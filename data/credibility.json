@@ -10319,11 +10319,7 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/mangacomicsmarket.it",
-    "rating": 3.8,
     "scale": 5,
-    "count": 33,
-    "recent_count": 3,
-    "one_star_percent": 30,
     "invited": false,
     "themes": [
      {
@@ -10359,12 +10355,16 @@
       "latest": "2026-01"
      }
     ],
-    "checked_at": "2026-12-24T15:26:00Z",
-    "as_of": "2026-12-24T15:26:00Z",
     "caution": {
      "en": "It is a marketplace, so the experience depends on the seller.",
      "he": "זה אתר שמוכרים בו מוכרים שונים, ולכן החוויה תלויה במוכר."
-    }
+    },
+    "as_of": "2026-12-30T04:29:48Z",
+    "checked_at": "2026-12-30T04:29:48Z",
+    "rating": 3.8,
+    "count": 33,
+    "recent_count": 3,
+    "one_star_percent": 30
    }
   ],
   "findings": [

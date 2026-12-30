@@ -1375,17 +1375,6 @@
     "found_at": "2026-12-25T22:27:49Z"
   },
   {
-    "id": "g-point-hobby-hk",
-    "name": "G Point",
-    "country": "HK",
-    "website": "https://gpointhobby.store/",
-    "reason": "A shop in Sham Shui Po, Hong Kong, with a category for Bandai's Naruto Card Game. No product in it could be read. It lists only local payment methods, without PayPal or cards, and no overseas shipping was found.",
-    "reason_he": "חנות בשאם שווי פו, הונג קונג, עם קטגוריה למשחק הקלפים של נארוטו מבית Bandai. לא הצלחנו לקרוא מוצרים בקטגוריה. יש בה רק אמצעי תשלום מקומיים, בלי PayPal או כרטיסי אשראי, ולא נמצא משלוח לחו\"ל.",
-    "next_step": "Open the Naruto category by hand and look for shipping abroad.",
-    "next_step_he": "לפתוח ידנית את קטגוריית נארוטו ולחפש משלוח לחו\"ל.",
-    "found_at": "2026-12-25T21:02:00Z"
-  },
-  {
     "id": "toyc-infinity-hk",
     "name": "T.O.Y.C. Infinity",
     "country": "HK",

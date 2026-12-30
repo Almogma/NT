@@ -76,7 +76,7 @@
     "max_per_customer": null,
     "note": "Standard tier. A priority tier costs €480.",
     "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
-    "checked_at": "2026-12-24T09:35:00Z",
+    "checked_at": "2026-12-29T07:07:00Z",
     "status": "unverified"
   },
   {
@@ -185,7 +185,7 @@
     "max_per_customer": 3,
     "note": "First-day copies are gone. Waiting list only.",
     "url": "https://www.jumanjigames.it/naruto-card-game-enter-naruto-uzumaki-booster-box-eng",
-    "checked_at": "2026-12-27T18:24:00Z",
+    "checked_at": "2026-12-29T17:53:00Z",
     "status": "unverified"
   },
   {
@@ -744,15 +744,15 @@
     "product": "nt-01-en",
     "unit": "booster_box",
     "price": {
-      "amount": 550,
+      "amount": 350,
       "currency": "EUR"
     },
     "state": "unknown",
     "quantity": null,
     "max_per_customer": null,
-    "note": "The page contradicts itself: the price shown is €550 while its pre-order text says €350. It shows 72 available out of 1,500 it says are reserved.",
+    "note": "The page contradicts itself: it says 72 are available and has an order button, but the English version is marked sold out or unavailable.",
     "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
-    "checked_at": "2026-12-28T14:29:00Z",
+    "checked_at": "2026-12-30T04:28:00Z",
     "status": "unverified",
     "title": "NT01 ENTER Naruto Uzumaki Booster Box Naruto Card Game"
   },
@@ -1057,7 +1057,7 @@
     "max_per_customer": null,
     "note": "Pre-orders closed on 26 December 2026 at 20:00 Hong Kong time.",
     "url": "https://www.pochacards.com/shop/box-nt-01",
-    "checked_at": "2026-12-29T16:29:00Z",
+    "checked_at": "2026-12-30T04:28:00Z",
     "status": "unverified",
     "title": "NT-01 火影忍者咭牌遊戲 補充包第一彈 漩渦鳴人登場！（日版原盒／原箱）"
   },
@@ -1328,7 +1328,7 @@
     "max_per_customer": null,
     "note": "Pre-orders closed on 26 December 2026 at 20:00 Hong Kong time.",
     "url": "https://www.pochacards.com/shop/box-nt-01",
-    "checked_at": "2026-12-29T16:29:00Z",
+    "checked_at": "2026-12-30T04:28:00Z",
     "status": "unverified"
   },
   {
@@ -1916,7 +1916,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
-    "checked_at": "2026-12-28T22:26:30Z",
+    "checked_at": "2026-12-30T04:28:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: Enter Naruto Uzumaki [NT-01] Booster Box"
   },
@@ -2013,7 +2013,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.tcg-market.it/products/naruto-card-game-naruto-uzumaki-st-01-beginners-deck-en/",
-    "checked_at": "2026-12-27T19:39:00Z",
+    "checked_at": "2026-12-29T19:38:00Z",
     "status": "unverified"
   },
   {
@@ -2413,7 +2413,7 @@
     "max_per_customer": null,
     "note": "Waiting list only. Pre-orders open one to two weeks before release.",
     "url": "https://tcg-zielona.pl/product/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-eng/",
-    "checked_at": "2026-12-28T08:24:00Z",
+    "checked_at": "2026-12-29T12:23:00Z",
     "status": "unverified"
   },
   {
@@ -3265,7 +3265,7 @@
     "max_per_customer": null,
     "note": "Seen on a price tracker, not on the shop's own page. A person has to check it.",
     "url": "https://lgsdrops.com/price/bandai-naruto-nt01-box",
-    "checked_at": "2026-12-29T03:04:00Z",
+    "checked_at": "2026-12-30T04:28:00Z",
     "status": "unverified"
   },
   {
@@ -3766,5 +3766,107 @@
     "url": "https://rogerz.dk/en/products/naruto-card-game-st01-naruto-uzumaki-starter-deck",
     "checked_at": "2026-12-30T03:04:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "shinkuro-club",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 350,
+      "currency": "USD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+    "checked_at": "2026-12-30T04:28:00Z",
+    "status": "unverified",
+    "title": "Pre-Order: Bandai - Naruto Card Game NT-01 (Enter: NARUTO UZUMAKI Booster Display)"
+  },
+  {
+    "supplier": "g-point-hobby-hk",
+    "product": "nt-01-ja",
+    "unit": "booster_box",
+    "price": {
+      "amount": 405,
+      "currency": "HKD"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page data marks it out of stock, while the text still speaks of an open pre-order. The page names no language, only the Hong Kong edition, read here as Japanese.",
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "checked_at": "2026-12-30T04:28:00Z",
+    "status": "unverified",
+    "title": "Bandai NARUTO CARD GAME Booster Pack 火影忍者 卡牌遊戲 補充包 第一彈 漩渦鳴人登場! [NT-01] (原盒24包 / 原箱12盒) (行版)"
+  },
+  {
+    "supplier": "g-point-hobby-hk",
+    "product": "nt-01-ja",
+    "unit": "booster_case",
+    "price": {
+      "amount": 4860,
+      "currency": "HKD"
+    },
+    "state": "unknown",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page data marks it out of stock, while the text still speaks of an open pre-order. The page names no language, only the Hong Kong edition, read here as Japanese.",
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "checked_at": "2026-12-30T04:28:00Z",
+    "status": "unverified",
+    "title": "Bandai NARUTO CARD GAME Booster Pack 火影忍者 卡牌遊戲 補充包 第一彈 漩渦鳴人登場! [NT-01] (原盒24包 / 原箱12盒) (行版)"
+  },
+  {
+    "supplier": "g-point-hobby-hk",
+    "product": "st-01-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 99,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page names no language, only the Hong Kong edition, read here as Japanese. Pre-orders may close early.",
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/4755211077681152",
+    "checked_at": "2026-12-30T04:28:00Z",
+    "status": "unverified",
+    "title": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -漩渦鳴人- [ST-01] (行版) Naruto Uzumaki"
+  },
+  {
+    "supplier": "g-point-hobby-hk",
+    "product": "st-02-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 99,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page names no language, only the Hong Kong edition, read here as Japanese. Pre-orders may close early.",
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/6723483255832576",
+    "checked_at": "2026-12-30T04:28:00Z",
+    "status": "unverified",
+    "title": "Starter Deck -宇智波佐助- [ST-02] (行版)"
+  },
+  {
+    "supplier": "g-point-hobby-hk",
+    "product": "st-03-ja",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 99,
+      "currency": "HKD"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The page names no language, only the Hong Kong edition, read here as Japanese. Pre-orders may close early.",
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/5883593811165184",
+    "checked_at": "2026-12-30T04:28:00Z",
+    "status": "unverified",
+    "title": "Starter Deck -我愛羅- [ST-03] (行版)"
   }
 ]
