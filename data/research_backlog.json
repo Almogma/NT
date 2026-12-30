@@ -908,8 +908,8 @@
     "website": null,
     "reason": "Bandai France names it as a place to buy the One Piece card game.",
     "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "next_step": "Its terms bar links and reuse without written consent, so a person has to look at its One Piece blisters.",
+    "next_step_he": "התקנון אוסר קישור ושימוש בתוכן בלי הסכמה בכתב, ולכן אדם צריך לבדוק שם את הבליסטרים של One Piece.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
@@ -919,8 +919,8 @@
     "website": null,
     "reason": "Bandai France names it as a place to buy the One Piece card game.",
     "reason_he": "Bandai צרפת מציינת אותה כמקום לקנות בו את One Piece.",
-    "next_step": "Read its terms, shipping page and Bandai products.",
-    "next_step_he": "לקרוא את התקנון, עמוד המשלוחים ומוצרי Bandai שלה.",
+    "next_step": "Delivers only to mainland France, Corsica and Monaco, and its terms bar any use of its content. A person has to look at its One Piece blisters.",
+    "next_step_he": "שולחת רק לצרפת, לקורסיקה ולמונקו, והתקנון אוסר כל שימוש בתוכן. אדם צריך לבדוק שם את הבליסטרים של One Piece.",
     "found_at": "2026-12-24T12:57:25Z"
   },
   {
@@ -1934,5 +1934,38 @@
     "next_step": "Read its policies and look for reviews.",
     "next_step_he": "לקרוא את המדיניות שלה ולחפש ביקורות.",
     "found_at": "2026-12-30T07:36:00Z"
+  },
+  {
+    "id": "uni-pop-fr",
+    "name": "Unipop",
+    "country": "FR",
+    "website": "https://uni-pop.fr/",
+    "reason": "Two shops in Paris malls with single French One Piece OP-18 boosters. The page does not say if they come in a blister. Google shows 3.4 from 5 reviews.",
+    "reason_he": "שתי חנויות בקניונים בפריז עם בוסטרים בודדים של One Piece OP-18 בצרפתית. בעמוד לא כתוב אם הם בבליסטר. בגוגל 3.4 מ-5 ביקורות.",
+    "next_step": "Find out if it sells blisters, and look for more reviews.",
+    "next_step_he": "לברר אם היא מוכרת בליסטרים, ולחפש עוד ביקורות.",
+    "found_at": "2026-12-30T09:12:00Z"
+  },
+  {
+    "id": "powerjedo-nl",
+    "name": "Powerjedo",
+    "country": "NL",
+    "website": "https://www.powerjedo.nl/",
+    "reason": "A Dutch toy shop that lists a sleeved One Piece OP-17 booster. Its product page did not open.",
+    "reason_he": "חנות צעצועים הולנדית שמציגה בוסטר מוסלב של One Piece OP-17. עמוד המוצר לא נפתח.",
+    "next_step": "Read the product and delivery pages, and look for reviews.",
+    "next_step_he": "לקרוא את עמודי המוצר והמשלוח, ולחפש ביקורות.",
+    "found_at": "2026-12-30T09:12:00Z"
+  },
+  {
+    "id": "cardempire-sk",
+    "name": "CardEmpire",
+    "country": "SK",
+    "website": "https://www.cardempire.sk/en/",
+    "reason": "A Slovak card shop with a sleeved booster page. On 30 December it had only Pokemon there.",
+    "reason_he": "חנות קלפים סלובקית עם עמוד לבוסטרים מוסלבים. ב-30 בדצמבר היו שם רק של פוקימון.",
+    "next_step": "Look again for One Piece and Naruto.",
+    "next_step_he": "לבדוק שוב אם נוספו One Piece ונארוטו.",
+    "found_at": "2026-12-30T09:12:00Z"
   }
 ]
