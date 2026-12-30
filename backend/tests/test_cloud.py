@@ -304,8 +304,9 @@ def test_a_short_pass_reads_sitemaps_only_when_shopify_answers(site):
     assert [url in sitemaps for url in asked[:4]] == [False, False, True, False]
 
 
-def test_a_shops_list_only_calls_for_the_pages_that_changed(site):
+def test_a_shops_list_only_calls_for_the_pages_that_changed(site, caplog):
     """One request for many products. The mark is known to be missing at some sold out ones."""
+    caplog.set_level("INFO", "ntintel")
     box, deck = "shop-universe-tcg", "shop-universe-tcg-st-01"
     home = "https://www.universetcg.com/products/"
 
@@ -356,6 +357,11 @@ def test_a_shops_list_only_calls_for_the_pages_that_changed(site):
     asked, told = short(answered | {site.urls[box]: shop_page("180.00", "OutOfStock")})
     assert {site.urls[box], site.urls[deck]} <= {*asked}
     assert told == ["sold_out"] and called() == {deck}
+    hints = [m for m in caplog.messages if m.startswith("hint: ")]
+    assert [m for m in hints if "a list shows" not in m] == [
+        f"hint: {box}: confirmed, preorder to sold_out"
+    ]
+    assert len(hints) == 3  # each call is told once, and the answered one
 
 
 def test_a_page_a_list_called_for_waits_longer_while_it_fails(site):

@@ -601,7 +601,7 @@ class Pass:
     def _check(self, watch: Watch, source: SourceState) -> None:
         retry_after = 0
         self.read.append(watch)
-        started = time.monotonic()
+        started, before = time.monotonic(), self._last_state(watch)
         # Once a day a page is read whole even if it did not change, in case its reader did.
         read_at = [self.state.sources[w.id].read_whole_at for w in self._on_page(watch)]
         old = any(at is None or self.now - at > READ_WHOLE for at in read_at)
@@ -640,6 +640,10 @@ class Pass:
         self.seconds[watch.id] = time.monotonic() - started
         source.last_attempt_at = self.now
         if source.last_status == 200:
+            if source.hinted:  # Told in the log, so that what the lists are worth can be counted.
+                after = self._last_state(watch)
+                answer = "not confirmed" if (after in OPEN) == (before in OPEN) else "confirmed"
+                log.info("hint: %s: %s, %s to %s", watch.id, answer, before, after)
             source.hinted = False
         every = timedelta(minutes=self.minutes(watch))
         if source.last_error:
@@ -851,6 +855,15 @@ class Pass:
         self.live.history.append(history)
         return history
 
+    def _last_state(self, watch: Watch) -> str | None:
+        ref = watch.offer
+        points = (
+            h.points
+            for h in self.live.history
+            if ref and (h.supplier, h.product, h.unit) == (ref.supplier, ref.product, ref.unit)
+        )
+        return next((p[-1].state for p in points if p), None)
+
     def _read_collection(self, watch: Watch, source: SourceState, page: str) -> None:
         links = read_product_links(page, str(watch.url))
         self._tell_of_listings(watch, source, {s: ("", url) for s, url in links.items()})
@@ -874,7 +887,10 @@ class Pass:
                 continue
             known = states.get((ref.supplier, ref.product, ref.unit))
             if marked[slug] or slug in before:
+                was = state.hinted
                 state.hinted = marked[slug] == (known in OPEN)
+                if state.hinted and not was:
+                    log.info("hint: %s: a list shows a change, last read as %s", other.id, known)
                 state.next_run_at = None if state.hinted else state.next_run_at
         source.sold_out = sorted(slug for slug, sold in marked.items() if sold)
 
