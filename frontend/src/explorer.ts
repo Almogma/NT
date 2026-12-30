@@ -11,7 +11,7 @@ import type { Part } from "./landed";
 import { EDITION_WORDS, kindName, countryWords } from "./labels";
 import { messages } from "./messages";
 import { deals } from "./mine";
-import { toLead, byPrice, type Lead } from "./offers";
+import { byPrice, englishFirst, toLead, type Lead } from "./offers";
 import { bands } from "./msrp";
 import { estimateOf, known, offerPremium } from "./premiums";
 import { research } from "./research";
@@ -76,7 +76,7 @@ export const fairPrice = (f: Facts): boolean | null => (f.premium === null ? nul
 
 /** What the listings say. A price that nobody can pay is still shown, but it is not compared with anything. */
 function goodsOf(s: Supplier, leads: Lead[], preorders: boolean): Pick<Facts, "leads" | "open" | "low" | "stock" | "ready" | "premium" | "landed" | "left"> {
-  const low = leads.filter((l) => l.offer.price).toSorted(byStock)[0] ?? null;
+  const low = leads.filter((l) => l.offer.price).toSorted((a, b) => byStock(a, b) || byPrice(a, b))[0] ?? null;
   const buyable = low && stockOf(low.offer) !== "out" ? low : null;
   const measured = buyable && offerPremium(buyable.offer);
   const cost = buyable && landedUnit(buyable.offer.price!);
@@ -91,7 +91,7 @@ function goodsOf(s: Supplier, leads: Lead[], preorders: boolean): Pick<Facts, "l
 
 function gather(s: Supplier): Facts {
   return {
-    s, ...goodsOf(s, offers.filter((o) => o.supplier === s.id).map((o) => toLead(o)).toSorted(byPrice), !released(() => true)), to: destinationsOf(s), trust: credibilityOf(s.id), reviews: reviewsOf(s.id),
+    s, ...goodsOf(s, offers.filter((o) => o.supplier === s.id).map((o) => toLead(o)).toSorted((a, b) => englishFirst(a.product, b.product) || byPrice(a, b)), !released(() => true)), to: destinationsOf(s), trust: credibilityOf(s.id), reviews: reviewsOf(s.id),
     origins: [...new Set((s.shipping.origins ?? []).map((o) => o.country))], checked: storeChecked(s),
   };
 }

@@ -3,7 +3,7 @@ import { offers, products, type Offer, type OfferState, type Product } from "./d
 import { credibilityOf, RULES, unprotected } from "./credibility";
 import { factsOf, reaches, type Facts } from "./explorer";
 import { median } from "./insights";
-import { toLead, type Lead } from "./offers";
+import { englishFirst, toLead, type Lead } from "./offers";
 import type { Opening, Window } from "./marketfile";
 import { estimateOf, known, offerPremium, type Result } from "./premiums";
 import { setOf, stockOf } from "./stock";
@@ -87,7 +87,7 @@ export function deals(): Deal[] {
     const measured = offerPremium(o);
     const usual = middle.get(`${o.product}~${o.unit}`);
     return { lead, facts, measured, gap: gapOf(measured), market: usual && lead.converted !== null ? (lead.converted / usual - 1) * 100 : null, reach: reachOf(facts) };
-  }).toSorted((a, b) => REACH.indexOf(a.reach) - REACH.indexOf(b.reach) || (a.gap ?? a.market ?? Infinity) - (b.gap ?? b.market ?? Infinity));
+  }).toSorted((a, b) => REACH.indexOf(a.reach) - REACH.indexOf(b.reach) || englishFirst(a.lead.product, b.lead.product) || (a.gap ?? a.market ?? Infinity) - (b.gap ?? b.market ?? Infinity));
 }
 
 export interface NextSet {

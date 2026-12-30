@@ -3,6 +3,7 @@ import { accountOf } from "../accounts";
 import { productArt } from "../art";
 import { offerName, place, trustLink } from "../cards";
 import { productById, setOfProduct, type CalendarEvent, type Supplier } from "../data";
+import { englishFirst } from "../offers";
 import { clockIn, formatDate, formatIn, ISRAEL, today } from "../dates";
 import { targets } from "../hotprefs";
 import { html, type Html } from "../html";
@@ -141,7 +142,7 @@ function best(release: Release): Html {
   const ids = release.products.map((p) => p.id);
   const items = (research.opportunities?.items ?? [])
     .filter((i) => ids.includes(i.product) && i.tier !== "expired" && i.tier !== "needs_verification")
-    .toSorted((a, b) => Number(isHot(b)) - Number(isHot(a)) || passedCount(b) - passedCount(a) || b.score - a.score)
+    .toSorted((a, b) => Number(isHot(b)) - Number(isHot(a)) || englishFirst(productById.get(a.product), productById.get(b.product)) || passedCount(b) - passedCount(a) || b.score - a.score)
     .slice(0, 4);
   return items.length ? html`<ul class="opportunities">${items.map((i) => opportunityCard(i))}</ul>` : html`<p class="quiet">${t("launch.offers.none")}</p>`;
 }

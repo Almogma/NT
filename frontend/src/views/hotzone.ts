@@ -1,11 +1,13 @@
 /** The hot section of the home page. When nothing earns the name, it says what is missing and what comes closest. */
 import { agentHealth, HOT_TIERS, TIERS, type Opportunity, type Tier } from "../agent";
+import { productById } from "../data";
 import { ago, formatStamp, today } from "../dates";
 import { fitsPrefs, generalPrefs, productsWithPrefs } from "../hotprefs";
 import { html, type Html } from "../html";
 import { formatNumber, t, tn, type CountKey } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { live } from "../live";
+import { englishFirst } from "../offers";
 import { research } from "../research";
 import { onShelf, SHELVES, type Shelf } from "../shelves";
 import { waiting } from "../view";
@@ -64,7 +66,7 @@ export function hotZone(board: Html | null = null): Html {
   const frame = (body: Html) => html`<section class="hot-zone" aria-labelledby="hot-title">${head}${body}</section>`;
   if (!file) return frame(html`${!research.loaded ? waiting(t("agent.loading"), 2) : html`<p class="quiet">${t(research.failed ? "agent.failed" : "opp.none.yet")}</p>`}${board}`);
   const earned = file.items.filter(isHot);
-  const mine = earned.filter(fitsPrefs).toSorted((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || b.score - a.score);
+  const mine = earned.filter(fitsPrefs).toSorted((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || englishFirst(productById.get(a.product), productById.get(b.product)) || b.score - a.score);
   const [first, ...others] = mine;
   const now = today();
   const shelves = SHELVES.map((id) => [id, file.items.filter(onShelf[id])] as const);
