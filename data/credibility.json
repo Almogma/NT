@@ -21065,5 +21065,102 @@
     "checked_at": "2026-12-29T22:09:18Z"
    }
   ]
+ },
+ {
+  "supplier": "rogerz-dk",
+  "checked_at": "2026-12-30T03:11:51Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://dk.trustpilot.com/review/rogerz.dk",
+    "rating": 4.7,
+    "scale": 5,
+    "count": 374,
+    "recent_count": 146,
+    "one_star_percent": 2,
+    "replies_percent": 90,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery.",
+      "text_he": "משלוח מהיר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Friendly staff who know the cards.",
+      "text_he": "צוות ידידותי שמכיר את הקלפים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "A buyer says that a pre-ordered box never came. The store denied holding back stock and said that its distributor had not delivered yet.",
+      "text_he": "קונה כותב שבוקס שהוזמן מראש לא הגיע. החנות הכחישה שהחזיקה מלאי וכתבה שהספק עוד לא סיפק.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "price",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Several buyers call its prices well above market value. The store says that it buys most of its products on the secondary market.",
+      "text_he": "כמה קונים כותבים שהמחירים גבוהים בהרבה ממחיר השוק. החנות כותבת שהיא קונה את רוב המוצרים בשוק המשני.",
+      "latest": "2026-09"
+     }
+    ],
+    "checked_at": "2026-12-30T03:11:51Z",
+    "as_of": "2026-12-30T03:11:51Z",
+    "caution": {
+     "en": "The store invites its buyers to review.",
+     "he": "החנות מזמינה את הקונים לכתוב ביקורת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DK/vat/44612453",
+    "checked_at": "2026-12-30T03:11:51Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms this VAT number as active, for Rogerz ApS in Rødovre, the company in the store's terms.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם Rogerz ApS ברודוברה, החברה שמופיעה בתנאים של החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+    "checked_at": "2026-12-30T03:11:51Z",
+    "kind": "supplier_document",
+    "text": "The terms name the company Rogerz ApS and its number.",
+    "text_he": "התנאים מציינים את החברה Rogerz ApS ואת המספר שלה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.krak.dk/rogerz+-+fields+k%C3%B8benhavn+s/303491030/firma",
+    "checked_at": "2026-12-30T03:11:51Z",
+    "kind": "third_party_report",
+    "text": "A Danish directory lists its shop at Arne Jacobsens Allé 12, Copenhagen, with 42 employees.",
+    "text_he": "מדריך דני מציג את החנות שלה ב-Arne Jacobsens Allé 12, קופנהגן, עם 42 עובדים.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ownr.dk/companies/public-profile/44612453",
+    "checked_at": "2026-12-30T03:11:51Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Danish company register shows the company as active since February 2024.",
+    "text_he": "עותק של מרשם החברות הדני מציג את החברה כפעילה מאז פברואר 2024.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2024-02-01"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
