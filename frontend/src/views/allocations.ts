@@ -20,7 +20,7 @@ import { opportunityName } from "./oppcard";
 const STAGES = ["released", "guaranteed", "supplier_confirmed", "deposit_reservation", "preorder", "registration_of_interest", "announced", "sold_out"] as const;
 const SHOWN = 20;
 /** What the owner asked of a store and has not received yet. */
-const waitingFor = () => deals.filter((d) => ["allocation_requested", "allocation_confirmed", "deposit_paid", "fully_paid"].includes(d.stage));
+const waitingFor = () => deals.filter((d) => ["allocation_requested", "ready_for_review", "ordered", "allocation_confirmed", "deposit_paid", "fully_paid"].includes(d.stage));
 
 function row(a: AllocationRow, item: Opportunity): Html {
   const store = supplierById.get(item.supplier ?? "");

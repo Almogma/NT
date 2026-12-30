@@ -20,9 +20,10 @@ export function toggleFollow(kind: Followed, id: string): boolean {
 export const followsOffer = (o: { supplier: string; product: string }, country: string | null): boolean =>
   isFollowed("supplier", o.supplier) || isFollowed("product", o.product) || (country !== null && isFollowed("country", country));
 
+/** In this order, because later steps imply earlier ones. An order that was placed is not yet a confirmed allocation. */
 export const STAGES = [
-  "discovered", "verified", "contacted", "negotiating", "allocation_requested",
-  "allocation_confirmed", "deposit_paid", "fully_paid", "shipped", "delivered",
+  "discovered", "verified", "contacted", "awaiting_response", "quote_received", "negotiating", "allocation_requested",
+  "ready_for_review", "ordered", "allocation_confirmed", "deposit_paid", "fully_paid", "shipped", "delivered",
 ] as const;
 export type Stage = (typeof STAGES)[number];
 

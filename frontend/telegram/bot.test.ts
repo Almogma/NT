@@ -2,7 +2,7 @@ import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { TelegramError, body, caller, type Call } from "./api";
 import { CATEGORY_IDS, MODES } from "./categories";
-import { deliver, edit, roundDue, send, type Sender } from "./deliver";
+import { deliver, outdated, edit, roundDue, send, type Sender } from "./deliver";
 import { exampleCard, exampleEvent } from "./examples";
 import { PICTURES } from "./pictures";
 import { hash, headline, line, picture, renderBundle, renderCard, renderEvent, renderPage, web } from "./render";
@@ -1076,4 +1076,30 @@ test("English offers stand before others of the same list, which stay and say th
     expect(text.indexOf("אנגלית")).toBeLessThan(text.indexOf("צרפתית"));
   }
   expect(prices(mine, null).buttons[0]![0]!.text).toContain("אנגלית");
+});
+
+test("news that waited is checked again before it is sent", async () => {
+  const waited = NOW + 13 * 3_600_000;
+  const [open, closed] = [offer("offer:x"), offer("offer:x", { purchase: { ...exampleCard().purchase, state: "sold_out" } })];
+  const event = news("x", "restock", { card: { ...open, purchase: { ...open.purchase, state: "in_stock" } } });
+  expect(outdated(event, [], NOW)).toBeNull();
+  expect(outdated(event, [closed], NOW)).toBe("closed since");
+  expect(outdated(event, [], waited)).toBe("not confirmed since");
+  const again = { ...open, purchase: { ...open.purchase, state: "in_stock" }, verification: { ...open.verification, verified_at: new Date(waited).toISOString() } };
+  expect(outdated(event, [again], waited)).toBeNull();
+  // What was read before the news says nothing about it.
+  const older = { ...closed, verification: { ...closed.verification, verified_at: new Date(NOW - 9 * 3_600_000).toISOString() } };
+  expect(outdated(event, [older], NOW)).toBeNull();
+  await store.add([event], "2026");
+  await deliver(to, world({ data: { ...data, cards: [closed] } }));
+  expect(calls).toEqual([]);
+  expect(await statuses()).toEqual({ x: "skipped" });
+});
+
+test("the whole card names the class of the offer", () => {
+  const card = offer("offer:a");
+  const text = (grade?: string) => renderCard({ ...card, verification: { ...card.verification, grade } }, settings({ language: "en" }), { marks: none }).text;
+  expect(text("high_risk")).toContain("Class: High risk");
+  expect(text("something new")).not.toContain("Class:");
+  expect(text()).not.toContain("Class:");
 });

@@ -6,6 +6,7 @@ import { doorLine, doorSum, doorText, type DoorText } from "./door";
 import { ships } from "./shipping";
 import { ONE_PIECE, OPEN, TRUSTED, englishFirst, trusted } from "./trust";
 import type { Card, Change, Event, ListedShop, Said } from "./types";
+import { GRADES } from "../src/grades";
 import { Voice, escape, type Word } from "./words";
 
 export const SITE = "https://almogma.github.io/NT/";
@@ -188,6 +189,7 @@ export function cardBody(v: Voice, card: Card, settings: Settings, told = false)
   const { verification: seen } = card;
   const why = said(v, "reason", seen.why, full ? 6 : 3).map((r) => `✔️ ${r}`);
   const but = said(v, "limit", seen.but, full ? 8 : 4).map((r) => `• ${r}`);
+  const grade = GRADES.find((g) => g === seen.grade);
   const sources = seen.sources.map(web).filter((u) => u !== null).slice(0, 4);
   const checked = joined([`🕐 ${v.t("checked", { when: v.moment(seen.verified_at) })}`, seen.score !== null && v.t("score", { n: seen.score })]);
   if (settings.detail === "short") return [productLines(v, card), [...priceLines(v, card, false, told).slice(0, 3), told ? null : doorLine(v, card)], [shopLines(v, card.supplier)[0] ?? null, shopLines(v, card.supplier)[1] ?? null, shippingLine(v, card.shipping)], [checked]];
@@ -196,6 +198,7 @@ export function cardBody(v: Voice, card: Card, settings: Settings, told = false)
     ...(door ? doorMore(door) : []),
     ...(full ? [] : priceLines(v, card, true).slice(3)),
     ...(full ? [] : purchaseLines(v, card, true).slice(3)),
+    grade ? `🏷 ${v.t("grade.title")}: ${v.t(`grade.${grade}`)}` : null,
     but.length ? bold(v.t("watch")) : null,
     ...but,
     sources.length ? `${v.t("sources")}: ${sources.map((u, i) => `<a href="${escape(u)}">${i + 1}. ${escape(new URL(u).hostname.replace(/^www\./, ""))}</a>`).join(", ")}` : null,

@@ -79,6 +79,8 @@ export interface Card {
     status: string;
     sources: string[];
     score: number | null;
+    /** How far a buyer can rely on the offer. See INTELLIGENCE.md. Missing in an older file. */
+    grade?: string | null;
     why: Said[];
     but: Said[];
     conflicts?: number;

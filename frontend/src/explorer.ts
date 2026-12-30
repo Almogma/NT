@@ -155,7 +155,7 @@ const VERIFIED: Record<string, (f: Facts) => boolean> = {
   bandai: (f) => f.s.status === "verified_supplier",
   check: (f) => f.s.status === "needs_verification",
 };
-const NEGOTIATING = new Set(["contacted", "negotiating", "allocation_requested"]);
+const NEGOTIATING = new Set(["contacted", "awaiting_response", "quote_received", "negotiating", "allocation_requested", "ready_for_review"]);
 const MINE: Record<string, (f: Facts) => boolean> = {
   saved: (f) => bookmarks.has(f.s.id),
   negotiating: (f) => deals.some((d) => d.supplier === f.s.id && NEGOTIATING.has(d.stage)),

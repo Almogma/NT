@@ -4,7 +4,7 @@ import opportunities from "./samples/opportunities.json";
 import type { Opportunity } from "./agent";
 import { decide, DIMENSIONS, GRADES, gradeOf, groupOf, openReviews, ordered, withoutBlocked, type Intel, type IntelEvent } from "./intel";
 import { messages } from "./messages";
-import { verdictOf } from "./views/center";
+import { verdictOf } from "./intel";
 
 const kept = new Map<string, string>();
 beforeEach(() => {

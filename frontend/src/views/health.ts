@@ -8,7 +8,8 @@ import { icon } from "../icons";
 import { lifecycle } from "../lifecycle";
 import { live, liveSummary } from "../live";
 import { research } from "../research";
-import { verdictOf, verdictTag } from "./center";
+import { verdictOf } from "../intel";
+import { verdictTag } from "./center";
 import { empty, outside, section } from "../view";
 
 /** The middle value, or null for none. */

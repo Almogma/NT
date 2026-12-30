@@ -21,7 +21,7 @@ export function add(sum: Sum, amount: number | null, currency: string, rates: Ra
 
 export const active = (o: Order): boolean => !o.cancelled;
 /** An order counts as a real commitment once money moved or the supplier confirmed it. Everything before is a possibility. */
-export const committed = (o: Order): boolean => active(o) && (balance(o).paid > 0 || reached(o, "allocation_confirmed"));
+export const committed = (o: Order): boolean => active(o) && (balance(o).paid > 0 || reached(o, "ordered"));
 export const delivered = (o: Order): boolean => reached(o, "delivered");
 /** Records of one purchase: the same store and the same order number. A record without a number stands alone. */
 export const purchaseOf = (o: Order): string => (o.number ? `${o.supplier ?? o.supplierName}#${o.number}` : o.id);

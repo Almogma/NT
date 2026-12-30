@@ -1,12 +1,12 @@
 /** What the command center shows: the published events, the review queue, the health verdict and the seven scores of each store. */
+import { GRADES, type Grade } from "./grades";
 import { AGENT_DATA_URL, fetchFile, TIERS, type Change, type Opportunity, type Tier } from "./agent";
 import { load, save } from "./store";
 import { rerender } from "./view";
 
 type Text = { en: string; he: string };
 /** From the best down. "standard" is an ordinary listing. The last two are warnings, and no price outweighs them. */
-export const GRADES = ["critical", "exceptional", "strong", "interesting", "standard", "insufficient_evidence", "high_risk"] as const;
-export type Grade = (typeof GRADES)[number];
+export { GRADES, type Grade } from "./grades";
 export const EVENT_GROUPS = {
   stock: ["restock", "preorder_opened", "new_listing", "sold_out"],
   price: ["price_drop", "price_rise", "official_price"],
@@ -180,3 +180,7 @@ export function needProfiles(root: HTMLElement): void {
     if (root.isConnected && !document.querySelector("dialog[open]") && !document.activeElement?.closest("main input, main textarea, main select")) rerender();
   });
 }
+
+/** A verdict from an old pass says nothing about now, so it turns into "not measured". */
+const TOO_OLD = 3 * 3_600_000;
+export const verdictOf = (file: Intel, now = Date.now()): StepState => (now - Date.parse(file.operations.at) > TOO_OLD ? "unknown" : file.operations.state);

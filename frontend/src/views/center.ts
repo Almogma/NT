@@ -3,7 +3,7 @@ import { formatDate, formatStamp, ago, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, pick, t, term, tr, type Key } from "../i18n";
 import { icon, type Icon } from "../icons";
-import { EVENT_GROUPS, groupOf, openReviews, ordered, type Deadline, type EventGroup, type Intel, type IntelEvent, type StepState } from "../intel";
+import { verdictOf, EVENT_GROUPS, groupOf, openReviews, ordered, type Deadline, type EventGroup, type Intel, type IntelEvent, type StepState } from "../intel";
 import { countryName, flag, language } from "../labels";
 import { followed } from "../mine";
 import { formatMoney, showPrice } from "../money";
@@ -17,9 +17,6 @@ import { link, outside, section, segments } from "../view";
 const n = formatNumber;
 const DAY = 86_400_000;
 
-/** A verdict from an old pass says nothing about now, so it turns into "not measured". */
-const TOO_OLD = 3 * 3_600_000;
-export const verdictOf = (file: Intel, now = Date.now()): StepState => (now - Date.parse(file.operations.at) > TOO_OLD ? "unknown" : file.operations.state);
 export const verdictTag = (state: StepState): Html => html`<span class="verdict verdict-${state}">${icon(state === "ok" ? "check" : state === "unknown" ? "question" : state === "down" ? "cross" : "bell")}${t(`ops.state.${state}`)}</span>`;
 
 const EVENT_ICON: Record<EventGroup, Icon> = { stock: "box", price: "tag", store: "store", risk: "shield", release: "rocket" };

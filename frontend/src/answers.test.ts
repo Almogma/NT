@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { answer, QUESTIONS, readQuestion, scopeOf } from "./answers";
+import { answer, budgetIn, QUESTIONS, readQuestion, scopeOf } from "./answers";
 import { LANGS } from "./i18n";
 import { ask } from "./messages/ask";
 
@@ -36,4 +36,11 @@ it("says it does not know rather than guess", () => {
 
 it("finds a store by its name", () => {
   expect(answer("Is NoSoloMerch any good?")).toMatchObject({ store: { id: "nosolomerch" } });
+});
+
+it("reads a sum of money, and not the number of a set", () => {
+  expect(budgetIn("what can i buy with 3,000 shekels")).toEqual({ amount: 3000, currency: "ILS" });
+  expect(budgetIn("nt-01 with $450.5")).toEqual({ amount: 450.5, currency: "USD" });
+  expect(budgetIn("כמה אירו לתקציב")).toBeNull();
+  expect(answer("budget for nt-01")).toMatchObject({ question: "budget", facts: [] });
 });
