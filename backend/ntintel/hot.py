@@ -105,6 +105,19 @@ class Comparable(Model):
     gap: float  # percent from the median
 
 
+class PerPiece(Model):
+    """The price of one box, blister or deck, beside what other shops ask for the same one, in any
+    package. Only fresh prices of credible shops are in it."""
+
+    piece: str
+    count: int  # pieces in this package
+    ils: float
+    sellers: int
+    lowest_ils: float | None = None
+    median_ils: float | None = None
+    gap: float | None = None  # percent from the median, once enough sellers are known
+
+
 class Landed(Model):
     """What is known of the cost at the door in Israel."""
 
@@ -121,6 +134,7 @@ class Prices(Model):
     previous: Previous | None = None
     lowest_minor: int | None = None  # that was seen so far, in the same currency
     comparable: Comparable | None = None
+    per_piece: PerPiece | None = None
     landed: Landed | None = None
 
 
@@ -351,7 +365,22 @@ def classify(item: "Opportunity", limits: "Thresholds") -> str:
     abroad = {"israel_no", "israel_unconfirmed", "israel_old_proof"}
     if gates and gates <= abroad and item.route == "us_forwarding" and item.score >= limits.hot:
         return "hot_forwarding"
+    if not measured(item) or over_market(item, limits):
+        return "standard"  # Beside nothing, or beside cheaper shops, a price is not interesting.
     return "interesting" if item.score >= limits.interesting else "standard"
+
+
+def measured(item: "Opportunity") -> bool:
+    """Its price was set against a reference, or against what enough other shops ask."""
+    piece = item.prices.per_piece
+    return premium_of(item) is not None or (piece is not None and piece.gap is not None)
+
+
+def over_market(item: "Opportunity", limits: "Thresholds") -> bool:
+    """Without a reference price: well above what the other credible shops ask for one piece."""
+    piece = item.prices.per_piece
+    gap = piece.gap if piece else None
+    return premium_of(item) is None and gap is not None and gap > limits.max_premium
 
 
 def boosts(item: "Opportunity", supplier: Supplier | None) -> list[str]:

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "grades": {
+    "min_credibility": 70,
+    "max_premium": 10,
+    "max_market_gap": -5,
+    "far_below": -40,
+    "low_credibility": 40,
+    "fresh_hours": 36
+  }
+}
