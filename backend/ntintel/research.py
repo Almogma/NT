@@ -26,7 +26,7 @@ from pathlib import Path
 
 from pydantic import HttpUrl, TypeAdapter
 
-from ntintel import trust
+from ntintel import asked, trust
 from ntintel.agent import AgentSettings, read_settings, turn_number
 from ntintel.closed import why_closed
 from ntintel.cloud import Live, State
@@ -83,6 +83,7 @@ KEPT = (
 MOST_ADDED = 60  # of one kind in one run; more than this means something went wrong
 MOST_CHANGED = 150
 
+ASKED = 5  # shops the bot was asked about, the newest question first
 UNRATED = 8  # stores without a score, a few in each run
 UNRECORDED = 8  # products that only a shop's list showed
 PRODUCT_LISTS = ("collection_page", "product_sitemap", "shop_page")
@@ -126,6 +127,7 @@ def due(
     now: datetime,
     ranked: Opportunities | None = None,
     state: State | None = None,
+    asked_about: asked.AskedFile | None = None,
 ) -> str:
     """The work of one run. Every record and every place gets its turn."""
     number = turn_number(settings.research, now)
@@ -165,6 +167,8 @@ def due(
     open_ += [r for r in waiting if r.record == "opportunity"]
     open_.sort(key=lambda r: first.get(r.ref, len(first)))
 
+    rows = asked.waiting(asked_about, data)
+    section(f"Shops the owner asked the bot about ({len(rows)} in all)", rows[:ASKED])
     section(
         "Problems the monitoring found",
         [f"{p.kind}: {p.record} {p.url}" for p in live.problems] if live else [],
@@ -477,7 +481,8 @@ def main() -> int:
             state = _load(place, "state.json", State)
             records = fresh.records if fresh else []
             now = datetime.now(UTC)
-            print(due(read_dataset(), read_settings(), live, records, now, ranked, state))
+            told = asked.load(place) if place else None
+            print(due(read_dataset(), read_settings(), live, records, now, ranked, state, told))
         case ["note", topic, ref, ("ok" | "unreachable" | "barred" | "unclear") as answer]:
             data = read_dataset()
             topic = TypeAdapter(Topic).validate_python(topic)

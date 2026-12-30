@@ -17,6 +17,8 @@ CREATE TABLE IF NOT EXISTS events (
 );
 -- Shops' mails that were told of: the mail's id and the time, and nothing of the mail itself.
 CREATE TABLE IF NOT EXISTS mails (id TEXT PRIMARY KEY, at INTEGER NOT NULL);
+-- Shops that somebody asked about and that have no score yet, until the answer was told. See check.ts.
+CREATE TABLE IF NOT EXISTS asks (host TEXT NOT NULL, chat INTEGER NOT NULL, at INTEGER NOT NULL, state TEXT NOT NULL, PRIMARY KEY (host, chat));
 CREATE INDEX IF NOT EXISTS events_waiting ON events (status, next_at);
 CREATE INDEX IF NOT EXISTS events_key ON events (key, sent_at);
 CREATE INDEX IF NOT EXISTS events_at ON events (at);

@@ -1,5 +1,6 @@
 /** What the bot remembers. See schema.sql. */
 import { restore, type Marks, type Settings } from "./settings";
+import type { Ask } from "./check";
 import type { Event } from "./types";
 
 export type Status = "new" | "later" | "sending" | "retry" | "sent" | "edited" | "skipped" | "dead" | "old";
@@ -164,6 +165,20 @@ export class Store {
     return { sent: row?.sent ?? 0, waiting: row?.waiting ?? 0, failed: row?.failed ?? 0 };
   }
 
+  // ---------- Shops that were asked about ----------
+
+  /** False when this person has too many waiting. Asking again changes nothing. */
+  async ask({ host, chat, at, state }: Ask, most: number): Promise<boolean> {
+    const [, row] = await this.db.batch([
+      this.db.prepare("INSERT OR IGNORE INTO asks SELECT ?1, ?2, ?3, ?4 WHERE (SELECT COUNT(*) FROM asks WHERE chat = ?2) < ?5").bind(host, chat, at, state, most),
+      this.db.prepare("SELECT 1 FROM asks WHERE host = ? AND chat = ?").bind(host, chat),
+    ]);
+    return row!.results.length > 0;
+  }
+  asks = async (): Promise<Ask[]> => (await this.db.prepare("SELECT host, chat, at, state FROM asks ORDER BY at").all<Ask>()).results;
+  moveAsk = ({ host, chat }: Ask, state: Ask["state"]): Promise<unknown> => this.db.prepare("UPDATE asks SET state = ? WHERE host = ? AND chat = ?").bind(state, host, chat).run();
+  forgetAsk = ({ host, chat }: Ask): Promise<unknown> => this.db.prepare("DELETE FROM asks WHERE host = ? AND chat = ?").bind(host, chat).run();
+
   // ---------- Friends ----------
 
   async friends(): Promise<Friend[]> {
@@ -204,7 +219,7 @@ export class Store {
   }
   admit = (chat: number, name: string, now: number): Promise<unknown> => this.db.prepare("INSERT OR IGNORE INTO friends (chat, name, since) VALUES (?, ?, ?)").bind(chat, name, new Date(now).toISOString()).run();
   /** Nothing of a friend who was removed stays. */
-  dismiss = (chat: number): Promise<unknown> => this.db.batch(["friends", "friend_meta", "friend_marks", "inbox"].map((table) => this.db.prepare(`DELETE FROM ${table} WHERE chat = ?`).bind(chat)));
+  dismiss = (chat: number): Promise<unknown> => this.db.batch(["friends", "friend_meta", "friend_marks", "inbox", "asks"].map((table) => this.db.prepare(`DELETE FROM ${table} WHERE chat = ?`).bind(chat)));
   /** Who blocked the bot gets nothing until they write to it again, and then only what is new. */
   block = (chat: number): Promise<unknown> => this.db.batch([this.db.prepare("UPDATE friends SET blocked = 1 WHERE chat = ?").bind(chat), this.db.prepare(`UPDATE inbox SET status = 'skipped', note = 'blocked' WHERE chat = ? AND status IN ${WAITING}`).bind(chat)]);
   unblock = (chat: number): Promise<unknown> => this.db.prepare("UPDATE friends SET blocked = 0 WHERE chat = ?").bind(chat).run();

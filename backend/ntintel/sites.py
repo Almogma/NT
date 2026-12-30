@@ -69,7 +69,11 @@ BRANDS = {
 # a registered company that says it has no link to the one in Volos, which has a physical store.
 NAMESAKES = [{"mythicvault.com", "mythicvault.co.uk"}]
 SECOND_LEVEL = {"ac", "co", "com", "gov", "net", "or", "org"}  # as in co.uk and com.au
-SHARED = {"myshopify.com", "wixsite.com", "square.site", "blogspot.com", "ebay.com", "weebly.com"}
+SHARED = {
+    *("myshopify.com", "wixsite.com", "square.site", "blogspot.com", "ebay.com", "weebly.com"),
+    *("tcgplayerpro.com", "bigcartel.com", "wordpress.com", "github.io", "thebase.in", "base.shop"),
+    *("stores.jp", "booth.pm", "sumupstore.com", "webnode.page", "company.site", "carrd.co"),
+}
 
 
 class Model(BaseModel):
@@ -394,12 +398,9 @@ def _domain_age(domain: str, record: Credibility | None, outside: Outside, now: 
     )
 
 
-def _look_alike(
-    supplier: Supplier, host: str, domain: str, known: set[str], now: datetime
-) -> Check:
+def _look_alike(named: bool, host: str, domain: str, known: set[str], now: datetime) -> Check:
+    """`named`: Bandai itself names the store, and one group may have a site in every country."""
     result: Result = "failed"
-    # Bandai itself names these, and one group may have a site in every country.
-    named = supplier.status == "verified_supplier"
     twin = None if named else resembles(domain, known)
     if any(part.startswith("xn--") for part in host.split(".")):
         text = "The address uses letters that can pass for others."
@@ -605,7 +606,7 @@ def _visit(
         _phishing(domain, host, outside, now),
         _certificate(host, outside, now),
         _domain_age(domain, record, outside, now),
-        _look_alike(supplier, host, domain, known, now),
+        _look_alike(supplier.status == "verified_supplier", host, domain, known, now),
     ]
     # One silent source does not undo what was seen a day ago. _expired ends that in time.
     return [
@@ -614,6 +615,21 @@ def _visit(
         else c
         for c in checks
     ]
+
+
+def inspect(host: str, known: set[str], outside: Outside, now: datetime) -> list[Check]:
+    """The same checks for the address of a store that is not recorded."""
+    domain = domain_of(f"https://{host}/")
+    return [
+        _phishing(domain, host, outside, now),
+        _certificate(host, outside, now),
+        _domain_age(domain, None, outside, now),
+        _look_alike(False, host, domain, known, now),
+    ]
+
+
+def known_domains(data: Dataset) -> set[str]:
+    return {domain_of(str(s.website)) for s in data.suppliers if s.website} | BRANDS
 
 
 def update(
@@ -628,7 +644,7 @@ def update(
     audiences = {a.supplier: a.audience for a in data.accounts}
     old = before.suppliers if before else {}
     addresses = {s.id: str(s.website) for s in data.suppliers if s.website}
-    known = {domain_of(a) for a in addresses.values()} | BRANDS
+    known = known_domains(data)
     today = now.astimezone(UTC).date()
 
     def waiting(supplier: Supplier) -> tuple:
