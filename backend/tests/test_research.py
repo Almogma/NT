@@ -11,6 +11,7 @@ import pytest
 from ntintel import research
 from ntintel.agent import read_settings
 from ntintel.closed import why_closed
+from ntintel.cloud import SourceState, State
 from ntintel.credibility import credibility
 from ntintel.dataset import read_dataset
 from ntintel.research import MOST_ADDED, addresses, compare, count, due, files_refused, settle
@@ -288,3 +289,22 @@ def test_stores_without_a_score_are_listed_with_the_nearest_first(data):
     assert sorted(row.split()[0] for row in rows) == sorted(unrated)
     known = [int(row.split(" : ")[1].split("%")[0]) for row in rows]
     assert known == sorted(known, reverse=True)
+
+
+def test_what_only_a_shops_list_showed_is_named_until_it_is_recorded(data):
+    offer = next(o for o in data.offers if o.supplier == "turol" and o.unit == "booster_box")
+    recorded = offer.url.path.rsplit("/", 1)[-1]
+    links = [
+        recorded,
+        "1-naruto-card-game-gaara-st-03-beginners-deck-english",
+        "2-naruto-tcg-first-set-2nd-edition-booster-box",  # an older game
+        "3-naruto-card-game-premier-demo-event",  # nothing to buy
+        "9-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-english",  # moved
+    ]
+    state = State(sources={"list-turol": SourceState(known=links)})
+    only = data.model_copy(update={"offers": [offer]})
+    [row] = research._unrecorded(only, state)
+    assert row.startswith("turol (st-03-en starter_deck, certain) 1-naruto-card-game-gaara")
+    assert row in due(only, read_settings(), None, [], NOW, state=state)
+    deck = offer.model_copy(update={"product": "st-03-en", "unit": "starter_deck"})
+    assert research._unrecorded(only.model_copy(update={"offers": [offer, deck]}), state) == []

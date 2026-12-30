@@ -34,7 +34,7 @@ git fetch origin claude/project-thread-d43y0l live-data
 git checkout -B BRANCH origin/claude/project-thread-d43y0l   # the branch this session was given
 date -u +%FT%TZ                      # the start time for the record
 mkdir -p /tmp/live
-for f in live freshness opportunities; do git show origin/live-data:$f.json > /tmp/live/$f.json; done
+for f in live freshness opportunities state; do git show origin/live-data:$f.json > /tmp/live/$f.json; done
 cd backend && uv sync --locked && uv run python -m ntintel.research due /tmp/live
 ```
 
@@ -60,6 +60,10 @@ list goes on.
    the offer then loses its class by itself.
 3. **Listings to read again.** Price, stock, quantity, deposit, shipping, deadline. Correct the record and
    update its `checked_at` only when you really read the page.
+   **On a shop's list but not recorded**: the monitoring saw the product's link on the shop's list, and there is no
+   offer for it. Open the product's page and record the offer. When the page does not answer, record it with state
+   `unknown` and no price, and say in the note that only the shop's list was seen. The product in brackets is a guess
+   from the link: check it, and leave out a product of an older Naruto game.
 4. **Search** for each keyword, and for news of the last days about the game: pre-orders, sealed cases,
    wholesale, allocations, registration of interest, distributors, restocks, new products. Search in the
    language of the keyword. Limit some searches to x.com, reddit.com, facebook.com or instagram.com:
