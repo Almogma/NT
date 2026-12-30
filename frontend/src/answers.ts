@@ -183,7 +183,7 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
     return {
       say: plan ? t("ask.budget.say", { sum: formatMoney(sum.amount, sum.currency), boxes: tn("budget.boxes", plan.boxes), total: formatMoney(Math.ceil(plan.total), "ILS") }) : t(usable.length ? "budget.none.money" : "budget.none.offers"),
       facts: (plan?.orders ?? []).map((o) => offerFact(toLead(offers.find((x) => offerKey(x) === o.candidate.id)!), `${formatNumber(o.units)} × ${formatMoney(Math.ceil(o.total / o.units), "ILS")}`)),
-      gap: out.length ? tn("budget.out", out.length) : null,
+      gap: out.length ? tn("ask.budget.gap", out.length) : null,
     };
   },
   system() {

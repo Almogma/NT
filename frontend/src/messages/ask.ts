@@ -23,6 +23,8 @@ export const ask = {
   "ask.q.risks": ["Which risks need a review?", "אילו סיכונים דורשים בדיקה?"],
   "ask.budget.sum": ["Write a sum, for example 3,000 shekels.", "כתבו סכום, למשל 3,000 שקל."],
   "ask.budget.say": ["For {sum}: {boxes} to the door, for {total}.", "ב-{sum}: {boxes} עד הבית, ב-{total}."],
+  "ask.budget.gap.one": ["One open offer is not in this plan. The budget page says why.", "הצעה פתוחה אחת לא נכנסה לתוכנית. הסיבה כתובה בעמוד התקציב."],
+  "ask.budget.gap.other": ["{n} open offers are not in this plan. The budget page says why.", "{n} הצעות פתוחות לא נכנסו לתוכנית. הסיבות כתובות בעמוד התקציב."],
   "ask.risks.say.one": ["One risk sign is waiting for a person to check.", "סימן סיכון אחד מחכה לבדיקה של אדם."],
   "ask.risks.say.other": ["{n} risk signs are waiting for a person to check.", "{n} סימני סיכון מחכים לבדיקה של אדם."],
   "ask.risks.none": ["No risk sign is waiting for a check.", "אין סימן סיכון שמחכה לבדיקה."],
