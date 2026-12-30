@@ -21783,5 +21783,58 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "spielwarenparadies24-de",
+  "checked_at": "2026-12-30T16:27:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/spielwarenparadies24.de",
+    "rating": 3.4,
+    "scale": 5,
+    "count": 28,
+    "recent_count": 28,
+    "one_star_percent": 36,
+    "replies_percent": 9,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe fast delivery and sealed, well packed goods.",
+      "text_he": "קונים מתארים משלוח מהיר ומוצרים אטומים וארוזים היטב.",
+      "latest": "2026-09"
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer claims that the shop raised a price after the product came out. The claim is not confirmed.",
+      "text_he": "קונה אחד טוען שהחנות העלתה מחיר אחרי שהמוצר יצא. הטענה לא אומתה."
+     }
+    ],
+    "checked_at": "2026-12-30T16:27:00Z",
+    "as_of": "2026-12-30T16:27:00Z",
+    "caution": {
+     "en": "More than a third of the reviews give one star. We could read only a few of them.",
+     "he": "יותר משליש מהביקורות הן של כוכב אחד. הצלחנו לקרוא רק מעט מהן."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.spielwarenparadies24.de/rechtliches/impressum",
+    "checked_at": "2026-12-30T08:04:00Z",
+    "kind": "retailer_page",
+    "text": "The legal notice names a sole proprietor with an address in Bitburg and a VAT number.",
+    "text_he": "ההודעה המשפטית מציינת עוסק יחיד עם כתובת בביטבורג ומספר מע״מ.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]

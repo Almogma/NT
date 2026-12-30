@@ -1903,17 +1903,6 @@
     "found_at": "2026-12-30T03:04:00Z"
   },
   {
-    "id": "spielwarenparadies24-de",
-    "name": "Spielwarenparadies24",
-    "country": "DE",
-    "website": "https://www.spielwarenparadies24.de/",
-    "reason": "A tracking site lists its English NT-01 box as an open pre-order. No reviews were found, and its legal pages did not open for a program.",
-    "reason_he": "אתר מעקב מציג אצלה בוקס NT-01 באנגלית בהזמנה מוקדמת פתוחה. לא נמצאו ביקורות, והעמודים המשפטיים שלה לא נפתחו לתוכנה.",
-    "next_step": "A person can read its terms and look for reviews.",
-    "next_step_he": "אדם יכול לקרוא את התנאים ולחפש ביקורות.",
-    "found_at": "2026-12-30T03:04:00Z"
-  },
-  {
     "id": "vault-theory-tcg",
     "name": "Vault Theory TCG",
     "country": "US",

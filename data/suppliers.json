@@ -1993,6 +1993,14 @@
         "text": "The terms name a registered owner with a tax number and an address in Blanes, Girona.",
         "text_he": "בתנאים מופיעים בעלים רשום, מספר מס וכתובת ב-Blanes, Girona.",
         "quote": null
+      },
+      {
+        "url": "https://nosolomerch.com/334-naruto-card-game",
+        "checked_at": "2026-12-30T16:26:00Z",
+        "kind": "retailer_page",
+        "text": "Its Naruto list shows the NT-01 box, the starter decks and the double pack out of stock. Only single NT-01 packs could still be ordered.",
+        "text_he": "ברשימת הנארוטו שלה בוקס NT-01, חפיסות ההתחלה והחבילה הכפולה אזלו. אפשר היה להזמין רק חבילות NT-01 בודדות.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -11165,7 +11173,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+41 71 571 08 05",
+        "source": {
+          "url": "https://theuncommonshop.ch/impressum/",
+          "checked_at": "2026-12-30T16:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://theuncommonshop.ch/product/naruto-card-game-enter-naruto-uzumaki-nt01-booster-display/",
@@ -11174,10 +11192,18 @@
         "text": "The shop lists the English NT-01 booster display of the Bandai Naruto Card Game, sold out with a waitlist.",
         "text_he": "בחנות מופיעה תצוגת הבוסטרים NT-01 באנגלית של Bandai Naruto Card Game; אזל מהמלאי ויש רשימת המתנה.",
         "quote": null
+      },
+      {
+        "url": "https://theuncommonshop.ch/impressum/",
+        "checked_at": "2026-12-30T16:26:00Z",
+        "kind": "retailer_page",
+        "text": "Run by The Uncommon Shop GmbH, Bahnhofstrasse 16, Romanshorn. Company number CHE-346.239.843.",
+        "text_he": "מופעלת על ידי The Uncommon Shop GmbH, ‏Bahnhofstrasse 16, Romanshorn. מספר חברה CHE-346.239.843.",
+        "quote": null
       }
     ],
     "risks": [],
-    "city": null,
+    "city": "Romanshorn",
     "bandai_games": [
       "other"
     ],
@@ -36815,7 +36841,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://www.rainbowcollectibles.eu/pages/contact",
+        "source": {
+          "url": "https://www.rainbowcollectibles.eu/pages/contact",
+          "checked_at": "2026-12-30T16:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.rainbowcollectibles.eu/products/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng",
@@ -36823,6 +36859,14 @@
         "kind": "retailer_page",
         "text": "Lists the English starter decks at EUR 29.90, sold out.",
         "text_he": "מציגה את חפיסות הפתיחה באנגלית ב-29.90 אירו, אזל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.rainbowcollectibles.eu/pages/contact",
+        "checked_at": "2026-12-30T16:26:00Z",
+        "kind": "retailer_page",
+        "text": "Has a store at Via Penna 39, Perugia. The contact page has a form, and no email, phone or VAT number.",
+        "text_he": "יש לה חנות ב-Via Penna 39, Perugia. בעמוד יצירת הקשר יש טופס, בלי דוא״ל, טלפון או מספר מע״מ.",
         "quote": null
       }
     ],
@@ -48331,7 +48375,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "form",
+        "value": "https://www.pixelheart.eu/fr/contactez-nous/",
+        "source": {
+          "url": "https://www.pixelheart.eu/",
+          "checked_at": "2026-12-30T07:16:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.pixelheart.eu/en/produit/naruto-card-game-by-bandai-worldwide-launch-summer-2027-english/",
@@ -51739,5 +51793,180 @@
     ],
     "discovered_at": "2026-12-30T15:04:00Z",
     "verified_at": "2026-12-30T15:04:00Z"
+  },
+  {
+    "id": "spielwarenparadies24-de",
+    "name": "Spielwarenparadies24",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.spielwarenparadies24.de/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+49 1522 6871148",
+        "source": {
+          "url": "https://www.spielwarenparadies24.de/rechtliches/impressum",
+          "checked_at": "2026-12-30T08:04:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.spielwarenparadies24.de/produkt/naruto-card-game-nt01-booster-display-en",
+        "checked_at": "2026-12-29T21:55:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the English NT-01 box at EUR 199.99, and for single packs at EUR 8.99.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית ב-199.99 אירו, ולחבילות בודדות ב-8.99 אירו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.spielwarenparadies24.de/rechtliches/impressum",
+        "checked_at": "2026-12-30T08:04:00Z",
+        "kind": "retailer_page",
+        "text": "A sole proprietor in Bitburg that also trades as Card & Coffee, VAT number DE450419732.",
+        "text_he": "עוסק יחיד בביטבורג שפועל גם בשם Card & Coffee, מספר מע״מ DE450419732.",
+        "quote": null
+      },
+      {
+        "url": "https://www.trustpilot.com/review/spielwarenparadies24.de",
+        "checked_at": "2026-12-30T16:26:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 3.4 from 28 reviews on Trustpilot, 36% of them with one star.",
+        "text_he": "דירוג 3.4 מ-28 ביקורות ב-Trustpilot, מהן 36% עם כוכב אחד.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Bitburg",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.spielwarenparadies24.de/produkt/naruto-card-game-nt01-booster-display-en"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.spielwarenparadies24.de/rechtliches/versand"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.spielwarenparadies24.de/rechtliches/widerruf"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/cardandcoffee"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.spielwarenparadies24.de/rechtliches/versand",
+          "checked_at": "2026-12-30T08:04:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page gives prices for Germany only and names no other country. Israel is not mentioned.",
+          "text_he": "עמוד המשלוחים נותן מחירים לגרמניה בלבד ולא מזכיר מדינה אחרת. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "DHL",
+        "Deutsche Post"
+      ],
+      "cost": {
+        "url": "https://www.spielwarenparadies24.de/rechtliches/versand",
+        "checked_at": "2026-12-30T08:04:00Z",
+        "kind": "retailer_page",
+        "text": "EUR 1.10 to 7.99 inside Germany, by weight.",
+        "text_he": "1.10 עד 7.99 אירו בתוך גרמניה, לפי משקל.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.spielwarenparadies24.de/rechtliches/zahlung",
+          "checked_at": "2026-12-30T16:26:00Z",
+          "kind": "retailer_page",
+          "text": "Takes credit cards, through Stripe.",
+          "text_he": "מקבלת כרטיסי אשראי, דרך Stripe.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.spielwarenparadies24.de/rechtliches/zahlung",
+          "checked_at": "2026-12-30T16:26:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among its payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.spielwarenparadies24.de/rechtliches/zahlung",
+          "checked_at": "2026-12-30T16:26:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among its payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.spielwarenparadies24.de/rechtliches/zahlung",
+          "checked_at": "2026-12-30T16:26:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among its payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום שלה.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.spielwarenparadies24.de/rechtliches/agb",
+        "checked_at": "2026-12-30T16:26:00Z",
+        "kind": "retailer_page",
+        "text": "If a pre-order can no longer be delivered, the shop tells the buyer and refunds the payment without delay.",
+        "text_he": "אם כבר אי אפשר לספק הזמנה מוקדמת, החנות מודיעה לקונה ומחזירה את התשלום בלי עיכוב.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.spielwarenparadies24.de/rechtliches/widerruf",
+        "checked_at": "2026-12-30T16:26:00Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of receiving the goods and is refunded within 14 days. The buyer pays the return postage.",
+        "text_he": "אפשר להתחרט בתוך 14 יום מקבלת המוצר, וההחזר מגיע בתוך 14 יום. הקונה משלם על משלוח ההחזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-30T16:26:00Z",
+    "verified_at": "2026-12-30T16:27:00Z"
   }
 ]
