@@ -9,7 +9,7 @@ import { formatStamp } from "../dates";
 import { STOCKS, stockOf, type Stock } from "../stock";
 import { factsOf, reaches, type Choice, type Facts } from "../explorer";
 import { html, type Html } from "../html";
-import { formatNumber, list, own, t, term, tn } from "../i18n";
+import { formatNumber, list, own, t, term, tn, tr } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { flag, kindName, language, stateName, supplierStatus, yesNo } from "../labels";
 import { reachOf, type Deal } from "../market";
@@ -140,6 +140,7 @@ function reviewLink(r: ReviewProfile, _: number, all: ReviewProfile[]): Html {
 export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | "reliable" | "unprotected" | null = null): Html {
   const { s } = f;
   const pay = list === "unprotected" && unprotected(s);
+  const said = (f.low ?? f.leads[0])?.offer.note;
   const long = list === "reliable" || list === "unprotected";
   const reach = reachOf(f);
   return html`<li class="supplier order card"><details>
@@ -148,7 +149,7 @@ export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | 
       <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${long ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${warningPills(s)}${icon("chevron")}</span>
     </summary>
     <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
-  </details>${pay && html`<div class="row-pay">${lowPrice(f) || html`<p class="muted">${t("unprotected.price.none")}</p>`}<p class="warn">${icon("card")}<span>${own(pay)} ${outside(pay.url, t("unprotected.source"))} <small>${t("date.checked", { when: formatStamp(pay.checked_at) })}</small></span></p></div>`}${long && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;
+  </details>${pay && html`<div class="row-pay">${lowPrice(f) || html`<p class="muted">${t("unprotected.price.none")}</p>`}${said && html`<p class="note">${tr(said)}</p>`}<p class="warn">${icon("card")}<span>${own(pay)} ${outside(pay.url, t("unprotected.source"))} <small>${t("date.checked", { when: formatStamp(pay.checked_at) })}</small></span></p></div>`}${long && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;
 }
 
 /** Stores under a heading for each state of their stock, those that can be ordered from first. */
