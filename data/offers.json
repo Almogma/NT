@@ -3868,5 +3868,85 @@
     "checked_at": "2026-12-30T04:28:00Z",
     "status": "unverified",
     "title": "Starter Deck -我愛羅- [ST-03] (行版)"
+  },
+  {
+    "supplier": "curiosity-video-games",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 119.76,
+      "currency": "USD"
+    },
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": "The shop sends an invoice by hand. For this item it takes only ACH, cash, check, Bitcoin or store credit, not cards. Requests are due by 3 January 2027.",
+    "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
+    "checked_at": "2026-12-30T06:05:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "curiosity-video-games",
+    "product": "st-01-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 17.99,
+      "currency": "USD"
+    },
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+    "checked_at": "2026-12-30T06:05:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "curiosity-video-games",
+    "product": "st-02-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 17.99,
+      "currency": "USD"
+    },
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-sasuke-uchiha-starter-deck-st-02",
+    "checked_at": "2026-12-30T06:05:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "curiosity-video-games",
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "price": {
+      "amount": 17.99,
+      "currency": "USD"
+    },
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-gaara-starter-deck-st-03",
+    "checked_at": "2026-12-30T06:05:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "curiosity-video-games",
+    "product": "dp-01-en",
+    "unit": "double_pack",
+    "price": {
+      "amount": 11.99,
+      "currency": "USD"
+    },
+    "state": "interest_list",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-double-pack-set-vol-1-dp-01",
+    "checked_at": "2026-12-30T06:05:00Z",
+    "status": "unverified"
   }
 ]
