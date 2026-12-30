@@ -13,6 +13,7 @@ from typing import Any, Literal, get_args
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.connectors import OPEN, is_opening, is_restock
+from ntintel.dataset import comes_later
 from ntintel.games import GAME, HOME
 from ntintel.history import Change, digest
 from ntintel.hot import CREDIBLE_SHOP, FAR_BELOW, UNITS, premium_of
@@ -510,7 +511,7 @@ def _gather(events: list[Event], now: datetime) -> list[Event]:
     """A message for each product, up to a few of one shop, whose other news joins the first of
     them. What is too much at once becomes one list."""
     pushed = [e for e in events if "push" in e.tags]
-    pushed.sort(key=lambda e: (ORDER.index(e.category), e.priority))
+    pushed.sort(key=lambda e: (ORDER.index(e.category), later(e), e.priority))
     leaders: dict[str, Event] = {}
     products: Counter[str] = Counter()
     for event in pushed:
@@ -540,6 +541,11 @@ def _gather(events: list[Event], now: datetime) -> list[Event]:
         rest.title = Text(en=f"{count} more updates", he=f"עוד {count} עדכונים")
         events = [*events, rest]
     return events
+
+
+def later(event: Event) -> bool:
+    """News of cards that are not in English comes after the others of its kind."""
+    return comes_later((event.card or {}).get("product", {}).get("language"))
 
 
 def full_title(event: Event) -> Text:

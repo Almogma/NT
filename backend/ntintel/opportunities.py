@@ -18,7 +18,7 @@ from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
 from ntintel.allocation import Allocation, allocation_of
 from ntintel.checkout import Purchase, checkout_of
 from ntintel.connectors import OPEN, ZERO_DECIMAL
-from ntintel.dataset import Dataset, Language, Money, Offer, Post, Supplier
+from ntintel.dataset import Dataset, Language, Money, Offer, Post, Supplier, comes_later
 from ntintel.hot import (
     SUPER_ONLY,
     Check,
@@ -303,6 +303,7 @@ class Ranking:
         found.sort(
             key=lambda o: (
                 TIERS.index(o.tier),
+                comes_later(o.language),
                 _proof(o),
                 -len(boosts(o, self.suppliers.get(o.supplier or ""))) if o.tier in HOT else 0,
                 -_firmness(o),
