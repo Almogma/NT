@@ -3899,5 +3899,152 @@
     "checked_at": "2026-12-30T09:01:00Z",
     "status": "unverified",
     "title": "One Piece Card Game OP-18 La Domination de Dieu - Booster sous blister"
+  },
+  {
+    "supplier": "gamelife-it",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 19.99,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.gamelife.it/ccop0107-carte-one-piece-op-17-blister-eng",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "gamelife-it",
+    "product": "op-16-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 9.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.gamelife.it/en/ccop0104-carte-one-piece-op-16-bustina-in-blister-eng",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "gamelife-it",
+    "product": "prb-02-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 7.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.gamelife.it/ccop0074-carte-one-piece-the-best-vol-2-blister-en",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "importpokecoree-fr",
+    "product": "op-14-blister-fr",
+    "unit": "blister_case",
+    "price": {
+      "amount": 159.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://importpokecoree.com/produit/one-piece-card-game-case-x-24-blisters-op-14-les-sept-de-la-mer-dazur-fr/",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "importpokecoree-fr",
+    "product": "op-15-blister-fr",
+    "unit": "blister_case",
+    "price": {
+      "amount": 164.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://importpokecoree.com/produit/case-blister-one-piece-op15/",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "importpokecoree-fr",
+    "product": "op-16-blister-fr",
+    "unit": "blister_case",
+    "price": {
+      "amount": 167.9,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://importpokecoree.com/produit/case-blister-one-piece-op16/",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "kortingopspeelgoed-nl",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 16.95,
+      "currency": "EUR"
+    },
+    "state": "in_stock",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.kortingopspeelgoed.nl/product/23945916/one-piece-the-world-s-strongest-warriors-op17-sleeved-booster-pack",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "status": "unverified",
+    "language_stated": false
+  },
+  {
+    "supplier": "speelgoed-westland",
+    "product": "op-18-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 6.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://speelgoedwestland.nl/products/one-piece-card-game-op18-the-dominance-of-god-sleeved-booster",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "status": "unverified",
+    "language_stated": false
+  },
+  {
+    "supplier": "speelgoed-westland",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 11.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://speelgoedwestland.nl/products/one-piece-the-worlds-strongest-warrior-op17-sleeved-booster",
+    "checked_at": "2026-12-30T09:12:00Z",
+    "status": "unverified",
+    "language_stated": false
   }
 ]
