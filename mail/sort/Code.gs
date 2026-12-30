@@ -1,8 +1,8 @@
 /**
  * Files the mail about cards into folders (Gmail labels) and takes it out of the inbox. See MAIL.md.
  *
- * It runs in the owner's own Google account, apart from ../Code.gs. Its permission allows it to read and move
- * mail; the code asks only for headers, and has no line that sends, deletes or marks anything as read or spam.
+ * It runs in the owner's own Google account, apart from ../Code.gs. Its permission is wide, reading and
+ * sending included, because Google has no narrower one that can move mail. The code asks only for headers, and has no line that sends, deletes or marks anything as read or spam.
  * Mail that is not about cards is left as it is, and so is every label that is not in FOLDERS.
  * The scores come from what the app publishes. Addresses of shops that write from a mailbox of their own
  * (Gmail and such) are kept in the script's properties, never in this file.
