@@ -131,7 +131,7 @@ def test_a_page_that_starts_to_say_it_can_be_ordered_is_news(site):
 def test_the_words_alone_are_a_reading_before_orders_open(site):
     name = "shop-tcg-royal-si"
     [watch] = [w for w in site.data.watch if w.id == name]
-    told = {"status_reliable": True, "sold_out_words": ["Coming soon"]}
+    told = {"allowed": True, "status_reliable": True, "sold_out_words": ["Coming soon"]}
     site.data = site.data.model_copy(update={"watch": [watch.model_copy(update=told)]})
     assert news(site.check({name: "<main><p>Coming soon</p></main>"})) == []
     assert site.state.sources[name].last_checked_at
