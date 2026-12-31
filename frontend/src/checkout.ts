@@ -22,6 +22,7 @@ export const FACTS = [
   "discounts",
   "payment_options",
   "total",
+  "item_price",
 ] as const;
 export type FactName = (typeof FACTS)[number];
 export const STAGES = ["listed", "available", "checkout", "shipping"] as const;

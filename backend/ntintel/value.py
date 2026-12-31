@@ -23,6 +23,7 @@ PIECES = {
 class Measure:
     piece: str
     count: int  # how many of it are in the package
+    confirmed: bool = True  # and whether more than one source says so
 
 
 ONE_OF_MANY = 0.4  # of what its pieces cost one by one. No shop sells a case for less
@@ -54,12 +55,13 @@ def measure(product: Product, unit: str | None) -> Measure | None:
     if piece is None:
         return Measure(unit, 1) if unit else None
     inside = {u.kind: u for u in product.units}
-    count, seen = 1, set()
+    count, confirmed, seen = 1, True, set()
     while unit != piece:
         package = inside.get(unit or "")
         if package is None or unit in seen:
             return None
         seen.add(unit)
         count *= package.quantity
+        confirmed = confirmed and package.status != "unverified"
         unit = package.contains
-    return Measure(piece, count)
+    return Measure(piece, count, confirmed)

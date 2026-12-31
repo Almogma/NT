@@ -88,6 +88,10 @@ class Goods(Protocol):
 
     def names(self, words: str) -> bool: ...
 
+    def elsewhere(self, words: Iterable[str], before: str) -> bool:
+        """Whether a page the shop sent the reader on to sells another package of the product."""
+        ...
+
 
 CASE_FROM = 6  # times the cheapest price on the page. A case holds at least that many boxes
 
@@ -133,6 +137,8 @@ def read_listing(
         lost = place != first and names and asked
         if lost and not any(map(goods.names, [*names, re.sub(r"[-_+]", " ", place)])):
             said = [OTHER]
+        if lost and goods.elsewhere([*names, re.sub(r"[-_+]", " ", place)], first):
+            raise Unreadable("the shop sends the reader to another package")
         if OTHER in said and max(said) < 1:
             raise Unreadable("the page shows another product")
         found = _fitting(found, goods, names[0] if names else "")
@@ -466,12 +472,17 @@ BLOCKED = re.compile(
 SHORT_PAGE = 12  # lines
 
 
+def is_blocked(lines: Collection[str]) -> bool:
+    """A test that the reader is a person, or a note that the site is closed for a while."""
+    return len(lines) < SHORT_PAGE and any(BLOCKED.search(line) for line in lines)
+
+
 def is_other_page(lines: Collection[str], before: Collection[str]) -> bool:
     """Whether a site answered with something else than its page: closed for repair, or a test
     that the reader is a person. Both come with the status of a good answer."""
     if before:
         return len({*lines} & {*before}) < SAME_PAGE * len({*before})
-    return len(lines) < SHORT_PAGE and any(BLOCKED.search(line) for line in lines)
+    return is_blocked(lines)
 
 
 PRODUCT_PATH = re.compile(r"/products/[^/]+$|/product/[^/]+/?$|/(?![a-z]{2}/)[^/]+/\d+-[^/]+$")

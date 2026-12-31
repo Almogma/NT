@@ -26,7 +26,11 @@ The price part of the score goes by the reference price (Bandai's, or the owner'
 
 Seven parts with the weights of `agent.json`. **What is not known earns nothing.** The score is what is proven out of all the weights, so it can only fall when a part becomes unknown, and `coverage` says how much is known. The quantity is the one part left out of the scale: before a release nobody can prove it, so it adds points when it is proven and is not missed when it is not. The other six fill the scale to 100. The site has the same sum in `agent.ts`.
 
-A price 40% or more under the reference, or under the market where there is no reference, is more often one pack, a deposit or a mistake than a bargain. **At every shop, however credible,** it earns nothing, makes no market for others, is not pushed, and waits in the review queue.
+A price is more often one pack, a deposit or a mistake than a bargain when it is 40% or more under the reference, under what other credible shops ask for the same package or for one piece, or under what the offer itself cost before. **At every shop, however credible,** it earns nothing, makes no market for others, is not pushed, is in no deal and no price drop, and waits in the review queue (`price_too_low`). A price that is less than 10% under the reference is explained by it, however much more the others ask.
+
+A fall is measured from the last price that there was no reason to doubt, so a fall in steps counts as one. It ends when at least three other credible shops ask at most a quarter more for a piece, when the price stood for 14 days, or when a person saw it in the shop's cart (`item_price` in `data/checkouts.json`, which no program and no research may file). The offer then says which of the three it was. A price that is too low beside the reference or the market stays held until a person saw it.
+
+Without a reference price an offer is at most Standard, and its price earns nothing: the other shops may all ask too much. A number of pieces that only one source gives may make an offer look worse, never better.
 
 `rank` is the order for every list: ended offers last, then the grade, English first, what can be ordered, the tier, what was tried in the cart or has a likely allocation, the score and the coverage. Of the two lowest grades a price near the reference comes first, because it is worth checking.
 
@@ -37,7 +41,7 @@ The tier decides what may be sent as an alert. The grade says how far a buyer ca
 1. **High risk**: an open severe risk, pre-orders that several buyers lost, credibility under 40, only unprotected payment at a shop under 70, or a price 40% under the reference at a shop under 70.
 2. **Insufficient evidence**: an unknown or unrated seller, a reading that is old or dated in the future, no price, no comparison, a price 40% under the reference, goods "in stock" before their release, a title that does not match, or unknown ways to pay at a shop under 70.
 3. **Critical** and **Exceptional**: super hot and hot, when none of the doubts below holds.
-4. **Strong**: none of the doubts holds. The doubts: not orderable, not read for 36 hours, the product or the business not confirmed, risks nobody looked for, a serious sign or a harsh rule, too few or poor reviews of orders, credibility under 70, payment unprotected or unknown, no known way to the owner, more than 10% over the reference, or less than 5% under the market.
+4. **Strong**: none of the doubts holds. The doubts: not orderable, not read for 36 hours, the product or the business not confirmed, risks nobody looked for, a serious sign or a harsh rule, orders that mostly go wrong, too few or poor reviews of orders, credibility under 70, payment unprotected or unknown, no known way to the owner, more than 10% over the reference, or no reference to compare with.
 5. **Interesting**: a good score with a doubt that can be cleared up.
 6. **Standard**: everything else.
 

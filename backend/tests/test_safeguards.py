@@ -306,6 +306,114 @@ def test_a_dangerous_change_needs_a_persons_word(branch, monkeypatch):
     assert code == 0 and "one-piece [the shop moved, read on its old site" in said
 
 
+def test_no_file_in_a_branch_spares_it_the_check(branch):
+    tools = branch.place.parent / "refusing"
+    tools.mkdir()
+    (tools / "uv").write_text("#!/bin/sh\nexit 1\n")
+    (tools / "uv").chmod(0o755)
+    branch.env["PATH"] = f"{tools}:{os.environ['PATH']}"
+    (branch.place / "research").mkdir()
+    (branch.place / "research/run.json").write_text("{}")
+    (branch.place / "data/x.json").write_text("[]")
+    branch.commit("data")
+    assert branch.check("data")[0] == 1
+
+
+def edited(data, record, change):
+    """With each complaint of a record's reviews replaced by what `change` makes of it."""
+    reviews = [
+        r.model_copy(
+            update={
+                "themes": [change(t) if t.direction == "negative" else t for t in r.themes],
+            }
+        )
+        for r in record.reviews
+    ]
+    return replaced(data, "credibility", record, record.model_copy(update={"reviews": reviews}))
+
+
+@pytest.mark.parametrize(
+    "milder", [{"reports": "one"}, {"latest": "2024-01"}, {"latest": None}, {"cards": False}]
+)
+def test_a_complaint_made_milder_needs_a_person(data, milder):
+    record = next(c for c in data.credibility if c.supplier == "aquitaz")
+    found = dangers(data, edited(data, record, lambda t: t.model_copy(update=milder)))
+    assert found and "complaints were made milder" in found[0]
+    worse = {"reports": "several", "latest": "2026-12"}
+    assert dangers(data, edited(data, record, lambda t: t.model_copy(update=worse))) == []
+
+
+def test_a_complaint_may_get_a_stricter_name_but_no_milder_one(data):
+    record = next(c for c in data.credibility if c.supplier == "aquitaz")
+
+    def named(topic: str, text: str | None = None):
+        def change(theme):
+            if theme.topic != "undelivered":
+                return theme
+            return theme.model_copy(update={"topic": topic, "text": text or theme.text})
+
+        return edited(data, record, change)
+
+    was, now = named("delivery"), data
+    old = next(c for c in was.credibility if c.supplier == "aquitaz")
+    assert old != record and dangers(was, now) == []
+    for renamed in (named("delivery"), named("price"), named("undelivered", "All is well.")):
+        found = dangers(data, renamed)
+        changed = any(t.topic == "undelivered" for r in _reviews(renamed) for t in r.themes)
+        assert changed or (found and "complaints were removed: undelivered" in found[0])
+
+
+def _reviews(data):
+    return next(c for c in data.credibility if c.supplier == "aquitaz").reviews
+
+
+def test_a_finding_against_a_shop_does_not_disappear(data):
+    record = next(c for c in data.credibility if any(f.direction == "against" for f in c.findings))
+    kept = [f for f in record.findings if f.direction != "against"]
+    quiet = replaced(data, "credibility", record, record.model_copy(update={"findings": kept}))
+    assert "findings against it were removed" in dangers(data, quiet)[0]
+
+
+@pytest.mark.parametrize(
+    "address",
+    [
+        "https://judge.me/reviews/stores/{shop}?hl=en",
+        "https://JUDGE.me/en/reviews/stores/{shop}/",
+        "https://www.judge.me/reviews//stores/{shop}?utm=1&page=2#top",
+        "https://judge.me/reviews/copy-of-{shop}",  # the same numbers
+    ],
+)
+def test_a_copied_review_page_is_known_however_it_is_written(data, address):
+    record = next(
+        c
+        for c in data.credibility
+        if any(r.count >= 20 and "judge.me/reviews/stores" in str(r.url) for r in c.reviews)
+    )
+    review = next(r for r in record.reviews if "judge.me" in str(r.url))
+    shop = str(review.url).split("/stores/")[1].split("?")[0].rstrip("/")
+    copy = review.model_copy(update={"url": HttpUrl(address.format(shop=shop))})
+    stolen = record.model_copy(update={"supplier": "evil-cards", "reviews": [copy]})
+    worse = data.model_copy(update={"credibility": [*data.credibility, stolen]})
+    found = dangers(data, worse)
+    assert len(found) == 1 and found[0].startswith("credibility evil-cards: its review")
+
+
+def test_two_places_on_a_map_are_two_pages(data):
+    record = next(c for c in data.credibility if c.reviews)
+
+    def place(query: str, supplier: str, count: int):
+        url = HttpUrl(f"https://www.google.com/maps/search/?api=1&query={query}")
+        page = record.reviews[0].model_copy(update={"url": url, "count": count})
+        return record.model_copy(update={"supplier": supplier, "reviews": [page]})
+
+    def with_two(query: str):
+        rows = [*data.credibility, place("One+Shop", "one", 5), place(query, "two", 7)]
+        return data.model_copy(update={"credibility": rows})
+
+    assert dangers(data, with_two("Another+Shop")) == []
+    assert len(dangers(data, with_two("one%20shop&cid=77"))) == 2
+
+
 def test_the_review_stops_only_on_what_is_dangerous(data, best, monkeypatch, capsys):
     now = data
     monkeypatch.setattr(research, "dataset_at", lambda base: data)

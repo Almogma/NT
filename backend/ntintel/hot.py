@@ -9,7 +9,7 @@ from collections.abc import Iterable
 from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from ntintel.allocation import PROVEN, Reason
 from ntintel.checkout import LISTING
@@ -116,6 +116,27 @@ class Comparable(Model):
     gap: float  # percent from the median
 
 
+class Stood(Model):
+    """The last price of an offer that there was no reason to doubt, and when it was last seen."""
+
+    minor: int
+    currency: str
+    at: AwareDatetime
+
+
+class Fall(Model):
+    """A price that fell so far that it may be of something else, or a mistake."""
+
+    percent: float
+    before: Stood
+    minor: int  # what it fell to
+    currency: str
+    since: AwareDatetime
+    # What ended the doubt: enough other shops, time, or a person who saw it in the cart.
+    cleared: Literal["shops", "time", "person"] | None = None
+    cleared_at: AwareDatetime | None = None
+
+
 class PerPiece(Model):
     """The price of one box, blister or deck, beside what other shops ask for the same one, in any
     package. Only fresh prices of credible shops are in it."""
@@ -126,7 +147,9 @@ class PerPiece(Model):
     sellers: int
     lowest_ils: float | None = None
     median_ils: float | None = None
-    gap: float | None = None  # percent from the median, once enough sellers are known
+    # Percent from the median, once enough sellers are known. None as well where it would be good
+    # news that rests on a number of pieces which only one source gives.
+    gap: float | None = None
 
 
 class Landed(Model):
@@ -143,6 +166,10 @@ class Prices(Model):
     estimate_premium: float | None = None  # percent above the estimate
     multiplier: float | None = None
     previous: Previous | None = None
+    stood: Stood | None = Field(default=None, exclude_if=lambda value: value is None)
+    fall: Fall | None = Field(default=None, exclude_if=lambda value: value is None)
+    # When a person saw this very price in the shop's cart, or the shop confirmed it.
+    checked_at: AwareDatetime | None = Field(default=None, exclude_if=lambda value: value is None)
     lowest_minor: int | None = None  # that was seen so far, in the same currency
     comparable: Comparable | None = None
     per_piece: PerPiece | None = None
@@ -193,10 +220,29 @@ def value_of(item: "Opportunity") -> float | None:
     return piece.gap if piece else None
 
 
+def lowest_measure(item: "Opportunity") -> float | None:
+    """Percent from what the price is furthest below: the reference, or what other shops ask. A
+    price near the reference is explained by it, however much more the others ask."""
+    above, piece = premium_of(item), item.prices.per_piece
+    if above is not None and above >= BIG_DROP:
+        return above
+    known = [above, item.market_gap, piece.gap if piece else None]
+    return min((percent for percent in known if percent is not None), default=None)
+
+
 def too_low(percent: float | None) -> bool:
     """So far below that it is more likely one pack, a deposit or a mistake than a bargain. That
     holds at the best of shops, so a person looks first."""
     return percent is not None and percent <= rules().grades.far_below
+
+
+def fell(item: "Opportunity") -> bool:
+    """The offer itself cost far more until lately, and nothing has explained that yet."""
+    return item.prices.fall is not None and item.prices.fall.cleared is None
+
+
+def implausible(item: "Opportunity") -> bool:
+    return not item.prices.checked_at and (fell(item) or too_low(lowest_measure(item)))
 
 
 def read_reviews(record: Credibility | None, today: date) -> Reviews | None:
@@ -344,7 +390,7 @@ def run_checks(
         gate = "price_unmeasured" if near is None else "not_attractive"
         check("attractive", near, gate, measure.url)
 
-    if too_low(value_of(item)):
+    if implausible(item):
         gates.append("price_too_low")
 
     _israel(check, item, supplier, now)
@@ -369,6 +415,8 @@ def run_checks(
         gates.append("sign_waits_for_review")
     if rating and rating.harsh:
         gates.append("risk_on_record")
+    if rating and rating.unkept:
+        gates.append("fulfilment_weak")
     if item.protected is not True:
         gates.append("payment_unprotected" if item.protected is False else "payment_unknown")
     if item.origin == "offer" and item.identity is None:
@@ -426,8 +474,9 @@ def classify(item: "Opportunity", limits: "Thresholds") -> str:
     abroad = {"israel_no", "israel_unconfirmed", "israel_old_proof"}
     if gates and gates <= abroad and item.route == "us_forwarding" and item.score >= limits.hot:
         return "hot_forwarding"
-    if "not_orderable" in gates or not measured(item) or over_market(item, limits):
-        # What cannot be ordered, or is beside nothing or beside cheaper shops, is not interesting.
+    if "not_orderable" in gates or premium_of(item) is None:
+        # Where no reference is known, nobody knows that the price is good. Other shops may all
+        # ask too much.
         return "standard"
     return "interesting" if item.score >= limits.interesting else "standard"
 
@@ -436,13 +485,6 @@ def measured(item: "Opportunity") -> bool:
     """Its price was set against a reference, or against what enough other shops ask."""
     piece = item.prices.per_piece
     return premium_of(item) is not None or (piece is not None and piece.gap is not None)
-
-
-def over_market(item: "Opportunity", limits: "Thresholds") -> bool:
-    """Without a reference price: well above what the other credible shops ask for one piece."""
-    piece = item.prices.per_piece
-    gap = piece.gap if piece else None
-    return premium_of(item) is None and gap is not None and gap > limits.max_premium
 
 
 def boosts(item: "Opportunity", supplier: Supplier | None) -> list[str]:
@@ -455,7 +497,7 @@ def boosts(item: "Opportunity", supplier: Supplier | None) -> list[str]:
         and (bool(supplier.wholesale) or supplier.kind in ("distributor", "wholesaler")),
         "paypal": bool(item.paypal),
         "bandai_shop": supplier is not None and len(supplier.bandai_games) > 0,
-        "price_drop": drop <= BIG_DROP,
+        "price_drop": drop <= BIG_DROP and "price_too_low" not in item.gates,
     }
     return [name for name, true in found.items() if true]
 
@@ -514,7 +556,12 @@ def explain(
     prices, seen = item.prices, item.reviews
     above, measure = premium_of(item), prices.msrp or prices.estimate
     if "price_too_low" in item.gates:
-        but.append(Said(id="price_too_low", url=item.url))
+        low = prices.fall if fell(item) else None
+        but.append(
+            Said(id="price_fell_far", value=abs(low.percent), url=item.url)
+            if low
+            else Said(id="price_too_low", url=item.url)
+        )
     elif above is not None and measure:
         # Never the same words for Bandai's price and for our estimate of it.
         name, url = "msrp" if prices.msrp else "estimate", measure.url
@@ -537,9 +584,13 @@ def explain(
     if prices.previous and now - prices.previous.at <= PRICE_NEWS:
         moved = Said(id="price_drop", value=abs(prices.previous.percent), url=item.url)
         if prices.previous.percent < 0:
-            why.append(moved)
+            if "price_too_low" not in item.gates:
+                why.append(moved)
         else:
             but.append(moved.model_copy(update={"id": "price_rise"}))
+    if prices.fall and prices.fall.cleared:
+        about = abs(prices.fall.percent)
+        but.append(Said(id=f"fall_cleared_{prices.fall.cleared}", value=about, url=item.url))
     if prices.comparable and prices.landed and "price_too_low" not in item.gates:
         if prices.landed.goods_ils < prices.comparable.lowest_ils:
             why.append(Said(id="lowest_credible", value=prices.comparable.count))

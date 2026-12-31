@@ -155,7 +155,8 @@ def few_reviews(record: Credibility | None, today: date) -> bool:
 
 
 def many_unhappy(record: Credibility | None, today: date) -> bool:
-    """One star reviews out of all reviews. A page that does not show its share counts as none.
+    """One star reviews out of all reviews. A page that does not show its share counts with the most
+    that its average leaves room for, so that a share which nobody read never helps a shop.
 
     Google ratings are mostly about the physical store, so they may not hide the other pages, once
     those hold enough reviews to go by.
@@ -165,8 +166,16 @@ def many_unhappy(record: Credibility | None, today: date) -> bool:
     if sum(r.count for r in elsewhere) >= RULES["unhappy_least"]:
         reviews = elsewhere
     count = sum(r.count for r in reviews)
-    unhappy = sum(r.count * (r.one_star_percent or 0) for r in reviews)
+    unhappy = sum(r.count * _one_star_at_most(r) for r in reviews)
     return count > 0 and unhappy >= RULES["unhappy_percent"] * count
+
+
+def _one_star_at_most(review: ReviewProfile) -> float:
+    if review.one_star_percent is not None:
+        return review.one_star_percent
+    lowest = 1 if review.scale == 5 else 0
+    missing = review.count * (review.scale - review.rating) / (review.scale - lowest)
+    return 100 * floor(missing + 1e-9) / review.count if review.count else 0
 
 
 def ways_to_pay(

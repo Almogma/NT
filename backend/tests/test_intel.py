@@ -199,11 +199,11 @@ def test_one_weak_step_is_enough(changes, step, expected):
 
 @pytest.fixture
 def after(data, tmp_path):
-    """Two passes: the shop's price fell by half and its orders reopened between them."""
+    """Two passes: the shop's price fell by a third and its orders reopened between them."""
     days = Days(edit_offer(data, state="sold_out"), tmp_path)
     days.check(hours=20, ratings=RATED)
     lower = next(o for o in data.offers if o.supplier == SHOP).price.model_copy(
-        update={"amount": 70}
+        update={"amount": 100}
     )
     days.data = edit_offer(data, price=lower, state="preorder", checked_at=days.now)
     run = days.check(ratings=RATED)
@@ -222,11 +222,27 @@ def test_an_event_carries_everything_the_owner_asked_for(after):
         "kind", "product", "supplier", "country", "detected_at", "verified_at", "price_minor",
         "currency", "confidence", "evidence", "url", "next",
     }  # fmt: skip
-    assert needed <= set(event) and event["percent"] == -50
+    assert needed <= set(event) and event["percent"] == -28.6
     assert record["counts"]["price_drops_24h"] == 1
     assert record["operations"]["state"] in ("degraded", "down")  # no page answered in this test
     profiles = json.loads((days.directory / "profiles.json").read_text())
     assert len(profiles["suppliers"]) == len(days.data.suppliers)
+
+
+def test_a_price_that_fell_too_far_waits_for_a_person_and_is_no_news(data, tmp_path):
+    days = Days(edit_offer(data, state="sold_out"), tmp_path)
+    days.check(hours=20, ratings=RATED)
+    price = next(o for o in data.offers if o.supplier == SHOP).price
+    lower = price.model_copy(update={"amount": price.amount * 0.55})
+    days.data = edit_offer(data, price=lower, state="preorder", checked_at=days.now)
+    run = days.check(ratings=RATED)
+    assert not {i.kind for i in run.found} & {"good_price", "opportunity", "price_drop"}
+    gather_intelligence(run, days.files, days.directory)
+    record = days.files.intel
+    assert {e.kind for e in record.events if e.offer == OFFER} == {"preorder_opened"}
+    assert [r.because for r in record.reviews if r.offer == OFFER and r.kind == "price"] == [
+        ["price_too_low"]
+    ]
 
 
 def test_nothing_private_or_unknown_reaches_the_files(after):

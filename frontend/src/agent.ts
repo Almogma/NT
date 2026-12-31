@@ -79,6 +79,7 @@ export const CAP_GATES = [
   "not_comparable",
   "low_coverage",
   "risk_on_record",
+  "fulfilment_weak",
   "payment_unprotected",
   "payment_unknown",
   "identity_unchecked",
@@ -129,6 +130,11 @@ export const REASONS = [
 export const LIMITS = [
   "no_protected_payment",
   "price_too_low",
+  /** The value is how many percent it fell. The next three say what ended that doubt. */
+  "price_fell_far",
+  "fall_cleared_shops",
+  "fall_cleared_time",
+  "fall_cleared_person",
   "no_reviews",
   /** There are ratings, and all of them of the physical store or of another site. */
   "no_order_reviews",

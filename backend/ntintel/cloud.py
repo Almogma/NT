@@ -30,11 +30,11 @@ from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import Intervals, read_settings
 from ntintel.connectors import (
-    NOISE,
     OPEN,
     ZERO_DECIMAL,
     Listing,
     Unreadable,
+    is_blocked,
     is_other_page,
     last_stated,
     product_slug,
@@ -132,6 +132,7 @@ SITEMAP_AFTER = 2  # pages of Shopify in a short pass, which show that it answer
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
 SHOPIFY = re.compile(r"/(products|collections|policies|pages)/|/meta\.json$")  # its addresses
 JUMP = (0.6, 1.6)  # of the last price. Outside of it one reading is not enough
+HELD_ALIKE = 0.1  # so near to the first reading the second has to be
 SALE_OPENED = ("preorder_open", "restock")
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
 READ_WHOLE = timedelta(hours=24)
@@ -478,16 +479,26 @@ class Pass:
         """Where the price that was read for a case is that of one of its pieces."""
         for history in self.live.history:
             for point in history.points:
-                if low := self._too_low(history, point.price_minor, point.currency):
-                    history.too_low = low
+                if low := self._too_low(history, point.price_minor, point.currency, point.at):
+                    if point is history.points[-1]:
+                        history.too_low = low
                     point.price_minor = point.currency = None
 
-    def _too_low(self, about: WatchedOffer | History, minor: int | None, currency) -> int | None:
-        """See `priced_as_one` in value.py."""
+    def _too_low(
+        self,
+        about: WatchedOffer | History,
+        minor: int | None,
+        currency: str | None,
+        at: datetime | None = None,
+    ) -> int | None:
+        """See `priced_as_one` in value.py. An earlier price is held against what the pieces cost
+        `at` that time, because a mistake about them now says nothing of it."""
         singles = {}
         for other in self.live.history:
             if (other.supplier, other.product) == (about.supplier, about.product):
-                last = next((p for p in reversed(other.points) if p.price_minor), None)
+                priced = [p for p in other.points if p.price_minor]
+                then = [p for p in priced if at is None or p.at <= at] or priced[:1]
+                last = then[-1] if then else None
                 if last and last.currency == currency:
                     singles[other.unit] = last.price_minor
         product = next((p for p in self.data.products if p.id == about.product), None)
@@ -1062,7 +1073,8 @@ class Pass:
         if not (now.price_minor and now.currency and self._jumped(known, now)):
             return now
         if waited and waited.at < self.now and waited.currency == now.currency:
-            if abs(now.price_minor / waited.price_minor - 1) < NOISE:
+            # A price that moves a little every time would otherwise be held for ever.
+            if abs(now.price_minor / waited.price_minor - 1) <= HELD_ALIKE:
                 return now
         source.held = Held(
             at=self.now, state=now.state, price_minor=now.price_minor, currency=now.currency
@@ -1479,10 +1491,13 @@ class Pass:
             before = source.shown or known or []
             if is_other_page([*prints], before) or (not known and is_other_page(lines, [])):
                 gone = not known or self.now - (source.last_checked_at or self.now) < STALE_AFTER
-                if gone or {*prints} != {*source.once}:
+                # However long a test of the reader lasts, it is not the page.
+                if gone or is_blocked(lines) or {*prints} != {*source.once}:
                     source.once = [*prints]
                     raise Unreadable("the site answers with something else than this page")
-                known = None  # It is the same for a week, so this is the page now.
+                # It is the same for a week, so this is the page now. What it says is taken
+                # as known, and what was known before stays known, in case it returns.
+                known = [*(known or []), *prints]
         new_links = [link for link in links if link not in known_links]
         added = [key for key in prints if known is not None and key not in known]
         # News that has an address on the site is told at once. Other new words have to stay.
@@ -2357,6 +2372,7 @@ def credibility_ratings(
         watched = trust.suppliers.get(supplier.id) if trust else None
         flags = watched.flags if watched else []
         sign, harsh = serious(supplier, record, sites, now, flags)
+        orders, listed = found.categories["fulfilment"], RULES["listing"]
         ratings[supplier.id] = Rating(
             found.score,
             found.band,
@@ -2365,6 +2381,9 @@ def credibility_ratings(
             researched=found.checked,
             sign=sign,
             harsh=harsh,
+            unkept=orders.value is not None
+            and orders.value < listed["fulfilment"]
+            and orders.confidence >= listed["fulfilment_evidence"],
         )
     return ratings
 
@@ -2375,17 +2394,18 @@ MAIN_RATES = ("USD", "EUR", "GBP", "JPY", "CAD", "HKD")
 RATE_JUMP = 0.1  # more than this from the last table is no market but a mistake
 RATES_KNOWN = timedelta(days=30)  # an older table proves nothing about a new one
 RATES_LATE = timedelta(days=7)  # the service has a new table on every working day
-DOLLARS = (0.1, 1)  # for a shekel, where there is no last table. The other way round is above it
+# For a shekel, where there is no last table. The other way round is outside of it.
+ROUGHLY = {
+    "USD": (0.1, 1),
+    "EUR": (0.1, 1),
+    "GBP": (0.1, 1),
+    "JPY": (10, 150),
+    "CAD": (0.1, 1.2),
+    "HKD": (1, 7),
+}
 
 
-def _currencies(data: Dataset, live: Live | None) -> set[str]:
-    """Those that a price is in now."""
-    prices = [*(o.price for o in data.offers), *(r.price for r in data.msrp)]
-    read = {o.currency for o in live.offers if o.currency} if live else set()
-    return read | {p.currency for p in prices if p}
-
-
-def _rates_once(client: httpx.Client, state: State, now: datetime, used: Iterable[str] = ()):
+def _rates_once(client: httpx.Client, state: State, now: datetime):
     """Exchange rates, asked for only when something needs them. A table that cannot be right is
     refused, and then the last one stays, with its own date."""
     asked = False
@@ -2402,9 +2422,10 @@ def _rates_once(client: httpx.Client, state: State, now: datetime, used: Iterabl
                 on = min(map(date.fromisoformat, days))
             except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
                 table, on = {}, None
-            if why := _wrong_rates(table, on, state, now, used):
+            if why := _wrong_rates(table, on, state, now):
                 log.warning("exchange rates refused: %s", why)
             else:
+                table = _sound_rates(table, state, on)
                 state.rates, state.rates_on, state.rates_from = table, on, "frankfurter.dev"
         return state.rates
 
@@ -2416,11 +2437,8 @@ def _wrong_rates(
     on: date | None,
     state: State,
     now: datetime,
-    used: Iterable[str] = (),
 ) -> str | None:
-    # Of another currency only what the service had before can go missing.
-    needed = sorted({*MAIN_RATES, *(c for c in used if c in table or c in state.rates)})
-    for name in needed:
+    for name in MAIN_RATES:
         if not 0 < table.get(name, 0) < float("inf"):
             return f"{name} is missing"
     if on is None or on > now.date() + timedelta(days=1):
@@ -2430,13 +2448,26 @@ def _wrong_rates(
     if now.date() - on > RATES_LATE:
         return "too old"
     if state.rates and (not state.rates_on or on - state.rates_on < RATES_KNOWN):
-        for name in needed:
+        for name in MAIN_RATES:
             last = state.rates.get(name)
             if last and abs(table[name] / last - 1) > RATE_JUMP:
                 return f"{name} jumped"
-    elif not DOLLARS[0] < table["USD"] < DOLLARS[1]:
-        return "a dollar is worth less than a shekel"
+    elif not all(low < table[name] < high for name, (low, high) in ROUGHLY.items()):
+        return "a main currency is worth something else"
     return None
+
+
+def _sound_rates(table: dict[str, float], state: State, on: date) -> dict[str, float]:
+    """A mistake in one of the smaller currencies costs only that one, which keeps its last rate."""
+    known = not state.rates_on or on - state.rates_on < RATES_KNOWN
+    last = state.rates if known else {}
+    sound = {}
+    for name in table.keys() | last.keys():
+        now, was = table.get(name, 0), last.get(name)
+        good = 0 < now < float("inf") and (not was or abs(now / was - 1) <= RATE_JUMP)
+        if good or was:
+            sound[name] = now if good else was
+    return sound
 
 
 def _read_discord(
@@ -2538,7 +2569,7 @@ def main() -> int:
             state,
             Fetcher(client, hosts, etags=state.etags, shared=shared),
             started,
-            _rates_once(client, state, started, _currencies(data, live)),
+            _rates_once(client, state, started),
             shop_pages=SHOP_PAGES if checks_stores or not mine else TURN_PAGES,
             patience=patience,
             of_a_shop=None if checks_stores or not mine else QUICK_OF_A_SHOP,

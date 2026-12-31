@@ -1551,7 +1551,17 @@
     "direction": "neutral"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/fantasiacards.de",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "kind": "third_party_report",
+    "text": "One buyer in December 2026 wrote that the store asked for an extra payment by bank transfer, outside the site. It is unconfirmed. The buyer cancelled and was refunded quickly.",
+    "text_he": "קונה אחד כתב בדצמבר 2026 שהחנות ביקשה תשלום נוסף בהעברה בנקאית, מחוץ לאתר. זה לא אומת. הקונה ביטל וקיבל החזר מהר.",
+    "rule": "payment_switch",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {
@@ -2898,7 +2908,7 @@
     "basis": "unsourced"
    },
    {
-    "platform": "other",
+    "platform": "google",
     "url": "https://canada.chamberofcommerce.com/business-directory/ontario/markham/toy-store/744462-mypops-ca-markham-toys-and-funko",
     "rating": 4.8,
     "scale": 5,
@@ -2921,13 +2931,12 @@
       "latest": "2023-05"
      }
     ],
-    "checked_at": "2026-12-28T03:18:08Z",
-    "as_of": "2026-12-28T03:18:08Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2023-05-11T00:00:00Z",
     "caution": {
-     "en": "Rating shown by a shop directory that does not name its source. It is about the physical store, not online orders.",
-     "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. הוא על החנות הפיזית, לא על הזמנות באתר."
-    },
-    "basis": "unsourced"
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
    }
   ],
   "findings": [
@@ -7096,9 +7105,9 @@
      {
       "topic": "cancellation",
       "direction": "negative",
-      "reports": "one",
-      "text": "A 3.7% fee was kept on a cancelled pre-order. The store says it covers payment costs.",
-      "text_he": "עמלה של 3.7% נגבתה על ביטול הזמנה מוקדמת. החנות אומרת שזו עלות התשלום.",
+      "reports": "several",
+      "text": "Two buyers were charged a 3.7% fee on a cancelled order. The store says it covers payment costs.",
+      "text_he": "שני קונים חויבו בעמלה של 3.7% על ביטול הזמנה. החנות אומרת שזו עלות התשלום.",
       "latest": "2026-07",
       "cards": true
      },
@@ -7123,10 +7132,6 @@
      "en": "The store invites its customers to review, which tends to raise the rating.",
      "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
     },
-    "as_of": "2026-12-24T21:12:29Z",
-    "checked_at": "2026-12-24T21:12:29Z",
-    "rating": 4.8,
-    "count": 1557,
     "history": [
      {
       "as_of": "2026-12-23T23:32:00Z",
@@ -7135,8 +7140,19 @@
       "count": 1558,
       "recent_count": 713,
       "one_star_percent": 1
+     },
+     {
+      "as_of": "2026-12-24T21:12:29Z",
+      "checked_at": "2026-12-24T21:12:29Z",
+      "rating": 4.8,
+      "count": 1557
      }
-    ]
+    ],
+    "as_of": "2026-12-31T08:00:00Z",
+    "checked_at": "2026-12-31T10:05:41Z",
+    "rating": 4.8,
+    "count": 1561,
+    "one_star_percent": 2
    }
   ],
   "findings": [
@@ -7160,7 +7176,17 @@
     "since": "2023-12-29"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/hikarudistribution.com",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "kind": "third_party_report",
+    "text": "Two buyers in July 2026 were charged 3.7% for cancelling an order.",
+    "text_he": "שני קונים ביולי 2026 חויבו ב-3.7% על ביטול הזמנה.",
+    "rule": "cancellation_fee",
+    "severity": 1
+   }
+  ],
   "searched": []
  },
  {
@@ -10064,19 +10090,18 @@
   "checked_at": "2026-12-24T15:16:00Z",
   "reviews": [
    {
-    "platform": "other",
+    "platform": "google",
     "url": "https://www.keepupcards.com/shop/gamescape-tcg-store-agios-dimitrios",
     "rating": 4.7,
     "scale": 5,
     "count": 70,
     "themes": [],
-    "checked_at": "2026-12-24T15:16:00Z",
-    "as_of": "2026-12-24T15:16:00Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-11-02T00:00:00Z",
     "caution": {
-     "en": "A rating as shown by a directory of card shops, which does not name its source. It covers the shop, not shipping.",
-     "he": "דירוג כפי שמופיע במדריך חנויות קלפים, שלא מציין מה המקור. הוא מתייחס לחנות ולא למשלוחים."
-    },
-    "basis": "unsourced"
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
    }
   ],
   "findings": [
@@ -13265,7 +13290,8 @@
       "reports": "several",
       "text": "Several buyers got shop points instead of money when an order was cancelled.",
       "text_he": "כמה קונים קיבלו נקודות לחנות במקום כסף כשהזמנה בוטלה.",
-      "latest": "2026-08"
+      "latest": "2026-08",
+      "cards": false
      },
      {
       "topic": "preorder",
@@ -13273,7 +13299,8 @@
       "reports": "several",
       "text": "Late or cancelled pre-orders of music and films, and shipping costs that rose a year after payment.",
       "text_he": "הזמנות מוקדמות של מוזיקה וסרטים שהתעכבו או בוטלו, ודמי משלוח שעלו שנה אחרי התשלום.",
-      "latest": "2026-12"
+      "latest": "2026-12",
+      "cards": false
      }
     ],
     "checked_at": "2026-12-25T08:10:51Z",
@@ -16396,8 +16423,8 @@
       "latest": "2025-10"
      }
     ],
-    "checked_at": "2026-12-26T14:40:31Z",
-    "as_of": "2026-12-26T14:40:31Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-10-10T00:00:00Z",
     "caution": {
      "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
      "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
@@ -16490,8 +16517,8 @@
       "latest": "2025-10"
      }
     ],
-    "checked_at": "2026-12-26T14:40:31Z",
-    "as_of": "2026-12-26T14:40:31Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-10-02T00:00:00Z",
     "caution": {
      "en": "Google rating as quoted by a directory. Two of the three reviews we could read are about online orders.",
      "he": "דירוג Google כפי שמדריך מצטט אותו. שתיים משלוש הביקורות שאפשר היה לקרוא עוסקות בהזמנות באתר."
@@ -18731,8 +18758,8 @@
       "latest": "2023-05"
      }
     ],
-    "checked_at": "2026-12-28T06:13:24Z",
-    "as_of": "2026-12-28T06:13:24Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2023-05-18T00:00:00Z",
     "caution": {
      "en": "Google rating as quoted by another site. We could read only a few reviews, all from May 2023 and about the physical store, not online orders.",
      "he": "דירוג Google כפי שאתר אחר מצטט אותו. יכולנו לקרוא רק ביקורות בודדות, כולן ממאי 2023 ועל החנות הפיזית, לא על הזמנות באתר."
@@ -19433,8 +19460,8 @@
     "scale": 5,
     "count": 915,
     "themes": [],
-    "checked_at": "2026-12-28T12:42:46Z",
-    "as_of": "2026-12-28T12:42:46Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-08-04T00:00:00Z",
     "caution": {
      "en": "Google rating, as quoted by a directory, of the physical store in Maitland. It is not about online orders.",
      "he": "דירוג Google, כפי שמדריך חנויות מצטט אותו, של החנות הפיזית במייטלנד. הוא לא על הזמנות באתר."
@@ -19447,8 +19474,8 @@
     "scale": 5,
     "count": 388,
     "themes": [],
-    "checked_at": "2026-12-28T12:42:46Z",
-    "as_of": "2026-12-28T12:42:46Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-09-24T00:00:00Z",
     "caution": {
      "en": "Google rating, as quoted by a directory, of the physical store in Hollywood. It is not about online orders.",
      "he": "דירוג Google, כפי שמדריך חנויות מצטט אותו, של החנות הפיזית בהוליווד, פלורידה. הוא לא על הזמנות באתר."
@@ -19461,12 +19488,13 @@
     "scale": 5,
     "count": 506,
     "themes": [],
-    "checked_at": "2026-12-28T12:42:46Z",
+    "checked_at": "2026-12-31T08:00:00Z",
     "as_of": "2026-12-28T12:42:46Z",
     "caution": {
-     "en": "Google rating, as quoted by a directory, of the physical store in Tampa. It is not about online orders.",
-     "he": "דירוג Google, כפי שמדריך חנויות מצטט אותו, של החנות הפיזית בטמפה. הוא לא על הזמנות באתר."
-    }
+     "en": "Rating shown by a directory of the physical store in Tampa. The page names neither its source nor a date.",
+     "he": "דירוג שמדריך חנויות מציג על החנות הפיזית בטמפה. בעמוד לא כתוב מה המקור ולא מאיזה תאריך."
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -20315,8 +20343,8 @@
       "latest": "2025-10"
      }
     ],
-    "checked_at": "2026-12-29T03:10:49Z",
-    "as_of": "2026-12-29T03:10:49Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-10-19T00:00:00Z",
     "caution": {
      "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
      "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."

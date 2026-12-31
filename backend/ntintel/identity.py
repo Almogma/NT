@@ -12,6 +12,7 @@ import json
 import re
 import sys
 import unicodedata
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from functools import cache
 from typing import Literal
@@ -221,6 +222,16 @@ class Sought:
         aliases = any(_plain(a.text) in text.places[0] for a in self.product.aliases)
         return aliases or bool(text.find(rules["game"])) or self._code(rules, text) > 0
 
+    def elsewhere(self, words: Iterable[str], before: str) -> bool:
+        """Whether the words name another package, and the words of the page before did not."""
+        said = {self._package(w) for w in words} - {None}
+        old = self._package(re.sub(r"[-_+]", " ", before))
+        return self.sizes and bool(said) and not said & {self.unit, old}
+
+    def _package(self, words: str) -> str | None:
+        size = {u.kind: u.quantity for u in self.product.units}
+        return _stated_package(self.product.kind, size, _rules(), _Text(words, None), [])
+
     def _code(self, rules: dict, text: _Text) -> int:
         if codes := {f"{m[1]}-{m[2]}".upper() for m in text.all(rules["codes"])}:
             return 1 if self.product.code in codes else OTHER
@@ -243,6 +254,8 @@ class Sought:
 
     def _unit(self, rules: dict, text: _Text, words: str) -> int:
         size, doubts = {u.kind: u.quantity for u in self.product.units}, []
+        if any(_pattern(source).search(_plain(words)) for source in rules["levels"].values()):
+            text = _Text(words, None)  # A price that names its own package needs no other name.
         found = _stated_package(self.product.kind, size, rules, text, doubts)
         boxes = next((w.value for w in doubts if w.id == "several_units"), None)
         case = next((u for u in self.product.units if u.kind == self.unit), None)

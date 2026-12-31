@@ -343,7 +343,9 @@ def build_report(
                 elif change.after == "needs_verification":
                     add("recheck", change)
             case "opportunity", "price" if change.price:
-                add("price_drops" if change.price.percent < 0 else "price_rises", change)
+                fell = change.price.percent < 0
+                doubted = fell and item is not None and "price_too_low" in item.gates
+                add("recheck" if doubted else "price_drops" if fell else "price_rises", change)
             case "opportunity", (
                 "price" | "quantity" | "max_per_customer" | "deposit" | "deadline"
             ):

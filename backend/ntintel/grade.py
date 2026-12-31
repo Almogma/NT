@@ -45,6 +45,7 @@ DANGER = ("supplier_high_risk", "preorders_broken")
 DOUBTFUL = (
     "sign_waits_for_review",
     "risk_on_record",
+    "fulfilment_weak",
     "identity_unchecked",
     "identity_unverified",
     "risk_unchecked",
@@ -86,6 +87,8 @@ def doubts(item: "Opportunity", limits: Grades, now: datetime) -> list[str]:
             found.append("not_attractive")
     elif piece is not None and piece.gap is not None and piece.gap > limits.max_market_gap:
         found.append("not_below_market")
+    else:  # The others may all ask too much.
+        found.append("no_msrp")
     return found
 
 

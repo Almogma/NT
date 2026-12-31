@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # What only the history can show about a branch: check-branch.sh authors|data
-# Needs DEFAULT, the default branch. There, and for the research's own branches, it only tells:
-# publish-research.sh judges those.
+# Needs DEFAULT, the default branch. There it only tells. Every other branch is judged by the same
+# rules, whatever files it holds: a branch cannot say of itself that it is to be spared.
 set -euo pipefail
 
 if [ "$(git rev-parse HEAD)" = "$(git rev-parse "origin/$DEFAULT")" ]; then
@@ -41,7 +41,6 @@ case $1 in
       echo "No data changed"
       exit 0
     fi
-    [ ! -e research/run.json ] || strict=false
     REVIEWED=$(git log --format='%(trailers:key=Reviewed-Data,valueonly,separator=%x20)' "$base..HEAD" | grep . | head -3 | tr '\n' ' ' || true)
     export REVIEWED
     code=0

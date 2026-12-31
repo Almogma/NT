@@ -896,7 +896,9 @@ CheckoutFactName = Literal[
     "discounts",
     "payment_options",
     "total",
+    "item_price",  # of the goods alone, as a person saw it: it ends a doubt about a price
 ]
+PRICED_FACTS = ("shipping_cost", "handling_fees", "total", "item_price")
 CheckoutMethod = Literal["page", "policy", "cart", "store_reply"]
 
 
@@ -925,8 +927,11 @@ class CheckoutFact(Model):
             raise ValueError("only max_quantity has a quantity")
         if self.fact == "max_quantity" and self.answer == "yes" and not self.quantity:
             raise ValueError("a limit needs its quantity")
-        if self.price and self.fact not in ("shipping_cost", "handling_fees", "total"):
+        if self.price and self.fact not in PRICED_FACTS:
             raise ValueError("this fact has no price")
+        if self.fact == "item_price" and self.answer:
+            if not self.price or self.method not in ("cart", "store_reply"):
+                raise ValueError("only a person can confirm the price of the goods")
         if self.answer is None and (self.quantity or self.price):
             raise ValueError("an unknown fact has no value")
         return self

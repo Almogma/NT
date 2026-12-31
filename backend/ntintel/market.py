@@ -228,7 +228,7 @@ def build(
             )
             for (product, unit), members in sorted(groups.items())
         ],
-        moves=_newest(move for x in listings for move in _moves(x, now)),
+        moves=_newest(m for x in listings if _sound(x.item) for m in _moves(x, now)),
         openings=_newest(opening for x in listings for opening in _openings(x, now)),
         deals=_deals(listings),
         series=[_series(x) for x in listings if any(r.amount for r in x.prices)],
@@ -249,8 +249,13 @@ def _is_open(item: Opportunity) -> bool:
     return item.state in OPEN and item.stage in ("pending", "active")
 
 
+def _sound(item: Opportunity) -> bool:
+    """A price of this package, and one that nobody has to look at first."""
+    return comparable(item) and "price_too_low" not in item.gates
+
+
 def _over(listings: list[Listing]) -> list[float]:
-    found = (premium_of(x.item) for x in listings if _is_open(x.item) and comparable(x.item))
+    found = (premium_of(x.item) for x in listings if _is_open(x.item) and _sound(x.item))
     return sorted(percent for percent in found if percent is not None)
 
 
@@ -280,7 +285,7 @@ def _trend(listings: list[Listing], window: timedelta, now: datetime) -> Trend:
     shops: set[str | None] = set()
     for listing in listings:
         readings, item = listing.like, listing.item
-        if not readings or not comparable(item) or not _is_open(item):
+        if not readings or not _sound(item) or not _is_open(item):
             continue
         if now - readings[0].last_at > WINDOWS["day"]:
             continue
@@ -314,7 +319,7 @@ def _range(listings: list[Listing], rates: Rates) -> PriceRange | None:
     found = [
         shekels(x.item.price_minor, x.item.currency, rates)
         for x in listings
-        if _is_open(x.item) and comparable(x.item)
+        if _is_open(x.item) and _sound(x.item)
     ]
     minor = [round(price * dollars * 100) for price in found if price and dollars]
     if not minor:
@@ -399,7 +404,7 @@ def _deals(listings: list[Listing]) -> list[Deal]:
     found = []
     for item in (x.item for x in listings if x.item.unit in BULK):
         percent = premium_of(item)
-        if _is_open(item) and comparable(item) and percent is not None:
+        if _is_open(item) and _sound(item) and percent is not None:
             kind = "official" if item.prices.msrp else "estimate"
             found.append(Deal(offer=item.id, unit=item.unit, percent=percent, reference=kind))
     return sorted(found, key=lambda deal: (deal.percent, deal.offer))

@@ -3,7 +3,7 @@
 ## Unreleased
 
 - TCG MA 2.0 ([map of the platform](PLATFORM.md)). The home screen opens with a command center: whether everything works, what the last day brought and what waits for a person, each event with its source, time and next step. The menu has ten views
-- Every open offer has one of seven classes. A low price never makes up for a risk sign, unprotected payment or an unchecked seller ([how](INTELLIGENCE.md)). Every supplier has seven separate scores, and its warning signs are told apart by how sure they are
+- Every open offer has one of seven classes. A low price never makes up for a risk sign, unprotected payment or an unchecked seller ([how](INTELLIGENCE.md)). A price that fell by 40% or more waits for a person, or for other shops or two weeks to confirm it. Every supplier has seven separate scores, and its warning signs are told apart by how sure they are
 - The allocation center (`#/allocations`) keeps an interest list, a pre-order, a deposit and a confirmed quantity apart, with what the store wrote about each
 - "By budget" in the calculator: what a sum buys to the door, as up to four plans with what each gives up, and why every other open offer was left out
 - The launch page shows the English and the Japanese dates side by side
