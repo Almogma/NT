@@ -30,7 +30,7 @@ from ntintel.cloud import (
     _hebrew,
     _shares_a_limit,
 )
-from ntintel.connectors import OPEN, is_opening, is_reopening, is_restock
+from ntintel.connectors import OPEN, is_opening, is_reopening, is_restock, last_stated
 from ntintel.dataset import Dataset, Watch, comes_later
 from ntintel.games import GAME
 from ntintel.hot import CREDIBLE_SHOP, UNITS, Reviews, good_price, premium_of, read_reviews, refused
@@ -183,6 +183,8 @@ class Review:
         self.files.market = market.build(
             ranked, self.files.evidence.records, self.data, self.state.rates, self.now
         )
+        self.files.market.rates_on = self.state.rates_on
+        self.files.market.rates_from = self.state.rates_from
         self._follow_trust()
         self.files.opportunities = ranked
         ranking = time.monotonic() - started
@@ -577,13 +579,14 @@ class Review:
             return None
         if not item.unit.endswith("_case") and item.route == "none":
             return None
-        if old is None or old.state not in OPEN:
+        before = last_stated([old.state, item.stated, old.stated]) if old else None
+        if old is None or before not in OPEN:
             last = self.state.shown.get(item.id)
             if last and self.now - last.at < outbox.FLAPS and not _cheaper(last, item):
                 return None  # Stock that comes and goes.
-            if old and is_restock(old.state, item.state):
+            if is_restock(before, item.state):
                 return Text(en="Back in stock", he="חזר למלאי")
-            if old and is_reopening(old.state, item.state):
+            if is_reopening(before, item.state):
                 return Text(en="Pre-order open again", he="שוב פתוח להזמנה מוקדמת")
             return Text(en="Open for orders", he="נפתח להזמנה")
         if _cheaper(old, item):
@@ -839,6 +842,8 @@ class Review:
         if last and not self.settings.research.paused:
             wait = timedelta(hours=self.settings.research.every_hours) + run_log.RESEARCH_GRACE
             down["research"] = self.now - last.started_at > wait
+        if on := self.state.rates_on:
+            down["rates"] = self.now.date() - on > system.RATES_OLD
         telegram = next((c for c in self.live.channels if c.channel == "telegram"), None)
         if telegram and telegram.configured:  # as the pass before this one left it
             down["telegram"] = telegram.last_error is not None
@@ -876,6 +881,7 @@ class Review:
         cooldown = timedelta(hours=self.settings.alerts.cooldown_hours)
         self.repeated = files.outbox.add(events, cooldown, self.now)
         files.cards = deck.deal(ranked.items)
+        files.cards.rates_on, files.cards.rates_from = self.state.rates_on, self.state.rates_from
 
     # ---------- Freshness and pace ----------
 
@@ -1182,8 +1188,8 @@ def _listing_kind(change: history.Change) -> str | None:
         if change.price is None:
             return None
         return "price_down" if change.price.percent < 0 else "price_up"
-    if is_opening(change.before, change.after):
-        return "restock" if is_restock(change.before, change.after) else "preorder_open"
+    if is_opening(change.since, change.after):
+        return "restock" if is_restock(change.since, change.after) else "preorder_open"
     return "sold_out" if change.after == "sold_out" else None
 
 

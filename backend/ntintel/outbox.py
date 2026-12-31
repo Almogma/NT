@@ -219,7 +219,10 @@ def category_of(item: Item) -> Category:
 
 
 def trusted(offer: Opportunity) -> bool:
-    """The shop is credible enough for a message about its offers."""
+    """The shop is credible enough for a message about its offers. A price that is far too low is
+    looked at by a person first, whoever asks it."""
+    if offer.identity and any(w.id == "price_low" for w in offer.identity.warnings):
+        return False
     return (offer.credibility or 0) >= CREDIBLE_SHOP and not DANGERS & {*offer.gates}
 
 
@@ -361,7 +364,7 @@ def build(
         about.sort(key=lambda i: (ORDER.index(category_of(i)), i.priority))
         first, ref = about[0], offer.id if offer else about[0].supplier
         steps = moved.pop(key, [])
-        told = [Moved(field=c.field, before=c.before, after=c.after) for c in steps]
+        told = [Moved(field=c.field, before=c.since, after=c.after) for c in steps]
         if not told and first.previous_price_minor is not None:
             before, after = first.previous_price_minor, first.price_minor
             told = [Moved(field="price", before=str(before), after=str(after))]
@@ -569,8 +572,8 @@ def _of_change(changes: list[Change]) -> Category:
         if change.field == "price" and change.price:
             return "price_drop" if change.price.percent < 0 else "price_rise"
         if change.field == "state":
-            if is_opening(change.before, change.after):
-                return "restock" if is_restock(change.before, change.after) else "new_preorder"
+            if is_opening(change.since, change.after):
+                return "restock" if is_restock(change.since, change.after) else "new_preorder"
             if change.after == "sold_out":
                 return "sold_out"
     return "update"

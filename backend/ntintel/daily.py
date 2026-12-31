@@ -295,8 +295,8 @@ def build_report(
                     add("cases", change)
                 elif change.after in OPEN:
                     add("preorders", change)
-            case "opportunity", "state" if is_opening(change.before, change.after):
-                back = is_restock(change.before, change.after)
+            case "opportunity", "state" if is_opening(change.since, change.after):
+                back = is_restock(change.since, change.after)
                 add("restocks" if back else "preorders", change)
             case "opportunity", "tier":
                 if change.after == "expired":
@@ -434,7 +434,9 @@ def report_text(report: Report) -> Text:
 
 def current_offers(offers) -> dict[tuple[str, str, str], Current]:
     return {
-        (o.supplier, o.product, o.unit): Current(o.state, o.price_minor, o.currency, o.checked_at)
+        (o.supplier, o.product, o.unit): Current(
+            o.state, o.price_minor, o.currency, o.checked_at, o.stated, o.too_low
+        )
         for o in offers
     }
 
@@ -500,9 +502,9 @@ def build_weekly(
         markets={language: _market(ranked, language) for language in ("en", "ja")},
         countries=sorted(countries.items(), key=lambda pair: (-pair[1], pair[0]))[:TOP],
         opened=sum(
-            is_opening(c.before, c.after) and not is_restock(c.before, c.after) for c in states
+            is_opening(c.since, c.after) and not is_restock(c.since, c.after) for c in states
         ),
-        restocked=sum(is_restock(c.before, c.after) for c in states),
+        restocked=sum(is_restock(c.since, c.after) for c in states),
         closed=sum(c.after == "sold_out" for c in states),
         price_moves=[_told(c, by_id.get(c.ref)) for c in moves[:TOP]],
         new_suppliers=told("supplier", "added"),

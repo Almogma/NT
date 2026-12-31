@@ -5,7 +5,7 @@ small, because the Worker has 10 milliseconds of processor time to read it.
 """
 
 from collections.abc import Mapping
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
@@ -27,6 +27,8 @@ class Cards(BaseModel):
     version: int = 1
     generated_at: AwareDatetime
     rates: dict[str, float]  # shekels for one unit of the currency
+    rates_on: date | None = None  # the day they are of, and who gave them
+    rates_from: str | None = None
     cards: list[Card]
     suppliers: list[Card]
     products: list[Card]

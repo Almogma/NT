@@ -30,9 +30,13 @@ from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import Intervals, read_settings
 from ntintel.connectors import (
+    NOISE,
     OPEN,
+    ZERO_DECIMAL,
     Listing,
     Unreadable,
+    is_other_page,
+    last_stated,
     product_slug,
     read_codes,
     read_game_links,
@@ -63,7 +67,7 @@ from ntintel.fetch import Fetcher, FetchError, Unchanged
 from ntintel.games import GAME, data_file
 from ntintel.history import Facts
 from ntintel.hot import CREDIBLE_SHOP, premium_of, refused
-from ntintel.identity import identify
+from ntintel.identity import Sought, identify
 from ntintel.items import UNITS, Item, Kind, Text, days_left, listing_title, money, premium_text
 from ntintel.monitor import Change, describe_change, settle
 from ntintel.msrp import (
@@ -81,6 +85,7 @@ from ntintel.runs import EVERY_MINUTES
 from ntintel.sentinel import rotate
 from ntintel.shipping import Laid
 from ntintel.sites import Sites
+from ntintel.value import priced_as_one
 
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
 MAX_BACKOFF = timedelta(hours=24)
@@ -110,9 +115,11 @@ SITEMAPS = 4  # in one pass, after everything else: Shopify must not refuse the 
 SITEMAP_AFTER = 2  # pages of Shopify in a short pass, which show that it answers this machine
 SLOW_DOWN_AFTER = 3  # "too many requests" in one pass
 SHOPIFY = re.compile(r"/(products|collections|policies|pages)/|/meta\.json$")  # its addresses
+JUMP = (0.6, 1.6)  # of the last price. Outside of it one reading is not enough
 SALE_OPENED = ("preorder_open", "restock")
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
 READ_WHOLE = timedelta(hours=24)
+SECOND_LOOK = timedelta(minutes=10)  # at a price or at official news that was read once
 PROBLEM_AFTER = 5  # failures in a row
 DEADLINE_DAYS = (14, 3, 1, 0)
 JUST_OPENED = timedelta(hours=2)  # later than this it is no news that a sale opened
@@ -163,6 +170,11 @@ class CurrentOffer(Model):
     price_minor: int | None
     currency: str | None
     checked_at: AwareDatetime
+    # What was said before, where this reading or the one before it says nothing of the stock.
+    stated: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    # Percent below what its pieces cost at this shop, so far that the page's price is of something
+    # smaller. Then the offer has no price.
+    too_low: int | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class Point(Model):
@@ -177,6 +189,7 @@ class History(Model):
     product: str
     unit: str
     points: list[Point]
+    too_low: int | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class Channel(Model):
@@ -218,6 +231,15 @@ class Live(Model):
     shipping: list[Laid] = []  # newer than data/suppliers.json
 
 
+class Held(Model):
+    """A price so far from the last one that it waits for a second reading."""
+
+    at: AwareDatetime
+    state: str
+    price_minor: int
+    currency: str
+
+
 class SourceState(Model):
     next_run_at: AwareDatetime | None = None
     last_attempt_at: AwareDatetime | None = None
@@ -236,6 +258,10 @@ class SourceState(Model):
     changed: list[str] = []  # what the changed lines are about
     sold_out: list[str] | None = None  # slugs that a list marked, when it was last read
     hinted: bool = False  # a list showed that this product's page may have changed
+    held: Held | None = Field(default=None, exclude_if=lambda value: value is None)
+    # Of an official page: the lines when it was last read, and those that were read only once.
+    shown: list[str] | None = Field(default=None, exclude_if=lambda value: value is None)
+    once: list[str] = Field(default=[], exclude_if=lambda value: not value)
 
 
 class Seen(Model):
@@ -291,6 +317,8 @@ class State(Model):
     good: dict[str, GoodPrice] = {}  # by opportunity still open: the price that was told
     etags: dict[str, str] = {}  # by address, so that an unchanged page is not sent again
     rates: dict[str, float] = {}  # the last ones received, for when the service is down
+    rates_on: date | None = None  # the day they are of, and who gave them
+    rates_from: str | None = None
     deliveries: list[system.Delivery] = []
     discord_after: str | None = None  # the last message read in the owner's own channel
     research_missed: date | None = None  # the last day its absence was reported
@@ -359,6 +387,7 @@ class Pass:
             self.live.ran_at = now
         self.live.every_minutes = EVERY_MINUTES
         self._take_back_editions()
+        self._take_back_case_prices()
         self.found: list[Item] = []
         self.quotes: dict[str, str] = {}  # private: goes into messages, never into a file
         self.products = {p.id: p for p in data.products}
@@ -409,6 +438,25 @@ class Pass:
                 and (i.product, i.price_minor, i.currency) in known
             )
         ]
+
+    def _take_back_case_prices(self) -> None:
+        """Where the price that was read for a case is that of one of its pieces."""
+        for history in self.live.history:
+            for point in history.points:
+                if low := self._too_low(history, point.price_minor, point.currency):
+                    history.too_low = low
+                    point.price_minor = point.currency = None
+
+    def _too_low(self, about: WatchedOffer | History, minor: int | None, currency) -> int | None:
+        """See `priced_as_one` in value.py."""
+        singles = {}
+        for other in self.live.history:
+            if (other.supplier, other.product) == (about.supplier, about.product):
+                last = next((p for p in reversed(other.points) if p.price_minor), None)
+                if last and last.currency == currency:
+                    singles[other.unit] = last.price_minor
+        product = next((p for p in self.data.products if p.id == about.product), None)
+        return priced_as_one(product, about.unit, minor, singles) if product else None
 
     def run(self) -> None:
         until, silent = time.monotonic() + QUICK_SECONDS, set()
@@ -649,7 +697,8 @@ class Pass:
         read_at = [self.state.sources[w.id].read_whole_at for w in self._on_page(watch)]
         old = any(at is None or self.now - at > READ_WHOLE for at in read_at)
         # The index of a sitemap stays the same while a product joins one of its lists.
-        if old or watch.supplier or watch.connector == "product_sitemap":
+        again = source.held or source.once  # A second reading has to be a whole one.
+        if old or again or watch.supplier or watch.connector == "product_sitemap":
             self.state.etags.pop(str(watch.url), None)
         try:
             page = self._page(str(watch.url))
@@ -705,6 +754,8 @@ class Pass:
             if self._is_quick(watch):  # Less and less, down to half of what it was asked before.
                 usual = timedelta(minutes=self.minutes(watch, quick=False))
                 wait = min(every * 2 ** min(source.failures, 10), 2 * usual)
+        elif (source.held or source.once) and not source.failures:
+            wait = min(wait, SECOND_LOOK)
         retry = timedelta(seconds=min(retry_after, 7 * 86_400))
         source.next_run_at = self.now + max(wait, retry)
         if self.sentinel and watch.url.host:
@@ -793,17 +844,28 @@ class Pass:
         released = bool(product.release_date and product.release_date <= self.now.date())
         if went_up := rhythm.published(page, self.now):
             self._note_opening(watch, went_up, "page")
+        history = self._history(watch)
+        last = history.points[-1]
+        before = Listing(last.state, last.price_minor, last.currency)
+        priced = next((p for p in reversed(history.points) if p.price_minor), last)
+        known = Listing(before.state, priced.price_minor, priced.currency)
         closed = bool(watch.sold_out_words) and says_sold_out(page, watch.sold_out_words)
         try:
-            now = read_listing(page, released=released, shared=self._shared(watch))
+            now = read_listing(
+                page,
+                released=released,
+                shared=self._shared(watch),
+                goods=self._goods(watch),
+                known=known,
+                asked=str(watch.url),
+                address=getattr(page, "url", None) or str(watch.url),
+                now=self.now,
+            )
         except Unreadable:
             # Before orders open some pages have no data, only the words.
             if not closed:
                 raise
             now = None
-        history = self._history(watch)
-        last = history.points[-1]
-        before = Listing(last.state, last.price_minor, last.currency)
         now = now or before
         if not watch.status_reliable:  # To compare with the page before it is trusted.
             log.info("%s: words say closed: %s, data says: %s", watch.id, closed, now.state)
@@ -815,14 +877,21 @@ class Pass:
             # so it takes another look at the page itself before buyers are sent there.
             self.live.history.remove(history)
             raise Unreadable("the page's data says it can be ordered, but the page said it cannot")
+        history.too_low = self._too_low(ref, now.price_minor, now.currency)
+        if history.too_low:
+            now = replace(now, price_minor=None, currency=None)
+        now = self._hold(source, before, known, now)
         if now == before:
             return
+        # What the page said before it left the stock out, which is no news when it comes back.
+        said = last_stated(p.state for p in reversed(history.points))
+        known = replace(known, state=said or "unknown")
         history.points.append(Point(at=self.now, **vars(now)))
-        if watch.status_reliable and before.state in CLOSED and now.state in OPEN:
+        if watch.status_reliable and known.state in CLOSED and now.state in OPEN:
             self._note_opening(watch, self.now, "reading", source.last_checked_at)
         del history.points[:-HISTORY_POINTS]
-        change = describe_change(before, now)
-        if (before.state, now.state in OPEN) == ("unknown", True) and source.last_checked_at:
+        change = describe_change(known, now)
+        if (known.state, now.state in OPEN) == ("unknown", True) and source.last_checked_at:
             # The page was read before and did not say so. Buyers wait for this as for any opening.
             price = f", {money(now.price_minor, now.currency)}" if now.price_minor else ""
             change = Change("preorder_open", f"orders are open{price}", 1)
@@ -832,7 +901,7 @@ class Pass:
             return  # A person read the earlier one, and may have been shown another price.
         kind = {"other": "sold_out"}.get(change.kind, change.kind)
         if kind == "price_change":
-            down = (now.price_minor or 0) < (before.price_minor or 0)
+            down = (now.price_minor or 0) < (known.price_minor or 0)
             kind = "price_down" if down else "price_up"
         supplier = self.suppliers[ref.supplier]
         self._add(
@@ -844,7 +913,7 @@ class Pass:
                 ref.unit,
                 supplier.name,
                 money(now.price_minor, now.currency),
-                money(before.price_minor, before.currency),
+                money(known.price_minor, known.currency),
             ),
             url=str(watch.url),
             source=watch.id,
@@ -858,7 +927,7 @@ class Pass:
             codes=[product.code] if product.code else [],
             state=now.state,
             price_minor=now.price_minor,
-            previous_price_minor=before.price_minor if kind.startswith("price_") else None,
+            previous_price_minor=known.price_minor if kind.startswith("price_") else None,
             currency=now.currency,
         )
 
@@ -877,6 +946,51 @@ class Pass:
             product=ref.product, unit=ref.unit, after=after, at=at, source=source
         )
         self.habits.note(ref.supplier, opening)
+
+    def _hold(self, source: SourceState, before: Listing, known: Listing, now: Listing) -> Listing:
+        """A price that jumped may be of something else on the page. It counts once a later pass
+        reads it again. Until then the last one stays, and nothing opens because of it."""
+        waited, source.held = source.held, None
+        if not (now.price_minor and now.currency and self._jumped(known, now)):
+            return now
+        if waited and waited.at < self.now and waited.currency == now.currency:
+            if abs(now.price_minor / waited.price_minor - 1) < NOISE:
+                return now
+        source.held = Held(
+            at=self.now, state=now.state, price_minor=now.price_minor, currency=now.currency
+        )
+        log.info("held: %s %s after %s", now.price_minor, now.currency, known)
+        kept = replace(before, price_minor=known.price_minor, currency=known.currency)
+        return kept if now.state in OPEN else replace(kept, state=now.state)
+
+    def _jumped(self, known: Listing, now: Listing) -> bool:
+        assert now.price_minor and now.currency
+        if not known.price_minor or not known.currency:
+            return False
+        table = {"ILS": 1.0, **self.state.rates}
+        rates = [1.0, 1.0]
+        if known.currency != now.currency:
+            rates = [table.get(known.currency, 0), table.get(now.currency, 0)]
+        if not all(rates):
+            return True  # Nobody knows what the change is worth.
+        minors = [100 if c not in ZERO_DECIMAL else 1 for c in (known.currency, now.currency)]
+        was, is_ = known.price_minor / minors[0] / rates[0], now.price_minor / minors[1] / rates[1]
+        return not JUMP[0] <= is_ / was <= JUMP[1]
+
+    def _goods(self, watch: Watch) -> Sought:
+        ref = watch.offer
+        assert ref is not None
+        kinds = {
+            o.price_kind
+            for o in self.data.offers
+            if (o.supplier, o.product, o.unit) == (ref.supplier, ref.product, ref.unit)
+        }
+        return Sought(
+            self.products[ref.product],
+            ref.unit,
+            whole="deposit" not in kinds,
+            sizes=self._shared(watch) is None,
+        )
 
     def _shared(self, watch: Watch) -> Literal["single", "case"] | None:
         """Which of the two this watch is about, where a box and its case share a page."""
@@ -1252,17 +1366,32 @@ class Pass:
         lines = read_lines(page)
         prints = {_fingerprint(line): line for line in lines}
         links = read_site_links(page, str(watch.url))
-        codes = read_codes("\n".join(lines), official=True)
         known, known_links, known_codes = source.known, source.links, source.codes
-        source.known = [*dict.fromkeys([*(known or []), *prints])][-KNOWN_LINES:]
+        if not {*links} & {*known_links}:
+            before = source.shown or known or []
+            if is_other_page([*prints], before) or (not known and is_other_page(lines, [])):
+                gone = not known or self.now - (source.last_checked_at or self.now) < STALE_AFTER
+                if gone or {*prints} != {*source.once}:
+                    source.once = [*prints]
+                    raise Unreadable("the site answers with something else than this page")
+                known = None  # It is the same for a week, so this is the page now.
+        new_links = [link for link in links if link not in known_links]
+        added = [key for key in prints if known is not None and key not in known]
+        # News that has an address on the site is told at once. Other new words have to stay.
+        sure = added if new_links else [key for key in added if key in source.once]
+        waiting = {*added} - {*sure}
+        source.once, source.shown = sorted(waiting), [*prints]
+        codes = read_codes(
+            "\n".join(line for key, line in prints.items() if key not in waiting), official=True
+        )
+        source.known = [
+            *dict.fromkeys([*(known or []), *(key for key in prints if key not in waiting)])
+        ][-KNOWN_LINES:]
         source.links = [*dict.fromkeys([*known_links, *links])][-KNOWN_LINES:]
         source.codes = [*dict.fromkeys([*known_codes, *codes])]
-        if known is None:
-            return
-        added = [line for key, line in prints.items() if key not in known]
+        added = [prints[key] for key in sure]
         if not added:
             return
-        new_links = [link for link in links if link not in known_links]
         about = read_codes("\n".join(added), official=True)
         language = _edition(watch)
         # News and product pages of one edition tell the same story: only the first is urgent.
@@ -1576,10 +1705,13 @@ class Pass:
             source = self.state.sources[watched[history.supplier, history.product, history.unit].id]
             if source.last_checked_at:
                 last = history.points[-1].model_dump(exclude={"at"})
+                silent = "unknown" in {p.state for p in history.points[-2:]}
+                said = last_stated(p.state for p in reversed(history.points[:-1]))
                 self.live.offers.append(
                     CurrentOffer(
                         **history.model_dump(exclude={"points"}),
                         **last,
+                        stated=said if silent else None,
                         checked_at=source.last_checked_at,
                     )
                 )
@@ -2075,21 +2207,55 @@ def credibility_ratings(
     return ratings
 
 
-def _rates_once(client: httpx.Client):
-    """Exchange rates, asked for only when a price limit needs them."""
-    table: dict[str, float] | None = None
+RATES = "https://api.frankfurter.dev/v2/rates?base=ILS"
+# What most shops ask in. A table without one of them is damaged.
+MAIN_RATES = ("USD", "EUR", "GBP", "JPY", "CAD", "HKD")
+RATE_JUMP = 0.1  # more than this from the last table is no market but a mistake
+RATES_KNOWN = timedelta(days=30)  # an older table proves nothing about a new one
+DOLLARS = (0.1, 1)  # for a shekel, where there is no last table. The other way round is above it
+
+
+def _rates_once(client: httpx.Client, state: State, now: datetime):
+    """Exchange rates, asked for only when something needs them. A table that cannot be right is
+    refused, and then the last one stays, with its own date."""
+    asked = False
 
     def rates() -> dict[str, float]:
-        nonlocal table
-        if table is None:
+        nonlocal asked
+        if not asked:
+            asked = True
             try:
-                rows = client.get("https://api.frankfurter.dev/v2/rates?base=ILS").json()
+                rows = client.get(RATES).json()
                 table = {row["quote"]: float(row["rate"]) for row in rows}
-            except (httpx.HTTPError, ValueError, KeyError, TypeError):
-                table = {}
-        return table
+                on = max(date.fromisoformat(row["date"]) for row in rows if row.get("date"))
+            except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
+                table, on = {}, None
+            if why := _wrong_rates(table, on, state, now):
+                log.warning("exchange rates refused: %s", why)
+            else:
+                state.rates, state.rates_on, state.rates_from = table, on, "frankfurter.dev"
+        return state.rates
 
     return rates
+
+
+def _wrong_rates(
+    table: dict[str, float], on: date | None, state: State, now: datetime
+) -> str | None:
+    if not all(0 < table.get(c, 0) < float("inf") for c in MAIN_RATES):
+        return "a main currency is missing"
+    if on is None or on > now.date() + timedelta(days=1):
+        return "no date"
+    if state.rates_on and on < state.rates_on:
+        return "older than the last ones"
+    if state.rates and (not state.rates_on or on - state.rates_on < RATES_KNOWN):
+        for name in MAIN_RATES:
+            last = state.rates.get(name)
+            if last and abs(table[name] / last - 1) > RATE_JUMP:
+                return f"{name} jumped"
+    elif not DOLLARS[0] < table["USD"] < DOLLARS[1]:
+        return "a dollar is worth less than a shekel"
+    return None
 
 
 def _read_discord(
@@ -2124,6 +2290,7 @@ def main() -> int:
     if found := find_problems(data):
         raise SystemExit("\n".join(found))
     live, state = load(directory)
+    started = datetime.now(UTC)
     settings, files, env = read_settings(), daily.Files.load(directory), dict(os.environ)
     # The stores are the same in every game, so only Naruto's pass checks their websites.
     quick = env.get("QUICK") == "true"
@@ -2156,8 +2323,8 @@ def main() -> int:
             live,
             state,
             Fetcher(client, hosts, etags=state.etags, shared=shared),
-            datetime.now(UTC),
-            _rates_once(client),
+            started,
+            _rates_once(client, state, started),
             shop_pages=SHOP_PAGES,
             patience=(0 if resting else 1) if quick else 1 if resting else SLOW_DOWN_AFTER,
             intervals=settings.intervals,

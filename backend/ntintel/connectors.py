@@ -2,7 +2,7 @@
 
 import json
 import re
-from collections.abc import Iterable, Iterator
+from collections.abc import Collection, Iterable, Iterator
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, time
 from decimal import Decimal, InvalidOperation
@@ -31,6 +31,9 @@ ZERO_DECIMAL = {"JPY", "KRW"}
 PRODUCT_TYPES = {"Product", "ProductGroup"}
 
 
+NOISE = 0.01  # of a price. Less is a shop rounding, or an exchange rate behind its price
+
+
 def is_opening(before: str | None, after: str | None) -> bool:
     """Switching between two orderable states does not open orders again."""
     return after in OPEN and before not in OPEN
@@ -44,6 +47,12 @@ def is_restock(before: str | None, after: str | None) -> bool:
 def is_reopening(before: str | None, after: str | None) -> bool:
     """A pre-order that sold out can be ordered again, which is news even before the release."""
     return before == "sold_out" and after == "preorder"
+
+
+def last_stated(states: Iterable[str | None]) -> str | None:
+    """The newest of the states, newest first, that says anything. A page that leaves its stock out
+    for a while neither closed nor opened, so what comes after is compared with what came before."""
+    return next((s for s in states if s and s != "unknown"), None)
 
 
 class Unreadable(Exception):
@@ -205,7 +214,9 @@ def _minor(price: object, currency: str) -> int | None:
     """Smallest units. Zero and unclear formats are placeholders, not prices."""
     text = str(price).strip()
     if isinstance(price, str) and re.fullmatch(r"\d{1,3}\.\d{3}", text):
-        return None  # 1.234 is a thousand and more in some countries, and little more than one here.
+        return (
+            None  # 1.234 is a thousand and more in some countries, and little more than one here.
+        )
     if re.fullmatch(r"\d{1,3}(,\d{3})+\.\d\d", text):  # 1,437.12
         text = text.replace(",", "")
     try:
@@ -444,6 +455,23 @@ def read_lines(html: str) -> list[str]:
     if not found:
         raise Unreadable("the page has no readable text")
     return found
+
+
+SAME_PAGE = 0.3  # the least that has to be left of what a page said before
+BLOCKED = re.compile(
+    r"captcha|maintenance|just a moment|are (you )?(a )?human|access denied|unusual traffic"
+    r"|メンテナンス|維護",
+    re.IGNORECASE,
+)
+SHORT_PAGE = 12  # lines
+
+
+def is_other_page(lines: Collection[str], before: Collection[str]) -> bool:
+    """Whether a site answered with something else than its page: closed for repair, or a test
+    that the reader is a person. Both come with the status of a good answer."""
+    if before:
+        return len({*lines} & {*before}) < SAME_PAGE * len({*before})
+    return len(lines) < SHORT_PAGE and any(BLOCKED.search(line) for line in lines)
 
 
 PRODUCT_PATH = re.compile(r"/products/[^/]+$|/product/[^/]+/?$|/(?![a-z]{2}/)[^/]+/\d+-[^/]+$")

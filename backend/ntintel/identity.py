@@ -252,9 +252,9 @@ class Sought:
             return 0
         if found != self.unit:
             # "Booster pack" is the product's own name, but a price's own words mean one pack.
-            own = found == self.product.kind and not _pattern(
-                rules["levels"]["single"]
-            ).search(_plain(words))
+            own = found == self.product.kind and not _pattern(rules["levels"]["single"]).search(
+                _plain(words)
+            )
             return 0 if own else OTHER
         return OTHER if words and {w.id for w in doubts} & UNSAFE else 1
 

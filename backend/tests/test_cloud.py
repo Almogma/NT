@@ -123,6 +123,9 @@ def test_a_listing_through_its_changes(site):
 
 
 def test_a_page_that_starts_to_say_it_can_be_ordered_is_news(site):
+    [offer] = [o for o in site.data.offers if o.supplier == "nosolomerch"]
+    never = offer.model_copy(update={"state": "unknown"})
+    site.data.offers[site.data.offers.index(offer)] = never
     assert news(site.check({"shop-nosolomerch": shop_page("140", "")})) == []
     [(kind, title)] = news(site.check({"shop-nosolomerch": shop_page("140", "PreOrder")}))
     assert kind == "preorder_open" and title.endswith("orders are open, EUR 140.00")
@@ -733,6 +736,7 @@ def test_posts_known_before_posts_were_followed_are_no_news(site):
 def test_official_news_says_what_it_is_about(site, line, words, priority):
     site.check({NEWS: "<main><p>Set [NT-01]</p></main>"})
     page = f"<main><p>Set [NT-01]</p><p>{line}</p></main>"
+    assert not [i for i in site.check({NEWS: page}).found if i.source == NEWS]
     [news] = [i for i in site.check({NEWS: page}).found if i.source == NEWS]
     assert (news.title.en.split(": ")[1], news.priority) == (words, priority)
 
@@ -742,6 +746,7 @@ def test_one_announcement_on_two_pages_of_an_edition_is_urgent_once(site):
     pages = (NEWS, "bandai-products")
     site.check({p: f"<main><p>[NT-01]</p>{card}</main>" for p in pages})
     text = f"<main><p>[NT-01]</p><p>Pre-orders of [NT-01] open</p>{card}</main>"
+    site.check(dict.fromkeys(pages, text))
     found = [i for i in site.check(dict.fromkeys(pages, text)).found if i.source in pages]
     assert sorted(i.priority for i in found) == [1, 2]
 
@@ -755,6 +760,7 @@ def test_one_edition_announces_a_code_once_but_the_other_is_news_too(site):
         return site.check({p: f"<main><p>Set [{code}]</p>{card}</main>" for p in pages})
 
     everywhere("NT-01")
+    everywhere("NT-02")
     found = [i for i in everywhere("NT-02").found if i.codes == ["NT-02"]]
     assert sorted((i.kind, i.language, i.priority) for i in found) == [
         ("new_product", "en", 1),
