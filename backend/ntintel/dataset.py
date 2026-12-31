@@ -1271,7 +1271,9 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _listing_problems(data)
     problems += _set_problems(data)
     problems += [
-        f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
+        f"checked in the future: {s.url}"
+        for s in (*data.offers, *_all_sources(data))
+        if s.checked_at > now
     ]
     return problems
 
