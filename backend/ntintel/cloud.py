@@ -2371,10 +2371,18 @@ RATES = "https://api.frankfurter.dev/v2/rates?base=ILS"
 MAIN_RATES = ("USD", "EUR", "GBP", "JPY", "CAD", "HKD")
 RATE_JUMP = 0.1  # more than this from the last table is no market but a mistake
 RATES_KNOWN = timedelta(days=30)  # an older table proves nothing about a new one
+RATES_LATE = timedelta(days=7)  # the service has a new table on every working day
 DOLLARS = (0.1, 1)  # for a shekel, where there is no last table. The other way round is above it
 
 
-def _rates_once(client: httpx.Client, state: State, now: datetime):
+def _currencies(data: Dataset, live: Live | None) -> set[str]:
+    """Those that a price is in now."""
+    prices = [*(o.price for o in data.offers), *(r.price for r in data.msrp)]
+    read = {o.currency for o in live.offers if o.currency} if live else set()
+    return read | {p.currency for p in prices if p}
+
+
+def _rates_once(client: httpx.Client, state: State, now: datetime, used: Iterable[str] = ()):
     """Exchange rates, asked for only when something needs them. A table that cannot be right is
     refused, and then the last one stays, with its own date."""
     asked = False
@@ -2386,10 +2394,12 @@ def _rates_once(client: httpx.Client, state: State, now: datetime):
             try:
                 rows = client.get(RATES).json()
                 table = {row["quote"]: float(row["rate"]) for row in rows}
-                on = max(date.fromisoformat(row["date"]) for row in rows if row.get("date"))
+                # One new row says nothing of the others.
+                days = [row["date"] for row in rows if row["quote"] in MAIN_RATES]
+                on = min(map(date.fromisoformat, days))
             except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError):
                 table, on = {}, None
-            if why := _wrong_rates(table, on, state, now):
+            if why := _wrong_rates(table, on, state, now, used):
                 log.warning("exchange rates refused: %s", why)
             else:
                 state.rates, state.rates_on, state.rates_from = table, on, "frankfurter.dev"
@@ -2399,16 +2409,25 @@ def _rates_once(client: httpx.Client, state: State, now: datetime):
 
 
 def _wrong_rates(
-    table: dict[str, float], on: date | None, state: State, now: datetime
+    table: dict[str, float],
+    on: date | None,
+    state: State,
+    now: datetime,
+    used: Iterable[str] = (),
 ) -> str | None:
-    if not all(0 < table.get(c, 0) < float("inf") for c in MAIN_RATES):
-        return "a main currency is missing"
+    # Of another currency only what the service had before can go missing.
+    needed = sorted({*MAIN_RATES, *(c for c in used if c in table or c in state.rates)})
+    for name in needed:
+        if not 0 < table.get(name, 0) < float("inf"):
+            return f"{name} is missing"
     if on is None or on > now.date() + timedelta(days=1):
         return "no date"
     if state.rates_on and on < state.rates_on:
         return "older than the last ones"
+    if now.date() - on > RATES_LATE:
+        return "too old"
     if state.rates and (not state.rates_on or on - state.rates_on < RATES_KNOWN):
-        for name in MAIN_RATES:
+        for name in needed:
             last = state.rates.get(name)
             if last and abs(table[name] / last - 1) > RATE_JUMP:
                 return f"{name} jumped"
@@ -2516,7 +2535,7 @@ def main() -> int:
             state,
             Fetcher(client, hosts, etags=state.etags, shared=shared),
             started,
-            _rates_once(client, state, started),
+            _rates_once(client, state, started, _currencies(data, live)),
             shop_pages=SHOP_PAGES if checks_stores or not mine else TURN_PAGES,
             patience=patience,
             of_a_shop=None if checks_stores or not mine else QUICK_OF_A_SHOP,

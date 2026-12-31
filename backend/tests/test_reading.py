@@ -373,10 +373,11 @@ def test_new_words_on_an_official_page_have_to_stay(site):
 # ---------- Exchange rates ----------
 
 
-def rates(state: State, table: dict, on="2026-12-24", now=START):
-    rows = [{"date": on, "base": "ILS", "quote": q, "rate": r} for q, r in table.items()]
+def rates(state: State, table: dict, on="2026-12-24", now=START, used=(), days=None):
+    of = (days or {}).get
+    rows = [{"date": of(q, on), "base": "ILS", "quote": q, "rate": r} for q, r in table.items()]
     client = httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(200, json=rows)))
-    return cloud._rates_once(client, state, now)()
+    return cloud._rates_once(client, state, now, used)()
 
 
 def test_rates_carry_their_day_and_their_source():
@@ -403,6 +404,27 @@ def test_a_table_that_cannot_be_right_changes_nothing(table, on):
     # Without a table to compare with, one that is upside down is still seen.
     if table and len(table) > 1 and table["USD"] > 1:
         assert rates(State(), table, "2026-12-24") == {}
+
+
+@pytest.mark.parametrize("won", [None, 0, 400 * 10])
+def test_the_rate_of_every_currency_in_use_is_checked(won):
+    table = {**MAIN, "KRW": 400.0}
+    state = State(rates=table, rates_on=date(2026, 12, 24))
+    new = {**MAIN, "USD": 0.271} | ({} if won is None else {"KRW": won})
+    assert rates(state, new, "2026-12-25", used={"KRW"}) == table
+    assert rates(state, new, "2026-12-25") == new
+
+
+def test_a_currency_that_the_service_never_had_refuses_nothing():
+    assert rates(State(), MAIN, used={"CLP"}) == MAIN
+
+
+def test_an_old_first_table_is_refused_and_one_new_row_does_not_hide_it():
+    state = State()
+    assert rates(state, MAIN, "2025-01-02") == {}
+    late = {name: "2026-12-10" for name in MAIN if name != "HKD"}
+    assert rates(state, MAIN, "2026-12-24", days=late) == {}
+    assert state.rates_on is None
 
 
 def test_old_rates_are_told_and_published_with_their_day(days):
