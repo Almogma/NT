@@ -473,7 +473,9 @@ def report_text(report: Report) -> Text:
 
 def current_offers(offers) -> dict[tuple[str, str, str], Current]:
     return {
-        (o.supplier, o.product, o.unit): Current(o.state, o.price_minor, o.currency, o.checked_at)
+        (o.supplier, o.product, o.unit): Current(
+            o.state, o.price_minor, o.currency, o.checked_at, o.lately, o.gone_at
+        )
         for o in offers
     }
 
