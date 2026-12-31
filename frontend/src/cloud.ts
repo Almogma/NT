@@ -42,7 +42,10 @@ export interface CloudSource {
   name: string;
   kind: "official_site" | "retailer" | "news_site";
   url: string;
+  /** How often it should be read. */
   every_minutes: number;
+  /** How often it really was read of late. Missing when that was not measured. */
+  measured_minutes?: number;
   health: "ok" | "failing" | "waiting";
   last_checked_at: string | null;
   last_error: string | null;
@@ -166,11 +169,12 @@ export const WORKFLOW_URL = `https://github.com/${REPOSITORY}/actions/workflows/
 /** The latest published pass, or null when there is none yet. Throws when it cannot be read. */
 export async function fetchLive(url = LIVE_URL): Promise<Live | null> {
   if (url === null) return null;
-  const response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(10_000) });
+  const response = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(30_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Live data answered ${response.status}`);
   const live = JSON.parse(inOwnersWords(await response.text())) as Live;
   if (live.version !== 1) throw new Error("Live data has a newer format than this page");
+  if (![live.sources, live.offers, live.history, live.feed, live.channels, live.problems].every(Array.isArray)) throw new Error("Live data is damaged");
   live.msrp ??= []; // Absent from files published before official prices were followed.
   live.shipping ??= []; // And from those before shipping was read every day.
   return live;

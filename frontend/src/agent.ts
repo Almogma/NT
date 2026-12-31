@@ -236,6 +236,8 @@ export interface Opportunity {
   /** Where two sources disagree. Neither is chosen. */
   conflicts: { field: "price" | "deposit" | "deadline"; values: { value: string; url: string }[] }[];
   score: number;
+  /** Its place in the one order that the site and the messages share. 1 is the first. Missing in an older file. */
+  rank?: number;
   /** How much of the weight is known, 0 to 100. */
   coverage: number;
   tier: Tier;
@@ -587,13 +589,19 @@ export const AGENT_DATA_URL = game.live === null ? null : LIVE_DATA + game.live;
 export const STORES_DATA_URL = LIVE_DATA;
 
 /** The latest published file, or null when there is none yet. Throws when it cannot be read. */
+/** The lists that the pages walk through. A file without one of them was damaged on the way, and counts as unread. */
+const LISTS: Record<string, string[]> = {
+  "opportunities.json": ["items"], "runs.json": ["agents", "runs"], "changes.json": ["items"], "reports/index.json": ["reports", "weekly"], "freshness.json": ["records", "days"],
+  "intel.json": ["events", "reviews", "allocations", "deadlines"], "market.json": ["groups", "moves", "openings", "deals", "series"],
+};
 export async function fetchFile<T extends { version: 1 }>(name: string, base: string | null): Promise<T | null> {
   if (base === null) return null;
-  const response = await fetch(base + name, { cache: "no-cache", signal: AbortSignal.timeout(10_000) });
+  const response = await fetch(base + name, { cache: "no-cache", signal: AbortSignal.timeout(30_000) });
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`${name} answered ${response.status}`);
   const file = JSON.parse(inOwnersWords(await response.text())) as T;
   if (file.version !== 1) throw new Error(`${name} has a newer format than this page`);
+  if (LISTS[name]?.some((key) => !Array.isArray((file as Record<string, unknown>)[key]))) throw new Error(`${name} is damaged`);
   return file;
 }
 const NO_PRICES: Prices = {
@@ -644,6 +652,13 @@ export function agentHealth(
   if (turns > stopped) return "stopped";
   if (turns > late) return "late";
   return mine[0]!.status === "failed" ? "failing" : "running";
+}
+
+/** How the runs ended, and how much of what they set out to read was read. A run that missed one page is not a broken one. */
+export function runTally(runs: AgentRun[]): { all: number; whole: number; partial: number; failed: number; read: number | null } {
+  const of = (status: AgentRun["status"]) => runs.filter((r) => r.status === status).length;
+  const [tried, missed] = [runs.reduce((n, r) => n + r.sources_checked, 0), runs.reduce((n, r) => n + r.sources_failed, 0)];
+  return { all: runs.length, whole: of("ok"), partial: of("partial"), failed: of("failed"), read: tried ? Math.round((100 * Math.max(0, tried - missed)) / tried) : null };
 }
 
 // ---------- Scoring ----------
