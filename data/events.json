@@ -27,8 +27,8 @@
     "status": "unverified",
     "note": "Trade customers on Bandai TCG+ only. The date is read from \"1/5/2027\".",
     "source": {
-      "url": "https://www.gametrade.it/Category/Naruto",
-      "checked_at": "2026-12-28T06:36:00Z",
+      "url": "https://www.gametrade.it/Product/149355/Box_Naruto_Card_Game_ENTERNaruto_Uzumaki_NT-01_ENG_(TCG_Only)",
+      "checked_at": "2026-12-31T04:28:27Z",
       "kind": "supplier_document"
     }
   },
@@ -124,7 +124,7 @@
     "note": null,
     "source": {
       "url": "https://www.naruto-cardgame.com/jp/products/",
-      "checked_at": "2026-12-27T21:09:00Z",
+      "checked_at": "2026-12-31T01:39:00Z",
       "kind": "official_statement"
     }
   },
