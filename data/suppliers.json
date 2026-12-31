@@ -257,7 +257,11 @@
         "kind": "supplier_document",
         "text": "USD 400 for games.",
         "text_he": "400 דולר למשחקים.",
-        "quote": null
+        "quote": null,
+        "amount": {
+          "amount": 400,
+          "currency": "USD"
+        }
       },
       "restrictions": null,
       "insurance": null,
@@ -1144,7 +1148,11 @@
         "kind": "supplier_document",
         "text": "Orders below €100 are not shipped.",
         "text_he": "הזמנות מתחת ל-100 אירו לא נשלחות.",
-        "quote": null
+        "quote": null,
+        "amount": {
+          "amount": 100,
+          "currency": "EUR"
+        }
       },
       "restrictions": null,
       "insurance": null,
@@ -1595,7 +1603,11 @@
         "kind": "supplier_document",
         "text": "$550 in products, before shipping.",
         "text_he": "550 דולר במוצרים, לפני משלוח.",
-        "quote": null
+        "quote": null,
+        "amount": {
+          "amount": 550,
+          "currency": "USD"
+        }
       },
       "restrictions": {
         "url": "https://www.coquihobby.com/faqs/",
@@ -6569,7 +6581,11 @@
         "kind": "retailer_page",
         "text": "Minimum order $250. Sells One Piece, Digimon and Gundam. Makes no claim to be an authorised Bandai distributor.",
         "text_he": "הזמנה מינימלית 250 דולר. מוכרים One Piece, Digimon ו-Gundam. לא טוענים שהם מפיץ מורשה של Bandai.",
-        "quote": null
+        "quote": null,
+        "amount": {
+          "amount": 250,
+          "currency": "USD"
+        }
       },
       "restrictions": null,
       "insurance": null,
@@ -27421,7 +27437,8 @@
         "kind": "retailer_page",
         "text": "5 boxes.",
         "text_he": "5 בוקסים.",
-        "quote": null
+        "quote": null,
+        "boxes": 5
       },
       "restrictions": null,
       "insurance": null,

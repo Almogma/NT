@@ -247,9 +247,14 @@ def _door(supplier: Supplier | None) -> Card:
         rate.model_dump(mode="json", by_alias=True, exclude=skip, exclude_none=True)
         for rate in supplier.shipping.rates
     ]
+    minimum = supplier.shipping.minimum_order
+    least = minimum and minimum.model_dump(
+        mode="json", include={"amount", "boxes"}, exclude_none=True
+    )
     return {
         **({} if netherlands is None else {"netherlands": netherlands}),
         **({"rates": rates} if rates else {}),
+        **({"minimum": least} if least else {}),
     }
 
 
