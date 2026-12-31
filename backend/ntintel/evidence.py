@@ -9,6 +9,7 @@ orders, quotes and accounts never reach this module. No network and no database 
 """
 
 import hashlib
+import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -16,9 +17,10 @@ from pathlib import Path
 from typing import Literal, get_args
 from urllib.parse import urlsplit
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from ntintel import history, runs
+from ntintel.connectors import AVAILABILITY, ZERO_DECIMAL
 from ntintel.dataset import (
     Checkout,
     CheckoutMethod,
@@ -30,11 +32,22 @@ from ntintel.dataset import (
     Supplier,
 )
 from ntintel.items import UNITS, Text, money
-from ntintel.opportunities import Opportunities, Opportunity
+from ntintel.opportunities import Opportunities, Opportunity, reader
 
 FOLDER = "evidence"
+# The marks that connectors.py reads, as they stand in a page.
+PRICED = re.compile(
+    r"""price(?:_amount|:amount)?(?:"|'|&quot;)?\s*(?::|content=)\s*(?:"|'|&quot;)?(\d[\d.,]{0,14})""",
+    re.IGNORECASE,
+)
+STOCKED = re.compile(
+    r"""(?:schema\.org\\?/|availability["']?\s*(?::|content=)\s*["'])([A-Za-z ]{5,24})"""
+)
 KEEP_READINGS = 40  # of one fact
 EXCERPT = 200  # characters
+RAW = 160  # characters
+# Raise it whenever the program reads a price or a state in another way than before.
+READER = 2
 # Their terms do not let anyone show their wording, so only the fact and the link are kept.
 NO_EXCERPT = ("naruto-cardgame.com", "bandai.com", "bandai.co.jp", "bandai-tcg-plus.com")
 
@@ -73,6 +86,9 @@ class Reading(Model):
     method: Method
     seen_in: Place | None = None  # for what was learned on the way to paying
     connector: str | None = None  # the part of the monitoring that reads such pages
+    # That part with its version, and the page's own price and stock marks that it read.
+    reader: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    raw: str | None = Field(default=None, exclude_if=lambda value: value is None)
     run: str | None = None  # the run that found it, in runs.json. None: before runs were kept
     last_run: str | None = None
     confidence: Confidence
@@ -121,6 +137,7 @@ class Seen:
     amount: Amount | None = None
     connector: str | None = None  # set when a program read it
     seen_in: Place | None = None
+    raw: str | None = None
 
 
 @dataclass
@@ -319,33 +336,40 @@ class Gather:
             unit=item.unit,
         )
         key = (item.supplier or "", item.product, item.unit or "")
-        connector = self.connectors.get(key) if item.monitored else None
+        # The reading outlives its watch, which may be gone.
+        read_well = reader(item) == "monitoring"
+        connector = self.connectors.get(key, "product_page") if read_well else None
+        points = [*self.points.get(key, [])]
         sure = CONFIDENCE[item.status]
 
         def seen(value: object, amount: Amount | None = None, at=item.verified_at) -> Seen:
             text = None if value is None else str(value)
             return Seen(text, item.url, at, sure, amount=amount)
 
-        def read(state: str, minor: int | None, currency: str | None, at, by=connector) -> None:
+        def read(
+            state: str, minor: int | None, currency: str | None, at, by=connector, raw=None
+        ) -> None:
             for name, found in (
                 ("state", seen(state, at=at)),
                 ("price", seen(money(minor, currency), _money(minor, currency), at)),
             ):
-                found.connector = by
+                found.connector, found.raw = by, raw
                 if by and sure == "low":  # The shop's own listing, but only the shop says so.
                     found.confidence = "medium"
                 about.add(name, found)
 
         # The monitoring reads the state and the price. The rest is still the research's word.
-        offer = self.offers[key] if item.monitored else None
+        offer = self.offers[key] if read_well else None
         if offer and offer.checked_at < item.verified_at:
             cost = offer.price
             first = (cost.minor, cost.currency) if cost else (None, None)
             read(offer.state, *first, offer.checked_at, None)
-        for point in self.points.get(key, []) if item.monitored else []:
+        for point in points:
             if point.at < item.verified_at:
-                read(point.state, point.price_minor, point.currency, point.at)
-        read(item.state, item.price_minor, item.currency, item.verified_at)
+                by = connector or "product_page"
+                read(point.state, point.price_minor, point.currency, point.at, by)
+        raw = points[-1].raw if read_well and points else None
+        read(item.state, item.price_minor, item.currency, item.verified_at, raw=raw)
         if offer:
             about.add("quantity", seen(offer.quantity, at=offer.checked_at))
             about.add("max_per_customer", seen(offer.max_per_customer, at=offer.checked_at))
@@ -574,22 +598,35 @@ def _observe(readings: list[Reading], seen: Seen, run: str | None, quote: bool) 
         fingerprint(seen.value, seen.quote),
         "monitoring" if seen.connector else "research",
     )
+    read_by = f"{seen.connector}/{READER}" if seen.connector else None
     last = readings[0] if readings else None
     if last is None and seen.value is None:
         return False  # Never known, which is a gap and not a reading.
     url = str(seen.url) if seen.url else None
-    if last and (last.fingerprint, last.url, last.method) == (mark, url, method):
+    again = _found_again(readings, seen, (mark, url, method))
+    if again is not None:
+        last = readings[again]
         found = {"he": seen.he, "confidence": seen.confidence, "excerpt": excerpt}
+        if read_by and (last.reader != read_by or (seen.raw and not last.raw)):
+            found |= {"reader": read_by, "raw": seen.raw or last.raw}
         better = any(getattr(last, name) != value for name, value in found.items())
         if seen.at > last.last_at:
             found |= {"last_at": seen.at, "times": last.times + 1, "last_run": run}
             better = True
-        readings[0] = last.model_copy(update=found)
+        readings[again] = last.model_copy(update=found)
         return better
-    if last and seen.at < last.last_at and seen.value == last.value:
-        return False  # An older page that agrees with a newer reading.
+    place = 0
+    if last and seen.at < last.last_at:
+        if seen.value == last.value:
+            return False  # An older page that agrees with a newer reading.
+        # An older page that says otherwise is history. What is known now stays first.
+        place = next((n for n, r in enumerate(readings) if r.first_at <= seen.at), len(readings))
+        beside = readings[max(place - 1, 0) : place + 1]
+        if any((r.fingerprint, r.url, r.method) == (mark, url, method) for r in beside):
+            return False
+        place = max(place, 1)
     readings.insert(
-        0,
+        place,
         Reading(
             value=seen.value,
             he=seen.he,
@@ -601,6 +638,8 @@ def _observe(readings: list[Reading], seen: Seen, run: str | None, quote: bool) 
             method=method,  # type: ignore[arg-type]
             seen_in=seen.seen_in,
             connector=seen.connector,
+            reader=read_by,
+            raw=seen.raw,
             run=run,
             last_run=run,
             confidence=seen.confidence,
@@ -608,6 +647,40 @@ def _observe(readings: list[Reading], seen: Seen, run: str | None, quote: bool) 
         ),
     )
     return True
+
+
+def _found_again(readings: list[Reading], seen: Seen, same: tuple) -> int | None:
+    """Which reading says exactly this. Usually the newest. A shop that shows one visitor dollars
+    and the next one euros did not change its price, so the last one in each currency counts too."""
+    for place, reading in enumerate(readings):
+        if (reading.fingerprint, reading.url, reading.method) == same:
+            return place
+        if not seen.amount or not reading.amount:
+            return None
+        if reading.amount.currency == seen.amount.currency:
+            return None
+    return None
+
+
+def matched(
+    page: str, state: str, minor: int | None, currency: str | None, words: Iterable[str] = ()
+) -> str | None:
+    """The page's own words behind a reading: its price and its mark for the stock."""
+    scale = 1 if currency in ZERO_DECIMAL else 100
+    found = []
+    for text in PRICED.findall(page) if minor else []:
+        plain = text.rstrip(".,").replace(",", "")
+        if plain.count(".") < 2 and round(float(plain) * scale) == minor:
+            found.append(f"price {text.rstrip('.,')}")
+            break
+    alike = {state, "in_stock"} if state == "preorder" else {state}  # see connectors.read_listing
+    for word in STOCKED.findall(page):
+        if AVAILABILITY.get(word.lower().replace(" ", "")) in alike:
+            found.append(f"availability {word}")
+            break
+    else:
+        found += [f"words {word}" for word in words if word.lower() in page.lower()][:1]
+    return ", ".join(found)[:RAW] or None
 
 
 def barred_hosts(data: Dataset) -> list[str]:

@@ -10,12 +10,12 @@ from collections.abc import Iterable, Mapping
 from datetime import datetime
 from typing import Literal, get_args
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from ntintel.connectors import OPEN
 from ntintel.dataset import Claim, Dataset, MsrpRecord, Shipping, Supplier, Term
 from ntintel.items import UNITS, Text, money
-from ntintel.opportunities import HOT, RENAMED, Opportunities, Opportunity, Rating
+from ntintel.opportunities import HOT, RENAMED, Opportunities, Opportunity, Rating, reader
 
 KEEP_CHANGES = 5000
 BIG_DROP, SMALL_MOVE = -10, 3  # percent
@@ -53,7 +53,7 @@ class Fact(Model):
     he: str | None = None
     url: str | None = None
     evidence: Evidence | None = None
-    program: bool = False  # read by the monitoring, on a record that research keeps
+    program: bool = False  # this value was read by the monitoring, not by the research
 
 
 class Entity(Model):
@@ -61,7 +61,7 @@ class Entity(Model):
     url: str
     supplier: str | None = None
     product: str | None = None
-    monitored: bool = False
+    monitored: bool = False  # always read by the monitoring, whatever the fact
     facts: dict[str, Fact]
 
 
@@ -105,6 +105,8 @@ class Change(Model):
 class Changes(Model):
     version: Literal[1] = 1
     items: list[Change] = []  # newest first
+    # The months whose older rows are in archive/changes-<month>.json. See daily.py.
+    archived: list[str] = Field(default=[], exclude_if=lambda months: not months)
 
 
 # ---------- What is known now ----------
@@ -217,15 +219,17 @@ def _opportunity(item: Opportunity, data: Dataset) -> Entity:
     def fact(value: object) -> Fact:
         return _fact(value, item.url, item.status)
 
+    def read(value: object) -> Fact:
+        return fact(value).model_copy(update={"program": reader(item) == "monitoring"})
+
     return Entity(
         title=label(item, data),
         url=item.url,
         supplier=item.supplier,
         product=item.product,
-        monitored=item.monitored,
         facts={
-            "state": fact(item.state),
-            "price": fact(money(item.price_minor, item.currency)),
+            "state": read(item.state),
+            "price": read(money(item.price_minor, item.currency)),
             "quantity": fact(item.quantity),
             "max_per_customer": fact(item.max_per_customer),
             "deposit": fact(money(item.deposit_minor, item.deposit_currency)),
@@ -353,7 +357,7 @@ def compare(
         )
         was, item = earlier.get(ref), current.get(ref)
         # A shop may show a person and the program two prices, by the visitor's country.
-        alike = not was or not item or was.monitored == item.monitored
+        alike = not was or not item or reader(was) == reader(item)
         if kind == "opportunity" and name == "price" and alike:
             change.price = _price_change(was, item)
         moved = current[ref].tier_changed if name == "tier" and ref in current else None
@@ -379,12 +383,21 @@ def compare(
                 # Stage says the same as state and deadline; it is only worth a line at the end.
                 if name == "stage" and new.value != "archived":
                     continue
+                # The monitoring reads no quantity. So it is hidden, and did not change, while the
+                # monitoring's reading is the newest, and the last one known is remembered.
+                if name == "quantity" and new.value is None and old and _hides(current.get(ref)):
+                    entity.facts[name] = old
+                    continue
                 if old is not None and old.value != new.value:
                     add(kind, ref, entity, name, old, new)
         for ref in sorted(had.keys() - entities.keys()):  # Records are meant to stay.
             if kind != "source":
                 add(kind, ref, had[ref], "removed", Fact(value=None), Fact(value=None))
     return found
+
+
+def _hides(item: Opportunity | None) -> bool:
+    return item is not None and reader(item) == "monitoring"
 
 
 def _price_change(before: Opportunity | None, now: Opportunity | None) -> PriceChange | None:
