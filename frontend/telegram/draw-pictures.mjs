@@ -1,4 +1,4 @@
-/** Draws the pictures of the bot's messages from the site's own art, over the official picture of a set where the owner chose one: `node telegram/draw-pictures.mjs`, and then the same with VITE_GAME=one-piece, which adds its blisters and premium sets. Run both after a change of a product or of src/art.ts. */
+/** Draws the pictures of the bot's messages from the site's own art, over the official picture of a set where the owner chose one: `node telegram/draw-pictures.mjs`, and then the same with VITE_GAME=one-piece, which adds its blisters, premium sets, boxes and cases. Run both after a change of a product or of src/art.ts. */
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
@@ -29,8 +29,8 @@ if (!OTHER) rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const jobs = await page.evaluate(async ([packages, only]) => {
   const { products } = await import("/src/data.ts");
-  return products.filter((p) => !only || only.includes(p.kind)).flatMap((p) => [[p.id, p.id, p.kind], ...(packages[p.kind] ?? []).map((unit) => [`${p.id}-${unit}`, p.id, unit])]);
-}, [PACKAGES, OTHER ? ["blister", "premium"] : null]);
+  return products.filter((p) => !only || only.includes(p.kind)).flatMap((p) => [...(only && p.kind === "booster_pack" ? [] : [[p.id, p.id, p.kind]]), ...(packages[p.kind] ?? []).map((unit) => [`${p.id}-${unit}`, p.id, unit])]);
+}, [OTHER ? { ...PACKAGES, booster_pack: ["booster_box", "booster_case"] } : PACKAGES, OTHER ? ["blister", "premium", "booster_pack"] : null]);
 for (const [name, id, unit] of jobs) {
   // First the drawing alone, to see how much of its frame it fills.
   await page.evaluate(async ([id, unit]) => {
