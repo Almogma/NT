@@ -121,8 +121,19 @@ def test_a_page_that_is_gone_sells_nothing_after_two_such_answers():
         ]
         return found.state
 
-    assert state() == "preorder"
-    assert state() == "unknown"
+    def points() -> int:
+        return sum(len(h.points) for h in site.live.history if h.supplier == "nosolomerch")
+
+    source = site.state.sources["shop-nosolomerch"]
+    assert state() == "preorder" and source.gone_at is None
+    before, first = points(), site.now
+    assert state() == "unknown" and points() == before + 1
+    source = site.state.sources["shop-nosolomerch"]
+    [shown] = [o for o in site.live.offers if o.gone_at]
+    assert source.gone_at == shown.gone_at == first
+    # Each later answer says the same again, and is no new reading.
+    assert state() == "unknown" and points() == before + 1
+    assert site.state.sources["shop-nosolomerch"].gone_at == first
 
 
 def test_the_real_pace_stands_beside_the_target():
