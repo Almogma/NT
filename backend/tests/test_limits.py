@@ -44,7 +44,7 @@ def test_what_is_not_the_same_product_or_is_old_makes_no_market(data):  # noqa: 
 
 def test_a_deposit_for_a_case_is_not_the_price_of_its_boxes(data):  # noqa: F811
     full = without_reference(data, 100, 110, 120)
-    box = next(o for o in full.offers if o.supplier == OTHERS[0])
+    box = next(o for o in full.offers if (o.supplier, o.product) == (OTHERS[0], "nt-01-en"))
     case = {"unit": "booster_case", "price_kind": "deposit"}
     case = box.model_copy(update=case | {"price": Money(amount=120, currency="EUR")})
     item, _ = rank(full.model_copy(update={"offers": [*full.offers, case]}), ratings=KNOWN)
