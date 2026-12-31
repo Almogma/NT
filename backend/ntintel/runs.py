@@ -4,8 +4,10 @@
 a failed pass.
 """
 
+import json
 import logging
 import os
+import shutil
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -162,12 +164,74 @@ def store(directory: Path, runs: Runs) -> None:
     write(directory / "runs.json", runs)
 
 
-def write(path: Path, record: BaseModel, indent: int | None = 1) -> None:
-    """Whole or not at all: a run that is stopped must not leave half a file."""
+class Together:
+    """Files that say the same moment, saved all or none. What is written inside the `with` waits in
+    a folder of its own, and moves into place when all of it is there. A run that was stopped while
+    they move is finished by `settle`, which whoever opens or publishes the folder calls first."""
+
+    PLACE = ".next"  # live-data.sh publishes no folder with such a name
+    active: "Together | None" = None
+
+    def __init__(self, root: Path) -> None:
+        self.root, self.place = root, root / self.PLACE
+        self.files: list[str] = []
+        self.gone: list[str] = []
+
+    def __enter__(self) -> "Together":
+        settle(self.root)
+        Together.active = self
+        return self
+
+    def __exit__(self, kind, *_) -> None:
+        Together.active = None
+        if kind is None and self.files:
+            plan = json.dumps({"files": [*dict.fromkeys(self.files)], "gone": self.gone})
+            _replace(self.place / "plan.json", plan)
+        settle(self.root)
+
+    def waiting(self, path: Path) -> Path:
+        name = path.relative_to(self.root).as_posix()
+        self.files.append(name)
+        return self.place / "files" / name
+
+
+def settle(root: Path) -> None:
+    """Finish a save that had everything written, and forget one that had not."""
+    place = root / Together.PLACE
+    if (place / "plan.json").exists():
+        plan = json.loads((place / "plan.json").read_text("utf-8"))
+        for name in plan["files"]:
+            waiting, path = place / "files" / name, root / name
+            if waiting.exists():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                waiting.replace(path)
+        for name in plan["gone"]:
+            (root / name).unlink(missing_ok=True)
+    if place.exists():
+        shutil.rmtree(place)
+
+
+def _replace(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(f"{path.name}.new")
-    temporary.write_text(record.model_dump_json(indent=indent) + "\n", encoding="utf-8")
+    temporary.write_text(text, encoding="utf-8")
     temporary.replace(path)
+
+
+def write_text(path: Path, text: str) -> None:
+    """Whole or not at all: a run that is stopped must not leave half a file."""
+    _replace(Together.active.waiting(path) if Together.active else path, text)
+
+
+def write(path: Path, record: BaseModel, indent: int | None = 1) -> None:
+    write_text(path, record.model_dump_json(indent=indent) + "\n")
+
+
+def remove(path: Path) -> None:
+    if Together.active:
+        Together.active.gone.append(path.relative_to(Together.active.root).as_posix())
+    else:
+        path.unlink()
 
 
 def identity(env: dict[str, str]) -> dict:

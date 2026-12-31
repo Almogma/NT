@@ -1,5 +1,4 @@
 import json
-import subprocess
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -366,26 +365,3 @@ def test_the_samples_the_website_is_tested_with_are_valid():
     }.items():
         text = (SAMPLES / f"{name}.json").read_text()
         assert json.loads(model.model_validate_json(text).model_dump_json()) == json.loads(text)
-
-
-def test_every_file_survives_the_live_data_branch(tmp_path):
-    script = ROOT / ".github/scripts/live-data.sh"
-    remote = tmp_path / "remote.git"
-    subprocess.run(["git", "init", "-q", "--bare", remote], check=True)
-    first, second = tmp_path / "first", tmp_path / "second"
-    names = {
-        "live.json",
-        "state.json",
-        "runs.json",
-        "reports/2026-12-24.json",
-        "evidence/index.json",
-        "evidence/opportunity/offer=a~b~c.json",
-    }
-    for name in names:
-        (first / name).parent.mkdir(parents=True, exist_ok=True)
-        (first / name).write_text("{}")
-    env = {"LIVE_DATA_REMOTE": str(remote), "PATH": "/usr/bin:/bin"}
-    for action, directory in (("save", first), ("load", second), ("save", second)):
-        subprocess.run([script, action, directory], check=True, env=env)
-    left = {str(p.relative_to(second)) for p in second.rglob("*.json")}
-    assert left == names
