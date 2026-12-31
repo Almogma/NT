@@ -4,6 +4,7 @@
   "own_code": "OP",
   "game_name": "st-31",
   "other_games": "carddass(?! ?one)|panini|kayou|卡游|unofficial|doujin|jumbo card|miracle battle",
+  "other_brands": "naruto|ナルト|pok[eé]mon|ポケモン|yu-?gi-?oh|magic:? the gathering|(?<![a-z])mtg(?![a-z])|lorcana|digimon|dragon ?ball|gundam|union arena|weiss schwarz|flesh and blood|star wars|riftbound|sorcery|grand archive|hololive|battle spirits|cardfight|vanguard",
   "codes": "(?<![a-z0-9])(?<!op1[45]-)(?<!op-1[45]-)(?<!op1[45] )(?<!op-1[45] )(op|st|sd|dp|eb|peb|prb)[\\s_-]?(\\d{2})(?!\\d)",
   "code_kinds": {
     "OP": "booster_pack",
@@ -25,7 +26,7 @@
     ],
     [
       "accessory",
-      "play ?mats?|プレイマット|(card )?(?<!paper )sleeves?(?![a-z])|スリーブ|משטח משחק"
+      "play ?mats?|プレイマット|protectors?(?![a-z])|acrylic|storage (box|case)|(card )?(?<!paper )sleeves?(?![a-z])|スリーブ|משטח משחק"
     ],
     [
       "double_pack",
@@ -104,6 +105,10 @@
     [
       "op-11",
       "fist of divine speed|神速の拳"
+    ],
+    [
+      "eb-03",
+      "heroines(?! edition,? vol)"
     ],
     [
       "eb-02",
@@ -205,7 +210,7 @@
   "other_editions": "simplified chinese|chinese (exclusive )?4th|zodiac|chinese (version|edition)|简体|簡體|korean (version|edition)|한글판",
   "kana": "[\\u3041-\\u309f\\u30a1-\\u30fa]",
   "levels": {
-    "case": "(?<![a-z])case(?=box|blister)|(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<![a-z])cases?(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון|קייס",
+    "case": "(?<![a-z])case(?=box|blister)|(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<!of a )(?<!from a )(?<!1/12 )(?<!1/6 )(?<![a-z])cases?(?! ?-?fresh)(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון|קייס",
     "box": "(?<![a-z])box(es)?(?![a-z])|displays?(?![a-z])|bo[iî]tes?(?![a-z])|(?<![a-z])cajas?(?![a-z])|ボックス|原盒|一盒|擴充盒|קופס|בוקס|מארז",
     "single": "(?<!double )(?<![a-z])packs?(?![a-z])|(?<![a-z])sobres?(?![a-z])|bust(a|e|ina|ine)(?![a-z])|パック|補充包|一包|חבילת|(?<![a-z])decks?(?![a-z])|(?<![a-z])mazos?(?![a-z])|デッキ|卡組|牌組|חפיסת"
   },
@@ -217,9 +222,10 @@
     "in_display": "display (?:of )?\\(?([1-9]\\d?)\\)?(?![\\d-])|([1-9]\\d?)[x×] one piece|\\(([1-9]\\d?) ?(?:ct)?\\)$"
   },
   "price_kinds": {
-    "deposit": "(?<!no )(?<!without )(?<![a-z])deposit(?! refund)|anzahlung|acompte|acconto|dep[oó]sito|訂金|定金|按金|内金|內金|מקדמה|פיקדון",
+    "deposit": "(?<!no )(?<!without )(down ?payment|part(ial)? payment|pre-?order fee|reservation fee|booking fee)|(?<![a-z])se[ñn]al(?![a-z])|(?<![a-z])reserva (de )?\\d+ ?(€|eur)|zaliczk|zadatek|z[aá]loha|aanbetaling|handpenning|(?<!no )(?<!without )(?<![a-z])deposit(?! refund)|anzahlung|acompte|acconto|dep[oó]sito|訂金|定金|按金|内金|內金|מקדמה|פיקדון",
     "interest": "wait(ing)? ?list|interest (list|check)|(register|registration|expression) (of |your )?interest|notify me|invitation (request|only)|lista de espera|lista d.attesa|warteliste|liste d.attente|登記|רשימת המתנה|הרשמה להתעניינות"
   },
+  "whole_price": "full (price|payment)|全款|全數|總價",
   "suspicious": [
     [
       "not_genuine",

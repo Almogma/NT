@@ -515,6 +515,7 @@ class Offer(Model):
     title: str | None = Field(None, min_length=3, max_length=200)  # as the shop prints it
     price_kind: Literal["full", "deposit"] = "full"  # what `price` buys
     language_stated: bool = True  # false when the shop's page does not say which language it sells
+    unit_stated: bool = True  # false when it does not say what the price buys, one or a display
 
 
 class Event(Model):
@@ -1264,6 +1265,7 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _account_problems(data)
     problems += _checkout_problems(data)
     problems += _listing_problems(data)
+    problems += _unstated_problems(data)
     problems += _set_problems(data)
     problems += [
         f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
@@ -1502,6 +1504,25 @@ def _checkout_problems(data: Dataset) -> list[str]:
             if fact.fact in ("ships_to_israel", "total") and fact.answer:
                 if not _names_israel(fact.source):
                     problems.append(f"{label}: {fact.fact} never mentions Israel")
+    return problems
+
+
+NO_LANGUAGE = re.compile(
+    r"names? no (language|edition)|(does|do) not (state|name|say which)( the)? (language|edition)",
+    re.IGNORECASE,
+)
+NO_UNIT = re.compile(r"does not say whether that is a single item", re.IGNORECASE)
+
+
+def _unstated_problems(data: Dataset) -> list[str]:
+    """A note that the page leaves something open is for people. The flag is for the program."""
+    problems = []
+    for offer in data.offers:
+        name = f"offer {offer.supplier}/{offer.product}/{offer.unit}"
+        if offer.language_stated and NO_LANGUAGE.search(offer.note or ""):
+            problems.append(f"{name}: its note says that no language is stated: language_stated")
+        if offer.unit_stated and NO_UNIT.search(offer.note or ""):
+            problems.append(f"{name}: its note says that the unit is unknown: unit_stated")
     return problems
 
 

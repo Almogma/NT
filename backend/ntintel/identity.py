@@ -17,6 +17,7 @@ from functools import cache
 from typing import Literal
 from urllib.parse import unquote, urlsplit
 
+from ntintel.connectors import OTHER
 from ntintel.dataset import (
     Dataset,
     Language,
@@ -52,6 +53,7 @@ UNSAFE = {
     "empty_box",
     "mystery",
     "digital",
+    "not_sealed",
     "product_mismatch",
 }
 DOUBTFUL = {"language_unstated", "language_both", "code_and_name", "barcode_conflict"}
@@ -134,8 +136,12 @@ def identify(
     price_kind: PriceKind | None = None,
     country: str | None = None,
     percent: float | None = None,
+    product: str | None = None,
 ) -> Identity:
     """`unit`, `language` and `price_kind` are what the source states apart from the title.
+
+    `product` is the one that somebody read the page for. A title that has its code or its set need
+    not name the game as well.
 
     `country` is the seller's: it suggests an edition where none is stated. `percent` is the
     distance of the price from the reference price, when it is known.
@@ -152,17 +158,18 @@ def identify(
     held = _by_barcode(data, text, barcode, warnings)
     if held:
         reasons.append(Finding("barcode", held[1].value))
-    known = _by_name(data, rules, text, code, held, result)
+    expected = next((p for p in data.products if p.id == product), None)
+    known = _by_name(data, rules, text, code, held, expected, result)
     if known is None:
         _new_product(rules, text, unit, result)
         return result
     base, strong = known
 
-    product = _edition(data, rules, text, base, held, language, country, result)
-    if product is None:
+    edition = _edition(data, rules, text, base, held, language, country, result)
+    if edition is None:
         return result
-    result.product, result.language = product.id, product.language
-    result.unit = _package(product, rules, text, unit, held, result)
+    result.product, result.language = edition.id, edition.language
+    result.unit = _package(edition, rules, text, unit, held, result)
 
     said = {w.id for w in warnings}
     if not strong or said & DOUBTFUL:
@@ -180,12 +187,85 @@ def identify(
     return result
 
 
+@dataclass(frozen=True)
+class Sought:
+    """What a page is read for, to tell its price from the other prices and products there."""
+
+    product: Product
+    unit: str
+    whole: bool = True  # the price of all of it, and not a deposit
+    sizes: bool = True  # false where a box and its case share the page, whose title names one
+
+    def fits(self, words: str, name: str, unit: bool = True) -> int:
+        """`OTHER` when the words name something else, and otherwise how much of what is sought
+        they name. The name of the product answers what a price's own words leave open."""
+        rules, text = _rules(), _Text(words, None)
+        text.places = (_plain(words), _plain(name))
+        named = text.find(rules["game"]) is not None
+        if text.find(rules["other_games"]) or (text.find(rules["other_brands"]) and not named):
+            return OTHER
+        part = self.whole and text.find(rules["price_kinds"]["deposit"])
+        if part and not text.find(rules["whole_price"]):
+            return OTHER
+        kind = _kind(rules, text)
+        if kind in OWN_NAME and kind != self.product.kind and "starter" not in kind:
+            return OTHER
+        told = [self._code(rules, text), self._language(rules, text)]
+        if unit and (words or self.sizes):
+            told.append(self._unit(rules, text, words))
+        return OTHER if OTHER in told else sum(told)
+
+    def names(self, words: str) -> bool:
+        """Whether the words name the game or this product at all."""
+        rules, text = _rules(), _Text(words, None)
+        aliases = any(_plain(a.text) in text.places[0] for a in self.product.aliases)
+        return aliases or bool(text.find(rules["game"])) or self._code(rules, text) > 0
+
+    def _code(self, rules: dict, text: _Text) -> int:
+        if codes := {f"{m[1]}-{m[2]}".upper() for m in text.all(rules["codes"])}:
+            return 1 if self.product.code in codes else OTHER
+        base = _base(self.product)
+        sets = {b for b, source in rules["names"] if text.find(source)}
+        if {b for b in sets if base in (b, f"{b}-{self.product.kind}")}:
+            return 1
+        return OTHER if sets - {rules["game_name"]} else 0
+
+    def _language(self, rules: dict, text: _Text) -> int:
+        for place in text.places:
+            said = {n for n, source in rules["language"].items() if _pattern(source).search(place)}
+            if self.product.language in said:
+                return 1
+            if said or _pattern(rules["other_editions"]).search(place):
+                # "Japanese 4th Anniversary Set EN" is the English edition of it.
+                own = re.search(rf"(?<![a-z]){self.product.language}(?![a-z])", place)
+                return 0 if own else OTHER
+        return 0
+
+    def _unit(self, rules: dict, text: _Text, words: str) -> int:
+        size, doubts = {u.kind: u.quantity for u in self.product.units}, []
+        found = _stated_package(self.product.kind, size, rules, text, doubts)
+        boxes = next((w.value for w in doubts if w.id == "several_units"), None)
+        case = next((u for u in self.product.units if u.kind == self.unit), None)
+        if boxes and case and case.contains == found and boxes == str(case.quantity):
+            return 1  # "12 boxes" is a case.
+        if found is None:
+            return 0
+        if found != self.unit:
+            # "Booster pack" is the product's own name, but a price's own words mean one pack.
+            own = found == self.product.kind and not _pattern(
+                rules["levels"]["single"]
+            ).search(_plain(words))
+            return 0 if own else OTHER
+        return OTHER if words and {w.id for w in doubts} & UNSAFE else 1
+
+
 def check_offer(data: Dataset, offer: Offer, percent: float | None = None) -> Identity | None:
     """What the shop's own title says against the record. Without a title the words in the page's
     address can confirm the record, but never speak against it. None when nothing does either."""
     product = next(p for p in data.products if p.id == offer.product)
     if not offer.title:
-        return _by_address(data, offer, product.language, percent)
+        found = _by_address(data, offer, product.language, percent)
+        return _unstated(data, offer, product, offer.url, found)
     found = identify(
         data,
         offer.title,
@@ -194,11 +274,48 @@ def check_offer(data: Dataset, offer: Offer, percent: float | None = None) -> Id
         language=None if _states_language(offer.title) else product.language,
         price_kind=offer.price_kind,
         percent=percent,
+        product=offer.product,
     )
     if found.product != offer.product:
         found.warnings.append(Finding("product_mismatch", found.product))
         found.comparable = False
+    return _unstated(data, offer, product, offer.title, found)
+
+
+def _unstated(
+    data: Dataset, offer: Offer, product: Product, words: object, found: Identity | None
+) -> Identity | None:
+    """What the page leaves open is no fact, even where somebody had to file it as something."""
+    missing = [] if offer.unit_stated else ["unit_unstated"]
+    if not offer.language_stated and not _states_language(str(words)):
+        country = next((s.country for s in data.suppliers if s.id == offer.supplier), None)
+        if not _sold_there(data, product, country):
+            missing.append("language_unstated")
+    if missing:
+        found = found or Identity(product.id, offer.unit, product.language, offer.price_kind)
+        found.warnings += [Finding(m) for m in missing]
+        found.confidence, found.comparable = "possible", False
+    elif found and not offer.language_stated and found.confidence == "certain":
+        found.confidence = "likely"
     return found
+
+
+def _sold_there(data: Dataset, product: Product, country: str | None) -> bool:
+    """Whether sources name this edition for the shop's country, or no other can be sold there."""
+    homes = _rules().get("home_of", {})
+
+    def places(edition: Product) -> set[str] | None:
+        """None where it may be sold anywhere."""
+        markets = [m.countries for m in edition.sold_in]
+        if edition.language in homes:
+            markets.append(homes[edition.language])
+        return {c for m in markets for c in m} if markets and all(markets) else None
+
+    if any(country in market.countries for market in product.sold_in):
+        return True
+    others = [p for p in data.products if _base(p) == _base(product) and p.id != product.id]
+    here = (lambda found: found is None or country in found) if country else (lambda _: True)
+    return not any(here(places(p)) for p in others)
 
 
 def _by_address(
@@ -269,7 +386,15 @@ def _kind(rules: dict, text: _Text) -> str | None:
     )
 
 
-def _by_name(data: Dataset, rules: dict, text: _Text, code: str | None, held, result: Identity):
+def _by_name(
+    data: Dataset,
+    rules: dict,
+    text: _Text,
+    code: str | None,
+    held,
+    expected: Product | None,
+    result: Identity,
+):
     """The product without its edition, and whether that rests on more than there being only one."""
     warnings, reasons = result.warnings, result.reasons
     named = text.find(rules["game"]) is not None
@@ -277,6 +402,10 @@ def _by_name(data: Dataset, rules: dict, text: _Text, code: str | None, held, re
     codes = [*dict.fromkeys(f"{m[1]}-{m[2]}".upper() for m in spelled)]
     catalogue = {p.code: p for p in data.products if p.code and p.kind != "blister"}
     kind = _kind(rules, text)
+    if expected:  # The page is known to be of this game.
+        named = named or expected.code in codes
+        sets = (b for b, source in rules["names"] if text.find(source))
+        named = named or any(_base(expected) in (b, f"{b}-{expected.kind}") for b in sets)
 
     if not named and not held and not any(c.startswith(f"{rules['own_code']}-") for c in codes):
         warnings.append(Finding("not_this_game"))
