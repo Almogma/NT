@@ -78,7 +78,7 @@ No offer was graded Strong or higher, before or after. None was invented to fill
 | Site | 12:10 | 10 screens in each game on a phone: no script error, no page wider than the screen |
 | First whole pass | 12:31 | `live-data-backup` made. 20 shops passed every check. One push: the expected note on unread One Piece pages. No offer push from the change of rules |
 | Bot, version `2f92cb0e` | 12:49 | Runs each minute, nothing waiting or stuck, 0 dead |
-| New fields of `/health` | 12:58 | The guard read the new bot: 4 sent in 24 h, 0 waiting, 0 failed, no fault. The age of the oldest waiting message is empty, because nothing waits |
+| New fields of `/health` | 12:58 | The guard read the new bot: 4 sent in 24 h, 0 waiting, 0 failed, no fault. It does not store the other new fields, so those were not seen themselves |
 
 **Not seen yet:** a new message with the line on payment, allocation and time, and a Discord message with a kept id. No news was due, and no test was sent. The first two runs of the new bot used 26 and 37 ms of processor time and the next two 9 ms; the free plan names 10 ms, and none was stopped.
 
