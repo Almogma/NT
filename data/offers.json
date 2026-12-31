@@ -4546,5 +4546,21 @@
     "url": "https://makerstcg.com.au/products/naruto-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
     "checked_at": "2026-12-31T15:04:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "sawadeekard-sg",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 189.47,
+      "currency": "SGD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 1,
+    "note": null,
+    "url": "https://sawadeekard.com/products/eng-naruto-card-game-enter-naruto-uzumaki-nt01-booster-box",
+    "checked_at": "2026-12-31T18:08:00Z",
+    "status": "unverified"
   }
 ]
