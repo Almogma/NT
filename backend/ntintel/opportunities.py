@@ -778,7 +778,8 @@ class Ranking:
         earlier = self.before.get(item.id)
         had = earlier.prices if earlier else Prices()
         prices = item.prices = Prices(stood=had.stood or self._stood(item, earlier), fall=had.fall)
-        if not item.price_minor or not item.currency or not comparable(item):
+        # What a page leaves open, such as the language, does not matter beside its own past.
+        if not item.price_minor or not item.currency or item.price_kind == "deposit":
             return
         now = Stood(minor=item.price_minor, currency=item.currency, at=item.verified_at)
         prices.checked_at = self._seen_by_person(item, now)
@@ -823,7 +824,7 @@ class Ranking:
 
     def _stood(self, item: Opportunity, earlier: Opportunity | None) -> Stood | None:
         """For an offer that nobody followed yet: what is known of its earlier prices."""
-        if earlier and earlier.price_minor and earlier.currency and comparable(earlier):
+        if earlier and earlier.price_minor and earlier.currency and earlier.price_kind != "deposit":
             last = earlier.prices.previous
             if last and too_low(last.percent) and self.now - last.at < FALL_STANDS:
                 return Stood(minor=last.minor, currency=earlier.currency, at=last.at)

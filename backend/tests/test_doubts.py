@@ -81,6 +81,20 @@ def test_a_price_that_fell_by_forty_percent_is_held_without_any_other_measure(lo
     assert held(lone.asks(84, days=1))  # reading it twice does not explain it
 
 
+def test_a_page_that_leaves_its_language_open_is_held_by_its_own_past(lone):
+    lone.data = edit_offer(lone.data, language_stated=False, title="Naruto Booster Box")
+    lone.asks(140)
+    assert held(lone.asks(60, days=1))
+
+
+def test_a_deposit_is_no_fall_of_the_price(lone):
+    lone.asks(140)
+    lone.data = edit_offer(lone.data, price_kind="deposit")
+    assert not held(lone.asks(20, days=1))
+    lone.data = edit_offer(lone.data, price_kind="full")
+    assert not held(lone.asks(140, days=1))
+
+
 def test_a_fall_in_steps_is_one_fall(lone):
     lone.asks(200)
     assert held(lone.asks(110, days=1))
