@@ -51,7 +51,7 @@ class Thresholds(Model):
     hot: Percent = 80
     interesting: Percent = 65
     # What an offer must pass before its score can make it hot.
-    min_credibility: Percent = 60
+    min_credibility: Percent = 70
     min_reviews: int = Field(default=20, ge=1, le=10_000)
     min_rating: float = Field(default=4.0, ge=1, le=5)  # out of 5
     max_premium: int = Field(default=10, ge=-90, le=500)  # percent above the official price

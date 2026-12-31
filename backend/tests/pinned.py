@@ -21,7 +21,8 @@ def pinned(data: Dataset) -> Dataset:
     catalogue = json.loads((SAMPLES / "msrp_catalogue.json").read_text("utf-8"))
     fixed = Dataset.model_validate({n: catalogue.get(n, []) for n in Dataset.model_fields})
     known = {p.id for p in fixed.products}
-    offer = {"price": Money(amount=140, currency="EUR"), "state": "preorder", "title": None}
+    offer = {"price": Money(amount=140, currency="EUR"), "state": "preorder"}
+    offer |= {"title": None, "payments": None}
 
     def held(o):
         if (o.supplier, o.product, o.unit) == OFFER:
