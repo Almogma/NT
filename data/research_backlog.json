@@ -17,8 +17,8 @@
     "website": "https://bangkoktcg.com/",
     "reason": "Its address was registered on 22 March 2026. No independent reviews and no company were found, so there is no score.",
     "reason_he": "הכתובת שלה נרשמה ב-22 במרץ 2026. לא נמצאו ביקורות עצמאיות או חברה, ולכן אין לה ציון.",
-    "next_step": "Its site did not answer on 24, 30 and 31 December 2026, five tries in all, and a new search found no reviews of it. Try again, then read shipping, payments and Bandai products.",
-    "next_step_he": "האתר לא ענה ב-24, ב-30 וב-31 בדצמבר 2026, חמישה ניסיונות בסך הכול, וחיפוש חדש לא מצא עליו ביקורות. לנסות שוב, ואז לקרוא על משלוחים, תשלום ומוצרי Bandai.",
+    "next_step": "Its site did not answer on 24, 30 and 31 December 2026, six tries in all. New searches found no reviews of it, and a guide to card shops in Thailand does not list it. Try again, then read shipping, payments and Bandai products.",
+    "next_step_he": "האתר לא ענה ב-24, ב-30 וב-31 בדצמבר 2026, שישה ניסיונות בסך הכול. חיפושים חדשים לא מצאו עליו ביקורות, ומדריך לחנויות קלפים בתאילנד לא מזכיר אותו. לנסות שוב, ואז לקרוא על משלוחים, תשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
@@ -259,8 +259,8 @@
     "website": "https://getthosecards.co.nz/",
     "reason": "Sells singles of One Piece, Dragon Ball, Digimon and Gundam, and marks the Naruto Card Game as coming soon. Its checkout country list has five countries, without Israel.",
     "reason_he": "מוכרת קלפים בודדים של One Piece, ‏Dragon Ball, ‏Digimon ו-Gundam, ומציגה את Naruto Card Game בתור ״בקרוב״. רשימת המדינות בקופה כוללת חמש מדינות, בלי ישראל.",
-    "next_step": "Look again for a page of a sealed Naruto product.",
-    "next_step_he": "לבדוק שוב אם יש עמוד של מוצר נארוטו אטום.",
+    "next_step": "On 31 December 2026 the game was still only marked as coming soon. Look again for a page of a sealed Naruto product.",
+    "next_step_he": "ב-31 בדצמבר 2026 המשחק עדיין סומן רק ״בקרוב״. לבדוק שוב אם יש עמוד של מוצר נארוטו אטום.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {
@@ -270,8 +270,8 @@
     "website": "https://www.goodgames.com.au/",
     "reason": "Its checkout country list has a catch-all entry but does not name Israel. Its Bandai products were not checked.",
     "reason_he": "רשימת המדינות בקופה כוללת אפשרות כללית, אבל לא מזכירה את ישראל. מוצרי Bandai שלה לא נבדקו.",
-    "next_step": "Confirm that it sells Bandai card games before adding it.",
-    "next_step_he": "לוודא שהיא מוכרת משחקי קלפים של Bandai לפני שמוסיפים אותה.",
+    "next_step": "Its home page names no Bandai game (read in December 2026). Look for a page of its card games before adding it.",
+    "next_step_he": "עמוד הבית שלה לא מזכיר משחק של Bandai (נקרא בדצמבר 2026). לחפש עמוד של משחקי הקלפים שלה לפני שמוסיפים אותה.",
     "found_at": "2026-12-23T19:00:00Z"
   },
   {

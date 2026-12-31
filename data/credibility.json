@@ -14300,10 +14300,7 @@
    {
     "platform": "trustpilot",
     "url": "https://uk.trustpilot.com/review/tcg-market.it",
-    "rating": 4.0,
     "scale": 5,
-    "count": 118,
-    "as_of": "2026-12-26T08:03:53Z",
     "themes": [
      {
       "topic": "undelivered",
@@ -14327,13 +14324,26 @@
       "text_he": "כמה קונים לא קיבלו מענה לפניות שלהם."
      }
     ],
-    "recent_count": 43,
-    "one_star_percent": 23,
-    "checked_at": "2026-12-26T08:03:53Z",
     "caution": {
      "en": "Buyers disagree sharply: 74% give five stars and 23% give one.",
      "he": "הקונים חלוקים מאוד: 74% נותנים חמישה כוכבים ו-23% נותנים כוכב אחד."
-    }
+    },
+    "as_of": "2026-12-31T22:28:50Z",
+    "checked_at": "2026-12-31T22:28:50Z",
+    "rating": 4.0,
+    "count": 119,
+    "recent_count": 44,
+    "one_star_percent": 23,
+    "history": [
+     {
+      "as_of": "2026-12-26T08:03:53Z",
+      "checked_at": "2026-12-26T08:03:53Z",
+      "rating": 4.0,
+      "count": 118,
+      "recent_count": 43,
+      "one_star_percent": 23
+     }
+    ]
    }
   ],
   "findings": [
@@ -16715,10 +16725,7 @@
    {
     "platform": "trustpilot",
     "url": "https://at.trustpilot.com/review/adventurecardz.de",
-    "rating": 4.8,
     "scale": 5,
-    "count": 112,
-    "one_star_percent": 0,
     "themes": [
      {
       "topic": "delivery",
@@ -16761,12 +16768,25 @@
       "latest": "2026-09"
      }
     ],
-    "checked_at": "2026-12-26T15:09:23Z",
-    "as_of": "2026-12-26T15:09:23Z",
     "caution": {
      "en": "The shop invites its customers to review it.",
      "he": "החנות מזמינה את הלקוחות שלה לכתוב ביקורת."
-    }
+    },
+    "as_of": "2026-12-31T22:28:50Z",
+    "checked_at": "2026-12-31T22:28:50Z",
+    "rating": 4.8,
+    "count": 112,
+    "recent_count": 64,
+    "one_star_percent": 0,
+    "history": [
+     {
+      "as_of": "2026-12-26T15:09:23Z",
+      "checked_at": "2026-12-26T15:09:23Z",
+      "rating": 4.8,
+      "count": 112,
+      "one_star_percent": 0
+     }
+    ]
    }
   ],
   "findings": [

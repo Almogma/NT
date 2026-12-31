@@ -536,6 +536,14 @@
     "reason": null
   },
   {
+    "ref": "offer:a-jogar/dp-01-en/double_pack",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:30:11.445927Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
+  },
+  {
     "ref": "offer:a-jogar/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-28T04:31:20.084573Z",
@@ -548,6 +556,30 @@
     "topic": "listing",
     "attempted_at": "2026-12-31T16:28:41.635433Z",
     "verified_at": "2026-12-31T16:28:41.635433Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:adventurecardz-de/dp-01-en/double_pack",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:29:52.930871Z",
+    "verified_at": "2026-12-31T22:29:52.930871Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:adventurecardz-de/st-01-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:29:53.735307Z",
+    "verified_at": "2026-12-31T22:29:53.735307Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:adventurecardz-de/st-02-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:29:54.626825Z",
+    "verified_at": "2026-12-31T22:29:54.626825Z",
     "failures": 0,
     "reason": null
   },
@@ -624,6 +656,38 @@
     "reason": null
   },
   {
+    "ref": "offer:barto-store/dp-01-en/double_pack",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:29:49.259925Z",
+    "verified_at": "2026-12-31T22:29:49.259925Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:barto-store/st-01-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:29:50.142691Z",
+    "verified_at": "2026-12-31T22:29:50.142691Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:barto-store/st-02-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:29:51.128641Z",
+    "verified_at": "2026-12-31T22:29:51.128641Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:barto-store/st-03-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:29:51.992517Z",
+    "verified_at": "2026-12-31T22:29:51.992517Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:brickznmore/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-30T10:29:26.639414Z",
@@ -666,10 +730,10 @@
   {
     "ref": "offer:cardlantis/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-31T04:28:45.470245Z",
+    "attempted_at": "2026-12-31T22:30:09.478838Z",
     "verified_at": "2026-12-31T04:28:45.470245Z",
-    "failures": 0,
-    "reason": null
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "offer:champion-games-pe/nt-01-en/booster_case",
@@ -698,10 +762,10 @@
   {
     "ref": "offer:comic-planet-de/dp-01-en/double_pack",
     "topic": "listing",
-    "attempted_at": "2026-12-31T16:28:59.752202Z",
-    "verified_at": null,
-    "failures": 1,
-    "reason": "unreachable"
+    "attempted_at": "2026-12-31T22:30:01.563870Z",
+    "verified_at": "2026-12-31T22:30:01.563870Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "offer:curiosity-video-games/dp-01-en/double_pack",
@@ -850,10 +914,10 @@
   {
     "ref": "offer:game-room-lt/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:53.118450Z",
+    "attempted_at": "2026-12-31T22:30:08.584302Z",
     "verified_at": "2026-12-30T16:29:53.118450Z",
-    "failures": 0,
-    "reason": null
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "offer:game-room-lt/st-01-en/starter_deck",
@@ -866,8 +930,8 @@
   {
     "ref": "offer:gameology/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:47.193330Z",
-    "verified_at": "2026-12-30T16:29:47.193330Z",
+    "attempted_at": "2026-12-31T22:30:06.903434Z",
+    "verified_at": "2026-12-31T22:30:06.903434Z",
     "failures": 0,
     "reason": null
   },
@@ -890,8 +954,8 @@
   {
     "ref": "offer:il-covo-del-nerd/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:49.889492Z",
-    "verified_at": "2026-12-30T16:29:49.889492Z",
+    "attempted_at": "2026-12-31T22:30:04.036078Z",
+    "verified_at": "2026-12-31T22:30:04.036078Z",
     "failures": 0,
     "reason": null
   },
@@ -962,9 +1026,9 @@
   {
     "ref": "offer:kritik/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-31T16:29:02.172947Z",
+    "attempted_at": "2026-12-31T22:30:10.487799Z",
     "verified_at": null,
-    "failures": 7,
+    "failures": 8,
     "reason": "unclear"
   },
   {
@@ -986,8 +1050,8 @@
   {
     "ref": "offer:lootable-au/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:51.466621Z",
-    "verified_at": "2026-12-30T16:29:51.466621Z",
+    "attempted_at": "2026-12-31T22:30:06.013619Z",
+    "verified_at": "2026-12-31T22:30:06.013619Z",
     "failures": 0,
     "reason": null
   },
@@ -1002,8 +1066,8 @@
   {
     "ref": "offer:manga-comics-market/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:48.490588Z",
-    "verified_at": "2026-12-30T16:29:48.490588Z",
+    "attempted_at": "2026-12-31T22:30:05.008043Z",
+    "verified_at": "2026-12-31T22:30:05.008043Z",
     "failures": 0,
     "reason": null
   },
@@ -1168,12 +1232,28 @@
     "reason": null
   },
   {
+    "ref": "offer:rgfk/dp-01-en/display",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:30:02.343885Z",
+    "verified_at": "2026-12-31T22:30:02.343885Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:rgfk/nt-01-en/booster_box",
     "topic": "listing",
     "attempted_at": "2026-12-24T22:31:31.540506Z",
     "verified_at": null,
     "failures": 1,
     "reason": "unreachable"
+  },
+  {
+    "ref": "offer:rgfk/st-01-en/starter_display",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T22:30:03.120546Z",
+    "verified_at": "2026-12-31T22:30:03.120546Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "offer:rogerz-dk/st-01-en/starter_deck",
@@ -1250,10 +1330,10 @@
   {
     "ref": "offer:stalozaidimai/st-01-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:37.873900Z",
+    "attempted_at": "2026-12-31T22:30:07.754209Z",
     "verified_at": "2026-12-30T16:29:37.873900Z",
-    "failures": 0,
-    "reason": null
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "offer:stalozaidimai/st-02-en/starter_deck",
@@ -1354,8 +1434,8 @@
   {
     "ref": "offer:tcghaven/dp-01-en/double_pack",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:41.808048Z",
-    "verified_at": "2026-12-30T16:29:41.808048Z",
+    "attempted_at": "2026-12-31T22:29:57.486193Z",
+    "verified_at": "2026-12-31T22:29:57.486193Z",
     "failures": 0,
     "reason": null
   },
@@ -1370,42 +1450,42 @@
   {
     "ref": "offer:tcghaven/st-01-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:43.142180Z",
+    "attempted_at": "2026-12-31T22:30:12.431838Z",
     "verified_at": "2026-12-30T16:29:43.142180Z",
-    "failures": 0,
-    "reason": null
+    "failures": 1,
+    "reason": "unreachable"
   },
   {
     "ref": "offer:tcghaven/st-02-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:44.503909Z",
-    "verified_at": "2026-12-30T16:29:44.503909Z",
+    "attempted_at": "2026-12-31T22:29:58.486864Z",
+    "verified_at": "2026-12-31T22:29:58.486864Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:tcghaven/st-03-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:45.828255Z",
-    "verified_at": "2026-12-30T16:29:45.828255Z",
+    "attempted_at": "2026-12-31T22:29:59.248030Z",
+    "verified_at": "2026-12-31T22:29:59.248030Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:the-one-piece-vault/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T22:29:55.101156Z",
-    "verified_at": "2026-12-30T22:29:55.101156Z",
+    "attempted_at": "2026-12-31T22:30:00.068785Z",
+    "verified_at": "2026-12-31T22:30:00.068785Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:the-one-piece-vault/nt-01-en/booster_case",
     "topic": "listing",
-    "attempted_at": "2026-12-31T16:28:57.150677Z",
-    "verified_at": "2026-12-31T04:28:46.397585Z",
-    "failures": 1,
-    "reason": "unreachable"
+    "attempted_at": "2026-12-31T22:30:00.787298Z",
+    "verified_at": "2026-12-31T22:30:00.787298Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "offer:toywiz/nt-01-en/booster_box",
@@ -1450,16 +1530,16 @@
   {
     "ref": "offer:varma-cards-my/st-02-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:39.183594Z",
-    "verified_at": "2026-12-30T16:29:39.183594Z",
+    "attempted_at": "2026-12-31T22:29:55.496619Z",
+    "verified_at": "2026-12-31T22:29:55.496619Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "offer:varma-cards-my/st-03-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-30T16:29:40.568879Z",
-    "verified_at": "2026-12-30T16:29:40.568879Z",
+    "attempted_at": "2026-12-31T22:29:56.405455Z",
+    "verified_at": "2026-12-31T22:29:56.405455Z",
     "failures": 0,
     "reason": null
   },
@@ -1544,6 +1624,14 @@
     "reason": null
   },
   {
+    "ref": "athens-collectibles",
+    "topic": "payments",
+    "attempted_at": "2026-12-31T22:30:14.464445Z",
+    "verified_at": "2026-12-31T22:30:14.464445Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "avacyn-tcg",
     "topic": "payments",
     "attempted_at": "2026-12-30T04:29:40.795129Z",
@@ -1576,11 +1664,27 @@
     "reason": null
   },
   {
+    "ref": "baruzcard",
+    "topic": "payments",
+    "attempted_at": "2026-12-31T22:30:22.622670Z",
+    "verified_at": "2026-12-31T22:30:22.622670Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "battle-city-tw",
+    "topic": "payments",
+    "attempted_at": "2026-12-31T22:30:16.306539Z",
+    "verified_at": "2026-12-31T22:30:16.306539Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "bdv",
     "topic": "payments",
-    "attempted_at": "2026-12-25T10:30:01.236170Z",
+    "attempted_at": "2026-12-31T22:30:25.169754Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unclear"
   },
   {
@@ -1590,6 +1694,30 @@
     "verified_at": null,
     "failures": 1,
     "reason": "unclear"
+  },
+  {
+    "ref": "brave-soul",
+    "topic": "payments",
+    "attempted_at": "2026-12-31T22:30:18.177656Z",
+    "verified_at": "2026-12-31T22:30:18.177656Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "buzzer-gr",
+    "topic": "payments",
+    "attempted_at": "2026-12-31T22:30:26.734173Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unreachable"
+  },
+  {
+    "ref": "card-master",
+    "topic": "payments",
+    "attempted_at": "2026-12-31T22:30:20.020937Z",
+    "verified_at": "2026-12-31T22:30:20.020937Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "cardboard-colosseum",
@@ -1910,6 +2038,14 @@
     "verified_at": null,
     "failures": 4,
     "reason": "unclear"
+  },
+  {
+    "ref": "krucis-games",
+    "topic": "payments",
+    "attempted_at": "2026-12-31T22:30:21.737910Z",
+    "verified_at": "2026-12-31T22:30:21.737910Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "kworld-tcg",
@@ -2288,6 +2424,14 @@
     "reason": null
   },
   {
+    "ref": "adventurecardz-de",
+    "topic": "reviews",
+    "attempted_at": "2026-12-31T22:30:27.517759Z",
+    "verified_at": "2026-12-31T22:30:27.517759Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "aquitaz",
     "topic": "reviews",
     "attempted_at": "2026-12-31T04:28:55.417142Z",
@@ -2490,10 +2634,10 @@
   {
     "ref": "kritik",
     "topic": "reviews",
-    "attempted_at": "2026-12-24T04:30:34.941315Z",
-    "verified_at": null,
-    "failures": 1,
-    "reason": "unclear"
+    "attempted_at": "2026-12-31T22:30:31.005741Z",
+    "verified_at": "2026-12-31T22:30:31.005741Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "lorenzone",
@@ -2584,10 +2728,18 @@
     "reason": "unclear"
   },
   {
+    "ref": "pokebox-au",
+    "topic": "reviews",
+    "attempted_at": "2026-12-31T22:30:31.992875Z",
+    "verified_at": "2026-12-31T22:30:31.992875Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "prime-game-it",
     "topic": "reviews",
-    "attempted_at": "2026-12-31T04:28:58.108107Z",
-    "verified_at": "2026-12-31T04:28:58.108107Z",
+    "attempted_at": "2026-12-31T22:30:30.009008Z",
+    "verified_at": "2026-12-31T22:30:30.009008Z",
     "failures": 0,
     "reason": null
   },
@@ -2610,8 +2762,8 @@
   {
     "ref": "rgfk",
     "topic": "reviews",
-    "attempted_at": "2026-12-31T16:29:11.736393Z",
-    "verified_at": "2026-12-31T16:29:11.736393Z",
+    "attempted_at": "2026-12-31T22:30:29.167565Z",
+    "verified_at": "2026-12-31T22:30:29.167565Z",
     "failures": 0,
     "reason": null
   },
@@ -2652,6 +2804,14 @@
     "topic": "reviews",
     "attempted_at": "2026-12-28T16:29:40.737216Z",
     "verified_at": "2026-12-28T16:29:40.737216Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "tcg-market-it",
+    "topic": "reviews",
+    "attempted_at": "2026-12-31T22:30:28.305656Z",
+    "verified_at": "2026-12-31T22:30:28.305656Z",
     "failures": 0,
     "reason": null
   },
@@ -2752,12 +2912,28 @@
     "reason": null
   },
   {
+    "ref": "athens-collectibles",
+    "topic": "shipping",
+    "attempted_at": "2026-12-31T22:30:13.530325Z",
+    "verified_at": "2026-12-31T22:30:13.530325Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "avolounge",
     "topic": "shipping",
     "attempted_at": "2026-12-28T16:29:35.309422Z",
     "verified_at": "2026-12-28T16:29:35.309422Z",
     "failures": 0,
     "reason": null
+  },
+  {
+    "ref": "awesome-card-shop",
+    "topic": "shipping",
+    "attempted_at": "2026-12-31T22:30:23.514661Z",
+    "verified_at": null,
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "banana-games",
@@ -2776,11 +2952,19 @@
     "reason": null
   },
   {
+    "ref": "battle-city-tw",
+    "topic": "shipping",
+    "attempted_at": "2026-12-31T22:30:15.433918Z",
+    "verified_at": "2026-12-31T22:30:15.433918Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "bdv",
     "topic": "shipping",
-    "attempted_at": "2026-12-25T10:30:00.488898Z",
+    "attempted_at": "2026-12-31T22:30:24.387012Z",
     "verified_at": null,
-    "failures": 2,
+    "failures": 3,
     "reason": "unclear"
   },
   {
@@ -2788,6 +2972,22 @@
     "topic": "shipping",
     "attempted_at": "2026-12-26T22:28:11.628570Z",
     "verified_at": "2026-12-26T22:28:11.628570Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "brave-soul",
+    "topic": "shipping",
+    "attempted_at": "2026-12-31T22:30:17.177126Z",
+    "verified_at": "2026-12-31T22:30:17.177126Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "card-master",
+    "topic": "shipping",
+    "attempted_at": "2026-12-31T22:30:19.118729Z",
+    "verified_at": "2026-12-31T22:30:19.118729Z",
     "failures": 0,
     "reason": null
   },
@@ -3086,6 +3286,14 @@
     "verified_at": null,
     "failures": 4,
     "reason": "unclear"
+  },
+  {
+    "ref": "krucis-games",
+    "topic": "shipping",
+    "attempted_at": "2026-12-31T22:30:20.870923Z",
+    "verified_at": "2026-12-31T22:30:20.870923Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "lets-play",

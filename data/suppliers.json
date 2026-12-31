@@ -5982,6 +5982,14 @@
           "text": "SF Express ships to mainland China, Macau, Taiwan, Singapore, Malaysia and Korea; free overseas post covers single cards only.",
           "text_he": "SF Express שולחים לסין, מקאו, טאיוואן, סינגפור, מלזיה וקוריאה; משלוח חינם לחו\"ל בדואר חל רק על קלפים בודדים.",
           "quote": "We ship to Mainland China/Macau/Taiwan/Singapore/Malaysia/Korea by SF Express (Freight collect)"
+        },
+        {
+          "url": "https://www.bravesoulcard.com/about/delivery-policy",
+          "checked_at": "2026-12-31T22:27:00Z",
+          "kind": "retailer_page",
+          "text": "The delivery policy names Macau, Taiwan, Singapore, Malaysia and South Korea for SF Express. Israel and the USA are not named.",
+          "text_he": "מדיניות המשלוחים מזכירה את מקאו, טאיוואן, סינגפור, מלזיה ודרום קוריאה במשלוח SF Express. ישראל וארה\"ב לא מוזכרות.",
+          "quote": null
         }
       ],
       "carriers": [
@@ -5998,8 +6006,8 @@
       {
         "method": "card",
         "evidence": {
-          "url": "https://www.bravesoulcard.com/en/",
-          "checked_at": "2026-12-23T20:01:29Z",
+          "url": "https://www.bravesoulcard.com/about/delivery-policy",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "Visa and Master logos are shown.",
           "text_he": "מופיעים הלוגואים של Visa ו-Master.",
@@ -6009,8 +6017,8 @@
       {
         "method": "other",
         "evidence": {
-          "url": "https://www.bravesoulcard.com/en/",
-          "checked_at": "2026-12-23T20:01:29Z",
+          "url": "https://www.bravesoulcard.com/about/delivery-policy",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "Alipay HK, PayMe and Octopus logos are shown.",
           "text_he": "מופיעים הלוגואים של Alipay HK, PayMe ו-Octopus.",
@@ -6799,7 +6807,7 @@
       "evidence": [
         {
           "url": "https://www.cardmaster.co.il/",
-          "checked_at": "2026-12-23T18:59:20Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "Israeli shop with free delivery over ILS 399. The page does not name the delivery area.",
           "text_he": "חנות ישראלית עם משלוח חינם מעל 399 ש\"ח. הדף לא מציין את אזור המשלוח.",
@@ -6809,7 +6817,7 @@
       "carriers": [],
       "cost": {
         "url": "https://www.cardmaster.co.il/",
-        "checked_at": "2026-12-23T18:59:20Z",
+        "checked_at": "2026-12-31T22:27:00Z",
         "kind": "retailer_page",
         "text": "Free delivery on orders over 399 ILS.",
         "text_he": "משלוח חינם בקנייה מעל 399 ש\"ח.",
@@ -6826,7 +6834,7 @@
         "method": "card",
         "evidence": {
           "url": "https://www.cardmaster.co.il/",
-          "checked_at": "2026-12-23T18:59:20Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "The home page shows Visa, Mastercard and Isracard logos.",
           "text_he": "בדף הבית מופיעים הלוגואים של Visa, Mastercard ו-Isracard.",
@@ -6926,8 +6934,17 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.bdvtrading.com/shipping-guide/",
+          "checked_at": "2026-12-31T16:42:00Z",
+          "kind": "retailer_page",
+          "text": "A marketplace where each seller sets its own shipping and may turn on international shipping. Israel is not mentioned.",
+          "text_he": "זירת מסחר שבה כל מוכר קובע את המשלוח שלו ויכול לפתוח משלוח לחו\"ל. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
@@ -11638,7 +11655,7 @@
         "method": "paypal",
         "evidence": {
           "url": "https://baruzcard.it/policies/refund-policy",
-          "checked_at": "2026-12-23T21:12:00Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "PayPal appears among the payment methods.",
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
@@ -11649,7 +11666,7 @@
     "terms": [
       {
         "url": "https://baruzcard.it/policies/refund-policy",
-        "checked_at": "2026-12-23T21:12:00Z",
+        "checked_at": "2026-12-31T22:27:00Z",
         "kind": "retailer_page",
         "text": "Buyers may withdraw within 14 days of delivery. Refunds are paid within 14 days of the notice.",
         "text_he": "אפשר לבטל תוך 14 יום מהמסירה. ההחזר משולם תוך 14 יום מההודעה.",
@@ -11658,7 +11675,7 @@
       },
       {
         "url": "https://baruzcard.it/policies/refund-policy",
-        "checked_at": "2026-12-23T21:12:00Z",
+        "checked_at": "2026-12-31T22:27:00Z",
         "kind": "retailer_page",
         "text": "The 10% whitelist deposit is refundable. A pre-order that cannot be supplied is refunded in full.",
         "text_he": "מקדמת הרשימה, 10%, ניתנת להחזר. הזמנה מוקדמת שלא ניתן לספק מוחזרת במלואה.",
@@ -19478,7 +19495,7 @@
       "evidence": [
         {
           "url": "https://www.battlecity.com.tw/ShoppingGuide/2",
-          "checked_at": "2026-12-23T22:26:00Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "The delivery page describes only delivery within Taiwan.",
           "text_he": "דף המשלוחים מתאר רק משלוח בתוך טאיוואן.",
@@ -19499,7 +19516,7 @@
         "method": "card",
         "evidence": {
           "url": "https://www.battlecity.com.tw/ShoppingGuide/2",
-          "checked_at": "2026-12-23T22:26:00Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "Credit cards appear among the payment methods.",
           "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
@@ -19510,7 +19527,7 @@
         "method": "cash_on_delivery",
         "evidence": {
           "url": "https://www.battlecity.com.tw/ShoppingGuide/2",
-          "checked_at": "2026-12-23T22:26:00Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "Cash on delivery is offered within Taiwan.",
           "text_he": "אפשר לשלם במזומן בעת המסירה בתוך טאיוואן.",
@@ -20920,7 +20937,7 @@
       "evidence": [
         {
           "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
-          "checked_at": "2026-12-23T23:25:00Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "The delivery page describes only Greece and does not mention Israel.",
           "text_he": "דף המשלוחים מתאר רק את יוון ולא מזכיר את ישראל.",
@@ -20941,7 +20958,7 @@
         "method": "paypal",
         "evidence": {
           "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
-          "checked_at": "2026-12-23T23:25:00Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "PayPal appears among the payment methods.",
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
@@ -20952,7 +20969,7 @@
         "method": "card",
         "evidence": {
           "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
-          "checked_at": "2026-12-23T23:25:00Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "Credit cards appear among the payment methods.",
           "text_he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
@@ -20963,10 +20980,21 @@
         "method": "bank_transfer",
         "evidence": {
           "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
-          "checked_at": "2026-12-23T23:25:00Z",
+          "checked_at": "2026-12-31T22:27:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer appears among the payment methods.",
           "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://www.athenscollectibles.gr/en/tropoi-pliromis-apostolis",
+          "checked_at": "2026-12-31T22:27:00Z",
+          "kind": "retailer_page",
+          "text": "Cash on delivery costs €1 more and is not available for pre-orders.",
+          "text_he": "תשלום במזומן בעת המסירה עולה אירו אחד נוסף, ולא אפשרי בהזמנה מוקדמת.",
           "quote": null
         }
       }
@@ -37314,7 +37342,7 @@
     "website": "https://krucisgames.es/",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -37359,10 +37387,14 @@
       {
         "kind": "products",
         "url": "https://krucisgames.es/producto/naruto-card-game-enter-naruto-uzumaki-nt-01-caja-de-24-sobres-eng/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://krucisgames.es/terminos-y-condiciones"
       }
     ],
     "shipping": {
-      "status": "inquiry",
+      "status": "no",
       "evidence": [
         {
           "url": "https://krucisgames.es/producto/naruto-card-game-enter-naruto-uzumaki-nt-01-caja-de-24-sobres-eng/",
@@ -37371,22 +37403,71 @@
           "text": "Says it ships across Spain. Israel is not mentioned.",
           "text_he": "כותבת שהיא שולחת לכל ספרד. ישראל לא מוזכרת.",
           "quote": null
+        },
+        {
+          "url": "https://krucisgames.es/terminos-y-condiciones",
+          "checked_at": "2026-12-31T22:28:00Z",
+          "kind": "retailer_page",
+          "text": "The terms say it ships only within Spain, so not to Israel.",
+          "text_he": "בתנאים כתוב שהיא שולחת רק בתוך ספרד, ולכן לא לישראל.",
+          "quote": null
         }
       ],
       "carriers": [],
-      "cost": null,
-      "delivery_time": null,
+      "cost": {
+        "url": "https://krucisgames.es/terminos-y-condiciones",
+        "checked_at": "2026-12-31T22:28:00Z",
+        "kind": "retailer_page",
+        "text": "Free to mainland Spain on orders over €200. Otherwise shown in the cart.",
+        "text_he": "חינם לספרד היבשתית בהזמנה מעל 200 אירו. אחרת המחיר מוצג בסל.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://krucisgames.es/terminos-y-condiciones",
+        "checked_at": "2026-12-31T22:28:00Z",
+        "kind": "retailer_page",
+        "text": "Up to 30 days from the order's confirmation, unless another time is stated.",
+        "text_he": "עד 30 יום מאישור ההזמנה, אם לא צוין זמן אחר.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://krucisgames.es/terminos-y-condiciones",
+            "checked_at": "2026-12-31T22:28:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only within Spain.",
+            "text_he": "שולחת רק בתוך ספרד.",
+            "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://krucisgames.es/terminos-y-condiciones",
+            "checked_at": "2026-12-31T22:28:00Z",
+            "kind": "retailer_page",
+            "text": "Ships only within Spain, its own country, so not to the Netherlands or any other EU country.",
+            "text_he": "שולחת רק בתוך ספרד, המדינה של החנות, ולכן לא להולנד או למדינה אחרת באיחוד האירופי.",
+            "quote": null
+          }
+        ]
+      }
     },
     "payments": [
       {
         "method": "card",
         "evidence": {
           "url": "https://krucisgames.es/terminos-y-condiciones",
-          "checked_at": "2026-12-26T09:44:07Z",
+          "checked_at": "2026-12-31T22:28:00Z",
           "kind": "retailer_page",
           "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
@@ -37397,7 +37478,7 @@
         "method": "bank_transfer",
         "evidence": {
           "url": "https://krucisgames.es/terminos-y-condiciones",
-          "checked_at": "2026-12-26T09:44:07Z",
+          "checked_at": "2026-12-31T22:28:00Z",
           "kind": "retailer_page",
           "text": "Bank transfer is among the payment methods the shop lists.",
           "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
@@ -43323,6 +43404,10 @@
       {
         "kind": "shipping_policy",
         "url": "https://yumeinihon.de/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://yumeinihon.de/policies/refund-policy"
       }
     ],
     "shipping": {
@@ -43386,6 +43471,15 @@
         "text_he": "התשלום מתבצע מיד בהזמנה.",
         "quote": null,
         "topic": "preorder"
+      },
+      {
+        "url": "https://yumeinihon.de/policies/refund-policy",
+        "checked_at": "2026-12-31T22:28:00Z",
+        "kind": "retailer_page",
+        "text": "Unused goods can be returned within 30 days. Opened or unsealed card products cannot. Refunds are paid within 10 working days of the shop's check.",
+        "text_he": "אפשר להחזיר מוצר שלא נעשה בו שימוש בתוך 30 יום, אבל לא מוצרי קלפים שנפתחו. ההחזר משולם בתוך 10 ימי עסקים מבדיקת החנות.",
+        "quote": null,
+        "topic": "refund"
       }
     ],
     "discovered_at": "2026-12-26T22:45:00Z",
