@@ -125,6 +125,11 @@ jobs:
         continue-on-error: true
         working-directory: backend
         run: timeout 60 uv run --no-sync python -m ntintel.asked "$RUNNER_TEMP/live"
+      # What the lasting history takes in from the published files. See HISTORY.md.
+      - name: Write down how every offer is graded
+        continue-on-error: true
+        working-directory: backend
+        run: timeout 60 uv run --no-sync python -m ntintel.ledger "$RUNNER_TEMP/live"
       - name: Publish this pass
         env:
           GITHUB_TOKEN: ${{ github.token }}

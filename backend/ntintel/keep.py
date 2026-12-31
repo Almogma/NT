@@ -57,6 +57,7 @@ MADE = (
     "shops.json",
     "intel.json",
     "profiles.json",
+    "ledger.json",
 )
 # The least part of what a file held that it must still hold. Few records are ever taken out.
 LEAST = {

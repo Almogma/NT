@@ -18,7 +18,7 @@ from ntintel.dimensions import DIMENSIONS, dimensions
 from ntintel.health import Channel
 from ntintel.history import Change
 from ntintel.items import Text
-from ntintel.operations import BotDelivery, Collected, operations
+from ntintel.operations import BotDelivery, Collected, Kept, operations
 from ntintel.risks import Signal, serious, signals
 from ntintel.rules import rules
 from ntintel.trust import Flag
@@ -168,6 +168,14 @@ BOT = BotDelivery(at=NOW, sent_24h=9, waiting=0, failed_24h=0)
 def state(bot=BOT, discord=False, **changes) -> tuple[str, dict[str, str]]:
     record = operations(GOOD.model_copy(update=changes), bot, discord, NOW)
     return record.state, {s.id: s.state for s in record.steps}
+
+
+def test_a_history_that_stopped_is_not_healthy():
+    def said(hours: int) -> str:
+        kept = Kept(last_at=NOW - timedelta(hours=hours), since=NOW, changes=5)
+        return operations(GOOD, BOT, False, NOW, kept).state
+
+    assert (said(1), said(7)) == ("ok", "degraded")
 
 
 def test_healthy_means_that_all_four_steps_work():

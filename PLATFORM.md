@@ -19,6 +19,8 @@ flowchart LR
   live --> pages
   live --> worker[Cloudflare Worker tcg-ma-bot]
   worker --> telegram[Telegram]
+  live --> history[Worker and database tcg-ma-history]
+  monitor -->|asks /health| history
   worker -->|starts| quick
   monitor --> discord[Discord]
   monitor -->|asks /health| worker
@@ -37,6 +39,7 @@ Nothing here buys, reserves or pays. Orders are placed by the owner, by hand.
 | `live-data`: `live`, `opportunities`, `changes`, `market`, `evidence/` | What the monitoring read | One commit, replaced on each pass. `live-data-backup` holds a copy of each of the last 14 days |
 | `live-data`: `intel.json`, `profiles.json` | Grades, events, reviews, allocations, health; seven scores and signs of each supplier | Made again on each pass from the files above |
 | `live-data`: `outbox.json`, `cards.json`, `health.json` | What the bot sends and shows | 3 days of events |
+| D1 `tcg-ma-history` | Every grade given and every change read, for good ([how](HISTORY.md)) | Never deleted |
 | Worker's D1 | Queue, delivery states, friends, settings | On Cloudflare's free plan |
 | The browser | Watchlist, deals, review decisions, settings | Only on that device, with a backup file |
 | Private claude.ai page | Orders, payments, quotes, letters | Only its owner can open it |
@@ -51,6 +54,7 @@ A pass goes: read pages, compare with the last reading, identify the product, ra
 | Short pass (`quick.yml`, `cloud.py`) | Every 3 min by the Worker | Of each game up to 16 awaited pages on Shopify and 16 elsewhere | `live-data` | Count as a whole pass |
 | Grading (`intel.py`) | In each whole pass | The files of that pass | `intel.json`, `profiles.json` | Lift an offer over a doubt because it is cheap |
 | Bot Worker | Every minute | `live-data` | Telegram, its own D1 | Say "sent" before Telegram accepted |
+| History Worker | Every 15 minutes | `ledger.json` on `live-data` | Its own D1 | Delete or change what it kept |
 | Guard (`guard.py`) | In each whole pass | The Worker's `/health` and when each other game was last read | Telegram and Discord, when the bot is silent or a game stopped | |
 | Web research (Claude) | Every 6 hours | Search and pages not in `research/closed.json` | Data files, through `publish-research.yml` | Change code, limits or the list of watched pages |
 | Shop search (Claude) | Every 3 hours | The same | Data, through review | The same |
@@ -68,9 +72,9 @@ An agent works around the clock only where the table says when it starts. The si
 | Scripts | A content policy allows the site's own files only. Every outside text is escaped, every outside link must be `https` |
 | Dependencies | Locked and audited on each push. No known hole in the frontend's packages |
 | Browser storage | Deals and decisions in the browser are open to whoever uses the same browser profile |
-| History | `live-data` keeps one commit, with a copy of each of the last 14 days on `live-data-backup`. Beyond that, old readings are in `evidence/` (40 of each fact) and `archive/` (all logged changes) |
+| History | `live-data` keeps one commit, with a copy of each of the last 14 days on `live-data-backup`. Beyond that, old readings are in `evidence/` (40 of each fact), `archive/` (all logged changes) and the [lasting history](HISTORY.md) |
 
-**If more is needed.** Sign-in with deals on every device, and a lasting history, fit Cloudflare D1 behind a Worker, which already runs the bot. The free plan holds 5 GB and 100,000 written rows a day; the paid one starts at $5 a month. Moving is one step at a time: a table for each kind of record, writing to both places, comparing, and only then reading from the new one. It is not done, because it changes where private data lives, and that is the owner's decision.
+**If more is needed.** Sign-in with deals on every device fits Cloudflare D1 behind a Worker, which already runs the bot. The free plan holds 5 GB and 100,000 written rows a day; the paid one starts at $5 a month. It is not done, because it changes where private data lives, and that is the owner's decision.
 
 ## Limits, said plainly
 

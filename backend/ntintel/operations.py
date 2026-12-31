@@ -18,6 +18,7 @@ State = Literal["ok", "degraded", "down", "unknown"]
 STATES: tuple[State, ...] = get_args(State)
 WORST = ("ok", "unknown", "degraded", "down")
 DAY = timedelta(hours=24)
+HISTORY_LATE = timedelta(hours=6)  # its file holds two weeks, so nothing is lost by then
 
 
 class Model(BaseModel):
@@ -52,6 +53,14 @@ class BotDelivery(Model):
     failed_24h: int
 
 
+class Kept(Model):
+    """What the lasting history says of itself, as guard.py last read it."""
+
+    last_at: AwareDatetime  # the newest pass that it took in
+    since: AwareDatetime
+    changes: int
+
+
 class Collected(Model):
     """What the pass found about its sources and offers."""
 
@@ -81,6 +90,7 @@ def operations(
     bot: BotDelivery | None,
     discord_error: bool | None,  # None: not set up
     now: datetime,
+    history: Kept | None = None,  # None: it was not set up, or never answered
 ) -> Operations:
     limits = rules().operations
 
@@ -136,6 +146,12 @@ def operations(
             else "ok",
         ),
     )
+    if history:
+        late = now - history.last_at > HISTORY_LATE
+        processing.measures.append(
+            Measured(id="changes_kept", value=history.changes, state="degraded" if late else "ok")
+        )
+        processing.state = worst([m.state for m in processing.measures])
     sure = share(found.offers_checked, found.offers)
     validating = step(
         "validating",

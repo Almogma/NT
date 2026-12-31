@@ -2333,9 +2333,10 @@ def gather_intelligence(run: Pass, files: daily.Files, root: Path) -> None:
     if not files.opportunities:
         return
     watchdog = root / guard.FILE
-    bot = None
+    bot = history = None
     if watchdog.exists():
-        bot = guard.remembered(watchdog).delivery
+        told = guard.remembered(watchdog)
+        bot, history = told.delivery, told.history
     telegram = next((c for c in run.live.health.delivery if c.channel == "telegram"), None)
     if bot and telegram:  # The bot sends to Telegram, so only it can count the messages.
         telegram.sent_24h, telegram.failed_24h = bot.sent_24h, bot.failed_24h
@@ -2351,6 +2352,7 @@ def gather_intelligence(run: Pass, files: daily.Files, root: Path) -> None:
         run.live.health.delivery,
         run.now,
         files.trust,
+        history,
     )
 
 
