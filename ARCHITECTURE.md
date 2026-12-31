@@ -18,7 +18,7 @@ The local copy runs with Docker Compose. The website looks for an API at its own
 
 ### Scheduled passes
 
-`cloud.py` reuses the fetcher, the page readers and the change rules of the local worker, without a database. Files on the `live-data` branch carry everything from one pass to the next: `state.json`, and those the site reads. The branch keeps one commit, because the files hold their own history. If they cannot be read, the pass stops instead of starting over.
+`cloud.py` reuses the fetcher, the page readers and the change rules of the local worker, without a database. Files on the `live-data` branch carry everything from one pass to the next: `state.json`, and those the site reads. The branch keeps one commit, because the files hold their own history. "Copies and repair" below says what happens when they are damaged.
 
 They are all public, so they hold facts only: prices, stock status, addresses, product codes and fingerprints of lines. The text of a Bandai page goes only into the owner's own messages. A page whose terms bar publishing has `"publish": false` in `data/watch.json` and is left to the local copy.
 
@@ -29,7 +29,7 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 | `live.json` | `cloud.py` | Current readings, news, source health, alert channels |
 | `opportunities.json` | `opportunities.py` | Every offer and post with its score, and why |
 | `market.json` | `market.py` | Listings, prices and rises or falls by product and package, for each game. A trend compares the same listings, read the same way and in their own currency; where the history is too short it says from which day there can be one |
-| `changes.json` | `history.py` | Every changed field of a supplier, listing, product, official price, event or page: before, after, source, method, evidence, importance. The last 5,000 |
+| `changes.json` | `history.py` | Every changed field of a supplier, listing, product, official price, event or page: before, after, source, method, evidence, importance. The last 5,000 to 5,500; older ones move to `archive/changes-2026-12.json` and so on, one file a month, listed in `archived` |
 | `evidence/` | `evidence.py` | One small file for each supplier, opportunity, product, official price and event, and an index: every fact with its readings |
 | `freshness.json` | `freshness.py` | For each record: last attempt, last good reading, next check, failures in a row, status. And what was checked, failed, waiting or manual on each day |
 | `trust.json` | `trust.py` | Each supplier's score over time, with the reasons |
@@ -69,6 +69,24 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - **Within a class**, sealed cases, several cases, wholesale, PayPal, shops that already sell Bandai's games and large price drops come first.
 - **A hot offer's page** is read in every pass, where the shop's terms allow monitoring. The daily research verifies the other hot offers first.
 
+### Copies and repair
+
+`live-data.sh` with `keep.py` looks at the files whenever they are fetched and before they are published.
+
+- **Before publishing** every file must be readable and of the right shape, and none may have lost most of what it held when it was fetched. Otherwise nothing is published and the last good files stay.
+- **When fetched**, a damaged file that each pass makes again (cards, health, market and the like) is dropped with a warning. A damaged or missing file that holds history comes back from the newest copy, `live.json` and `state.json` always together. Without a copy the pass stops.
+- **If the branch is missing**, the newest copy takes its place. Without one the pass stops too. Only in a new repository is it right to start from nothing: set the repository variable `NT_FIRST_PASS` to `true` for one pass, and delete it afterwards.
+- **Copies.** The first whole pass of each UTC day adds a folder to the branch `live-data-backup`, which holds the last 14 days in one commit. Unchanged files are stored once, so on 31 December 2026 one copy took about 4 MB. A copy that fails holds back nothing, and the next pass tries again. A push with the workflow's own token starts no workflow.
+- **Saving** is all or nothing. A pass writes to a folder of its own and then moves everything into place. A run that stopped halfway is finished or forgotten by the next one. Messages leave before the save, so after a crash one may come twice, and none is lost.
+
+To go back to an earlier day:
+
+1. In GitHub: **Actions, Monitor, Run workflow**, and write the day in `restore_from`, such as `2026-12-30`, or `newest`. The pass starts from that copy, reads the pages that are due and publishes.
+2. The log of the step "Fetch the last pass" says which day was used. If there is no such day it lists those there are, and changes nothing.
+3. What was read after that day is gone from the public files, so messages of those days may come again.
+
+When a pass says that a file holds much less than before and that is right, run it by hand with `accept_shrink`. To look at a copy without changing anything: `git fetch origin live-data-backup`, then `git show FETCH_HEAD:2026-12-30/live.json`.
+
 ### Rules of the history
 
 - An attempt is not a verification. A page that did not answer moves only the attempt and leaves the last good value; it never makes a product sold out.
@@ -77,6 +95,10 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - Where a shop's post and its listing disagree, both values are published with their links.
 - Important changes become messages; the rest stays in the log. What was filled in for the first time is not news.
 - How often a page should be read is set in `intervals` in `data/agent.json`: 5 minutes for a hot offer, 15 for a good one or a near deadline, 30 for open pre-orders and Bandai's pages, 60 for the rest, and half as often for what stood still for two weeks. These are targets. A pass comes about every half an hour, so a shorter one means every pass. Shopify's shops count all requests from GitHub together, so theirs stay at the pace in `data/watch.json` unless something urgent depends on them. A page is asked for with its ETag where the site gives one, and then not sent again if it did not change. None of the 16 pages followed on 23 December 2026 gave one.
+- `measured_minutes` in `live.json` is the real time between the last good readings of a page, beside its target in `every_minutes`.
+- An offer is `monitored` only while its page was read within three turns of it, at least 24 hours and at most 36. An open offer that nobody read for 36 hours is `pending`. When its page is no longer watched, it keeps what the program last read. `read_by` says who read it.
+- A page that answers "gone" twice, an hour apart, sells nothing: the state becomes unknown and the offer unavailable, with the time in `gone_at`.
+- Shopify answers a machine a few times and then refuses. So the games take turns: in every second whole pass and every third short one (every third whole one without short passes) another game asks Shopify first, and Naruto leaves it alone. Whoever asks first begins with the two refused pages that waited longest. No shop is asked more often for it, and a refusal still ends that part of the pass.
 
 - Around a verified official sale or release, from two days before to two days after, Bandai's pages and the shops' pages of that edition are read as often as a good offer's. An unconfirmed date changes nothing.
 
@@ -85,15 +107,16 @@ The score alone never makes an offer hot. `hot.py` runs eleven checks, each with
 - **Shops and Bandai are polled.** None of them offers a public feed of changes, so nothing here learns of a change before it reads the page again. `latency_minutes` in `health.json` is the measured age of the readings.
 - **Events** are the owner's commands and buttons in Telegram, which arrive at the bot's Worker at once, and a finished research run, which starts a pass itself.
 - **A pass can't report that it did not come.** `health.json` says when the next is due, and the site and the Worker compare that with the clock. After 75 minutes the monitoring counts as stopped. The first pass after a gap records it as an incident.
-- **The bot can't report that it stopped.** So every whole pass asks its Worker for `/health` (`guard.py`) and tells Discord, and Telegram without the Worker, once when the bot, its messages or the short passes stop and once when they are back. `watchdog.json` remembers what was told. A reliable shop whose awaited pages were not read for 12 hours is told in the same way, through the outbox.
+- **The bot can't report that it stopped.** So every whole pass asks its Worker for `/health` (`guard.py`) and tells Discord, and Telegram without the Worker, once when the bot, its messages or the short passes stop and once when they are back. `watchdog.json` remembers what was told. It does the same when another game was not read for 75 minutes. A reliable shop of any game whose awaited pages were not read for 12 hours is told in the same way, through the outbox. When over 40% of a game's pages are older than a day, or its open offers are at the median, one incident says so for all of them, until it is under 30%. Two refused runs of the research in a row are an incident as well.
 - **Nothing is lost between a pass and a message.** An event is written before it is sent and keeps its id, so a sender that was down finds what it missed and one that notes the ids it sent repeats nothing. If the machine stops before it publishes, the next pass finds the same changes again.
 - **One sender.** `alerts.telegram` in `data/agent.json` says who sends to Telegram: `github`, this job, or `worker`, the bot.
 
 ### The evidence vault
 
-The change log says what changed. `evidence.py` says how each value is known. A reading holds the value, its link, when it was first and last found, whether the monitoring or the research read it, which part of the monitoring, the run, a short excerpt, the confidence and a fingerprint.
+The change log says what changed. `evidence.py` says how each value is known. A reading holds the value, its link, when it was first and last found, whether the monitoring or the research read it, which part of the monitoring and in which version (`reader`), the page's own price and stock marks (`raw`, at most 160 characters), the run, a short excerpt, the confidence and a fingerprint.
 
 - The same value found again only moves the last date. Another value, or other wording behind it, is a new reading beside the old one. A value that is stated no longer is a reading too.
+- An older page that says otherwise is filed below what is known now. A shop that shows one visitor dollars and the next one euros did not change its price.
 - The fingerprint covers the value and the wording it was taken from, not the whole page, which changes with every visit.
 - The confidence is high for what a business says on its own page about its own rules, and for official sources; medium for an asking price that a program read in the shop itself, or that a second source repeats; low for one unconfirmed source or a third party's word.
 - A reading from before runs were logged has no run. It is left empty, not guessed.
@@ -115,9 +138,9 @@ Claude, daily ──> its own claude/ branch ──> Check and deploy ──> Pu
 
 1. A fresh Claude session follows `research/AGENT.md`. `ntintel.research due` gives it the day's list from `freshness.json` and `trust.py`: problems the monitoring found, whatever is overdue, keywords and backlog entries. Each look is noted in `data/checks.json`, failures too.
 2. It pushes data and a record of the run. The numbers in the record are counted from the data, not claimed.
-3. `publish-research.yml` runs from the default branch. It first looks at which files changed, before checking any of them out. It refuses anything but the listed data files, deleted records, a flood of new ones, and a supplier made "verified".
+3. `publish-research.yml` runs from the default branch. It first looks at which files changed, before checking any of them out. It refuses anything but the listed data files, deleted records, a flood of new ones, a supplier made "verified", and the dangerous changes in [SECURITY.md](SECURITY.md). It joins the findings with the default branch record by record (`merge.py`): what each side added stays, and of two readings of one offer the later one counts. If the branch moved meanwhile it tries once more.
 4. What passes becomes one commit with a summary, and the site is tested and deployed. When nothing changed there is no commit.
-5. Every outcome reaches the run log. If no run starts for 27 hours, the monitoring says so in the feed and through the channels.
+5. Every outcome reaches the run log. If no run starts for 9 hours (the 6 between two turns and 3 more), the monitoring says so in the feed and through the channels.
 
 ### How a finding travels in the local copy
 
