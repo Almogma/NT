@@ -20,15 +20,19 @@ What the shop itself says about shipping, payments, terms and contacts stays in 
 ## How the score works
 
 - Seven parts, with the weights 15 identity, 25 independent reviews, 20 trading history, 15 orders delivered, 10 payment protection, 10 published policies, 5 contact details.
-- Each part has a value and a confidence. A part with no evidence is left out of the score and lowers the **coverage** instead. Missing is never counted as bad.
+- Each part has a value and a confidence. A part with no evidence is left out of the score and lowers the **coverage** instead. Missing is not counted as bad, with one exception: when a page's share of one star reviews is unknown, the largest share that its average allows is used. An average of 4.8 allows 5%, and one of 3.0 allows 50%.
+- So a score can still rise by a few points when something weak is no longer known, because the other parts then weigh more. No honest small rule closes that: to count what is unknown as bad would punish every shop that nobody looked into yet. What is known to be weak therefore also works outside the score, whatever the score says. Orders that mostly go wrong (`fulfilment_weak`), a payment that is not protected or not known, a serious risk and an open sign each keep an offer from being hot.
 - No score is given below 50% coverage, or when nothing comes from an independent source. A domain date alone is not enough.
 - "Highly credible" needs 75% coverage. Without it the score stops at 89.
 - "Credible" needs at least 5 reviews of orders at the shop itself. With fewer the score stops at 74, because papers in order do not show that buyers were served.
 - What a rating is of is its `basis`: `own_orders`, `physical_store`, `other_channel` (such as its shop on eBay), or `unsourced` when nobody says where the number comes from. Google counts as `physical_store` unless the page shows otherwise, and every other page as `own_orders`. Ratings of a place or of another site yield to ratings of orders, and show no orders. An unsourced one counts for nothing.
+- A rating that a directory quotes is judged by one rule for every shop on it. It is a Google rating when the page says so, of the number or of the reviews it shows. When the page gives no date, the date of the newest review it shows is its `as_of`. When it names no source, it is `unsourced`.
 - A review page weighs half when it was last read more than 12 months ago, and nothing after 24.
 - What a shop says of its own age counts only as far back as its domain goes, and not at all while no domain date is on file.
 - Risks take off 1 to 25 points each by severity, 40 at most. A risk of severity 4 or 5 keeps the score at 59 or below.
 - When 40% or more of all reviews are one star, the score stops at 69. Google ratings are mostly about the physical store, so they are left out of this count when the other pages hold at least 20 reviews.
+- Several recent reports of goods that never came are a sign that waits for a person, even when nobody filed a risk. Until then nothing is recommended of that shop.
+- A complaint that is known to be about other goods than cards (`cards` is `false`) stays on the shop's page, and does not make the shop a high risk for cards. When `cards` is left out it may be about cards, so it counts.
 - A high price is not a credibility risk.
 - Reviews that a store asked for weigh half. Complaints older than 12 months, or with no date, weigh half.
 
