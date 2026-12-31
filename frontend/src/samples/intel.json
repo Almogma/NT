@@ -4,7 +4,11 @@
  "counts": {
   "suppliers": 346,
   "suppliers_verified": 185,
+  "suppliers_credible": 170,
   "suppliers_active": 25,
+  "stores_open": 25,
+  "offers_open": 57,
+  "offers_unread": 4,
   "preorders": 57,
   "in_stock": 0,
   "grades": {

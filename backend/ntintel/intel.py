@@ -12,7 +12,8 @@ from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel.connectors import OPEN
+from ntintel.allocation import PROVEN, terms_of
+from ntintel.connectors import OPEN, is_opening, is_restock
 from ntintel.credibility import assess
 from ntintel.dataset import AllocationTerms, Dataset, Supplier
 from ntintel.dimensions import Dimension, dimensions
@@ -26,11 +27,13 @@ from ntintel.risks import Signal, signals
 from ntintel.rules import rules
 from ntintel.runs import EVERY_MINUTES, Runs
 from ntintel.sites import Sites
+from ntintel.trust import Trust
 
 DAY = timedelta(hours=24)
 SMALLEST_MOVE = 1  # percent. A shop that rounds its price did not make it cheaper.
 EVENTS_FOR = timedelta(days=7)
 MOST_EVENTS = 150
+MOST_OF_A_KIND = 60  # so that a day of new listings does not push out the week's restocks
 MOST_REVIEWS = 120
 GOOD: tuple[Grade, ...] = ("critical", "exceptional", "strong")
 
@@ -157,8 +160,13 @@ class Deadline(Model):
 
 class Counts(Model):
     suppliers: int
-    suppliers_verified: int  # named by Bandai, or credible by the evidence
-    suppliers_active: int  # something of theirs can be ordered now
+    suppliers_verified: int  # that pass the strict rule of sites.py
+    suppliers_credible: int | None = None  # named by Bandai, or with a credible score
+    # From here to in_stock one rule: read within the day, can be ordered, and not high risk.
+    suppliers_active: int  # the same number as stores_open, for older copies of the site
+    stores_open: int = 0
+    offers_open: int = 0
+    offers_unread: int | None = None  # that were open when last read, longer ago
     preorders: int
     in_stock: int
     grades: dict[str, int]
@@ -203,8 +211,9 @@ def build(
     bot: BotDelivery | None,
     channels: Iterable[Channel],
     now: datetime,
+    trust: Trust | None = None,
 ) -> tuple[Intel, Profiles]:
-    return Builder(data, ranked, changes, sites, now).run(runs, sources, bot, channels)
+    return Builder(data, ranked, changes, sites, now, trust).run(runs, sources, bot, channels)
 
 
 class Builder:
@@ -215,9 +224,13 @@ class Builder:
         changes: list[Change],
         sites: Sites | None,
         now: datetime,
+        trust: Trust | None = None,
     ) -> None:
         self.data, self.ranked, self.changes = data, ranked, changes
-        self.sites, self.now = sites, now
+        self.sites, self.now, self.trust = sites, now, trust
+        self.terms: dict[str, list[AllocationTerms]] = defaultdict(list)
+        for row in data.allocations:
+            self.terms[row.supplier].append(row)
         self.items = {o.id: o for o in ranked.items}
         self.suppliers = {s.id: s for s in data.suppliers}
         self.records = {c.supplier: c for c in data.credibility}
@@ -265,7 +278,7 @@ class Builder:
             generated_at=self.now,
             counts=self._counts(ready, events, reviews),
             operations=state,
-            events=events[:MOST_EVENTS],
+            events=_newest(events),
             reviews=reviews[:MOST_REVIEWS],
             allocations=self._allocations(),
             deadlines=self._deadlines(),
@@ -282,7 +295,11 @@ class Builder:
         found = {}
         for supplier in self.data.suppliers:
             record, offers = self.records.get(supplier.id), self.offers[supplier.id]
-            signs = signals(supplier, record, offers, about[supplier.id], self.sites, self.now)
+            watched = self.trust.suppliers.get(supplier.id) if self.trust else None
+            flags = watched.flags if watched else []
+            signs = signals(
+                supplier, record, offers, about[supplier.id], self.sites, self.now, flags
+            )
             scores = dimensions(supplier, record, offers, signs, self.now)
             found[supplier.id] = Profile(dimensions=scores, risks=signs)
         return found
@@ -315,7 +332,7 @@ class Builder:
                 ask("stale", item.id, ["stale"], 2, **where)
             if item.conflicts:
                 ask("conflict", item.id, sorted({c.field for c in item.conflicts}), 3, **where)
-            if "price_too_low" in item.grade_because:
+            if "price_too_low" in item.gates:
                 ask("price", item.id, ["price_too_low"], 4, **where)
             if item.promising:
                 ask("promising", item.id, item.grade_because, 3, **where)
@@ -337,6 +354,7 @@ class Builder:
 
     def _events(self) -> list[Event]:
         found = []
+        self.known = _known_before(self.changes)
         for change in self.changes:
             if self.now - change.at > EVENTS_FOR:
                 continue
@@ -345,12 +363,16 @@ class Builder:
         return sorted(found, key=lambda e: (e.detected_at, e.id), reverse=True)
 
     def _event(self, change: Change) -> Event | None:
-        kind = _kind(change)
+        kind = _kind(change, self.known.get(change.id, change.before))
         if kind is None:
             return None
         item = self.items.get(change.ref) if change.record == "opportunity" else None
         if change.record == "opportunity" and item is None:
             return None
+        if kind in ("price_drop", "price_rise") and item and item.state not in OPEN:
+            return None
+        if kind in ("new_supplier", "credibility") and not self.offers.get(change.ref):
+            return None  # It sells nothing of this game.
         supplier = self.suppliers.get(change.supplier or "")
         evidence = _evidence(change)
         return Event(
@@ -386,6 +408,8 @@ class Builder:
             return "recheck_cost"
         if kind in ("official_price", "release"):
             return "read_official"
+        if supplier and supplier.status in ("high_risk", "blacklisted"):
+            return "avoid"
         if kind in ("new_supplier", "credibility"):
             known = supplier and self.scores[supplier.id] is not None
             return "follow" if known else "wait_for_score"
@@ -434,9 +458,7 @@ class Builder:
         return rows
 
     def _terms(self, item: Opportunity) -> AllocationTerms | None:
-        own = [r for r in self.data.allocations if r.supplier == item.supplier]
-        exact = next((r for r in own if r.products and item.product in r.products), None)
-        return exact or next((r for r in own if r.products is None), None)
+        return terms_of(self.terms[item.supplier or ""], item.supplier or "", item.product)
 
     # ---------- What is coming ----------
 
@@ -495,13 +517,22 @@ class Builder:
         least = rules().grades.min_credibility
         sure = {name for name, score in self.scores.items() if (score or 0) >= least}
         verified = {s.id for s in self.data.suppliers if s.status == "verified_supplier"}
+        listed = self.sites.suppliers.values() if self.sites else ()
         grades = Counter(o.grade for o in self.ranked.items if o.grade)
+        hours = timedelta(hours=rules().operations.read_hours)
+        safe = [o for o in ready if o.origin == "offer" and o.grade != "high_risk"]
+        now = [o for o in safe if self.now - o.verified_at <= hours]
+        stores = len({o.supplier for o in now})
         return Counts(
             suppliers=len(self.data.suppliers),
-            suppliers_verified=len(verified | sure),
-            suppliers_active=len({o.supplier for o in ready if o.supplier}),
-            preorders=sum(o.state == "preorder" for o in ready),
-            in_stock=sum(o.state == "in_stock" for o in ready),
+            suppliers_verified=sum(s.listed for s in listed),
+            suppliers_credible=len(verified | sure),
+            suppliers_active=stores,
+            stores_open=stores,
+            offers_open=len(now),
+            offers_unread=len(safe) - len(now),
+            preorders=sum(o.state == "preorder" for o in now),
+            in_stock=sum(o.state == "in_stock" for o in now),
             grades={g: grades[g] for g in GRADES},
             new_suppliers_24h=lately["new_supplier"],
             restocks_24h=lately["restock"],
@@ -513,20 +544,48 @@ class Builder:
         )
 
 
-def _kind(change: Change) -> EventKind | None:
-    """None for what is no news: a gap that research filled is not a change of the world."""
+def _newest(events: list[Event]) -> list[Event]:
+    """Newest first, and not all of one kind."""
+    kept, count = [], Counter[str]()
+    for event in events:
+        count[event.kind] += 1
+        if count[event.kind] <= MOST_OF_A_KIND:
+            kept.append(event)
+    return kept[:MOST_EVENTS]
+
+
+def _known_before(changes: Iterable[Change]) -> dict[str, str | None]:
+    """For each change from an unknown state, the last state that was known. A page that did not say
+    for some hours opened nothing when it said it again."""
+    last: dict[str, str] = {}
+    found = {}
+    moves = [c for c in changes if c.record == "opportunity" and c.field in ("added", "state")]
+    for change in sorted(moves, key=lambda c: c.at):
+        if change.before not in (None, "unknown"):
+            last[change.ref] = change.before
+        if change.before == "unknown":
+            found[change.id] = last.get(change.ref, "unknown")
+        if change.after not in (None, "unknown"):
+            last[change.ref] = change.after
+    return found
+
+
+def _kind(change: Change, before: str | None) -> EventKind | None:
+    """None for what is no news: a gap that research filled is not a change of the world. `before`
+    is the last state that was known."""
     match change.record, change.field:
         case "opportunity", "added":
-            return "new_listing"
+            return None if change.after == "sold_out" else "new_listing"
         case "opportunity", "state":
             if change.after == "sold_out":
                 return "sold_out"
-            if change.after in OPEN and change.before not in OPEN and change.before != "unknown":
-                return "preorder_opened" if change.after == "preorder" else "restock"
-        case "opportunity", "price" if change.price and change.price.percent:
-            if abs(change.price.percent) < SMALLEST_MOVE:
+            if is_opening(before, change.after) and before != "unknown":
+                return "restock" if is_restock(before, change.after) else "preorder_opened"
+        case "opportunity", "price" if change.price and change.price.before_minor:
+            was, now = change.price.before_minor, change.price.after_minor
+            if 100 * abs(now - was) < SMALLEST_MOVE * was:
                 return None
-            return "price_drop" if change.price.percent < 0 else "price_rise"
+            return "price_drop" if now < was else "price_rise"
         case "msrp", ("price" | "added") if change.after:
             return "official_price"
         case "product", ("added" | "release_date"):
@@ -575,7 +634,9 @@ def _status(item: Opportunity, said: AllocationTerms | None):
     kind = item.allocation.kind if item.allocation else "unconfirmed"
     if kind == "in_hand":
         return "released"
-    if said and said.guaranteed and said.guaranteed.value == "yes":
+    # A promise of goods that nobody confirmed, or that may still be cut, is only a promise.
+    cut = said is not None and said.reducible is not None and said.reducible.value == "yes"
+    if said and said.guaranteed and said.guaranteed.value == "yes" and kind in PROVEN and not cut:
         return "guaranteed"
     if kind in ("distributor_confirmed", "retailer_confirmed"):
         return "supplier_confirmed"

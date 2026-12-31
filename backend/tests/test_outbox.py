@@ -20,9 +20,10 @@ from ntintel.dataset import Money, ShippingRate, read_dataset
 from ntintel.fetch import FetchError, Unchanged
 from ntintel.games import GAME
 from ntintel.history import Change
+from ntintel.hot import DANGERS
 from ntintel.items import Item, Text
 from ntintel.opportunities import Rating
-from ntintel.outbox import MOST_AT_ONCE, OF_A_SHOP, Event, Outbox, _never_told, build
+from ntintel.outbox import MOST_AT_ONCE, OF_A_SHOP, Event, Outbox, _never_told, build, trusted
 from ntintel.review import Review
 
 HOUR = timedelta(hours=1)
@@ -834,3 +835,44 @@ def test_a_refusal_or_a_long_wait_is_left_for_the_next_pass(no_waiting, answers,
     with pytest.raises(AlertError):
         alerts.configured(DISCORD, client)["discord"](MESSAGE)
     assert not left and len(no_waiting) == asked - 1
+
+
+@pytest.mark.parametrize(
+    ("reviews", "orders", "said"),
+    [
+        (None, None, "No customer reviews were found"),
+        (900, 0, "No reviews of online orders were found"),
+        (900, 3, "Few reviews of online orders were found: 3"),
+        (900, 40, None),
+    ],
+)
+def test_news_of_a_shop_says_that_nobody_reviewed_it(days, reviews, orders, said):
+    days.check()
+    shown = next(o for o in days.files.opportunities.items if o.unit == "starter_deck")
+    offer = shown.model_copy(
+        update={"credibility": 74, "gates": [], "state": "preorder", "route": "direct"}
+    )
+    shop = {"id": offer.supplier, "name": "Shop", "credibility": 74}
+    shop |= {"reviews": reviews, "order_reviews": orders}
+    about = {"kind": "new_supplier", "supplier": offer.supplier, "id": "s"}
+    fresh = item(**about, title=Text(en="New shop: Shop", he="חנות חדשה: Shop"))
+    waits = event(id="q", key=f"new_supplier:supplier:{offer.supplier}", ref=offer.supplier)
+    for found, queue in (([fresh], []), ([], [waits])):
+        [told] = build(
+            found, [], [offer], None, card=lambda o: {}, shops={offer.supplier: shop},
+            label=lambda o: WORDS, page=lambda o: "https://site.test", now=NOW, queue=queue,
+        )  # fmt: skip
+        assert "push" in told.tags
+        if said:
+            assert told.title.en.endswith(f". {said}") and "ביקורות" in told.title.he
+        else:
+            assert "review" not in told.title.en
+
+
+@pytest.mark.parametrize("gate", sorted(DANGERS))
+def test_what_is_dangerous_is_never_pushed(days, gate):
+    days.check()
+    shown = next(o for o in days.files.opportunities.items if o.unit == "booster_box")
+    good = {"credibility": 90, "state": "in_stock", "route": "direct", "gates": []}
+    assert trusted(shown.model_copy(update=good))
+    assert not trusted(shown.model_copy(update=good | {"gates": [gate]}))

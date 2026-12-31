@@ -31,6 +31,7 @@ from ntintel.cloud import (
     _shares_a_limit,
 )
 from ntintel.connectors import OPEN, is_opening, is_reopening, is_restock
+from ntintel.credibility import takes_paypal
 from ntintel.dataset import Dataset, Watch, comes_later
 from ntintel.games import GAME
 from ntintel.hot import CREDIBLE_SHOP, UNITS, Reviews, good_price, premium_of, read_reviews, refused
@@ -416,7 +417,8 @@ class Review:
         limits = self.settings.thresholds
         ready = []
         for kind, change in found:
-            rating, seen = self.ratings.get(change.ref), read_reviews(records.get(change.ref))
+            rating = self.ratings.get(change.ref)
+            seen = read_reviews(records.get(change.ref), self.now.date())
             score = rating.score if rating else None
             offers = [o for o in ranked.items if o.supplier == change.ref and o.state in OPEN]
             trusted = (score or 0) >= history.CREDIBLE and seen is not None
@@ -459,7 +461,7 @@ class Review:
                     reviews=seen.count if seen else None,
                     rating=seen.rating if seen else None,
                     ships_to_israel=supplier.shipping.status,
-                    paypal=supplier.accepts_paypal,
+                    paypal=takes_paypal(supplier, records.get(supplier.id)),
                 )
 
     def _add_summary(self, count: int) -> None:

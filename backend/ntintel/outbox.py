@@ -13,10 +13,11 @@ from typing import Any, Literal, get_args
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.connectors import OPEN, is_opening, is_restock
+from ntintel.credibility import RULES
 from ntintel.dataset import comes_later
 from ntintel.games import GAME, HOME
 from ntintel.history import Change, digest
-from ntintel.hot import CREDIBLE_SHOP, FAR_BELOW, UNITS, premium_of
+from ntintel.hot import CREDIBLE_SHOP, DANGERS, FAR_BELOW, SHOP_DANGERS, UNITS, premium_of
 from ntintel.items import Item, Text, in_language
 from ntintel.opportunities import Opportunity
 
@@ -114,7 +115,6 @@ AT_SHOPS = ("case_offer", "box_offer")
 MOVES = ("new_listing", "preorder_open", "restock", "price_down", "social_post", *AT_SHOPS)
 ARRIVES = ("ships_israel_new", "shipmycards_confirmed")
 LEAST_DROP = 0.99  # a smaller one is a shop rounding its price
-DANGERS = {"supplier_high_risk", "preorders_broken"}
 OF_A_SHOP = 3  # products of one shop that get a message of their own in one pass
 MOST_AT_ONCE = 6  # messages of one pass. What is left becomes one list
 # The bot sends these three whatever their tags are.
@@ -263,6 +263,20 @@ def wanted(
     return first.kind in OFFICIAL and first.priority == 1
 
 
+def _with_reviews(title: Text, shop: dict) -> Text:
+    """A shop can be credible with no review of an order at it, and its news says so."""
+    if not shop.get("reviews"):
+        en, he = "No customer reviews were found", "לא נמצאו ביקורות של לקוחות"
+    elif not (orders := shop.get("order_reviews", shop["reviews"])):
+        en, he = "No reviews of online orders were found", "לא נמצאו ביקורות על הזמנות באתר"
+    elif orders < RULES["credible_min_reviews"]:
+        en = "Few reviews of online orders were found: " + str(orders)
+        he = "נמצאו מעט ביקורות על הזמנות באתר: " + str(orders)
+    else:
+        return title
+    return Text(en=f"{title.en}. {en}", he=f"{title.he}. {he}")
+
+
 def _wanted_offer(about: list[Item], offer: Opportunity) -> bool:
     if offer.unit not in TOLD or offer.state not in OPEN:
         return False
@@ -336,7 +350,7 @@ def build(
             about = item.source.removeprefix("health:")
         news.setdefault(ref or f"{category_of(item)}:{about}:{item.id}", []).append(item)
 
-    risky = {o.supplier for o in items.values() if DANGERS & {*o.gates}}
+    risky = {o.supplier for o in items.values() if SHOP_DANGERS & {*o.gates}}
     credible = {id: shop for id, shop in shops.items() if id not in risky}
     sold: dict[str, list[Opportunity]] = {}
     for offer in items.values():
@@ -389,6 +403,8 @@ def build(
             event.card = card(near)
         elif not offer and first.unit and first.language:
             event.title = in_language(first.title, first.language)
+        if first.kind == "new_supplier" and event.supplier:
+            event.title = _with_reviews(first.title, event.supplier)
         event.tags = _tags(event, near, first)
         rise = rises.get(first.supplier or "") if first.kind == "record_changed" else None
         if rise and not offer:
@@ -410,9 +426,12 @@ def build(
                 tags=["push", "trusted"],
                 priority=2,
                 ref=shop,
-                title=Text(
-                    en=f"A shop found credible: {name}, {score}/100",
-                    he=f"חנות שנמצאה אמינה: {name}, {score}/100",
+                title=_with_reviews(
+                    Text(
+                        en=f"A shop found credible: {name}, {score}/100",
+                        he=f"חנות שנמצאה אמינה: {name}, {score}/100",
+                    ),
+                    shops[shop],
                 ),
                 url=f"{SITE}#/suppliers?id={shop}",
                 supplier=shops[shop],
