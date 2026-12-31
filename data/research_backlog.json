@@ -2044,5 +2044,16 @@
     "next_step": "Look for reviews, and see the price and the delivery countries in a browser.",
     "next_step_he": "לחפש ביקורות, ולראות בדפדפן את המחיר ואת מדינות המשלוח.",
     "found_at": "2026-12-31T12:05:00Z"
+  },
+  {
+    "id": "friends-collective-ch",
+    "name": "Friends Collective",
+    "country": "CH",
+    "website": "https://friends-collective.site/",
+    "reason": "A small online shop in Zurich that lists the English NT-01 box at CHF 109 and a case of 12 at CHF 1,308, both sold out with a notice by email. Orders are paid in advance. It delivers to the countries offered at checkout and names only Switzerland and Liechtenstein. No reviews of it were found.",
+    "reason_he": "חנות מקוונת קטנה מציריך, עם בוקס NT-01 באנגלית ב-109 פרנק וקייס של 12 ב-1,308 פרנק. שניהם אזלו, ואפשר לבקש הודעה במייל. ההזמנות משולמות מראש. היא שולחת למדינות שמופיעות בקופה, ומזכירה בשמן רק את שווייץ וליכטנשטיין. לא נמצאו עליה ביקורות.",
+    "next_step": "Look for reviews, and ask which countries it delivers to.",
+    "next_step_he": "לחפש ביקורות, ולשאול לאילו מדינות היא שולחת.",
+    "found_at": "2026-12-31T18:08:00Z"
   }
 ]
