@@ -8,6 +8,8 @@ import { Voice } from "./words";
 const MINUTE = 60_000;
 /** A whole pass keeps short ones waiting for up to 15 minutes, so a shorter time would be a false alarm. */
 const SILENT = 30 * MINUTE;
+/** What two sound clocks may differ by. */
+const AHEAD = 10 * MINUTE;
 
 /** What came of asking GitHub to start a workflow: its answer, or why nobody asked. 0 is no answer. */
 export type Asked = "no key" | number;
@@ -42,6 +44,16 @@ export async function look({ store }: Sender, health: Health | null, meta: Reado
   }
   if (meta.has("unread_told")) seen.news.push({ at: today, drop: ["unread_since", "unread_told"], title: (_, __, he) => (he ? "קובץ המצב של הניטור נקרא שוב." : "The monitoring's status file can be read again.") });
   else if (unread) await store.drop("unread_since");
+
+  // A time that has not come yet would hide a stop for as long as it is ahead. It says nothing of a stop either.
+  const newest = [last, health.quick_ok_at].filter((at) => at).toSorted((a, b) => Date.parse(b!) - Date.parse(a!))[0]!;
+  const ahead = Date.parse(newest) - now > AHEAD;
+  if (ahead !== meta.has("ahead_since")) {
+    seen.news.push(ahead
+      ? { at: today, set: [["ahead_since", today]], title: (_, when, he) => he ? `השעון של הניטור מקדים: הבדיקה האחרונה רשומה ל-${when(newest)}. עד שיתוקן, אי אפשר לדעת אם הניטור נעצר.` : `The monitoring's clock is ahead: its last check is dated ${when(newest)}. Until that is right, a stop cannot be noticed.` }
+      : { at: today, drop: ["ahead_since"], title: (_, __, he) => (he ? "השעון של הניטור שוב נכון." : "The monitoring's clock is right again.") });
+  }
+  if (ahead) return seen;
 
   seen.stopped = now - Date.parse(last) > (health.stopped_after_minutes ?? 90) * MINUTE;
   if (seen.stopped !== meta.has("stopped_since")) {

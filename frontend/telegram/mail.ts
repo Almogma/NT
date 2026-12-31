@@ -2,7 +2,7 @@
 import { assemble, bold, links, productLines, shippingLine, shopName, web, type Message } from "./render";
 import rules from "../../data/recognition.json";
 import type { Settings } from "./settings";
-import { ONE_PIECE, best, isBlister, isNaruto, orderable, reliable } from "./trust";
+import { ONE_PIECE, best, isBlister, isNaruto, reliable, wasOpen } from "./trust";
 import type { Card, Cards, ListedShop } from "./types";
 import { Voice, escape } from "./words";
 
@@ -82,16 +82,20 @@ export function senderOf(mail: Mail, suppliers: ListedShop[]): ListedShop | null
 export const strangerOf = (mail: Mail): string => tame(domainOf(mail.from) ?? "?");
 
 const NARUTO = new RegExp(`${rules.game}|(?<![a-z])${rules.own_code}[\\s-]?\\d{2}(?!\\d)`, "iu");
+/** Our own cards, whatever else the subject names. */
+const OURS = new RegExp(`(?<![a-z])${rules.own_code}[\\s-]?\\d{2}(?!\\d)|bandai`, "iu");
 const PIRATES = /one ?piece|ワンピース|(?<![a-z])(?:op|eb|prb|peb)[\s-]?\d{2}(?!\d)/iu;
 const WANTED_OF_PIRATES = /bl[ií]ster|sleeved|ann?ivers|周年/iu;
+/** The birthday of the shop itself, which says nothing about what it sells. */
+const PARTY = /(?<!\p{L})(?:our|shop(?:'s)?|store(?:'s)?|site|website|company|notre|nos|unser\p{L}*|nuestr\p{L}*|nostr\p{L}*|noss\p{L}*)\W+(?:[\p{L}\d.º°]+\W+)?ann?ivers\p{L}*(?!\W+(?:set|box|collection|edition|premium|card|booster|pack))|ann?ivers\p{L}*\W+(?:(?:sale|promo\p{L}*|discounts?|offers?|deals?|event|week|party|celebration)(?!\p{L})|(?:du|de|del|della|da|de la) (?:magasin|boutique|site|tienda|negozio|loja)(?!\p{L}))|^\W*(?:happy )?ann?ivers\p{L}*\s*[:!]|(?:店|当店|本店|ショップ)[^\s]{0,4}周年/giu;
 const OTHERS = new RegExp(`${rules.other_games}`, "iu");
 const STRANGE = /pok[eé]mon|yu-?gi-?oh|(?<![a-z])(?:magic|mtg|lorcana|digimon|gundam|riftbound|weiss|union arena|flesh (?:and|&) blood|star wars|warhammer|funko|lego)(?![a-z])|dragon ?ball|ポケモン|遊戯王/iu;
 /** Which game a subject speaks of. Null when it is one that the owner does not buy, or a part of One Piece that they did not ask for. The Gmail filter
  * also looks inside the mail, so a subject that names no game may still be about ours. */
 export function gameOf(subject: string): "naruto" | typeof ONE_PIECE | "unsaid" | null {
+  if (NARUTO.test(subject) && (OURS.test(subject) || !OTHERS.test(subject))) return "naruto";
   if (OTHERS.test(subject)) return null;
-  if (NARUTO.test(subject)) return "naruto";
-  if (PIRATES.test(subject)) return WANTED_OF_PIRATES.test(subject) ? ONE_PIECE : null;
+  if (PIRATES.test(subject)) return WANTED_OF_PIRATES.test(subject.replace(PARTY, "")) ? ONE_PIECE : null;
   return STRANGE.test(subject) ? null : "unsaid";
 }
 /** The switches in /settings that a mail listens to: any one of them is enough. */
@@ -119,7 +123,7 @@ export function mailMessage(mail: Mail, data: Cards, settings: Settings, muted: 
   const [game, stock] = [gameOf(mail.subject), STOCK.test(mail.subject)];
   if (!game || !SWITCHES[game === ONE_PIECE ? game : stock ? "stock" : "news"].some((c) => settings.categories.includes(c))) return null;
   const card = offerOf(mail, shop, data.cards);
-  if (card && stock && !orderable(card) && Date.parse(card.verification.verified_at) > Date.parse(mail.at)) return null;
+  if (card && stock && !wasOpen(card) && Date.parse(card.verification.verified_at) > Date.parse(mail.at)) return null;
   const [product, page] = [web(card?.url), web(shop.url)];
   const to = product ?? page;
   return {
