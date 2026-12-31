@@ -2008,10 +2008,10 @@
       },
       {
         "url": "https://nosolomerch.com/334-naruto-card-game",
-        "checked_at": "2026-12-30T16:26:00Z",
+        "checked_at": "2026-12-31T10:32:00Z",
         "kind": "retailer_page",
-        "text": "Its Naruto list shows the NT-01 box, the starter decks and the double pack out of stock. Only single NT-01 packs could still be ordered.",
-        "text_he": "ברשימת הנארוטו שלה בוקס NT-01, חפיסות ההתחלה והחבילה הכפולה אזלו. אפשר היה להזמין רק חבילות NT-01 בודדות.",
+        "text": "Its Naruto list shows the NT-01 box, the starter decks at EUR 23.33 and the double pack at EUR 16.25 out of stock. Only single NT-01 packs, at EUR 5.95, could still be ordered.",
+        "text_he": "ברשימת הנארוטו שלה בוקס NT-01, חפיסות ההתחלה ב-23.33 אירו והחבילה הכפולה ב-16.25 אירו אזלו. אפשר היה להזמין רק חבילות NT-01 בודדות, ב-5.95 אירו.",
         "quote": null
       }
     ],
@@ -52740,6 +52740,283 @@
       "restrictions": null,
       "insurance": null,
       "tracking": null
+    }
+  },
+  {
+    "id": "comic-planet-de",
+    "name": "Comic Planet",
+    "country": "DE",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.comicplanet.de/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "shop@comicplanet.de",
+        "source": {
+          "url": "https://www.comicplanet.de/comic-planet-service/impressum/",
+          "checked_at": "2026-12-30T16:26:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+49 541 76026207",
+        "source": {
+          "url": "https://www.comicplanet.de/comic-planet-service/impressum/",
+          "checked_at": "2026-12-30T16:26:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/",
+        "checked_at": "2026-12-31T07:16:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at EUR 129.99, three starter decks and the double pack. The product pages offer only a notice, with no order button yet.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-129.99 אירו, שלוש חפיסות התחלה ואת החבילה הכפולה. בעמודי המוצרים יש רק הודעה כשיהיה זמין, ועדיין אין כפתור הזמנה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.comicplanet.de/comic-planet-service/impressum/",
+        "checked_at": "2026-12-30T16:26:00Z",
+        "kind": "retailer_page",
+        "text": "The legal notice names Comic Planet GmbH & Co. KG in Osnabrück, with a register number and VAT number DE265157790.",
+        "text_he": "ההודעה המשפטית מציינת את Comic Planet GmbH & Co. KG באוסנבריק, עם מספר רישום ומספר מע״מ DE265157790.",
+        "quote": null
+      },
+      {
+        "url": "https://www.comicplanet.de/",
+        "checked_at": "2026-12-30T16:26:00Z",
+        "kind": "retailer_page",
+        "text": "The home page names stores in Osnabrück, Münster, Rheine and Duisburg.",
+        "text_he": "עמוד הבית מציין חנויות באוסנבריק, מינסטר, ריינה ודויסבורג.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Osnabrück",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.comicplanet.de/comic-planet-service/versand-und-zahlungsbedingungen/"
+      }
+    ],
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://www.comicplanet.de/",
+          "checked_at": "2026-12-30T16:26:00Z",
+          "kind": "retailer_page",
+          "text": "The PayPal logo is shown on the site.",
+          "text_he": "הסמל של PayPal מופיע באתר.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.comicplanet.de/comic-planet-service/allgemeine-geschaeftsbedingungen/",
+        "checked_at": "2026-12-31T10:32:00Z",
+        "kind": "retailer_page",
+        "text": "14 days to withdraw, with the refund within 14 days. The buyer pays for the return.",
+        "text_he": "14 יום לביטול, וההחזר בתוך 14 יום. הקונה משלם על ההחזרה.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.comicplanet.de/comic-planet-service/allgemeine-geschaeftsbedingungen/",
+        "checked_at": "2026-12-31T10:32:00Z",
+        "kind": "retailer_page",
+        "text": "The contract is made only when the goods are sent. If the shop's supplier does not deliver, the shop may withdraw and tells the buyer.",
+        "text_he": "החוזה נכרת רק כשהמוצר נשלח. אם הספק של החנות לא מספק, החנות רשאית לבטל ומודיעה לקונה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-31T10:32:00Z",
+    "verified_at": "2026-12-31T10:32:00Z",
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.comicplanet.de/comic-planet-service/allgemeine-geschaeftsbedingungen/",
+          "checked_at": "2026-12-31T10:32:00Z",
+          "kind": "retailer_page",
+          "text": "The terms say buyers outside Germany pay any customs and taxes, and name no country. The shipping page did not answer.",
+          "text_he": "בתנאים כתוב שקונים מחוץ לגרמניה משלמים מכס ומסים, בלי שמות של מדינות. עמוד המשלוחים לא נפתח.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "DHL",
+        "Deutsche Post"
+      ],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    }
+  },
+  {
+    "id": "tpk-hobby-games",
+    "name": "TPK Hobby & Games",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://tpkhobbygames.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@tpkhobbygames.com",
+        "source": {
+          "url": "https://tpkhobbygames.com/content/2-aviso-legal",
+          "checked_at": "2026-12-31T10:32:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+34 650 59 31 46",
+        "source": {
+          "url": "https://tpkhobbygames.com/content/2-aviso-legal",
+          "checked_at": "2026-12-31T10:32:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://tpkhobbygames.com/294-preventas-naruto-card-game-bandai",
+        "checked_at": "2026-12-31T10:32:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the English NT-01 box, three starter decks and the double pack. It asks EUR 20 for a box, which its terms treat as a deposit. The full price is not stated.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית, לשלוש חפיסות התחלה ולחבילה הכפולה. היא מבקשת 20 אירו לבוקס, ולפי התנאים שלה זו מקדמה. המחיר המלא לא כתוב.",
+        "quote": null
+      },
+      {
+        "url": "https://tpkhobbygames.com/content/2-aviso-legal",
+        "checked_at": "2026-12-31T10:32:00Z",
+        "kind": "retailer_page",
+        "text": "The legal notice names TPK Hobby & Games SL, tax number B56991045, with a shop in Zaragoza.",
+        "text_he": "ההודעה המשפטית מציינת את TPK Hobby & Games SL, מספר מס B56991045, עם חנות בסרגוסה.",
+        "quote": null
+      },
+      {
+        "url": "https://tpkhobbygames.com/content/3-terminos-y-condiciones-de-uso",
+        "checked_at": "2026-12-31T10:32:00Z",
+        "kind": "retailer_page",
+        "text": "The terms list payment by card, Bizum, PayPal and bank transfer in square brackets, as in a template that was not finished.",
+        "text_he": "בתנאים מופיעים כרטיס, Bizum,‏ PayPal והעברה בנקאית בסוגריים מרובעים, כמו בתבנית שלא הושלמה.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Zaragoza",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://tpkhobbygames.com/294-preventas-naruto-card-game-bandai"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://tpkhobbygames.com/content/1-entrega"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://tpkhobbygames.com/content/31-devoluciones"
+      }
+    ],
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://tpkhobbygames.com/content/3-terminos-y-condiciones-de-uso",
+        "checked_at": "2026-12-31T10:32:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order payment counts as a reservation and deposit. If the supply is cut, orders are filled by date and the rest are refunded in full.",
+        "text_he": "תשלום על הזמנה מוקדמת נחשב שריון ומקדמה. אם האספקה מקוצצת, ההזמנות מסופקות לפי תאריך והשאר מקבלים החזר מלא.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://tpkhobbygames.com/content/31-devoluciones",
+        "checked_at": "2026-12-31T10:32:00Z",
+        "kind": "retailer_page",
+        "text": "14 days to return unused goods in their packaging. Refunds usually take up to 10 working days after approval.",
+        "text_he": "14 יום להחזרת מוצר שלא נעשה בו שימוש, באריזה שלו. ההחזר מגיע בדרך כלל עד 10 ימי עבודה אחרי האישור.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2026-12-31T10:32:00Z",
+    "verified_at": "2026-12-31T10:32:00Z",
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://tpkhobbygames.com/content/1-entrega",
+          "checked_at": "2026-12-31T10:32:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page speaks only of mainland Spain and gives no list of countries. Israel is not mentioned.",
+          "text_he": "עמוד המשלוחים מדבר רק על ספרד היבשתית ולא נותן רשימת מדינות. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "Correos"
+      ],
+      "cost": {
+        "url": "https://tpkhobbygames.com/content/1-entrega",
+        "checked_at": "2026-12-31T10:32:00Z",
+        "kind": "retailer_page",
+        "text": "By weight, plus a handling fee. Free in mainland Spain from EUR 100.",
+        "text_he": "לפי משקל, ועוד דמי טיפול. חינם בספרד היבשתית מ-100 אירו.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": {
+        "url": "https://tpkhobbygames.com/content/1-entrega",
+        "checked_at": "2026-12-31T10:32:00Z",
+        "kind": "retailer_page",
+        "text": "Sent with a tracking number.",
+        "text_he": "נשלח עם מספר מעקב.",
+        "quote": null
+      }
     }
   }
 ]

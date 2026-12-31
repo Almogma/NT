@@ -1892,17 +1892,6 @@
     "found_at": "2026-12-29T22:01:00Z"
   },
   {
-    "id": "comic-planet-de",
-    "name": "Comic Planet",
-    "country": "DE",
-    "website": "https://www.comicplanet.de/",
-    "reason": "A tracking site lists its English NT-01 box, without a way to order. Trustpilot shows 3.4 from 10 reviews, and two buyers report orders that did not arrive. Its terms did not open for a program.",
-    "reason_he": "אתר מעקב מציג אצלה בוקס NT-01 באנגלית, בלי אפשרות להזמין. ב-Trustpilot יש לה 3.4 מ-10 ביקורות, ושני קונים מדווחים על הזמנות שלא הגיעו. התנאים שלה לא נפתחו לתוכנה.",
-    "next_step": "A person can read its terms and look for more reviews.",
-    "next_step_he": "אדם יכול לקרוא את התנאים ולחפש עוד ביקורות.",
-    "found_at": "2026-12-30T03:04:00Z"
-  },
-  {
     "id": "vault-theory-tcg",
     "name": "Vault Theory TCG",
     "country": "US",

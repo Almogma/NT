@@ -327,5 +327,8 @@
   "By invitation only. Read on the shop's home page.": "בהזמנה אישית בלבד. נקרא בעמוד הבית של החנות.",
   "Pre-orders are not guaranteed. The shop may cut quantities or cancel. The page shows a sold out label beside an active order button, and the shop's own list counts it as available.": "ההזמנה המוקדמת לא מובטחת. החנות יכולה לקצץ כמויות או לבטל. בעמוד מופיעה תווית \"אזל\" ליד כפתור הזמנה פעיל, וברשימה של החנות הוא נספר כזמין.",
   "Paid in full in advance. One factory sealed case of 12 boxes. The shop promises a full refund if its allocation is cut.": "משלמים את הסכום המלא מראש. קייס אחד אטום של 12 בוקסים. החנות מבטיחה החזר מלא אם ההקצאה שלה תקוצץ.",
-  "The page shows a sold out label beside an active order button, so it is not clear whether it can be ordered.": "בעמוד מופיעה תווית \"אזל\" ליד כפתור הזמנה פעיל, ולכן לא ברור אם אפשר להזמין."
+  "The page shows a sold out label beside an active order button, so it is not clear whether it can be ordered.": "בעמוד מופיעה תווית \"אזל\" ליד כפתור הזמנה פעיל, ולכן לא ברור אם אפשר להזמין.",
+  "Only a notice when it can be ordered. There is no order button yet.": "יש רק הודעה כשיהיה אפשר להזמין. עדיין אין כפתור הזמנה.",
+  "The amount is what the shop asks now. Its terms treat a pre-order payment as a deposit, and the page does not state the full price. It is marked as a pre-sale of 3 January 2027 and does not explain the date. Orders may be cut, with a full refund.": "זה הסכום שהחנות מבקשת עכשיו. לפי התנאים שלה תשלום בהזמנה מוקדמת הוא מקדמה, והעמוד לא מציין את המחיר המלא. כתוב בו מכירה מוקדמת של 3 בינואר 2027, בלי הסבר לתאריך. ייתכן שהזמנות יקוצצו, עם החזר מלא.",
+  "Listed as out of stock until release, with a reserve button and a stock notice, so it is not clear whether it can be ordered. The shop warns that orders may be cut or cancelled.": "רשום כאזל עד ההשקה, עם כפתור שריון ועם הודעה על מלאי, ולכן לא ברור אם אפשר להזמין. החנות מזהירה שהזמנות עלולות להתקצר או להתבטל."
 }
