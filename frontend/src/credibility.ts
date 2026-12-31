@@ -171,7 +171,8 @@ export const orderReviews = (record?: CredibilityRecord, day = today()): number 
 export const fewReviews = (record?: CredibilityRecord, day = today()): boolean => orderReviews(record, day) < rulesJson.credible_min_reviews;
 
 /**
- * One star reviews out of all reviews. A page that does not show its share counts as none.
+ * One star reviews out of all reviews. A page that does not show its share counts with the most that
+ * its average leaves room for, so that a share which nobody read never helps a shop.
  * Google ratings are mostly about the physical store, so they may not hide the other pages, once
  * those hold enough reviews to go by.
  */
@@ -181,7 +182,13 @@ export function manyUnhappy(record?: CredibilityRecord, day = today()): boolean 
   const enough = elsewhere.reduce((n, r) => n + r.count, 0) >= rulesJson.unhappy_least;
   const all = enough ? elsewhere : pages;
   const count = all.reduce((n, r) => n + r.count, 0);
-  return count > 0 && all.reduce((n, r) => n + r.count * (r.one_star_percent ?? 0), 0) >= rulesJson.unhappy_percent * count;
+  return count > 0 && all.reduce((n, r) => n + r.count * oneStarAtMost(r), 0) >= rulesJson.unhappy_percent * count;
+}
+
+function oneStarAtMost(r: ReviewProfile): number {
+  if (r.one_star_percent != null) return r.one_star_percent;
+  const missing = r.count * (r.scale - r.rating) / (r.scale - (r.scale === 5 ? 1 : 0));
+  return r.count ? 100 * Math.floor(missing + 1e-9) / r.count : 0;
 }
 
 function identity(s: Supplier, record?: CredibilityRecord): Category {
