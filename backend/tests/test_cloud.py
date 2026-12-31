@@ -196,8 +196,9 @@ def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
     # The two that were refused the longest ago start, and the others come after what was not.
     Busy.asked.clear()
     late = Pass(site.data, first.live, first.state, Busy(), START + timedelta(days=1))
-    order = [w.id for w in late._due() if counted(w)]
-    refused = {i for i in order if late.state.sources[i].last_status == 429}
+    due = [w for w in late._due() if counted(w)]
+    order = [*dict.fromkeys(w.url for w in due)]
+    refused = {w.url for w in due if late.state.sources[w.id].last_status == 429}
     assert len(refused) > AGAIN_FIRST and set(order[:AGAIN_FIRST]) <= refused
     assert set(order[-len(refused) + AGAIN_FIRST :]) == refused - set(order[:AGAIN_FIRST])
 
@@ -262,14 +263,18 @@ def test_a_refused_page_is_asked_again_however_many_others_are_due(site):
     for n, watch in enumerate({w.url: w for w in pages}.values()):
         if len(refused) == ASKED_AGAIN + 2:
             break
-        refused[watch.id] = state.sources[watch.id]
-        refused[watch.id].last_status = 429
-        refused[watch.id].last_attempt_at = START - timedelta(days=9, hours=-n)
-        refused[watch.id].next_run_at = START - timedelta(days=8)
-    order = [w.id for w in Pass(site.data, None, state, None, START, shop_pages=6)._due()]
-    again = [i for i in order if i in refused]
-    assert set(again) == set([*refused][:ASKED_AGAIN])  # those that waited longest
-    assert order[:AGAIN_FIRST] == again[:AGAIN_FIRST] == [*refused][:AGAIN_FIRST]
+        refused[watch.id] = watch
+        for same in every._on_page(watch):  # they are always asked for together
+            source = state.sources[same.id]
+            source.last_status = 429
+            source.last_attempt_at = START - timedelta(days=9, hours=-n)
+            source.next_run_at = START - timedelta(days=8)
+    due = Pass(site.data, None, state, None, START, shop_pages=6)._due()
+    waited = [w.url for w in refused.values()]  # the longest first
+    order = [*dict.fromkeys(w.url for w in due)]
+    again = [url for url in order if url in waited]
+    assert set(again) == set(waited[:ASKED_AGAIN])
+    assert order[:AGAIN_FIRST] == again[:AGAIN_FIRST] == waited[:AGAIN_FIRST]
     assert order.index(again[AGAIN_FIRST]) >= 6 + AGAIN_FIRST  # after the others
 
 
