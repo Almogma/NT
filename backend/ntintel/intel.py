@@ -573,6 +573,8 @@ def _known_before(changes: Iterable[Change]) -> dict[str, str | None]:
 def _kind(change: Change, known: str | None = None) -> EventKind | None:
     """None for what is no news: a gap that research filled is not a change of the world. `known`
     is the last state the log knows, for a change from before the log kept it."""
+    if change.rules:
+        return None
     before = change.stated or known or change.before
     match change.record, change.field:
         case "opportunity", "added":

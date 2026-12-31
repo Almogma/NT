@@ -6,7 +6,7 @@ research, or a calculation. No network and no database here.
 """
 
 import hashlib
-from collections.abc import Iterable, Mapping
+from collections.abc import Container, Iterable, Mapping
 from datetime import datetime
 from typing import Literal, get_args
 
@@ -102,6 +102,9 @@ class Change(Model):
     because: list[str] = []  # of a change of tier: gates, or "score"
     # Of a state after one that says nothing: what was said before that.
     stated: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    # We judge by other rules since this pass, and nothing else that is known moved. So it is in
+    # the history and is news to nobody.
+    rules: bool = Field(default=False, exclude_if=lambda ours: not ours)
 
     @property
     def since(self) -> str | None:
@@ -497,6 +500,19 @@ def _credibility(change: Change) -> Importance:
     if now is not None and now >= CREDIBLE and (before is None or before < CREDIBLE):
         return "high"
     return "medium"
+
+
+def by_our_rules(changes: Iterable[Change], rewritten: Container[str]) -> set[str]:
+    """In a pass that judges by other rules than the last: mark the judgements that only the rules
+    can have moved. `rewritten` are the suppliers whose own records changed meanwhile. Returns the
+    offers about which something else changed."""
+    changes = [*changes]
+    moved = {c.ref for c in changes if c.record == "opportunity" and c.field not in CALCULATED}
+    for change in changes:
+        if change.field not in CALCULATED or change.supplier in rewritten or change.ref in moved:
+            continue
+        change.rules, change.importance = True, "low"
+    return moved
 
 
 def opportunities(ranked: Opportunities | None) -> dict[str, Opportunity]:

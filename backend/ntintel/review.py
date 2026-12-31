@@ -13,6 +13,7 @@ from ntintel import (
     history,
     market,
     outbox,
+    rules,
     shipnews,
     trust,
 )
@@ -176,6 +177,9 @@ class Review:
         }
         self.workers: list[run_log.Worker] = []
         self.repeated = 0  # events that would have told the same thing again
+        self.ours = False  # we judge by other rules than the last pass did
+        self.moved: set[str] = set()  # then: the offers about which something else is new
+        self.rewritten: set[str] = set()  # and the suppliers whose records changed
 
     def run(self, report_now: bool) -> run_log.Run:
         told = len(self.pass_.found)
@@ -239,6 +243,7 @@ class Review:
             w.id: "failing" if self.state.sources[w.id].failures >= PROBLEM_AFTER else "ok"
             for w in self.pass_.watched
         }
+        self._compare_rules()
         before = self.state.facts
         now = history.gather(self.data, ranked, self.ratings, health, _hebrew())
         self.state.facts = now
@@ -253,6 +258,10 @@ class Review:
         )
         self._take_back_editions()
         self.changes = [c for c in self.changes if not self._same_price(c)]
+        if self.ours:
+            self.moved = history.by_our_rules(self.changes, self.rewritten)
+            self.moved |= {o.id for o in ranked.items if o.supplier in self.rewritten}
+            self._judged_by_rules(ranked)
         self._log(self.changes)
         log = self.files.changes
         moved = shipnews.recent(log.items, self.now, self.said)
@@ -266,6 +275,29 @@ class Review:
                 if item.discovered_at < item.changed_at:
                     item.flags.append("updated")
         return True
+
+    def _compare_rules(self) -> None:
+        """Without a memory of the last rules they count as others: then nobody can say that a
+        score moved by itself."""
+        known = {c.supplier: c for c in self.data.credibility}
+        now = {s.id: trust.record_of(s, known.get(s.id)) for s in self.data.suppliers}
+        before, self.state.records = self.state.records, now
+        self.ours, self.state.rules = self.state.rules != rules.marks(), rules.marks()
+        self.rewritten = {name for name in now if before.get(name, now[name]) != now[name]}
+
+    def _judged_by_rules(self, ranked: Opportunities) -> None:
+        for item in ranked.items:
+            if self._only_rules(item) and item.tier_changed and item.tier_changed.at == self.now:
+                item.tier_changed = None  # The page would tell it as something that happened.
+        self.state.raised += [
+            c.ref
+            for c in self.changes
+            if c.rules and c.field == "credibility"
+            if int(c.before or 0) < CREDIBLE_SHOP <= int(c.after or 0)
+        ]
+
+    def _only_rules(self, item: Opportunity) -> bool:
+        return self.ours and item.id not in self.moved
 
     def _keep_evidence(self, ranked: Opportunities) -> None:
         points = {(h.supplier, h.product, h.unit): h.points for h in self.live.history}
@@ -357,7 +389,9 @@ class Review:
 
     def _follow_trust(self) -> None:
         """Keep the history of every credibility score, and log what a person should look at."""
-        before, now = self.files.trust, trust.update(self.files.trust, self.data, self.now)
+        judged = {s.id for s in self.data.suppliers} - self.rewritten if self.ours else ()
+        before = self.files.trust
+        now = trust.update(before, self.data, self.now, judged)
         self.files.trust = now
         ours = {  # Moved only because we changed the method, which says nothing about the seller.
             name
@@ -395,6 +429,8 @@ class Review:
                     )
                     change.importance = history.importance(change, None)
                     found.append(change)
+        if self.ours:
+            history.by_our_rules(found, self.rewritten)
         self.changes += found
         self._log(found)
 
@@ -404,6 +440,9 @@ class Review:
         was, items = history.opportunities(earlier), history.opportunities(ranked)
         shops = []
         for item in ranked.items:
+            if self._only_rules(item):
+                self._tell_good_price(item, quietly=True)
+                continue
             old = was.get(item.id)
             before = old.tier if old else None
             if item.tier in HOT:
@@ -570,7 +609,7 @@ class Review:
             ),
         )
 
-    def _tell_good_price(self, item: Opportunity) -> bool:
+    def _tell_good_price(self, item: Opportunity, quietly: bool = False) -> bool:
         """Again only once it became cheaper, or closed and opened again. True when it was told."""
         if item.state not in OPEN:
             self.state.good.pop(item.id, None)
@@ -581,7 +620,7 @@ class Review:
         if told and told.currency == item.currency and item.price_minor >= told.price_minor:
             return False
         self.state.good[item.id] = GoodPrice(price_minor=item.price_minor, currency=item.currency)
-        if item.tier in HOT:  # A message of its own says it.
+        if item.tier in HOT or quietly:  # A message of its own says it.
             return True
         name = history.label(item, self.data)
         self._add_about(
@@ -936,7 +975,10 @@ class Review:
             now=self.now,
             counts={k: len(v) for k, v in files.report.sections.items()} if files.report else None,
             queue=files.outbox.events,
+            silent={o.id for o in ranked.items if self._only_rules(o)} | {*self.state.raised},
         )
+        waiting = outbox.never_told(files.outbox.events)
+        self.state.raised = sorted({*self.state.raised} & waiting)
         cooldown = timedelta(hours=self.settings.alerts.cooldown_hours)
         self.repeated = files.outbox.add(events, cooldown, self.now)
         files.cards = deck.deal(ranked.items)

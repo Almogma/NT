@@ -352,6 +352,10 @@ class State(Model):
     deliveries: list[system.Delivery] = []
     discord_after: str | None = None  # the last message read in the owner's own channel
     research_missed: date | None = None  # the last day its absence was reported
+    rules: str | None = None  # by which the last pass judged, see rules.py
+    records: dict[str, str] = {}  # of each supplier, a digest of what was written about it then
+    # Shops whose good score came with our own rules, which is no news.
+    raised: list[str] = Field(default=[], exclude_if=lambda shops: not shops)
 
 
 # ---------- Keeping state ----------

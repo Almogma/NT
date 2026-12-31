@@ -6,7 +6,7 @@ never sends an event twice. An event also stays on the site, whatever becomes of
 """
 
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Container, Iterable, Mapping
 from datetime import datetime, timedelta
 from typing import Any, Literal, get_args
 from urllib.parse import unquote
@@ -350,6 +350,7 @@ def build(
     now: datetime,
     counts: dict[str, int] | None = None,
     queue: Iterable[Event] = (),  # what earlier passes said
+    silent: Container[str] = (),  # offers and shops that only our own rules moved
 ) -> list[Event]:
     """One event for each offer that something happened to, and one for each other piece of news."""
     items = {o.id: o for o in ranked}
@@ -379,12 +380,12 @@ def build(
     risen = {
         c.ref
         for c in changes
-        if c.record == "supplier" and c.field == "credibility"
+        if c.record == "supplier" and c.field == "credibility" and not c.rules
         if int(c.before or 0) < CREDIBLE_SHOP <= int(c.after or 0)
     }
     rises = {
         shop: credible[shop].get("credibility") or 0
-        for shop in sorted(risen | _never_told(queue))
+        for shop in sorted(risen | {s for s in never_told(queue) if s not in silent})
         if shop in credible and shop in sold
     }
     at_url = {o.url: o for o in items.values()}
@@ -489,7 +490,9 @@ def build(
     told_of = {e.key for e in events}
     for offer in items.values() if earlier is not None else []:
         old = earlier.get(offer.id)
-        if offer.promising and not (old and old.promising) and offer.id not in told_of:
+        if offer.id in silent or offer.id in told_of:
+            continue
+        if offer.promising and not (old and old.promising):
             event = Event(
                 id=digest("promising", offer.id, now),
                 key=offer.id,
@@ -522,7 +525,7 @@ def _of_a_shop(event: Event) -> bool:
     return "push" in event.tags or event.key.startswith(("new_supplier:", "credible:"))
 
 
-def _never_told(queue: Iterable[Event]) -> set[str]:
+def never_told(queue: Iterable[Event]) -> set[str]:
     """Shops that were added before they had a good score, which was then no news for the owner."""
     added, told = set(), set()
     for event in queue:
@@ -556,7 +559,7 @@ def still_true(
     ordered now, and the news is not old. `offers` are None when nobody knows how they are."""
     known = None if offers is None else [*offers]
     by_id = {o.id: o for o in known or []}
-    selling = {o.supplier for o in known or [] if can_order(o) and trusted(o)}
+    selling = {o.supplier for o in known or [] if can_order(o, now) and trusted(o)}
     kept = []
     for event in events:
         about_shop = event.card is not None or event.supplier is not None

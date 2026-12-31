@@ -64,6 +64,8 @@ If you change the method, change both languages and add a case to the shared fil
 
 `trust.update()` scores every supplier again and returns the content of `trust.json` on the `live-data` branch. A new entry is written only when the score, its class or its coverage moved. Each entry says why: a review page, a finding, a risk, the shop's own record, age alone, or a change in our method.
 
+**When our own rules or weights change**, scores, classes and risks move although nothing happened at a shop. `rules.marks()` is a digest of the code and the settings that decide them, and `state.json` keeps the one of the last pass. In a pass where it differs, or where none is known yet, such a move is logged with `rules` and low importance: "our own rules changed". It is no event, no alert and not part of the daily report. What did happen in the same pass, such as a price or a new review, is told as always. If a file that is not in `CODE` in `rules.py` changes an outcome, raise `VERSION` there.
+
 It also raises flags for a person to look at, with the limits in `watch` in `data/scoring.json`: a falling rating, more one-star reviews, reviews that disappeared, many reviews at once, repeated complaints of the last 12 months about refunds, cancellations, allocations, pre-orders or goods that never came, and a falling score. A flag never changes the score and never calls a business fraudulent. A sudden change of the reviews keeps the shop's offers from being recommended until a person looked.
 
 In a review theme, `cards` is true when the buyers write about card games and false when they write only about other goods. Leave it out when the page does not say.

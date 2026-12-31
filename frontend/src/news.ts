@@ -101,7 +101,7 @@ export function allNews(): News[] {
   return [
     ...published.map((p): News => {
       const topic = topicOf(p);
-      const mine = concernsMe(p.supplier, p.product) || (p.record === "opportunity" && isFollowed("opportunity", p.ref));
+      const mine = !p.rules && (concernsMe(p.supplier, p.product) || (p.record === "opportunity" && isFollowed("opportunity", p.ref)));
       const level = p.importance ?? USUAL[topic];
       return { at: p.at, topic, mine, supplier: p.supplier, product: p.product, importance: mine ? raise(level) : level, published: p };
     }),

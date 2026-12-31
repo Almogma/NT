@@ -14,6 +14,7 @@ business fraudulent, and a page that could not be read changes nothing.
 import argparse
 import hashlib
 import json
+from collections.abc import Container
 from datetime import UTC, date, datetime, timedelta
 from typing import Literal, NamedTuple
 
@@ -130,6 +131,12 @@ class SupplierTrust(Model):
     evidence: Evidence  # behind the newest entry
 
 
+def record_of(supplier: Supplier, record: Credibility | None) -> str:
+    """A digest of all that we wrote down about one supplier."""
+    parts = [r.model_dump_json(exclude_defaults=True) for r in (supplier, record) if r]
+    return hashlib.sha256("".join(parts).encode()).hexdigest()[:12]
+
+
 class Trust(Model):
     """trust.json on the live-data branch."""
 
@@ -138,8 +145,9 @@ class Trust(Model):
     suppliers: dict[str, SupplierTrust]
 
 
-def update(before: Trust | None, data: Dataset, now: datetime) -> Trust:
-    """Score everybody again. An entry is added only where the outcome changed."""
+def update(before: Trust | None, data: Dataset, now: datetime, ours: Container[str] = ()) -> Trust:
+    """Score everybody again. An entry is added only where the outcome changed. `ours` are the
+    suppliers about whom nothing is new since the last time, although we judge by other rules."""
     records = {c.supplier: c for c in data.credibility}
     old = before.suppliers if before else {}
     today = now.astimezone(UTC).date()
@@ -153,6 +161,8 @@ def update(before: Trust | None, data: Dataset, now: datetime) -> Trust:
         entries = known.entries if known else []
         if known is None or _outcome(entries[0]) != (found.score, found.coverage, found.band):
             reasons = explain(known.evidence, evidence) if known else [Reason(kind="first")]
+            if known and supplier.id in ours and all(r.kind != "method" for r in reasons):
+                reasons.insert(0, Reason(kind="method"))
             entry = Entry(
                 at=now,
                 score=found.score,

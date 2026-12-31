@@ -304,7 +304,7 @@ def build_report(
 
     minimum = settings.thresholds.min_credibility
     for change in changes:
-        if change.at <= since or change.field == "removed":
+        if change.at <= since or change.field == "removed" or change.rules:
             continue
         item = by_id.get(change.ref)
         match change.record, change.field:
@@ -519,7 +519,7 @@ def build_weekly(
     now: datetime,
 ) -> Weekly:
     by_id = {o.id: o for o in ranked.items}
-    recent = [c for c in changes if c.at > since]
+    recent = [c for c in changes if c.at > since and not c.rules]
 
     def told(record: str, name: str) -> list[ReportItem]:
         return [_told(c, by_id.get(c.ref)) for c in recent if (c.record, c.field) == (record, name)]

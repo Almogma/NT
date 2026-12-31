@@ -63,6 +63,7 @@ export const lifecycle = {
   "news.method.monitoring": ["Seen by the monitoring", "זוהה בניטור"],
   "news.method.research": ["Found in the research", "נמצא במחקר"],
   "news.method.calculation": ["Calculated again from the evidence", "חושב מחדש מתוך הראיות"],
+  "news.method.rules": ["Our own rules changed, nothing at the shop", "הכללים שלנו השתנו, ולא משהו בחנות"],
   "news.method.browser": ["Noticed by this browser between visits", "זוהה בדפדפן הזה בין ביקורים"],
   "news.history": ["Change history", "היסטוריית שינויים"],
   "news.history.none": ["No change has been recorded yet. The history started on 23 December 2026.", "עוד לא נרשם שינוי. ההיסטוריה מתחילה ב-23 בדצמבר 2026."],

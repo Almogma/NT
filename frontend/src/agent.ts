@@ -455,6 +455,8 @@ export interface Change {
   product: string | null;
   /** Missing in a copy published before changes said how they were found, which a browser may still hold. */
   method?: "monitoring" | "research" | "calculation";
+  /** Only our own rules or weights changed, and nothing at the shop. */
+  rules?: boolean;
   evidence: Verification | null;
   /** What it means to anyone. Raise it for records the user follows. */
   importance: Importance;

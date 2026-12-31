@@ -12,7 +12,7 @@ from test_alerts import MESSAGE
 from test_cloud import DISCORD, shop_page
 from test_daily import NOW, OFFER, Days, edit_offer, make_settings
 
-from ntintel import alerts, cloud, daily, discord, health, outbox
+from ntintel import alerts, cloud, daily, discord, health, outbox, rules
 from ntintel.alerts import AlertError
 from ntintel.cards import Cards
 from ntintel.cloud import Pass
@@ -23,7 +23,7 @@ from ntintel.history import Change
 from ntintel.hot import DANGERS
 from ntintel.items import Item, Text
 from ntintel.opportunities import Rating
-from ntintel.outbox import MOST_AT_ONCE, OF_A_SHOP, Event, Outbox, _never_told, build, trusted
+from ntintel.outbox import MOST_AT_ONCE, OF_A_SHOP, Event, Outbox, build, never_told, trusted
 from ntintel.review import Review
 
 HOUR = timedelta(hours=1)
@@ -90,7 +90,7 @@ def test_a_shop_that_is_scored_days_after_it_was_added_is_still_told_once():
     box.add([*kept, event(id="plain", key="offer:y")], 24 * HOUR, NOW)
     box.add([], 24 * HOUR, NOW + timedelta(days=5))
     assert {e.id for e in box.events} == {"added", "scored", "pushed"}
-    assert _never_told(box.events) == {"turol"}
+    assert never_told(box.events) == {"turol"}
     box.add([], 24 * HOUR, NOW + timedelta(days=8))
     assert box.events == []
 
@@ -149,6 +149,7 @@ SOLD_AT = {"brints": ("booster_case", "SGD"), "skyfox": ("booster_box", "CAD")}
 def sell(data, shop, amount, state="preorder", **fields):
     unit, currency = SOLD_AT[shop]
     fields |= {"state": state, "price": Money(amount=amount, currency=currency)}
+    fields.setdefault("checked_at", NOW)
     offers = [
         o.model_copy(update=fields) if (o.supplier, o.unit) == (shop, unit) else o
         for o in data.offers
@@ -714,6 +715,7 @@ def test_what_waited_is_sent_only_if_it_still_holds(days, data):
     base = next(o for o in days.files.opportunities.items if o.supplier and o.unit)
     fine = base.model_copy(
         update={"id": "open", "state": "preorder", "credibility": 90, "gates": []}
+        | {"verified_at": NOW}
     )
     offers = [
         fine,
@@ -961,3 +963,103 @@ def test_what_is_dangerous_is_never_pushed(days, gate):
     good = {"credibility": 90, "state": "in_stock", "route": "direct", "gates": []}
     assert trusted(shown.model_copy(update=good))
     assert not trusted(shown.model_copy(update=good | {"gates": [gate]}))
+
+
+@pytest.mark.parametrize(("hours", "open_"), [(23, True), (25, False), (24 * 7, False)])
+def test_a_list_of_what_can_be_ordered_names_only_what_was_read_within_a_day(days, hours, open_):
+    run = days.check(hours=1, ratings=GOOD)
+    base = next(o for o in days.files.opportunities.items if o.supplier and o.unit in outbox.WANTED)
+    about = {"state": "preorder", "credibility": 90, "gates": [], "route": "direct"}
+    about |= {"identity": None, "verified_at": NOW - hours * HOUR}
+    offer = base.model_copy(update=about)
+    line = {"title": WORDS, "url": f"https://site.test/#/opportunities?id={offer.id}"}
+    waits = [
+        push("offer", ref=offer.id).model_copy(update={"card": {"id": offer.id}}),
+        push("shop", ref=offer.supplier, supplier={"id": offer.supplier}),
+        push("rest", also=[line]).model_copy(update={"key": "rest"}),
+    ]
+    waits[1].category = "new_supplier"
+    assert outbox.can_order(offer, NOW) is open_
+    assert len(outbox.still_true(waits, [offer], NOW)) == (3 if open_ else 0)
+    opened = item(kind="box_offer", ref=offer.id, supplier=offer.supplier, unit=offer.unit)
+    shops = {offer.supplier: {"id": offer.supplier, "credibility": 90}}
+    asked = ("new_preorder", [opened], offer, shops, [], NOW)
+    assert outbox.wanted(*asked) is open_
+    days.files.opportunities.items = [offer]
+    days.files.outbox.events = waits[:1]
+    days.files.outbox.events[0].card = {"id": offer.id, "supplier": {"id": "x"}}
+    found = cloud._news_since(days.files, NOW - HOUR, NOW)
+    assert bool(found) is open_
+    assert bool(cloud._at_credible_shops(days.files, outbox.WANTED, run.now)[0]) is open_
+
+
+def test_a_line_of_a_list_says_that_the_price_is_only_a_deposit(days):
+    days.check(hours=1, ratings=GOOD)
+    card = next(c for c in days.files.cards.cards if c["price"]["ils"])
+    for kind, said in (("deposit", True), ("full", False)):
+        shown = card | {"price": card["price"] | {"kind": kind}}
+        assert ("deposit only" in discord._line(shown, "en")) is said
+        assert ("מקדמה בלבד" in discord._line(shown, "he", ships=True)) is said
+
+
+def by_other_rules(monkeypatch) -> None:
+    monkeypatch.setattr("ntintel.review.rules.marks", lambda: "others")
+
+
+@pytest.mark.parametrize("known", [True, False])
+def test_what_only_our_own_rules_moved_is_kept_and_is_news_to_nobody(
+    days, data, monkeypatch, known
+):
+    days.data = sell(data, "skyfox", 4000)
+    days.check(hours=1, ratings=dict.fromkeys(GOOD, Rating(60, "fair", identity=1.0)))
+    if known:
+        by_other_rules(monkeypatch)
+    else:  # files of a version that did not write its rules down
+        days.state.rules, days.state.records = None, {}
+    said = len(days.files.outbox.events)
+    run = days.check(hours=1, ratings=GOOD)
+    [score] = [c for c in days.files.changes.items if (c.ref, c.field) == ("skyfox", "credibility")]
+    assert (score.before, score.after, score.rules) == ("60", "84", True)
+    assert (score.importance, score.method) == ("low", "calculation")
+    tiers = [c for c in days.files.changes.items if c.field == "tier"]
+    assert tiers and all(c.rules and c.method == "calculation" for c in tiers)
+    assert {i.kind for i in run.found} <= {"daily_report"}
+    assert {e.category for e in days.files.outbox.events[said:]} <= {"digest"}
+    assert not any(o.tier_changed for o in days.files.opportunities.items)
+    # From the next pass on, what happens is news again.
+    assert days.check(hours=1, ratings=GOOD).found == []
+    days.data = sell(data, "skyfox", 3000)
+    assert "Got cheaper" in shop_news(days)
+
+
+def test_what_happened_in_the_same_pass_as_new_rules_is_still_told(days, data, monkeypatch):
+    days.data = sell(data, "skyfox", 4000, "sold_out")
+    days.check(hours=1, ratings=GOOD)
+    by_other_rules(monkeypatch)
+    days.data = sell(data, "skyfox", 4000)
+    assert shop_news(days) == ["Pre-order open again"]
+    assert [e.category for e in pushes(days, "skyfox")] == ["new_preorder"]
+
+
+def test_a_shop_that_our_own_rules_made_credible_is_not_told_later_either(days, data, monkeypatch):
+    days.data = sell(data, "skyfox", 4000)
+    days.check(hours=1, ratings={})
+    now = days.files.outbox.generated_at
+    shop = next(o.supplier for o in days.files.opportunities.items if o.supplier == "skyfox")
+    added = event(id="n", key=f"new_supplier:{shop}", ref=shop, at=now, card=None)
+    days.files.outbox.events.append(added)
+    by_other_rules(monkeypatch)
+    for _ in range(2):
+        days.check(hours=1, ratings=GOOD)
+        assert not [e for e in days.files.outbox.events if e.key.startswith("credible:")]
+    assert days.state.raised == [shop]
+
+
+def test_a_change_of_a_rule_or_of_a_weight_is_noticed(monkeypatch):
+    before = rules.marks()
+    assert rules.marks.__wrapped__() == before
+    monkeypatch.setattr(rules, "VERSION", rules.VERSION + 1)
+    assert rules.marks.__wrapped__() != before
+    monkeypatch.undo()
+    monkeypatch.setattr(rules, "CODE", rules.CODE[1:])
+    assert rules.marks.__wrapped__() != before
