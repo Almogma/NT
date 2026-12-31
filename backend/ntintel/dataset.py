@@ -23,6 +23,7 @@ from pydantic import (
     model_validator,
 )
 
+from ntintel import addresses
 from ntintel.games import GAME, ROOT, Game, data_file, topics
 
 DATA_DIR = ROOT / "data"
@@ -1167,7 +1168,8 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         ]
 
     products = {p.id: p for p in data.products}
-    supplier_ids = {s.id for s in data.suppliers}
+    suppliers = {s.id: s for s in data.suppliers}
+    supplier_ids = suppliers.keys()
 
     for product in data.products:
         if product.status == "verified" and not _has_primary(product.sources):
@@ -1236,8 +1238,11 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
 
     for offer in data.offers:
         label = f"offer {offer.supplier}/{offer.product}/{offer.unit}"
-        if offer.supplier not in supplier_ids:
+        shop = suppliers.get(offer.supplier)
+        if shop is None:
             problems.append(f"{label}: unknown supplier")
+        elif shop.website and not addresses.known(shop, offer.url):
+            problems.append(f"{label}: at another address than its shop, see research/also_at.json")
         product = products.get(offer.product)
         if product is None:
             problems.append(f"{label}: unknown product")
@@ -1278,7 +1283,9 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _unstated_problems(data)
     problems += _set_problems(data)
     problems += [
-        f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
+        f"checked in the future: {s.url}"
+        for s in (*data.offers, *_all_sources(data))
+        if s.checked_at > now
     ]
     return problems
 

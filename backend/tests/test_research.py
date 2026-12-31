@@ -142,7 +142,8 @@ class Repository:
             else:
                 shutil.copy(source, self.work / part)
         (self.work / "research").mkdir()
-        shutil.copy(ROOT / "research/excluded.json", self.work / "research")
+        for name in ("excluded", "also_at"):
+            shutil.copy(ROOT / f"research/{name}.json", self.work / "research")
         # The script calls uv. Here the tests' own Python stands in for it.
         tools = place / "tools"
         tools.mkdir()
@@ -308,3 +309,42 @@ def test_what_only_a_shops_list_showed_is_named_until_it_is_recorded(data):
     assert row in due(only, read_settings(), None, [], NOW, state=state)
     deck = offer.model_copy(update={"product": "st-03-en", "unit": "starter_deck"})
     assert research._unrecorded(only.model_copy(update={"offers": [offer, deck]}), state) == []
+
+
+def new_record(name: str):
+    def add(records) -> None:
+        records.append(records[0] | {"id": name, "name": name})
+
+    return add
+
+
+def test_two_runs_that_each_add_a_record_do_not_collide(repository):
+    sha = repository.research(
+        lambda: repository.edit("research_backlog", new_record("by-research"))
+    )
+    repository.edit("research_backlog", new_record("by-search"))
+    repository.commit("other work")
+    repository.git("push", "-q", "origin", "main")
+
+    assert repository.publish(sha) == ("published", "")
+    left = json.loads((repository.work / "data/research_backlog.json").read_text())
+    assert [r["id"] for r in left[-2:]] == ["by-search", "by-research"]
+
+
+def test_a_default_branch_that_moves_while_publishing_is_joined_once_more(repository):
+    sha = repository.research(lambda: repository.edit("offers", sell_out))
+    repository.git("checkout", "-q", "-b", "later")
+    repository.edit("events", lambda records: records[0].update(note=None))
+    repository.commit("other work")
+    repository.git("push", "-q", "origin", "later")
+    repository.git("checkout", "-q", "main")
+    hook = repository.work / ".git/hooks/pre-push"
+    hook.parent.mkdir(exist_ok=True)
+    move = f'git -C "{repository.remote}" update-ref refs/heads/main refs/heads/later'
+    hook.write_text(f'#!/bin/sh\n[ -e "{hook}.once" ] || {move}\ntouch "{hook}.once"\n')
+    hook.chmod(0o755)
+
+    assert repository.publish(sha) == ("published", "")
+    assert repository.published() == ["Daily research: 1 offers updated", "other work", "start"]
+    offers = json.loads((repository.work / "data/offers.json").read_text())
+    assert offers[0]["state"] == "sold_out"

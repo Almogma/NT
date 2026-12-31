@@ -12,26 +12,31 @@ finish() {
 research() { (cd backend && uv run --no-sync python -m ntintel.research "$@" 2> "$RUNNER_TEMP/refusals"); }
 reasons() { grep -v '^warning' "$RUNNER_TEMP/refusals" | head -3; }
 
+refuse() {
+  git reset --quiet --hard "$base"
+  finish refused "$1"
+}
+
 git show "$SHA:research/run.json" > "$RUNNER_TEMP/run.json"
 [ "$CHECKS" = success ] || finish refused "The checks of the research branch ended with: $CHECKS"
-
-base=$(git rev-parse HEAD)
-# Before anything from the branch is checked out: afterwards its code could be the one to judge.
-research files "$base" "$SHA" || finish refused "$(reasons)"
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git merge --squash "$SHA" > /dev/null 2>&1 || {
-  git reset --quiet --hard "$base"
-  finish refused "The data changed in the meantime and could not be merged"
-}
-# The record goes to the run log, not into the history.
-git rm --quiet --force --ignore-unmatch research/run.json
-[ -n "$(git diff --cached --name-only "$base")" ] || finish unchanged
 
-if ! summary=$(research check "$base"); then
-  git reset --quiet --hard "$base"
-  finish refused "$(reasons)"
-fi
-git commit --quiet --message "Daily research: $summary"
-git push --quiet origin "HEAD:refs/heads/$DEFAULT" || finish refused "The default branch moved while publishing"
-finish published
+# The second time is for when someone else published meanwhile.
+for try in 1 2; do
+  base=$(git rev-parse HEAD)
+  # Nothing of the branch is ever checked out: afterwards its code could be the one to judge.
+  research files "$base" "$SHA" || refuse "$(reasons)"
+  # Record by record, for two runs that each add one do so at the same place of the file.
+  research merge "$SHA" || refuse "The data changed in the meantime and could not be merged: $(reasons)"
+  [ -n "$(git status --porcelain -- data games)" ] || finish unchanged
+  summary=$(research check "$base") || refuse "$(reasons)"
+  git add -- data games
+  git commit --quiet --message "Daily research: $summary"
+  if git push --quiet origin "HEAD:refs/heads/$DEFAULT"; then finish published; fi
+  [ "$try" = 1 ] || break
+  echo "The default branch moved. Joining with what is there now."
+  git fetch --quiet origin "$DEFAULT"
+  git reset --quiet --hard FETCH_HEAD
+done
+refuse "The default branch moved while publishing"

@@ -12,7 +12,10 @@ on:
 
 permissions: {}
 
-concurrency: { group: publish-research, cancel-in-progress: false }
+# One for each branch. With one for all, a third run would take the place of the second, which waits.
+concurrency:
+  group: publish-research-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
 
 jobs:
   publish:

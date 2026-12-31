@@ -25,6 +25,14 @@ on:
         description: Filled in by the daily research. Leave it empty.
         type: string
         default: ""
+      restore_from:
+        description: "Only to repair: go back to the copy of a day, such as 2026-12-31, or to the newest"
+        type: string
+        default: ""
+      accept_shrink:
+        description: "Only to repair: publish although the files hold much less than before"
+        type: boolean
+        default: false
       planned:
         description: Set by the pass before this one. Leave it off.
         type: boolean
@@ -48,8 +56,15 @@ jobs:
         working-directory: backend
       - name: Fetch the last pass
         id: load
+        env:
+          FIRST_PASS: ${{ vars.NT_FIRST_PASS }}
+          RESTORE_FROM: ${{ inputs.restore_from }}
         run: |
-          .github/scripts/live-data.sh load "$RUNNER_TEMP/live"
+          if [ -n "$RESTORE_FROM" ]; then
+            .github/scripts/live-data.sh restore "$RUNNER_TEMP/live" "${RESTORE_FROM#newest}"
+          else
+            .github/scripts/live-data.sh load "$RUNNER_TEMP/live"
+          fi
           echo "PASS_STARTED_AT=$(date -u +%FT%TZ)" >> "$GITHUB_ENV"
       - name: Check the pages and send alerts
         working-directory: backend
@@ -111,7 +126,15 @@ jobs:
       - name: Publish this pass
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          ALLOW_SHRINK: ${{ inputs.accept_shrink }}
         run: .github/scripts/live-data.sh save "$RUNNER_TEMP/live"
+      # The first pass of each day. The others see that the copy is there and do nothing.
+      - name: Keep a copy of the day
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/live-data.sh backup
       # It also reads the file by itself, so a failure here only costs it up to a minute.
       - name: Tell the bot
         continue-on-error: true
@@ -132,15 +155,16 @@ jobs:
           uv run --no-sync python -m ntintel.games | while read -r game _; do
             NT_GAME=$game uv run --no-sync python -m ntintel.ebay < /dev/null
           done
-      # A failed pass leaves the files of the last good one as they were, so only the log grows.
+      # From the last good pass, fetched again: this one may have left its own files half done.
       - name: Record a failed pass
         if: failure() && steps.load.outcome == 'success'
         env:
           PLANNED: ${{ inputs.planned }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          (cd backend && uv run --no-sync python -m ntintel.runs "$RUNNER_TEMP/live")
-          .github/scripts/live-data.sh save "$RUNNER_TEMP/live"
+          .github/scripts/live-data.sh load "$RUNNER_TEMP/last"
+          (cd backend && uv run --no-sync python -m ntintel.runs "$RUNNER_TEMP/last")
+          .github/scripts/live-data.sh save "$RUNNER_TEMP/last"
 
   # GitHub turns schedules off in a repository without activity for 60 days. Enabling the
   # workflow again prevents that. A separate job, so the one that reads pages lacks this right.

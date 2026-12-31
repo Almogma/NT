@@ -221,6 +221,8 @@ def category_of(item: Item) -> Category:
 def trusted(offer: Opportunity) -> bool:
     """The shop is credible enough for a message about its offers. A price that is far too low is
     looked at by a person first, whoever asks it."""
+    if offer.elsewhere:
+        return False  # The score is about another website.
     if offer.identity and any(w.id == "price_low" for w in offer.identity.warnings):
         return False
     return (offer.credibility or 0) >= CREDIBLE_SHOP and not DANGERS & {*offer.gates}
@@ -238,12 +240,12 @@ def wanted(
     29 December an offer must be open for orders, and a shop must be `selling`: have such an offer.
     """
     first = about[0]
+    if category == "health":
+        return True
     if GAME.id == "one-piece" and (offer.unit if offer else first.unit) not in TOLD:
         return False
     if category in ALWAYS:
-        return category == "health" or (
-            offer is not None and offer.state in OPEN and trusted(offer)
-        )
+        return offer is not None and offer.state in OPEN and trusted(offer)
     if offer:
         return trusted(offer) and _wanted_offer(about, offer)
     if first.supplier:

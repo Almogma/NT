@@ -14,6 +14,7 @@ from typing import Literal, get_args
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
+from ntintel.addresses import own
 from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
 from ntintel.allocation import Allocation, allocation, terms_of
 from ntintel.checkout import Purchase, checkout_of
@@ -154,7 +155,16 @@ class Opportunity(Model):
     closed_at: AwareDatetime | None = None
     reopened_at: AwareDatetime | None = None
     changed_at: AwareDatetime | None = None  # the last change that matters
-    monitored: bool = False  # its page is read by the scheduled job
+    # Its page is read by the scheduled job, and was read well lately.
+    monitored: bool = False
+    # Whose reading the state and the price are. None in files from before it was kept.
+    read_by: Literal["monitoring", "research"] | None = Field(
+        default=None, exclude_if=lambda who: who is None
+    )
+    # Since when the shop answers that the page is gone.
+    gone_at: AwareDatetime | None = Field(default=None, exclude_if=lambda at: at is None)
+    # Not on the shop's own website, so its score says nothing of this page. See addresses.py.
+    elsewhere: bool = Field(default=False, exclude_if=lambda value: not value)
     reviews: Reviews | None = None
     route: Route = "unknown"
     to_warehouse: bool = False  # it reaches the owner's warehouse in the USA
@@ -189,6 +199,11 @@ class Opportunity(Model):
         if isinstance(raw, dict) and "checks" not in raw:
             raw = raw | {"factors": []}  # They had other names and weights.
         return raw
+
+
+def reader(item: Opportunity) -> Literal["monitoring", "research"]:
+    """Whose reading its state and price are."""
+    return item.read_by or ("monitoring" if item.monitored else "research")
 
 
 class Blocker(Model):
@@ -233,6 +248,8 @@ class Current:
     checked_at: datetime
     stated: str | None = None
     too_low: int | None = None  # percent, see `priced_as_one` in value.py
+    lately: bool = True  # and is still read on time
+    gone_at: datetime | None = None
 
 
 def total(factors: list[FactorScore], weights: Mapping[str, int]) -> tuple[int, int]:
@@ -423,7 +440,8 @@ class Ranking:
         price, currency = _minor(offer.price)
         state, checked = offer.state, offer.checked_at
         now, stated, identity = self.current.get(key), None, self._identity(offer)
-        if now and now.checked_at > checked:
+        newer = now is not None and now.checked_at > checked
+        if newer:
             stated = now.stated
             if now.too_low:  # The page's price is not of this package.
                 low = Doubt(id="price_low", value=str(now.too_low))
@@ -451,9 +469,12 @@ class Ranking:
             currency=currency,
             price_kind=offer.price_kind,
             identity=identity,
-            quantity=offer.quantity if not now or now.checked_at <= offer.checked_at else None,
+            quantity=None if newer else offer.quantity,
             max_per_customer=offer.max_per_customer,
-            monitored=now is not None,
+            monitored=now is not None and now.lately,
+            read_by="monitoring" if newer else "research",
+            gone_at=now.gone_at if newer else None,
+            elsewhere=not own(supplier, offer.url),
             deposit_minor=None,
             deposit_currency=None,
             deadline=None,
@@ -601,6 +622,8 @@ class Ranking:
             )
         rating = self.ratings.get(item.supplier or "")
         item.checks, item.gates = run_checks(item, supplier, rating, limits, self.now)
+        if item.elsewhere and "listing_unconfirmed" not in item.gates:
+            item.gates.append("listing_unconfirmed")  # The shop itself does not show it.
         closed = item.deadline is not None and item.deadline < self.today
         item.tier = (
             "expired" if closed or item.state == "sold_out" else classify(item, limits)  # type: ignore[assignment]
@@ -695,7 +718,7 @@ class Ranking:
         prices.lowest_minor = item.price_minor
         if earlier is None or not item.price_minor or earlier.currency != item.currency:
             return
-        if earlier.monitored != item.monitored:
+        if reader(earlier) != reader(item):
             return  # The program may be shown another price than a person was.
         prices.previous = earlier.prices.previous
         if earlier.price_minor and earlier.price_minor != item.price_minor:
@@ -755,7 +778,11 @@ class Ranking:
             if item.closed_at and self.now - item.closed_at > ARCHIVE_AFTER:
                 return "archived"
             return "unavailable" if item.state == "sold_out" else "expired"
-        return "pending" if item.tier == "needs_verification" else "active"
+        if item.gone_at:
+            return "unavailable"
+        lately = timedelta(hours=self.settings.thresholds.max_age_hours)
+        unread = item.state in OPEN and self.now - item.verified_at > lately
+        return "pending" if unread or item.tier == "needs_verification" else "active"
 
     def _flags(self, item: Opportunity) -> list[Flag]:
         looked = self.attempts.get(item.id)
