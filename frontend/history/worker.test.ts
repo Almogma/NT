@@ -2,7 +2,7 @@ import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { expect, test } from "vitest";
 import check from "./check.sql?raw";
 import schema from "./schema.sql?raw";
-import worker, { health, take } from "./worker";
+import worker, { health, step } from "./worker";
 
 function database(): { db: DatabaseSync; DB: D1Database } {
   const db = new DatabaseSync(":memory:");
@@ -29,6 +29,11 @@ const offer = (id: string, { game = "naruto", state = "preorder", price = 14000,
   [id, game, id.split("/")[0]!, "nt-01-en", "booster_box", state, "active", price, "EUR", "full", "standard", grade, 55, 95, 74, "estimate", 11564, "USD", "few_reviews", read];
 const file = (at: string, ranks: Row[], points: Row[] = [], games = ["naruto"]) => ({ version: 1, at, code: "abc", games, ranks, points });
 const serves = (content: unknown, status = 200) => async (): Promise<Response> => new Response(typeof content === "string" ? content : JSON.stringify(content), { status });
+/** A run that fetches, and one that takes in what is new. */
+const take = async (env: { DB: D1Database }, ask: typeof fetch): Promise<string> => {
+  const first = await step(env, ask);
+  return first === "fetched" ? step(env, ask) : first;
+};
 const day = (n: number): string => `2027-01-${String(n).padStart(2, "0")}T00:00:00Z`;
 
 test("a grade is kept once, and again only when something about it changed", async () => {
@@ -44,8 +49,8 @@ test("a grade is kept once, and again only when something about it changed", asy
 test("the same file again, or an older one, changes nothing", async () => {
   const { db, DB } = database();
   await take({ DB }, serves(file(day(5), [offer("a/x")])));
-  expect(await take({ DB }, serves(file(day(5), [offer("a/x", { price: 1 })])))).toBe("known");
-  expect(await take({ DB }, serves(file(day(4), [offer("a/x", { price: 1 })])))).toBe("known");
+  expect(await take({ DB }, serves(file(day(5), [offer("a/x", { price: 1 })])))).toBe("fetched");
+  expect(await take({ DB }, serves(file(day(4), [offer("a/x", { price: 1 })])))).toBe("fetched");
   expect(db.prepare("SELECT price_minor FROM ranks").all()).toEqual([{ price_minor: 14000 }]);
 });
 
@@ -78,11 +83,12 @@ test("a file that is missing, damaged or of another shape leaves everything as i
   expect(await take({ DB }, serves("", 404))).toBe("unread");
   expect(await take({ DB }, async () => { throw new Error("no network"); })).toBe("unread");
   await expect(take({ DB }, serves('{"version":1,"at":'))).rejects.toThrow();
-  await expect(take({ DB }, serves({ ...file(day(2), [offer("a/x")]), version: 2 }))).rejects.toThrow();
-  await expect(take({ DB }, serves(file(day(2), [])))).rejects.toThrow(); // no offers at all would make them all gone
+  expect(await take({ DB }, serves({ ...file(day(2), [offer("a/x")]), version: 2 }))).toBe("fetched");
+  expect(await take({ DB }, serves(file(day(2), [])))).toBe("fetched"); // no offers at all would make them all gone
   await expect(take({ DB }, serves(file(day(2), [offer("b/x"), ["c/x", "naruto"]])))).rejects.toThrow(); // one bad row: nothing of the file
   expect(db.prepare("SELECT offer FROM ranks").all()).toEqual([{ offer: "a/x" }]);
   expect(db.prepare("SELECT at FROM passes").all()).toEqual([{ at: day(1) }]);
+  expect(await take({ DB }, serves(file(day(3), [offer("a/x")])))).toBe("kept"); // and it does not stand in the way of the next
 });
 
 test("its health is dates and one count, and nothing else can be asked", async () => {

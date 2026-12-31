@@ -7,13 +7,14 @@ The monitoring's own files can't answer it. They hold each offer as it is graded
 ## How it is kept
 
 ```
-whole pass ──> ledger.json on live-data ──> Worker tcg-ma-history, every 15 minutes ──> D1 database of the same name
+whole pass ──> ledger.json on live-data ──> Worker tcg-ma-history, every 10 minutes ──> D1 database of the same name
                                                         └── /health <── guard.py, in every whole pass
 ```
 
 - `backend/ntintel/ledger.py` writes one small file for all the games in every whole pass: the state, price, grade, score and open doubts of each offer, the version of the rules, and the last two weeks of readings.
 - `frontend/history/worker.ts` takes it in. No key is needed, because the file is public and the Worker fetches it. Nobody can write to the database from outside. The only address it answers is `/health`: two dates and a count.
 - A row is added only when something changed. Rows are never deleted. A reading that the monitoring took back as a mistake stays, with the time it was `withdrawn`.
+- The Worker does one step in a run: it fetches the file, or takes in the one it fetched.
 - An older file never replaces a newer one. A file is taken in whole or not at all.
 - If the Worker stands still for less than two weeks, no reading is lost. Grades that came and went meanwhile are, and the gap shows in `passes`. After six hours the guard tells Discord, once, and the health tab of the site shows it.
 
@@ -37,12 +38,12 @@ Only facts that are public on `live-data` already are here. Nothing of eBay's, w
 
 ## What it costs
 
-Nothing: Cloudflare's free plan. Limits as of 31 December 2026, for the whole account: 100,000 written rows and 5 million read rows a day, 500 MB in one database. The bot writes about 5,000 rows a day. The numbers measured for the history are in the [changelog](CHANGELOG.md).
+Nothing: Cloudflare's free plan. Limits as of 31 December 2026, for the whole account: 100,000 written rows and 5 million read rows a day, 500 MB in one database. The bot writes about 5,000 rows a day. The first pass wrote about 2,000 rows (550 offers, 359 readings), and the second, half an hour later, seven grades. A run may use 10 ms of processor time, so one run fetches the file and the next takes it apart; together they came to 9.5 ms.
 
 ## Putting it up again
 
 1. Create a D1 database and run `schema.sql` in it.
 2. Publish `worker.ts` with the settings in `wrangler.jsonc`. The name `tcg-ma-history` must stay: the guard finds it beside the bot.
-3. Within 15 minutes `/health` shows a date.
+3. Within half an hour `/health` shows a date.
 
 To stop it, remove its schedule. Nothing else depends on it.

@@ -54,7 +54,7 @@ A pass goes: read pages, compare with the last reading, identify the product, ra
 | Short pass (`quick.yml`, `cloud.py`) | Every 3 min by the Worker | Of each game up to 16 awaited pages on Shopify and 16 elsewhere | `live-data` | Count as a whole pass |
 | Grading (`intel.py`) | In each whole pass | The files of that pass | `intel.json`, `profiles.json` | Lift an offer over a doubt because it is cheap |
 | Bot Worker | Every minute | `live-data` | Telegram, its own D1 | Say "sent" before Telegram accepted |
-| History Worker | Every 15 minutes | `ledger.json` on `live-data` | Its own D1 | Delete or change what it kept |
+| History Worker | Every 10 minutes | `ledger.json` on `live-data` | Its own D1 | Delete or change what it kept |
 | Guard (`guard.py`) | In each whole pass | The Worker's `/health` and when each other game was last read | Telegram and Discord, when the bot is silent or a game stopped | |
 | Web research (Claude) | Every 6 hours | Search and pages not in `research/closed.json` | Data files, through `publish-research.yml` | Change code, limits or the list of watched pages |
 | Shop search (Claude) | Every 3 hours | The same | Data, through review | The same |

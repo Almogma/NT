@@ -4,6 +4,6 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
-  "triggers": { "crons": ["7,22,37,52 * * * *"] },
+  "triggers": { "crons": ["3-59/10 * * * *"] },
   "d1_databases": [{ "binding": "DB", "database_name": "tcg-ma-history", "database_id": "85faca46-b9d9-4f4e-b078-b63266c62805" }]
 }
