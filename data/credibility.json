@@ -22500,5 +22500,90 @@
     "checked_at": "2026-12-31T15:18:04Z"
    }
   ]
+ },
+ {
+  "supplier": "sawadeekard-sg",
+  "checked_at": "2026-12-31T18:28:48Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/Sawadeekard+Singapore",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 135,
+    "one_star_percent": 0,
+    "as_of": "2026-12-31T18:25:00Z",
+    "checked_at": "2026-12-31T18:25:00Z",
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise fast delivery.",
+      "text_he": "קונים משבחים משלוח מהיר.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the packing.",
+      "text_he": "קונים משבחים את האריזה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "A One Piece OP-17 pre-order is described as fulfilled.",
+      "text_he": "הזמנה מוקדמת של One Piece OP-17 מתוארת ככזו שסופקה.",
+      "latest": "2026-08"
+     }
+    ],
+    "caution": {
+     "en": "110 of the 135 reviews were read, many of them cut short. About a third of those are from one month, and nothing shows why. One buyer in Australia praises an order, but the text was cut before the delivery.",
+     "he": "נקראו 110 מתוך 135 הביקורות, ורבות מהן מקוצרות. כשליש מהן נכתבו בחודש אחד, ולא ידוע למה. קונה אחד מאוסטרליה משבח הזמנה, אבל הטקסט נקטע לפני המשלוח."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.google.com/maps/search/Sawadeekard+Singapore",
+    "checked_at": "2026-12-31T18:08:00Z",
+    "kind": "third_party_report",
+    "text": "Google Maps lists it as a business in Bukit Batok, Singapore.",
+    "text_he": "Google Maps מציג אותה כעסק בבוקיט באטוק, סינגפור.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/sawadeekard.com",
+    "checked_at": "2026-12-31T18:28:48Z",
+    "kind": "third_party_report",
+    "text": "The address sawadeekard.com was registered on 2023-10-12.",
+    "text_he": "הכתובת sawadeekard.com נרשמה בתאריך 2023-10-12.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2023-10-12"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://data.gov.sg/api/action/datastore_search?q=sawadeekard&resource_id=d_3f960c10fed6145404ca7b821f263b87",
+    "checked_at": "2026-12-31T18:28:48Z",
+    "kind": "third_party_report",
+    "text": "No company name or number was found on its site, and a search of Singapore's public business list for its name gave no result. The business may be registered under another name.",
+    "text_he": "לא נמצאו באתר שם חברה או מספר, וחיפוש השם שלה ברשימת העסקים הציבורית של סינגפור לא העלה תוצאה. ייתכן שהעסק רשום בשם אחר.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-31T18:28:48Z"
+   }
+  ]
  }
 ]
