@@ -41498,7 +41498,7 @@
     "website": "https://magicmadhouse.co.uk/",
     "status": "needs_verification",
     "naruto_listed": false,
-    "ships_to_israel": null,
+    "ships_to_israel": true,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -41558,15 +41558,60 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://magicmadhouse.co.uk/",
+          "checked_at": "2026-12-31T13:30:00Z",
+          "kind": "retailer_page",
+          "text": "Opened from Israel, the home page says the shop ships to Israel and shows prices in the local currency.",
+          "text_he": "כשפותחים את דף הבית מישראל, כתוב בו שהחנות שולחת לישראל, והמחירים מוצגים במטבע המקומי.",
+          "quote": null
+        }
+      ],
       "carriers": [],
-      "cost": null,
+      "cost": {
+        "url": "https://magicmadhouse.co.uk/",
+        "checked_at": "2026-12-31T13:30:00Z",
+        "kind": "retailer_page",
+        "text": "Delivery to Israel is free on orders over ILS 400. The home page gives no price for smaller orders.",
+        "text_he": "המשלוח לישראל חינם בהזמנה מעל 400 ש\"ח. בדף הבית אין מחיר להזמנות קטנות יותר.",
+        "quote": null
+      },
       "delivery_time": null,
       "minimum_order": null,
-      "restrictions": null,
+      "restrictions": {
+        "url": "https://magicmadhouse.co.uk/delivery-returns",
+        "checked_at": "2026-12-31T13:32:00Z",
+        "kind": "retailer_page",
+        "text": "The two pages disagree on customs. The home page, opened from Israel, says customs and taxes are included; the delivery page says buyers abroad pay any customs charges themselves.",
+        "text_he": "שני העמודים סותרים זה את זה בעניין המכס. דף הבית, כשפותחים אותו מישראל, אומר שהמכס והמסים כלולים. עמוד המשלוחים אומר שקונים מחו\"ל משלמים את המכס בעצמם.",
+        "quote": null
+      },
       "insurance": null,
-      "tracking": null
+      "tracking": {
+        "url": "https://magicmadhouse.co.uk/delivery-returns",
+        "checked_at": "2026-12-31T13:32:00Z",
+        "kind": "retailer_page",
+        "text": "Abroad, the express service is tracked and the economy service is not.",
+        "text_he": "במשלוח לחו\"ל, השירות המהיר כולל מעקב והשירות החסכוני לא.",
+        "quote": null
+      },
+      "rates": [
+        {
+          "to": "IL",
+          "price": null,
+          "from": {
+            "amount": 400,
+            "currency": "ILS"
+          },
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://magicmadhouse.co.uk/",
+          "checked_at": "2026-12-31T13:30:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [],
     "terms": [],

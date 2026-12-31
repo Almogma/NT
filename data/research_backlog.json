@@ -2022,5 +2022,27 @@
     "next_step": "Look for more reviews, and check whether sleeved boosters return.",
     "next_step_he": "לחפש עוד ביקורות, ולבדוק אם הבוסטרים המוסלבים חוזרים למלאי.",
     "found_at": "2026-12-31T09:05:00Z"
+  },
+  {
+    "id": "trading-card-pyrenees-es",
+    "name": "Trading Card Pyrenees",
+    "country": "ES",
+    "website": "https://tradingcardpyrenees.es/",
+    "reason": "A small shop in Sabiñánigo that lists the English NT-01 box at EUR 117.50, up to four per buyer, sold out for now with a stock notice. Its terms promise a refund within 14 days to buyers who miss out on an allocation. It delivers only to mainland Spain and the Balearic Islands, and no reviews of it were found.",
+    "reason_he": "חנות קטנה מסביניאניגו שבספרד, עם בוקס NT-01 באנגלית ב-117.50 אירו, עד ארבעה לקונה. הוא אזל כרגע, ואפשר להירשם להודעה על מלאי. התנאים מבטיחים החזר תוך 14 יום לקונים שלא קיבלו מההקצאה. היא שולחת רק לספרד היבשתית ולאיים הבלאריים, ולא נמצאו עליה ביקורות.",
+    "next_step": "Look for reviews, and ask whether it will deliver to other EU countries.",
+    "next_step_he": "לחפש ביקורות, ולשאול אם תשלח למדינות נוספות באיחוד האירופי.",
+    "found_at": "2026-12-31T12:05:00Z"
+  },
+  {
+    "id": "pcfunciona-pt",
+    "name": "PCfunciona",
+    "country": "PT",
+    "website": "https://pcfunciona.pt/",
+    "reason": "A shop in Fernão Ferro that lists the English NT-01 box in its release calendar for 25 June 2027. The page shows no price or stock to a program, and its terms do not say where it delivers. No reviews of it were found.",
+    "reason_he": "חנות מפרנאו פרו שבפורטוגל, שמציגה את בוקס NT-01 באנגלית בלוח ההשקות ל-25 ביוני 2027. העמוד לא מראה לתוכנה מחיר או מלאי, והתנאים לא אומרים לאן היא שולחת. לא נמצאו עליה ביקורות.",
+    "next_step": "Look for reviews, and see the price and the delivery countries in a browser.",
+    "next_step_he": "לחפש ביקורות, ולראות בדפדפן את המחיר ואת מדינות המשלוח.",
+    "found_at": "2026-12-31T12:05:00Z"
   }
 ]
