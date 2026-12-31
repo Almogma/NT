@@ -1,6 +1,8 @@
 /** Words for what routes.ts returns: parts, statuses, reasons and warnings. */
 export const routes = {
   "route.part.goods": ["Goods", "סחורה"],
+  "route.part.sales_tax": ["US sales tax", "מס מכירה בארה״ב"],
+  "route.part.transit_import": ["Import charges in the warehouse's country", "מיסי יבוא במדינת המחסן"],
   "route.part.domestic_shipping": ["Shipping to the warehouse", "משלוח עד המחסן"],
   "route.part.international_shipping": ["Shipping to Israel", "משלוח לישראל"],
   "route.part.forwarding": ["Receiving and sending on", "קליטה ושליחה הלאה"],
@@ -35,6 +37,10 @@ export const routes = {
   "route.reason.one_order_rate": ["The rate the shop publishes for one order. Weight or value may change it.", "התעריף שהחנות מפרסמת להזמנה אחת. משקל או שווי עשויים לשנות אותו."],
   "route.reason.shared_by_value": ["Your amount was shared between the shipments by the value of their goods.", "הסכום שהזנת חולק בין המשלוחים לפי שווי הסחורה."],
   "route.reason.insurance_over_limit": ["The goods are worth more than the insurance covers.", "שווי הסחורה גבוה מהכיסוי של הביטוח."],
+
+  "route.reason.sales_tax_unverified": ["A store in the USA may add the sales tax of the state it sends to. It shows at checkout.", "חנות בארה״ב עשויה להוסיף מס מכירה של המדינה שאליה היא שולחת. רואים אותו בקופה."],
+  "route.reason.transit_unverified": ["The goods are imported to the warehouse's country first, and what it charges for them was not verified. Enter the amount from checkout, or 0 if the store pays it.", "הסחורה נכנסת קודם למדינת המחסן, ומה שגובים שם לא אומת. אפשר להזין את הסכום מהקופה, או 0 אם החנות משלמת."],
+  "route.reason.tier_unclear": ["The price list does not say whether its steps go by the goods alone or with shipping.", "במחירון לא ברור אם המדרגות הן לפי הסחורה לבדה או יחד עם המשלוח."],
 
   "route.warning.israel_no": ["Does not ship to Israel on this route", "אין משלוח לישראל במסלול הזה"],
   "route.warning.israel_unconfirmed": ["Shipping to Israel is not confirmed", "המשלוח לישראל לא אומת"],

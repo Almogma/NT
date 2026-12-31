@@ -26,7 +26,7 @@ export interface Book {
 }
 
 export const COST_PARTS = [
-  "goods", "domestic_shipping", "international_shipping", "forwarding", "warehouse", "consolidation",
+  "goods", "sales_tax", "domestic_shipping", "transit_import", "international_shipping", "forwarding", "warehouse", "consolidation",
   "insurance", "payment_fee", "conversion_fee", "duty", "vat", "clearance",
 ] as const;
 export type CostPartKey = (typeof COST_PARTS)[number];
@@ -35,7 +35,8 @@ export type CostPartKey = (typeof COST_PARTS)[number];
 export type Reason =
   | "not_quoted" | "not_published" | "no_rate" | "base_incomplete" | "duty_unverified" | "purchase_tax"
   | "carrier_unknown" | "storage_over_free" | "storage_assumed_free" | "months_assumed" | "parcels_assumed"
-  | "weight_assumed" | "weight_unknown" | "too_heavy" | "fee_unclear" | "one_order_rate" | "shared_by_value" | "insurance_over_limit";
+  | "weight_assumed" | "weight_unknown" | "too_heavy" | "fee_unclear" | "one_order_rate" | "shared_by_value" | "insurance_over_limit"
+  | "sales_tax_unverified" | "transit_unverified" | "tier_unclear";
 
 export type Status = "known" | "assumed" | "missing";
 
@@ -119,6 +120,8 @@ export interface RouteCost {
 
 type Bare = Omit<CostPart, "original">;
 
+/** Money is counted in cents, so a limit that is met exactly is met whatever the exchange rate. */
+const cents = <T extends number | null>(amount: T): T => (amount === null ? amount : Math.round(amount * 100) / 100) as T;
 const sum = (values: number[]): number => values.reduce((a, b) => a + b, 0);
 const unique = <T>(values: T[]): T[] => [...new Set(values)];
 const RANK: Status[] = ["known", "assumed", "missing"];
@@ -184,7 +187,7 @@ function shopRate(shop: ShopFacts | undefined, to: string, purchase: Purchase, b
   const worth = (limit: Money): number | null => convert(limit, "ILS", rates);
   const fits = listed.find((r) => {
     const [from, most] = [r.from ? worth(r.from) : 0, r.up_to ? worth(r.up_to) : Infinity];
-    return from !== null && most !== null && goods >= from && goods <= most && (!r.up_to_kg || (kg !== undefined && kg <= r.up_to_kg));
+    return from !== null && most !== null && cents(goods) >= cents(from) && cents(goods) <= cents(most) && (!r.up_to_kg || (kg !== undefined && kg <= r.up_to_kg));
   });
   if (!fits) return null;
   const part = fits.price ? priced(key, fits.price, 1, rates, [source(fits)]) : known(key, 0, [source(fits)]);
@@ -289,7 +292,10 @@ interface Shipment {
   purchases: Purchase[];
   goods: number;
   goodsUsd: number | null;
+  salesTax: Bare;
   domestic: Bare;
+  /** What the warehouse's own country charges on goods that come to it from abroad. */
+  transit: Bare;
   international: Bare;
   insurance: Bare;
   forwarding: Bare;
@@ -302,6 +308,17 @@ const quoted = (key: CostPartKey, quote: Quote | null, rates: Rates | null): Bar
 /** The country of a forwarder's warehouse. Some name theirs by state. */
 const countryOf = ({ forwarder, warehouse: at }: Through): string | null =>
   forwarder.warehouses?.find((w) => w === at) ?? (forwarder.warehouses?.length === 1 ? forwarder.warehouses[0]! : null);
+
+const EU = new Set(["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]);
+
+/** Nothing inside one country or inside the EU. Across any other border the charge depends on where the goods were made, and no rate for cards was verified. */
+function transitImport(from: string | null, to: string | null): Bare {
+  const inside = from !== null && to !== null && (from === to || (EU.has(from) && EU.has(to)));
+  return inside ? known("transit_import", 0) : missing("transit_import", "transit_unverified");
+}
+/** An American shop charges the tax of the state it sends to. Oregon has none. */
+const salesTax = (from: string | null, to: string | null, state: string | null): Bare =>
+  (from === "US" || from === null) && (to === "US" || to === null) && state !== "OR" ? missing("sales_tax", "sales_tax_unverified") : known("sales_tax", 0);
 
 /** The shop's own quotation, or the rate it publishes for the warehouse's country. */
 function toWarehouse(purchase: Purchase, route: Through, book: Book, rates: Rates | null): Bare {
@@ -326,10 +343,13 @@ function toIsrael(purchase: Purchase, book: Book, rates: Rates | null): Bare {
 function shipment(purchases: Purchase[], route: Route, options: RouteOptions, book: Book, rates: Rates | null): Shipment | null {
   const goods = landedCost({ ...NOTHING, lines: purchases.flatMap((p) => p.lines) }, rates)?.goods;
   if (goods === undefined) return null;
-  const goodsUsd = convert({ amount: goods, currency: "ILS" }, "USD", rates);
+  const goodsUsd = cents(convert({ amount: goods, currency: "ILS" }, "USD", rates));
   const direct = route.kind === "direct";
+  const from = purchases.map((p) => book.shop(p.supplier ?? "")?.country ?? null);
   return {
     purchases, goods, goodsUsd, local: direct && purchases.every((p) => book.shop(p.supplier ?? "")?.country === "IL"),
+    salesTax: direct ? known("sales_tax", 0) : merge("sales_tax", from.map((c) => salesTax(c, countryOf(route), route.warehouse))),
+    transit: direct ? known("transit_import", 0) : merge("transit_import", from.map((c) => transitImport(c, countryOf(route)))),
     domestic: direct ? known("domestic_shipping", 0) : merge("domestic_shipping", purchases.map((p) => toWarehouse(p, route, book, rates))),
     international: direct ? merge("international_shipping", purchases.map((p) => toIsrael(p, book, rates))) : postage(route, purchases, book, rates),
     insurance: insurance(route, goodsUsd, options.insured, rates),
@@ -340,7 +360,14 @@ function shipment(purchases: Purchase[], route: Route, options: RouteOptions, bo
 
 const NOTHING: Scenario = { lines: [], shipping: null, paymentFeePercent: null, conversionFeePercent: null, dutyPercent: null, vatPercent: null };
 
-const ruleOf = (topic: ImportRule["topic"]): ImportRule => importRules.find((r) => r.topic === topic)!;
+/** A rule can have a day it starts and a day it ends, so a new rate can stand in the file before it holds. */
+export const inForce = (r: Pick<ImportRule, "valid_from" | "valid_to">, day: string): boolean => (!r.valid_from || r.valid_from <= day) && (!r.valid_to || day <= r.valid_to);
+const israel = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" });
+const inForceNow = (): ImportRule[] => { const day = israel.format(new Date()); return importRules.filter((r) => inForce(r, day)); };
+const ruleOf = (topic: ImportRule["topic"]): ImportRule => inForceNow().find((r) => r.topic === topic)!;
+/** The percent that Israel takes on imports today. */
+export const vatPercent = (): number => ruleOf("vat").percent!;
+export const taxedTogether = (): number => ruleOf("one_shipment").hours!;
 
 /** Import charges on one shipment. The value of its goods decides which apply, so splitting an order changes them. */
 function taxes(s: Shipment, warehouseFee: Bare, options: RouteOptions, rates: Rates | null): Bare[] {
@@ -349,7 +376,7 @@ function taxes(s: Shipment, warehouseFee: Bare, options: RouteOptions, rates: Ra
   const under = (rule: ImportRule) => personal && s.goodsUsd !== null && s.goodsUsd <= rule.up_to_usd!;
   const dutyPercent = s.local || under(dutyFree) ? 0 : options.dutyPercent;
 
-  const freight = [s.domestic, s.international, s.insurance];
+  const freight = [s.salesTax, s.domestic, s.transit, s.international, s.insurance];
   const cif = sum(freight.map((p) => p.ils ?? 0));
   const cifKnown = freight.every((p) => p.status !== "missing");
   const short = (part: Bare, incomplete: boolean): Bare => (incomplete && part.status !== "missing" ? { ...part, status: "missing", reasons: [...part.reasons, "base_incomplete"] } : part);
@@ -377,16 +404,19 @@ function taxes(s: Shipment, warehouseFee: Bare, options: RouteOptions, rates: Ra
 }
 
 function clearance(s: Shipment, freight: number, cifKnown: boolean, { purpose, carrier }: RouteOptions, rates: Rates | null): Bare {
-  const rules = importRules.filter((r) => r.topic === "clearance" && r.carrier === carrier);
+  const rules = inForceNow().filter((r) => r.topic === "clearance" && r.carrier === carrier);
   // The published fees are for personal shipments.
   if (!rules.length || purpose === "resale") return missing("clearance", "carrier_unknown");
   const freightUsd = convert({ amount: freight, currency: "ILS" }, "USD", rates);
   if (s.goodsUsd === null || freightUsd === null) return missing("clearance", "no_rate");
-  const base = { goods: s.goodsUsd, cif: s.goodsUsd + freightUsd };
-  const due = rules.filter((r) => base[r.measured_on] > r.over_usd! && base[r.measured_on] <= (r.up_to_usd ?? Infinity));
+  const base = { goods: s.goodsUsd, cif: cents(s.goodsUsd + freightUsd)! };
+  const applies = (r: ImportRule, worth: number): boolean => worth > r.over_usd! && worth <= (r.up_to_usd ?? Infinity);
+  const due = rules.filter((r) => applies(r, base[r.measured_on]));
   let part = due.length ? merge("clearance", due.map((r) => priced("clearance", r.fee!, 1, rates, [source(r)]))) : known("clearance", 0, [source(rules[0]!)]);
   // The guide does not say whether its fees by full value also apply to goods that are free of tax.
   if (due.length && s.goodsUsd <= ruleOf("vat_exempt").up_to_usd! && part.status === "known") part = { ...part, status: "assumed", reasons: ["fee_unclear"] };
+  // The guide names both the goods and their full value for its steps, so where the two differ the step is an assumption.
+  if (part.status === "known" && rules.some((r) => r.unclear && applies(r, base.goods) !== applies(r, base.cif))) part = { ...part, status: "assumed", reasons: ["tier_unclear"] };
   // More freight could still move it past the next threshold.
   const next = rules.some((r) => r.measured_on === "cif" && base.cif <= r.over_usd!);
   return !cifKnown && next ? { ...part, status: "missing", reasons: [...part.reasons, "base_incomplete"] } : part;
@@ -395,12 +425,13 @@ function clearance(s: Shipment, freight: number, cifKnown: boolean, { purpose, c
 // ---------- A whole route ----------
 
 /** Shares the user's own amount between shipments by the value of their goods, because taxes are worked out for each. */
-function divide(shipments: Shipment[], field: "domestic" | "international" | "insurance" | "forwarding" | "consolidation", part: Bare): void {
+function divide(shipments: Shipment[], field: "salesTax" | "domestic" | "transit" | "international" | "insurance" | "forwarding" | "consolidation", part: Bare): void {
   const goods = sum(shipments.map((s) => s.goods));
   for (const s of shipments) s[field] = { ...part, ils: part.ils === null ? null : goods ? (part.ils * s.goods) / goods : part.ils / shipments.length };
 }
 
-const FIELDS = [["domestic_shipping", "domestic"], ["international_shipping", "international"], ["insurance", "insurance"], ["forwarding", "forwarding"], ["consolidation", "consolidation"]] as const;
+/** What VAT is counted on comes first. */
+const FIELDS = [["sales_tax", "salesTax"], ["domestic_shipping", "domestic"], ["transit_import", "transit"], ["international_shipping", "international"], ["insurance", "insurance"], ["forwarding", "forwarding"], ["consolidation", "consolidation"]] as const;
 
 function warningsFor(route: Route, purchases: Purchase[], shipments: Shipment[], options: RouteOptions, parts: CostPart[], book: Book): Warning[] {
   const reach = route.kind === "direct"
@@ -447,7 +478,7 @@ function routeCost(purchases: Purchase[], route: Route, asked: RouteOptions, boo
   parts.set("warehouse", stored);
 
   const charges = shipments.map((s) => taxes(s, { ...stored, ils: stored.ils === null ? null : stored.ils / shipments.length }, options, rates));
-  const split = shipments.length > 1 && FIELDS.slice(0, 3).some(([key]) => parts.get(key)!.original);
+  const split = shipments.length > 1 && FIELDS.slice(0, 5).some(([key]) => parts.get(key)!.original);
   for (const key of ["payment_fee", "conversion_fee", "duty", "vat", "clearance"] as const) {
     const pieces = charges.flatMap((c) => c.filter((p) => p.key === key));
     const guess = split && (key === "vat" || key === "duty") && pieces.some((p) => p.ils) ? [assumed(key, 0, "shared_by_value")] : [];
@@ -499,6 +530,9 @@ function compareRoutes(purchases: Purchase[], routes: Route[], options: RouteOpt
   const complete = found.filter((r) => r.complete && !r.warnings.includes("israel_no"));
   return { routes: found, cheapest: complete.toSorted((a, b) => a.total - b.total)[0] ?? null };
 }
+
+/** What a sum leaves out. A tax that is too low only because of another missing part is not named again. */
+export const gapsIn = (parts: CostPart[]): CostPart[] => parts.filter((p) => p.status === "missing" && !p.reasons.includes("base_incomplete"));
 
 /** The sums, for one set of stores and products. */
 export const ways = (book: Book) => ({
