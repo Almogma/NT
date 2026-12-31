@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { products, supplierById, suppliers, type Offer, type Supplier } from "../src/data";
 import type { Rates } from "../src/money";
-import { alerts, baselineOf, confirmedUnits, exposure, money, progress, purchases, ratio, timeline, unscheduled } from "./calc";
+import { balance } from "../src/mine";
+import { alerts, baselineOf, confirmedUnits, exposure, money, overpaid, owedBack, progress, purchases, ratio, stillDue, timeline, unscheduled } from "./calc";
 import { LIMITS, newOrder, NO_PLAN, type Order, type SavedScenario } from "./model";
 import { doubts, earlier, fingerprint, fromClaude, fromTable, fromText, priceOf, problems, productOf, toCurrency, toDate, tidy, toLanguage, toNumber, toOrder, unitOf } from "./quotes";
 import { important, inOrder, readiness } from "./ready";
@@ -130,6 +131,64 @@ describe("exposure", () => {
     const known = order({ stage: "ordered", quantity: 1, unitPrice: 100, shipping: { amount: 10, currency: "EUR" } });
     expect(money([known], [], plan, rates)).toMatchObject({ left: 9550, leftOpen: false });
     for (const o of [{ ...known, unitPrice: null }, { ...known, shipping: null }, { ...known, currency: "PLN" }]) expect(money([o], [], plan, rates).leftOpen).toBe(true);
+  });
+});
+
+describe("a refund", () => {
+  const plan = { ...NO_PLAN, budget: { amount: 10_000, currency: "ILS" } };
+  const kinds = (o: Order) => alerts([o], { ...LIMITS, share: 101 }, () => ({ score: null, risks: [] }), rates, "2027-01-10").map((x) => x.kind);
+  const cut = order({ stage: "fully_paid", quantity: 10, allocated: 6, unitPrice: 100, paid: 1000 });
+  it("is due when more was paid than the allocation comes to, before the delivery and after it", () => {
+    expect(money([cut], [], plan, rates)).toMatchObject({ orders: { known: 2400 }, refund: { known: 1600 }, due: { known: 0 }, left: 6000 });
+    expect(exposure([cut], rates)[0]).toMatchObject({ atRisk: { known: 4000 }, refund: { known: 1600 }, refundUnknown: { known: 2400 } });
+    expect(kinds(cut)).toContain("overpaid");
+    const here = { ...cut, stage: "delivered" as const, received: 6 };
+    expect(exposure([here], rates)[0]).toMatchObject({ atRisk: { known: 1600 }, refund: { known: 1600 }, open: 0, units: [] });
+    expect([kinds(here), money([here], [], plan, rates).left]).toEqual([["overpaid"], 6000]);
+    for (const o of [{ ...cut, refunded: 400 }, { ...cut, shipping: { amount: 400, currency: "USD" } }, { ...cut, unitPrice: null }]) expect([kinds(o).includes("overpaid"), overpaid(o)]).toEqual([false, null]);
+  });
+  it("that the store gave as goodwill makes the order cost less, and one that was owed leaves it to be paid", () => {
+    const o = order({ stage: "fully_paid", quantity: 10, unitPrice: 100, paid: 1000, refunded: 100 });
+    const gift = { ...o, refundFor: "goodwill" as const };
+    expect([o, { ...o, refundFor: "owed" as const }, gift].map((x) => stillDue(x))).toEqual([100, 100, 0]);
+    expect(balance(gift)).toEqual({ total: 900, paid: 900, due: 0 });
+    expect([money([gift], [], plan, rates).left, overpaid(gift), exposure([gift], rates)[0]!.atRisk.known]).toEqual([6400, null, 3600]);
+    expect(exposure([{ ...gift, received: 10 }], rates)[0]!.atRisk.known).toBe(0);
+  });
+  it("leaves nothing to pay on a cancelled order", () => {
+    const gone = order({ stage: "deposit_paid", quantity: 10, unitPrice: 100, deposit: 500, cancelled: true });
+    expect([stillDue(gone), owedBack(gone), stillDue({ ...gone, refunded: 500 }), owedBack({ ...gone, refunded: 500 })]).toEqual([0, [{ amount: 500, currency: "USD" }], 0, []]);
+  });
+});
+
+describe("what leaves the page", () => {
+  const show = async (records: Order[], budget = 10_000) => {
+    vi.stubGlobal("__RATES__", rates);
+    vi.stubGlobal("__FACTS__", "2026-12-24");
+    const [{ rows }, book, { VIEWS }] = await Promise.all([import("./state"), import("./book"), import("./views")]);
+    rows.orders = records.map((o) => ({ id: o.id, data: o as unknown as Data }));
+    rows.settings = [{ id: "plan", data: { budget: { amount: budget, currency: "ILS" } } }];
+    const text = (page: string) => page.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    return { sheets: book.workbook(), page: (name: keyof typeof VIEWS) => text(String(VIEWS[name]())) };
+  };
+  const known = order({ stage: "deposit_paid", quantity: 10, unitPrice: 100, deposit: 500, shipping: { amount: 0, currency: "USD" } });
+  it("says in the Excel file what is not known, what is a maximum and what has to come back", async () => {
+    const { sheets } = await show([known, order({ stage: "fully_paid", quantity: 1, unitPrice: 500, paid: 500, currency: "HKD" }), order({ stage: "deposit_paid", quantity: 10, unitPrice: 100, deposit: 500, cancelled: true })]);
+    const [orders, , , risk, sums] = sheets;
+    const column = (name: string) => orders!.rows[0]!.indexOf(name);
+    expect(orders!.rows.slice(1).map((r) => [r[column("Still to pay")], r[column("To get back")], r[column("Cancelled")]])).toEqual(expect.arrayContaining([[500, "", ""], [0, "", ""], [0, "$500 USD", "Yes"]]));
+    expect(sums!.rows).toEqual([["", "ILS", "Amounts not known"], ["Budget", 10_000, null], ["Committed orders", 4000, 1], ["Deposits paid", 2000, 0], ["Still to pay on orders", 2000, 1], ["Expected shipping", "Not known", 1], ["Planned payments", 0, 0], ["Paid and owed back to you", 2000, 0], ["Left of the budget, at most", 4000, 2]]);
+    expect(risk!.rows[1]!.slice(1, 7)).toEqual([4000, 1, 2000, 1, 2000, 0]);
+    expect((await show([known])).sheets[4]!.rows.at(-1)).toEqual(["Left of the budget", 6000, 0]);
+  });
+  it("shows no debt on a cancelled order, and the unknown beside a headline", async () => {
+    const gone = order({ stage: "deposit_paid", quantity: 10, unitPrice: 100, deposit: 500, cancelled: true });
+    const cards = (await show([gone])).page("orders");
+    expect(cards).toContain("To get back $500 USD");
+    expect(cards).not.toContain("Still to pay");
+    const mixed = await show([known, { ...known, id: "z", currency: "PLN", payments: [{ id: "p", due: "2027-02-10", amount: 500, paid: false }] }]);
+    expect(mixed.page("risk")).toMatch(/₪2,000 Not known and not in the sum: 1 /);
+    expect(mixed.page("plan")).toMatch(/February 2027 Not known Not known and not in the sum: 1/);
   });
 });
 
@@ -295,12 +354,12 @@ describe("the vault", () => {
   it("merges a removed field", () => expect(merge({ a: 1, b: 1 }, { b: 1 }, { a: 1, b: 2 })).toEqual({ merged: { b: 2 }, clashes: [] }));
   it("backs up, restores and wipes", async () => {
     const { vault, docs } = memory();
-    await vault.save("orders", "a", { text: "שלום\"\\".repeat(15_000) }, null);
-    await vault.save("targets", "t", { quantity: 3 }, null);
+    await vault.save("orders", "a", { ...order({}), contact: "שלום\"\\".repeat(15_000) }, null);
+    await vault.save("targets", "t", { product: "nt-01-en", unit: "booster_case", quantity: 3 }, null);
     expect(await vault.daily("2026-12-24", [])).toBe(true);
     expect(await vault.daily("2026-12-24", ["2026-12-24_000"])).toBe(false);
     await vault.remove("orders", "a");
-    await vault.save("orders", "later", { a: 1 }, null);
+    await vault.save("orders", "later", { ...order({}) }, null);
     const backup = await vault.readBackup("2026-12-24");
     expect(await vault.restore(backup)).toBe(1);
     expect([...docs.keys()].filter((k) => k.startsWith("orders/")).toSorted()).toEqual(["orders/a", "orders/later"]);
@@ -328,6 +387,15 @@ describe("the vault", () => {
     expect(() => checkBackup({ app: "nt-private-desk", version: 1, data: { orders: { "../accounts/x": {} } } })).toThrow();
     expect(() => checkBackup({ app: "other" })).toThrow();
     expect(() => checkBackup(null)).toThrow();
+  });
+  it("refuses a backup with a damaged record, and says which", () => {
+    const file = (kind: string, data: object) => ({ app: "nt-private-desk", version: 1, exported_at: "", data: { [kind]: { good: kind === "orders" ? order({}) : data, bad: data } } });
+    const { payments: _, log: __, createdAt: ___, ...early } = order({ payments: [] });
+    expect(() => checkBackup(file("orders", early))).not.toThrow();
+    for (const over of [{ payments: "x" }, { createdAt: 5 }, { currency: "shekel" }, { stage: "zzz" }, { quantity: "10" }, { shipping: 5 }, { log: [null] }]) expect(() => checkBackup(file("orders", { ...order({}), ...over })), JSON.stringify(over)).toThrow("Damaged: orders/bad");
+    expect(() => checkBackup(file("scenarios", { name: "a", lines: 5 }))).toThrow(/scenarios/);
+    expect(() => checkBackup(file("targets", { product: "nt-01-en", unit: "booster_box" }))).toThrow(/targets/);
+    expect(() => checkBackup({ ...file("orders", order({})), data: { settings: { plan: { budget: 5 }, limits: { share: 50 }, "site.notes": { value: { a: 5 } }, wallet: { paypal: "yes" } } } })).toThrow("Damaged: settings/plan, settings/site.notes");
   });
   it("drops old days but keeps the first of each month", () => {
     const ids = Array.from({ length: 28 }, (_, i) => [`2026-11-${String(i + 1).padStart(2, "0")}_000`, `2026-12-${String(i + 1).padStart(2, "0")}_000`]).flat();

@@ -8,7 +8,7 @@ import { formatNumber, t, tn } from "../i18n";
 import { sumsOf } from "../insights";
 import { icon } from "../icons";
 import { flag, kindName, language, languageName } from "../labels";
-import { balance, deals, newDeal, putDeal, removeDeal, STAGES, type Deal, type Stage } from "../mine";
+import { balance, deals, newDeal, putDeal, REFUND_FOR, removeDeal, STAGES, type Deal, type Stage } from "../mine";
 import { CURRENCIES, formatMoney } from "../money";
 import { PRIVATE_PAGE } from "../privatepage";
 import { openSheet } from "../sheet";
@@ -45,7 +45,7 @@ const table = (): Html => html`<div class="table-wrap" tabindex="0" role="region
   <thead><tr><th>${t("crm.supplier")}</th><th>${t("filter.product")}</th><th>${t("crm.stage")}</th><th class="num">${t("crm.quantity")}</th><th class="num">${t("crm.allocated")}</th><th class="num">${t("crm.total")}</th><th class="num">${t("crm.paid.sum")}</th><th class="num">${t("crm.due")}</th><th>${t("crm.followup")}</th></tr></thead>
   <tbody>${deals.map((d) => {
     const b = balance(d);
-    return html`<tr><td><a href="${link("crm", current(), { id: d.id })}">${d.supplierName}</a></td><td>${offerTitle(productOf(d), d.unit)} ${language(productOf(d).language)}</td><td>${t(`stage.${d.stage}`)}</td><td class="num">${d.quantity ?? "–"}</td><td class="num">${d.allocated ?? "–"}</td><td class="num">${amount(b.total, d)}</td><td class="num">${amount(b.paid, d)}</td><td class="num">${amount(b.due, d)}</td><td>${d.followUpOn ? formatDate(d.followUpOn) : "–"}</td></tr>`;
+    return html`<tr><td><a href="${link("crm", current(), { id: d.id })}">${d.supplierName}</a></td><td>${offerTitle(productOf(d), d.unit)} ${language(productOf(d).language)}</td><td>${t(`stage.${d.stage}`)}</td><td class="num">${d.quantity ?? "–"}</td><td class="num">${d.allocated ?? "–"}</td><td class="num">${amount(b.total, d)}</td><td class="num">${amount(b.paid, d)}</td><td class="num">${b.due !== null && b.due < 0 ? html`${t("crm.over")} ${amount(-b.due, d)}` : amount(b.due, d)}</td><td>${d.followUpOn ? formatDate(d.followUpOn) : "–"}</td></tr>`;
   })}</tbody>
 </table></div>`;
 
@@ -67,7 +67,7 @@ function edit(deal: Deal, isNew: boolean): void {
   const log = () => html`${deal.log.toReversed().map((l) => html`<li><time>${formatStamp(l.at)}</time><p>${l.text}</p></li>`)}`;
   const totals = () => {
     const b = balance(deal);
-    return html`<div><dt>${t("crm.total")}</dt><dd>${amount(b.total, deal)}</dd></div><div><dt>${t("crm.paid.sum")}</dt><dd>${amount(b.paid, deal)}</dd></div><div><dt>${t("crm.due")}</dt><dd>${amount(b.due, deal)}</dd></div>`;
+    return html`<div><dt>${t("crm.total")}</dt><dd>${amount(b.total, deal)}</dd></div><div><dt>${t("crm.paid.sum")}</dt><dd>${amount(b.paid, deal)}</dd></div><div><dt>${t(b.due !== null && b.due < 0 ? "crm.over" : "crm.due")}</dt><dd>${amount(b.due && Math.abs(b.due), deal)}</dd></div>`;
   };
   const plan = () => html`${deal.payments.map((p) => html`<li>
     <label>${t("crm.plan.due")}<input type="date" data-pay="${p.id}" data-part="due" value="${p.due}" /></label>
@@ -102,6 +102,7 @@ function edit(deal: Deal, isNew: boolean): void {
       ${number("unitPrice", t("crm.price"), "0.01")}
       <label>${t("calc.currency")}<select name="currency">${options(CURRENCIES.map((c): [string, string] => [c, c]), deal.currency)}</select></label>
       ${number("deposit", t("crm.deposit"), "0.01")}${number("paid", t("crm.paid"), "0.01")}${number("refunded", t("crm.refunded"), "0.01")}
+      <label>${t("crm.refundfor")}<select name="refundFor">${options([["", t("crm.refundfor.none")], ...REFUND_FOR.map((r): [string, string] => [r, t(`crm.refundfor.${r}`)])], deal.refundFor ?? "")}</select></label>
     </div>
     <dl class="facts big" data-totals>${totals()}</dl>
     <h3>${t("crm.plan")}</h3>
@@ -145,7 +146,7 @@ function edit(deal: Deal, isNew: boolean): void {
     }
     const name = field.name as keyof Deal | "log";
     if (name === "log" || !name) return;
-    const value = field.type === "number" ? (field.value === "" ? null : Math.max(0, Number(field.value))) : field.value;
+    const value = name === "refundFor" ? field.value || null : field.type === "number" ? (field.value === "" ? null : Math.max(0, Number(field.value))) : field.value;
     if (name === "supplier") {
       deal.supplier = field.value || null;
       deal.supplierName = supplierById.get(field.value)?.name ?? "";

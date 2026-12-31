@@ -24,13 +24,19 @@ it.each(DAMAGED.map((value) => [JSON.stringify(value), value]))("no kept value o
   }).not.toThrow();
 });
 
-it.each([["bookmarks", 5], ["bookmarks", {}], ["deals", null], ["deals", [{ id: "a" }]], ["one-piece.collection", [5]], ["currency", "shekel"]])("a backup with a damaged %s is refused, and nothing is written", async (key, value) => {
+it.each([["bookmarks", 5], ["bookmarks", {}], ["deals", null], ["deals", [{ id: "a" }]], ["one-piece.collection", [5]], ["currency", "shekel"], ["scenarios", { a: { lines: 5 } }], ["scenarios", { a: { lines: [{ label: "x", quantity: 1, price: null }] } }]])("a backup with a damaged %s is refused, and nothing is written", async (key, value) => {
   const { restore } = await import("./mine");
   kept.set("nt.blocked", '["a"]');
   const before = [...kept];
   expect(() => restore(JSON.stringify({ app: "nt-command-center", data: { blocked: ["b"], [key]: value } }))).toThrow(/Damaged/);
   expect([...kept]).toEqual(before);
   for (const text of ["null", "5", "[]", '{"app":"nt-command-center","data":null}']) expect(() => restore(text)).toThrow();
+});
+
+it("names the part of a backup that is damaged, and how much of it", async () => {
+  const mine = await import("./mine");
+  const good = mine.newDeal({ id: "a", supplierName: "Shop" });
+  expect(() => mine.restore(JSON.stringify({ app: "nt-command-center", data: { deals: [good, { ...good, id: "b", payments: "x" }], currency: "ILS", bookmarks: 5 } }))).toThrow("Damaged: deals (1/2), bookmarks");
 });
 
 it("a backup of everything comes back whole, and leaves out what is damaged", async () => {

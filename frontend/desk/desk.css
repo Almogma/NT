@@ -30,7 +30,7 @@
 .k-months{margin:0;padding:0;list-style:none;display:grid;gap:4px}.k-months details .k-list{margin:6px 0 14px}
 .k-months summary{display:grid;grid-template-columns:minmax(96px,150px) 1fr minmax(74px,auto);gap:12px;align-items:center;min-height:40px}.k-months summary b{text-align:end}
 #desk .cards{align-items:start}.k-wide{grid-template-columns:repeat(auto-fill,minmax(min(460px,100%),1fr))!important}
-.k-off{opacity:.65}.k-price{font:800 23px/1.1 Rubik,sans-serif;flex:none}
+.k-off{opacity:.65}.k-price{font:800 23px/1.1 Rubik,sans-serif;flex:none}.k-price small{display:block;max-width:16ch;font-size:14px;font-weight:400}.k-sum{text-align:end}.k-sum small{display:block}
 .k-quote{display:grid;gap:10px}.k-quote+.k-quote{border-top:2px solid var(--line);padding-top:14px}
 .k-said,.k-check{display:block;color:var(--ink2);font-size:14px}.k-check{color:var(--warn);font-weight:600}
 #desk pre,#k-box pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 Assistant,system-ui,sans-serif;background:var(--up);border-radius:10px;padding:12px;margin:8px 0 0;max-height:340px;overflow:auto}

@@ -29,18 +29,34 @@ export function undelivered(o: Order): { got: number; of: number } | null {
   const of = o.allocated ?? o.quantity;
   return !active(o) || of === null || o.received === null || o.received >= of ? null : { got: o.received, of };
 }
+/** Money paid beyond what the order comes to, as after a smaller allocation. Shipping that is not marked as paid may be in it, so that much is not counted. */
+export function overpaid(o: Order): Money | null {
+  const { due } = balance(o);
+  if (!active(o) || due === null) return null;
+  const postage = !o.shippingPaid && o.shipping?.currency === o.currency ? o.shipping.amount : 0;
+  const amount = minor(-due - postage);
+  return amount > 0 ? { amount, currency: o.currency } : null;
+}
+/** What is still to pay. Nothing on a cancelled order, and null when it is not known. */
+export function stillDue(o: Order): number | null {
+  const { due } = balance(o);
+  return active(o) ? due && Math.max(0, due) : 0;
+}
 /** Money that is with the supplier and has no goods against it yet. After a cancellation it is all that has not come back. */
 export function held(o: Order): Money[] {
-  const { paid } = balance(o);
+  const { paid, total } = balance(o);
   const postage = o.shippingPaid ? o.shipping : null;
   const money = (amount: number, currency = o.currency): Money[] => (minor(amount) > 0 ? [{ amount: minor(amount), currency }] : []);
   if (o.cancelled) return postage && postage.currency === o.currency ? money(paid + postage.amount) : [...money(paid), ...(postage ? [postage] : [])];
   const short = undelivered(o);
-  if (delivered(o) && !short) return [];
+  if (delivered(o) && !short) return [overpaid(o)].filter((m) => m !== null);
   const here = o.received ?? 0;
-  const goods = o.unitPrice !== null ? paid - here * o.unitPrice : short ? (paid * (short.of - short.got)) / short.of : paid;
+  const units = o.allocated ?? o.quantity;
+  const goods = total !== null && units ? paid - (here * total) / units : short ? (paid * (short.of - short.got)) / short.of : paid;
   return [...money(goods), ...(postage && !here ? [postage] : [])];
 }
+/** What the supplier owes the buyer: all that is left on a cancelled order, or what was paid beyond the order. */
+export const owedBack = (o: Order): Money[] => (o.cancelled ? held(o) : [overpaid(o)].filter((m) => m !== null));
 /** Records of one purchase: the same store and the same order number. A record without a number stands alone. */
 export const purchaseOf = (o: Order): string => (o.number ? `${o.supplier ?? o.supplierName}#${o.number}` : o.id);
 export const purchases = (orders: Order[]): Order[][] => [...Map.groupBy(orders, purchaseOf).values()];
@@ -133,7 +149,7 @@ export interface Budget {
   shipping: Sum;
   /** Planned payments no order covers yet. */
   planned: Sum;
-  /** Paid on orders that were cancelled, and not back yet. */
+  /** Paid on orders that were cancelled, or beyond what an order comes to, and not back yet. */
   refund: Sum;
   /** Orders still being discussed. Shown beside the rest and never added to it. */
   possible: Sum;
@@ -158,6 +174,8 @@ export function money(orders: Order[], instalments: Instalment[], plan: Plan, ra
     add(b.paid, paid, o.currency, rates);
     if (o.deposit) add(b.deposits, o.deposit, o.currency, rates);
     add(b.due, due === null ? null : Math.max(0, due), o.currency, rates);
+    const over = overpaid(o);
+    if (over) add(b.refund, over.amount, over.currency, rates);
     if (o.shipping) add(b.shipping, o.shipping.amount, o.shipping.currency, rates);
     else b.shipping.unknown += 1;
   }
@@ -227,7 +245,7 @@ export interface Exposure {
   nonRefundable: Sum;
   /** Paid, and nobody checked whether it comes back. */
   refundUnknown: Sum;
-  /** Of the money at risk, what a cancelled order should bring back. */
+  /** Of the money at risk, what a cancelled order or a payment that was too large should bring back. */
   refund: Sum;
   /** Paid in full before delivery. */
   prepaid: number;
@@ -242,7 +260,9 @@ export function exposure(orders: Order[], rates: Rates | null, by: "supplier" | 
   const all = new Map<string, Exposure>();
   for (const o of orders) {
     const money = held(o);
-    if (o.cancelled ? !money.length : !committed(o) || (delivered(o) && !undelivered(o))) continue;
+    const over = overpaid(o);
+    const done = delivered(o) && !undelivered(o);
+    if (o.cancelled ? !money.length : !committed(o) || (done && !over)) continue;
     const supplier = o.supplier ? supplierById.get(o.supplier) : undefined;
     const country = supplier?.country ?? null;
     const key = by === "country" ? (country ?? "") : (o.supplier ?? `own:${o.supplierName.trim().toLowerCase()}`);
@@ -253,9 +273,14 @@ export function exposure(orders: Order[], rates: Rates | null, by: "supplier" | 
     for (const m of money) {
       add(e.atRisk, m.amount, m.currency, rates);
       if (o.cancelled) add(e.refund, m.amount, m.currency, rates);
-      if (o.refundable !== true) add(o.refundable === false ? e.nonRefundable : e.refundUnknown, m.amount, m.currency, rates);
     }
-    if (o.cancelled) continue;
+    if (over) add(e.refund, over.amount, over.currency, rates);
+    // The terms of the order say nothing about money that was paid beyond it.
+    for (const [i, m] of money.entries()) {
+      const rest = minor(m.amount - (over && !i ? over.amount : 0));
+      if (rest > 0 && o.refundable !== true) add(o.refundable === false ? e.nonRefundable : e.refundUnknown, rest, m.currency, rates);
+    }
+    if (o.cancelled || done) continue;
     e.open += 1;
     if (o.deposit) add(e.deposits, o.deposit, o.currency, rates);
     add(e.due, due === null ? null : Math.max(0, due), o.currency, rates);
@@ -286,7 +311,7 @@ export function baselineOf(supplierId: string, scores: Scores, at: string): Base
   return { at, status: s.status, terms, ...scores(supplierId) };
 }
 
-export type AlertKind = "payment_overdue" | "payment_recheck" | "score_drop" | "status_worse" | "new_risk" | "policy_changed" | "late" | "dispute" | "short" | "undelivered" | "refund_due" | "confirm_missed" | "share_supplier" | "share_country";
+export type AlertKind = "payment_overdue" | "payment_recheck" | "score_drop" | "status_worse" | "new_risk" | "policy_changed" | "late" | "dispute" | "short" | "undelivered" | "refund_due" | "overpaid" | "confirm_missed" | "share_supplier" | "share_country";
 export interface Alert {
   id: string;
   kind: AlertKind;
@@ -313,6 +338,8 @@ export function alerts(orders: Order[], limits: Limits, scores: Scores, rates: R
   const told = new Set<string>();
   for (const o of orders) {
     if (o.cancelled) for (const m of held(o).slice(0, 1)) push(o, "refund_due", "act", { facts: { amount: m.amount, currency: m.currency } });
+    const over = overpaid(o);
+    if (over) push(o, "overpaid", "act", { facts: { amount: over.amount, currency: over.currency } });
     const short = delivered(o) && undelivered(o);
     if (short) push(o, "undelivered", "act", { facts: { got: short.got, asked: short.of } });
     if (!active(o) || delivered(o)) continue;

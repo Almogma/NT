@@ -3,10 +3,11 @@ import { forwarders, importRules, productById, products, unitsOf, type Money } f
 import { addDays, today } from "../src/dates";
 import { html, type Html } from "../src/html";
 import { t } from "../src/i18n";
-import { balance, STAGES, type Payment } from "../src/mine";
+import { balance, REFUND_FOR, STAGES, type Payment, type RefundFor } from "../src/mine";
 import { CURRENCIES } from "../src/money";
 import { plansOf, warehousesOf } from "../src/routes";
 import { baselineOf, committed, type Budget } from "./calc";
+import { dueFacts } from "./views";
 import { ALLOCATIONS, LIMITS, newOrder, QUOTE_FIELDS, type Allocation, type Instalment, type Limits, type Order, type Quote, type QuoteLine, type SavedScenario, type ScenarioLine, type Target } from "./model";
 import { priceOf, problems, productOf, supplierOf, tidy, toOrder } from "./quotes";
 import { forwarderOf, outcome } from "./scenario";
@@ -247,7 +248,7 @@ export function editOrder(id = "", draft?: Order & { note?: string }): void {
       const quote = d.quote && quotes().find((q) => q.id === d.quote);
       return html`<div class="pair">${who(d)}${dropdown("stage", w("o.stage"), STAGES.map((s): [string, string] => [s, stageName(s)]), d.stage)}${input("number", w("o.number"), d.number, "text", { dir: "ltr" })}</div>
       <h3>${w("o.what")}</h3><div class="pair">${dropdown("product", w("t.product"), productsList, d.product)}${dropdown("unit", w("t.unit"), unitList(d.product), d.unit)}${input("quantity", w("o.asked"), d.quantity, "number")}${input("allocated", w("o.allocated"), d.allocated, "number")}${input("received", w("o.received"), d.received, "number")}</div>
-      <h3>${w("o.money")}</h3><div class="pair">${input("unitPrice", w("o.price"), d.unitPrice, "number")}${dropdown("currency", w("pay.currency"), currencies, d.currency)}${input("deposit", w("o.deposit"), d.deposit, "number")}${input("paid", w("o.paid"), d.paid, "number")}${input("refunded", w("o.refunded"), d.refunded, "number")}${input("shipping", w("o.shipping"), d.shipping?.amount ?? null, "number")}${dropdown("shipcur", w("o.shipcur"), currencies, d.shipping?.currency ?? d.currency)}</div>
+      <h3>${w("o.money")}</h3><div class="pair">${input("unitPrice", w("o.price"), d.unitPrice, "number")}${dropdown("currency", w("pay.currency"), currencies, d.currency)}${input("deposit", w("o.deposit"), d.deposit, "number")}${input("paid", w("o.paid"), d.paid, "number")}${input("refunded", w("o.refunded"), d.refunded, "number")}${dropdown("refundFor", w("o.refundfor"), [["", w("o.refundfor.null")], ...REFUND_FOR.map((r): [string, string] => [r, w(`o.refundfor.${r}`)])], d.refundFor ?? "")}${input("shipping", w("o.shipping"), d.shipping?.amount ?? null, "number")}${dropdown("shipcur", w("o.shipcur"), currencies, d.shipping?.currency ?? d.currency)}</div>
       ${tick("shippingPaid", w("o.postage.paid"), d.shippingPaid)}
       <dl class="f" data-sums>${sums(d, b)}</dl>
       <h3>${w("o.payments")}</h3>${d.payments.map((p) => html`<div class="k-pay">${input(`due:${p.id}`, w("pay.on"), p.due, "date")}${input(`amount:${p.id}`, w("pay.amount"), p.amount, "number")}<label class="check"><input id="k-done-${p.id}" type="checkbox" name="done:${p.id}" ${p.paid && "checked"} />${w("pay.done")}</label><button type="button" data-do="unpay" data-value="${p.id}">${w("remove")}</button></div>`)}<div><button type="button" data-do="pay">${w("o.addpay")}</button></div>
@@ -269,6 +270,7 @@ export function editOrder(id = "", draft?: Order & { note?: string }): void {
       else if (name === "shipping") d.shipping = setMoney(d.shipping ?? { amount: 0, currency: box().querySelector<HTMLSelectElement>("#k-shipcur")!.value }, value, null);
       else if (name === "shipcur") d.shipping = setMoney(d.shipping, null, value);
       else if (name === "allocation") d.allocation = (value || null) as Allocation | null;
+      else if (name === "refundFor") d.refundFor = (value || null) as RefundFor | null;
       else if (name === "refundable") d.refundable = value === "" ? null : value === "yes";
       else if (name === "shippingPaid") d.shippingPaid = value === "true";
       else if (name === "cancelled") d.cancelled = value === "true";
@@ -291,7 +293,7 @@ export function editOrder(id = "", draft?: Order & { note?: string }): void {
     ...(old && { remove: () => app.vault!.remove("orders", id) }),
   });
 }
-const sums = (d: Order, b: ReturnType<typeof balance>): Html => html`${fact(w("o.total"), cash(b.total, d.currency))}${fact(w("pay.paid"), cash(b.paid, d.currency))}${fact(w("o.due"), cash(b.due, d.currency))}`;
+const sums = (d: Order, b: ReturnType<typeof balance>): Html => html`${fact(w("o.total"), cash(b.total, d.currency))}${fact(w("pay.paid"), cash(b.paid, d.currency))}${dueFacts(d)}`;
 
 // ---------- Scenarios ----------
 
