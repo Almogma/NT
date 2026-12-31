@@ -18,7 +18,12 @@ refuse() {
 }
 
 git show "$SHA:research/run.json" > "$RUNNER_TEMP/run.json"
-[ "$CHECKS" = success ] || finish refused "The checks of the research branch ended with: $CHECKS"
+if [ "$CHECKS" != success ]; then
+  # The rules often know why, because the checks hold a branch to the same ones.
+  base=$(git rev-parse HEAD)
+  { research files "$base" "$SHA" && research merge "$SHA" && research check "$base"; } > /dev/null || true
+  refuse "The checks of the research branch ended with: $CHECKS. $(reasons)"
+fi
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 

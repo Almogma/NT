@@ -261,6 +261,13 @@ def test_failed_checks_and_forbidden_changes_are_refused(repository):
     assert repository.published() == ["start"]
 
 
+def test_failed_checks_say_why_when_the_rules_know(repository):
+    sha = repository.research(lambda: repository.edit("offers", lambda records: records.pop()))
+    outcome, reason = repository.publish(sha, "failure")
+    assert outcome == "refused" and "ended with: failure" in reason and "deleted" in reason
+    assert repository.git("status", "--porcelain") == ""
+
+
 def test_deleted_records_and_conflicts_are_refused(repository):
     sha = repository.research(lambda: repository.edit("offers", lambda records: records.pop()))
     outcome, reason = repository.publish(sha)

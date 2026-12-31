@@ -5,13 +5,18 @@ that a warning is outdated, or carry another shop's reviews. Each of these would
 nobody checked. A person may make such a change: see "Changes a person makes" in SECURITY.md.
 """
 
+import re
 from collections import Counter
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from ntintel import addresses
-from ntintel.dataset import Dataset, Supplier
+from ntintel.credibility import DELIVERS, PROMISED
+from ntintel.dataset import Dataset, ReviewProfile, ReviewTheme, Supplier
+from ntintel.trust import COMPLAINTS
 
 HELD_BACK = ("high_risk", "blacklisted")
 NAMED = 5
+ENOUGH_TO_TELL = 20  # reviews. Two shops may well have the same rating from fewer
 
 
 def dangers(before: Dataset, now: Dataset) -> list[str]:
@@ -25,10 +30,20 @@ def dangers(before: Dataset, now: Dataset) -> list[str]:
     for name in old.keys() & new.keys():
         if lost := _risks(old[name].risks) - _risks(new[name].risks):
             found.append(f"credibility {name}: risks were removed or lowered: {_named(lost)}")
-        themes = {str(r.url): _complaints(r) for r in new[name].reviews}
+        if lost := _against(old[name]) - _against(new[name]):
+            found.append(f"credibility {name}: findings against it were removed: {_named(lost)}")
+        pages = {str(r.url): r.themes for r in new[name].reviews}
         for review in old[name].reviews:
-            if lost := _complaints(review) - themes.get(str(review.url), set()):
-                found.append(f"credibility {name}: complaints were removed: {_named(lost)}")
+            now_there = [t for t in pages.get(str(review.url), []) if t.direction == "negative"]
+            gone, milder = set(), set()
+            for theme in review.themes:
+                if theme.direction == "negative" and not any(_as_bad(t, theme) for t in now_there):
+                    kept = any(t.topic == theme.topic for t in now_there)
+                    (milder if kept else gone).add(theme.topic)
+            if gone:
+                found.append(f"credibility {name}: complaints were removed: {_named(gone)}")
+            if milder:
+                found.append(f"credibility {name}: complaints were made milder: {_named(milder)}")
     return sorted(found) + _borrowed(before, now)
 
 
@@ -62,28 +77,75 @@ def _risks(risks) -> Counter:
     return count
 
 
-def _complaints(review) -> set[str]:
-    return {t.topic for t in review.themes if t.direction == "negative"}
+def _against(record) -> set[str]:
+    return {f"{f.topic} {f.url}" for f in record.findings if f.direction == "against"}
+
+
+def _as_bad(now: ReviewTheme, was: ReviewTheme) -> bool:
+    """Whether a complaint still says at least what it said, maybe under a stricter name."""
+    if now.topic != was.topic and (now.text != was.text or _weight(now) < _weight(was)):
+        return False
+    return (
+        (now.reports == "several" or was.reports == "one")
+        and (was.latest is None or (now.latest or "") >= was.latest)
+        and (now.cards is not False or was.cards is False)
+    )
+
+
+def _weight(theme: ReviewTheme) -> int:
+    """How much a topic of complaints counts, see credibility.py and trust.py."""
+    return 2 * (theme.topic in PROMISED) + (theme.topic in COMPLAINTS) + (theme.topic in DELIVERS)
 
 
 def _borrowed(before: Dataset, now: Dataset) -> list[str]:
-    """Reviews of one shop that are filed under another one as well."""
-    had = {(c.supplier, _page(r.url)) for c in before.credibility for r in c.reviews}
+    """Reviews of one shop that are filed under another one as well: from the same page, however
+    its address is written, or with the same numbers on a page that was just added."""
+    had = {(c.supplier, page) for c in before.credibility for r in c.reviews for page in _pages(r)}
     owners: dict[str, set[str]] = {}
+    numbers: dict[tuple[float, int], set[str]] = {}
     for record in now.credibility:
         for review in record.reviews:
-            owners.setdefault(_page(review.url), set()).add(record.supplier)
-    return [
-        f"credibility {name}: its review page belongs to {_named(others - {name})}"
-        for page, others in sorted(owners.items())
-        for name in sorted(others)
-        if len(others) > 1 and (name, page) not in had
-    ]
+            for page in _pages(review):
+                owners.setdefault(page, set()).add(record.supplier)
+            numbers.setdefault(_numbers(review), set()).add(record.supplier)
+    found = {}
+    for record in now.credibility:
+        name = record.supplier
+        for review in record.reviews:
+            fresh = [page for page in _pages(review) if (name, page) not in had]
+            others = {o for page in fresh for o in owners[page]} - {name}
+            if others:
+                found[name, _named(others)] = "its review page belongs to"
+            alike = numbers[_numbers(review)] - {name} - others
+            if fresh and alike and review.count >= ENOUGH_TO_TELL:
+                found.setdefault((name, _named(alike)), "its reviews have the same numbers as")
+    return [f"credibility {n}: {words} {others}" for (n, others), words in sorted(found.items())]
 
 
-def _page(url: object) -> str:
-    text = str(url).split("#")[0].partition("://")[2].removeprefix("www.")
-    return text.partition("?")[0].rstrip("/").lower() if "trustpilot" in text else text.lower()
+def _numbers(review: ReviewProfile) -> tuple[float, int]:
+    return review.rating / review.scale, review.count
+
+
+LANGUAGE = re.compile(r"[a-z]{2}(-[a-z]{2})?")
+# Google has every place at one path, and names it behind the question mark.
+PLACE = ("cid", "ludocid", "ftid", "place_id", "query", "q")
+
+
+def _pages(review: ReviewProfile) -> set[str]:
+    """The page without what a visitor can change in its address and still see the same reviews."""
+    parts = urlsplit(str(review.url))
+    labels = [x for x in (parts.hostname or "").lower().split(".") if x not in ("www", "m")]
+    if len(labels) > 2 and LANGUAGE.fullmatch(labels[0]):
+        labels = labels[1:]
+    steps = [s.removeprefix("www.") for s in unquote(parts.path).lower().split("/") if s]
+    if len(steps) > 1 and LANGUAGE.fullmatch(steps[0]):
+        steps = steps[1:]
+    page = "/".join([".".join(labels), *steps])
+    if labels and labels[0] in ("google", "maps"):
+        said = parse_qs(parts.query)
+        if places := {f"{k}={v}" for k in PLACE for v in said.get(k, [])}:
+            return {f"google?{' '.join(place.lower().split())}" for place in places}
+    return {page}
 
 
 def _named(names) -> str:

@@ -32,16 +32,19 @@ A page can lie to whoever reads it. These changes would raise a shop on a strang
 
 - another website for a known shop, or a website for a reviewed shop that had none
 - a contact that the shop's own site does not show, or new contacts in place of all the known ones
-- a risk removed or made milder, complaints of buyers removed, or a shop no longer called high risk
-- a review page that already belongs to another shop
+- a risk removed or made milder, complaints of buyers removed or made milder (fewer reports, an earlier month, only about other goods), or a shop no longer called high risk
+- a review page that already belongs to another shop, however its address is written, or a new page with the very numbers of another shop's
+- a price in the shop's cart that ends a doubt about an offer: only a person sees a cart
 
-On any other branch the job `branch` of **Check and deploy** compares the data with the default branch. It reports whatever the research rules would say, and fails only for this list. If you checked such a change yourself, say so in the message of a commit on that branch, as its last line:
+On any other branch the job `branch` of **Check and deploy** compares the data with the default branch. It reports whatever the research rules would say, and fails only for this list. No file in a branch exempts it from this, a record of a research run included. If you checked such a change yourself, say so in the message of a commit on that branch, as its last line:
 
 ```
 Reviewed-Data: the shop moved, its old site says so
 ```
 
 This line is a note for people and not a lock: whoever can push can write it. It does not work for the research.
+
+The last item is refused for the research alone. A complaint that only moves to an equal or stricter topic, with its text, is no removal.
 
 **Offers at another address.** An offer must be on its shop's own site, or at an address in `research/also_at.json`, which the research cannot change. Such an offer is shown, needs verification, and is never called trusted or sent as a deal. The bot calls no shop safe to pay before the website's current address was checked.
 
