@@ -798,5 +798,13 @@
   {
     "host": "flinchcollectibles.com.au",
     "reason": "Its terms bar crawling and scraping."
+  },
+  {
+    "host": "shop.archwizard.tech",
+    "reason": "Its terms bar scraping and crawling without written consent."
+  },
+  {
+    "host": "hobbyradar.es",
+    "reason": "Its legal notice bars robots, crawlers and data mining without written permission."
   }
 ]
