@@ -116,6 +116,7 @@ export const intel = {
   "why.no_route": ["It has no way to Israel", "אין לה דרך לישראל"],
   "why.route_unknown": ["The way to Israel is not known", "הדרך לישראל לא ידועה"],
   "why.not_attractive": ["The price is too high", "המחיר גבוה מדי"],
+  "why.no_msrp": ["There is no reference price, only what other stores ask", "אין מחיר ייחוס, רק מה שחנויות אחרות מבקשות"],
   "why.not_below_market": ["The price is above other stores", "המחיר גבוה מזה של חנויות אחרות"],
   "why.product_mismatch": ["The store's title does not fit the product", "הכותרת בחנות לא מתאימה למוצר"],
   "why.product_unclear": ["The store's title is unclear", "הכותרת בחנות לא ברורה"],

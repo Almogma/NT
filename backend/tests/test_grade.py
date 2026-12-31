@@ -93,8 +93,9 @@ def test_shops_without_a_good_score_do_not_make_a_market(data):  # noqa: F811
 def test_grades(data):  # noqa: F811
     assert rank(data)[0].grade in ("critical", "strong")
     cheap = rank(without_reference(data, 150, 165, 180), ratings=KNOWN)[0]
-    # No reference price bars it from "hot", and it is still well below the market.
-    assert cheap.tier not in ("super_hot", "hot") and cheap.grade == "strong"
+    # Well below the market, but no reference says that the market is not too dear.
+    assert (cheap.tier, cheap.grade) == ("standard", "standard")
+    assert cheap.grade_because == ["no_msrp"]
     sold = rank(edit_offer(data, state="sold_out"))[0]
     assert (sold.grade, sold.grade_because) == (None, [])
 

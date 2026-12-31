@@ -41,7 +41,7 @@ The tier decides what may be sent as an alert. The grade says how far a buyer ca
 1. **High risk**: an open severe risk, pre-orders that several buyers lost, credibility under 40, only unprotected payment at a shop under 70, or a price 40% under the reference at a shop under 70.
 2. **Insufficient evidence**: an unknown or unrated seller, a reading that is old or dated in the future, no price, no comparison, a price 40% under the reference, goods "in stock" before their release, a title that does not match, or unknown ways to pay at a shop under 70.
 3. **Critical** and **Exceptional**: super hot and hot, when none of the doubts below holds.
-4. **Strong**: none of the doubts holds. The doubts: not orderable, not read for 36 hours, the product or the business not confirmed, risks nobody looked for, a serious sign or a harsh rule, orders that mostly go wrong, too few or poor reviews of orders, credibility under 70, payment unprotected or unknown, no known way to the owner, more than 10% over the reference, or less than 5% under the market.
+4. **Strong**: none of the doubts holds. The doubts: not orderable, not read for 36 hours, the product or the business not confirmed, risks nobody looked for, a serious sign or a harsh rule, orders that mostly go wrong, too few or poor reviews of orders, credibility under 70, payment unprotected or unknown, no known way to the owner, more than 10% over the reference, or no reference to compare with.
 5. **Interesting**: a good score with a doubt that can be cleared up.
 6. **Standard**: everything else.
 
