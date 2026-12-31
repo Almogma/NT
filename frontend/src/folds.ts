@@ -1,4 +1,5 @@
 /** What a reader opened or closed stays that way when the same page is drawn again, such as for new live data. */
+import { drawFold } from "./view";
 
 const words = (element: Element | null | undefined) => (element?.textContent ?? "").replace(/[\d\s.,]+/g, " ").trim();
 
@@ -23,9 +24,18 @@ function named(root: ParentNode): Map<string, HTMLDetailsElement> {
 }
 
 export function keepFolds(before: ParentNode, after: ParentNode): void {
-  const fresh = named(after);
-  for (const [name, box] of named(before)) {
-    const again = fresh.get(name);
-    if (again && again.open !== box.open) again.open = box.open;
+  const old = named(before);
+  // A fold that is opened may hold folds of its own, so it goes on until nothing more opens.
+  for (let more = true; more; ) {
+    more = false;
+    const fresh = named(after);
+    for (const [name, box] of old) {
+      const again = fresh.get(name);
+      if (!again || again.open === box.open) continue;
+      again.open = box.open;
+      if (!box.open) continue;
+      drawFold(again);
+      more = true;
+    }
   }
 }

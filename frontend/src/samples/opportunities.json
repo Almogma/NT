@@ -111,6 +111,7 @@
    "credibility": 74,
    "ships_to_israel": "confirmed",
    "paypal": null,
+   "protected": null,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T05:19:00Z",
@@ -123,7 +124,8 @@
     "rating": 4.62,
     "count": 658,
     "url": "https://www.productreview.com.au/listings/gameology",
-    "at": "2026-12-23T20:32:00Z"
+    "at": "2026-12-23T20:32:00Z",
+    "orders": 658
    },
    "route": "direct",
    "to_warehouse": true,
@@ -171,8 +173,9 @@
     "per_piece": null,
     "landed": null
    },
-   "score": 67,
+   "score": 42,
    "coverage": 60,
+   "rank": 1,
    "tier": "interesting",
    "tier_changed": {
     "at": "2026-12-24T06:54:09.238708Z",
@@ -375,6 +378,7 @@
    "credibility": 84,
    "ships_to_israel": "no",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T08:56:00Z",
@@ -387,7 +391,8 @@
     "rating": 4.5,
     "count": 305,
     "url": "https://www.trustpilot.com/review/fantasiacards.de",
-    "at": "2026-12-23T20:32:00Z"
+    "at": "2026-12-23T20:32:00Z",
+    "orders": 305
    },
    "route": "none",
    "to_warehouse": false,
@@ -427,8 +432,9 @@
     "per_piece": null,
     "landed": null
    },
-   "score": 56,
+   "score": 38,
    "coverage": 65,
+   "rank": 2,
    "tier": "standard",
    "tier_changed": {
     "at": "2026-12-24T06:54:09.238708Z",
@@ -622,6 +628,7 @@
    "credibility": 88,
    "ships_to_israel": "international_unconfirmed",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T19:07:30Z",
@@ -634,7 +641,8 @@
     "rating": 4.7,
     "count": 3347,
     "url": "https://www.trustpilot.com/review/nin-nin-game.com",
-    "at": "2026-12-23T20:32:00Z"
+    "at": "2026-12-23T20:32:00Z",
+    "orders": 3347
    },
    "route": "unknown",
    "to_warehouse": true,
@@ -690,6 +698,7 @@
    },
    "score": 45,
    "coverage": 95,
+   "rank": 3,
    "tier": "standard",
    "tier_changed": null,
    "grade": null,
@@ -875,6 +884,7 @@
    "credibility": null,
    "ships_to_israel": "not_investigated",
    "paypal": null,
+   "protected": null,
    "deadline": "2026-12-26",
    "status": "unverified",
    "discovered_at": "2026-12-23T19:11:00Z",
@@ -913,8 +923,9 @@
      ]
     }
    },
-   "score": 69,
+   "score": 33,
    "coverage": 45,
+   "rank": 4,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -1106,6 +1117,7 @@
    "credibility": null,
    "ships_to_israel": "not_investigated",
    "paypal": null,
+   "protected": null,
    "deadline": "2026-12-26",
    "status": "unverified",
    "discovered_at": "2026-12-23T19:11:00Z",
@@ -1144,8 +1156,9 @@
      ]
     }
    },
-   "score": 60,
+   "score": 25,
    "coverage": 40,
+   "rank": 5,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -1332,6 +1345,7 @@
    "credibility": 62,
    "ships_to_israel": "not_investigated",
    "paypal": null,
+   "protected": null,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T17:43:00Z",
@@ -1344,7 +1358,8 @@
     "rating": 3.6,
     "count": 1894,
     "url": "https://www.trustpilot.com/review/turolgames.com",
-    "at": "2026-12-23T20:32:00Z"
+    "at": "2026-12-23T20:32:00Z",
+    "orders": 1894
    },
    "route": "unknown",
    "to_warehouse": false,
@@ -1398,8 +1413,9 @@
      ]
     }
    },
-   "score": 57,
+   "score": 39,
    "coverage": 65,
+   "rank": 6,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -1592,6 +1608,7 @@
    "credibility": null,
    "ships_to_israel": "no",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T20:59:00Z",
@@ -1649,8 +1666,9 @@
      ]
     }
    },
-   "score": 51,
+   "score": 35,
    "coverage": 65,
+   "rank": 7,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -1843,6 +1861,7 @@
    "credibility": null,
    "ships_to_israel": "international_unconfirmed",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T22:26:00Z",
@@ -1904,8 +1923,9 @@
      ]
     }
    },
-   "score": 31,
+   "score": 19,
    "coverage": 60,
+   "rank": 8,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -2095,6 +2115,7 @@
    "credibility": null,
    "ships_to_israel": "confirmed",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-22T22:07:00Z",
@@ -2153,8 +2174,9 @@
      ]
     }
    },
-   "score": 58,
+   "score": 18,
    "coverage": 30,
+   "rank": 9,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -2345,6 +2367,7 @@
    "credibility": null,
    "ships_to_israel": "inquiry",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T19:11:00Z",
@@ -2390,8 +2413,9 @@
      ]
     }
    },
-   "score": 50,
+   "score": 16,
    "coverage": 30,
+   "rank": 10,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -2571,6 +2595,7 @@
    "credibility": null,
    "ships_to_israel": "inquiry",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T19:11:00Z",
@@ -2621,8 +2646,9 @@
      ]
     }
    },
-   "score": 25,
+   "score": 16,
    "coverage": 60,
+   "rank": 11,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -2804,6 +2830,7 @@
    "credibility": null,
    "ships_to_israel": "international_unconfirmed",
    "paypal": null,
+   "protected": null,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-24T04:30:02Z",
@@ -2865,8 +2892,9 @@
      ]
     }
    },
-   "score": 25,
+   "score": 14,
    "coverage": 55,
+   "rank": 12,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -3048,6 +3076,7 @@
    "credibility": null,
    "ships_to_israel": "not_investigated",
    "paypal": null,
+   "protected": null,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-21T01:57:00Z",
@@ -3097,8 +3126,9 @@
     "per_piece": null,
     "landed": null
    },
-   "score": 90,
+   "score": 9,
    "coverage": 10,
+   "rank": 13,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -3279,6 +3309,7 @@
    "credibility": null,
    "ships_to_israel": "international_unconfirmed",
    "paypal": null,
+   "protected": null,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T03:07:00Z",
@@ -3291,7 +3322,8 @@
     "rating": 4.0,
     "count": 4,
     "url": "https://www.trustpilot.com/review/jctstore.jp",
-    "at": "2026-12-23T20:32:00Z"
+    "at": "2026-12-23T20:32:00Z",
+    "orders": 4
    },
    "route": "unknown",
    "to_warehouse": true,
@@ -3331,8 +3363,9 @@
     "per_piece": null,
     "landed": null
    },
-   "score": 25,
+   "score": 9,
    "coverage": 35,
+   "rank": 14,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -3519,6 +3552,7 @@
    "credibility": null,
    "ships_to_israel": "not_investigated",
    "paypal": null,
+   "protected": null,
    "deadline": null,
    "status": "corroborated",
    "discovered_at": "2026-12-23T19:11:00Z",
@@ -3544,8 +3578,9 @@
     "per_piece": null,
     "landed": null
    },
-   "score": 12,
+   "score": 1,
    "coverage": 10,
+   "rank": 15,
    "tier": "needs_verification",
    "tier_changed": null,
    "grade": null,
@@ -3712,6 +3747,7 @@
    "credibility": 89,
    "ships_to_israel": "confirmed",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T17:43:00Z",
@@ -3724,7 +3760,8 @@
     "rating": 4.9,
     "count": 411,
     "url": "https://www.trustpilot.com/review/oupi.eu",
-    "at": "2026-12-23T20:32:00Z"
+    "at": "2026-12-23T20:32:00Z",
+    "orders": 411
    },
    "route": "direct",
    "to_warehouse": true,
@@ -3766,8 +3803,9 @@
      ]
     }
    },
-   "score": 87,
+   "score": 50,
    "coverage": 55,
+   "rank": 16,
    "tier": "expired",
    "tier_changed": null,
    "grade": null,
@@ -3945,6 +3983,7 @@
    "credibility": null,
    "ships_to_israel": "no",
    "paypal": null,
+   "protected": null,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T17:43:00Z",
@@ -4000,8 +4039,9 @@
      ]
     }
    },
-   "score": 78,
+   "score": 37,
    "coverage": 45,
+   "rank": 17,
    "tier": "expired",
    "tier_changed": null,
    "grade": null,
@@ -4196,6 +4236,7 @@
    "credibility": 89,
    "ships_to_israel": "confirmed",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T17:43:00Z",
@@ -4208,7 +4249,8 @@
     "rating": 4.9,
     "count": 411,
     "url": "https://www.trustpilot.com/review/oupi.eu",
-    "at": "2026-12-23T20:32:00Z"
+    "at": "2026-12-23T20:32:00Z",
+    "orders": 411
    },
    "route": "direct",
    "to_warehouse": true,
@@ -4255,8 +4297,9 @@
      ]
     }
    },
-   "score": 74,
+   "score": 70,
    "coverage": 90,
+   "rank": 18,
    "tier": "expired",
    "tier_changed": null,
    "grade": null,
@@ -4445,6 +4488,7 @@
    "credibility": 89,
    "ships_to_israel": "confirmed",
    "paypal": true,
+   "protected": true,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-23T17:43:00Z",
@@ -4457,7 +4501,8 @@
     "rating": 4.9,
     "count": 411,
     "url": "https://www.trustpilot.com/review/oupi.eu",
-    "at": "2026-12-23T20:32:00Z"
+    "at": "2026-12-23T20:32:00Z",
+    "orders": 411
    },
    "route": "direct",
    "to_warehouse": true,
@@ -4504,8 +4549,9 @@
      ]
     }
    },
-   "score": 56,
+   "score": 50,
    "coverage": 85,
+   "rank": 19,
    "tier": "expired",
    "tier_changed": null,
    "grade": null,
@@ -4689,6 +4735,7 @@
    "credibility": null,
    "ships_to_israel": "international_unconfirmed",
    "paypal": null,
+   "protected": null,
    "deadline": null,
    "status": "unverified",
    "discovered_at": "2026-12-24T04:30:02Z",
@@ -4739,8 +4786,9 @@
      ]
     }
    },
-   "score": 30,
+   "score": 5,
    "coverage": 15,
+   "rank": 20,
    "tier": "expired",
    "tier_changed": null,
    "grade": null,

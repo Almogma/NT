@@ -17,12 +17,22 @@ const reason = (id: string): string => {
   return words === id.replaceAll("_", " ") ? signalName(id) : words;
 };
 
-const row = (d: Dimension): Html => html`<li class="dim ${d.score === undefined && "dim-none"}">
+/** Percent of the evidence. Under the first no number is shown, and under the second it gets no colour. */
+const [ENOUGH, SURE] = [30, 50];
+export const dimScore = (d: Pick<Dimension, "score" | "confidence">): number | null => (d.score === undefined || d.confidence < ENOUGH ? null : Math.round(d.score));
+export const dimTone = (d: Pick<Dimension, "score" | "confidence">): string | false => {
+  const score = dimScore(d);
+  return score !== null && d.confidence >= SURE && (score >= 70 ? "meter-good" : score < 40 && "meter-bad");
+};
+const row = (d: Dimension): Html => {
+  const score = dimScore(d);
+  return html`<li class="dim ${score === null && "dim-none"}">
   <h3>${t(`dim.${d.id}`)}</h3>
-  <b class="dim-score">${d.score === undefined ? t("dim.none") : formatNumber(Math.round(d.score))}</b>
-  <span class="meter ${d.score !== undefined && (d.score >= 70 ? "meter-good" : d.score < 40 && "meter-bad")}" aria-hidden="true"><i style="width:${Math.round(d.score ?? 0)}%"></i></span>
+  <b class="dim-score">${score === null ? t(d.score === undefined ? "dim.none" : "dim.thin") : formatNumber(score)}</b>
+  <span class="meter ${score !== null && d.confidence < SURE && "meter-thin"} ${dimTone(d)}" aria-hidden="true"><i style="width:${score ?? 0}%"></i></span>
   ${d.because.length > 0 && html`<p class="fine">${d.because.map(reason).join(", ")}</p>`}
   ${d.confidence > 0 && html`<p class="fine">${t("dim.sure", { n: formatNumber(Math.round(d.confidence)) })}${d.proof.map((p) => html` ${outside(p.url, html`<bdi>${host(p.url)}</bdi>`, "source")}`)}</p>`}</li>`;
+};
 
 export function scores(id: string): Html {
   const profile = profiles.file?.suppliers[id];

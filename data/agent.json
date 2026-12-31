@@ -16,7 +16,7 @@
     "super_hot": 90,
     "hot": 80,
     "interesting": 65,
-    "min_credibility": 60,
+    "min_credibility": 70,
     "min_reviews": 20,
     "min_rating": 4,
     "max_premium": 10,

@@ -70,15 +70,18 @@ describe("opportunities", () => {
     }
   });
 
-  it("follows other weights, and leaves out what is not known", () => {
+  it("follows other weights, and what is not known earns nothing", () => {
     const none = Object.fromEntries(FACTORS.map((id) => [id, 0])) as AgentSettings["weights"];
     const factors = [
       { id: "price", weight: 25, earned: null },
       { id: "shipping", weight: 7, earned: 7 },
       { id: "quantity", weight: 8, earned: 0 },
     ] as const;
-    expect(total([...factors], { ...none, price: 50, shipping: 30, quantity: 20 })).toEqual({ score: 60, coverage: 50 });
+    expect(total([...factors], { ...none, price: 50, shipping: 30, quantity: 20 })).toEqual({ score: 38, coverage: 50 });
     expect(total([...factors], none)).toEqual({ score: 0, coverage: 0 });
+    // The quantity is worth points on top, so the scale can be filled without it.
+    const full = [{ id: "price", weight: 25, earned: 25 }, { id: "quantity", weight: 8, earned: null }] as const;
+    expect(total([...full], { ...none, price: 50, quantity: 20 })).toEqual({ score: 100, coverage: 71 });
   });
 });
 

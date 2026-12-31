@@ -6,16 +6,16 @@ research, or a calculation. No network and no database here.
 """
 
 import hashlib
-from collections.abc import Iterable, Mapping
+from collections.abc import Container, Iterable, Mapping
 from datetime import datetime
 from typing import Literal, get_args
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
-from ntintel.connectors import OPEN
+from ntintel.connectors import OPEN, last_stated
 from ntintel.dataset import Claim, Dataset, MsrpRecord, Shipping, Supplier, Term
 from ntintel.items import UNITS, Text, money
-from ntintel.opportunities import HOT, RENAMED, Opportunities, Opportunity, Rating
+from ntintel.opportunities import HOT, RENAMED, Opportunities, Opportunity, Rating, reader
 
 KEEP_CHANGES = 5000
 BIG_DROP, SMALL_MOVE = -10, 3  # percent
@@ -53,7 +53,7 @@ class Fact(Model):
     he: str | None = None
     url: str | None = None
     evidence: Evidence | None = None
-    program: bool = False  # read by the monitoring, on a record that research keeps
+    program: bool = False  # this value was read by the monitoring, not by the research
 
 
 class Entity(Model):
@@ -61,7 +61,7 @@ class Entity(Model):
     url: str
     supplier: str | None = None
     product: str | None = None
-    monitored: bool = False
+    monitored: bool = False  # always read by the monitoring, whatever the fact
     facts: dict[str, Fact]
 
 
@@ -100,11 +100,23 @@ class Change(Model):
     importance: Importance = "medium"
     price: PriceChange | None = None
     because: list[str] = []  # of a change of tier: gates, or "score"
+    # Of a state after one that says nothing: what was said before that.
+    stated: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    # We judge by other rules since this pass, and nothing else that is known moved. So it is in
+    # the history and is news to nobody.
+    rules: bool = Field(default=False, exclude_if=lambda ours: not ours)
+
+    @property
+    def since(self) -> str | None:
+        """What a new state is compared with."""
+        return last_stated([self.before, self.stated]) or self.before
 
 
 class Changes(Model):
     version: Literal[1] = 1
     items: list[Change] = []  # newest first
+    # The months whose older rows are in archive/changes-<month>.json. See daily.py.
+    archived: list[str] = Field(default=[], exclude_if=lambda months: not months)
 
 
 # ---------- What is known now ----------
@@ -217,15 +229,17 @@ def _opportunity(item: Opportunity, data: Dataset) -> Entity:
     def fact(value: object) -> Fact:
         return _fact(value, item.url, item.status)
 
+    def read(value: object) -> Fact:
+        return fact(value).model_copy(update={"program": reader(item) == "monitoring"})
+
     return Entity(
         title=label(item, data),
         url=item.url,
         supplier=item.supplier,
         product=item.product,
-        monitored=item.monitored,
         facts={
-            "state": fact(item.state),
-            "price": fact(money(item.price_minor, item.currency)),
+            "state": read(item.state),
+            "price": read(money(item.price_minor, item.currency)),
             "quantity": fact(item.quantity),
             "max_per_customer": fact(item.max_per_customer),
             "deposit": fact(money(item.deposit_minor, item.deposit_currency)),
@@ -353,9 +367,11 @@ def compare(
         )
         was, item = earlier.get(ref), current.get(ref)
         # A shop may show a person and the program two prices, by the visitor's country.
-        alike = not was or not item or was.monitored == item.monitored
+        alike = not was or not item or reader(was) == reader(item)
         if kind == "opportunity" and name == "price" and alike:
             change.price = _price_change(was, item)
+        if name == "state" and was and change.before == "unknown":
+            change.stated = last_stated([item.stated if item else None, was.stated])
         moved = current[ref].tier_changed if name == "tier" and ref in current else None
         if moved and moved.at == at:
             change.because = moved.because
@@ -379,12 +395,21 @@ def compare(
                 # Stage says the same as state and deadline; it is only worth a line at the end.
                 if name == "stage" and new.value != "archived":
                     continue
+                # The monitoring reads no quantity. So it is hidden, and did not change, while the
+                # monitoring's reading is the newest, and the last one known is remembered.
+                if name == "quantity" and new.value is None and old and _hides(current.get(ref)):
+                    entity.facts[name] = old
+                    continue
                 if old is not None and old.value != new.value:
                     add(kind, ref, entity, name, old, new)
         for ref in sorted(had.keys() - entities.keys()):  # Records are meant to stay.
             if kind != "source":
                 add(kind, ref, had[ref], "removed", Fact(value=None), Fact(value=None))
     return found
+
+
+def _hides(item: Opportunity | None) -> bool:
+    return item is not None and reader(item) == "monitoring"
 
 
 def _price_change(before: Opportunity | None, now: Opportunity | None) -> PriceChange | None:
@@ -410,6 +435,8 @@ def importance(change: Change, item: Opportunity | None) -> Importance:
         case "opportunity", "added":
             return "high" if change.after in OPEN else "medium"
         case "opportunity", "state":
+            if change.before == "unknown" and change.since == change.after:
+                return "low"  # The page left it out for a while.
             if change.after in OPEN:
                 return "critical" if case else "high"
             return "medium"
@@ -473,6 +500,19 @@ def _credibility(change: Change) -> Importance:
     if now is not None and now >= CREDIBLE and (before is None or before < CREDIBLE):
         return "high"
     return "medium"
+
+
+def by_our_rules(changes: Iterable[Change], rewritten: Container[str]) -> set[str]:
+    """In a pass that judges by other rules than the last: mark the judgements that only the rules
+    can have moved. `rewritten` are the suppliers whose own records changed meanwhile. Returns the
+    offers about which something else changed."""
+    changes = [*changes]
+    moved = {c.ref for c in changes if c.record == "opportunity" and c.field not in CALCULATED}
+    for change in changes:
+        if change.field not in CALCULATED or change.supplier in rewritten or change.ref in moved:
+            continue
+        change.rules, change.importance = True, "low"
+    return moved
 
 
 def opportunities(ranked: Opportunities | None) -> dict[str, Opportunity]:

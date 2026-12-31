@@ -66,7 +66,16 @@ export { expect };
 /** The lists show one line for each store or offer. This opens every line, to look at what is behind it. */
 export async function openRows(page: Page): Promise<void> {
   await page.locator(".order").first().waitFor();
-  await page.locator(".order > details, .orders-rest").evaluateAll((all) => all.forEach((x) => { (x as HTMLDetailsElement).open = true; }));
+  await openFolds(page);
+}
+export async function openFolds(page: Page): Promise<void> {
+  // The rows behind a fold are drawn when it opens, and may hold folds of their own.
+  await page.evaluate(async () => {
+    for (let closed; (closed = [...document.querySelectorAll<HTMLDetailsElement>(".order > details:not([open]), .orders-rest:not([open])")]).length;) {
+      for (const fold of closed) fold.open = true;
+      await new Promise((done) => setTimeout(done, 20));
+    }
+  });
 }
 
 export async function openFilters(page: Page): Promise<void> {

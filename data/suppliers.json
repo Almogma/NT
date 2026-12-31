@@ -257,7 +257,11 @@
         "kind": "supplier_document",
         "text": "USD 400 for games.",
         "text_he": "400 דולר למשחקים.",
-        "quote": null
+        "quote": null,
+        "amount": {
+          "amount": 400,
+          "currency": "USD"
+        }
       },
       "restrictions": null,
       "insurance": null,
@@ -1144,7 +1148,11 @@
         "kind": "supplier_document",
         "text": "Orders below €100 are not shipped.",
         "text_he": "הזמנות מתחת ל-100 אירו לא נשלחות.",
-        "quote": null
+        "quote": null,
+        "amount": {
+          "amount": 100,
+          "currency": "EUR"
+        }
       },
       "restrictions": null,
       "insurance": null,
@@ -1595,7 +1603,11 @@
         "kind": "supplier_document",
         "text": "$550 in products, before shipping.",
         "text_he": "550 דולר במוצרים, לפני משלוח.",
-        "quote": null
+        "quote": null,
+        "amount": {
+          "amount": 550,
+          "currency": "USD"
+        }
       },
       "restrictions": {
         "url": "https://www.coquihobby.com/faqs/",
@@ -4592,7 +4604,16 @@
           "checked_at": "2026-12-28T10:29:39Z",
           "kind": "retailer_page"
         }
-      ]
+      ],
+      "usa_duty": {
+        "paid": "at_checkout",
+        "url": "https://bananagames.ca/en-us/pages/international-shipping",
+        "checked_at": "2026-12-28T10:29:39Z",
+        "kind": "retailer_page",
+        "text": "Duties and taxes for the US are added at checkout.",
+        "text_he": "לארה״ב מכס ומיסים מתווספים בקופה.",
+        "quote": null
+      }
     },
     "payments": [
       {
@@ -5308,7 +5329,16 @@
           "text_he": "שולחת מהמשרד שלה בסאיטמה.",
           "quote": "direct from our Saitama HQ"
         }
-      ]
+      ],
+      "usa_duty": {
+        "paid": "included",
+        "url": "https://japantcgdirect.com/",
+        "checked_at": "2026-12-24T07:23:00Z",
+        "kind": "retailer_page",
+        "text": "Ships to the United States and pays the import duties itself.",
+        "text_he": "שולחת לארה״ב ומשלמת בעצמה את מסי היבוא.",
+        "quote": "U.S. orders have all import duties covered by us"
+      }
     },
     "payments": [
       {
@@ -6569,7 +6599,11 @@
         "kind": "retailer_page",
         "text": "Minimum order $250. Sells One Piece, Digimon and Gundam. Makes no claim to be an authorised Bandai distributor.",
         "text_he": "הזמנה מינימלית 250 דולר. מוכרים One Piece, Digimon ו-Gundam. לא טוענים שהם מפיץ מורשה של Bandai.",
-        "quote": null
+        "quote": null,
+        "amount": {
+          "amount": 250,
+          "currency": "USD"
+        }
       },
       "restrictions": null,
       "insurance": null,
@@ -7042,6 +7076,15 @@
             "quote": "United States (and US territories): duties and taxes are already included at checkout."
           }
         ]
+      },
+      "usa_duty": {
+        "paid": "included",
+        "url": "https://samuraiswordtokyo.com/pages/wholesale-japanese-tcg",
+        "checked_at": "2026-12-24T07:23:00Z",
+        "kind": "retailer_page",
+        "text": "Prices for the United States already include duties and taxes at checkout.",
+        "text_he": "לארה״ב המסים כבר כלולים במחיר בקופה.",
+        "quote": "United States (and US territories): duties and taxes are already included at checkout."
       }
     },
     "payments": [
@@ -11237,7 +11280,8 @@
           "text": "PayPal is listed, but not for pre-order purchases.",
           "text_he": "PayPal מופיע כאמצעי תשלום, אך לא להזמנות מוקדמות.",
           "quote": "niet geschikt voor pre-order bestellingen"
-        }
+        },
+        "preorders": false
       },
       {
         "method": "bank_transfer",
@@ -11270,7 +11314,8 @@
           "text": "Klarna is listed, but not for pre-orders.",
           "text_he": "Klarna מופיע כאמצעי תשלום, אך לא להזמנות מוקדמות.",
           "quote": null
-        }
+        },
+        "preorders": false
       },
       {
         "method": "other",
@@ -14793,6 +14838,15 @@
             "text_he": "הולנד ומדינות נוספות באיחוד האירופי מופיעות ברשימת המדינות שבקופת החנות."
           }
         ]
+      },
+      "usa_duty": {
+        "paid": "included",
+        "url": "https://kimstcgstore.com/pages/shipping-policy",
+        "checked_at": "2026-12-24T08:22:00Z",
+        "kind": "retailer_page",
+        "text": "For the United States it pays the duties and taxes itself.",
+        "text_he": "לארה״ב היא משלמת בעצמה את המכס והמסים.",
+        "quote": "Import duties and taxes are covered by us. There is nothing extra to pay on delivery."
       }
     },
     "payments": [
@@ -27421,7 +27475,8 @@
         "kind": "retailer_page",
         "text": "5 boxes.",
         "text_he": "5 בוקסים.",
-        "quote": null
+        "quote": null,
+        "boxes": 5
       },
       "restrictions": null,
       "insurance": null,
@@ -46967,7 +47022,8 @@
           "text": "Accepts cash on delivery, but not for pre-orders.",
           "text_he": "מקבלת תשלום במזומן במסירה, אבל לא בהזמנה מוקדמת.",
           "quote": null
-        }
+        },
+        "preorders": false
       },
       {
         "method": "other",

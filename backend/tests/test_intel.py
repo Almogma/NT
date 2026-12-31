@@ -12,14 +12,16 @@ from test_daily import NOW, OFFER, RATED, Days, edit_offer
 
 from ntintel import grade, guard, intel
 from ntintel.cloud import gather_intelligence
+from ntintel.connectors import OPEN
 from ntintel.dataset import Finding, Payment, ReviewTheme, Risk, read_dataset
 from ntintel.dimensions import DIMENSIONS, dimensions
 from ntintel.health import Channel
 from ntintel.history import Change
 from ntintel.items import Text
 from ntintel.operations import BotDelivery, Collected, operations
-from ntintel.risks import Signal, signals
+from ntintel.risks import Signal, serious, signals
 from ntintel.rules import rules
+from ntintel.trust import Flag
 
 SHOP = "nosolomerch"
 GRADE = Path(grade.__file__).read_text()
@@ -197,11 +199,11 @@ def test_one_weak_step_is_enough(changes, step, expected):
 
 @pytest.fixture
 def after(data, tmp_path):
-    """Two passes: the shop's price fell by half and its orders reopened between them."""
+    """Two passes: the shop's price fell by a third and its orders reopened between them."""
     days = Days(edit_offer(data, state="sold_out"), tmp_path)
     days.check(hours=20, ratings=RATED)
     lower = next(o for o in data.offers if o.supplier == SHOP).price.model_copy(
-        update={"amount": 70}
+        update={"amount": 100}
     )
     days.data = edit_offer(data, price=lower, state="preorder", checked_at=days.now)
     run = days.check(ratings=RATED)
@@ -220,11 +222,27 @@ def test_an_event_carries_everything_the_owner_asked_for(after):
         "kind", "product", "supplier", "country", "detected_at", "verified_at", "price_minor",
         "currency", "confidence", "evidence", "url", "next",
     }  # fmt: skip
-    assert needed <= set(event) and event["percent"] == -50
+    assert needed <= set(event) and event["percent"] == -28.6
     assert record["counts"]["price_drops_24h"] == 1
     assert record["operations"]["state"] in ("degraded", "down")  # no page answered in this test
     profiles = json.loads((days.directory / "profiles.json").read_text())
     assert len(profiles["suppliers"]) == len(days.data.suppliers)
+
+
+def test_a_price_that_fell_too_far_waits_for_a_person_and_is_no_news(data, tmp_path):
+    days = Days(edit_offer(data, state="sold_out"), tmp_path)
+    days.check(hours=20, ratings=RATED)
+    price = next(o for o in data.offers if o.supplier == SHOP).price
+    lower = price.model_copy(update={"amount": price.amount * 0.55})
+    days.data = edit_offer(data, price=lower, state="preorder", checked_at=days.now)
+    run = days.check(ratings=RATED)
+    assert not {i.kind for i in run.found} & {"good_price", "opportunity", "price_drop"}
+    gather_intelligence(run, days.files, days.directory)
+    record = days.files.intel
+    assert {e.kind for e in record.events if e.offer == OFFER} == {"preorder_opened"}
+    assert [r.because for r in record.reviews if r.offer == OFFER and r.kind == "price"] == [
+        ["price_too_low"]
+    ]
 
 
 def test_nothing_private_or_unknown_reaches_the_files(after):
@@ -266,9 +284,9 @@ def test_the_bots_own_count_replaces_a_zero(after):
 
 
 def test_research_that_learns_is_not_a_shop_that_changes():
-    def kind(field: str, before: str | None, after: str, method="research"):
+    def kind(field: str, before: str | None, after: str | None, method="research", known=None):
         change = paying(before, after).model_copy(update={"field": field, "method": method})
-        return intel._kind(change)
+        return intel._kind(change, known)
 
     assert kind("payments", "card", "card, paypal") is None
     assert kind("israel", "not_investigated", "confirmed") == "shipping_learned"
@@ -297,3 +315,81 @@ def test_the_site_has_words_for_every_code_it_can_get():
     }
     said = [f'"{group}.{code}":' for group, all in codes.items() for code in all]
     assert [key for key in said if key not in words] == []
+
+
+def moved(field: str, before: str | None, after: str | None, **about) -> Change:
+    values = {"record": "opportunity", "ref": OFFER, "field": field}
+    return paying(before or "", after or "").model_copy(
+        update=values | {"before": before, "after": after} | about
+    )
+
+
+def test_a_page_that_is_read_again_opened_nothing():
+    kind = intel._kind
+    # Six hours without a word on the stock, and then the same as before.
+    first = moved("state", "preorder", "unknown", id="a", at=NOW - timedelta(hours=7))
+    again = moved("state", "unknown", "preorder", id="b", at=NOW)
+    known = intel._known_before([again, first])
+    assert known["b"] == "preorder" and kind(again, known["b"]) is None
+    closed = moved("state", "sold_out", "unknown", id="a", at=NOW - timedelta(hours=7))
+    known = intel._known_before([again, closed])
+    assert kind(again, known["b"]) == "preorder_opened"
+    assert kind(again, "unknown") is None  # nobody ever knew
+    assert kind(moved("added", None, "sold_out"), None) is None
+    assert kind(moved("added", None, "preorder"), None) == "new_listing"
+
+
+def test_the_numbers_count_only_what_was_read_and_can_be_bought(after):
+    days, run = after
+    gather_intelligence(run, days.files, days.directory)
+    counts, items = days.files.intel.counts, days.files.opportunities.items
+    ready = [
+        o
+        for o in items
+        if o.origin == "offer" and o.state in OPEN and o.tier != "expired"
+        if o.grade != "high_risk"
+    ]
+    now = [o for o in ready if run.now - o.verified_at <= timedelta(hours=24)]
+    assert counts.offers_open == len(now) == counts.preorders + counts.in_stock
+    assert counts.offers_unread == len(ready) - len(now)
+    assert counts.stores_open == counts.suppliers_active == len({o.supplier for o in now})
+    assert counts.suppliers_verified == 0  # nothing passed the strict rule: no site was checked
+    assert counts.suppliers_credible > 0
+
+
+def test_an_old_claim_from_a_new_address_is_a_sign(shop):
+    who, record = shop
+
+    def said(trading: date, kind: str) -> dict:
+        about = {"direction": "supports", **PAGE}
+        findings = [
+            Finding(topic="trading", since=trading, kind=kind, **about),
+            Finding(
+                topic="domain",
+                since=NOW.date() - timedelta(days=200),
+                kind="third_party_report",
+                **about,
+            ),
+        ]
+        record_ = record.model_copy(update={"findings": findings})
+        return {s.id for s in signals(who, record_, [], [], None, NOW)}
+
+    assert "age_not_shown" in said(date(2010, 1, 1), "retailer_page")
+    assert "age_not_shown" not in said(date(2010, 1, 1), "third_party_report")
+    assert "age_not_shown" not in said(NOW.date() - timedelta(days=300), "retailer_page")
+
+
+def test_sudden_changes_of_the_reviews_reach_the_signs(shop):
+    flag = Flag(kind="review_burst", before="10", after="90", url="https://page.test/")
+    signs = {s.id: s for s in signals(*shop, [], [], None, NOW, [flag])}
+    assert signs["review_burst"].category == "automated_indicator"
+    assert serious(*shop, None, NOW, [flag]) == ("https://page.test/", None)
+    assert serious(*shop, None, NOW) == (None, None)
+
+
+def test_a_score_on_a_scrap_of_evidence_is_not_shown(shop):
+    who, record = shop
+    one = theme("delivery", "one").model_copy(update={"direction": "positive"})
+    page = record.reviews[0].model_copy(update={"themes": [one], "count": 3})
+    thin = scores((who, record.model_copy(update={"reviews": [page]})))["fulfillment_reliability"]
+    assert thin.confidence < rules().dimensions.min_confidence and thin.score is None

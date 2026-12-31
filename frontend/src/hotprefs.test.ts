@@ -64,10 +64,11 @@ describe("a target price", () => {
 
 describe("the groups under the hot offers", () => {
   it("keep a pre-order that sold out and opened again among what came back", () => {
-    const back = { flags: ["restocked" as const] };
+    const back = { flags: ["restocked" as const], verified_at: new Date().toISOString() };
     expect(onShelf.restocks(offer({ ...back, state: "preorder" }))).toBe(true);
     expect(onShelf.restocks(offer({ ...back, state: "in_stock" }))).toBe(true);
     expect(onShelf.restocks(offer({ ...back, state: "announced" }))).toBe(false);
+    expect(onShelf.restocks(offer({ ...back, verified_at: new Date(Date.now() - 25 * 3_600_000).toISOString() }))).toBe(false);
   });
   it("leave out sellers that were not checked", () => {
     const drop = { prices: { ...offer().prices, previous: { minor: 14000, at: "2026-12-22T00:00:00Z", percent: -14 } } };

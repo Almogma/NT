@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from statistics import median, quantiles
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from ntintel.items import Text
 from ntintel.runs import EVERY_MINUTES, Runs
@@ -24,9 +24,19 @@ OFFICIAL_FAILURES = 3  # in a row, of every page of Bandai's
 MOST_SHOPS = 0.9  # of the shops' pages failing at once
 # All awaited pages of a reliable shop. That Shopify refuses for some hours is no fault.
 UNREAD_AFTER = timedelta(hours=12)
+RATES_OLD = timedelta(days=3)
 NAMED = 5  # shops in one message
 
-Part = Literal["monitoring", "official", "shops", "research", "telegram"]
+# Of one game: too many of its pages, or most of its open offers, were not read for so long. The
+# limits differ for the start and the end, so that a value near them is not told again and again.
+OLD_AFTER = timedelta(hours=24)
+OLD_UNTIL = timedelta(hours=20)
+MOST_OLD = {"start": 0.4, "end": 0.3}
+# A part that fails again so soon after a message about it is told only once it lasted that long.
+COOLDOWN = timedelta(hours=3)
+REFUSED_RUNS = 2  # of the research in a row, whose findings did not reach the site
+
+Part = Literal["monitoring", "official", "shops", "old", "research", "refused", "rates", "telegram"]
 WORDS: dict[Part, tuple[Text, Text]] = {
     "monitoring": (
         Text(en="The monitoring stopped", he="המעקב הפסיק לפעול"),
@@ -40,9 +50,30 @@ WORDS: dict[Part, tuple[Text, Text]] = {
         Text(en="Almost no shop page can be read", he="כמעט אף דף חנות לא נקרא"),
         Text(en="The shops' pages are read again", he="דפי החנויות נקראים שוב"),
     ),
+    "old": (
+        Text(
+            en="Many pages were not read for over a day, so stock and prices there may be old",
+            he="הרבה דפים לא נקראו כבר יותר מיום, והמלאי והמחירים שם עלולים להיות ישנים",
+        ),
+        Text(en="Most pages are read every day again", he="רוב הדפים שוב נקראים כל יום"),
+    ),
+    "refused": (
+        Text(
+            en="What the web research found was refused twice in a row and is not on the site",
+            he="מה שהחיפוש ברשת מצא נדחה פעמיים ברצף ולא עלה לאתר",
+        ),
+        Text(
+            en="What the web research finds reaches the site again",
+            he="מה שהחיפוש ברשת מוצא שוב עולה לאתר",
+        ),
+    ),
     "research": (
         Text(en="The web research did not run on time", he="החיפוש ברשת לא רץ בזמן"),
         Text(en="The web research runs again", he="החיפוש ברשת חזר לרוץ"),
+    ),
+    "rates": (
+        Text(en="The exchange rates are more than 3 days old", he="שערי המטבע בני יותר מ-3 ימים"),
+        Text(en="The exchange rates are up to date again", he="שערי המטבע שוב מעודכנים"),
     ),
     "telegram": (
         Text(en="Telegram messages fail", he="ההודעות בטלגרם נכשלות"),
@@ -62,6 +93,7 @@ class Delivery(Model):
     at: AwareDatetime
     result: Literal["sent", "failed", "dead"]
     items: int = 1
+    ids: list[str] = []  # Discord's own of its messages
 
 
 class Worker(Model):
@@ -105,6 +137,7 @@ class Incident(Model):
     at: AwareDatetime
     ended_at: AwareDatetime | None = None
     what: Text
+    told: bool = Field(default=True, exclude_if=lambda told: told)  # False while it waits
 
 
 class Unread(Model):
@@ -112,6 +145,7 @@ class Unread(Model):
 
     shop: str
     since: AwareDatetime | None  # the last good reading, or none ever
+    told: bool = True  # False while a wider incident says it for all of them
 
 
 class Counts(Model):
@@ -148,31 +182,60 @@ def begin(before: Health | None, now: datetime) -> Health:
     )
 
 
+def running(health: Health, part: Part) -> bool:
+    return any(i.part == part and i.ended_at is None for i in health.incidents)
+
+
+def mostly_old(
+    pages: Iterable[tuple[datetime | None, timedelta]],
+    offers: Iterable[datetime],
+    now: datetime,
+    already: bool,
+) -> bool:
+    """`pages`: the last good reading of each, and within what time one is expected. `offers`: when
+    each open one that is watched was last read."""
+    late = [at is None or now - at > max(OLD_AFTER, every) for at, every in pages]
+    share = MOST_OLD["end" if already else "start"]
+    ages = [now - at for at in offers]
+    limit = OLD_UNTIL if already else OLD_AFTER
+    return sum(late) > share * len(late) or (bool(ages) and median(ages) > limit)
+
+
 def follow_shops(
-    health: Health, read: dict[str, datetime | None], now: datetime
+    health: Health, read: dict[str, datetime | None], now: datetime, quiet: bool = False
 ) -> tuple[list[Unread], list[str]]:
     """From the newest good reading of each reliable shop: which are unread for long since this
-    pass, and which are read again. One that is not awaited any more leaves without a word."""
+    pass, and which are read again. One that is not awaited any more leaves without a word. With
+    `quiet` they are only noted, because an incident tells of all of them."""
     late = {s: at for s, at in read.items() if at is None or now - at > UNREAD_AFTER}
     known = {u.shop for u in health.unread}
-    new = [Unread(shop=s, since=at) for s, at in late.items() if s not in known]
-    back = [u.shop for u in health.unread if u.shop in read and u.shop not in late]
+    new = [Unread(shop=s, since=at, told=not quiet) for s, at in late.items() if s not in known]
+    back = [u.shop for u in health.unread if u.told and u.shop in read and u.shop not in late]
     health.unread = [*(u for u in health.unread if u.shop in late), *new]
-    return new, back
+    return [u for u in new if u.told], back
 
 
 def follow(health: Health, down: dict[Part, bool], now: datetime) -> list[tuple[Incident, bool]]:
-    """Open and close incidents by what this pass saw. Returns each that did, and if it is over."""
+    """Open and close incidents by what this pass saw. Returns those to tell of, and if over."""
     turned = []
-    running = {i.part: i for i in health.incidents if i.ended_at is None}
+    open_ = {i.part: i for i in health.incidents if i.ended_at is None}
     for part, bad in down.items():
-        if bad and part not in running:
-            incident = Incident(part=part, at=now, what=WORDS[part][0])
-            health.incidents.insert(0, incident)
-            turned.append((incident, False))
-        elif not bad and part in running:
-            running[part].ended_at = now
-            turned.append((running[part], True))
+        incident = open_.get(part)
+        if bad:
+            if incident is None:
+                incident = Incident(part=part, at=now, what=WORDS[part][0], told=False)
+                health.incidents.insert(0, incident)
+            last = max(
+                (i.ended_at or i.at for i in health.incidents if i.part == part and i.told),
+                default=None,
+            )
+            if not incident.told and (last is None or now - last >= COOLDOWN):
+                incident.told = True
+                turned.append((incident, False))
+        elif incident:
+            incident.ended_at = now
+            if incident.told:
+                turned.append((incident, True))
     del health.incidents[INCIDENTS:]
     return turned
 

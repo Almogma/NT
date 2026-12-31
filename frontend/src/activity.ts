@@ -18,14 +18,15 @@ export interface Change {
 }
 
 export interface Snapshot {
-  offers: Record<string, [OfferState, number | null, string | null]>;
+  /** With the moment it was read, which a snapshot of an older version of the page lacks. */
+  offers: Record<string, [OfferState, number | null, string | null, string?]>;
   suppliers: string[];
   products: Record<string, string | null>;
   events: string[];
 }
 
 export const snapshot = (): Snapshot => ({
-  offers: Object.fromEntries(offers.map((o) => [offerKey(o), [o.state, o.price?.amount ?? null, o.price?.currency ?? null]])),
+  offers: Object.fromEntries(offers.map((o) => [offerKey(o), [o.state, o.price?.amount ?? null, o.price?.currency ?? null, o.checked_at]])),
   suppliers: suppliers.map((s) => s.id),
   products: Object.fromEntries(products.map((p) => [p.id, p.release_date])),
   events: events.map((e) => e.id),
@@ -71,26 +72,44 @@ interface Visits {
 let visits = load<Visits | null>("visits", null);
 export let changes = load<Change[]>("changes", []);
 
-/** Call once when the page opens, and again whenever fresh readings arrive. */
-export function record(now = new Date()): void {
+/** Call when the page opens, before anything is compared. */
+export function visit(now = new Date()): void {
   const at = now.toISOString();
   if (!visits) visits = { previous: null, start: at, last: at };
   else if (now.getTime() - Date.parse(visits.last) > VISIT_GAP) visits = { previous: visits.last, start: at, last: at };
   else visits = { ...visits, last: at };
   save("visits", visits);
+}
 
+/** Call only once the live readings arrived or failed. Before that, the page holds the older ones it was built with. True when there is news to show. */
+export function record(now = new Date()): boolean {
+  visit(now);
+  const at = now.toISOString();
   const before = load<Snapshot | null>("snapshot", null);
   const after = snapshot();
+  let news = false;
   if (before) {
+    // Older versions took each opening of the page for a change and back again, so what they kept about offers is not known to be true.
+    if (Object.values(before.offers).some((o) => o.length < 4)) {
+      changes = changes.filter((c) => !Object.hasOwn(before.offers, c.id));
+      save("changes", changes);
+    }
+    // Without the live readings an offer is older here than it was at the last visit. That is not news.
+    for (const [key, offer] of Object.entries(after.offers)) {
+      const old = before.offers[key];
+      if (old?.[3] && Date.parse(old[3]) > Date.parse(offer[3]!)) after.offers[key] = old;
+    }
     // A blocked store's offers are kept as they were, so they are not news when the store is let back in.
     for (const [key, offer] of Object.entries(before.offers)) if (blocked.has(key.split("~")[0]!)) after.offers[key] = offer;
     const found = diff(before, after, at);
     if (found.length) {
       changes = [...found, ...changes].slice(0, KEEP);
       save("changes", changes);
+      news = true;
     }
   }
   save("snapshot", after);
+  return news;
 }
 
 export const previousVisit = (): string | null => visits?.previous ?? null;

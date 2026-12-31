@@ -3,6 +3,7 @@
 Everything told here comes from the list of changes, so a report never says more than the history.
 """
 
+import logging
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
@@ -20,7 +21,16 @@ from ntintel.dataset import Dataset, Topic
 from ntintel.evidence import Vault
 from ntintel.freshness import Count, Freshness
 from ntintel.health import Health
-from ntintel.history import POLICIES, SHIPPING, Change, Changes, Importance, PriceChange, label
+from ntintel.history import (
+    KEEP_CHANGES,
+    POLICIES,
+    SHIPPING,
+    Change,
+    Changes,
+    Importance,
+    PriceChange,
+    label,
+)
 from ntintel.items import Item, Text, days_left, money
 from ntintel.market import Market as MarketToday
 from ntintel.opportunities import HOT, Current, Opportunities, Opportunity
@@ -28,6 +38,7 @@ from ntintel.outbox import Outbox
 from ntintel.sites import Sites
 from ntintel.trust import Trust
 
+ARCHIVED_AT_ONCE = 500  # rows, so that the archive is not written in every pass
 KEEP_REPORTS = 365
 KEEP_WEEKS = 104
 TOP = 10
@@ -56,6 +67,8 @@ Section = Literal[
     "issues",
 ]
 SECTIONS: tuple[Section, ...] = get_args(Section)
+
+log = logging.getLogger(__name__)
 
 
 class Model(BaseModel):
@@ -177,11 +190,18 @@ class Files:
 
     @classmethod
     def load(cls, directory: Path) -> "Files":
-        """A damaged file raises: starting over would lose the history."""
+        """A damaged file raises: starting over would lose the history. Those that every pass makes
+        again are only told in the log."""
 
-        def read(name: str, model):
+        def read(name: str, model, again: bool = False):
             path = directory / name
-            return model.model_validate_json(path.read_text("utf-8")) if path.exists() else None
+            try:
+                return model.model_validate_json(path.read_text("utf-8")) if path.exists() else None
+            except ValueError:
+                if not again:
+                    raise
+                log.warning("%s is damaged and is made again", path)
+                return None
 
         return cls(
             directory,
@@ -189,13 +209,13 @@ class Files:
             changes=read("changes.json", Changes) or Changes(),
             runs=run_log.load(directory),
             index=read("reports/index.json", ReportIndex) or ReportIndex(),
-            freshness=read("freshness.json", Freshness),
+            freshness=read("freshness.json", Freshness, again=True),
             trust=read("trust.json", Trust),
             sites=read("sites.json", Sites),
             evidence=Vault(directory),
             outbox=read("outbox.json", Outbox),
-            cards=read("cards.json", Cards),
-            health=read("health.json", Health),
+            cards=read("cards.json", Cards, again=True),
+            health=read("health.json", Health, again=True),
         )
 
     def store(self) -> None:
@@ -220,9 +240,10 @@ class Files:
         if self.intel and self.profiles:
             for name, file in (("intel", self.intel), ("profiles", self.profiles)):
                 text = file.model_dump_json(exclude_none=True)
-                (self.directory / f"{name}.json").write_text(text + "\n", "utf-8")
+                run_log.write_text(self.directory / f"{name}.json", text + "\n")
         if self.evidence:
             self.evidence.store(datetime.now(UTC))
+        self._archive()
         run_log.write(self.directory / "changes.json", self.changes)
         if self.report:
             run_log.write(reports / f"{self.report.date.isoformat()}.json", self.report)
@@ -233,7 +254,25 @@ class Files:
         kept |= {f"weekly-{line.week}.json" for line in self.index.weekly} | {"index.json"}
         for path in reports.glob("*.json"):
             if path.name not in kept:
-                path.unlink()
+                run_log.remove(path)
+
+    def _archive(self) -> None:
+        """The change log is for reading, so it has an end. What passes it goes to a file for each
+        month, archive/changes-2026-12.json, many rows at a time."""
+        rows = self.changes.items
+        if len(rows) <= KEEP_CHANGES + ARCHIVED_AT_ONCE:
+            return
+        self.changes.items, old = rows[:KEEP_CHANGES], rows[KEEP_CHANGES:]
+        months: dict[str, list[Change]] = {}
+        for row in old:
+            months.setdefault(f"{row.at.astimezone(UTC):%Y-%m}", []).append(row)
+        for month, moved in months.items():
+            path = self.directory / "archive" / f"changes-{month}.json"
+            had = {c.id for c in moved}
+            text = path.read_text("utf-8") if path.exists() else "{}"
+            kept = [c for c in Changes.model_validate_json(text).items if c.id not in had]
+            run_log.write(path, Changes(items=[*moved, *kept]), indent=None)
+        self.changes.archived = sorted({*self.changes.archived, *months}, reverse=True)
 
 
 def _with_price(text: Text, item: Opportunity) -> Text:
@@ -265,7 +304,7 @@ def build_report(
 
     minimum = settings.thresholds.min_credibility
     for change in changes:
-        if change.at <= since or change.field == "removed":
+        if change.at <= since or change.field == "removed" or change.rules:
             continue
         item = by_id.get(change.ref)
         match change.record, change.field:
@@ -295,8 +334,8 @@ def build_report(
                     add("cases", change)
                 elif change.after in OPEN:
                     add("preorders", change)
-            case "opportunity", "state" if is_opening(change.before, change.after):
-                back = is_restock(change.before, change.after)
+            case "opportunity", "state" if is_opening(change.since, change.after):
+                back = is_restock(change.since, change.after)
                 add("restocks" if back else "preorders", change)
             case "opportunity", "tier":
                 if change.after == "expired":
@@ -304,7 +343,9 @@ def build_report(
                 elif change.after == "needs_verification":
                     add("recheck", change)
             case "opportunity", "price" if change.price:
-                add("price_drops" if change.price.percent < 0 else "price_rises", change)
+                fell = change.price.percent < 0
+                doubted = fell and item is not None and "price_too_low" in item.gates
+                add("recheck" if doubted else "price_drops" if fell else "price_rises", change)
             case "opportunity", (
                 "price" | "quantity" | "max_per_customer" | "deposit" | "deadline"
             ):
@@ -434,7 +475,16 @@ def report_text(report: Report) -> Text:
 
 def current_offers(offers) -> dict[tuple[str, str, str], Current]:
     return {
-        (o.supplier, o.product, o.unit): Current(o.state, o.price_minor, o.currency, o.checked_at)
+        (o.supplier, o.product, o.unit): Current(
+            o.state,
+            o.price_minor,
+            o.currency,
+            o.checked_at,
+            stated=o.stated,
+            too_low=o.too_low,
+            lately=o.lately,
+            gone_at=o.gone_at,
+        )
         for o in offers
     }
 
@@ -471,7 +521,7 @@ def build_weekly(
     now: datetime,
 ) -> Weekly:
     by_id = {o.id: o for o in ranked.items}
-    recent = [c for c in changes if c.at > since]
+    recent = [c for c in changes if c.at > since and not c.rules]
 
     def told(record: str, name: str) -> list[ReportItem]:
         return [_told(c, by_id.get(c.ref)) for c in recent if (c.record, c.field) == (record, name)]
@@ -500,9 +550,9 @@ def build_weekly(
         markets={language: _market(ranked, language) for language in ("en", "ja")},
         countries=sorted(countries.items(), key=lambda pair: (-pair[1], pair[0]))[:TOP],
         opened=sum(
-            is_opening(c.before, c.after) and not is_restock(c.before, c.after) for c in states
+            is_opening(c.since, c.after) and not is_restock(c.since, c.after) for c in states
         ),
-        restocked=sum(is_restock(c.before, c.after) for c in states),
+        restocked=sum(is_restock(c.since, c.after) for c in states),
         closed=sum(c.after == "sold_out" for c in states),
         price_moves=[_told(c, by_id.get(c.ref)) for c in moves[:TOP]],
         new_suppliers=told("supplier", "added"),

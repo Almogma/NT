@@ -12,17 +12,18 @@ from test_alerts import MESSAGE
 from test_cloud import DISCORD, shop_page
 from test_daily import NOW, OFFER, Days, edit_offer, make_settings
 
-from ntintel import alerts, cloud, daily, discord, health, outbox
+from ntintel import alerts, cards, cloud, daily, discord, health, outbox, rules
 from ntintel.alerts import AlertError
 from ntintel.cards import Cards
 from ntintel.cloud import Pass
-from ntintel.dataset import Money, ShippingRate, read_dataset
+from ntintel.dataset import ImportDuty, MinimumOrder, Money, ShippingRate, read_dataset
 from ntintel.fetch import FetchError, Unchanged
 from ntintel.games import GAME
 from ntintel.history import Change
+from ntintel.hot import DANGERS, SHOP_DANGERS
 from ntintel.items import Item, Text
 from ntintel.opportunities import Rating
-from ntintel.outbox import MOST_AT_ONCE, OF_A_SHOP, Event, Outbox, _never_told, build
+from ntintel.outbox import MOST_AT_ONCE, OF_A_SHOP, Event, Outbox, build, never_told, trusted
 from ntintel.review import Review
 
 HOUR = timedelta(hours=1)
@@ -89,7 +90,7 @@ def test_a_shop_that_is_scored_days_after_it_was_added_is_still_told_once():
     box.add([*kept, event(id="plain", key="offer:y")], 24 * HOUR, NOW)
     box.add([], 24 * HOUR, NOW + timedelta(days=5))
     assert {e.id for e in box.events} == {"added", "scored", "pushed"}
-    assert _never_told(box.events) == {"turol"}
+    assert never_told(box.events) == {"turol"}
     box.add([], 24 * HOUR, NOW + timedelta(days=8))
     assert box.events == []
 
@@ -148,6 +149,7 @@ SOLD_AT = {"brints": ("booster_case", "SGD"), "skyfox": ("booster_box", "CAD")}
 def sell(data, shop, amount, state="preorder", **fields):
     unit, currency = SOLD_AT[shop]
     fields |= {"state": state, "price": Money(amount=amount, currency=currency)}
+    fields.setdefault("checked_at", NOW)
     offers = [
         o.model_copy(update=fields) if (o.supplier, o.unit) == (shop, unit) else o
         for o in data.offers
@@ -405,8 +407,8 @@ def test_a_reliable_shop_that_is_not_read_for_long_is_told(days, data):
     shop = next(w.offer.supplier for w in awaited if w.status_reliable)
     name = next(s.name for s in data.suppliers if s.id == shop)
     pages = [w.id for w in data.watch if w.offer and w.offer.supplier == shop]
-    for page in pages:
-        days.state.sources[page].last_checked_at = days.now - timedelta(hours=13)
+    for page, source in days.state.sources.items():  # the others were read, or that is told instead
+        source.last_checked_at = days.now - timedelta(hours=13 if page in pages else 1)
     run = days.check(hours=1, ratings=ratings)
     [told] = [i for i in run.found if i.source == "health:unread"]
     assert name in told.title.he and shop in [u.shop for u in days.live.health.unread]
@@ -702,6 +704,71 @@ def test_what_is_marked_is_sent_once_and_waits_when_the_channel_is_down(days):
     assert "הבוקס חזר" in embed["title"] and "https://shop.test/2" in json.dumps(embed)
 
 
+def test_what_waited_is_sent_only_if_it_still_holds(days, data):
+    run, calls = days.check(hours=1, ratings=GOOD), []
+
+    def answer(request):
+        calls.append(json.loads(request.content))
+        return httpx.Response(200, json={"id": "77"})
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    base = next(o for o in days.files.opportunities.items if o.supplier and o.unit)
+    fine = base.model_copy(
+        update={"id": "open", "state": "preorder", "credibility": 90, "gates": []}
+        | {"verified_at": NOW}
+    )
+    offers = [
+        fine,
+        fine.model_copy(update={"id": "closed", "state": "unknown"}),
+        fine.model_copy(update={"id": "weak", "credibility": 69}),
+    ]
+    about = {"url": "https://site.test/#/opportunities?id=closed", "title": WORDS}
+    shop = {"id": "x"}
+    queue = [
+        *(
+            push(id, ref=id, supplier=shop, also=[about])
+            for id in ("open", "closed", "weak", "gone")
+        ),
+        push("old", supplier=shop).model_copy(update={"at": NOW - 13 * HOUR}),
+        push("official").model_copy(update={"at": NOW - 13 * HOUR}),
+    ]
+    for e in queue[:4]:
+        e.card = {"id": e.ref}
+    kept = outbox.still_true(queue, offers, NOW)
+    assert [e.id for e in kept] == ["open", "official"] and kept[0].also == []
+    assert [e.id for e in outbox.still_true(queue, None, NOW)] == [
+        *("open", "closed", "weak", "gone"),
+        "official",
+    ]
+
+    run.now, run.state.deliveries = NOW + HOUR, []
+    run.state.pending["discord"] = ["closed", "old", "lost", "official"]
+    cloud.notify(run, DISCORD, client, test=False, problems=[], queue=queue, offers=offers)
+    [body] = calls
+    assert len(body["embeds"]) == 1 and run.state.pending["discord"] == []
+    noted = [(d.result, d.items, d.ids) for d in run.state.deliveries]
+    assert noted == [("dead", 3, []), ("sent", 1, ["77"])]
+
+
+def test_a_burst_never_pushes_out_what_the_owner_must_hear():
+    box = Outbox(generated_at=NOW)
+    waiting = [push(f"p{n}") for n in range(3)]
+    box.add([*waiting, *(event(id=f"q{n}", key=f"q{n}") for n in range(300))], 24 * HOUR, NOW)
+    later = NOW + HOUR
+    many = [
+        event(id=f"n{n}", key=f"n{n}", at=later, tags=["push"], card={"supplier": {"id": f"s{n}"}})
+        for n in range(1000)
+    ]
+    box.add(many, 24 * HOUR, later)
+    ids = [e.id for e in box.events]
+    pushed = [e for e in box.events if "push" in e.tags]
+    assert len(ids) == outbox.MOST and len(pushed) == 3 + MOST_AT_ONCE + 1
+    assert ids[:3] == ["p0", "p1", "p2"] and not any(id.startswith("q") for id in ids)
+    assert len(pushed[-1].also) == 1000 - MOST_AT_ONCE
+    text = discord.event(pushed[-1], "en")["description"]
+    assert "and 986 more" in text and "#/changes" in text and len(text) < 4096
+
+
 @pytest.mark.parametrize(
     ("hour", "last", "due"),
     [
@@ -743,6 +810,22 @@ def test_the_round_up_tells_what_changed_what_is_open_and_what_is_awaited(days, 
     assert "9 pages" in said and "Nothing new" in said
 
 
+def test_a_round_up_that_may_have_arrived_is_not_sent_again(days, no_waiting):
+    run, calls = days.check(), []
+
+    def answer(request):
+        calls.append(request)
+        raise httpx.ReadTimeout("late")
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    run.now = NOW.replace(hour=12)
+    run.state.round = cloud.Round(sent_at=NOW - HOUR)
+    with pytest.raises(AlertError):
+        cloud.send_roundup(run, days.files, {}, DISCORD, client)
+    assert not cloud.send_roundup(run, days.files, {}, DISCORD, client)
+    assert len(calls) == 2
+
+
 def test_another_game_adds_only_what_was_asked_for(days, tmp_path, monkeypatch):
     days.check()
     other = daily.Files.load(tmp_path / "one-piece")
@@ -774,8 +857,14 @@ def test_a_card_carries_what_the_price_to_the_door_needs_and_nothing_empty(days,
     about = {"url": "https://shop.test/", "checked_at": NOW, "kind": "retailer_page"}
     free = {"to": "NL", "price": None, "from": {"amount": 150, "currency": "EUR"}}
     rate = ShippingRate(**about | free | {"up_to": None, "up_to_kg": None})
+    least = MinimumOrder(**about, text="Orders from 5 boxes.", boxes=5)
+    duty = ImportDuty(**about, text="Duties are in the price.", paid="included")
     known = skyfox.model_copy(
-        update={"shipping": skyfox.shipping.model_copy(update={"rates": [rate]})}
+        update={
+            "shipping": skyfox.shipping.model_copy(
+                update={"rates": [rate], "minimum_order": least, "usa_duty": duty}
+            )
+        }
     )
     shops = [known if s.id == "skyfox" else s for s in data.suppliers]
     days.data = sell(data.model_copy(update={"suppliers": shops}), "skyfox", 4000)
@@ -784,8 +873,12 @@ def test_a_card_carries_what_the_price_to_the_door_needs_and_nothing_empty(days,
     mine = next(c for c in cards if c["supplier"]["id"] == "skyfox")
     said = [{"to": "NL", "from": {"amount": 150.0, "currency": "EUR"}}]
     assert mine["shipping"]["rates"] == said and mine["shipping"]["netherlands"] is True
+    assert mine["shipping"]["minimum"] == {"boxes": 5}
+    assert mine["shipping"]["usa_duty"] == "included"
     assert mine["product"]["holds"][-1]["contains"] == "booster_pack"
     others = [c["shipping"] for c in cards if c is not mine]
+    assert all(s.get("minimum") != {} for s in others)
+    assert all(s.get("usa_duty", 0) is not None for s in others)
     assert all(s.get("rates") != [] and s.get("netherlands", 0) is not None for s in others)
 
 
@@ -834,3 +927,156 @@ def test_a_refusal_or_a_long_wait_is_left_for_the_next_pass(no_waiting, answers,
     with pytest.raises(AlertError):
         alerts.configured(DISCORD, client)["discord"](MESSAGE)
     assert not left and len(no_waiting) == asked - 1
+
+
+@pytest.mark.parametrize(
+    ("reviews", "orders", "said"),
+    [
+        (None, None, "No customer reviews were found"),
+        (900, 0, "No reviews of online orders were found"),
+        (900, 3, "Few reviews of online orders were found: 3"),
+        (900, 40, None),
+    ],
+)
+def test_news_of_a_shop_says_that_nobody_reviewed_it(days, reviews, orders, said):
+    days.check()
+    shown = next(o for o in days.files.opportunities.items if o.unit == "starter_deck")
+    offer = shown.model_copy(
+        update={"credibility": 74, "gates": [], "state": "preorder", "route": "direct"}
+    )
+    shop = {"id": offer.supplier, "name": "Shop", "credibility": 74}
+    shop |= {"reviews": reviews, "order_reviews": orders}
+    about = {"kind": "new_supplier", "supplier": offer.supplier, "id": "s"}
+    fresh = item(**about, title=Text(en="New shop: Shop", he="חנות חדשה: Shop"))
+    waits = event(id="q", key=f"new_supplier:supplier:{offer.supplier}", ref=offer.supplier)
+    for found, queue in (([fresh], []), ([], [waits])):
+        [told] = build(
+            found, [], [offer], None, card=lambda o: {}, shops={offer.supplier: shop},
+            label=lambda o: WORDS, page=lambda o: "https://site.test", now=NOW, queue=queue,
+        )  # fmt: skip
+        assert "push" in told.tags
+        if said:
+            assert told.title.en.endswith(f". {said}") and "ביקורות" in told.title.he
+        else:
+            assert "review" not in told.title.en
+
+
+@pytest.mark.parametrize("gate", sorted(DANGERS))
+def test_what_is_dangerous_is_never_pushed(days, gate):
+    days.check()
+    shown = next(o for o in days.files.opportunities.items if o.unit == "booster_box")
+    good = {"credibility": 90, "state": "in_stock", "route": "direct", "gates": []}
+    assert trusted(shown.model_copy(update=good))
+    assert not trusted(shown.model_copy(update=good | {"gates": [gate]}))
+
+
+@pytest.mark.parametrize(("hours", "open_"), [(23, True), (25, False), (24 * 7, False)])
+def test_a_list_of_what_can_be_ordered_names_only_what_was_read_within_a_day(days, hours, open_):
+    run = days.check(hours=1, ratings=GOOD)
+    base = next(o for o in days.files.opportunities.items if o.supplier and o.unit in outbox.WANTED)
+    about = {"state": "preorder", "credibility": 90, "gates": [], "route": "direct"}
+    about |= {"identity": None, "verified_at": NOW - hours * HOUR}
+    offer = base.model_copy(update=about)
+    line = {"title": WORDS, "url": f"https://site.test/#/opportunities?id={offer.id}"}
+    waits = [
+        push("offer", ref=offer.id).model_copy(update={"card": {"id": offer.id}}),
+        push("shop", ref=offer.supplier, supplier={"id": offer.supplier}),
+        push("rest", also=[line]).model_copy(update={"key": "rest"}),
+    ]
+    waits[1].category = "new_supplier"
+    assert outbox.can_order(offer, NOW) is open_
+    assert len(outbox.still_true(waits, [offer], NOW)) == (3 if open_ else 0)
+    opened = item(kind="box_offer", ref=offer.id, supplier=offer.supplier, unit=offer.unit)
+    shops = {offer.supplier: {"id": offer.supplier, "credibility": 90}}
+    asked = ("new_preorder", [opened], offer, shops, [], NOW)
+    assert outbox.wanted(*asked) is open_
+    days.files.opportunities.items = [offer]
+    days.files.outbox.events = waits[:1]
+    days.files.outbox.events[0].card = {"id": offer.id, "supplier": {"id": "x"}}
+    found = cloud._news_since(days.files, NOW - HOUR, NOW)
+    assert bool(found) is open_
+    assert bool(cloud._at_credible_shops(days.files, outbox.WANTED, run.now)[0]) is open_
+
+
+def test_a_line_of_a_list_says_that_the_price_is_only_a_deposit(days):
+    days.check(hours=1, ratings=GOOD)
+    card = next(c for c in days.files.cards.cards if c["price"]["ils"])
+    for kind, said in (("deposit", True), ("full", False)):
+        shown = card | {"price": card["price"] | {"kind": kind}}
+        assert ("deposit only" in discord._line(shown, "en")) is said
+        assert ("מקדמה בלבד" in discord._line(shown, "he", ships=True)) is said
+
+
+def by_other_rules(monkeypatch) -> None:
+    monkeypatch.setattr("ntintel.review.rules.marks", lambda: "others")
+
+
+@pytest.mark.parametrize("known", [True, False])
+def test_what_only_our_own_rules_moved_is_kept_and_is_news_to_nobody(
+    days, data, monkeypatch, known
+):
+    days.data = sell(data, "skyfox", 4000)
+    days.check(hours=1, ratings=dict.fromkeys(GOOD, Rating(60, "fair", identity=1.0)))
+    if known:
+        by_other_rules(monkeypatch)
+    else:  # files of a version that did not write its rules down
+        days.state.rules, days.state.records = None, {}
+    said = len(days.files.outbox.events)
+    run = days.check(hours=1, ratings=GOOD)
+    [score] = [c for c in days.files.changes.items if (c.ref, c.field) == ("skyfox", "credibility")]
+    assert (score.before, score.after, score.rules) == ("60", "84", True)
+    assert (score.importance, score.method) == ("low", "calculation")
+    tiers = [c for c in days.files.changes.items if c.field == "tier"]
+    assert tiers and all(c.rules and c.method == "calculation" for c in tiers)
+    assert {i.kind for i in run.found} <= {"daily_report"}
+    assert {e.category for e in days.files.outbox.events[said:]} <= {"digest"}
+    assert not any(o.tier_changed for o in days.files.opportunities.items)
+    # From the next pass on, what happens is news again.
+    assert days.check(hours=1, ratings=GOOD).found == []
+    days.data = sell(data, "skyfox", 3000)
+    assert "Got cheaper" in shop_news(days)
+
+
+def test_what_happened_in_the_same_pass_as_new_rules_is_still_told(days, data, monkeypatch):
+    days.data = sell(data, "skyfox", 4000, "sold_out")
+    days.check(hours=1, ratings=GOOD)
+    by_other_rules(monkeypatch)
+    days.data = sell(data, "skyfox", 4000)
+    assert shop_news(days) == ["Pre-order open again"]
+    assert [e.category for e in pushes(days, "skyfox")] == ["new_preorder"]
+
+
+def test_a_shop_that_our_own_rules_made_credible_is_not_told_later_either(days, data, monkeypatch):
+    days.data = sell(data, "skyfox", 4000)
+    days.check(hours=1, ratings={})
+    now = days.files.outbox.generated_at
+    shop = next(o.supplier for o in days.files.opportunities.items if o.supplier == "skyfox")
+    added = event(id="n", key=f"new_supplier:{shop}", ref=shop, at=now, card=None)
+    days.files.outbox.events.append(added)
+    by_other_rules(monkeypatch)
+    for _ in range(2):
+        days.check(hours=1, ratings=GOOD)
+        assert not [e for e in days.files.outbox.events if e.key.startswith("credible:")]
+    assert days.state.raised == [shop]
+
+
+def test_a_change_of_a_rule_or_of_a_weight_is_noticed(monkeypatch):
+    before = rules.marks()
+    assert rules.marks.__wrapped__() == before
+    monkeypatch.setattr(rules, "VERSION", rules.VERSION + 1)
+    assert rules.marks.__wrapped__() != before
+    monkeypatch.undo()
+    monkeypatch.setattr(rules, "CODE", rules.CODE[1:])
+    assert rules.marks.__wrapped__() != before
+
+
+def test_a_card_says_what_holds_the_offer_back(days):
+    """R3-2: the bot told a follower of a price that nobody should believe yet as a bargain."""
+    days.check()
+    items = days.files.opportunities.items
+    deck = cards.Deck(days.data, {}, {}, items[0].verified_at, {})
+    for gate in cards.HOLDS:
+        held = items[0].model_copy(update={"gates": ["israel_no", gate]})
+        assert deck.card(held)["held"] == gate
+    assert "held" not in deck.card(items[0].model_copy(update={"gates": ["israel_no"]}))
+    assert {*cards.HOLDS} == SHOP_DANGERS | {"price_too_low"}

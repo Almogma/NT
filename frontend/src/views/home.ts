@@ -32,11 +32,11 @@ const change = (percent: number): Html => Math.round(percent * 10) === 0
   ? html`<span class="move move-flat">${t("market.flat")}</span>`
   : html`<span class="move move-${percent < 0 ? "down" : "up"}">${icon(percent < 0 ? "down" : "up")}<span class="sr">${t(percent < 0 ? "market.fell" : "market.rose")} </span>${oneDecimal(percent)}%</span>`;
 
-function trendTile(unit: Sealed, trend: Trend | undefined, window: Window): Html {
+function trendTile(unit: Sealed, file: typeof research.market, trend: Trend | undefined, window: Window): Html {
   const name = t(`market.trend.${unit}`);
   if (trend?.status === "ready" && trend.percent !== null)
     return html`<div class="stat"><span>${name}</span><strong>${change(trend.percent)}</strong><small>${t("market.trend.of", { down: n(trend.down), up: n(trend.up), same: n(trend.same) })}</small></div>`;
-  const why = !research.loaded ? t("agent.loading") : !trend ? t("market.trend.none") : trend.status === "collecting" && trend.ready_on ? t("market.trend.collecting", { date: formatShortDate(trend.ready_on), window: t(`market.window.${window}`) }) : tn("market.trend.few", trend.compared);
+  const why = !research.loaded ? t("agent.loading") : !trend ? t(research.failed && !file ? "market.trend.unread" : "market.trend.none") : trend.status === "collecting" && trend.ready_on ? t("market.trend.collecting", { date: formatShortDate(trend.ready_on), window: t(`market.window.${window}`) }) : tn("market.trend.few", trend.compared);
   return html`<div class="stat stat-wait"><span>${name}</span><strong class="long">${t("market.trend.wait")}</strong><small>${why}</small></div>`;
 }
 
@@ -57,7 +57,7 @@ function quoteTable(all: Quote[]): Html {
     <td><a href="#/hunter?product=${q.product.id}&state=all">${offerTitle(q.product, q.unit)}</a> ${language(q.product.language)}</td>
     <td class="num" data-label="${t("market.col.middle")}">${q.middle !== null ? html`<b>${formatAbout(q.middle, currency)}</b>${q.priced < COMPARE && html` <small class="block muted">${tn("market.from", q.priced)}</small>`}` : "–"}</td>
     <td class="num" data-label="${t("market.col.best")}">${q.best ? html`${outside(q.best.offer.url, showPrice(q.best.offer.price!))} <small class="block muted">${q.best.supplier.name}</small>` : html`<span class="muted">${t("market.best.none")}</span>`}</td>
-    <td data-label="${t("market.col.gap")}">${q.over !== null ? gapTag(q.over, q.official) : html`<span class="muted">–</span>`}</td>
+    <td data-label="${t("market.col.gap")}">${q.over !== null ? html`${gapTag(q.over, q.official)}${q.measured < q.open && html` <small class="block muted">${t("market.over.of", { n: n(q.measured), all: n(q.open) })}</small>`}` : html`<span class="muted">–</span>`}</td>
     <td data-label="${t("market.col.stock")}"><span class="stock-split">${q.open > 0 && html`<b class="good-text">${tn("market.open", q.open)}</b>`}${q.soon > 0 && html`<span>${tn("market.soon", q.soon)}</span>`}${q.out > 0 && html`<span class="bad-text">${tn("market.out", q.out)}</span>`}</span></td></tr>`;
   const table = (rows: Quote[]) => html`<div class="table-wrap" tabindex="0" role="region" aria-label="${t("market.table")}"><table class="price-table market-table">
     <thead><tr><th>${t("filter.product")}</th><th class="num">${t("market.col.middle")}</th><th class="num">${t("market.col.best")}</th><th>${t("market.col.gap")}</th><th>${t("market.col.stock")}</th></tr></thead><tbody>${rows.map(row)}</tbody></table></div>`;
@@ -77,9 +77,9 @@ export function marketToday(params: URLSearchParams): Html {
   return section(t("market.title"), html`
     ${segments(t("market.window"), WINDOWS.map((w) => ({ text: t(`market.window.${w}`), hash: link("command", params, { market: w === "day" ? "" : w }), on: w === window })))}
     <div class="stats">
-      ${SEALED.map((unit) => trendTile(unit, file?.units[unit]?.trends[window], window))}
-      <a class="stat" href="#/hunter"><span>${t("market.stat.open")}</span><strong>${n(open)}</strong><small>${file ? t("market.stat.opened", { n: n(back) }) : t("market.stat.now")}</small></a>
-      <a class="stat" href="#/hunter?state=out"><span>${t("market.stat.out")}</span><strong>${n(out)}</strong><small>${file ? t("market.stat.closed", { n: n(turns.length - back) }) : t("market.stat.now")}</small></a>
+      ${SEALED.map((unit) => trendTile(unit, file, file?.units[unit]?.trends[window], window))}
+      <a class="stat" href="#/hunter?state=open&unit=sealed"><span>${t("market.stat.open")}</span><strong>${n(open)}</strong><small>${file ? t("market.stat.opened", { n: n(back) }) : t("market.stat.now")}</small></a>
+      <a class="stat" href="#/hunter?state=out&unit=sealed"><span>${t("market.stat.out")}</span><strong>${n(out)}</strong><small>${file ? t("market.stat.closed", { n: n(turns.length - back) }) : t("market.stat.now")}</small></a>
     </div>
     ${moves.length > 0 && html`<h3>${t("market.moves")}</h3><ul class="market-moves">${moves.slice(0, 5)}</ul>`}
     ${all.length ? quoteTable(all) : empty(t("market.empty"), undefined, "chart")}

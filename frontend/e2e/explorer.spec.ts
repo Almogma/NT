@@ -123,6 +123,7 @@ test("the map can show where parcels leave from, and says how many are not known
   await expect(page.locator(".map-block")).toContainText(/\d+ stores are not on the map/);
   await page.locator('.spots a[href*="origin=JP"]').dispatchEvent("click");
   await expect(page).toHaveURL(/origin=JP/);
+  await openRows(page);
   await expect(page.locator("#main .supplier").first()).toContainText("Ships from: Japan");
 });
 
@@ -185,6 +186,8 @@ test("the stores can be searched in Hebrew and Japanese, and an unknown origin i
     await expect(page.locator("#main .supplier").first()).toContainText("Japan");
   }
   await page.goto("./#/suppliers?country=JP&origin=unknown");
+  await expect(page).toHaveURL(/origin=unknown/);
+  await openRows(page);
   await expect(page.locator("#main .supplier .way").first()).toContainText("Ships from: Not known");
 });
 
@@ -216,6 +219,8 @@ test("a store that is sold out says so before its price, and stands apart from t
   await expect(shop.locator(".low")).toHaveCount(0);
   await expect(page.locator("#main .supplier .low")).toHaveCount(0);
   await page.locator('[data-stock="open"]').click();
+  await expect(page).toHaveURL(/stock=open/);
+  await openRows(page);
   await expect(cards.first().locator(".stock-head")).toHaveText("Can be ordered now");
   await expect(cards.filter({ has: page.locator('a[href="#/suppliers?id=punkouter-games"]') })).toHaveCount(0);
 });
@@ -225,6 +230,7 @@ test("the set is chosen from a list or by its code, and only credible stores can
   await openFilters(page);
   await page.locator("select[name=set]").selectOption("st-01");
   await expect(page).toHaveURL(/set=st-01/);
+  await openRows(page);
   await expect(page.locator("#main .supplier .stock", { hasText: "ST-01" })).not.toHaveCount(0);
   await page.locator('[data-panel="close"]:visible').first().click();
   await expect(page.locator("#main .supplier .stock a", { hasText: "NT-01" })).toHaveCount(0);
@@ -233,6 +239,7 @@ test("the set is chosen from a list or by its code, and only credible stores can
   await openFilters(page);
   await page.locator("#explorer [name=trust]").selectOption("credible");
   await expect(page).toHaveURL(/trust=credible/);
+  await openRows(page);
   await expect(page.locator("#main .supplier .stock").first()).toBeAttached();
   await expect(page.locator("#main .supplier .cred-unrated")).toHaveCount(0);
   // With nothing to order in the list, the page says so instead of only showing the rest.

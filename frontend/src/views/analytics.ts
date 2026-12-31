@@ -1,5 +1,5 @@
 /** Charts that answer a question. Each opens with what it says in words, and links to the records behind it. */
-import { TOPICS } from "../agent";
+import { runTally, TOPICS } from "../agent";
 import { bars, type Bar } from "../charts";
 import { BANDS } from "../credibility";
 import { products, watch } from "../data";
@@ -17,6 +17,7 @@ import { displayCurrency } from "../offers";
 import { research } from "../research";
 import { empty, header, link, select, stockToggle, tabs, type View, waiting } from "../view";
 import { inStock } from "../stock";
+import { lastRuns, runsSay } from "./health";
 
 const n = formatNumber;
 const card = (title: string, say: string | null, body: Html, more?: { text: string; hash: string } | null, note?: string | null): Html =>
@@ -63,8 +64,7 @@ function moves(): Html {
   const gap = topics[0];
   const sources = live.sources;
   const oldest = sources.flatMap((s) => s.last_checked_at ?? []).toSorted()[0];
-  const runs = research.runs?.runs ?? [];
-  const good = runs.filter((r) => r.status === "ok").length;
+  const runs = runTally(lastRuns());
   return html`
     ${!research.loaded ? waiting(t("agent.loading"), 2) : !all.length ? empty(t(research.failed ? "agent.failed" : "an.moves.empty"), undefined, "clock") : html`
       ${all.length < 7 && html`<p class="notice">${t("an.young", { days: span })}</p>`}
@@ -72,7 +72,7 @@ function moves(): Html {
         ${card(t("an.found"), t("an.found.say", { days: span, offers: n(sum((d) => d.opportunities)), stores: n(sum((d) => d.stores)) }), html`${columns(all, (d) => d.opportunities, t("an.found.offers"))}${columns(all, (d) => d.stores, t("an.found.stores"))}`, { text: t("nav.changes"), hash: "#/changes?topic=new&since=30" })}
         ${card(t("an.stock"), t("an.stock.say", { days: span, back: n(sum((d) => d.restocks)), closed: n(sum((d) => d.closed)) }), html`${columns(all, (d) => d.restocks, t("an.stock.back"))}${columns(all, (d) => d.closed, t("an.stock.closed"))}`, { text: t("nav.changes"), hash: "#/changes?topic=stock&since=30" })}
         ${card(t("an.moves"), sum((d) => d.drops + d.rises) ? t("an.moves.say", { days: span, down: n(sum((d) => d.drops)), up: n(sum((d) => d.rises)) }) : t("an.moves.none", { days: span }), html`${columns(all, (d) => d.drops, t("an.moves.down"))}${columns(all, (d) => d.rises, t("an.moves.up"))}`, { text: t("an.moves.more"), hash: "#/prices?tab=history" })}
-        ${runs.length > 0 && card(t("an.runs"), t("an.runs.say", { ok: n(good), all: n(runs.length) }), bars([bar(t("an.runs.ok"), good), bar(t("an.runs.bad"), runs.length - good, undefined, "", true)], t("an.runs")), { text: t("nav.agents"), hash: "#/agents?tab=history" })}
+        ${runs.all > 0 && card(t("an.runs"), runsSay(), bars([bar(t("an.runs.ok"), runs.whole), bar(t("an.runs.partial"), runs.partial, undefined, "", true), bar(t("an.runs.bad"), runs.failed, undefined, "", true)], t("an.runs")), { text: t("nav.agents"), hash: "#/agents?tab=history" })}
       </div>`}
     <div class="insights">
       ${gap && card(t("an.checked"), gap.total > gap.checked ? t("an.checked.say", { topic: t(`topic.${gap.x}`), n: n(gap.total - gap.checked) }) : t("an.checked.full"),

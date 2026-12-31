@@ -24,6 +24,11 @@ describe("a plan for a budget", () => {
       expect(planFor("most", all, budget)?.boxes ?? 0).toBe(most);
     }
   });
+  it("spends the last cent of a budget that is no round number", () => {
+    expect(planFor("most", [shop("a", 333.33 / 12, { most: 12 })], 333.33)!.boxes).toBe(12);
+    expect(planFor("most", [shop("a", 166.17, { most: 1 }), shop("b", 166.17, { most: 1 })], 332.34)!.boxes).toBe(2);
+    expect(planFor("most", [shop("a", 333.34)], 333.33)).toBeNull();
+  });
   it("finds the order where shipping becomes free", () => {
     const free: Candidate = shop("a", 100, { cost: (n) => ({ total: 100 * n + (n >= 3 ? 0 : 150), sure: true }) });
     expect(planFor("most", [free], 300)).toMatchObject({ boxes: 3, total: 300 });

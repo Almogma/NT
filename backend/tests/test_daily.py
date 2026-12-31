@@ -1,5 +1,4 @@
 import json
-import subprocess
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -63,14 +62,14 @@ def edit_offer(data, **fields):
 # ---------- The score ----------
 
 
-def test_what_is_not_known_lowers_the_coverage_and_never_the_score():
+def test_what_is_not_known_earns_nothing():
     weights = dict.fromkeys(FACTORS, 0) | {"price": 30, "reviews": 10, "shipping": 10}
     factors = [
         FactorScore(id="price", weight=30, earned=None),
         FactorScore(id="reviews", weight=10, earned=5),
         FactorScore(id="shipping", weight=10, earned=10),
     ]
-    assert total(factors, weights) == (75, 40)
+    assert total(factors, weights) == (30, 40)
     assert total(factors[:1], weights) == (0, 0)
 
 
@@ -78,13 +77,14 @@ def test_a_cheap_offer_from_an_unrated_seller_needs_verification(data):
     cheap = edit_offer(data, price=data.offers[0].price.model_copy(update={"amount": 40}))
     item = rank(cheap)[OFFER]
     assert item.market_gap < -60
+    assert "price_too_low" in item.gates
     assert item.tier == "needs_verification"
     assert "supplier_unrated" in item.gates
 
     low = rank(cheap, ratings={"nosolomerch": Rating(59, "caution")})[OFFER]
     assert (low.tier, "supplier_low" in low.gates) == ("needs_verification", True)
     strong = rank(cheap, ratings=RATED)[OFFER]
-    assert strong.tier in ("interesting", "standard")  # cheap beside others proves nothing
+    assert strong.tier == "needs_verification"  # nor is so low a price a bargain at a good shop
     assert not set(strong.gates) & {"supplier_unrated", "supplier_low"}
 
 
@@ -366,26 +366,3 @@ def test_the_samples_the_website_is_tested_with_are_valid():
     }.items():
         text = (SAMPLES / f"{name}.json").read_text()
         assert json.loads(model.model_validate_json(text).model_dump_json()) == json.loads(text)
-
-
-def test_every_file_survives_the_live_data_branch(tmp_path):
-    script = ROOT / ".github/scripts/live-data.sh"
-    remote = tmp_path / "remote.git"
-    subprocess.run(["git", "init", "-q", "--bare", remote], check=True)
-    first, second = tmp_path / "first", tmp_path / "second"
-    names = {
-        "live.json",
-        "state.json",
-        "runs.json",
-        "reports/2026-12-24.json",
-        "evidence/index.json",
-        "evidence/opportunity/offer=a~b~c.json",
-    }
-    for name in names:
-        (first / name).parent.mkdir(parents=True, exist_ok=True)
-        (first / name).write_text("{}")
-    env = {"LIVE_DATA_REMOTE": str(remote), "PATH": "/usr/bin:/bin"}
-    for action, directory in (("save", first), ("load", second), ("save", second)):
-        subprocess.run([script, action, directory], check=True, env=env)
-    left = {str(p.relative_to(second)) for p in second.rglob("*.json")}
-    assert left == names

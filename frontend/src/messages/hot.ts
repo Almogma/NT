@@ -127,7 +127,7 @@ export const hot = {
   "hot.pref.premium": ["Highest gap over MSRP, in percent", "פער מרבי מעל המחיר הרשמי, באחוזים"],
   "hot.pref.premium.help": ["0 means at that price or under it. While Bandai has none, our estimate is used.", "0 פירושו באותו מחיר או מתחתיו. כל עוד לבנדאי אין מחיר, ההשוואה היא לאומדן שלנו."],
   "hot.pref.landed": ["Highest cost in Israel for one unit, in ILS", "עלות מרבית ליחידה עד ישראל, בשקלים"],
-  "hot.pref.landed.help": ["Uses the fees and taxes set in the calculator.", "לפי העמלות והמסים שהוגדרו במחשבון."],
+  "hot.pref.landed.help": ["The price to your door. While a part of it is not known, this rule is not met.", "המחיר עד הבית. כל עוד חלק ממנו לא ידוע, הכלל לא מתקיים."],
   "hot.pref.languages": ["Languages", "שפות"],
   "hot.pref.countries": ["Countries of the seller", "מדינות המוכר"],
   "hot.pref.units": ["Kinds of product", "סוגי מוצר"],

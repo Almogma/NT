@@ -5,7 +5,7 @@ small, because the Worker has 10 milliseconds of processor time to read it.
 """
 
 from collections.abc import Mapping
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
@@ -17,6 +17,13 @@ from ntintel.items import Text
 from ntintel.opportunities import Opportunity, Rating, shekels
 from ntintel.shipping import reaches_netherlands, reaches_warehouse
 
+# HOLDS in frontend/src/held.ts. The first that applies is told.
+HOLDS = (
+    "supplier_high_risk",
+    "preorders_broken",
+    "sign_waits_for_review",
+    "price_too_low",
+)
 CURRENCIES = ("USD", "EUR", "JPY", "GBP")
 Card = dict[str, Any]
 
@@ -27,6 +34,8 @@ class Cards(BaseModel):
     version: int = 1
     generated_at: AwareDatetime
     rates: dict[str, float]  # shekels for one unit of the currency
+    rates_on: date | None = None  # the day they are of, and who gave them
+    rates_from: str | None = None
     cards: list[Card]
     suppliers: list[Card]
     products: list[Card]
@@ -49,6 +58,7 @@ def supplier_card(supplier: Supplier, rating: Rating | None, reviews: Reviews | 
         "credibility": rating.score if rating else None,
         "rating": reviews.rating if reviews else None,
         "reviews": reviews.count if reviews else None,
+        "order_reviews": reviews.orders if reviews else None,
         "wholesale": supplier.wholesale,
         "url": str(supplier.website) if supplier.website else None,
     }
@@ -70,7 +80,7 @@ class Deck:
         self.suppliers = {s.id: s for s in data.suppliers}
         records = {c.supplier: c for c in data.credibility}
         self.known = {
-            s.id: supplier_card(s, ratings.get(s.id), read_reviews(records.get(s.id)))
+            s.id: supplier_card(s, ratings.get(s.id), read_reviews(records.get(s.id), now.date()))
             for s in data.suppliers
         }
 
@@ -87,6 +97,12 @@ class Deck:
             "game": GAME.id,
             "tier": item.tier,
             "active": item.stage in ("pending", "active"),
+            # Missing where nothing holds it, to keep the file small.
+            **(
+                {"held": held}
+                if (held := next((g for g in HOLDS if g in item.gates), None))
+                else {}
+            ),
             "url": item.url,
             "product": {
                 "id": product.id,
@@ -247,9 +263,15 @@ def _door(supplier: Supplier | None) -> Card:
         rate.model_dump(mode="json", by_alias=True, exclude=skip, exclude_none=True)
         for rate in supplier.shipping.rates
     ]
+    minimum = supplier.shipping.minimum_order
+    least = minimum and minimum.model_dump(
+        mode="json", include={"amount", "boxes"}, exclude_none=True
+    )
     return {
         **({} if netherlands is None else {"netherlands": netherlands}),
         **({"rates": rates} if rates else {}),
+        **({"minimum": least} if least else {}),
+        **({"usa_duty": duty.paid} if (duty := supplier.shipping.usa_duty) else {}),
     }
 
 

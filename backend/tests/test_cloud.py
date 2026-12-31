@@ -8,6 +8,7 @@ from pinned import pinned
 
 from ntintel.alerts import Settings
 from ntintel.cloud import (
+    AGAIN_FIRST,
     ASKED_AGAIN,
     ISRAEL,
     SITEMAPS,
@@ -123,6 +124,9 @@ def test_a_listing_through_its_changes(site):
 
 
 def test_a_page_that_starts_to_say_it_can_be_ordered_is_news(site):
+    [offer] = [o for o in site.data.offers if o.supplier == "nosolomerch"]
+    never = offer.model_copy(update={"state": "unknown"})
+    site.data.offers[site.data.offers.index(offer)] = never
     assert news(site.check({"shop-nosolomerch": shop_page("140", "")})) == []
     [(kind, title)] = news(site.check({"shop-nosolomerch": shop_page("140", "PreOrder")}))
     assert kind == "preorder_open" and title.endswith("orders are open, EUR 140.00")
@@ -192,12 +196,14 @@ def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
     Pass(site.data, None, State(), Busy(), START, patience=1).run()
     assert sum(url in shopify for url in Busy.asked) == 1
 
-    # A refused page never takes the turn of one that was not, however long it waited.
+    # The two that were refused the longest ago start, and the others come after what was not.
     Busy.asked.clear()
     late = Pass(site.data, first.live, first.state, Busy(), START + timedelta(days=1))
-    order = [w.id for w in late._due() if counted(w)]
-    refused = {i for i in order if late.state.sources[i].last_status == 429}
-    assert refused and set(order[-len(refused) :]) == refused
+    due = [w for w in late._due() if counted(w)]
+    order = [*dict.fromkeys(w.url for w in due)]
+    refused = {w.url for w in due if late.state.sources[w.id].last_status == 429}
+    assert len(refused) > AGAIN_FIRST and set(order[:AGAIN_FIRST]) <= refused
+    assert set(order[-len(refused) + AGAIN_FIRST :]) == refused - set(order[:AGAIN_FIRST])
 
 
 def test_official_news_is_announced_but_its_text_is_never_published(site):
@@ -260,14 +266,19 @@ def test_a_refused_page_is_asked_again_however_many_others_are_due(site):
     for n, watch in enumerate({w.url: w for w in pages}.values()):
         if len(refused) == ASKED_AGAIN + 2:
             break
-        refused[watch.id] = state.sources[watch.id]
-        refused[watch.id].last_status = 429
-        refused[watch.id].last_attempt_at = START - timedelta(days=9, hours=-n)
-        refused[watch.id].next_run_at = START - timedelta(days=8)
-    order = [w.id for w in Pass(site.data, None, state, None, START, shop_pages=6)._due()]
-    again = [i for i in order if i in refused]
-    assert set(again) == set([*refused][:ASKED_AGAIN])  # those that waited longest
-    assert order.index(again[0]) >= 6  # after the others
+        refused[watch.id] = watch
+        for same in every._on_page(watch):  # they are always asked for together
+            source = state.sources[same.id]
+            source.last_status = 429
+            source.last_attempt_at = START - timedelta(days=9, hours=-n)
+            source.next_run_at = START - timedelta(days=8)
+    due = Pass(site.data, None, state, None, START, shop_pages=6)._due()
+    waited = [w.url for w in refused.values()]  # the longest first
+    order = [*dict.fromkeys(w.url for w in due)]
+    again = [url for url in order if url in waited]
+    assert set(again) == set(waited[:ASKED_AGAIN])
+    assert order[:AGAIN_FIRST] == again[:AGAIN_FIRST] == waited[:AGAIN_FIRST]
+    assert order.index(again[AGAIN_FIRST]) >= 6 + AGAIN_FIRST  # after the others
 
 
 def test_urgent_pages_leave_turns_for_the_others(site):
@@ -733,6 +744,7 @@ def test_posts_known_before_posts_were_followed_are_no_news(site):
 def test_official_news_says_what_it_is_about(site, line, words, priority):
     site.check({NEWS: "<main><p>Set [NT-01]</p></main>"})
     page = f"<main><p>Set [NT-01]</p><p>{line}</p></main>"
+    assert not [i for i in site.check({NEWS: page}).found if i.source == NEWS]
     [news] = [i for i in site.check({NEWS: page}).found if i.source == NEWS]
     assert (news.title.en.split(": ")[1], news.priority) == (words, priority)
 
@@ -742,6 +754,7 @@ def test_one_announcement_on_two_pages_of_an_edition_is_urgent_once(site):
     pages = (NEWS, "bandai-products")
     site.check({p: f"<main><p>[NT-01]</p>{card}</main>" for p in pages})
     text = f"<main><p>[NT-01]</p><p>Pre-orders of [NT-01] open</p>{card}</main>"
+    site.check(dict.fromkeys(pages, text))
     found = [i for i in site.check(dict.fromkeys(pages, text)).found if i.source in pages]
     assert sorted(i.priority for i in found) == [1, 2]
 
@@ -755,6 +768,7 @@ def test_one_edition_announces_a_code_once_but_the_other_is_news_too(site):
         return site.check({p: f"<main><p>Set [{code}]</p>{card}</main>" for p in pages})
 
     everywhere("NT-01")
+    everywhere("NT-02")
     found = [i for i in everywhere("NT-02").found if i.codes == ["NT-02"]]
     assert sorted((i.kind, i.language, i.priority) for i in found) == [
         ("new_product", "en", 1),

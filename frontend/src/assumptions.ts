@@ -1,10 +1,10 @@
-/** The purchase someone is working out, shared by the calculator and by every page that shows a landed estimate. */
+/** The purchase someone is working out, shared by the calculator and by the comparison of routes. */
 import { mainProduct, productById, type Money } from "./data";
 import { today } from "./dates";
-import { landedCost, type LandedCost, type Scenario } from "./landed";
-import { rates } from "./money";
+import type { Scenario } from "./landed";
 import { load, save } from "./store";
 
+/** `vatPercent` stands in older drafts and is not used: the rate comes from the import rules. */
 export interface Draft extends Scenario {
   payOn: string;
   expectedOn: string;
@@ -19,7 +19,7 @@ export interface Draft extends Scenario {
 const launch = productById.get(mainProduct)!.release_date;
 
 export const blank = (): Draft => ({
-  lines: [], shipping: null, paymentFeePercent: null, conversionFeePercent: null, dutyPercent: null, vatPercent: 18,
+  lines: [], shipping: null, paymentFeePercent: null, conversionFeePercent: null, dutyPercent: null, vatPercent: null,
   payOn: today(), expectedOn: launch ?? today(), depositPercent: null, rateShiftPercent: 5, shippingOptions: [],
 });
 
@@ -28,7 +28,3 @@ export function setDraft(next: Partial<Draft>): boolean {
   draft = { ...blank(), ...next };
   return save("draft", draft);
 }
-
-/** One listed unit with the user's own fees and taxes. Shipping belongs to a whole order, so it is left out and reported. */
-export const landedUnit = (price: Money): LandedCost | null =>
-  landedCost({ ...draft, lines: [{ label: "", quantity: 1, price }], shipping: null }, rates());

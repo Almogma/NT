@@ -1,4 +1,5 @@
 /** Reliable stores, by one question: from whom can I order right now, what, and for how much. Every filter there is stays on the stores page. */
+import { priceNotes } from "../held";
 import { offerLanguage, offerTitle, place } from "../cards";
 import { shownSuppliers, type Offer } from "../data";
 import { doorFor } from "../doors";
@@ -12,7 +13,7 @@ import { reachOf } from "../market";
 import { priceText, showPrice } from "../money";
 import type { Lead } from "../offers";
 import { trustRing } from "../signs";
-import { header, link, outside, segments, stockToggle, type View } from "../view";
+import { firstOf, header, later, link, outside, segments, stockToggle, type View } from "../view";
 import { reviewFigure, stockPill, warningPills } from "./storecard";
 
 const KINDS = { box: ["booster_box"], case: ["booster_case", "blister_case"], blister: ["blister", "blister_case"], deck: ["starter_deck", "starter_set", "starter_display", "double_pack"] } as const satisfies Record<string, readonly Offer["unit"][]>;
@@ -42,7 +43,7 @@ function goods(l: Lead): Html {
   const best = doorFor(o)?.ways[0];
   const title = offerTitle(product, o.unit);
   return html`<li><span class="now-what"><b>${title}</b><small>${offerLanguage(product, o)} <span class="good-text">${stateName(o.state)}</span></small></span>
-    <span class="now-price">${o.price ? showPrice(o.price) : html`<span class="muted">${t("price.none")}</span>`}${best && html`<small>${t("now.door", { price: t(best.missing.length ? "door.sum.atleast" : "door.sum", { price: priceText({ amount: Math.round(best.total), currency: "ILS" }) }) })}</small>`}</span>
+    <span class="now-price">${priceNotes(o)}${o.price ? showPrice(o.price) : html`<span class="muted">${t("price.none")}</span>`}${best && html`<small>${t("now.door", { price: t(best.missing.length ? "door.sum.atleast" : "door.sum", { price: priceText({ amount: Math.round(best.total), currency: "ILS" }) }) })}</small>`}</span>
     ${outside(o.url, html`${t("now.buy")}<span class="sr">: ${t("now.buy.what", { product: title, store: l.supplier.name })}</span>`, "button small primary")}</li>`;
 }
 
@@ -80,8 +81,8 @@ export const reliableView: View = {
       <div class="now-title"><h2>${open.length ? tn("now.open", open.length) : t("now.open.none")}</h2><p class="muted">${t("now.of", { n: formatNumber(every.length) })}</p></div>
       ${open.length > 0 && html`<ul class="now-stores">${open.map((x) => openStore(x.f, x.open))}</ul>`}
       ${!onlyOpen && closed.length > 0 && html`<div class="now-title"><h2>${t("now.closed")} <span class="tab-count">${closed.length}</span></h2><p class="muted">${t("now.closed.why")}</p></div>
-        ${lines(closed.slice(0, FIRST))}${closed.length > FIRST && html`<details class="orders-rest"><summary>${tn("stores.more", closed.length - FIRST)}</summary>${lines(closed.slice(FIRST))}</details>`}`}
-      ${!onlyOpen && without.length > 0 && html`<details class="orders-rest"><summary>${tn("now.without", without.length)}</summary>${lines(without, false)}</details>`}
+        ${firstOf(closed, FIRST, (some) => lines(some), (n) => tn("stores.more", n))}`}
+      ${!onlyOpen && without.length > 0 && html`<details class="orders-rest"><summary>${tn("now.without", without.length)}</summary>${later(() => lines(without, false))}</details>`}
       <p class="fine now-rule">${t("now.rule", { n: RELIABLE_SCORE })}</p>
       <p class="tags"><a class="button" href="#/suppliers?to=all">${icon("store")}${t("now.all")}</a><a class="button" href="#/suppliers?unprotected=1&sort=trust">${icon("card")}${t("now.unprotected")}</a></p>`;
   },

@@ -268,7 +268,7 @@
     "scale": 5,
     "themes": [
      {
-      "topic": "delivery",
+      "topic": "undelivered",
       "direction": "negative",
       "reports": "several",
       "cards": true,
@@ -378,7 +378,8 @@
     "caution": {
      "en": "A Yelp rating as shown by MapQuest. It covers the whole café, not card orders alone.",
      "he": "דירוג Yelp כפי שמופיע ב-MapQuest. הוא מתייחס לבית הקפה כולו ולא רק להזמנות קלפים."
-    }
+    },
+    "basis": "physical_store"
    }
   ],
   "findings": [
@@ -643,6 +644,16 @@
     "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שמספר המע\"מ פעיל, על שם CRYLUX SRL ב-Via Larga 31, Luni, כמו שהחנות מציינת.",
     "topic": "registration",
     "direction": "supports"
+   },
+   {
+    "url": "https://web.archive.org/web/20211217110746/https://baruzcard.it/",
+    "checked_at": "2026-12-30T18:03:37Z",
+    "kind": "third_party_report",
+    "text": "The website was already online on 2021-12-17, according to the Internet Archive.",
+    "text_he": "האתר כבר היה באוויר ב-2021-12-17, לפי ארכיון האינטרנט.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2021-12-17"
    }
   ],
   "risks": [],
@@ -766,7 +777,8 @@
     "caution": {
      "en": "A rating shown by a directory of card shops, which does not say where the 14 reviews come from.",
      "he": "דירוג שמופיע במדריך חנויות קלפים, שלא מציין מאיפה 14 הביקורות."
-    }
+    },
+    "basis": "unsourced"
    },
    {
     "platform": "other",
@@ -1539,7 +1551,17 @@
     "direction": "neutral"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/fantasiacards.de",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "kind": "third_party_report",
+    "text": "One buyer in December 2026 wrote that the store asked for an extra payment by bank transfer, outside the site. It is unconfirmed. The buyer cancelled and was refunded quickly.",
+    "text_he": "קונה אחד כתב בדצמבר 2026 שהחנות ביקשה תשלום נוסף בהעברה בנקאית, מחוץ לאתר. זה לא אומת. הקונה ביטל וקיבל החזר מהר.",
+    "rule": "payment_switch",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {
@@ -1864,6 +1886,16 @@
     "text_he": "Gametrade Distribuzione S.r.l., אנקונה, מספר מע״מ 02990390425.",
     "topic": "legal_notice",
     "direction": "supports"
+   },
+   {
+    "url": "https://web.archive.org/web/20100510075345/https://gametrade.it/",
+    "checked_at": "2026-12-30T18:33:08Z",
+    "kind": "third_party_report",
+    "text": "The website was already online on 2010-05-10, according to the Internet Archive.",
+    "text_he": "האתר כבר היה באוויר ב-2010-05-10, לפי ארכיון האינטרנט.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2010-05-10"
    }
   ],
   "risks": [],
@@ -1972,7 +2004,7 @@
     "checked_at": "2026-12-25T04:31:42Z",
     "themes": [
      {
-      "topic": "delivery",
+      "topic": "undelivered",
       "direction": "negative",
       "reports": "several",
       "latest": "2026-09",
@@ -2872,10 +2904,11 @@
     "caution": {
      "en": "Rating shown by a shop directory that does not name its source. It is about the physical store, not online orders.",
      "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. הוא על החנות הפיזית, לא על הזמנות באתר."
-    }
+    },
+    "basis": "unsourced"
    },
    {
-    "platform": "other",
+    "platform": "google",
     "url": "https://canada.chamberofcommerce.com/business-directory/ontario/markham/toy-store/744462-mypops-ca-markham-toys-and-funko",
     "rating": 4.8,
     "scale": 5,
@@ -2898,11 +2931,11 @@
       "latest": "2023-05"
      }
     ],
-    "checked_at": "2026-12-28T03:18:08Z",
-    "as_of": "2026-12-28T03:18:08Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2023-05-11T00:00:00Z",
     "caution": {
-     "en": "Rating shown by a shop directory that does not name its source. It is about the physical store, not online orders.",
-     "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. הוא על החנות הפיזית, לא על הזמנות באתר."
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
     }
    }
   ],
@@ -3743,7 +3776,8 @@
     "caution": {
      "en": "A rating from the review portal Yably as shown by the directory Cylex, without the reviews themselves. It covers the shop in Wiener Neustadt, not online orders alone.",
      "he": "דירוג מאתר הביקורות Yably כפי שמופיע במדריך Cylex, בלי הביקורות עצמן. הוא מתייחס לחנות ב-Wiener Neustadt ולא רק להזמנות באינטרנט."
-    }
+    },
+    "basis": "physical_store"
    }
   ],
   "findings": [
@@ -3943,7 +3977,8 @@
     "caution": {
      "en": "Reviews on a guide to Orchard Road malls. All carry the same date, 31 December 2025, so they were probably copied from elsewhere.",
      "he": "ביקורות במדריך לקניונים ב-Orchard Road. לכולן אותו תאריך, 31 בדצמבר 2025, ולכן כנראה הועתקו ממקום אחר."
-    }
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -4204,7 +4239,8 @@
     "caution": {
      "en": "Google rating as quoted by another site. It is a wholesaler, so the reviews come mostly from shops.",
      "he": "דירוג Google כפי שאתר אחר מצטט אותו. זו חברה סיטונאית, ולכן רוב הביקורות הן של חנויות."
-    }
+    },
+    "basis": "own_orders"
    }
   ],
   "findings": [
@@ -4797,7 +4833,7 @@
       "text_he": "הזמנות מוקדמות בוטלו אחרי חודשים או לא הגיעו."
      },
      {
-      "topic": "delivery",
+      "topic": "undelivered",
       "direction": "negative",
       "reports": "several",
       "latest": "2026-11",
@@ -4841,7 +4877,8 @@
     "caution": {
      "en": "Rating shown by a shop directory, which does not name its source. It is about the physical store.",
      "he": "דירוג שמציג מדריך חנויות, בלי לציין את מקורו. הוא על החנות הפיזית."
-    }
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -5499,7 +5536,7 @@
       "text_he": "הזמנה מוקדמת בוטלה והמוצר פורסם שוב במחיר גבוה יותר."
      },
      {
-      "topic": "delivery",
+      "topic": "undelivered",
       "direction": "negative",
       "reports": "several",
       "latest": "2026-10",
@@ -6265,7 +6302,7 @@
       "cards": true
      },
      {
-      "topic": "delivery",
+      "topic": "undelivered",
       "direction": "negative",
       "reports": "several",
       "latest": "2025-04",
@@ -6394,7 +6431,8 @@
       "rating": 4.96,
       "count": 385
      }
-    ]
+    ],
+    "basis": "other_channel"
    }
   ],
   "findings": [
@@ -7067,9 +7105,9 @@
      {
       "topic": "cancellation",
       "direction": "negative",
-      "reports": "one",
-      "text": "A 3.7% fee was kept on a cancelled pre-order. The store says it covers payment costs.",
-      "text_he": "עמלה של 3.7% נגבתה על ביטול הזמנה מוקדמת. החנות אומרת שזו עלות התשלום.",
+      "reports": "several",
+      "text": "Two buyers were charged a 3.7% fee on a cancelled order. The store says it covers payment costs.",
+      "text_he": "שני קונים חויבו בעמלה של 3.7% על ביטול הזמנה. החנות אומרת שזו עלות התשלום.",
       "latest": "2026-07",
       "cards": true
      },
@@ -7094,10 +7132,6 @@
      "en": "The store invites its customers to review, which tends to raise the rating.",
      "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
     },
-    "as_of": "2026-12-24T21:12:29Z",
-    "checked_at": "2026-12-24T21:12:29Z",
-    "rating": 4.8,
-    "count": 1557,
     "history": [
      {
       "as_of": "2026-12-23T23:32:00Z",
@@ -7106,8 +7140,19 @@
       "count": 1558,
       "recent_count": 713,
       "one_star_percent": 1
+     },
+     {
+      "as_of": "2026-12-24T21:12:29Z",
+      "checked_at": "2026-12-24T21:12:29Z",
+      "rating": 4.8,
+      "count": 1557
      }
-    ]
+    ],
+    "as_of": "2026-12-31T08:00:00Z",
+    "checked_at": "2026-12-31T10:05:41Z",
+    "rating": 4.8,
+    "count": 1561,
+    "one_star_percent": 2
    }
   ],
   "findings": [
@@ -7131,7 +7176,17 @@
     "since": "2023-12-29"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://www.trustpilot.com/review/hikarudistribution.com",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "kind": "third_party_report",
+    "text": "Two buyers in July 2026 were charged 3.7% for cancelling an order.",
+    "text_he": "שני קונים ביולי 2026 חויבו ב-3.7% על ביטול הזמנה.",
+    "rule": "cancellation_fee",
+    "severity": 1
+   }
+  ],
   "searched": []
  },
  {
@@ -7723,7 +7778,8 @@
     "caution": {
      "en": "A total of 158 Google and 29 other reviews, as quoted by a review site in March 2026. They are mostly about the shop in Essen.",
      "he": "סך של 158 ביקורות Google ו-29 אחרות, כפי שצוטטו באתר ביקורות במרץ 2026. רובן על החנות באסן."
-    }
+    },
+    "basis": "physical_store"
    }
   ],
   "findings": [
@@ -7819,7 +7875,8 @@
     "caution": {
      "en": "Ten Tripadvisor reviews of the shop in Larnaca, not of online orders.",
      "he": "עשר ביקורות Tripadvisor על החנות בלרנקה, לא על הזמנות באינטרנט."
-    }
+    },
+    "basis": "physical_store"
    }
   ],
   "findings": [
@@ -7887,6 +7944,16 @@
     "text_he": "עיתון יווני כתב באוקטובר 2026 על שתי החנויות שלה בסלוניקי, ב-Tsimiski וב-Alexandrou Svolou, עם טורנירים בכל יום.",
     "topic": "community",
     "direction": "supports"
+   },
+   {
+    "url": "https://web.archive.org/web/20250722190804/https://cardshive.gr/",
+    "checked_at": "2026-12-31T01:15:30Z",
+    "kind": "third_party_report",
+    "text": "The website was already online on 2025-07-22, according to the Internet Archive.",
+    "text_he": "האתר כבר היה באוויר ב-2025-07-22, לפי ארכיון האינטרנט.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-07-22"
    }
   ],
   "risks": [],
@@ -8147,7 +8214,8 @@
     "caution": {
      "en": "Rating as quoted by a business directory, which names no source and no date. It is about the physical store, not online orders.",
      "he": "דירוג כפי שמדריך עסקים מציג אותו, בלי מקור ובלי תאריך. הוא על החנות הפיזית, לא על הזמנות באתר."
-    }
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -9044,7 +9112,7 @@
       "latest": "2026-01"
      },
      {
-      "topic": "delivery",
+      "topic": "undelivered",
       "direction": "negative",
       "reports": "several",
       "text": "About twelve recent reviews report parcels that did not arrive or were held.",
@@ -9983,7 +10051,8 @@
     "caution": {
      "en": "A rating of the Clifton Park shop as shown by a directory of card shops, which does not name its source. It is not about online orders.",
      "he": "דירוג החנות בקליפטון פארק כפי שמופיע במדריך חנויות קלפים, שלא מציין מה המקור. הוא לא מתייחס להזמנות באינטרנט."
-    }
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -10021,17 +10090,17 @@
   "checked_at": "2026-12-24T15:16:00Z",
   "reviews": [
    {
-    "platform": "other",
+    "platform": "google",
     "url": "https://www.keepupcards.com/shop/gamescape-tcg-store-agios-dimitrios",
     "rating": 4.7,
     "scale": 5,
     "count": 70,
     "themes": [],
-    "checked_at": "2026-12-24T15:16:00Z",
-    "as_of": "2026-12-24T15:16:00Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-11-02T00:00:00Z",
     "caution": {
-     "en": "A rating as shown by a directory of card shops, which does not name its source. It covers the shop, not shipping.",
-     "he": "דירוג כפי שמופיע במדריך חנויות קלפים, שלא מציין מה המקור. הוא מתייחס לחנות ולא למשלוחים."
+     "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
+     "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
     }
    }
   ],
@@ -10270,6 +10339,16 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2024-11-18"
+   },
+   {
+    "url": "https://web.archive.org/web/20240322141629/https://ktcards.de/",
+    "checked_at": "2026-12-30T12:51:01Z",
+    "kind": "third_party_report",
+    "text": "The website was already online on 2024-03-22, according to the Internet Archive.",
+    "text_he": "האתר כבר היה באוויר ב-2024-03-22, לפי ארכיון האינטרנט.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-03-22"
    }
   ],
   "risks": [],
@@ -10314,7 +10393,8 @@
     "caution": {
      "en": "Ratings of the shop's Amazon sales in five countries, collected by Trustami. They are not about orders on its own site.",
      "he": "דירוגים על המכירות של החנות באמזון בחמש מדינות, שנאספו על ידי Trustami. הם לא על הזמנות באתר שלה."
-    }
+    },
+    "basis": "other_channel"
    }
   ],
   "findings": [
@@ -11189,7 +11269,8 @@
     "caution": {
      "en": "Rating as quoted by a local guide in August 2026, which says it does not check it. It is about the physical store. The complaints come from esopiniones.com.",
      "he": "דירוג כפי שמדריך מקומי ציטט באוגוסט 2026, והמדריך כותב שהוא לא בודק אותו. הוא על החנות הפיזית. התלונות לקוחות מ-esopiniones.com."
-    }
+    },
+    "basis": "unsourced"
    },
    {
     "platform": "trustpilot",
@@ -11411,7 +11492,8 @@
     "caution": {
      "en": "Rating shown by a business directory, which does not name its source.",
      "he": "דירוג שמציג מדריך עסקים, בלי לציין את מקורו."
-    }
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -12076,7 +12158,8 @@
     "caution": {
      "en": "Its rating as a seller on Walmart, from nine reviews.",
      "he": "הדירוג שלה כמוכרת ב-Walmart, מתשע ביקורות."
-    }
+    },
+    "basis": "other_channel"
    }
   ],
   "findings": [
@@ -13950,7 +14033,8 @@
     "caution": {
      "en": "Rating as quoted by a card shop guide in July 2026, without naming the source. The review texts come from au.oceaniabiz.com.",
      "he": "דירוג כפי שמדריך לחנויות קלפים ציטט ביולי 2026, בלי לציין מקור. תוכן הביקורות לקוח מ-au.oceaniabiz.com."
-    }
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -14213,7 +14297,7 @@
     "as_of": "2026-12-26T08:03:53Z",
     "themes": [
      {
-      "topic": "delivery",
+      "topic": "undelivered",
       "direction": "negative",
       "reports": "several",
       "text": "Several buyers say paid orders never arrived, the newest in August 2026.",
@@ -14451,7 +14535,8 @@
     "caution": {
      "en": "The rating is about the physical store, not online orders.",
      "he": "הדירוג הוא על החנות הפיזית, לא על הזמנות באתר."
-    }
+    },
+    "basis": "physical_store"
    }
   ],
   "findings": [
@@ -15227,7 +15312,8 @@
     "caution": {
      "en": "The rating is for orders through the Skroutz marketplace, not the shop's own site.",
      "he": "הדירוג הוא על הזמנות דרך אתר Skroutz, לא דרך אתר החנות."
-    }
+    },
+    "basis": "other_channel"
    }
   ],
   "findings": [
@@ -15294,7 +15380,8 @@
     "caution": {
      "en": "The rating is for orders through the Skroutz marketplace, not the shop's own site.",
      "he": "הדירוג הוא על הזמנות דרך אתר Skroutz, לא דרך אתר החנות."
-    }
+    },
+    "basis": "other_channel"
    }
   ],
   "findings": [
@@ -15409,6 +15496,16 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2004-12-31"
+   },
+   {
+    "url": "https://rdap.org/domain/padis-store.com",
+    "checked_at": "2026-12-30T14:18:52Z",
+    "kind": "third_party_report",
+    "text": "The address was registered on 2014-02-26.",
+    "text_he": "הכתובת נרשמה ב-2014-02-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2014-02-26"
    }
   ],
   "risks": [],
@@ -15548,7 +15645,7 @@
       "latest": "2026-10"
      },
      {
-      "topic": "delivery",
+      "topic": "undelivered",
       "direction": "negative",
       "reports": "several",
       "text": "A few buyers write that an order was not sent or never arrived. No reply from the shop is shown.",
@@ -16269,7 +16366,8 @@
     "caution": {
      "en": "A rating from public business data, as shown by a directory of card shops. It is mostly about the physical store.",
      "he": "דירוג מנתוני עסקים ציבוריים, כפי שמופיע במדריך חנויות קלפים. הוא בעיקר על החנות הפיזית."
-    }
+    },
+    "basis": "unsourced"
    },
    {
     "platform": "trustpilot",
@@ -16392,8 +16490,8 @@
       "latest": "2025-10"
      }
     ],
-    "checked_at": "2026-12-26T14:40:31Z",
-    "as_of": "2026-12-26T14:40:31Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-10-10T00:00:00Z",
     "caution": {
      "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
      "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
@@ -16486,8 +16584,8 @@
       "latest": "2025-10"
      }
     ],
-    "checked_at": "2026-12-26T14:40:31Z",
-    "as_of": "2026-12-26T14:40:31Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-10-02T00:00:00Z",
     "caution": {
      "en": "Google rating as quoted by a directory. Two of the three reviews we could read are about online orders.",
      "he": "דירוג Google כפי שמדריך מצטט אותו. שתיים משלוש הביקורות שאפשר היה לקרוא עוסקות בהזמנות באתר."
@@ -16567,7 +16665,8 @@
     "caution": {
      "en": "A rating from public business data, as shown by a directory of card shops. Other directories show 4.0 from 100 and 4.1 from 79. It is about the physical store.",
      "he": "דירוג מנתוני עסקים ציבוריים, כפי שמופיע במדריך חנויות קלפים. מדריכים אחרים מציגים 4.0 מ-100 ו-4.1 מ-79. הוא על החנות הפיזית."
-    }
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -17708,7 +17807,8 @@
     "caution": {
      "en": "Rating shown by a shop directory that does not name its source. Most of it is about the physical store and board games.",
      "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. רובו על החנות הפיזית ועל משחקי קופסה."
-    }
+    },
+    "basis": "unsourced"
    },
    {
     "platform": "trustpilot",
@@ -18045,7 +18145,8 @@
     "caution": {
      "en": "Rating shown by a shop directory that does not name its source. Another directory shows 4.1 from 36.",
      "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. מדריך אחר מציג 4.1 מ-36 ביקורות."
-    }
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -18138,7 +18239,8 @@
     "caution": {
      "en": "Rating shown by a shop directory that does not name its source. Only three reviews were readable.",
      "he": "דירוג שמציג מדריך חנויות שלא מציין את המקור. אפשר היה לקרוא רק שלוש ביקורות."
-    }
+    },
+    "basis": "unsourced"
    },
    {
     "platform": "other",
@@ -18393,7 +18495,7 @@
     "one_star_percent": 78,
     "themes": [
      {
-      "topic": "delivery",
+      "topic": "undelivered",
       "direction": "negative",
       "reports": "several",
       "text": "One buyer in July 2026 and one in October 2023 say a paid order never arrived.",
@@ -18723,8 +18825,8 @@
       "latest": "2023-05"
      }
     ],
-    "checked_at": "2026-12-28T06:13:24Z",
-    "as_of": "2026-12-28T06:13:24Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2023-05-18T00:00:00Z",
     "caution": {
      "en": "Google rating as quoted by another site. We could read only a few reviews, all from May 2023 and about the physical store, not online orders.",
      "he": "דירוג Google כפי שאתר אחר מצטט אותו. יכולנו לקרוא רק ביקורות בודדות, כולן ממאי 2023 ועל החנות הפיזית, לא על הזמנות באתר."
@@ -19061,7 +19163,8 @@
     "caution": {
      "en": "Rating from a directory of hobby stores, which says it rests on public review sites. We could not read the reviews themselves.",
      "he": "דירוג ממדריך של חנויות תחביבים, שלפי דבריו מבוסס על אתרי ביקורות ציבוריים. לא יכולנו לקרוא את הביקורות עצמן."
-    }
+    },
+    "basis": "unsourced"
    },
    {
     "platform": "trustpilot",
@@ -19424,8 +19527,8 @@
     "scale": 5,
     "count": 915,
     "themes": [],
-    "checked_at": "2026-12-28T12:42:46Z",
-    "as_of": "2026-12-28T12:42:46Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-08-04T00:00:00Z",
     "caution": {
      "en": "Google rating, as quoted by a directory, of the physical store in Maitland. It is not about online orders.",
      "he": "דירוג Google, כפי שמדריך חנויות מצטט אותו, של החנות הפיזית במייטלנד. הוא לא על הזמנות באתר."
@@ -19438,8 +19541,8 @@
     "scale": 5,
     "count": 388,
     "themes": [],
-    "checked_at": "2026-12-28T12:42:46Z",
-    "as_of": "2026-12-28T12:42:46Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-09-24T00:00:00Z",
     "caution": {
      "en": "Google rating, as quoted by a directory, of the physical store in Hollywood. It is not about online orders.",
      "he": "דירוג Google, כפי שמדריך חנויות מצטט אותו, של החנות הפיזית בהוליווד, פלורידה. הוא לא על הזמנות באתר."
@@ -19452,12 +19555,13 @@
     "scale": 5,
     "count": 506,
     "themes": [],
-    "checked_at": "2026-12-28T12:42:46Z",
+    "checked_at": "2026-12-31T08:00:00Z",
     "as_of": "2026-12-28T12:42:46Z",
     "caution": {
-     "en": "Google rating, as quoted by a directory, of the physical store in Tampa. It is not about online orders.",
-     "he": "דירוג Google, כפי שמדריך חנויות מצטט אותו, של החנות הפיזית בטמפה. הוא לא על הזמנות באתר."
-    }
+     "en": "Rating shown by a directory of the physical store in Tampa. The page names neither its source nor a date.",
+     "he": "דירוג שמדריך חנויות מציג על החנות הפיזית בטמפה. בעמוד לא כתוב מה המקור ולא מאיזה תאריך."
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -19520,7 +19624,8 @@
     "caution": {
      "en": "Rating from a directory of card shops, which says it uses public business data. It does not show the reviews, and nothing was found about online orders.",
      "he": "דירוג ממדריך של חנויות קלפים, שלפי דבריו משתמש בנתוני עסקים ציבוריים. הוא לא מציג את הביקורות, ולא נמצא דבר על הזמנות באתר."
-    }
+    },
+    "basis": "unsourced"
    }
   ],
   "findings": [
@@ -19685,6 +19790,16 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2025-10-20"
+   },
+   {
+    "url": "https://web.archive.org/web/20260815031705/https://collectorcenter.gr/",
+    "checked_at": "2026-12-30T11:51:33Z",
+    "kind": "third_party_report",
+    "text": "The website was already online on 2026-08-15, according to the Internet Archive.",
+    "text_he": "האתר כבר היה באוויר ב-2026-08-15, לפי ארכיון האינטרנט.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-08-15"
    }
   ],
   "risks": [],
@@ -20295,8 +20410,8 @@
       "latest": "2025-10"
      }
     ],
-    "checked_at": "2026-12-29T03:10:49Z",
-    "as_of": "2026-12-29T03:10:49Z",
+    "checked_at": "2026-12-31T08:00:00Z",
+    "as_of": "2025-10-19T00:00:00Z",
     "caution": {
      "en": "Google rating as quoted by another site. It is about the physical store, not online orders.",
      "he": "דירוג Google כפי שאתר אחר מצטט אותו. הוא על החנות הפיזית, לא על הזמנות באתר."
@@ -21762,7 +21877,8 @@
     "caution": {
      "en": "659 of the reviews come from eBay and 49 from Google. Many of the eBay ones are automatic, and none that we read is about a pre-order on its own site.",
      "he": "659 מהביקורות הן מ-eBay ו-49 מגוגל. רבות מאלה שב-eBay אוטומטיות, ואף אחת מאלה שקראנו לא עוסקת בהזמנה מוקדמת באתר שלה."
-    }
+    },
+    "basis": "other_channel"
    }
   ],
   "findings": [

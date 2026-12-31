@@ -4,7 +4,7 @@ import type { Marks, Settings } from "./settings";
 import { about } from "./categories";
 import { doorLine, doorSum, doorText, type DoorText } from "./door";
 import { ships } from "./shipping";
-import { ONE_PIECE, OPEN, TRUSTED, englishFirst, trusted } from "./trust";
+import { ONE_PIECE, OPEN, TRUSTED, englishFirst, readLately, trusted } from "./trust";
 import type { Card, Change, Event, ListedShop, Said } from "./types";
 import { GRADES } from "../src/grades";
 import { Voice, escape, type Word } from "./words";
@@ -29,6 +29,8 @@ export interface Message {
 export interface Context {
   rates?: Record<string, number>;
   marks?: Marks;
+  /** What is told is judged by its own time, and a page of the bot by this one. */
+  now?: number;
   /** Made up, for the preview and the test message. */
   example?: boolean;
   /** Rows added under the message's own buttons. */
@@ -47,6 +49,7 @@ export const links = {
   prices: (product: string, game?: Game) => page("prices", { product }, game),
   report: (date: string) => page("reports", { date }),
   health: `${SITE}#/agents`,
+  changes: (game?: Game) => `${SITE}${game === ONE_PIECE ? "one-piece/" : ""}#/changes`,
   /** The designed list inside Telegram. See app/. */
   app: (s: Pick<Settings, "language" | "currency">, list: string, offer?: string) => `${SITE}tg/?${new URLSearchParams({ list, lang: s.language, cur: s.currency, ...(offer && { offer }) })}`,
 };
@@ -89,16 +92,22 @@ export function premium(v: Voice, { price }: Card): string | null {
   return v.t(`${n > 0 ? "above" : n < 0 ? "below" : "at"}.${kind}`, { n: Math.abs(n) });
 }
 
+/** From here on a price is far above what it is measured against, and the message has to show it at a glance. */
+export const FAR_ABOVE = 50;
+const isFar = ({ price }: Card): boolean => price.premium !== null && Math.round(price.premium) >= FAR_ABOVE;
+/** The comparison with its mark: on a line of its own, or inside another. */
+const against = (v: Voice, card: Card): string | null => { const text = premium(v, card); return text && `${isFar(card) ? "🔴" : "🎯"} ${text}`; };
+export const beside = (v: Voice, card: Card): string | null => { const text = premium(v, card); return text && (isFar(card) ? `🔴 ${text}` : text); };
+
 function priceLines(v: Voice, card: Card, full: boolean, told = false): (string | null)[] {
   const { price } = card;
   if (price.minor === null || !price.currency) return [`💰 ${v.t("price.none")}`];
   const now = { minor: price.minor, currency: price.currency };
-  const against = premium(v, card);
   const before = !told && price.previous_minor && price.previous_minor !== price.minor ? { minor: price.previous_minor, currency: price.currency } : null;
   return [
     `💰 ${v.price(now, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}`,
     before && `${price.minor < before.minor ? "📉" : "📈"} ${arrow(v, v.money(before), v.money(now))}${price.change === null ? "" : ` (${v.keep(`${price.change > 0 ? "+" : "−"}${v.number(Math.abs(price.change), 1)}%`)})`}`,
-    against && `🎯 ${against}`,
+    against(v, card),
     full && price.reference ? `🏷 ${v.t(`reference.${price.reference.kind}`, { price: v.both(price.reference) })}` : null,
   ];
 }
@@ -129,12 +138,13 @@ export function shippingLine(v: Voice, s: { israel: string | null; usa: string |
 const doorWays = ({ title, ways, none }: DoorText): string[] => [`🏠 ${bold(title)}`, ...ways.map((w) => `• ${w.name}: ${bold(w.sum)}${w.without ? ` (${w.without})` : ""}`), ...(none ? [none] : [])];
 const doorMore = ({ made, notes }: DoorText): string[] => [...(made ? [bold(made.title), ...made.parts.map((p) => `• ${p.name}: ${p.price}`)] : []), ...notes.map((n) => `ℹ️ ${n}`)];
 
-function purchaseLines(v: Voice, { purchase: p }: Card, full: boolean): (string | null)[] {
+function purchaseLines(v: Voice, card: Card, full: boolean): (string | null)[] {
+  const { purchase: p } = card;
   return [
-    `📦 ${joined([v.state(p.state), p.quantity && v.t("quantity", { n: v.number(p.quantity) }), p.max_per_customer && v.t("limit", { n: p.max_per_customer })])}`,
+    `📦 ${joined([v.stateOf(card), p.quantity && v.t("quantity", { n: v.number(p.quantity) }), p.max_per_customer && v.t("limit", { n: p.max_per_customer })])}`,
     p.deadline ? `⏰ ${v.t("deadline", { date: v.day(p.deadline) })}` : null,
     p.deposit_minor && p.deposit_currency ? `💳 ${v.t("deposit", { price: v.both({ minor: p.deposit_minor, currency: p.deposit_currency }) })}` : null,
-    full && p.allocation ? `📊 ${v.t("allocation", { level: v.site(`allocation.level.${p.allocation.level}`) ?? p.allocation.level })}` : null,
+    full && p.allocation ? `📊 ${v.t("allocation", { level: v.site(`allocation.level.${p.allocation.level}`) ?? escape(p.allocation.level) })}` : null,
     full && p.paypal ? `🅿️ ${v.t("paypal.yes")}` : null,
   ];
 }
@@ -187,10 +197,10 @@ function changeLines(v: Voice, changes: Change[], currency: string | null): stri
 export function cardBody(v: Voice, card: Card, settings: Settings, told = false): (string | null)[][] {
   const full = settings.detail === "full";
   const { verification: seen } = card;
-  const why = said(v, "reason", seen.why, full ? 6 : 3).map((r) => `✔️ ${r}`);
-  const but = said(v, "limit", seen.but, full ? 8 : 4).map((r) => `• ${r}`);
+  const why = said(v, "reason", seen.why ?? [], full ? 6 : 3).map((r) => `✔️ ${r}`);
+  const but = said(v, "limit", seen.but ?? [], full ? 8 : 4).map((r) => `• ${r}`);
   const grade = GRADES.find((g) => g === seen.grade);
-  const sources = seen.sources.map(web).filter((u) => u !== null).slice(0, 4);
+  const sources = (seen.sources ?? []).map(web).filter((u) => u !== null).slice(0, 4);
   const checked = joined([`🕐 ${v.t("checked", { when: v.moment(seen.verified_at) })}`, seen.score !== null && v.t("score", { n: seen.score })]);
   if (settings.detail === "short") return [productLines(v, card), [...priceLines(v, card, false, told).slice(0, 3), told ? null : doorLine(v, card)], [shopLines(v, card.supplier)[0] ?? null, shopLines(v, card.supplier)[1] ?? null, shippingLine(v, card.shipping)], [checked]];
   const door = doorText(v, card);
@@ -245,10 +255,10 @@ const finish = (rows: Button[][], context: Context): Button[][] => [...rows, ...
 
 /** One offer as a command shows it. */
 export function renderCard(card: Card, settings: Settings, context: Context = {}): Message {
-  const v = new Voice(settings, context.rates);
+  const v = new Voice(settings, context.rates, context.now);
   const icon = { super_hot: "🔥", hot: "⚡", hot_forwarding: "📮", needs_verification: "🔎" }[card.tier] ?? "🃏";
-  const head = `${icon} ${bold(v.site(`opp.tier.${card.tier}`) ?? card.tier)}`;
-  return { text: assemble(v, [[head, card.game === ONE_PIECE ? "🏴‍☠️ One Piece" : null], warning(v, card), ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
+  const head = `${icon} ${bold(v.site(`opp.tier.${card.tier}`) ?? escape(String(card.tier)))}`;
+  return { text: assemble(v, [[head, card.game === ONE_PIECE ? "🏴‍☠️ One Piece" : null], [card.held ? `⚠️ ${v.site(`opp.gate.${card.held}`) ?? ""}` : null], warning(v, card), ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
 }
 
 const NOW: Record<string, Word> = {
@@ -265,14 +275,25 @@ const OPENS = new Set(["new_preorder", "sealed_case", "wholesale"]);
 /** Before the release nothing is in stock, so a pre-order that sold out and opened again is what coming back means. */
 export const reopened = (event: Event): boolean => event.changes?.some((c) => c.field === "state" && c.before === "sold_out" && c.after === "preorder") ?? false;
 
-/** News of an offer in four short lines: shop and status, product, price and code, credibility and shipping. */
+/** Whether the payment can be protected, how sure the goods are when that is known, and when the page was read. */
+function factsLine(v: Voice, { purchase: p, verification }: Card, open: boolean, radar: boolean): string {
+  // What is in stock needs no allocation.
+  const level = open && p.state !== "in_stock" && p.allocation?.level !== "unknown" ? p.allocation?.level : null;
+  return joined([
+    open && `💳 PayPal ${MARKS[`${p.paypal ?? null}`] ?? "❔"}`,
+    level && `📊 ${v.t("allocation.short", { level: v.site(`allocation.level.${level}`) ?? escape(level) })}`,
+    `${radar ? "📡" : "🕐"} ${v.moment(verification.verified_at)}`,
+  ]);
+}
+
+/** News of an offer in a few short lines: shop and status, product, price and code, credibility and shipping, payment and time. */
 function alertLines(v: Voice, event: Event, card: Card, settings: Settings, ended: boolean): (string | null)[] {
   const { product, supplier: shop, price, purchase, shipping } = card;
-  const open = !ended && OPEN.has(purchase.state);
+  const open = !ended && OPEN.has(purchase.state) && readLately(card, v.now);
   const closed = ended || CLOSED.has(purchase.state);
   const again = OPENS.has(event.category) && reopened(event);
   const says = v.t(again ? "now.again" : NOW[event.category] ?? "now.update");
-  const status = ended ? v.t("ended") : (again ? "preorder" : IMPLIED[event.category]) === purchase.state ? says : `${says} / ${v.state(purchase.state)}`;
+  const status = ended ? v.t("ended") : (again ? "preorder" : IMPLIED[event.category]) === purchase.state ? says : `${says} / ${v.stateOf(card)}`;
   const named = (v.he && product.name_he) || product.name;
   const title = joined([card.game === ONE_PIECE && v.keep("One Piece"), v.unit(product.unit), v.keep(escape(product.unit ? named.replace(/^(?:Booster Pack|Blister) /i, "") : named))]);
   const url = web(card.url);
@@ -284,11 +305,11 @@ function alertLines(v: Voice, event: Event, card: Card, settings: Settings, ende
     url ? `<a href="${escape(url)}">${title}</a>` : title,
     joined([`💰 ${cost}`, [product.code && `<code>${escape(product.code)}</code>`, v.language(product)].filter(Boolean).join(" ")]),
     settings.detail !== "short" && told ? `${event.category === "price_rise" ? "📈" : "📉"} ${told}` : null,
-    settings.detail !== "short" && price.premium !== null && price.premium <= 0 && premium(v, card) ? `🎯 ${premium(v, card)}` : null,
+    against(v, card),
     closed ? null : doorLine(v, card),
-    event.tags?.includes("radar") && open ? `📡 ${v.moment(card.verification.verified_at)}` : null,
     purchase.deadline && open ? `⏳ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null,
     `🛡 ${shop?.credibility == null ? v.t("credibility.none") : `${shop.credibility}/100`} · 🚚 ${(["israel", "usa"] as const).map((to) => `${v.t(`to.${to}`)} ${mark(shipping[to])}`).join(" ")}`,
+    factsLine(v, card, open, event.tags?.includes("radar") ?? false),
   ];
 }
 /** One row: the shop, and the whole offer, where it can also be saved and its shop muted. */
@@ -300,19 +321,39 @@ function alertButtons(v: Voice, card: Card, context: Context, event: Event): But
   if (event.tags?.includes("radar-only")) return cardButtons(v, card, context, category).slice(0, 2);
   return [[...(buy ? [{ text: v.t("button.to_shop"), url: buy, style: COLOUR[category] ?? ("primary" as const) }] : []), { text: v.t("button.more"), callback_data: `c:${hash(card.id)}` }]];
 }
+const MOST_ALSO = 8;
+const MOST_LISTED = 15;
+/** Telegram takes 4,096 signs, and the addresses count until the message is cut. */
+const ALSO_LENGTH = 2400;
+/** The other news under this one. What does not fit is counted, with the way to all of it. */
+function alsoLines(v: Voice, { also, key, game }: Event): string[] {
+  if (!also?.length) return [];
+  const list = key === "rest";
+  const lines: string[] = [];
+  let length = 0;
+  for (const { title, url } of also.slice(0, list ? MOST_LISTED : MOST_ALSO)) {
+    const to = web(url);
+    const text = escape(v.pick(title));
+    const line = `• ${to ? `<a href="${escape(to)}">${text}</a>` : text}`;
+    if (lines.length && (length += line.length) > ALSO_LENGTH) break;
+    lines.push(line);
+  }
+  const left = also.length - lines.length;
+  return [...(list ? [] : [bold(v.t("also"))]), ...lines, ...(left ? [`<a href="${links.changes(game)}">${v.t("also.more", { n: left })}</a>`] : [])];
+}
+
 /** What Telegram counts: the text without its tags. */
 const length = (text: string): number => text.replace(/<[^>]*>/g, "").replace(/&\w+;/g, "&").length;
 const CAPTION = 1024;
 
 /** One piece of news. `ended` marks an old message whose offer closed since. */
 export function renderEvent(event: Event, settings: Settings, context: Context = {}, ended = false): Message {
-  const v = new Voice(settings, context.rates);
+  const v = new Voice(settings, context.rates, Date.parse(event.at));
   const { icon, name } = v.category(about(event).includes("news") ? "news" : event.category);
   const { card, supplier } = event;
   const marks = [event.tags?.includes("test") && `🧪 <i>${v.t("test")}</i>`, context.example && `🧪 <i>${v.t("example")}</i>`].filter((r): r is string => Boolean(r));
-  const head = [...marks, `${icon} ${bold(name)}`];
-  const also = (event.also ?? []).slice(0, 5).map(({ title, url }) => { const to = web(url); const text = escape(v.pick(title)); return `• ${to ? `<a href="${escape(to)}">${text}</a>` : text}`; });
-  if (also.length) also.unshift(bold(v.t("also")));
+  const head = [...marks, `${icon} ${bold(name)}`, ...(event.game === ONE_PIECE ? ["🏴‍☠️ One Piece"] : [])];
+  const also = alsoLines(v, event);
   const changes = event.changes?.length ? [bold(v.t("changed")), ...changeLines(v, event.changes, card?.price.currency ?? null)] : [];
   if (card) {
     const more = settings.detail === "full" ? cardBody(v, card, settings, true).slice(1).flat().filter((r): r is string => Boolean(r) && r !== FOLD) : [];
@@ -332,7 +373,7 @@ export function renderEvent(event: Event, settings: Settings, context: Context =
     if (source) buttons.push([{ text: v.t(source.startsWith(SITE) ? "button.site" : "button.source"), url: source, style: event.category === "risk" ? "danger" : "primary" }]);
     if (event.category === "health") buttons.push([{ text: v.t("button.health"), url: links.health }]);
     if (supplier) {
-      buttons.push([{ text: v.t("button.shop"), url: links.shop(supplier.id) }, { text: v.t("button.reviews"), url: links.reviews(supplier.id) }, { text: v.t("button.shipping"), url: links.shipping(supplier.id) }]);
+      buttons.push([{ text: v.t("button.shop"), url: links.shop(supplier.id, event.game) }, { text: v.t("button.reviews"), url: links.reviews(supplier.id, event.game) }, { text: v.t("button.shipping"), url: links.shipping(supplier.id, event.game) }]);
       buttons.push([{ text: v.t(context.marks?.muted.has(supplier.id) ? "button.muted" : "button.mute"), callback_data: `mu:${supplier.id}` }]);
     }
   }
@@ -349,7 +390,7 @@ function warning(v: Voice, card: Card): string[] {
 
 /** One offer of a list, short enough to be read at a glance and leafed through. */
 export function renderPage(card: Card, settings: Settings, context: Context, head: string): Message {
-  const v = new Voice(settings, context.rates);
+  const v = new Voice(settings, context.rates, context.now);
   const { price, product, supplier: shop, purchase } = card;
   const amount = price.minor !== null && price.currency ? { minor: price.minor, currency: price.currency } : null;
   const score = shop?.credibility ?? null;
@@ -358,9 +399,9 @@ export function renderPage(card: Card, settings: Settings, context: Context, hea
       [head],
       warning(v, card),
       [`${bold(joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.language(product)]) || v.keep(escape(product.name)))}`],
-      [amount ? `💰 ${v.price(amount, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && premium(v, card) && `🎯 ${premium(v, card)}`, doorLine(v, card)],
+      [amount ? `💰 ${v.price(amount, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && against(v, card), doorLine(v, card)],
       shop ? [`🏪 ${bold(shopName(v, shop.name))}${shop.country ? ` · ${v.country(shop.country) ?? ""}` : ""}`, score === null ? null : `🛡 ${meter(score)} ${v.keep(`${score}/100`)}`] : [],
-      [shippingLine(v, card.shipping), `📦 ${v.state(purchase.state)}`, purchase.deadline ? `⏰ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null],
+      [shippingLine(v, card.shipping), `📦 ${v.stateOf(card)}`, purchase.deadline ? `⏰ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null],
       [`🕐 ${v.t("checked", { when: v.moment(card.verification.verified_at) })}`],
     ]),
     photo: settings.images ? picture(product.id, product.unit) : null,
@@ -370,7 +411,7 @@ export function renderPage(card: Card, settings: Settings, context: Context, hea
 
 /** Several pieces of news that waited, in one message with a button for each offer. */
 export function renderBundle(events: Event[], settings: Settings, context: Context = {}): Message {
-  const v = new Voice(settings, context.rates);
+  const v = new Voice(settings, context.rates, context.now);
   const shown = events.toSorted((a, b) => a.priority - b.priority || englishFirst(a.card, b.card)).slice(0, 10);
   const rows = shown.map((e, i) => {
     const { icon } = v.category(e.category);
@@ -391,7 +432,7 @@ export function line(v: Voice, card: Card): string {
   const name = joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.language(product)]) || v.keep(escape(product.name));
   const amount = price.minor !== null && price.currency ? bold(v.both({ minor: price.minor, currency: price.currency }, price.ils)) : v.t("price.none");
   const where = supplier ? `${shopName(v, supplier.name)}${supplier.credibility === null ? "" : ` (${supplier.credibility}/100)`}` : null;
-  return `${bold(name)}\n${v.he ? "\u200F" : ""}${joined([amount, premium(v, card)])}\n${v.he ? "\u200F" : ""}${joined([where, v.state(card.purchase.state)])}`;
+  return `${bold(name)}\n${v.he ? "\u200F" : ""}${joined([amount, price.minor !== null && price.kind === "deposit" && v.t("price.deposit"), beside(v, card)])}\n${v.he ? "\u200F" : ""}${joined([where, v.stateOf(card)])}`;
 }
 
 /** The title of news in one line, where no card says the language. */

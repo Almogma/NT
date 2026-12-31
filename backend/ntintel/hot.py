@@ -6,16 +6,18 @@ name, but it keeps an offer from being called hot. No network and no database he
 """
 
 from collections.abc import Iterable
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING, Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from ntintel.allocation import PROVEN, Reason
 from ntintel.checkout import LISTING
 from ntintel.connectors import OPEN
+from ntintel.credibility import counted, order_reviews
 from ntintel.dataset import Credibility, Supplier
 from ntintel.msrp import AT
+from ntintel.rules import rules
 
 if TYPE_CHECKING:
     from ntintel.agent import Thresholds
@@ -42,12 +44,14 @@ SEALED = ("booster_box", "booster_case")
 CREDIBLE_SHOP = 70  # the least credibility for a message about a good price
 FAR_BELOW = -20  # percent from the median that other sellers ask
 JUST_READ = timedelta(hours=6)
+AHEAD = timedelta(hours=1)  # a clock may be a little fast, but no reading comes from the future
 BROKEN = -20  # several recent buyers whose pre-orders were cancelled or never came
 
 BIG_DROP = -10  # percent
-# These bar only the highest class: until Bandai publishes a price, for a single deck or pack, and
-# where nobody read what the shop does when an order is cancelled or has to be returned.
-SUPER_ONLY = {"msrp_estimated", "small_unit", "terms_unread"}
+# These bar only the highest class: until Bandai publishes a price, for a single deck or pack,
+# where nobody read what the shop does when an order is cancelled or has to be returned, and where
+# nobody confirmed that the shop will get the goods.
+SUPER_ONLY = {"msrp_estimated", "small_unit", "terms_unread", "allocation_unproven"}
 UNITS = (*SEALED, "starter_display", "starter_case", "display", "double_case", "blister_case")
 
 # Any of these sends an offer to "needs verification", whatever its price or score.
@@ -59,7 +63,14 @@ VERIFY_GATES = {
     "stale",
     "state_unknown",
     "listing_unconfirmed",
+    "price_too_low",
+    "stock_before_release",
+    "preorders_broken",
+    "sign_waits_for_review",
 }
+# Why no message may recommend anything of a shop, and why none may recommend one offer.
+SHOP_DANGERS = {"supplier_high_risk", "preorders_broken", "sign_waits_for_review"}
+DANGERS = SHOP_DANGERS | {"payment_unprotected", "price_too_low", "stock_before_release"}
 
 
 class Model(BaseModel):
@@ -105,6 +116,27 @@ class Comparable(Model):
     gap: float  # percent from the median
 
 
+class Stood(Model):
+    """The last price of an offer that there was no reason to doubt, and when it was last seen."""
+
+    minor: int
+    currency: str
+    at: AwareDatetime
+
+
+class Fall(Model):
+    """A price that fell so far that it may be of something else, or a mistake."""
+
+    percent: float
+    before: Stood
+    minor: int  # what it fell to
+    currency: str
+    since: AwareDatetime
+    # What ended the doubt: enough other shops, time, or a person who saw it in the cart.
+    cleared: Literal["shops", "time", "person"] | None = None
+    cleared_at: AwareDatetime | None = None
+
+
 class PerPiece(Model):
     """The price of one box, blister or deck, beside what other shops ask for the same one, in any
     package. Only fresh prices of credible shops are in it."""
@@ -115,7 +147,9 @@ class PerPiece(Model):
     sellers: int
     lowest_ils: float | None = None
     median_ils: float | None = None
-    gap: float | None = None  # percent from the median, once enough sellers are known
+    # Percent from the median, once enough sellers are known. None as well where it would be good
+    # news that rests on a number of pieces which only one source gives.
+    gap: float | None = None
 
 
 class Landed(Model):
@@ -132,6 +166,10 @@ class Prices(Model):
     estimate_premium: float | None = None  # percent above the estimate
     multiplier: float | None = None
     previous: Previous | None = None
+    stood: Stood | None = Field(default=None, exclude_if=lambda value: value is None)
+    fall: Fall | None = Field(default=None, exclude_if=lambda value: value is None)
+    # When a person saw this very price in the shop's cart, or the shop confirmed it.
+    checked_at: AwareDatetime | None = Field(default=None, exclude_if=lambda value: value is None)
     lowest_minor: int | None = None  # that was seen so far, in the same currency
     comparable: Comparable | None = None
     per_piece: PerPiece | None = None
@@ -143,6 +181,8 @@ class Reviews(Model):
     count: int
     url: str  # the page with the most reviews
     at: AwareDatetime
+    # Of these, how many can be of orders at the shop itself. None in an older file.
+    orders: int | None = None
 
 
 class Doubt(Model):
@@ -172,14 +212,54 @@ def premium_of(item: "Opportunity") -> float | None:
     return item.premium if item.prices.msrp else item.prices.estimate_premium
 
 
-def read_reviews(record: Credibility | None) -> Reviews | None:
-    """All review pages as one, each weighing as much as it has reviews."""
-    if record is None or not record.reviews:
+def value_of(item: "Opportunity") -> float | None:
+    """Percent from the reference price, or else from what other credible shops ask."""
+    if (above := premium_of(item)) is not None:
+        return above
+    piece = item.prices.per_piece
+    return piece.gap if piece else None
+
+
+def lowest_measure(item: "Opportunity") -> float | None:
+    """Percent from what the price is furthest below: the reference, or what other shops ask. A
+    price near the reference is explained by it, however much more the others ask."""
+    above, piece = premium_of(item), item.prices.per_piece
+    if above is not None and above >= BIG_DROP:
+        return above
+    known = [above, item.market_gap, piece.gap if piece else None]
+    return min((percent for percent in known if percent is not None), default=None)
+
+
+def too_low(percent: float | None) -> bool:
+    """So far below that it is more likely one pack, a deposit or a mistake than a bargain. That
+    holds at the best of shops, so a person looks first."""
+    return percent is not None and percent <= rules().grades.far_below
+
+
+def fell(item: "Opportunity") -> bool:
+    """The offer itself cost far more until lately, and nothing has explained that yet."""
+    return item.prices.fall is not None and item.prices.fall.cleared is None
+
+
+def implausible(item: "Opportunity") -> bool:
+    return not item.prices.checked_at and (fell(item) or too_low(lowest_measure(item)))
+
+
+def read_reviews(record: Credibility | None, today: date) -> Reviews | None:
+    """The review pages that count, as one, each weighing as much as it has reviews."""
+    pages = counted(record, today)
+    if not pages:
         return None
-    count = sum(r.count for r in record.reviews)
-    rating = sum(r.rating / r.scale * 5 * r.count for r in record.reviews) / count
-    main = max(record.reviews, key=lambda r: r.count)
-    return Reviews(rating=round(rating, 2), count=count, url=str(main.url), at=main.checked_at)
+    count = sum(r.count for r in pages)
+    rating = sum(r.rating / r.scale * 5 * r.count for r in pages) / count
+    main = max(pages, key=lambda r: r.count)
+    return Reviews(
+        rating=round(rating, 2),
+        count=count,
+        url=str(main.url),
+        at=main.checked_at,
+        orders=order_reviews(record, today),
+    )
 
 
 def route(item: "Opportunity") -> Route:
@@ -223,7 +303,7 @@ def good_price(item: "Opportunity", limits: "Thresholds", now: datetime) -> bool
         and not refused(item, now)
         and now - item.verified_at <= JUST_READ
         and (item.credibility or 0) >= CREDIBLE_SHOP
-        and not {"supplier_high_risk", "preorders_broken"} & {*item.gates}
+        and not (DANGERS | {"payment_unknown"}) & {*item.gates}
         and (item.ships_to_israel == "confirmed" or item.to_warehouse)
     )
 
@@ -272,7 +352,7 @@ def run_checks(
     seen = item.reviews
     if seen is None:
         check("reviews", None, "no_reviews")
-    elif seen.count < limits.min_reviews:
+    elif (seen.count if seen.orders is None else seen.orders) < limits.min_reviews:
         check("reviews", None, "few_reviews", seen.url, seen.at)
     else:
         good = seen.rating >= limits.min_rating
@@ -310,6 +390,9 @@ def run_checks(
         gate = "price_unmeasured" if near is None else "not_attractive"
         check("attractive", near, gate, measure.url)
 
+    if implausible(item):
+        gates.append("price_too_low")
+
     _israel(check, item, supplier, now)
     bad = supplier is not None and supplier.status in ("high_risk", "blacklisted")
     if bad or (rating and rating.severe):
@@ -322,12 +405,25 @@ def run_checks(
         checks.append(Check(id="risk", passed=None))
 
     age = now - item.verified_at
-    recent = age <= timedelta(hours=limits.max_age_hours)
-    gone_stale = age > timedelta(days=limits.stale_days)
+    recent = -AHEAD <= age <= timedelta(hours=limits.max_age_hours)
+    gone_stale = age < -AHEAD or age > timedelta(days=limits.stale_days)
     check("recent", recent, "stale" if gone_stale else "not_recent", item.url, item.verified_at)
     past = broken_promises(item)
     if past and past.effect <= BROKEN:
         gates.append("preorders_broken")
+    if rating and rating.sign:
+        gates.append("sign_waits_for_review")
+    if rating and rating.harsh:
+        gates.append("risk_on_record")
+    if rating and rating.unkept:
+        gates.append("fulfilment_weak")
+    if item.protected is not True:
+        gates.append("payment_unprotected" if item.protected is False else "payment_unknown")
+    if item.origin == "offer" and item.identity is None:
+        gates.append("identity_unchecked")
+    elif item.identity and item.identity.confidence == "none":
+        gates.append("identity_unproven")
+    gates += _allocation_gates(item)
     if item.unit not in UNITS:
         gates.append("small_unit")
     if supplier is not None and not {t.topic for t in supplier.terms} & {"refund", "cancellation"}:
@@ -335,6 +431,19 @@ def run_checks(
     if item.coverage < limits.min_coverage:
         gates.append("low_coverage")
     return checks, gates
+
+
+def _allocation_gates(item: "Opportunity") -> list[str]:
+    """What is not known of goods that nobody has in hand yet."""
+    found = item.allocation
+    if found and any(r.id == "stock_before_release" for r in found.reasons):
+        return ["stock_before_release"]
+    if found is None:
+        return [] if item.state == "in_stock" else ["allocation_low"]
+    if found.kind in PROVEN and found.level != "low":
+        return []
+    # Medium is where the store at least expects the goods, or kept its word before.
+    return ["allocation_unproven" if found.level in ("high", "medium") else "allocation_low"]
 
 
 def _israel(check, item: "Opportunity", supplier: Supplier | None, now: datetime) -> None:
@@ -365,8 +474,10 @@ def classify(item: "Opportunity", limits: "Thresholds") -> str:
     abroad = {"israel_no", "israel_unconfirmed", "israel_old_proof"}
     if gates and gates <= abroad and item.route == "us_forwarding" and item.score >= limits.hot:
         return "hot_forwarding"
-    if not measured(item) or over_market(item, limits):
-        return "standard"  # Beside nothing, or beside cheaper shops, a price is not interesting.
+    if "not_orderable" in gates or premium_of(item) is None:
+        # Where no reference is known, nobody knows that the price is good. Other shops may all
+        # ask too much.
+        return "standard"
     return "interesting" if item.score >= limits.interesting else "standard"
 
 
@@ -374,13 +485,6 @@ def measured(item: "Opportunity") -> bool:
     """Its price was set against a reference, or against what enough other shops ask."""
     piece = item.prices.per_piece
     return premium_of(item) is not None or (piece is not None and piece.gap is not None)
-
-
-def over_market(item: "Opportunity", limits: "Thresholds") -> bool:
-    """Without a reference price: well above what the other credible shops ask for one piece."""
-    piece = item.prices.per_piece
-    gap = piece.gap if piece else None
-    return premium_of(item) is None and gap is not None and gap > limits.max_premium
 
 
 def boosts(item: "Opportunity", supplier: Supplier | None) -> list[str]:
@@ -393,7 +497,7 @@ def boosts(item: "Opportunity", supplier: Supplier | None) -> list[str]:
         and (bool(supplier.wholesale) or supplier.kind in ("distributor", "wholesaler")),
         "paypal": bool(item.paypal),
         "bandai_shop": supplier is not None and len(supplier.bandai_games) > 0,
-        "price_drop": drop <= BIG_DROP,
+        "price_drop": drop <= BIG_DROP and "price_too_low" not in item.gates,
     }
     return [name for name, true in found.items() if true]
 
@@ -406,7 +510,7 @@ def is_promising(item: "Opportunity", limits: "Thresholds") -> bool:
         and item.state in (*OPEN, "unknown")
         and (above := premium_of(item)) is not None
         and above <= limits.max_premium
-        and "supplier_high_risk" not in item.gates
+        and not (SHOP_DANGERS | {"price_too_low", "stock_before_release"}) & {*item.gates}
     )
 
 
@@ -451,7 +555,14 @@ def explain(
     but: list[Said] = []
     prices, seen = item.prices, item.reviews
     above, measure = premium_of(item), prices.msrp or prices.estimate
-    if above is not None and measure:
+    if "price_too_low" in item.gates:
+        low = prices.fall if fell(item) else None
+        but.append(
+            Said(id="price_fell_far", value=abs(low.percent), url=item.url)
+            if low
+            else Said(id="price_too_low", url=item.url)
+        )
+    elif above is not None and measure:
         # Never the same words for Bandai's price and for our estimate of it.
         name, url = "msrp" if prices.msrp else "estimate", measure.url
         if above < -AT:
@@ -473,10 +584,14 @@ def explain(
     if prices.previous and now - prices.previous.at <= PRICE_NEWS:
         moved = Said(id="price_drop", value=abs(prices.previous.percent), url=item.url)
         if prices.previous.percent < 0:
-            why.append(moved)
+            if "price_too_low" not in item.gates:
+                why.append(moved)
         else:
             but.append(moved.model_copy(update={"id": "price_rise"}))
-    if prices.comparable and prices.landed:
+    if prices.fall and prices.fall.cleared:
+        about = abs(prices.fall.percent)
+        but.append(Said(id=f"fall_cleared_{prices.fall.cleared}", value=about, url=item.url))
+    if prices.comparable and prices.landed and "price_too_low" not in item.gates:
         if prices.landed.goods_ils < prices.comparable.lowest_ils:
             why.append(Said(id="lowest_credible", value=prices.comparable.count))
     if item.credibility is not None and item.credibility >= limits.min_credibility:
@@ -510,6 +625,9 @@ def explain(
     if prices.landed is None or prices.landed.shipping_ils is None:
         but.append(Said(id="shipping_cost_unknown"))
     said = {t.topic: t for t in supplier.terms} if supplier else {}
+    if seen is None or seen.orders == 0:
+        # Ratings of a place that people visit say nothing about what it sends.
+        but.append(Said(id="no_reviews" if seen is None else "no_order_reviews"))
     but += _doubts(item)
     if item.deposit_minor:
         but.append(Said(id="deposit", value=item.deposit_minor, url=item.url))
@@ -519,7 +637,9 @@ def explain(
         but.append(Said(id="cancellation_terms", url=str(said["cancellation"].url)))
     if supplier and "refund" not in said:
         but.append(Said(id="refund_unknown"))
-    if item.paypal is False:
+    if item.protected is False:  # It comes first, because a card shows only a few.
+        but.insert(0, Said(id="no_protected_payment", url=item.url))
+    elif item.paypal is False:
         but.append(Said(id="no_paypal"))
     elif item.paypal is None:
         but.append(Said(id="paypal_unknown"))

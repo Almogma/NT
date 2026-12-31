@@ -4,6 +4,9 @@ export const sites = {
   "listing.reviews": ["Enough good and recent independent reviews", "מספיק ביקורות עצמאיות, טובות ועדכניות"],
   "listing.risks": ["No serious open risk or warning sign", "אין סיכון חמור או סימן אזהרה פתוח"],
   "listing.consumer": ["Sells to regular customers", "מוכרת ללקוחות רגילים"],
+  "listing.fulfilment": ["Most buyers say that their orders came as promised", "רוב הקונים אומרים שההזמנות הגיעו כמו שהובטח"],
+  "listing.terms": ["Its refund or cancellation terms were read", "קראנו את תנאי ההחזר או הביטול שלה"],
+  "listing.contact": ["It says how to contact it", "יש בה דרך ליצור קשר"],
   "listing.site": ["The website passed every safety check", "האתר עבר את כל בדיקות הבטיחות"],
 
   "sitecheck.phishing_lists": ["Phishing and malware lists", "רשימות פישינג ונוזקות"],

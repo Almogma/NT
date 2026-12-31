@@ -15,7 +15,8 @@ from ntintel.opportunities import Opportunities, Ranking, Rating
 from ntintel.sites import Sites
 
 SURE = {"nosolomerch": Rating(92, "excellent", identity=1.0, researched=True)}
-MSRP = 100
+MSRP = 150  # near what the other shops ask, or a price below it would be too low
+TITLE = "Naruto Card Game Booster Box NT-01 English"
 
 
 def edit(data, name: str, match, **fields):
@@ -59,14 +60,16 @@ def reviewed(data, rating: float = 4.8, count: int = 300):
 
 @pytest.fixture(scope="module")
 def data():
-    """The real dataset, with one shop made perfect: 30% below an official price of EUR 100."""
+    """The real dataset, with one shop made perfect: 30% below an official price of EUR 150."""
     data = edit_offer(
         pinned(read_dataset()),
-        price=Money(amount=70, currency="EUR"),
-        state="in_stock",
+        price=Money(amount=105, currency="EUR"),
+        state="preorder",
         quantity=24,
+        title=TITLE,
         checked_at=NOW - timedelta(hours=2),
     )
+    data = allocated(data, "retailer_confirmed")
     return with_terms(ship(reviewed(official(data, MSRP)), "confirmed", accepts_paypal=True))
 
 
@@ -101,11 +104,11 @@ BREAKS = {
     "supplier_unrated": lambda d: (d, {"ratings": {}}, "check"),
     "few_reviews": lambda d: (reviewed(d, count=4), {}, "interesting"),
     "weak_reviews": lambda d: (reviewed(d, rating=3.1), {}, "interesting"),
-    "not_orderable": lambda d: (edit_offer(d, state="announced"), {}, "interesting"),
+    "not_orderable": lambda d: (edit_offer(d, state="announced"), {}, "standard"),
     "state_unknown": lambda d: (edit_offer(d, state="unknown"), {}, "check"),
     "no_price": lambda d: (edit_offer(d, price=None), {}, "standard"),
     "no_msrp": lambda d: (official(d, None, estimates=[]), {}, "standard"),
-    "not_attractive": lambda d: (official(d, 60), {}, "interesting"),
+    "not_attractive": lambda d: (official(d, 90), {}, "interesting"),
     "israel_no": lambda d: (ship(d, "no"), {}, "interesting"),
     "israel_unconfirmed": lambda d: (ship(d, "international_unconfirmed"), {}, "interesting"),
     "israel_old_proof": lambda d: (d, {"now": NOW + timedelta(days=30)}, "check"),
@@ -147,7 +150,7 @@ def test_some_checks_bar_only_the_highest_class(data, gate):
 
 
 def test_a_low_price_does_not_make_up_for_an_unknown_seller(data):
-    item, _ = rank(edit_offer(data, price=Money(amount=5, currency="EUR")), ratings={})
+    item, _ = rank(edit_offer(data, price=Money(amount=98, currency="EUR")), ratings={})
     assert (item.tier, item.promising) == ("needs_verification", True)
 
 
@@ -174,10 +177,11 @@ def test_a_warehouse_is_never_called_shipping_to_israel(data, country):
 
 
 def test_an_estimate_can_make_an_offer_hot_but_never_super_hot(data):
-    unpriced = official(data, None)  # EUR 70 beside One Piece's launch price and 15%, about $116
+    # EUR 90 beside One Piece's launch price and 15%, about $116.
+    unpriced = official(edit_offer(data, price=Money(amount=90, currency="EUR")), None)
     item, _ = rank(unpriced)
     assert (item.tier, item.gates, item.score >= 90) == ("hot", ["msrp_estimated"], True)
-    assert (item.premium, item.prices.estimate_premium) == (None, -34.6)
+    assert (item.premium, item.prices.estimate_premium) == (None, -15.9)
     assert {"below_estimate"} == {i for i in ids(item.reasons) if "msrp" in i or "estim" in i}
     assert "msrp_estimated" in ids(item.limits)
     assert rank(unpriced, limits={"estimate_allows": "super_hot"})[0].tier == "super_hot"
@@ -187,15 +191,15 @@ def test_an_estimate_can_make_an_offer_hot_but_never_super_hot(data):
 
 
 def test_an_earlier_price_is_kept_and_another_currency_is_no_change(data):
-    dearer = edit_offer(data, price=Money(amount=100, currency="EUR"))
+    dearer = edit_offer(data, price=Money(amount=150, currency="EUR"))
     before = rank(dearer)[1]
     item, ranked = rank(data, before=before)
-    assert (item.prices.previous.minor, item.prices.previous.percent) == (10000, -30.0)
+    assert (item.prices.previous.minor, item.prices.previous.percent) == (15000, -30.0)
     assert "price_drop" in ids(item.reasons)
     later, _ = rank(data, NOW + timedelta(hours=1), before=ranked)
     assert later.prices.previous == item.prices.previous
-    assert later.prices.lowest_minor == 7000
-    dollars = edit_offer(data, price=Money(amount=60, currency="USD"))
+    assert later.prices.lowest_minor == 10500
+    dollars = edit_offer(data, price=Money(amount=100, currency="USD"))
     assert rank(dollars, before=ranked)[0].prices.previous is None
 
 
@@ -239,7 +243,7 @@ def test_a_hot_offer_is_told_once_with_its_reasons_and_its_end_too(days, data):
     assert told(run) == [("opportunity", "super_hot")]
     [news] = [i for i in run.found if i.kind == "opportunity"]
     assert news.url.startswith("https://almogma.github.io/NT/#/opportunities?id=offer%3A")
-    for words in ("70.00", "30%", "92", "לישראל: מאושר", "עלות המשלוח: לא ידועה"):
+    for words in ("105.00", "30%", "92", "לישראל: מאושר", "עלות המשלוח: לא ידועה"):
         assert words in news.details.he
     change = next(c for c in days.files.changes.items if c.field == "tier")
     assert (change.after, change.importance) == ("super_hot", "critical")
@@ -349,13 +353,13 @@ def test_a_cart_nobody_tried_is_said_and_lowers_nothing(data):
 def test_a_cart_that_refuses_is_not_open_for_orders(data):
     item, _ = rank(cart(data, ("add_to_cart", "no")))
     assert "not_orderable" in item.gates
-    assert item.tier == "interesting"
+    assert item.tier == "standard"
     assert "cart_refused" in ids(item.limits)
 
 
 def test_within_a_class_the_offer_that_was_tried_comes_first(data):
     twins = {}
-    for name in ("suppliers", "offers", "credibility"):
+    for name in ("suppliers", "offers", "credibility", "allocations"):
         field = "id" if name == "suppliers" else "supplier"
         rows = getattr(data, name)
         same = [r for r in rows if getattr(r, field) == "nosolomerch"]
@@ -416,7 +420,9 @@ def complained(data, reports: str):
 
 
 def test_an_advertised_number_is_not_an_allocation(data):
-    item, _ = rank(data)  # 24 "in stock", half a year before the release
+    listed = edit_offer(data.model_copy(update={"allocations": []}), state="in_stock")
+    item, _ = rank(listed)  # 24 "in stock", half a year before the release
+    assert (item.tier, item.gates) == ("needs_verification", ["stock_before_release"])
     parts = {f.id: f.earned for f in item.factors}
     assert (item.quantity, parts["quantity"]) == (24, None)
     assert "quantity" not in ids(item.reasons)
@@ -428,19 +434,19 @@ def test_an_advertised_number_is_not_an_allocation(data):
     assert sure.credibility == item.credibility  # the two are never mixed
 
 
-def test_an_unconfirmed_allocation_is_said_and_bars_nothing(data):
+def test_an_unconfirmed_allocation_is_said_and_is_never_hot(data):
     item, _ = rank(allocated(data, "depends_on_distributor", reducible="yes"))
-    assert item.tier == "super_hot"
+    assert (item.tier, item.gates) == ("interesting", ["allocation_low"])
     assert {"allocation_unconfirmed", "allocation_terms"} <= ids(item.limits)
 
 
 def test_only_several_broken_preorders_keep_an_offer_from_being_hot(data):
     one, _ = rank(complained(data, "one"))
-    assert one.tier == "super_hot"
+    assert one.tier in opportunities.HOT
     assert "preorders_broken" in ids(one.limits)
     several, _ = rank(complained(data, "several"))
-    assert several.tier == "interesting"
-    assert several.gates == ["preorders_broken"]
+    assert several.tier == "needs_verification"
+    assert "preorders_broken" in several.gates
     assert ids(several.limits) >= {"preorders_broken"}
 
 
@@ -452,8 +458,6 @@ def test_what_a_store_says_of_its_allocation_is_kept_as_evidence(days, data):
 
 
 # ---------- Whether the price is that of the product ----------
-
-TITLE = "Naruto Card Game Booster Box NT-01 English"
 
 
 def test_a_deposit_is_never_measured_as_a_price(data):
@@ -502,7 +506,7 @@ def test_a_good_price_at_a_credible_shop_is_told_once_until_it_gets_better(days,
     [text] = good(few)
     assert "30% מתחת למחיר הייחוס" in text and "nosolomerch.com" in text
     assert good(few) == []
-    assert len(good(edit_offer(few, price=Money(amount=65, currency="EUR")))) == 1
+    assert len(good(edit_offer(few, price=Money(amount=98, currency="EUR")))) == 1
     assert good(few) == []  # dearer again
     assert good(edit_offer(few, state="sold_out")) == []
     assert len(good(few)) == 1  # it came back
@@ -511,7 +515,7 @@ def test_a_good_price_at_a_credible_shop_is_told_once_until_it_gets_better(days,
 @pytest.mark.parametrize(
     "change",
     [
-        lambda d: edit_offer(d, price=Money(amount=145, currency="EUR")),  # like the others
+        lambda d: edit_offer(d, price=Money(amount=175, currency="EUR")),  # like the others
         lambda d: ship(d, "no"),
         lambda d: edit_offer(d, state="announced"),
         lambda d: edit_offer(d, unit="starter_deck"),

@@ -1,7 +1,8 @@
 /** Shops' "back in stock" mails. A small script in the owner's own Google account sends the headings of one Gmail label here; see MAIL.md. */
 import { assemble, bold, links, productLines, shippingLine, shopName, web, type Message } from "./render";
+import rules from "../../data/recognition.json";
 import type { Settings } from "./settings";
-import { best, isBlister, isNaruto, reliable } from "./trust";
+import { ONE_PIECE, best, isBlister, isNaruto, reliable, wasOpen } from "./trust";
 import type { Card, Cards, ListedShop } from "./types";
 import { Voice, escape } from "./words";
 
@@ -13,6 +14,25 @@ export interface Mail {
   subject: string;
   at: string;
 }
+
+/** A mail that waits: quiet hours, or no answer from Telegram the first time. */
+export interface Held {
+  mail: Mail;
+  tried?: boolean;
+}
+export const HELD = "mail_held:";
+export const MOST_HELD = 20;
+export function heldMail(kept: string): Held | null {
+  try {
+    const { mail, tried } = JSON.parse(kept) as Held;
+    const read = readMail(JSON.stringify(mail));
+    return read && { mail: read, tried };
+  } catch {
+    return null;
+  }
+}
+/** The script's own test, which only the holder of the key can send. */
+export const isTest = ({ id }: Mail): boolean => id.startsWith("test-");
 
 /** The sender and the subject are written by strangers: one line, no hidden signs, and not long. */
 const tame = (text: string): string => {
@@ -61,9 +81,30 @@ export function senderOf(mail: Mail, suppliers: ListedShop[]): ListedShop | null
 /** Who sent it, for the owner's page, when the mail is not told of. */
 export const strangerOf = (mail: Mail): string => tame(domainOf(mail.from) ?? "?");
 
+const NARUTO = new RegExp(`${rules.game}|(?<![a-z])${rules.own_code}[\\s-]?\\d{2}(?!\\d)`, "iu");
+/** Our own cards, whatever else the subject names. */
+const OURS = new RegExp(`(?<![a-z])${rules.own_code}[\\s-]?\\d{2}(?!\\d)|bandai`, "iu");
+const PIRATES = /one ?piece|ワンピース|(?<![a-z])(?:op|eb|prb|peb)[\s-]?\d{2}(?!\d)/iu;
+const WANTED_OF_PIRATES = /bl[ií]ster|sleeved|ann?ivers|周年/iu;
+/** The birthday of the shop itself, which says nothing about what it sells. */
+const PARTY = /(?<!\p{L})(?:our|shop(?:'s)?|store(?:'s)?|site|website|company|notre|nos|unser\p{L}*|nuestr\p{L}*|nostr\p{L}*|noss\p{L}*)\W+(?:[\p{L}\d.º°]+\W+)?ann?ivers\p{L}*(?!\W+(?:set|box|collection|edition|premium|card|booster|pack))|ann?ivers\p{L}*\W+(?:(?:sale|promo\p{L}*|discounts?|offers?|deals?|event|week|party|celebration)(?!\p{L})|(?:du|de|del|della|da|de la) (?:magasin|boutique|site|tienda|negozio|loja)(?!\p{L}))|^\W*(?:happy )?ann?ivers\p{L}*\s*[:!]|(?:店|当店|本店|ショップ)[^\s]{0,4}周年/giu;
+const OTHERS = new RegExp(`${rules.other_games}`, "iu");
+const STRANGE = /pok[eé]mon|yu-?gi-?oh|(?<![a-z])(?:magic|mtg|lorcana|digimon|gundam|riftbound|weiss|union arena|flesh (?:and|&) blood|star wars|warhammer|funko|lego)(?![a-z])|dragon ?ball|ポケモン|遊戯王/iu;
+/** Which game a subject speaks of. Null when it is one that the owner does not buy, or a part of One Piece that they did not ask for. The Gmail filter
+ * also looks inside the mail, so a subject that names no game may still be about ours. */
+export function gameOf(subject: string): "naruto" | typeof ONE_PIECE | "unsaid" | null {
+  if (NARUTO.test(subject) && (OURS.test(subject) || !OTHERS.test(subject))) return "naruto";
+  if (OTHERS.test(subject)) return null;
+  if (PIRATES.test(subject)) return WANTED_OF_PIRATES.test(subject.replace(PARTY, "")) ? ONE_PIECE : null;
+  return STRANGE.test(subject) ? null : "unsaid";
+}
+/** The switches in /settings that a mail listens to: any one of them is enough. */
+const SWITCHES = { stock: ["trusted_offer", "new_preorder", "restock"], news: ["news"], [ONE_PIECE]: ["one_piece"] } as const;
+
 /** The offer of this shop that the mail is most likely about: the product named in the subject, or else the shop's best one. */
 export function offerOf(mail: Mail, shop: ListedShop, cards: Card[]): Card | null {
-  const own = cards.filter((c) => c.supplier?.id === shop.id && (isNaruto(c) || isBlister(c)) && web(c.url)).toSorted(best);
+  const game = gameOf(mail.subject);
+  const own = cards.filter((c) => c.supplier?.id === shop.id && ((game !== ONE_PIECE && isNaruto(c)) || (game !== "naruto" && isBlister(c))) && web(c.url)).toSorted(best);
   const subject = letters(mail.subject);
   const named = own.filter((c) => c.product.code && subject.includes(letters(c.product.code)));
   const unit = /\bcase\b|carton/i.test(mail.subject) ? "booster_case" : "booster_box";
@@ -72,23 +113,25 @@ export function offerOf(mail: Mail, shop: ListedShop, cards: Card[]): Card | nul
 
 const STOCK = /in stock|re-?stock|available|now live|pre-?orders?\b|disponib|de retour|pr[ée]commande|preordin|prenota|verfügbar|auf lager|vorbestell|i lager|dostępn|op voorraad|på lager|skladem|naskladn|入荷|予約/i;
 
-/** Null for a shop that is unknown, muted or scored below 70. Nothing in the message leads where the mail wants: `code` also keeps Telegram from making links of names of sites. */
+/** Null for a shop that is unknown, muted or scored below 70, for another game, for what is switched off, and for an offer that was read after the mail and is closed. Nothing in the message leads where the mail wants: `code` also keeps Telegram from making links of names of sites. */
 export function mailMessage(mail: Mail, data: Cards, settings: Settings, muted: Set<string>): Message | null {
   const v = new Voice(settings, data.rates);
   const strange = (text: string): string => `<code>${escape(tame(text))}</code>`;
-  // The script's own test, which only the holder of the key can send.
-  if (mail.id.startsWith("test-")) return { text: assemble(v, [[`📬 ${bold(v.t("mail.test"))}`, strange(mail.subject), `🕐 ${v.moment(mail.at)}`]]), photo: null, buttons: [] };
+  if (isTest(mail)) return { text: assemble(v, [[`📬 ${bold(v.t("mail.test"))}`, strange(mail.subject), `🕐 ${v.moment(mail.at)}`]]), photo: null, buttons: [] };
   const shop = senderOf(mail, data.suppliers);
   if (!shop || !reliable(shop) || muted.has(shop.id)) return null;
+  const [game, stock] = [gameOf(mail.subject), STOCK.test(mail.subject)];
+  if (!game || !SWITCHES[game === ONE_PIECE ? game : stock ? "stock" : "news"].some((c) => settings.categories.includes(c))) return null;
   const card = offerOf(mail, shop, data.cards);
+  if (card && stock && !wasOpen(card) && Date.parse(card.verification.verified_at) > Date.parse(mail.at)) return null;
   const [product, page] = [web(card?.url), web(shop.url)];
   const to = product ?? page;
   return {
     text: assemble(v, [
-      [`📬 ${bold(v.t(STOCK.test(mail.subject) ? "mail.stock" : "mail.news", { name: shopName(v, shop.name) }))}`, tame(mail.subject) && strange(mail.subject)],
+      [`📬 ${bold(v.t(stock ? "mail.stock" : "mail.news", { name: shopName(v, shop.name) }))}`, tame(mail.subject) && strange(mail.subject)],
       card ? productLines(v, card) : [],
       [`🛡 ${shop.credibility}/100`, shippingLine(v, shop), `🕐 ${v.moment(mail.at)}`],
-      [v.t("mail.unread")],
+      [v.t("mail.unread"), card && `📦 ${v.t("mail.read", { state: v.state(card.purchase.state), when: v.moment(card.verification.verified_at) })}`],
     ]),
     photo: null,
     buttons: [[...(to ? [{ text: v.t(product ? "button.buy" : "button.to_shop"), url: to, style: "primary" as const }] : []), { text: v.t("button.shop"), url: links.shop(shop.id) }]],

@@ -63,14 +63,17 @@ def test_in_stock_before_release_is_a_preorder():
     assert read_listing(html, released=True).state == "in_stock"
 
 
-def test_picks_the_cheapest_variant_that_can_be_ordered():
+def test_several_prices_without_a_name_are_no_price():
     offers = [
         {"price": "360", "priceCurrency": "EUR", "availability": "schema.org/InStock"},
         {"price": "480", "priceCurrency": "EUR", "availability": "schema.org/InStock"},
         {"price": "100", "priceCurrency": "EUR", "availability": "schema.org/OutOfStock"},
     ]
     html = page({"@graph": [{"@type": "WebSite"}, {"@type": "Product", "offers": offers}]})
-    assert read_listing(html, released=False).price_minor == 36000
+    assert read_listing(html, released=False) == Listing("unknown", None, None)
+    # The price that the watched goods had tells them from the others.
+    known = Listing("preorder", 48000, "EUR")
+    assert read_listing(html, released=False, known=known) == known
 
 
 def test_reads_product_groups_and_nested_price():

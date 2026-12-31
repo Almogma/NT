@@ -115,6 +115,8 @@ export interface SavedScenario {
   warehouse?: string | null;
   /** Everything at the warehouse leaves as one shipment. */
   combine?: boolean;
+  /** The owner's own figure for the taxes on the way: sales tax and import into the warehouse's country. */
+  abroad?: Money | null;
   /** From the warehouse to Israel. */
   onward?: Money | null;
   purpose?: "personal" | "resale";

@@ -4,7 +4,7 @@ import "@fontsource-variable/assistant";
 import "@fontsource-variable/rubik";
 import "./style.css";
 import { isDark, mountActions, otherLang, setTheme, switchLang } from "./actions";
-import { previousVisit, record } from "./activity";
+import { previousVisit, record, visit } from "./activity";
 import { formatDate } from "./dates";
 import { dressFilters } from "./filters";
 import { finds } from "./finds";
@@ -12,6 +12,7 @@ import { game, gameHref, games } from "./game";
 import { html } from "./html";
 import { logo } from "./logo";
 import { openProof } from "./views/glance";
+import { dataNotice } from "./views/stale";
 import { applyLang, LANGS, pick, t } from "./i18n";
 import { icon } from "./icons";
 import { connect } from "./live";
@@ -21,7 +22,7 @@ import { displayCurrency } from "./offers";
 import { ON_BAR, ordersPage, pageAt, pages, PINNED, views } from "./pages";
 import { mountPalette, openPalette } from "./palette";
 import { load, save } from "./store";
-import { options, params, path, rerender, toast, waiting } from "./view";
+import { drawFold, forgetFolds, options, params, path, rerender, toast, waiting } from "./view";
 
 const currencySelect = () => html`<select data-currency>${options(CURRENCIES.map((c): [string, string] => [c, c]), displayCurrency())}</select>`;
 
@@ -115,7 +116,11 @@ function shell(): void {
   main.addEventListener("input", (event) => {
     // A field may stand outside its form, and a chip that is taken off speaks for the form itself.
     const form = event.target instanceof HTMLFormElement ? event.target : (event.target as HTMLInputElement).form;
-    if (form?.matches("[data-filters]")) void applyFilters(form);
+    if (!form?.matches("[data-filters]")) return;
+    clearTimeout(typed);
+    // While someone types, the page waits for a pause before it is drawn again.
+    if (event.target instanceof HTMLInputElement && ["search", "text", "number"].includes(event.target.type)) typed = setTimeout(() => form.isConnected && void applyFilters(form), 150);
+    else void applyFilters(form);
   });
   main.addEventListener("submit", (event) => event.preventDefault());
   mountPalette();
@@ -136,6 +141,7 @@ document.addEventListener("click", async (event) => {
 /** The evidence of a record is read only when its panel is opened. The event does not bubble, so it is caught on the way down. */
 document.addEventListener("toggle", async (event) => {
   const box = event.target as HTMLDetailsElement;
+  if (box.open) drawFold(box);
   if (box.open && "evidence" in box.dataset) await (await import("./views/evidence")).openEvidence(box);
   if (box.open && "proof" in box.dataset) openProof(box);
 }, true);
@@ -149,6 +155,10 @@ async function ring(): Promise<void> {
   if (count) bell.insertAdjacentHTML("beforeend", String(html`<b>${count > 99 ? "99+" : count}</b>`));
 }
 
+/** The notice that stands on the page now. */
+let said: string | null = null;
+let filesFailed = false;
+let typed: ReturnType<typeof setTimeout> | undefined;
 let shown = "";
 /** The address whose proof was already brought into view, so that a redraw does not pull the reader back to it. */
 let led = "";
@@ -172,8 +182,11 @@ async function render(): Promise<void> {
   try {
     const view = await page.load().finally(() => clearTimeout(slow));
     if (mine !== turn) return; // The reader has moved on while this page was loading.
+    forgetFolds();
     root.innerHTML = String(view.render(params()));
     if (game.live === null && NEEDS_MONITORING.has(page.path)) (root.querySelector(".next-step") ?? root.querySelector(".page-head"))?.insertAdjacentHTML("afterend", String(html`<p class="quiet unwatched">${t("game.unwatched")}</p>`));
+    said = dataNotice(filesFailed);
+    if (said) root.insertAdjacentHTML("afterbegin", String(html`<p class="notice data-notice" role="status">${said}</p>`));
     dressFilters(root);
     const before = main.querySelector(`:scope > .view-${page.path}`);
     if (before && drawn === location.hash) keepFolds(before, root);
@@ -236,7 +249,7 @@ document.addEventListener("click", (event) => {
 });
 
 document.documentElement.dataset.game = game.id;
-record();
+visit();
 shell();
 mountActions();
 setTheme((document.documentElement.dataset.theme as "dark" | "light" | undefined) ?? null);
@@ -294,14 +307,20 @@ connect((news) => {
     const text = news.length === 1 ? pick(news[0].title) : t("feed.news", { n: news.length });
     toast(text, { label: t("feed.open"), run: () => (location.hash = "#/feed") });
   }
-}, () => path() === "radar");
+}, () => path() === "radar", () => { if (record() && !busy()) void render(); });
 
 /** The agents publish on their own schedule, apart from the live readings. */
 const followAgents = () =>
   document.visibilityState === "visible" &&
-  void import("./research").then((m) => m.refresh()).then((fresh) => fresh && !busy() && void render());
+  void import("./research").then(async (m) => {
+    const fresh = await m.refresh();
+    filesFailed = m.research.failed;
+    if (fresh && !busy()) void render();
+  });
 followAgents();
 setInterval(followAgents, 5 * 60_000);
+// A page that is left open grows old by itself.
+setInterval(() => dataNotice(filesFailed) !== said && !busy() && void render(), 60_000);
 
 const day = 86_400_000;
 if (!rates()?.date || Date.now() - Date.parse(rates()!.date) > day) {

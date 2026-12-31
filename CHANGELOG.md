@@ -3,7 +3,8 @@
 ## Unreleased
 
 - TCG MA 2.0 ([map of the platform](PLATFORM.md)). The home screen opens with a command center: whether everything works, what the last day brought and what waits for a person, each event with its source, time and next step. The menu has ten views
-- Every open offer has one of seven classes. A low price never makes up for a risk sign, unprotected payment or an unchecked seller ([how](INTELLIGENCE.md)). Every supplier has seven separate scores, and its warning signs are told apart by how sure they are
+- Every open offer has one of seven classes. A low price never makes up for a risk sign, unprotected payment or an unchecked seller ([how](INTELLIGENCE.md)). A price that fell by 40% or more waits for a person, or for other shops or two weeks to confirm it. Every supplier has seven separate scores, and its warning signs are told apart by how sure they are
+- What the ranking holds back is recommended nowhere on the site or in the bot: it stays listed with the reason beside its price. A deposit says so beside every price and never counts as the price of a box
 - The allocation center (`#/allocations`) keeps an interest list, a pre-order, a deposit and a confirmed quantity apart, with what the store wrote about each
 - "By budget" in the calculator: what a sum buys to the door, as up to four plans with what each gives up, and why every other open offer was left out
 - The launch page shows the English and the Japanese dates side by side
@@ -14,6 +15,8 @@
 - English cards stand first wherever the site orders offers by itself: what can be ordered, a store's own goods, the best prices and the opportunities. Other languages follow with their language named, and a sort by price that the reader chose is left alone
 - Reliable stores have a page of their own (`#/reliable`), first in the menu and on the home screen: the stores that can be ordered from now, highest score first, each with what is open, its language, price and price to the door. The page with every store and filter is under "More about stores"
 - The private page has a "Ready to order" tab: for each reliable store that lists the cards, which address to use, whether an account is needed and open, whether a payment that works for the owner is accepted, and what is still missing ([how](PRIVATE.md))
+- The bot's lists hold only what was read as open within the last day, as on the site, and a price that is a deposit says so in every list
+- When our own rules change, the scores that move are logged as that and never told as news. A pass whose files would be refused sends no alerts, and says once that nothing was saved
 - Send the bot a link to a shop and it answers with the score, the warning signs and whether to pay there, also when the score is low. A shop without a score is never called safe: its website gets a first check from outside, it goes first in the research, and the bot writes by itself when there is a result ([how](TELEGRAM.md))
 - The monitoring learns at what hours each store puts goods up, from pages it reads anyway, and gives the store an earlier turn in those hours, without more requests. Hours are told only when at least five different days point to them; until then the store's page says how many are known ([how](LIVE_STOCK.md#learned-hours))
 - Every store says whether it also ships to Europe, and whether that includes the Netherlands, with the page that says so, in both games. The stores page can be narrowed by it. Where no page answered yet, it says so (`shipping.europe`)

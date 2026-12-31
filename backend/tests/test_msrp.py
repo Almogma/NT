@@ -87,6 +87,9 @@ def test_limits(percent, limit, passes):
         ("1パック 220円(税込)", (220, "JPY", True)),
         ("$4.99 per pack", (499, "USD", None)),
         ("HK$40", (4000, "HKD", None)),
+        ("CA$5", (500, "CAD", None)),
+        ("AU$5", (500, "AUD", None)),
+        ("A$5", (500, "AUD", None)),
         ("1,234.50 EUR", (123450, "EUR", None)),
     ],
 )

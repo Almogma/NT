@@ -6,23 +6,28 @@ never sends an event twice. An event also stays on the site, whatever becomes of
 """
 
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Container, Iterable, Mapping
 from datetime import datetime, timedelta
 from typing import Any, Literal, get_args
+from urllib.parse import unquote
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.connectors import OPEN, is_opening, is_restock
+from ntintel.credibility import RULES
 from ntintel.dataset import comes_later
 from ntintel.games import GAME, HOME
 from ntintel.history import Change, digest
-from ntintel.hot import CREDIBLE_SHOP, FAR_BELOW, UNITS, premium_of
+from ntintel.hot import CREDIBLE_SHOP, DANGERS, FAR_BELOW, SHOP_DANGERS, UNITS, premium_of
 from ntintel.items import Item, Text, in_language
 from ntintel.opportunities import Opportunity
 
 SITE = f"{HOME}{GAME.path}"
 KEPT = timedelta(days=3)  # the bot takes older news as history (NEWS_FOR in deliver.ts)
-REMEMBERED = timedelta(days=7)  # what `_never_told` looks for
+REMEMBERED = timedelta(days=7)  # what `never_told` looks for
+# As on the site (OPEN_FOR_HOURS in stock.ts). What was read longer ago was open, no more.
+OPEN_FOR = timedelta(hours=24)
+STALE = timedelta(hours=12)  # news of an offer or a shop that could not be sent until then
 MOST = 400
 UNSEEN = 15  # changes that are no news of their own, in one pass. More is a batch of research
 FLAPS = timedelta(hours=3)  # stock that comes and goes is told again only after this long
@@ -114,7 +119,6 @@ AT_SHOPS = ("case_offer", "box_offer")
 MOVES = ("new_listing", "preorder_open", "restock", "price_down", "social_post", *AT_SHOPS)
 ARRIVES = ("ships_israel_new", "shipmycards_confirmed")
 LEAST_DROP = 0.99  # a smaller one is a shop rounding its price
-DANGERS = {"supplier_high_risk", "preorders_broken"}
 OF_A_SHOP = 3  # products of one shop that get a message of their own in one pass
 MOST_AT_ONCE = 6  # messages of one pass. What is left becomes one list
 # The bot sends these three whatever their tags are.
@@ -174,7 +178,7 @@ class Outbox(Model):
         # What was said lately leaves first, or it could take other news of its shop with it.
         fresh = [e for e in asked if e.id not in ids and not self._said(e, cooldown)]
         repeated = len(asked) - len(fresh)
-        self.events = [*self.events, *_gather(fresh, now)][-MOST:]
+        self.events = _shorten([*self.events, *_gather(fresh, now)], now)
         return repeated
 
     def _said(self, event: Event, cooldown: timedelta) -> bool:
@@ -189,6 +193,15 @@ class Outbox(Model):
             and _signature(e) == _signature(event)
             for e in self.events
         )
+
+
+def _shorten(events: list[Event], now: datetime) -> list[Event]:
+    """Down to MOST, the oldest first. What the owner must hear of stays, however much it is, and
+    what this pass found leaves last."""
+    quiet = [e for e in events if "push" not in e.tags]
+    quiet.sort(key=lambda e: (_of_a_shop(e), e.at == now, e.at))
+    cut = {e.id for e in quiet[: max(len(events) - MOST, 0)]}
+    return [e for e in events if e.id not in cut]
 
 
 def _signature(event: Event) -> tuple:
@@ -219,7 +232,12 @@ def category_of(item: Item) -> Category:
 
 
 def trusted(offer: Opportunity) -> bool:
-    """The shop is credible enough for a message about its offers."""
+    """The shop is credible enough for a message about its offers. A price that is far too low is
+    looked at by a person first, whoever asks it."""
+    if offer.elsewhere:
+        return False  # The score is about another website.
+    if offer.identity and any(w.id == "price_low" for w in offer.identity.warnings):
+        return False
     return (offer.credibility or 0) >= CREDIBLE_SHOP and not DANGERS & {*offer.gates}
 
 
@@ -229,20 +247,21 @@ def wanted(
     offer: Opportunity | None,
     shops: Mapping[str, dict],
     selling: Iterable[str],
+    now: datetime,
 ) -> bool:
     """Whether the owner asked to hear of this without opening the bot. What a shop sells or says
     counts only when the shop is credible, whatever else is good about it. Since their message of
     29 December an offer must be open for orders, and a shop must be `selling`: have such an offer.
     """
     first = about[0]
+    if category == "health":
+        return True
     if GAME.id == "one-piece" and (offer.unit if offer else first.unit) not in TOLD:
         return False
     if category in ALWAYS:
-        return category == "health" or (
-            offer is not None and offer.state in OPEN and trusted(offer)
-        )
+        return offer is not None and is_open(offer, now) and trusted(offer)
     if offer:
-        return trusted(offer) and _wanted_offer(about, offer)
+        return trusted(offer) and _wanted_offer(about, offer, now)
     if first.supplier:
         if (shops.get(first.supplier, {}).get("credibility") or 0) < CREDIBLE_SHOP:
             return False
@@ -263,8 +282,22 @@ def wanted(
     return first.kind in OFFICIAL and first.priority == 1
 
 
-def _wanted_offer(about: list[Item], offer: Opportunity) -> bool:
-    if offer.unit not in TOLD or offer.state not in OPEN:
+def _with_reviews(title: Text, shop: dict) -> Text:
+    """A shop can be credible with no review of an order at it, and its news says so."""
+    if not shop.get("reviews"):
+        en, he = "No customer reviews were found", "לא נמצאו ביקורות של לקוחות"
+    elif not (orders := shop.get("order_reviews", shop["reviews"])):
+        en, he = "No reviews of online orders were found", "לא נמצאו ביקורות על הזמנות באתר"
+    elif orders < RULES["credible_min_reviews"]:
+        en = "Few reviews of online orders were found: " + str(orders)
+        he = "נמצאו מעט ביקורות על הזמנות באתר: " + str(orders)
+    else:
+        return title
+    return Text(en=f"{title.en}. {en}", he=f"{title.he}. {he}")
+
+
+def _wanted_offer(about: list[Item], offer: Opportunity, now: datetime) -> bool:
+    if offer.unit not in TOLD or not is_open(offer, now):
         return False
     if about[0].kind == "deadline":
         return offer.route != "none"
@@ -317,6 +350,8 @@ def build(
     now: datetime,
     counts: dict[str, int] | None = None,
     queue: Iterable[Event] = (),  # what earlier passes said
+    silent: Container[str] = (),  # offers and shops that only our own rules moved
+    held: Iterable[str] = (),  # shops that nothing is recommended of, with an offer here or not
 ) -> list[Event]:
     """One event for each offer that something happened to, and one for each other piece of news."""
     items = {o.id: o for o in ranked}
@@ -336,22 +371,22 @@ def build(
             about = item.source.removeprefix("health:")
         news.setdefault(ref or f"{category_of(item)}:{about}:{item.id}", []).append(item)
 
-    risky = {o.supplier for o in items.values() if DANGERS & {*o.gates}}
+    risky = {*held} | {o.supplier for o in items.values() if SHOP_DANGERS & {*o.gates}}
     credible = {id: shop for id, shop in shops.items() if id not in risky}
     sold: dict[str, list[Opportunity]] = {}
     for offer in items.values():
-        open_ = offer.state in OPEN and offer.unit in TOLD and offer.route != "none"
+        open_ = is_open(offer, now) and offer.unit in TOLD and offer.route != "none"
         if offer.supplier and open_ and trusted(offer):
             sold.setdefault(offer.supplier, []).append(offer)
     risen = {
         c.ref
         for c in changes
-        if c.record == "supplier" and c.field == "credibility"
+        if c.record == "supplier" and c.field == "credibility" and not c.rules
         if int(c.before or 0) < CREDIBLE_SHOP <= int(c.after or 0)
     }
     rises = {
         shop: credible[shop].get("credibility") or 0
-        for shop in sorted(risen | _never_told(queue))
+        for shop in sorted(risen | {s for s in never_told(queue) if s not in silent})
         if shop in credible and shop in sold
     }
     at_url = {o.url: o for o in items.values()}
@@ -361,7 +396,7 @@ def build(
         about.sort(key=lambda i: (ORDER.index(category_of(i)), i.priority))
         first, ref = about[0], offer.id if offer else about[0].supplier
         steps = moved.pop(key, [])
-        told = [Moved(field=c.field, before=c.before, after=c.after) for c in steps]
+        told = [Moved(field=c.field, before=c.since, after=c.after) for c in steps]
         if not told and first.previous_price_minor is not None:
             before, after = first.previous_price_minor, first.price_minor
             told = [Moved(field="price", before=str(before), after=str(after))]
@@ -389,11 +424,13 @@ def build(
             event.card = card(near)
         elif not offer and first.unit and first.language:
             event.title = in_language(first.title, first.language)
+        if first.kind == "new_supplier" and event.supplier:
+            event.title = _with_reviews(first.title, event.supplier)
         event.tags = _tags(event, near, first)
         rise = rises.get(first.supplier or "") if first.kind == "record_changed" else None
         if rise and not offer:
             continue  # told below, as what it means
-        if wanted(event.category, about, near, credible, sold):
+        if wanted(event.category, about, near, credible, sold, now):
             event.tags.insert(0, "push")
         elif event.category in LOUD:
             event.category = "update"
@@ -410,9 +447,12 @@ def build(
                 tags=["push", "trusted"],
                 priority=2,
                 ref=shop,
-                title=Text(
-                    en=f"A shop found credible: {name}, {score}/100",
-                    he=f"חנות שנמצאה אמינה: {name}, {score}/100",
+                title=_with_reviews(
+                    Text(
+                        en=f"A shop found credible: {name}, {score}/100",
+                        he=f"חנות שנמצאה אמינה: {name}, {score}/100",
+                    ),
+                    shops[shop],
                 ),
                 url=f"{SITE}#/suppliers?id={shop}",
                 supplier=shops[shop],
@@ -451,7 +491,9 @@ def build(
     told_of = {e.key for e in events}
     for offer in items.values() if earlier is not None else []:
         old = earlier.get(offer.id)
-        if offer.promising and not (old and old.promising) and offer.id not in told_of:
+        if offer.id in silent or offer.id in told_of:
+            continue
+        if offer.promising and not (old and old.promising):
             event = Event(
                 id=digest("promising", offer.id, now),
                 key=offer.id,
@@ -484,7 +526,7 @@ def _of_a_shop(event: Event) -> bool:
     return "push" in event.tags or event.key.startswith(("new_supplier:", "credible:"))
 
 
-def _never_told(queue: Iterable[Event]) -> set[str]:
+def never_told(queue: Iterable[Event]) -> set[str]:
     """Shops that were added before they had a good score, which was then no news for the owner."""
     added, told = set(), set()
     for event in queue:
@@ -502,9 +544,45 @@ def _with_state(name: Text, state: str) -> Text:
     return Text(en=f"{name.en}: {said.en}", he=f"{name.he}: {said.he}") if said else name
 
 
-def can_order(offer: Opportunity) -> bool:
+def is_open(offer: Opportunity, now: datetime) -> bool:
+    return offer.state in OPEN and now - offer.verified_at <= OPEN_FOR
+
+
+def can_order(offer: Opportunity, now: datetime) -> bool:
     """It can be ordered, and it may reach the owner."""
-    return offer.state in OPEN and offer.unit in WANTED and offer.route != "none"
+    return is_open(offer, now) and offer.unit in WANTED and offer.route != "none"
+
+
+def still_true(
+    events: Iterable[Event], offers: Iterable[Opportunity] | None, now: datetime
+) -> list[Event]:
+    """Of the news that could not be sent in its own pass, what still helps: the offer can be
+    ordered now, and the news is not old. `offers` are None when nobody knows how they are."""
+    known = None if offers is None else [*offers]
+    by_id = {o.id: o for o in known or []}
+    selling = {o.supplier for o in known or [] if can_order(o, now) and trusted(o)}
+    kept = []
+    for event in events:
+        about_shop = event.card is not None or event.supplier is not None
+        if now - event.at > (STALE if about_shop else KEPT):
+            continue
+        if known is not None:
+            offer = by_id.get(event.card.get("id") or event.ref or "") if event.card else None
+            if event.card and not (offer and is_open(offer, now) and trusted(offer)):
+                continue
+            if event.category == "new_supplier" and event.ref not in selling:
+                continue
+            also = []
+            for line in event.also:
+                about = by_id.get(unquote(line.url.partition("#/opportunities?id=")[2]))
+                if about is None or is_open(about, now):
+                    also.append(line)
+            if event.key == "rest" and not also:
+                continue
+            title = _many(len(also)) if event.key == "rest" else event.title
+            event = event.model_copy(update={"also": also, "title": title})
+        kept.append(event)
+    return kept
 
 
 def _gather(events: list[Event], now: datetime) -> list[Event]:
@@ -537,10 +615,13 @@ def _gather(events: list[Event], now: datetime) -> list[Event]:
         )
         for event in left:
             _join(rest, event)
-        count = len(rest.also)
-        rest.title = Text(en=f"{count} more updates", he=f"עוד {count} עדכונים")
+        rest.title = _many(len(rest.also))
         events = [*events, rest]
     return events
+
+
+def _many(count: int) -> Text:
+    return Text(en=f"{count} more updates", he=f"עוד {count} עדכונים")
 
 
 def later(event: Event) -> bool:
@@ -569,8 +650,8 @@ def _of_change(changes: list[Change]) -> Category:
         if change.field == "price" and change.price:
             return "price_drop" if change.price.percent < 0 else "price_rise"
         if change.field == "state":
-            if is_opening(change.before, change.after):
-                return "restock" if is_restock(change.before, change.after) else "new_preorder"
+            if is_opening(change.since, change.after):
+                return "restock" if is_restock(change.since, change.after) else "new_preorder"
             if change.after == "sold_out":
                 return "sold_out"
     return "update"

@@ -6,7 +6,7 @@
 import checkoutsJson from "../../data/checkouts.json";
 import { accountOf } from "./accounts";
 import { offers, supplierById, type Claim, type Money, type Offer, type Supplier } from "./data";
-import { isOpen, offerKey } from "./offers";
+import { offerKey, wasOpen } from "./offers";
 
 export const FACTS = [
   "add_to_cart",
@@ -22,6 +22,7 @@ export const FACTS = [
   "discounts",
   "payment_options",
   "total",
+  "item_price",
 ] as const;
 export type FactName = (typeof FACTS)[number];
 export const STAGES = ["listed", "available", "checkout", "shipping"] as const;
@@ -92,7 +93,7 @@ export function purchaseOf(offer: Offer, supplier: Supplier | undefined, record:
   const seenAt = Date.parse(offer.checked_at);
   // A newer look at the listing outweighs an older "no" from the cart, and the other way round.
   const closed = (["add_to_cart", "preorder_open"] as const).some((n) => answered(n, "no") && Date.parse(known.get(n)!.source.checked_at) >= seenAt);
-  const available = isOpen(offer) && now - seenAt <= LISTING && !closed;
+  const available = wasOpen(offer) && now - seenAt <= LISTING && !closed;
   const checked = available && answered("add_to_cart", "yes", "cart");
 
   // A US shop may also send to the warehouse there.
@@ -122,12 +123,12 @@ function elsewhere(fact: FactName, offer: Offer, supplier: Supplier | undefined)
   const { shipping, payments = [] } = supplier ?? {};
   switch (fact) {
     case "preorder_open":
-      return isOpen(offer) || offer.state === "sold_out" ? known(fact, isOpen(offer) ? "yes" : "no", "page", listing) : null;
+      return wasOpen(offer) || offer.state === "sold_out" ? known(fact, wasOpen(offer) ? "yes" : "no", "page", listing) : null;
     case "max_quantity":
       return offer.max_per_customer ? known(fact, "yes", "page", listing, { quantity: offer.max_per_customer }) : null;
     case "sealed_case": {
       const listed = offers.find((o) => o.supplier === offer.supplier && o.product === offer.product && o.unit === "booster_case");
-      return listed ? known(fact, isOpen(listed) ? "yes" : "no", "page", { ...listing, url: listed.url, checked_at: listed.checked_at }) : null;
+      return listed ? known(fact, wasOpen(listed) ? "yes" : "no", "page", { ...listing, url: listed.url, checked_at: listed.checked_at }) : null;
     }
     case "login_required": {
       const access = accountOf(offer.supplier);

@@ -19,7 +19,8 @@ function offline(): Plugin {
       const countries = new Set(["suppliers", "channels"].flatMap((name) => JSON.parse(readFileSync(dataFile(name), "utf8")).map((x: { country: string | null }) => x.country?.toLowerCase())));
       files = Object.keys(bundle).filter((name) => /\.(js|css)$/.test(name) || /latin-wght|hebrew-wght/.test(name) || countries.has(/([a-z]{2})-[^/]*\.svg$/.exec(name)?.[1]));
     },
-    closeBundle() {
+    closeBundle(error) {
+      if (error) return; // Else a missing sw.js hides what really failed
       if (existsSync(resolve(out, "logo.png"))) files.push("./logo.png");
       const path = resolve(out, "sw.js");
       const build = createHash("sha256").update(files.toSorted().join()).digest("hex").slice(0, 12);

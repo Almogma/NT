@@ -26,7 +26,7 @@ def product(name: str):
         (BOX, "booster_box", Measure("booster_box", 1)),
         (BOX, "booster_case", Measure("booster_box", 12)),
         (BOX, "booster_pack", None),  # a pack is not a part of a sealed box
-        ("st-01-en", "starter_case", Measure("starter_deck", 48)),
+        ("st-01-en", "starter_case", Measure("starter_deck", 48, confirmed=False)),
         ("st-02-ja", "starter_display", None),  # no source says how many are in it
         ("pcc-00-en", "premium", Measure("premium", 1)),
         (BOX, None, None),
@@ -45,6 +45,7 @@ def without_reference(data, *prices: float, unit="booster_box"):  # noqa: F811
             update={
                 "supplier": name,
                 "unit": unit,
+                "title": None,
                 "price": Money(amount=price, currency="EUR"),
             }
         )
@@ -58,18 +59,19 @@ KNOWN = SURE | {name: Rating(80, "good", identity=1.0, researched=True) for name
 
 
 def test_boxes_are_compared_with_cases_by_the_box(data):  # noqa: F811
-    # Cases of twelve at EUR 100, 110 and 120 a box, beside a single box at EUR 70.
-    item, _ = rank(without_reference(data, 1200, 1320, 1440, unit="booster_case"), ratings=KNOWN)
+    # Cases of twelve at EUR 150, 165 and 180 a box, beside a single box at EUR 105.
+    item, _ = rank(without_reference(data, 1800, 1980, 2160, unit="booster_case"), ratings=KNOWN)
     piece = item.prices.per_piece
     assert (piece.piece, piece.count, piece.sellers) == ("booster_box", 1, 3)
     assert piece.gap == pytest.approx(-36.4, abs=0.1)
-    assert next(f for f in item.factors if f.id == "price").earned == 30
+    # It says that the others are dearer, not that the price is good.
+    assert next(f for f in item.factors if f.id == "price").earned == 0
 
 
 def test_an_expensive_case_no_longer_passes_a_cheap_box(data):  # noqa: F811
     """The live fault of 31 December 2026: without a reference the price was left out of the score,
     so a case at a third more for each box stood far above the boxes."""
-    dear = edit_offer(without_reference(data, 60, 62, 64), price=Money(amount=90, currency="EUR"))
+    dear = edit_offer(without_reference(data, 90, 93, 96), price=Money(amount=135, currency="EUR"))
     item, _ = rank(dear, ratings=KNOWN)
     assert next(f for f in item.factors if f.id == "price").earned == 0
     assert item.tier == "standard" and item.grade == "standard"
@@ -77,22 +79,23 @@ def test_an_expensive_case_no_longer_passes_a_cheap_box(data):  # noqa: F811
 
 
 def test_two_other_shops_are_no_market(data):  # noqa: F811
-    item, _ = rank(without_reference(data, 100, 110), ratings=KNOWN)
+    item, _ = rank(without_reference(data, 150, 165), ratings=KNOWN)
     assert item.prices.per_piece.sellers == 2 and item.prices.per_piece.gap is None
     assert (item.tier, item.grade) == ("standard", "insufficient_evidence")
     assert item.grade_because == ["price_unmeasured"]
 
 
 def test_shops_without_a_good_score_do_not_make_a_market(data):  # noqa: F811
-    item, _ = rank(without_reference(data, 100, 110, 120), ratings=SURE)
+    item, _ = rank(without_reference(data, 150, 165, 180), ratings=SURE)
     assert item.prices.per_piece.sellers == 0
 
 
 def test_grades(data):  # noqa: F811
     assert rank(data)[0].grade in ("critical", "strong")
-    cheap = rank(without_reference(data, 100, 110, 120), ratings=KNOWN)[0]
-    # No reference price bars it from "hot", and it is still well below the market.
-    assert cheap.tier not in ("super_hot", "hot") and cheap.grade == "strong"
+    cheap = rank(without_reference(data, 150, 165, 180), ratings=KNOWN)[0]
+    # Well below the market, but no reference says that the market is not too dear.
+    assert (cheap.tier, cheap.grade) == ("standard", "standard")
+    assert cheap.grade_because == ["no_msrp"]
     sold = rank(edit_offer(data, state="sold_out"))[0]
     assert (sold.grade, sold.grade_because) == (None, [])
 
@@ -101,11 +104,11 @@ NO_PAYPAL = {"accepts_paypal": False}
 WORSE = {
     "supplier_high_risk": (lambda d: shop(d, status="high_risk"), {}, "high_risk"),
     "credibility_very_low": (lambda d: d, {"nosolomerch": Rating(30, "x")}, "high_risk"),
-    "price_too_low": (lambda d: official(d, 200), {"nosolomerch": Rating(65, "x")}, "high_risk"),
+    "price_too_low": (lambda d: official(d, 300), {"nosolomerch": Rating(65, "x")}, "high_risk"),
     "supplier_unrated": (lambda d: d, {"nosolomerch": Rating(None, "x")}, "insufficient_evidence"),
     "no_price": (lambda d: edit_offer(d, price=None), {}, "insufficient_evidence"),
     "no_route": (lambda d: ship(d, "no"), {}, "standard"),
-    "route_unknown": (lambda d: ship(d, "international_unconfirmed"), {}, "interesting"),
+    "route_unknown": (lambda d: ship(d, "international_unconfirmed"), {}, "standard"),
     "payment_unknown": (
         lambda d: shop(d, payments=[], accepts_paypal=None),
         {},

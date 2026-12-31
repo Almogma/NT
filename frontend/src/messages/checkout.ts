@@ -29,6 +29,7 @@ export const checkout = {
   "co.fact.discounts": ["Discounts", "הנחות"],
   "co.fact.payment_options": ["Payment options", "אמצעי תשלום"],
   "co.fact.total": ["Total at checkout", "סך הכול בקופה"],
+  "co.fact.item_price": ["Price of one in the cart", "מחיר ליחידה בעגלה"],
   "co.method.page": ["Product page", "דף המוצר"],
   "co.method.policy": ["The shop's policy pages", "דפי המדיניות של החנות"],
   "co.method.cart": ["Cart, checked by a person", "העגלה, בבדיקה של אדם"],

@@ -188,6 +188,7 @@ export const common = {
   "vendor.verified_supplier": ["Named by Bandai", "מופיע ברשימת בנדאי"],
   "vendor.trusted_candidate": ["Trusted candidate", "מועמד אמין"],
   "vendor.needs_verification": ["Needs checking", "דורש בדיקה"],
+  "price.deposit": ["Deposit only", "מקדמה בלבד"],
   "vendor.high_risk": ["High risk", "סיכון גבוה"],
   "vendor.blacklisted": ["Blacklisted", "ברשימה שחורה"],
 

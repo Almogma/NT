@@ -11,13 +11,14 @@ import { icon } from "../icons";
 import { countryName, languageName } from "../labels";
 import { changeLog } from "./changes";
 import { coverage } from "./coverage";
+import { reason } from "./health";
 import { mountReviews, reviewTab } from "./review";
 import { healthTab } from "./health";
 import { opportunityName } from "./oppcard";
 import { needFreshness } from "../lifecycle";
 import { research } from "../research";
 import { load, save } from "../store";
-import { empty, header, kept, link, outside, params as current, rerender, section, tabs, type View, waiting } from "../view";
+import { empty, firstOf, header, kept, link, outside, params as current, rerender, section, tabs, type View, waiting } from "../view";
 
 const saved = settingsFile as AgentSettings;
 const URLS: Record<AgentId, string> = { monitor: MONITOR_URL, research: RESEARCH_URL };
@@ -30,7 +31,7 @@ function duration(run: AgentRun): string {
 }
 
 const errors = (run: AgentRun): Html | null =>
-  run.errors.length > 0 ? html`<details class="run-errors"><summary>${tn("agent.errors", run.errors.length)}</summary><ul class="claims">${run.errors.map((e) => html`<li>${e.url ? outside(e.url, e.source) : html`<b>${e.source}</b>`} <bdi>${e.message}</bdi></li>`)}</ul></details>` : null;
+  run.errors.length > 0 ? html`<details class="run-errors"><summary>${tn("agent.errors", run.errors.length)}</summary><ul class="claims">${run.errors.map((e) => html`<li>${e.url ? outside(e.url, e.source) : html`<b>${e.source}</b>`} <bdi>${reason(e.message)}</bdi></li>`)}</ul></details>` : null;
 
 /** "Every day at 00:23, 06:23, 12:23, 18:23, Israel time". */
 function planned(clock: string, every: number): string {
@@ -89,7 +90,7 @@ function history(params: URLSearchParams): Html {
   const runs = research.runs!.runs.filter((r) => !params.get("agent") || r.agent === params.get("agent"));
   return html`
     <p class="chip-links">${[["", t("filter.all")], ...AGENTS.map((a) => [a, t(`agent.${a}`)])].map(([value, text]) => html`<a class="chip-link" href="${link("agents", params, { agent: value! })}" ${(params.get("agent") ?? "") === value && "aria-current=true"}>${text}</a>`)}</p>
-    ${runs.length ? html`<ol class="runs">${runs.map((r) => html`<li>
+    ${runs.length ? firstOf(runs, 20, (some) => html`<ol class="runs">${some.map((r) => html`<li>
       <div class="run-head"><b>${t(`agent.${r.agent}`)}</b> <span class="run run-${r.status}">${t(`agent.status.${r.status}`)}</span> <time datetime="${r.started_at}">${formatStamp(r.started_at)}</time></div>
       <p class="muted">${t(`agent.trigger.${r.trigger}`)}, ${duration(r)}. ${tn("agent.sources", r.sources_checked)}${r.sources_failed > 0 && html`, ${tn("agent.failures", r.sources_failed)}`}.
         ${r.published !== null && t(r.published ? "agent.published" : "agent.unpublished")}</p>
@@ -97,12 +98,12 @@ function history(params: URLSearchParams): Html {
       ${r.note && html`<p>${pick(r.note)}</p>`}
       ${errors(r)}
       ${r.url && outside(r.url, t("agent.run.open"), "source")}
-    </li>`)}</ol>` : html`<p class="quiet">${t("agent.runs.none")}</p>`}`;
+    </li>`)}</ol>`, (n) => tn("agent.runs.more", n)) : html`<p class="quiet">${t("agent.runs.none")}</p>`}`;
 }
 
 const changeTab = (): Html => {
   const items = research.changes?.items ?? [];
-  return items.length ? html`<p class="muted">${t("agent.changes.lead")}</p>${changeLog(items.slice(0, 100))}<p><a class="button" href="#/changes?since=30">${t("nav.changes")}</a></p>` : html`<p class="quiet">${t("agent.changes.none")}</p>`;
+  return items.length ? html`<p class="muted">${t("agent.changes.lead")}</p>${changeLog(items.slice(0, 20))}<p><a class="button" href="#/changes?since=30">${t("nav.changes")}</a></p>` : html`<p class="quiet">${t("agent.changes.none")}</p>`;
 };
 
 // ---------- Settings ----------

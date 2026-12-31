@@ -7,8 +7,9 @@
  */
 import allocationsJson from "../../data/allocations.json";
 import { isRecent, recordOf, RULES, type CredibilityRecord, type ReviewTheme } from "./credibility";
-import { productById, supplierById, type Claim, type Offer, type Supplier } from "./data";
+import { productById, supplierById, type Claim, type Offer, type Risk, type Supplier } from "./data";
 import { today } from "./dates";
+import { game } from "./game";
 
 export type AllocationClass =
   | "in_hand"
@@ -145,7 +146,8 @@ export function assessAllocation(
   return { confidence: value, level, ...rest };
 }
 
-const isAbout = (theme: ReviewTheme): boolean => (theme.topic === "preorder" || theme.topic === "allocation") && theme.cards !== false;
+const ORDERED_AHEAD = ["preorder", "allocation"];
+const isAbout = (theme: ReviewTheme): boolean => ORDERED_AHEAD.includes(theme.topic) && theme.cards !== false;
 
 const experiencesOf = (record: Pick<CredibilityRecord, "reviews"> | null): Experience[] =>
   (record?.reviews ?? []).flatMap((r) => r.themes.filter(isAbout).map((theme) => ({ ...theme, url: r.url, platform: r.platform, checked_at: r.checked_at })));
@@ -162,9 +164,21 @@ function past(supplier: Pick<Supplier, "risks"> | null, record: Pick<Credibility
     keep(e.direction === "positive" ? "kept" : "broken", e.reports, isRecent(e, day), source);
   }
   for (const risk of [...(supplier?.risks ?? []), ...(record?.risks ?? [])]) {
-    if (LIMITS.broken_risks.includes(risk.rule)) keep("broken", "several", true, risk);
+    if (!LIMITS.broken_risks.includes(risk.rule) || (risk.game && risk.game !== game.id)) continue;
+    const said = reported(risk, record, day);
+    if (said) keep("broken", ...said, risk);
   }
   return [found.kept, found.broken].filter((r) => r !== undefined);
+}
+
+/** By how many buyers, and whether lately, as the reviews behind the risk tell it. Null when they are all of other goods. */
+function reported(risk: Risk, record: Pick<CredibilityRecord, "reviews"> | null, day: string): ["one" | "several", boolean] | null {
+  const about = risk.rule === "refund_not_paid" ? ["refund"] : [...ORDERED_AHEAD, "cancellation"];
+  const themes = (record?.reviews ?? []).flatMap((r) => r.themes).filter((x) => x.direction === "negative" && about.includes(x.topic));
+  const mine = themes.filter((x) => x.cards !== false);
+  if (themes.length && !mine.length) return null;
+  const several = !mine.length || mine.some((x) => x.reports === "several");
+  return [several && risk.severity >= LIMITS.several_from ? "several" : "one", !mine.length || mine.some((x) => isRecent(x, day))];
 }
 
 /** What was delivered counts. Until it is due, what was allocated does. */

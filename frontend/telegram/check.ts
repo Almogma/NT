@@ -4,7 +4,7 @@
  * A shop without a score is never called safe. It is remembered here and passed on for a check, and the answer follows.
  */
 import type { Sender } from "./deliver";
-import { send } from "./deliver";
+import { refused, send } from "./deliver";
 import { TelegramError } from "./api";
 import { assemble, bold, joined, links, meter, shopName, web, type Button, type Message } from "./render";
 import type { Settings } from "./settings";
@@ -238,23 +238,26 @@ export async function followUp(store: Store, asks: Ask[], shops: Shops, people: 
     if (!who) continue;
     const at: Address = { host: ask.host, path: "" };
     const found = find(shops, at);
+    if (who.to.resting?.()) continue;
     const tell = (queue: Queue, over = false): Promise<unknown> => send(who.to, answer(who.settings, at, found, queue, { title: "result", friend: who.friend, over }));
     try {
+      // Noted first, so that an answer that Telegram took late does not come again.
       if (!isOpen(found)) {
+        await store.forgetAsk(ask);
         await tell("no");
-        await store.forgetAsk(ask);
       } else if (now - ask.at >= MONTH) {
-        await tell("no", true);
         await store.forgetAsk(ask);
+        await tell("no", true);
       } else if (ask.state !== "checked") {
         if (found.kind === "new" && found.asked?.checked_at) {
-          await tell("waiting");
           await store.moveAsk(ask, "checked");
+          await tell("waiting");
         } else if (shops.asked.some((a) => domainOf(a.host) === domainOf(ask.host))) await store.moveAsk(ask, found.kind === "new" ? "listed" : "checked");
       }
     } catch (error) {
       // Who blocked the bot is not asked again. Anything else is tried in the next run.
       if (error instanceof TelegramError && error.code === 403) await store.forgetAsk(ask);
+      else if (refused(error)) await store.keepAsk(ask);
       console.error(error instanceof Error ? error.message : "error");
     }
   }

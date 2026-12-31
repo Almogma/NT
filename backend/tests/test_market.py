@@ -68,7 +68,8 @@ def build(ranked, data, *records: Record) -> market.Market:
 def test_a_trend_compares_the_same_listings_with_themselves(ranked, data):
     def moved(shop: str, minor: int) -> Record:
         old = price(10_000, NOW - 9 * DAY, NOW - 3 * DAY)
-        return record(shop, [price(minor, NOW - DAY / 2, NOW), old])
+        opened = state("preorder", NOW - 9 * DAY, NOW)
+        return record(shop, [price(minor, NOW - DAY / 2, NOW), old], [opened])
 
     records = [moved(s, minor) for s, minor in zip(SHOPS, (9_000, 9_500, 10_400), strict=True)]
     found = build(ranked, data, *records)
@@ -91,6 +92,55 @@ def test_what_was_not_read_again_did_not_stay_the_same(ranked, data):
     old = [record(s, [price(10_000, NOW - 9 * DAY, NOW - 8 * DAY)]) for s in SHOPS]
     week = build(ranked, data, *old).all.trends.week
     assert (week.status, week.compared, week.percent) == ("too_few", 0, None)
+
+
+def week_of(shop: str, before=10_000, after=10_000, now="preorder", method="research") -> Record:
+    prices = [
+        price(after, NOW - 2 * DAY, NOW, method),
+        price(before, NOW - 9 * DAY, NOW - 3 * DAY, method),
+    ]
+    states = [state(now, NOW - DAY, NOW), state("preorder", NOW - 9 * DAY, NOW - 2 * DAY)]
+    return record(shop, prices, states)
+
+
+def test_a_trend_is_of_what_can_be_ordered_at_both_ends(ranked, data):
+    shops = [week_of(s, after=9_000) for s in SHOPS]
+    assert build(ranked, data, *shops).all.trends.week.percent == -10.0
+    # One that opened inside the week had no price to compare with.
+    shops[0].facts["state"][1] = state("sold_out", NOW - 9 * DAY, NOW - 2 * DAY)
+    assert build(ranked, data, *shops).all.trends.week.status == "too_few"
+    items = [
+        i.model_copy(update={"state": "sold_out"}) if i.id == offer(SHOPS[0]) else i
+        for i in ranked.items
+    ]
+    closed = ranked.model_copy(update={"items": items})
+    shops = [week_of(s, after=9_000) for s in SHOPS]
+    assert build(closed, data, *shops).all.trends.week.status == "too_few"
+
+
+def test_three_listings_of_one_shop_are_no_trend(ranked, data):
+    one = {offer(s) for s in SHOPS}
+    items = [
+        i.model_copy(update={"supplier": SHOPS[0]}) if i.id in one else i for i in ranked.items
+    ]
+    same = ranked.model_copy(update={"items": items})
+    week = build(same, data, *(week_of(s, after=9_000) for s in SHOPS)).all.trends.week
+    assert (week.status, week.compared, week.percent) == ("too_few", 3, None)
+
+
+def test_a_rounding_is_no_move(ranked, data):
+    found = build(ranked, data, *(week_of(s, after=10_050) for s in SHOPS))
+    week = found.all.trends.week
+    assert (found.moves, week.same, week.percent) == ([], 3, 0.0)
+    # Small steps in one direction are a move once together they are more.
+    slow = week_of(SHOPS[0], after=10_050)
+    slow.facts["price"].insert(0, price(10_110, NOW - DAY, NOW))
+    assert [m.percent for m in build(ranked, data, slow).moves] == [1.1]
+
+
+def test_the_median_says_how_many_offers_it_covers(ranked, data):
+    every = build(ranked, data).all
+    assert 0 < every.measured <= every.open
 
 
 def test_a_person_and_the_program_are_two_series(ranked, data):

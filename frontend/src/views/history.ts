@@ -3,20 +3,21 @@ import { stepLine } from "../charts";
 import { offers, productById, supplierById } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
-import { t } from "../i18n";
+import { t, tn } from "../i18n";
 import { flag, language, state } from "../labels";
 import { live, type History } from "../live";
 import { formatMoney, showPrice } from "../money";
 import { homeRegion, msrpSteps, officialSince, premiumHistory, regionOf } from "../msrp";
 import { known, measure, premiumBadge } from "../premiums";
-import { empty, section } from "../view";
+import { empty, firstOf, section } from "../view";
 import { percent } from "./against";
 
 /** One chart per listing: what the store asked over time, against Bandai's price where there is one. */
 export function historyOf(fits: (h: History) => boolean): Html {
-  const listed = live.history.filter((h) => fits(h) && h.points.some((p) => p.price !== null));
+  // What moved most says the most.
+  const listed = live.history.filter((h) => fits(h) && h.points.some((p) => p.price !== null)).toSorted((a, b) => b.points.length - a.points.length);
   if (!listed.length) return empty(t("prices.history.none"), { text: t("nav.sources"), hash: "#/sources" }, "trend");
-  return html`<p class="muted">${t("msrp.asking")}</p>${listed.map((h) => {
+  return html`<p class="muted">${t("msrp.asking")}</p>${firstOf(listed, 6, (some) => html`${some.map((h) => {
     const p = productById.get(h.product);
     const s = supplierById.get(h.supplier);
     if (!p || !s) return null;
@@ -49,5 +50,5 @@ export function historyOf(fits: (h: History) => boolean): Html {
       ${over.msrp !== null && since && Date.parse(points[0]!.at) < Date.parse(since) && html`<p class="fine">${t("msrp.history.before", { date: formatDate(since) })}</p>`}
       ${over.msrp === null && html`<p class="fine">${t("msrp.history.none")}</p>`}
       <details><summary>${t("prices.history.table")}</summary><table><tbody>${points.toReversed().map((x) => html`<tr><td>${formatStamp(x.at)}</td><td class="num">${showPrice(x.price!)}</td><td>${state(x.state)}</td></tr>`)}</tbody></table></details>`, null, "history");
-  })}`;
+  })}`, (n) => tn("prices.rest", n))}`;
 }

@@ -15,7 +15,7 @@ if (!record) throw new Error(`games/games.json has no game "${GAME}"`);
 export const OFFICIAL_NAME = record.official_name;
 
 /** About stores, money and shipping, so every game reads the same files. Keep in step with SHARED in backend/ntintel/games.py. */
-const SHARED = new Set(["suppliers", "credibility", "accounts", "forwarders", "import_rules", "parcels", "scoring", "monitoring"]);
+const SHARED = new Set(["suppliers", "credibility", "accounts", "forwarders", "import_rules", "parcels", "scoring", "monitoring", "intelligence"]);
 
 /** Where a data file is. A game that lacks one of its own fails to build, so it can never show another game's facts. */
 export function dataFile(name: string): URL {

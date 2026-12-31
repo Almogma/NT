@@ -4,19 +4,20 @@
  */
 import { TelegramError, caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
-import { briefingDue, daily, deliver, edit, newsSince, round, roundDue, send, type Sender } from "./deliver";
+import { FOLLOWS, briefingDue, daily, deliver, edit, newsSince, patient, refused, round, roundDue, send, type Sender } from "./deliver";
 import { remind, reminderCommand, REMINDERS } from "./reminders";
 import { trackingCommand } from "./tracking";
 import { stockCommand, isStockCommand } from "./stock";
 import { RADAR, extraOffers, radarCommand } from "./radar";
-import { mailMessage, readMail, strangerOf } from "./mail";
+import { HELD, MOST_HELD, heldMail, isTest, mailMessage, readMail, strangerOf, type Held } from "./mail";
 import { check, followUp, isTime, linkIn, plainAnswer, toPass, type Ask, type Asker, type Shops } from "./check";
 import { exampleDay, exampleEvent } from "./examples";
 import { hash, links, renderEvent, type Button, type Message } from "./render";
 import { ALL_COMMANDS, FRIEND_COMMANDS, OWNER_ONLY, briefing, card, categoriesPage, friendsPage, invitePage, mailPage, menu, open, postAnswer, press, prices, proposal, roundup, say, settingsPage, shop, type World } from "./screens";
 import { readPost } from "./post";
-import { DEFAULTS, decode, type Settings } from "./settings";
-import { FriendStore, Store, shared, type Friend, type MarkKind, type Memory } from "./store";
+import { DEFAULTS, covers, decode, hourIn, type Settings } from "./settings";
+import { FriendStore, Store, shared, sound, type Friend, type MarkKind, type Memory } from "./store";
+import { whole } from "./trust";
 import type { Cards, Event, Health, Outbox } from "./types";
 import { look, noticing, tell, type Asked } from "./watch";
 import { Voice, escape, type Word } from "./words";
@@ -46,16 +47,21 @@ async function published<T>(env: Env, name: string): Promise<T | null> {
   const answer = await fetch(`${env.DATA}/${name}.json`, { cf: { cacheTtl: 60, cacheEverything: true } }).catch(() => null);
   return answer?.ok ? ((await answer.json().catch(() => null)) as T | null) : null;
 }
+/** Without the offers that cannot be read, which would take every list down with them. */
+async function offers(env: Env): Promise<Cards | null> {
+  const data = await published<Cards>(env, "cards");
+  return data && { ...data, cards: (data.cards ?? []).filter(whole) };
+}
 
 /** `needs` keeps the work small: the free plan gives 10 ms of computing for each call. */
 async function worldOf(env: Env, store: Store, memory: Memory, now: number, needs: { news?: boolean; health?: boolean }): Promise<World & { found: boolean }> {
   const [data, health, recent, delivery] = await Promise.all([
-    published<Cards>(env, "cards"),
+    offers(env),
     needs.health ? published<Health>(env, "health") : null,
     needs.news ? store.since(new Date(now - 86_400_000).toISOString()) : [],
     needs.health ? store.delivery(now) : { sent: 0, waiting: 0, failed: 0 },
   ]);
-  return { data: data ?? NO_DATA, found: data !== null, health, recent, delivery, settings: memory.settings, marks: memory.marks, now, friend: store instanceof FriendStore };
+  return { data: data ?? NO_DATA, found: data !== null, health, recent, delivery, settings: memory.settings, marks: memory.marks, now, friend: store instanceof FriendStore, radar: memory.meta.has(RADAR) };
 }
 const NEWS = new Set(["restocks", "daily"]);
 const HEALTH = new Set(["status", "daily"]);
@@ -131,20 +137,20 @@ async function serve(env: Env, call: Call, owner: Store, friends: Friend[], now:
     const digest = !long && !slot && clock && briefingDue(settings, meta.get("digest_day"), now);
     if (slot || digest) long = true;
     let refused = false;
-    const to: Sender = {
+    const to = patient({
       chat, store,
       call: (method, body) => call<never>(method, body).catch((error: unknown) => {
         refused ||= error instanceof TelegramError && error.code === 403;
         throw error;
       }),
-    };
+    }, meta, now);
     try {
       if (waiting.has(chat) || slot || digest) {
         common ??= worldOf(env, owner, memory, now, { news: clock, health: clock });
         const base = await common;
-        const world: World = { ...base, recent: base.recent.filter(shared), settings, marks, friend: true };
+        const world: World = { ...base, recent: base.recent.filter(shared), settings, marks, friend: true, radar: meta.has(RADAR) };
         if (waiting.has(chat)) await deliver(to, world, Number(meta.get(RADAR)), meta);
-        if (digest) await daily(to, world);
+        if (digest) await daily(to, world, meta.get("digest_day"));
         if (slot && world.data.generated_at) await round(to, world, slot, meta.get("round"));
       }
       if (clock) await remind(to, memory, now, (path) => published(env, path));
@@ -240,7 +246,7 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
   }
   if (name === "radar" && argument.toLowerCase() === "off") await store.drop(REMINDERS);
   if (name === "radar" || (command === "start" && argument === "radar")) {
-    return void (await reply(await radarCommand(store, memory.meta.has(RADAR), argument.toLowerCase(), now, memory.settings.language)));
+    return void (await reply(await radarCommand(store, memory.meta.has(RADAR), argument.toLowerCase(), now, memory.settings.language, memory.settings.categories.includes("one_piece"))));
   }
   if (name === "invite") return void (await reply(await invite(store, memory.settings, now)));
   if (name === "friends") return void (await reply(friendsPage(memory.settings, await store.friends())));
@@ -398,9 +404,10 @@ export async function onEvents(env: Env, to: Omit<Sender, "chat">, token: string
   if (Number(request.headers.get("content-length") ?? 0) > MOST_NEWS) return 413;
   const text = await request.text();
   if (!(await signed(token, text, request.headers.get("x-signature") ?? ""))) return 403;
-  const { sent_at, events, radar } = JSON.parse(text) as { sent_at: string; events: Event[]; radar: Event[] };
+  const { sent_at, ...news } = JSON.parse(text) as { sent_at: string; events: Event[]; radar: Event[] };
   // A message that was caught on its way may not be played again later.
   if (!(Math.abs(now - Date.parse(sent_at)) < CLOCKS)) return 403;
+  const [events, radar] = [sound(news.events), sound(news.radar)];
   const { store } = to;
   const memory = await store.memory();
   const chat = Number(memory.meta.get("owner"));
@@ -414,7 +421,8 @@ export async function onEvents(env: Env, to: Omit<Sender, "chat">, token: string
     await store.cancelOldRadar(radar);
     await store.add(extraOffers(radar, wanted, now), newsSince(now));
   }
-  if (await store.due(now)) await deliver(noticing({ ...to, chat }, memory.meta, now), await worldOf(env, store, memory, now, {}), Number(memory.meta.get(RADAR)), memory.meta);
+  await store.follow(radar, since);
+  if (await store.due(now)) await deliver(patient(noticing({ ...to, chat }, memory.meta, now), memory.meta, now), await worldOf(env, store, memory, now, {}), Number(memory.meta.get(RADAR)), memory.meta);
   await serve(env, to.call, store, friends, now);
   return 200;
 }
@@ -448,8 +456,12 @@ async function start(env: Env, to: Sender, settings: Settings, meta: Map<string,
   // The key ends after some months, and only the owner can make a new one. Said once for each refusal in a row.
   // A stop has its own words for it.
   if (stopped || ![401, 403].includes(status) || meta.has("key_refused")) return status;
-  await to.call("sendMessage", { chat_id: to.chat, text: say(settings, "key.refused") });
+  if (to.resting?.()) return status;
   await to.store.put("key_refused", String(now));
+  await to.call("sendMessage", { chat_id: to.chat, text: say(settings, "key.refused") }).catch(async (error: unknown) => {
+    if (refused(error)) await to.store.drop("key_refused");
+    throw error;
+  });
   return status;
 }
 
@@ -471,31 +483,41 @@ async function news(env: Env, tag: string | undefined, folder = ""): Promise<Res
 export async function tick(env: Env, address: string, now: number, call: Call): Promise<void> {
   const store = new Store(env.DB);
   const memory = await store.memory();
-  await register(call, env.TELEGRAM_BOT_TOKEN!, address, memory.meta, store);
+  const problems: unknown[] = [];
+  // What stands in the queue already is sent also when none of this works.
+  await register(call, env.TELEGRAM_BOT_TOKEN!, address, memory.meta, store).catch((error: unknown) => problems.push(error));
 
-  const answer = await news(env, memory.meta.get("outbox_tag"));
-  if (answer) {
-    const { events } = (await answer.json()) as Outbox;
-    // What was published before the bot was first connected is not news.
-    const from = memory.meta.get("from") ?? new Date(now).toISOString();
-    await store.add(events, from > newsSince(now) ? from : newsSince(now));
-    if (!memory.meta.has("from")) await store.put("from", from);
-    await store.put("outbox_tag", answer.headers.get("etag") ?? "");
+  // What was published before the bot was first connected is not news.
+  const from = memory.meta.get("from") ?? new Date(now).toISOString();
+  const since = from > newsSince(now) ? from : newsSince(now);
+  try {
+    const answer = await news(env, memory.meta.get("outbox_tag"));
+    if (answer) {
+      const { events } = (await answer.json()) as Outbox;
+      await store.add(events, since);
+      if (!memory.meta.has("from")) await store.put("from", from);
+      await store.put("outbox_tag", answer.headers.get("etag") ?? "");
+    }
+  } catch (error) {
+    problems.push(error);
   }
   const chat = Number(memory.meta.get("owner"));
   if (!chat) return;
-  const to = noticing({ call, chat, store }, memory.meta, now);
+  const to = patient(noticing({ call, chat, store }, memory.meta, now), memory.meta, now);
   const friends = await store.friends();
   const radarSince = Number(memory.meta.get(RADAR));
   const wanted = radarFrom([memory, ...friends.map((f) => f.memory)]);
-  if (Number.isFinite(wanted)) {
-    // Only blisters normally reach the main outbox. A secondary outage must not stop delivery.
+  if (Number.isFinite(wanted) || [memory, ...friends.map((f) => f.memory)].some((m) => m.meta.has(FOLLOWS))) {
+    // Only blisters normally reach the main outbox, and never that one closed. A secondary outage must not stop delivery.
     try {
       const extra = await news(env, memory.meta.get("radar_tag"), "one-piece/");
       if (extra) {
-        const { events } = (await extra.json()) as Outbox;
-        await store.cancelOldRadar(events);
-        await store.add(extraOffers(events, wanted, now), newsSince(now));
+        const events = sound(((await extra.json()) as Outbox).events);
+        if (Number.isFinite(wanted)) {
+          await store.cancelOldRadar(events);
+          await store.add(extraOffers(events, wanted, now), newsSince(now));
+        }
+        await store.follow(events, since);
         await store.put("radar_tag", extra.headers.get("etag") ?? "");
       }
     } catch {
@@ -506,18 +528,18 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   const digest = briefingDue(memory.settings, memory.meta.get("digest_day"), now);
   const slot = roundDue(memory.settings, memory.meta.get("round"), now);
   const world = digest || slot || (await store.due(now)) ? await worldOf(env, store, memory, now, { news: digest || slot !== null, health: true }) : { ...blank(memory, now), health: await published<Health>(env, "health") };
-  const problems: unknown[] = [];
   // Questions about shops may never stand in the way of the news.
   const asks = await store.asks().catch((error: unknown) => (problems.push(error), []));
   // One that fails must not hold back the others.
   for (const step of [
     async () => {
       const seen = await look(to, world.health, memory.meta, now);
-      await tell(to, memory.settings, seen, await start(env, to, memory.settings, memory.meta, seen.stopped, now, asks));
+      await tell(to, memory.settings, seen, await start(env, to, memory.settings, memory.meta, seen.stopped, now, asks), memory.meta);
     },
     () => deliver(to, world, radarSince, memory.meta),
     () => remind(to, memory, now, (path) => published(env, path)),
-    async () => { if (digest) await daily(to, world); },
+    () => tellHeld(env, to, memory, now),
+    async () => { if (digest) await daily(to, world, memory.meta.get("digest_day")); },
     // Without the data it waits for the next run.
     async () => { if (slot && world.data.generated_at) await round(to, world, slot, memory.meta.get("round")); },
   ]) await step().catch((error: unknown) => problems.push(error));
@@ -525,7 +547,8 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
   await serve(env, call, store, friends, now, true).catch((error: unknown) => problems.push(error));
   if (isTime(asks, Number(memory.meta.get("asks_at") ?? 0), now)) {
     const people = new Map<number, Asker>([[chat, { to, settings: memory.settings, friend: false }]]);
-    for (const f of friends) if (!f.blocked) people.set(f.chat, { to: { call, chat: f.chat, store: f.store }, settings: f.memory.settings, friend: true });
+    // Read again, because a pause may have begun in this run.
+    for (const f of await store.friends()) if (!f.blocked) people.set(f.chat, { to: patient({ call, chat: f.chat, store: f.store }, f.memory.meta, now), settings: f.memory.settings, friend: true });
     await store.put("asks_at", String(now));
     const shops = await published<Shops>(env, "shops");
     if (shops) await followUp(store, asks, shops, people, now).catch((error: unknown) => problems.push(error));
@@ -536,7 +559,29 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
 // ---------- Shops' mails ----------
 
 const MAIL_FOR = 3 * 86_400_000;
-/** From the script in the owner's Google account, which sends again until it hears 200. The mail itself is neither kept nor logged. */
+const isQuiet = ({ quiet }: Settings, now: number): boolean => quiet !== null && covers(quiet, hourIn(now));
+/** Mails that came in quiet hours, or that Telegram did not answer to. Each is taken out before it is sent, and nothing of it stays. */
+async function tellHeld(env: Env, to: Sender, { meta, settings, marks }: Memory, now: number): Promise<void> {
+  const held = [...meta].filter(([key]) => key.startsWith(HELD)).slice(0, 5);
+  if (!held.length || isQuiet(settings, now) || to.resting?.()) return;
+  const data = await offers(env);
+  if (!data) return;
+  for (const [key, value] of held) {
+    const found = heldMail(value);
+    if (!(await to.store.pick(key)) || !found || now - Date.parse(found.mail.at) > MAIL_FOR) continue;
+    const message = mailMessage(found.mail, data, settings, marks.muted);
+    if (!message) continue;
+    try {
+      await send(to, message);
+    } catch (error) {
+      if (refused(error)) await to.store.put(key, value);
+      else if (!found.tried) await to.store.put(key, JSON.stringify({ ...found, tried: true } satisfies Held));
+      throw error;
+    }
+  }
+}
+
+/** From the script in the owner's Google account, which sends again until it hears 200. A mail is kept only while it waits, and never logged. */
 export async function onMail(env: Env, to: Omit<Sender, "chat">, request: Request, now: number): Promise<number> {
   const { store } = to;
   const memory = await store.memory();
@@ -548,12 +593,21 @@ export async function onMail(env: Env, to: Omit<Sender, "chat">, request: Reques
   const mail = readMail(await request.text());
   if (!mail) return 400;
   if (!(await store.takeMail(mail.id, now)) || now - Date.parse(mail.at) > MAIL_FOR) return 200;
+  const key = HELD + mail.id;
   try {
-    const message = mailMessage(mail, (await published<Cards>(env, "cards")) ?? NO_DATA, memory.settings, memory.marks.muted);
-    if (message) await send({ ...to, chat }, message);
-    else await store.put("mail_passed", strangerOf(mail));
+    const message = mailMessage(mail, (await offers(env)) ?? NO_DATA, memory.settings, memory.marks.muted);
+    if (!message) await store.put("mail_passed", strangerOf(mail));
+    else if (isQuiet(memory.settings, now) && !isTest(mail)) {
+      if ([...memory.meta.keys()].filter((k) => k.startsWith(HELD)).length >= MOST_HELD) throw new Error("too many mails wait");
+      await store.put(key, JSON.stringify({ mail } satisfies Held));
+    } else await send(patient({ ...to, chat }, memory.meta, now), message);
     return 200;
   } catch (error) {
+    if (error instanceof TelegramError && !refused(error)) {
+      // It may have arrived, so the script must not bring it again and again. The clock sends it once more.
+      await store.put(key, JSON.stringify({ mail, tried: true } satisfies Held));
+      return 200;
+    }
     await store.returnMail(mail.id);
     console.error(error instanceof TelegramError ? error.message : "a mail was not told of");
     return 503;
@@ -570,7 +624,7 @@ export default {
       const { meta } = await store.memory();
       const last = Number(meta.get("ticked_at") ?? 0);
       const lost = Number(meta.get("owner_failed_at") ?? 0);
-      const record = { connected: Boolean(token && meta.get("owner")), last_run_at: last ? new Date(last).toISOString() : null, owner_failed_at: lost ? new Date(lost).toISOString() : null, delivery: await store.delivery(Date.now()) };
+      const record = { connected: Boolean(token && meta.get("owner")), last_run_at: last ? new Date(last).toISOString() : null, owner_failed_at: lost ? new Date(lost).toISOString() : null, delivery: { ...(await store.delivery(Date.now())), ...(await store.backlog(Date.now())) } };
       return Response.json(record, { headers: { "access-control-allow-origin": "https://almogma.github.io", "cache-control": "public, max-age=60" } });
     }
     if (pathname === "/mail" && request.method === "POST" && token) return new Response(null, { status: await onMail(env, { call: caller(token), store: new Store(env.DB) }, request, Date.now()) });

@@ -1,0 +1,32 @@
+[
+  {
+    "supplier": "a-jogar",
+    "address": "ajogar.com",
+    "reason": "The shop's own mail address, on its record, is at this domain.",
+    "added_at": "2026-12-31"
+  },
+  {
+    "supplier": "deckoutden",
+    "address": "facebook.com/deckoutden",
+    "reason": "The shop's page there, which its record rests on.",
+    "added_at": "2026-12-31"
+  },
+  {
+    "supplier": "game-room-lt",
+    "address": "gameroom.ee",
+    "reason": "The offers on record are at this Estonian address of a shop with the same name. Who runs it was not checked.",
+    "added_at": "2026-12-31"
+  },
+  {
+    "supplier": "lazarus-games",
+    "address": "lgsdrops.com",
+    "reason": "Another site that lists prices of shops. The shop's own page was not read.",
+    "added_at": "2026-12-31"
+  },
+  {
+    "supplier": "saga-concepts",
+    "address": "lgsdrops.com",
+    "reason": "Another site that lists prices of shops. The shop's own page was not read.",
+    "added_at": "2026-12-31"
+  }
+]

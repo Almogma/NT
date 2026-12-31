@@ -18,11 +18,12 @@ from ntintel.credibility import RULES, is_recent
 from ntintel.dataset import (
     AllocationTerms,
     Credibility,
-    Dataset,
     ReviewProfile,
+    Risk,
     Source,
     Supplier,
 )
+from ntintel.games import GAME
 
 LIMITS = RULES["allocation"]
 AllocationClass = Literal[
@@ -35,6 +36,8 @@ AllocationClass = Literal[
     "interest_list",
 ]
 Level = Literal["high", "medium", "low", "unknown"]
+UNPROVEN_TO = 4  # the severity that needs more than one unproven report, see CREDIBILITY.md
+ORDERED_AHEAD = ("preorder", "allocation")
 PROVEN = {"in_hand", "distributor_confirmed", "retailer_confirmed"}
 
 
@@ -50,19 +53,6 @@ class Allocation(BaseModel):
     confidence: int | None  # None: nothing is known. Never read it as zero.
     level: Level
     reasons: list[Reason]
-
-
-def allocation_of(
-    data: Dataset, supplier: str, product: str, state: str, today: date
-) -> Allocation:
-    return allocation(
-        state,
-        next((p.release_date for p in data.products if p.id == product), None),
-        terms_of(data.allocations, supplier, product),
-        next((s for s in data.suppliers if s.id == supplier), None),
-        next((c for c in data.credibility if c.supplier == supplier), None),
-        today,
-    )
 
 
 def terms_of(
@@ -139,10 +129,36 @@ def _past(supplier: Supplier | None, record: Credibility | None, today: date) ->
 
     for page in record.reviews if record else []:
         for theme in page.themes:
-            if theme.topic in ("preorder", "allocation") and theme.cards is not False:
+            if theme.topic in ORDERED_AHEAD and theme.cards is not False:
                 name = "kept" if theme.direction == "positive" else "broken"
                 keep(name, theme.reports, is_recent(theme, today), page)
     for risk in [*(supplier.risks if supplier else []), *(record.risks if record else [])]:
-        if risk.rule in LIMITS["broken_risks"]:
-            keep("broken", "several", True, risk)
+        if risk.rule in LIMITS["broken_risks"] and risk.game in (None, GAME.id):
+            if (said := _reported(risk, record, today)) is not None:
+                keep("broken", *said, risk)
     return [found[name] for name in ("kept", "broken") if name in found]
+
+
+def broke_promises(supplier: Supplier, record: Credibility | None, today: date) -> bool:
+    """Several buyers wrote lately that their pre-orders of cards were cancelled or never came."""
+    full = LIMITS["broken"]["several"]
+    return any(r.id == "past_broken" and r.effect <= full for r in _past(supplier, record, today))
+
+
+def _reported(risk: Risk, record: Credibility | None, today: date) -> tuple[str, bool] | None:
+    """By how many buyers, and whether lately, as the reviews behind the risk tell it. None when
+    they are all of other goods."""
+    about = {"refund"} if risk.rule == "refund_not_paid" else {*ORDERED_AHEAD, "cancellation"}
+    themes = [
+        t
+        for page in (record.reviews if record else [])
+        for t in page.themes
+        if t.direction == "negative" and t.topic in about
+    ]
+    mine = [t for t in themes if t.cards is not False]
+    if themes and not mine:
+        return None
+    # Where nobody filed what the buyers wrote, a mild risk may be of one of them.
+    several = any(t.reports == "several" for t in mine) if mine else risk.severity >= UNPROVEN_TO
+    recent = any(is_recent(t, today) for t in mine) if mine else True
+    return "several" if several and risk.severity >= LIMITS["several_from"] else "one", recent

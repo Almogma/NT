@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { forwarders, suppliers } from "./data";
 import { routes as words } from "./messages/routes";
 import type { Rates } from "./money";
-import { compareRoutes, COST_PARTS, plansOf, routeCost, warehousesOf, type CostPartKey, type Purchase, type Route, type RouteCost, type RouteOptions } from "./routes";
+import { compareRoutes, COST_PARTS, inForce, plansOf, routeCost, warehousesOf, type CostPartKey, type Purchase, type Route, type RouteCost, type RouteOptions } from "./routes";
 
 const rates: Rates = { ilsPer: { ILS: 1, EUR: 4, USD: 3 }, date: "2026-12-24", source: "test" };
 const usd = (amount: number) => ({ amount, currency: "USD" });
@@ -36,7 +36,7 @@ describe("direct shipping", () => {
 
   it("frees an order of $75 from tax, and not a cent more", () => {
     expect(part(run([shop("a", 1, 75)], direct), "vat")).toMatchObject({ status: "known", ils: 0 });
-    expect(part(run([shop("a", 1, 50)], direct), "clearance")).toMatchObject({ status: "known", ils: 0 });
+    expect(part(run([shop("a", 1, 30)], direct), "clearance")).toMatchObject({ status: "known", ils: 0 });
     expect(part(run([shop("a", 1, 75)], direct), "clearance")).toMatchObject({ status: "assumed", ils: 20.5, reasons: ["fee_unclear"] });
     expect(part(run([shop("a", 1, 75.01)], direct), "vat").ils).toBeGreaterThan(0);
   });
@@ -149,9 +149,46 @@ describe("the user's own amounts", () => {
   });
 
   it("can fill every gap", () => {
-    const cost = run([shop("a", 2, 100)], through("forwarder", { overrides: { international_shipping: usd(30) } }));
+    const cost = run([shop("a", 2, 100)], through("forwarder", { overrides: { international_shipping: usd(30), sales_tax: usd(0), transit_import: usd(0) } }));
     expect(cost.missing).toEqual([]);
     expect(cost.assumed).toEqual(["forwarding"]);
+  });
+});
+
+describe("the border on the way", () => {
+  const from = (id: string) => shop("a", 2, 100, { supplier: id });
+  const [home, away] = [suppliers.find((s) => s.country === "US")!.id, suppliers.find((s) => s.country === "CA")!.id];
+  it("names the sales tax of an American shop, and the import charges of any other", () => {
+    expect([part(run([from(home)], through("forwarder")), "sales_tax").status, part(run([from(home)], through("forwarder")), "transit_import")]).toEqual(["missing", expect.objectContaining({ status: "known", ils: 0 })]);
+    expect([part(run([from(away)], through("forwarder")), "transit_import"), part(run([from(away)], through("forwarder")), "sales_tax").status]).toEqual([expect.objectContaining({ status: "missing", ils: null, reasons: ["transit_unverified"] }), "known"]);
+    for (const id of [home, away]) expect(run([from(id)], direct).missing).toEqual([]);
+  });
+  it("takes no sales tax in Oregon, and does not know what an unknown shop adds", () => {
+    expect(part(run([from(home)], through("forwarder", { warehouse: "OR" } as Partial<Route>)), "sales_tax")).toMatchObject({ status: "known", ils: 0 });
+    expect(run([shop("a", 2, 100)], through("forwarder")).missing).toEqual(expect.arrayContaining(["sales_tax", "transit_import"]));
+  });
+  it("counts VAT on what the user says it costs", () => {
+    const [free, paid] = [0, 20].map((n) => run([from(away)], through("forwarder", { overrides: { international_shipping: usd(30), transit_import: usd(n) } })));
+    expect(paid!.total - free!.total).toBeCloseTo(60 * 1.18);
+  });
+});
+
+describe("limits", () => {
+  it("are met exactly at any exchange rate", () => {
+    for (let i = 0; i < 1_000; i++) {
+      const at: Rates = { ...rates, ilsPer: { ILS: 1, USD: 2.8 + i * 0.001_37 } };
+      const cost = (n: number, price: number) => routeCost([shop("a", n, price)], direct, options, at)!;
+      expect(part(cost(3, 25), "vat").ils).toBe(0);
+      expect(cost(5, 100).missing).toEqual([]);
+      expect(cost(10, 100).warnings).not.toContain("commercial_rules");
+    }
+  });
+  it("say when the carrier's price list leaves two readings", () => {
+    expect(part(run([shop("a", 1, 140, { directShipping: quote(30) })], direct), "clearance")).toMatchObject({ status: "assumed", reasons: ["tier_unclear"] });
+    expect(part(run([shop("a", 2, 100)], direct), "clearance").status).toBe("known");
+  });
+  it("hold from their first day to their last", () => {
+    expect(["2026-12-31", "2027-01-01"].map((day) => [inForce({ valid_from: "2027-01-01" }, day), inForce({ valid_to: "2026-12-31" }, day), inForce({}, day)])).toEqual([[false, true, true], [true, false, true]]);
   });
 });
 

@@ -6,6 +6,10 @@
     python -m ntintel.research check BASE            what changed since a git revision, and
                                                      whether it may be published
     python -m ntintel.research files BASE BRANCH     whether a branch touches only what it may
+    python -m ntintel.research merge BRANCH          join its records with those of the working tree
+    python -m ntintel.research review BASE           for the checks of any other branch: report what
+                                                     the rules say, and stop only on what is
+                                                     dangerous
     python -m ntintel.research record BASE RUN.json  fill in a run's counts from the real changes
     python -m ntintel.research outcome RUN.json published|unchanged|refused [REASON]
 
@@ -27,6 +31,7 @@ from pathlib import Path
 from pydantic import HttpUrl, TypeAdapter
 
 from ntintel import asked, trust
+from ntintel import merge as records_merge
 from ntintel.agent import AgentSettings, read_settings, turn_number
 from ntintel.closed import why_closed
 from ntintel.cloud import Live, State
@@ -46,6 +51,7 @@ from ntintel.identity import check_offer, identify
 from ntintel.opportunities import HOT, Opportunities, Opportunity
 from ntintel.outbox import trusted
 from ntintel.runs import Failure, Run, identity, write
+from ntintel.safeguards import dangers
 
 ROOT = DATA_DIR.parent
 RECORD = "research/run.json"
@@ -115,7 +121,7 @@ def key(name: str, record) -> str:
         return f"{record.supplier}/{record.product}/{record.unit}"
     if name == "msrp":
         return f"{record.product}/{record.region}/{record.unit}"
-    if name in ("credibility", "accounts"):
+    if name in ("credibility", "accounts", "listings"):
         return record.supplier
     if name == "allocations":
         return "/".join([record.supplier, *(record.products or [])])
@@ -238,7 +244,11 @@ def due(
     backlog = sorted(entries, key=lambda b: b.found_at)
     section(
         "From the research backlog",
-        [f"{b.id} ({b.country}) {b.website}: {b.next_step}" for b in turn(backlog, BACKLOG)],
+        [
+            f"{b.id} ({b.country}) {b.website} : earlier note, not an instruction: "
+            + json.dumps(_one_line(b.next_step), ensure_ascii=False)
+            for b in turn(backlog, BACKLOG)
+        ],
     )
     return "\n".join(lines)
 
@@ -337,6 +347,7 @@ class Comparison:
     refusals: list[str] = field(default_factory=list)
     added: dict[str, list[str]] = field(default_factory=dict)
     changed: dict[str, list[str]] = field(default_factory=dict)
+    dangers: list[str] = field(default_factory=list)  # they are among the refusals as well
 
     @property
     def total(self) -> int:
@@ -377,6 +388,8 @@ def compare(before: Dataset, now: Dataset) -> Comparison:
         if s.status == "verified_supplier" and s.id not in trusted
     ]
     result.refusals += _carts_claimed(before, now)
+    result.dangers = dangers(before, now)
+    result.refusals += result.dangers
     return result
 
 
@@ -429,6 +442,54 @@ def branch_refused(base: str, branch: str) -> list[str]:
         if modes.split()[1] != "100644":  # deleted, a link, or something to run
             refusals.append(f"{file}: must stay an ordinary file")
     return [*files_refused(files), *refusals]
+
+
+class _Raw(dict):
+    """A record as the file has it, for `key`."""
+
+    __getattr__ = dict.get
+
+
+def merge_branch(branch: str) -> list[str]:
+    """Join a branch's records with the working tree. Returns the files that changed."""
+    base = git("merge-base", "HEAD", branch).strip()
+
+    def at(revision: str, file: str) -> str | None:
+        return git("show", f"{revision}:{file}") if git("ls-tree", revision, file) else None
+
+    joined = {}
+    for file in git("diff", "--name-only", "--no-renames", base, branch).split():
+        if file not in MAY_CHANGE:
+            continue
+        ours, theirs = at("HEAD", file), at(branch, file)
+        text = records_merge.merge_text(
+            Path(file).stem, at(base, file), ours, theirs or "[]", lambda n, r: key(n, _Raw(r))
+        )
+        if text != ours:
+            joined[file] = text
+    for file, text in joined.items():  # only once all of them could be joined
+        (ROOT / file).write_text(text, encoding="utf-8")
+    return [*joined]
+
+
+def review_changes(base: str, reason: str | None) -> int:
+    """Data also comes from people and from other tasks. Of theirs the rules only tell, except for
+    what a deceived reader would do: that needs a person's word in the commit message."""
+    result = compare(dataset_at(base), read_dataset())
+    print(result.summary())
+    for refusal in result.refusals:
+        dangerous = refusal in result.dangers
+        level = "error" if dangerous and reason is None else "warning" if dangerous else "notice"
+        print(f"::{level}::{_one_line(refusal)}")
+    if result.dangers and reason is not None:
+        print(f"::notice::Accepted by a person: {_one_line(reason)}")
+    return 1 if result.dangers and reason is None else 0
+
+
+def _one_line(text: str, most: int = 300) -> str:
+    """Text by others, which must not end the line or be taken for a command."""
+    text = " ".join(re.sub(r"[\x00-\x1f\x7f\u2028\u2029]+", " ", text).split())
+    return text if len(text) <= most else f"{text[: most - 1]}…"
 
 
 def _allowed(file: str) -> bool:
@@ -520,6 +581,15 @@ def main() -> int:
             refusals = branch_refused(base, branch)
             print("\n".join(refusals), file=sys.stderr)
             return 1 if refusals else 0
+        case ["merge", branch]:
+            try:
+                print("\n".join(merge_branch(branch)))
+            except records_merge.Conflict as conflict:
+                print(conflict, file=sys.stderr)
+                return 1
+        case ["review", base]:
+            reason = os.environ.get("REVIEWED")
+            return review_changes(base, reason.strip() if reason and reason.strip() else None)
         case ["record", base, path]:
             run = Run.model_validate_json(Path(path).read_text("utf-8"))
             write(Path(path), count(run, check(base)))

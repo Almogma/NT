@@ -1,4 +1,5 @@
-import type { Rate } from "../src/door";
+import type { Least, Rate } from "../src/door";
+import type { UsaDuty } from "../src/data";
 
 /** What the monitoring publishes for the bot on the live-data branch. Null means not known, and is never guessed. */
 export interface Words {
@@ -38,6 +39,10 @@ export interface Shipping {
   netherlands?: boolean | null;
   /** What the shop publishes for sending one order. A price that is missing means free. */
   rates?: Rate[] | null;
+  /** The smallest order it takes, when it says a figure. */
+  minimum?: Least | null;
+  /** Who pays the import charges of the USA. Missing when the shop does not say. */
+  usa_duty?: UsaDuty | null;
 }
 export interface Card {
   id: string;
@@ -45,6 +50,8 @@ export interface Card {
   game?: string | null;
   tier: string;
   active: boolean;
+  /** Why the monitoring recommends it nowhere: a danger of the shop or a price nobody should believe yet. Missing when nothing holds it. */
+  held?: string | null;
   url: string;
   product: { id: string; name: string; name_he?: string | null; code: string | null; language: string; /** False when the shop's page does not name the language. */ language_stated?: boolean; unit: string | null; /** What is inside it, level by level. A case weighs what its boxes weigh. */ holds?: { kind: string; contains: string; quantity: number }[] };
   supplier: Shop | null;

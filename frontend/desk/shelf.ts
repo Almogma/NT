@@ -2,7 +2,7 @@
 import { accountOf } from "../src/accounts";
 import { RULES } from "../src/credibility";
 import { offers, suppliers, type Supplier } from "../src/data";
-import { isOpen } from "../src/offers";
+import { wasOpen as isOpen } from "../src/offers"; // This page reads no live file, so its readings are always older.
 import type { Rates } from "../src/money";
 import { accepts, destinationsOf } from "../src/destinations";
 import { committed, type Scores } from "./calc";

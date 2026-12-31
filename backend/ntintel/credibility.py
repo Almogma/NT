@@ -21,10 +21,13 @@ from ntintel.dataset import (
     INDEPENDENT,
     Credibility,
     Dataset,
+    Offer,
+    ReviewProfile,
     ReviewTheme,
     Risk,
     Supplier,
 )
+from ntintel.games import GAME
 
 RULES = json.loads((DATA_DIR / "scoring.json").read_text(encoding="utf-8"))
 Band = Literal["high", "credible", "promising", "caution", "risk", "unrated"]
@@ -39,9 +42,11 @@ PROTECTION = {
     "wise": 0.0,
     "bank_transfer": 0.0,
     "crypto": 0.0,
+    "irreversible": 0.0,  # an open risk says that nothing else is taken for these goods
 }
 DELIVERS = {
     "delivery",
+    "undelivered",
     "international",
     "packaging",
     "sealed",
@@ -88,7 +93,7 @@ def assess(
     weights = weights or RULES["weights"]
     categories = {
         "identity": _identity(supplier, record),
-        "reviews": _reviews(record),
+        "reviews": _reviews(record, today),
         "history": _history(supplier, record, today),
         "fulfilment": _fulfilment(record, today),
         "payment": _payment(supplier),
@@ -112,32 +117,109 @@ def assess(
         score = min(score, RULES["severe_cap"])
     if coverage < RULES["high_min_coverage"]:  # the top class needs most of the picture
         score = min(score, RULES["bands"]["high"] - 1)
-    if few_reviews(record):  # papers in order do not show that buyers were served
+    if few_reviews(record, today):  # papers in order do not show that buyers were served
         score = min(score, RULES["bands"]["credible"] - 1)
-    if many_unhappy(record):  # a store is not reliable when so many buyers gave it one star
+    if many_unhappy(record, today):  # a store is not reliable when so many buyers gave it one star
         score = min(score, RULES["unhappy_cap"])
     band = next(name for name, floor_ in RULES["bands"].items() if score >= floor_)
     return Assessment(score, coverage, band, penalty, categories, record is not None)
 
 
-def few_reviews(record: Credibility | None) -> bool:
-    count = sum(r.count for r in record.reviews) if record else 0
-    return count < RULES["credible_min_reviews"]
+def basis_of(review: ReviewProfile) -> str:
+    return review.basis or ("physical_store" if review.platform == "google" else "own_orders")
 
 
-def many_unhappy(record: Credibility | None) -> bool:
-    """One star reviews out of all reviews. A page that does not show its share counts as none.
+def age_weight(review: ReviewProfile, today: date) -> float:
+    """What a page showed long ago says less about the shop of today, and in the end nothing."""
+    months = (today - review.as_of.astimezone(UTC).date()).days / 30.4375
+    old, gone = RULES["review_months"]["half"], RULES["review_months"]["none"]
+    return 1.0 if months <= old else 0.5 if months <= gone else 0.0
+
+
+def counted(record: Credibility | None, today: date) -> list[ReviewProfile]:
+    """The pages that say something: with a source, and not from years ago."""
+    return [
+        r
+        for r in (record.reviews if record else [])
+        if RULES["review_basis"][basis_of(r)] and age_weight(r, today)
+    ]
+
+
+def order_reviews(record: Credibility | None, today: date) -> int:
+    """How many reviews can be of orders at the shop itself."""
+    return sum(r.count for r in counted(record, today) if basis_of(r) == "own_orders")
+
+
+def few_reviews(record: Credibility | None, today: date) -> bool:
+    return order_reviews(record, today) < RULES["credible_min_reviews"]
+
+
+def many_unhappy(record: Credibility | None, today: date) -> bool:
+    """One star reviews out of all reviews. A page that does not show its share counts with the most
+    that its average leaves room for, so that a share which nobody read never helps a shop.
 
     Google ratings are mostly about the physical store, so they may not hide the other pages, once
     those hold enough reviews to go by.
     """
-    reviews = record.reviews if record else []
+    reviews = counted(record, today)
     elsewhere = [r for r in reviews if r.platform != "google"]
     if sum(r.count for r in elsewhere) >= RULES["unhappy_least"]:
         reviews = elsewhere
     count = sum(r.count for r in reviews)
-    unhappy = sum(r.count * (r.one_star_percent or 0) for r in reviews)
+    unhappy = sum(r.count * _one_star_at_most(r) for r in reviews)
     return count > 0 and unhappy >= RULES["unhappy_percent"] * count
+
+
+def _one_star_at_most(review: ReviewProfile) -> float:
+    if review.one_star_percent is not None:
+        return review.one_star_percent
+    lowest = 1 if review.scale == 5 else 0
+    missing = review.count * (review.scale - review.rating) / (review.scale - lowest)
+    return 100 * floor(missing + 1e-9) / review.count if review.count else 0
+
+
+def ways_to_pay(
+    supplier: Supplier,
+    record: Credibility | None,
+    offer: Offer | None = None,
+    state: str = "preorder",
+) -> set[str]:
+    """How this game's cards can be paid for at the shop, or this very offer. What the shop takes
+    for other goods, or not before the release, is left out. Empty: nobody has read it."""
+    if offer and offer.payments is not None:
+        return set(offer.payments)
+    ways = {p.method for p in supplier.payments if p.preorders or state == "in_stock"}
+    if supplier.accepts_paypal and all(p.method != "paypal" for p in supplier.payments):
+        ways.add("paypal")
+    if any(
+        r.rule == "irreversible_payment_only" and r.game in (None, GAME.id)
+        for r in open_risks(supplier, record)
+    ):
+        return {way for way in ways if not PROTECTION.get(way)} | {"irreversible"}
+    return ways
+
+
+def takes_paypal(
+    supplier: Supplier,
+    record: Credibility | None,
+    offer: Offer | None = None,
+    state: str = "preorder",
+) -> bool | None:
+    ways = ways_to_pay(supplier, record, offer, state)
+    if "paypal" in ways:
+        return True
+    limited = "irreversible" in ways or (offer is not None and offer.payments is not None)
+    return None if supplier.accepts_paypal is None and not limited else False
+
+
+SURE = 0.8  # paid online with a right to claim the money back, which cash at the door is not
+
+
+def is_protected(ways: set[str], least: float = 0.1) -> bool | None:
+    """Whether a buyer can get money back through one of them. None when it is not known."""
+    if any(PROTECTION.get(way, 0) >= least for way in ways):
+        return True
+    return False if ways & PROTECTION.keys() else None
 
 
 def open_risks(supplier: Supplier, record: Credibility | None) -> list[Risk]:
@@ -177,22 +259,31 @@ def _identity(supplier: Supplier, record: Credibility | None) -> Category:
     return Category(0.0, 0.6) if doubt else UNKNOWN
 
 
-def _reviews(record: Credibility | None) -> Category:
-    count = total = 0.0
-    for review in record.reviews if record else []:
+def _reviews(record: Credibility | None, today: date) -> Category:
+    count = total = known = 0.0
+    for review in counted(record, today):
         # Invited customers are more often happy ones, so their reviews carry half the weight.
         weight = min(review.count, 500) * (0.5 if review.invited else 1.0)
+        weight *= age_weight(review, today)
+        count += weight
+        # A rating of a place or of another site yields to one of orders at the shop itself.
+        weight *= RULES["review_basis"][basis_of(review)]
         lowest = 1 if review.scale == 5 else 0
         total += weight * max(0.0, (review.rating - lowest) / (review.scale - lowest))
-        count += weight
-    return Category(total / count, count / (count + 20)) if count else UNKNOWN
+        known += weight
+    return Category(total / known, count / (count + 20)) if known else UNKNOWN
 
 
 def _history(supplier: Supplier, record: Credibility | None, today: date) -> Category:
     findings = record.findings if record else []
     dated = [f for f in findings if f.since]
-    trading = [f.since for f in dated if f.topic == "trading"]
     domain = [f.since for f in dated if f.topic == "domain"]
+    # What a shop says of its own age counts only as far as its address is old too.
+    trading = [
+        f.since if f.kind in INDEPENDENT else max(f.since, min(domain))
+        for f in dated
+        if f.topic == "trading" and (domain or f.kind in INDEPENDENT)
+    ]
     value = confidence = 0.0
     if trading or domain:
         years = (today - min(trading + domain)).days / 365.25

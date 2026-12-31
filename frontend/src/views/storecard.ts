@@ -1,4 +1,5 @@
 /** The store card, the same on every page. It answers who, from where, to where, how reliable, what and for how much. */
+import { priceNotes } from "../held";
 import { accountOf } from "../accounts";
 import { credibilityBand, moveBadge, offerLanguage, offerName, offerTitle, place } from "../cards";
 import { monogram } from "../art";
@@ -13,13 +14,14 @@ import { formatNumber, list, own, t, term, tn, tr } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { flag, kindName, language, stateName, supplierStatus, yesNo } from "../labels";
 import { reachOf, type Deal } from "../market";
-import { formatAbout, priceText, showPrice } from "../money";
+import { gapText, sumText } from "../doors";
+import { priceText, showPrice } from "../money";
 import { offerPremium, premiumBadge } from "../premiums";
 import { research } from "../research";
 import { stars, trustRing, trustWord } from "../signs";
 import { isListed } from "../sites";
 import { takesPaypal } from "../stores";
-import { followButton, outside } from "../view";
+import { followButton, later, outside } from "../view";
 import { destinationRows, routeBox } from "./delivery";
 import { proofBox } from "./glance";
 
@@ -49,7 +51,7 @@ export function stockBox(f: Facts, some = LINES): Html | null {
     const stock = stockOf(o);
     return html`<li><span>${outside(o.url, offerTitle(product, o.unit))} ${offerLanguage(product, o)}</span>
       ${(f.leads.length > 1 || stock === "open" || o.state === "interest_list") && html`<span class="pill pill-${STOCK_TONE[stock]}">${icon(STOCK_ICON[stock])}${stock === "lapsed" ? t("stock.lapsed") : stateName(o.state)}</span>`}
-      <small>${o.price ? html`${stock === "out" ? t("stock.price.out") : t("stock.price")} ${priceText(o.price)}. ` : null}${t("date.checked", { when: formatStamp(o.checked_at) })}</small></li>`;
+      <small>${o.price ? html`${stock === "out" ? t("stock.price.out") : t("stock.price")} ${priceText(o.price)}${priceNotes(o)}. ` : null}${t("date.checked", { when: formatStamp(o.checked_at) })}</small></li>`;
   });
   return html`<div class="stock stock-${f.stock}"><p class="stock-head">${stockPill(f.stock)}</p>
     ${lines.length ? html`<ul>${lines.slice(0, some)}</ul>${lines.length > some && html`<details><summary>${tn("stock.more", lines.length - some)}</summary><ul>${lines.slice(some)}</ul></details>`}`
@@ -70,7 +72,7 @@ export function goods(f: Facts): Html {
 export const lowPrice = (f: Facts): Html | false | null => f.low && stockOf(f.low.offer) !== "out" && html`<div class="low">
   <span class="muted">${t("fact.price")}: ${offerName(f.low.product, f.low.offer.unit, f.low.offer)}${f.low.offer.quantity !== null && html`, ${tn("offer.listed", f.low.offer.quantity)}`}</span>
   <b>${showPrice(f.low.offer.price!)}</b><span class="tags">${premiumBadge(offerPremium(f.low.offer))}${moveBadge(f.low.offer)}</span>
-  ${f.landed !== null && html`<small class="muted">${t("fact.landed")}: ${formatAbout(f.landed, "ILS")}</small>`}</div>`;
+  ${f.landed && html`<small class="muted">${t("fact.landed")}: ${sumText(f.landed)}</small>`}</div>`;
 
 /** Everything a card says below the name of the store. */
 function storeBody(s: Supplier, extra: Html | null | undefined, note: Html | null | undefined, choice: Choice, f: Facts): Html {
@@ -94,7 +96,7 @@ function storeBody(s: Supplier, extra: Html | null | undefined, note: Html | nul
           <div><dt>${t("supplier.wholesale")}</dt><dd>${yesNo(s.wholesale)}</dd></div>
           <div><dt>${t("supplier.cases")}</dt><dd>${yesNo(s.sells_cases)}</dd></div>
         </dl>
-        ${f.landed !== null && f.left.length > 0 && html`<p class="fine">${t("fact.landed.more", { parts: list(f.left.map((m) => t(`cost.${m}`))) })}</p>`}
+        ${f.landed && gapText(f.landed) && html`<p class="fine">${t("fact.landed")}: ${gapText(f.landed)}</p>`}
         ${s.risks.slice(1).map((r) => html`<p class="warn">${icon("question")}<span>${own(r)}</span></p>`)}
       </details>
       ${proofBox(s)}
@@ -148,7 +150,7 @@ export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | 
       <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}${long && s.kind !== "retailer" && html`, ${kindName(s.kind)}`}</small></span>
       <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${EDITIONS.filter((l) => f.leads.some((x) => x.product.language === l)).map((l) => language(l))}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${long ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${toPill(f, "europe")}${warningPills(s)}${icon("chevron")}</span>
     </summary>
-    <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
+    ${later(() => html`<div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>`)}
   </details>${pay && html`<div class="row-pay">${lowPrice(f) || html`<p class="muted">${t("unprotected.price.none")}</p>`}${said && html`<p class="note">${tr(said)}</p>`}<p class="warn">${icon("card")}<span>${own(pay)} ${outside(pay.url, t("unprotected.source"))} <small>${t("date.checked", { when: formatStamp(pay.checked_at) })}</small></span></p></div>`}${long && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;
 }
 

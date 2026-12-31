@@ -13,12 +13,14 @@ from ntintel import (
     history,
     market,
     outbox,
+    rules,
     shipnews,
     trust,
 )
 from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
+from ntintel.allocation import broke_promises
 from ntintel.cloud import (
     BULK,
     FEED_SIZE,
@@ -30,7 +32,8 @@ from ntintel.cloud import (
     _hebrew,
     _shares_a_limit,
 )
-from ntintel.connectors import OPEN, is_opening, is_reopening, is_restock
+from ntintel.connectors import OPEN, is_opening, is_reopening, is_restock, last_stated
+from ntintel.credibility import takes_paypal
 from ntintel.dataset import Dataset, Watch, comes_later
 from ntintel.games import GAME
 from ntintel.hot import CREDIBLE_SHOP, UNITS, Reviews, good_price, premium_of, read_reviews, refused
@@ -60,12 +63,18 @@ WHY = {
     "checkout_verified": T(en="tried up to the cart", he="נבדקה עד לעגלה"),
     "paypal": T(en="accepts PayPal", he="מקבל PayPal"),
 }
+EDITIONS = {
+    "en": T(en="English edition", he="מהדורה אנגלית"),
+    "ja": T(en="Japanese edition", he="מהדורה יפנית"),
+    "fr": T(en="French edition", he="מהדורה צרפתית"),
+}
 LISTS = ("collection_page", "product_sitemap", "shop_page", "news_feed")  # where new things appear
 LOST = {
     "not_orderable": T(en="orders are closed", he="ההזמנות נסגרו"),
     "deadline": T(en="the deadline passed", he="המועד האחרון עבר"),
     "not_attractive": T(en="the price rose", he="המחיר עלה"),
     "no_price": T(en="the price is no longer shown", he="המחיר כבר לא מוצג"),
+    "price_too_low": T(en="the price is too low to be believed", he="המחיר נמוך מכדי להאמין לו"),
     "no_msrp": T(en="there is no reference price", he="אין מחיר ייחוס"),
     "not_comparable": T(
         en="the price may be for something else", he="ייתכן שהמחיר הוא של משהו אחר"
@@ -130,6 +139,7 @@ OPENING = timedelta(days=2)  # before and after an official date
 QUIET = timedelta(days=14)
 HOTTEST, FASTER, SLOWER = 0.0, 1 / 3, 2.0  # 0: as often as is polite
 BOXES = ("booster_box", "booster_case")
+PARTIAL_FROM = 0.25  # of the pages that a pass asked for
 EVERY_PASS = 0.75  # like FASTER, but no reason to start a pass early
 AWAITED = 75  # the owner waits for what is sold out at shops with this score
 
@@ -169,6 +179,9 @@ class Review:
         }
         self.workers: list[run_log.Worker] = []
         self.repeated = 0  # events that would have told the same thing again
+        self.ours = False  # we judge by other rules than the last pass did
+        self.moved: set[str] = set()  # then: the offers about which something else is new
+        self.rewritten: set[str] = set()  # and the suppliers whose records changed
 
     def run(self, report_now: bool) -> run_log.Run:
         told = len(self.pass_.found)
@@ -183,6 +196,8 @@ class Review:
         self.files.market = market.build(
             ranked, self.files.evidence.records, self.data, self.state.rates, self.now
         )
+        self.files.market.rates_on = self.state.rates_on
+        self.files.market.rates_from = self.state.rates_from
         self._follow_trust()
         self.files.opportunities = ranked
         ranking = time.monotonic() - started
@@ -230,6 +245,7 @@ class Review:
             w.id: "failing" if self.state.sources[w.id].failures >= PROBLEM_AFTER else "ok"
             for w in self.pass_.watched
         }
+        self._compare_rules()
         before = self.state.facts
         now = history.gather(self.data, ranked, self.ratings, health, _hebrew())
         self.state.facts = now
@@ -243,6 +259,11 @@ class Review:
             history.opportunities(ranked),
         )
         self._take_back_editions()
+        self.changes = [c for c in self.changes if not self._same_price(c)]
+        if self.ours:
+            self.moved = history.by_our_rules(self.changes, self.rewritten)
+            self.moved |= {o.id for o in ranked.items if o.supplier in self.rewritten}
+            self._judged_by_rules(ranked)
         self._log(self.changes)
         log = self.files.changes
         moved = shipnews.recent(log.items, self.now, self.said)
@@ -256,6 +277,29 @@ class Review:
                 if item.discovered_at < item.changed_at:
                     item.flags.append("updated")
         return True
+
+    def _compare_rules(self) -> None:
+        """Without a memory of the last rules they count as others: then nobody can say that a
+        score moved by itself."""
+        known = {c.supplier: c for c in self.data.credibility}
+        now = {s.id: trust.record_of(s, known.get(s.id)) for s in self.data.suppliers}
+        before, self.state.records = self.state.records, now
+        self.ours, self.state.rules = self.state.rules != rules.marks(), rules.marks()
+        self.rewritten = {name for name in now if before.get(name, now[name]) != now[name]}
+
+    def _judged_by_rules(self, ranked: Opportunities) -> None:
+        for item in ranked.items:
+            if self._only_rules(item) and item.tier_changed and item.tier_changed.at == self.now:
+                item.tier_changed = None  # The page would tell it as something that happened.
+        self.state.raised += [
+            c.ref
+            for c in self.changes
+            if c.rules and c.field == "credibility"
+            if int(c.before or 0) < CREDIBLE_SHOP <= int(c.after or 0)
+        ]
+
+    def _only_rules(self, item: Opportunity) -> bool:
+        return self.ours and item.id not in self.moved
 
     def _keep_evidence(self, ranked: Opportunities) -> None:
         points = {(h.supplier, h.product, h.unit): h.points for h in self.live.history}
@@ -279,6 +323,23 @@ class Review:
             [c for c in found if c.record != "msrp" or (c.ref, c.at) not in wrong]
             for found in (self.changes, log.items)
         )
+
+    def _same_price(self, change: history.Change) -> bool:
+        """Some shops show one visitor dollars and the next one euros. A price that comes back in a
+        currency as it last was there did not change."""
+        if (change.record, change.field) != ("opportunity", "price"):
+            return False
+        if not change.before or not change.after:
+            return False
+        currency = change.after.split()[0]
+        if change.before.split()[0] == currency:
+            return False
+        for old in self.files.changes.items:  # the newest first
+            if (old.ref, old.field) == (change.ref, "price"):
+                for value in (old.after, old.before):
+                    if value and value.split()[0] == currency:
+                        return value == change.after
+        return False
 
     def _take_back_pages(self) -> None:
         """Take readings of another edition's page out of the evidence of an official price."""
@@ -326,11 +387,13 @@ class Review:
 
     def _log(self, changes: list[history.Change]) -> None:
         log = self.files.changes
-        log.items = [*changes, *log.items][: history.KEEP_CHANGES]
+        log.items = [*changes, *log.items]  # daily.py moves the oldest to the archive
 
     def _follow_trust(self) -> None:
         """Keep the history of every credibility score, and log what a person should look at."""
-        before, now = self.files.trust, trust.update(self.files.trust, self.data, self.now)
+        judged = {s.id for s in self.data.suppliers} - self.rewritten if self.ours else ()
+        before = self.files.trust
+        now = trust.update(before, self.data, self.now, judged)
         self.files.trust = now
         ours = {  # Moved only because we changed the method, which says nothing about the seller.
             name
@@ -368,6 +431,8 @@ class Review:
                     )
                     change.importance = history.importance(change, None)
                     found.append(change)
+        if self.ours:
+            history.by_our_rules(found, self.rewritten)
         self.changes += found
         self._log(found)
 
@@ -377,6 +442,9 @@ class Review:
         was, items = history.opportunities(earlier), history.opportunities(ranked)
         shops = []
         for item in ranked.items:
+            if self._only_rules(item):
+                self._tell_good_price(item, quietly=True)
+                continue
             old = was.get(item.id)
             before = old.tier if old else None
             if item.tier in HOT:
@@ -416,7 +484,8 @@ class Review:
         limits = self.settings.thresholds
         ready = []
         for kind, change in found:
-            rating, seen = self.ratings.get(change.ref), read_reviews(records.get(change.ref))
+            rating = self.ratings.get(change.ref)
+            seen = read_reviews(records.get(change.ref), self.now.date())
             score = rating.score if rating else None
             offers = [o for o in ranked.items if o.supplier == change.ref and o.state in OPEN]
             trusted = (score or 0) >= history.CREDIBLE and seen is not None
@@ -459,7 +528,7 @@ class Review:
                     reviews=seen.count if seen else None,
                     rating=seen.rating if seen else None,
                     ships_to_israel=supplier.shipping.status,
-                    paypal=supplier.accepts_paypal,
+                    paypal=takes_paypal(supplier, records.get(supplier.id)),
                 )
 
     def _add_summary(self, count: int) -> None:
@@ -542,7 +611,7 @@ class Review:
             ),
         )
 
-    def _tell_good_price(self, item: Opportunity) -> bool:
+    def _tell_good_price(self, item: Opportunity, quietly: bool = False) -> bool:
         """Again only once it became cheaper, or closed and opened again. True when it was told."""
         if item.state not in OPEN:
             self.state.good.pop(item.id, None)
@@ -553,7 +622,7 @@ class Review:
         if told and told.currency == item.currency and item.price_minor >= told.price_minor:
             return False
         self.state.good[item.id] = GoodPrice(price_minor=item.price_minor, currency=item.currency)
-        if item.tier in HOT:  # A message of its own says it.
+        if item.tier in HOT or quietly:  # A message of its own says it.
             return True
         name = history.label(item, self.data)
         self._add_about(
@@ -577,13 +646,14 @@ class Review:
             return None
         if not item.unit.endswith("_case") and item.route == "none":
             return None
-        if old is None or old.state not in OPEN:
+        before = last_stated([old.state, item.stated, old.stated]) if old else None
+        if old is None or before not in OPEN:
             last = self.state.shown.get(item.id)
             if last and self.now - last.at < outbox.FLAPS and not _cheaper(last, item):
                 return None  # Stock that comes and goes.
-            if old and is_restock(old.state, item.state):
+            if is_restock(before, item.state):
                 return Text(en="Back in stock", he="חזר למלאי")
-            if old and is_reopening(old.state, item.state):
+            if is_reopening(before, item.state):
                 return Text(en="Pre-order open again", he="שוב פתוח להזמנה מוקדמת")
             return Text(en="Open for orders", he="נפתח להזמנה")
         if _cheaper(old, item):
@@ -684,9 +754,8 @@ class Review:
         def words(en: str, he: str) -> str:
             return en if language == "en" else he
 
-        lines = [words("English edition", "מהדורה אנגלית")]
-        if item.language == "ja":
-            lines = [words("Japanese edition", "מהדורה יפנית")]
+        edition = EDITIONS.get(item.language)
+        lines = [getattr(edition, language)] if edition else []
         if price := money(item.price_minor, item.currency):
             lines.append(words(f"Price: {price}", f"מחיר: {price}"))
         why = [
@@ -760,15 +829,14 @@ class Review:
             record.quick_ok_at = self.now
         self.live.health = self.files.health = record
         gap = None if self.pass_.quick else system.note_gap(record, before, self.now)
-        if gap:
+        if gap and GAME.id == "naruto":  # Of another game guard.py tells, while it lasts.
             hours = f"{(self.now - gap.at).total_seconds() / 3600:.1f}"
             words = system.WORDS["monitoring"][1]
             title = Text(en=f"{words.en}, after {hours} hours", he=f"{words.he}, אחרי {hours} שעות")
             self._add_health("monitoring", title)
-        for incident, over in system.follow(record, self._down(), self.now):
+        for incident, over in system.follow(record, self._down(record), self.now):
             self._add_health(incident.part, system.WORDS[incident.part][over])
-        if GAME.id == "naruto":
-            self._follow_shops(record)
+        self._follow_shops(record)
 
         sources = [(w, self.state.sources[w.id]) for w in self.pass_.watched]
         news = [s.last_checked_at for w, s in sources if w.offer or w.kind == "official_site"]
@@ -796,7 +864,7 @@ class Review:
             if at is None and source.failures < system.OFFICIAL_FAILURES:
                 continue  # A new page, which has not had its chances yet.
             read[shop] = max(filter(None, (at, read.get(shop))), default=None)
-        new, back = system.follow_shops(record, read, self.now)
+        new, back = system.follow_shops(record, read, self.now, system.running(record, "old"))
 
         def names(shops: list[str], more: str) -> str:
             known = [self.pass_.suppliers[s].name for s in shops]
@@ -824,7 +892,7 @@ class Review:
                 ),
             )
 
-    def _down(self) -> dict[system.Part, bool]:
+    def _down(self, record: system.Health) -> dict[system.Part, bool]:
         """Every part whose state this pass can tell."""
         down: dict[system.Part, bool] = {}
         sources = self.state.sources
@@ -835,16 +903,53 @@ class Review:
         tried = [s for s in shops if s.last_attempt_at]
         if len(tried) >= 5:
             down["shops"] = sum(s.failures > 0 for s in tried) > system.MOST_SHOPS * len(tried)
+            down["old"] = system.mostly_old(
+                [self._due_within(w) for w in self.pass_.watched if self._had_chances(w)],
+                self._open_since(),
+                self.now,
+                system.running(record, "old"),
+            )
         last = self.files.runs.latest("research")
         if last and not self.settings.research.paused:
             wait = timedelta(hours=self.settings.research.every_hours) + run_log.RESEARCH_GRACE
             down["research"] = self.now - last.started_at > wait
+            latest = [r for r in self.files.runs.runs if r.agent == "research"]
+            refused = [
+                any(e.source == "publishing" for e in r.errors)
+                for r in latest[: system.REFUSED_RUNS]
+            ]
+            down["refused"] = len(refused) == system.REFUSED_RUNS and all(refused)
+            if system.running(record, "refused"):
+                down["refused"] = refused[0]  # The first one that is not refused ends it.
+        if on := self.state.rates_on:
+            down["rates"] = self.now.date() - on > system.RATES_OLD
         telegram = next((c for c in self.live.channels if c.channel == "telegram"), None)
         if telegram and telegram.configured:  # as the pass before this one left it
             down["telegram"] = telegram.last_error is not None
         return down
 
+    def _open_since(self) -> list[datetime]:
+        """When the open offers on the watched pages were last read."""
+        states = {(o.supplier, o.product, o.unit): o.state for o in self.live.offers}
+        return [
+            at
+            for w in self.pass_.watched
+            if w.offer and states.get((w.offer.supplier, w.offer.product, w.offer.unit)) in OPEN
+            if (at := self.state.sources[w.id].last_checked_at)
+        ]
+
+    def _had_chances(self, watch: Watch) -> bool:
+        """A page that was just added is not old."""
+        source = self.state.sources[watch.id]
+        return source.last_checked_at is not None or source.failures >= system.OFFICIAL_FAILURES
+
+    def _due_within(self, watch: Watch) -> tuple[datetime | None, timedelta]:
+        every = timedelta(minutes=self.pass_.minutes(watch))
+        return self.state.sources[watch.id].last_checked_at, 2 * every
+
     def _add_health(self, part: str, title: Text) -> None:
+        if GAME.id != "naruto":
+            title = Text(en=f"{GAME.name_en}: {title.en}", he=f"{GAME.name_he}: {title.he}")
         self.pass_._add(
             f"health:{part}",
             kind="health",
@@ -872,10 +977,29 @@ class Review:
             now=self.now,
             counts={k: len(v) for k, v in files.report.sections.items()} if files.report else None,
             queue=files.outbox.events,
+            silent={o.id for o in ranked.items if self._only_rules(o)} | {*self.state.raised},
+            held=self._held_shops(),
         )
+        waiting = outbox.never_told(files.outbox.events)
+        self.state.raised = sorted({*self.state.raised} & waiting)
         cooldown = timedelta(hours=self.settings.alerts.cooldown_hours)
         self.repeated = files.outbox.add(events, cooldown, self.now)
         files.cards = deck.deal(ranked.items)
+        files.cards.rates_on, files.cards.rates_from = self.state.rates_on, self.state.rates_from
+
+    def _held_shops(self) -> set[str]:
+        """The gates of offers say it only of shops that sell something of this game already."""
+        records, today = {c.supplier: c for c in self.data.credibility}, self.now.date()
+        held = set()
+        for shop in self.data.suppliers:
+            rating = self.ratings.get(shop.id)
+            if (
+                shop.status in ("high_risk", "blacklisted")
+                or (rating and (rating.severe or rating.sign))
+                or broke_promises(shop, records.get(shop.id), today)
+            ):
+                held.add(shop.id)
+        return held
 
     # ---------- Freshness and pace ----------
 
@@ -1111,7 +1235,8 @@ class Review:
             agent="monitor",
             started_at=self.now,
             finished_at=max(self.now, datetime.now(UTC)),
-            status="partial" if failed else "ok",
+            # Some page always fails, and a word that is always there says nothing.
+            status="partial" if len(failed) > PARTIAL_FROM * len(self.pass_.read) else "ok",
             trigger="manual",
             sources_checked=len(self.pass_.read),
             sources_failed=len(failed),
@@ -1182,8 +1307,8 @@ def _listing_kind(change: history.Change) -> str | None:
         if change.price is None:
             return None
         return "price_down" if change.price.percent < 0 else "price_up"
-    if is_opening(change.before, change.after):
-        return "restock" if is_restock(change.before, change.after) else "preorder_open"
+    if is_opening(change.since, change.after):
+        return "restock" if is_restock(change.since, change.after) else "preorder_open"
     return "sold_out" if change.after == "sold_out" else None
 
 

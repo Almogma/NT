@@ -42,9 +42,12 @@ def risk(shop, rule, severity):
     return Risk(**claim, rule=rule, severity=severity)
 
 
+TODAY = NOW.date()
+
+
 def advice(shop, score, risks=(), **more):
     shop = shop.model_copy(update={"risks": [risk(shop, *r) for r in risks], **more})
-    return asked.advise(shop, None, scored(score))
+    return asked.advise(shop, None, scored(score), TODAY)
 
 
 def test_the_advice_follows_the_evidence(shop):
@@ -58,8 +61,8 @@ def test_the_advice_follows_the_evidence(shop):
     assert advice(shop, None, [("irreversible_payment_only", 2)]) == ("unknown", ["no_protection"])
     assert advice(shop, 90, accepts_paypal=None)[1] == ["few_reviews", "payment_unknown"]
     assert advice(shop, 90, [("preorders_cancelled", 2)])[1] == ["few_reviews", "preorders"]
-    assert asked.advise(shop, None, scored(90), blocked=True)[0] == "no"
-    assert "orders_unknown" in asked.advise(shop, None, scored(90, None))[1]
+    assert asked.advise(shop, None, scored(90), TODAY, blocked=True)[0] == "no"
+    assert "orders_unknown" in asked.advise(shop, None, scored(90, None), TODAY)[1]
 
 
 def test_no_shop_is_recommended_against_its_score_or_risks(data):
@@ -96,7 +99,7 @@ def test_an_unknown_shop_waits_with_a_first_look_at_its_website(data, tmp_path):
 
 def test_a_shop_with_an_answer_does_not_wait(data, tmp_path):
     rows = asked.answers(data, None, NOW)
-    known = next(r.site for r in rows if r.advice == "ok" and "/" not in r.site)
+    known = next(r.site for r in rows if r.advice == "careful" and "/" not in r.site)
     unrated = next(r.site for r in rows if r.advice == "unknown" and "/" not in r.site)
     hosts = [known, unrated, "shop.collectorsemporium.com"]
     found = asked.update(tmp_path, hosts, data, World(), NOW)

@@ -3,7 +3,7 @@ import { accountOf } from "../src/accounts";
 import { unprotected } from "../src/credibility";
 import { offers, type Offer, type PaymentMethod, type Supplier } from "../src/data";
 import { accepts, destinationsOf } from "../src/destinations";
-import { isOpen } from "../src/offers";
+import { wasOpen as isOpen } from "../src/offers"; // This page reads no live file, so its readings are always older.
 import { reaches, type Relation } from "./shelf";
 import type { Data, Row } from "./vault";
 

@@ -1,23 +1,26 @@
 /** The command center: whether everything works, what the last day brought, and every event with what it rests on. */
 import { formatDate, formatStamp, ago, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, pick, t, term, tr, type Key } from "../i18n";
+import { formatNumber, pick, t, term, tn, tr, type Key } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { verdictOf, EVENT_GROUPS, groupOf, openReviews, ordered, type Deadline, type EventGroup, type Intel, type IntelEvent, type StepState } from "../intel";
 import { countryName, flag, language } from "../labels";
 import { followed } from "../mine";
 import { formatMoney, showPrice } from "../money";
 import { minorToMoney } from "../hotprefs";
-import { supplierById } from "../data";
+import { offers, supplierById, suppliers } from "../data";
+import { tooOld } from "../freshness";
+import { isOpen, offerKey } from "../offers";
 import { research } from "../research";
+import { isListed } from "../sites";
 import { value } from "./changes";
 import { signalName } from "./dimensions";
-import { link, outside, section, segments } from "../view";
+import { link, outside, params, section, segments } from "../view";
 
 const n = formatNumber;
 const DAY = 86_400_000;
 
-export const verdictTag = (state: StepState): Html => html`<span class="verdict verdict-${state}">${icon(state === "ok" ? "check" : state === "unknown" ? "question" : state === "down" ? "cross" : "bell")}${t(`ops.state.${state}`)}</span>`;
+export const verdictTag = (state: StepState | "old"): Html => html`<span class="verdict verdict-${state}">${icon(state === "ok" ? "check" : state === "unknown" || state === "old" ? "question" : state === "down" ? "cross" : "bell")}${t(`ops.state.${state}`)}</span>`;
 
 const EVENT_ICON: Record<EventGroup, Icon> = { stock: "box", price: "tag", store: "store", risk: "shield", release: "rocket" };
 
@@ -59,45 +62,59 @@ export function eventCard(e: IntelEvent): Html {
 const GROUPS = Object.keys(EVENT_GROUPS) as EventGroup[];
 const mine = (e: IntelEvent): boolean => (e.supplier !== undefined && followed("supplier").includes(e.supplier)) || (e.product !== undefined && followed("product").includes(e.product)) || (e.offer !== undefined && followed("opportunity").includes(e.offer));
 
-function feed(file: Intel, params: URLSearchParams): Html {
-  const asked = params.get("events") ?? "";
-  const on = asked === "mine" || GROUPS.includes(asked as EventGroup) ? asked : "";
+/** The counts of the last day. A press on one shows exactly the events that it counted. */
+const LAST_DAY: [key: string, label: Key, test: (e: IntelEvent) => boolean][] = [
+  ["back", "center.restocks", (e) => e.kind === "restock" || e.kind === "preorder_opened"], ["drops", "center.drops", (e) => e.kind === "price_drop"],
+  ["stores", "center.stores", (e) => e.kind === "new_supplier"], ["shipping", "center.shipping", (e) => e.kind === "shipping_policy"], ["watched", "center.watch", mine],
+];
+const lastDay = (events: IntelEvent[], [, , test]: (typeof LAST_DAY)[number]): IntelEvent[] => events.filter((e) => Date.now() - Date.parse(e.detected_at) < DAY && test(e));
+
+function feed(file: Intel, now: URLSearchParams): Html {
+  const asked = now.get("events") ?? "";
+  const counted = LAST_DAY.find(([key]) => key === asked);
+  const on = counted || asked === "mine" || GROUPS.includes(asked as EventGroup) ? asked : "";
   const all = ordered(file.events);
-  const shown = all.filter((e) => !on || (on === "mine" ? mine(e) : groupOf(e.kind) === on));
+  const shown = counted ? lastDay(all, counted) : all.filter((e) => !on || (on === "mine" ? mine(e) : groupOf(e.kind) === on));
   const choices = ["", ...GROUPS.filter((g) => all.some((e) => groupOf(e.kind) === g)), "mine"];
   const list = (events: IntelEvent[]) => html`<ul class="event-cards">${events.map(eventCard)}</ul>`;
-  return html`<div class="center-head"><h3>${t("center.events")}</h3>${segments(t("center.events.show"), choices.map((g) => ({ text: t(`event.group.${g || "all"}` as Key), hash: link("command", params, { events: g }), on: g === on })))}</div>
+  return html`<div class="center-head"><h3>${t("center.events")}</h3>${segments(t("center.events.show"), choices.map((g) => ({ text: t(`event.group.${g || "all"}` as Key), hash: link("command", now, { events: g }), on: g === on })))}</div>
+    ${counted && html`<p class="muted">${t(counted[1])}, ${t("center.day.in")}</p>`}
     ${shown.length ? html`${list(shown.slice(0, 6))}${shown.length > 6 && html`<details class="event-more"><summary>${t("center.events.more", { n: n(Math.min(shown.length, 36) - 6) })}</summary>${list(shown.slice(6, 36))}<p><a class="button" href="#/changes?since=7">${t("center.events.all")}</a></p></details>`}` : html`<p class="quiet">${t("center.events.none")}</p>`}`;
 }
 
 const dateRow = (d: Deadline, now: string): Html => html`<li><time datetime="${d.on}"><b>${relativeDays(now, d.on)}</b> <small class="muted">${formatDate(d.on)}</small></time>
   <span><a href="${d.event ? `#/calendar?id=${d.event}` : d.product ? `#/products?id=${d.product}` : "#/calendar"}">${d.title.he === d.title.en ? tr(d.title.en) : pick(d.title)}</a> ${d.language && language(d.language)}${!d.confirmed && html`<small class="block muted">${t("center.unconfirmed")}</small>`}</span></li>`;
 
-const count = (label: string, value: number, hash: string, sub: string | null = null, loud = false): Html =>
+const count = (label: string, value: number, hash: string, sub: string | null | false = null, loud = false): Html =>
   html`<a class="stat ${loud && value > 0 && "stat-loud"}" href="${hash}"><span>${label}</span><strong>${n(value)}</strong>${sub && html`<small>${sub}</small>`}</a>`;
 
-/** Null while nothing was published, as in a game that no monitoring reads. */
-export function centerBlock(params: URLSearchParams): Html | null {
-  const file = research.intel;
-  if (!file) return null;
-  const c = file.counts;
-  const now = today();
+/** What can be ordered now, counted from the same listings and by the same rule as the pages behind the numbers. */
+function numbers(file: Intel): Html {
+  const open = offers.filter(isOpen);
+  const danger = new Set(research.opportunities?.items.filter((i) => i.grade === "high_risk").map((i) => i.id));
+  const risky = open.filter((o) => danger.has(`offer:${offerKey(o).replaceAll("~", "/")}`)).length;
+  const verified = research.sites ? suppliers.filter((s) => isListed(research.sites, s.id)).length : file.counts.suppliers_credible === undefined ? null : file.counts.suppliers_verified;
   const waiting = openReviews(file);
-  const dates = file.deadlines.filter((d) => d.on >= now).slice(0, 5);
-  const watched = file.events.filter((e) => Date.now() - Date.parse(e.detected_at) < DAY && mine(e)).length;
-  return section(t("center.title"), html`
-    <p class="center-state"><a href="#/agents?tab=health">${verdictTag(verdictOf(file))}</a> <span class="muted">${t("center.updated", { when: ago(file.generated_at) })}</span></p>
-    <div class="stats center-stats">
-      ${count(t("center.active"), c.suppliers_active, "#/hunter?state=open", t("center.active.of", { all: n(c.suppliers), verified: n(c.suppliers_verified) }))}
-      ${count(t("center.preorders"), c.preorders, "#/hunter?state=open", t("center.preorders.sub", { n: n(c.in_stock) }))}
-      ${count(t("center.waiting"), waiting.length, "#/agents?tab=review", null, true)}
-      ${count(t("center.risks"), waiting.filter((r) => r.kind === "risk").length, "#/agents?tab=review&kind=risk", null, true)}
+  const risks = waiting.filter((r) => r.kind === "risk").length;
+  return html`<div class="stats center-stats">
+      ${count(t("center.active"), new Set(open.map((o) => o.supplier)).size, "#/suppliers?stock=open", verified === null ? t("center.active.all", { all: n(suppliers.length) }) : t("center.active.of", { all: n(suppliers.length), verified: n(verified) }))}
+      ${count(t("center.offers"), open.length, "#/hunter?state=open", risky > 0 ? tn("center.offers.risky", risky) : t("center.offers.sub"))}
+      ${count(t("center.waiting"), waiting.length, "#/agents?tab=review", risks > 0 && tn("center.waiting.risks", risks), true)}
     </div>
     <h3>${t("center.day")}</h3>
-    <ul class="day-counts">${([
-      ["center.restocks", c.restocks_24h, "stock"], ["center.drops", c.price_drops_24h, "price"], ["center.stores", c.new_suppliers_24h, "store"],
-      ["center.shipping", c.shipping_changes_24h, "store"], ["center.watch", watched, "mine"],
-    ] as const).map(([label, value, group]) => html`<li><a href="${link("command", params, { events: group })}"><b>${n(value)}</b> ${t(label)}</a></li>`)}</ul>
-    ${feed(file, params)}
+    <ul class="day-counts">${LAST_DAY.map((x) => html`<li><a href="${link("command", params(), { events: x[0] })}"><b>${n(lastDay(file.events, x).length)}</b> ${t(x[1])}</a></li>`)}</ul>`;
+}
+
+/** Null while nothing was published, as in a game that no monitoring reads. */
+export function centerBlock(asked: URLSearchParams): Html | null {
+  const file = research.intel;
+  if (!file) return research.failed ? section(t("center.title"), html`<p class="quiet">${t("agent.failed")}</p>`, null, "center-block") : null;
+  const now = today();
+  const dates = file.deadlines.filter((d) => d.on >= now).slice(0, 5);
+  const old = tooOld(file.generated_at);
+  return section(t("center.title"), html`
+    <p class="center-state"><a href="#/agents?tab=health">${verdictTag(verdictOf(file))}</a> <span class="muted">${old ? t("center.stopped", { when: formatStamp(file.generated_at) }) : t("center.updated", { when: ago(file.generated_at) })}</span></p>
+    ${!old && numbers(file)}
+    ${feed(file, asked)}
     ${dates.length > 0 && html`<h3>${t("center.deadlines")}</h3><ul class="date-rows">${dates.map((d) => dateRow(d, now))}</ul>`}`, { text: t("nav.changes"), hash: "#/changes" }, "center-block");
 }

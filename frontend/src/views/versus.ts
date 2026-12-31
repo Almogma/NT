@@ -1,14 +1,15 @@
 /** Up to four stores side by side. */
 import { accountOf } from "../accounts";
-import { offerName, place } from "../cards";
+import { offerName, place, stateNow } from "../cards";
 import { supplierById, type Supplier } from "../data";
 import { formatStamp } from "../dates";
 import { factsOf, type Facts } from "../explorer";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t, term, tn } from "../i18n";
 import { icon } from "../icons";
-import { flag, kindName, language, state, supplierStatus, yesNo } from "../labels";
-import { formatAbout, showPrice } from "../money";
+import { flag, kindName, language, supplierStatus, yesNo } from "../labels";
+import { gapText, sumText } from "../doors";
+import { showPrice } from "../money";
 import { offerPremium, premiumBadge } from "../premiums";
 import { takesPaypal } from "../stores";
 import { empty, header, link } from "../view";
@@ -60,8 +61,8 @@ const ROWS: Record<"where" | "trust" | "goods" | "money", Row[]> = {
     [() => t("supplier.wholesale"), (f) => html`${yesNo(f.s.wholesale)}`],
   ],
   money: [
-    [() => t("supplier.listings"), (f) => maybe(f.leads.length > 0 && html`${f.leads.map(({ offer: o, product }) => html`<span class="versus-line">${offerName(product, o.unit, o)}: ${state(o.state)} <b>${o.price ? showPrice(o.price) : t("price.none")}</b> ${o.price && premiumBadge(offerPremium(o))}</span>`)}`)],
-    [() => t("fact.landed"), (f) => maybe(f.landed !== null && formatAbout(f.landed, "ILS"))],
+    [() => t("supplier.listings"), (f) => maybe(f.leads.length > 0 && html`${f.leads.map(({ offer: o, product }) => html`<span class="versus-line">${offerName(product, o.unit, o)}: ${stateNow(o)} <b>${o.price ? showPrice(o.price) : t("price.none")}</b> ${o.price && premiumBadge(offerPremium(o))}</span>`)}`)],
+    [() => t("fact.landed"), (f) => maybe(f.landed && html`${sumText(f.landed)}${gapText(f.landed) && html`<small class="block muted">${gapText(f.landed)}</small>`}`)],
     [() => t("supplier.payment"), (f) => maybe(f.s.payments.map((p) => term("pay", p.method)).join(", "))],
     [() => t("supplier.paypal"), (f) => html`${yesNo(takesPaypal(f.s))}`],
     [() => t("accounts.title"), (f) => html`${t(`accounts.buy.${accountOf(f.s.id)?.to_buy ?? "unknown"}`)}`],

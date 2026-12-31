@@ -1,7 +1,7 @@
 /** One opportunity in full: the evidence behind every claim, the whole cost, and what to do next. */
 import { CHECKS, type CheckId, type GateId, type HotCheck, type Opportunity } from "../agent";
 import { productArt } from "../art";
-import { leadTable, trustLink } from "../cards";
+import { leadTable, stateNow, trustLink } from "../cards";
 import { recordOf } from "../credibility";
 import { doorDetails } from "../doors";
 import { offers, productById, supplierById, type Claim } from "../data";
@@ -10,12 +10,13 @@ import { minorToMoney, priceOf } from "../hotprefs";
 import { html, type Html } from "../html";
 import { formatNumber, own, t, term } from "../i18n";
 import { icon } from "../icons";
-import { countryName, flag, kindName, language, languageName, seal, state } from "../labels";
+import { countryName, flag, kindName, language, languageName, seal } from "../labels";
 import { needFreshness, recordsOf } from "../lifecycle";
 import { live } from "../live";
 import { convert, showPrice } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead } from "../offers";
 import { officialPrice, premiumDetails } from "../premiums";
+import { flagsNow, readingOf } from "../shelves";
 import { stage } from "../signs";
 import { followButton, link, outside, section, sourceLink } from "../view";
 import { allocationSection } from "./allocation";
@@ -24,7 +25,7 @@ import { conflictBox, freshSection } from "./fresh";
 import { historyOf } from "./history";
 import { titleCheck } from "./identify";
 import { historySection } from "./news";
-import { askedOf, deadlineTag, evidenceStrip, factorList, gateText, ils, measured, opportunityCard, opportunityName, pointList, priceBlock, reviewsLine, scoreRing, tierTag } from "./oppcard";
+import { askedOf, deadlineTag, evidenceStrip, factorList, gateText, ils, measured, opportunityCard, opportunityName, pointList, priceBlock, reviewsLine, scoreRing, tierTag, unproven } from "./oppcard";
 import { purchaseSection } from "./purchase";
 import { review } from "./report";
 
@@ -43,8 +44,9 @@ const GATE_OF: Record<GateId, CheckId | null> = {
   supplier_unknown: "supplier", identity_unverified: "supplier", supplier_unrated: "credibility", supplier_low: "credibility",
   no_reviews: "reviews", few_reviews: "reviews", weak_reviews: "reviews", listing_unconfirmed: "listing", state_unknown: "availability", not_orderable: "availability",
   no_price: "price", no_msrp: "msrp", price_unmeasured: "attractive", not_attractive: "attractive", israel_no: "israel", israel_unconfirmed: "israel", israel_old_proof: "israel",
-  supplier_high_risk: "risk", risk_unchecked: "risk", stale: "recent", not_recent: "recent",
+  supplier_high_risk: "risk", sign_waits_for_review: "risk", risk_on_record: "risk", fulfilment_weak: "risk", risk_unchecked: "risk", price_too_low: "attractive", stale: "recent", not_recent: "recent",
   // These are about the offer as a whole.
+  stock_before_release: null, allocation_low: null, allocation_unproven: null, payment_unprotected: null, payment_unknown: null, identity_unchecked: null, identity_unproven: null,
   preorders_broken: null, not_comparable: "price", low_coverage: null, msrp_estimated: null, small_unit: null, terms_unread: null,
 };
 
@@ -99,7 +101,7 @@ export function opportunityPage(i: Opportunity, all: Opportunity[]): Html {
     <article class="opp-page edge-${i.tier}">
       ${product && stage(i.language, html`<span class="lead-art">${productArt(product, i.unit ?? undefined)}</span>`, { start: language(i.language), end: scoreRing(i, true) })}
       <div class="opp-main">
-        <p class="tags">${tierTag(i)}${state(i.state)}${deadlineTag(i)}${seal(i.status)}${i.flags.map((f) => html`<span class="sign-flag sign-flag-${f}">${t(`opp.flag.${f}`)}</span>`)}</p>
+        <p class="tags">${tierTag(i)}${stateNow(readingOf(i))}${deadlineTag(i)}${seal(i.status)}${flagsNow(i).map((f) => html`<span class="sign-flag sign-flag-${f}">${t(`opp.flag.${f}`)}</span>`)}</p>
         <h1 tabindex="-1">${title}</h1>
         <div class="card-store"><div>${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${i.supplier_name}</bdi>`}<p class="muted">${flag(i.country)} ${countryName(i.country)}</p></div>${supplier && trustLink(supplier)}</div>
         ${reviewsLine(i)}${priceBlock(i)}${evidenceStrip(i)}
@@ -131,7 +133,7 @@ export function opportunityPage(i: Opportunity, all: Opportunity[]): Html {
       ${section(t("hot.cost"), costs(i))}
       ${section(t("hot.against"), against(i))}
     </div>
-    ${i.factors.length > 0 && section(t("opp.breakdown"), html`<p class="muted">${t("hot.score.lead", { score: formatNumber(i.score), n: i.coverage })}</p>${factorList(i)}`, { text: t("opp.tune"), hash: "#/agents?tab=settings" })}
+    ${i.factors.length > 0 && section(t("opp.breakdown"), html`${!unproven(i) && html`<p class="muted">${t("hot.score.lead", { score: formatNumber(i.score), n: i.coverage })}</p>`}${factorList(i)}`, { text: t("opp.tune"), hash: "#/agents?tab=settings" })}
     ${section(t("supplier.history"), historyOf((h) => h.supplier === i.supplier && h.product === i.product && h.unit === i.unit))}
     ${section(t("hot.similar"), same.length ? leadTable(same.slice(0, 12)) : html`<p class="quiet">${t("hot.similar.none")}</p>`, null, "open-block")}
     ${others.length > 0 && section(t("hot.similar.posts"), html`<ul class="opportunities">${others.map((x) => opportunityCard(x))}</ul>`, null, "open-block")}

@@ -1,5 +1,5 @@
 import json
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -112,3 +112,32 @@ def test_reads_a_registration_date():
     ]
     assert domain_since({"events": events}) == date(2017, 5, 10)
     assert domain_since({}) is None
+
+
+def test_what_a_directory_quotes_is_judged_by_one_rule(data):
+    """These two show Google's reviews and no date of their own. See CREDIBILITY.md."""
+    quoted = [
+        (record.supplier, page)
+        for record in data.credibility
+        for page in record.reviews
+        if (page.url.host or "").endswith(("keepupcards.com", "chamberofcommerce.com"))
+    ]
+    assert len(quoted) > 5
+    for shop, page in quoted:
+        old = page.checked_at - page.as_of > timedelta(days=30)
+        assert page.platform == "google" and (old or page.basis == "unsourced"), shop
+
+
+def test_a_share_nobody_knows_never_helps(data):
+    """Left out, it would be better than any share that is known."""
+    record = next(c for c in data.credibility if c.supplier == "southern-hobby")
+    supplier = next(s for s in data.suppliers if s.id == record.supplier)
+
+    def score(**known):
+        pages = [r.model_copy(update=known) for r in record.reviews]
+        return assess(supplier, record.model_copy(update={"reviews": pages}), NOW.date()).score
+
+    about = {"rating": 3.0, "scale": 5, "count": 200, "platform": "trustpilot", "basis": None}
+    shares = [score(**about, one_star_percent=n) for n in (0, 10, 30, 50)]
+    assert shares == sorted(shares, reverse=True)
+    assert score(**about, one_star_percent=None) == shares[-1]

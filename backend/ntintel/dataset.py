@@ -7,7 +7,7 @@ one place. Run `python -m ntintel.dataset` to check them.
 import json
 import re
 from collections import Counter
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, available_timezones
@@ -23,6 +23,7 @@ from pydantic import (
     model_validator,
 )
 
+from ntintel import addresses
 from ntintel.games import GAME, ROOT, Game, data_file, topics
 
 DATA_DIR = ROOT / "data"
@@ -233,6 +234,13 @@ class Risk(Claim):
     game: Slug | None = None  # the only game whose products it holds for; none is the whole store
 
 
+class MinimumOrder(Claim):
+    """The smallest order a shop takes, with the figure when the page gives one."""
+
+    amount: Money | None = None
+    boxes: int | None = Field(default=None, gt=0)
+
+
 class Link(Model):
     kind: Literal[
         "facebook",
@@ -314,6 +322,12 @@ class Premises(Claim):
     city: str | None = None
 
 
+class ImportDuty(Claim):
+    """Who pays the USA's import charges on goods sent there from abroad, by the shop's words."""
+
+    paid: Literal["included", "at_checkout"]  # in the price, or added to it at checkout
+
+
 class Shipping(Model):
     """Whether goods can reach Israel, and on what terms."""
 
@@ -332,31 +346,36 @@ class Shipping(Model):
     rates: list[ShippingRate] = []
     usa: Delivery | None = None
     europe: EuropeDelivery | None = None
+    usa_duty: ImportDuty | None = None  # None when the shop does not say
     arizona: Destination | None = None
     shipmycards: Destination | None = None
     origins: list[Origin] = []
     delivery_time: Claim | None = None
-    minimum_order: Claim | None = None
+    minimum_order: MinimumOrder | None = None
     restrictions: Claim | None = None
     insurance: Claim | None = None
     tracking: Claim | None = None
     reverify: bool = False  # set by the monitoring when its last looks failed, never in the files
 
 
+PaymentMethod = Literal[
+    "paypal",
+    "card",
+    "bank_transfer",
+    "wise",
+    "apple_pay",
+    "google_pay",
+    "klarna",
+    "cash_on_delivery",
+    "crypto",
+    "other",
+]
+
+
 class Payment(Model):
-    method: Literal[
-        "paypal",
-        "card",
-        "bank_transfer",
-        "wise",
-        "apple_pay",
-        "google_pay",
-        "klarna",
-        "cash_on_delivery",
-        "crypto",
-        "other",
-    ]
+    method: PaymentMethod
     evidence: Claim
+    preorders: bool = True  # false when the shop says it does not take it for pre-orders
 
 
 class Term(Claim):
@@ -461,13 +480,26 @@ class ImportRule(Claim):
     """An Israeli import threshold, tax or clearance fee."""
 
     id: Slug
-    topic: Literal["vat_exempt", "duty_exempt", "vat", "resale", "commercial", "clearance"]
+    topic: Literal[
+        "vat_exempt",
+        "duty_exempt",
+        "vat",
+        "resale",
+        "commercial",
+        "clearance",
+        "one_shipment",
+        "quantity",
+    ]
     percent: float | None = Field(ge=0)
     fee: Money | None
     over_usd: float | None = Field(ge=0)
     up_to_usd: float | None = Field(gt=0)
     measured_on: Literal["goods", "cif"]  # cif adds shipping and insurance
     carrier: str | None
+    unclear: bool = False  # the source leaves room for the other reading of measured_on
+    valid_from: date | None = None
+    valid_to: date | None = None
+    hours: int | None = Field(default=None, gt=0)  # parcels this close together are taxed as one
 
 
 class Forwarder(Model):
@@ -515,6 +547,9 @@ class Offer(Model):
     title: str | None = Field(None, min_length=3, max_length=200)  # as the shop prints it
     price_kind: Literal["full", "deposit"] = "full"  # what `price` buys
     language_stated: bool = True  # false when the shop's page does not say which language it sells
+    unit_stated: bool = True  # false when it does not say what the price buys, one or a display
+    # The only ways to pay for this very item, where its page limits them. None: as in the shop.
+    payments: list[PaymentMethod] | None = Field(None, min_length=1)
 
 
 class Event(Model):
@@ -685,6 +720,7 @@ class Post(Model):
 
 ReviewTopic = Literal[
     "delivery",
+    "undelivered",  # goods that never came, and not only came late
     "international",
     "packaging",
     "sealed",
@@ -743,6 +779,9 @@ class ReviewProfile(Model):
     recent_count: int | None = Field(default=None, ge=0)  # in the 12 months before as_of
     one_star_percent: int | None = Field(default=None, ge=0, le=100)
     invited: bool | None = None  # the store asks its customers for reviews
+    # What the number is about. unsourced: whoever shows it does not say where it comes from.
+    # None: orders at the shop itself, except on Google, which rates a place that people visit.
+    basis: Literal["own_orders", "physical_store", "other_channel", "unsourced"] | None = None
     replies_percent: int | None = Field(default=None, ge=0, le=100)  # of negative reviews
     as_of: (
         AwareDatetime  # when the page looked like this. A stored copy can be older than the check.
@@ -857,7 +896,9 @@ CheckoutFactName = Literal[
     "discounts",
     "payment_options",
     "total",
+    "item_price",  # of the goods alone, as a person saw it: it ends a doubt about a price
 ]
+PRICED_FACTS = ("shipping_cost", "handling_fees", "total", "item_price")
 CheckoutMethod = Literal["page", "policy", "cart", "store_reply"]
 
 
@@ -886,8 +927,11 @@ class CheckoutFact(Model):
             raise ValueError("only max_quantity has a quantity")
         if self.fact == "max_quantity" and self.answer == "yes" and not self.quantity:
             raise ValueError("a limit needs its quantity")
-        if self.price and self.fact not in ("shipping_cost", "handling_fees", "total"):
+        if self.price and self.fact not in PRICED_FACTS:
             raise ValueError("this fact has no price")
+        if self.fact == "item_price" and self.answer:
+            if not self.price or self.method not in ("cart", "store_reply"):
+                raise ValueError("only a person can confirm the price of the goods")
         if self.answer is None and (self.quantity or self.price):
             raise ValueError("an unknown fact has no value")
         return self
@@ -1156,7 +1200,8 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
         ]
 
     products = {p.id: p for p in data.products}
-    supplier_ids = {s.id for s in data.suppliers}
+    suppliers = {s.id: s for s in data.suppliers}
+    supplier_ids = suppliers.keys()
 
     for product in data.products:
         if product.status == "verified" and not _has_primary(product.sources):
@@ -1217,16 +1262,37 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
             if tops != sorted(set(tops)):
                 problems.append(f"forwarder {f.id}: postage steps are not in order")
     needed = {"vat": "percent", "vat_exempt": "up_to_usd", "duty_exempt": "up_to_usd"}
+    needed |= {"one_shipment": "hours"}
     for rule in data.import_rules:
         if rule.topic != "resale" and getattr(rule, needed.get(rule.topic, "over_usd")) is None:
             problems.append(f"import rule {rule.id}: has no value")
         if rule.topic == "clearance" and not (rule.fee and rule.carrier):
             problems.append(f"import rule {rule.id}: has no fee or no carrier")
+        if rule.valid_from and rule.valid_to and rule.valid_to < rule.valid_from:
+            problems.append(f"import rule {rule.id}: ends before it starts")
+    days = {
+        now.date(),
+        *(r.valid_from for r in data.import_rules if r.valid_from),
+        *(r.valid_to + timedelta(days=1) for r in data.import_rules if r.valid_to),
+    }
+    for topic in ("vat", "vat_exempt", "duty_exempt", "commercial"):
+        rules = [r for r in data.import_rules if r.topic == topic]
+        for day in sorted(d for d in days if rules and d >= now.date()):
+            held = [
+                r
+                for r in rules
+                if (r.valid_from or day) <= day and (r.valid_to is None or day <= r.valid_to)
+            ]
+            if len(held) != 1:
+                problems.append(f"import rule {topic}: {len(held)} hold on {day}")
 
     for offer in data.offers:
         label = f"offer {offer.supplier}/{offer.product}/{offer.unit}"
-        if offer.supplier not in supplier_ids:
+        shop = suppliers.get(offer.supplier)
+        if shop is None:
             problems.append(f"{label}: unknown supplier")
+        elif shop.website and not addresses.known(shop, offer.url):
+            problems.append(f"{label}: at another address than its shop, see research/also_at.json")
         product = products.get(offer.product)
         if product is None:
             problems.append(f"{label}: unknown product")
@@ -1264,9 +1330,12 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
     problems += _account_problems(data)
     problems += _checkout_problems(data)
     problems += _listing_problems(data)
+    problems += _unstated_problems(data)
     problems += _set_problems(data)
     problems += [
-        f"checked in the future: {s.url}" for s in _all_sources(data) if s.checked_at > now
+        f"checked in the future: {s.url}"
+        for s in (*data.offers, *_all_sources(data))
+        if s.checked_at > now
     ]
     return problems
 
@@ -1429,6 +1498,9 @@ def _allocation_problems(data: Dataset) -> list[str]:
             source = row.basis.source
             if source.kind not in INDEPENDENT or _host(source.url) == hosts.get(row.supplier):
                 problems.append(f"{label}: only the distributor or Bandai can confirm that")
+        if row.basis and row.basis.value.endswith("_confirmed"):
+            if not (row.basis.source.quote and row.products):
+                problems.append(f"{label}: a confirmed allocation needs a quote and its products")
         if row.guaranteed and row.guaranteed.value == "yes" and row.basis:
             if row.basis.value in ("unconfirmed", "depends_on_distributor"):
                 problems.append(f"{label}: guaranteed, yet nothing is confirmed")
@@ -1502,6 +1574,25 @@ def _checkout_problems(data: Dataset) -> list[str]:
             if fact.fact in ("ships_to_israel", "total") and fact.answer:
                 if not _names_israel(fact.source):
                     problems.append(f"{label}: {fact.fact} never mentions Israel")
+    return problems
+
+
+NO_LANGUAGE = re.compile(
+    r"names? no (language|edition)|(does|do) not (state|name|say which)( the)? (language|edition)",
+    re.IGNORECASE,
+)
+NO_UNIT = re.compile(r"does not say whether that is a single item", re.IGNORECASE)
+
+
+def _unstated_problems(data: Dataset) -> list[str]:
+    """A note that the page leaves something open is for people. The flag is for the program."""
+    problems = []
+    for offer in data.offers:
+        name = f"offer {offer.supplier}/{offer.product}/{offer.unit}"
+        if offer.language_stated and NO_LANGUAGE.search(offer.note or ""):
+            problems.append(f"{name}: its note says that no language is stated: language_stated")
+        if offer.unit_stated and NO_UNIT.search(offer.note or ""):
+            problems.append(f"{name}: its note says that the unit is unknown: unit_stated")
     return problems
 
 
@@ -1720,6 +1811,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             shipping.restrictions,
             shipping.insurance,
             shipping.tracking,
+            shipping.usa_duty,
         ]
         found += [
             *s.claims,

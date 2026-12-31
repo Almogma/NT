@@ -17,7 +17,7 @@ import re
 import sys
 import time
 from collections.abc import Callable, Iterable
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -27,12 +27,14 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.closed import why_closed
 from ntintel.credibility import (
-    PROTECTION,
     RULES,
+    SURE,
     Assessment,
     assess,
     few_reviews,
+    is_protected,
     open_risks,
+    ways_to_pay,
 )
 from ntintel.dataset import DATA_DIR, Credibility, Dataset, Supplier, read_dataset
 from ntintel.hot import CREDIBLE_SHOP, read_reviews
@@ -121,24 +123,28 @@ class Shops(Model):
 
 
 def advise(
-    supplier: Supplier, record: Credibility | None, found: Assessment, blocked: bool = False
+    supplier: Supplier,
+    record: Credibility | None,
+    found: Assessment,
+    today: date,
+    blocked: bool = False,
 ) -> tuple[Advice, list[Reason]]:
     """Whether to pay there. `blocked`: the website is on a list of dangerous ones."""
     risks = open_risks(supplier, record)
     worst = max((r.severity for r in risks), default=0)
     rules = {r.rule for r in risks}
-    methods = {p.method for p in supplier.payments}
-    protected = supplier.accepts_paypal or any(PROTECTION.get(m, 0) >= 0.8 for m in methods)
+    ways = ways_to_pay(supplier, record)
+    protected = is_protected(ways, SURE)
     themes = [t for r in record.reviews for t in r.themes] if record else []
     because: list[Reason] = []
     if found.score is not None and found.score < CREDIBLE_SHOP:
         because.append("middling_score")
-    if found.score is not None and few_reviews(record):
+    if found.score is not None and few_reviews(record, today):
         because.append("few_reviews")
     # A good score can rest on the ratings of a physical store, which say nothing about sending.
     if found.score is not None and found.categories["fulfilment"].value is None:
         because.append("orders_unknown")
-    if "irreversible_payment_only" in rules or (methods and not protected):
+    if ways and not protected:
         because.append("no_protection")
     elif not protected:
         because.append("payment_unknown")
@@ -178,7 +184,7 @@ def answers(data: Dataset, sites: Sites | None, now: datetime) -> list[ShopAnswe
         checks = seen.checks if seen and seen.url == str(supplier.website) else []
         failed = [c for c in checks if c.id in SITE_WARNINGS and c.result == "failed"]
         blocked = any(c.id == "phishing_lists" for c in failed)
-        advice, because = advise(supplier, record, found, blocked)
+        advice, because = advise(supplier, record, found, today, blocked)
         risks = sorted(open_risks(supplier, record), key=lambda r: -r.severity)
         # A new address is a risk on record at some shops, and says the same twice.
         dated = any(r.rule == "new_domain" for r in risks)
@@ -189,7 +195,9 @@ def answers(data: Dataset, sites: Sites | None, now: datetime) -> list[ShopAnswe
         ]
         of_shop = [Warned(text=r.text, text_he=r.text_he or r.text, url=str(r.url)) for r in risks]
         warnings = [*of_site, *of_shop] if blocked else [*of_shop, *of_site]
-        reviews = read_reviews(record)
+        if advice == "ok" and not checks:  # The score speaks of the address it was read for.
+            advice, warnings = "careful", [*warnings[: WARNINGS - 1], _unchecked(supplier)]
+        reviews = read_reviews(record, today)
         rows.append(
             ShopAnswer(
                 id=supplier.id,
@@ -206,6 +214,14 @@ def answers(data: Dataset, sites: Sites | None, now: datetime) -> list[ShopAnswe
             )
         )
     return rows
+
+
+def _unchecked(supplier: Supplier) -> Warned:
+    return Warned(
+        text="The website's current address was not checked yet.",
+        text_he="הכתובת הנוכחית של האתר עוד לא נבדקה.",
+        url=str(supplier.website),
+    )
 
 
 def _site(url: str) -> str:

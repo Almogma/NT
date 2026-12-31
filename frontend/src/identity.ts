@@ -5,7 +5,7 @@
  * cases. A price is compared with MSRP only when `comparable` is true.
  */
 import ownRules from "../../data/recognition.json";
-import { products, type Language, type Offer, type Product, type Unit } from "./data";
+import { products, supplierById, type Language, type Offer, type Product, type Unit } from "./data";
 import { t, type Key } from "./i18n";
 import { kindName, languageName } from "./labels";
 import type { PriceKind } from "./msrp";
@@ -23,6 +23,8 @@ export interface ListingText {
   country?: string | null;
   /** Distance of the price from the reference price, when it is known. */
   percent?: number | null;
+  /** The one that somebody read the page for. A title with its code or its set need not name the game. */
+  product?: string | null;
 }
 export type Confidence = "certain" | "likely" | "possible" | "none";
 export interface Finding {
@@ -51,7 +53,7 @@ const CHAINS: Record<string, [string, string, string]> = {
 };
 /** Kinds whose name says more than a code beside it: a double pack is often listed with NT-01. */
 const OWN_NAME = ["double_pack", "blister", "starter_set", "premium", "accessory"];
-const UNSAFE = new Set(["unit_mixed", "unit_mismatch", "unit_unclear", "several_units", "packaging_mismatch", "not_genuine", "empty_box", "mystery", "digital", "product_mismatch"]);
+const UNSAFE = new Set(["unit_mixed", "unit_mismatch", "unit_unclear", "several_units", "packaging_mismatch", "not_genuine", "empty_box", "mystery", "digital", "not_sealed", "product_mismatch"]);
 const DOUBTFUL = new Set(["language_unstated", "language_both", "code_and_name", "barcode_conflict"]);
 /** Further below the reference than this, a price is often a deposit or one pack. */
 const LOW_PERCENT = -40;
@@ -192,7 +194,10 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
     const byCode = new Map(catalogue.filter((p) => p.code && p.kind !== "blister").map((p) => [p.code!, p]));
     let kind = kindOf();
 
-    if (!text.find(rules.game) && !held && !codes.some((c) => c.startsWith(`${rules.own_code}-`))) {
+    const expected = catalogue.find((p) => p.id === listing.product);
+    const sets = expected ? (rules.names as [string, string][]).filter(([, source]) => text.find(source)).flatMap(([id]) => [id, `${id}-${expected.kind}`]) : [];
+    const meant = expected && ((expected.code && codes.includes(expected.code)) || sets.includes(base(expected)));
+    if (!text.find(rules.game) && !meant && !held && !codes.some((c) => c.startsWith(`${rules.own_code}-`))) {
       warn("not_this_game");
       return null;
     }
@@ -372,19 +377,44 @@ export function identify(listing: ListingText, catalogue: Product[] = products, 
   }
 }
 
-/** What the shop's own title says against the record. Null when no title was recorded. */
+/** What the shop's own title says against the record. Null when no title was recorded and nothing is known to be left open. */
 export function checkOffer(offer: Offer, percent: number | null = null): Identity | null {
-  if (!offer.title) return null;
-  const title = plain(offer.title);
+  const product = products.find((p) => p.id === offer.product);
+  const title = plain(offer.title ?? "");
   const says = Object.values(ownRules.language).some((source) => search(source, title));
-  // A shop may leave the edition out of its title: the record says how it was read.
-  const language = says ? null : (products.find((p) => p.id === offer.product)?.language ?? null);
-  const found = identify({ title: offer.title, unit: offer.unit, language, price_kind: offer.price_kind ?? "full", percent });
-  if (found.product !== offer.product) {
-    found.warnings.push({ id: "product_mismatch", value: found.product });
-    found.comparable = false;
+  let found: Identity | null = null;
+  if (offer.title) {
+    // A shop may leave the edition out of its title: the record says how it was read.
+    found = identify({ title: offer.title, unit: offer.unit, language: says ? null : (product?.language ?? null), price_kind: offer.price_kind ?? "full", percent, product: offer.product });
+    if (found.product !== offer.product) {
+      found.warnings.push({ id: "product_mismatch", value: found.product });
+      found.comparable = false;
+    }
   }
+  if (!product) return found;
+  // What the page leaves open is no fact, even where somebody had to file it as something.
+  const missing = offer.unit_stated === false ? ["unit_unstated"] : [];
+  const open = offer.language_stated === false && !says;
+  if (open && !soldThere(product, supplierById.get(offer.supplier)?.country ?? null)) missing.push("language_unstated");
+  if (missing.length) {
+    found ??= { product: product.id, unit: offer.unit, language: product.language, price_kind: offer.price_kind ?? "full", confidence: "none", reasons: [], warnings: [], comparable: false };
+    found.warnings.push(...missing.map((id) => ({ id, value: null })));
+    found.confidence = "possible";
+    found.comparable = false;
+  } else if (found?.confidence === "certain" && offer.language_stated === false) found.confidence = "likely";
   return found;
+}
+
+/** Whether sources name this edition for the shop's country, or no other can be sold there. */
+function soldThere(product: Product, country: string | null): boolean {
+  const homes = (ownRules as { home_of?: Record<string, string[]> }).home_of ?? {};
+  // Null where it may be sold anywhere.
+  const places = (p: Product): string[] | null => {
+    const markets = [...(p.sold_in ?? []).map((m) => m.countries), ...(homes[p.language] ? [homes[p.language]!] : [])];
+    return markets.length && markets.every((m) => m.length) ? markets.flat() : null;
+  };
+  if (country && product.sold_in?.some((m) => m.countries.includes(country))) return true;
+  return !products.some((p) => base(p) === base(product) && p.id !== product.id && (!country || (places(p)?.includes(country) ?? true)));
 }
 
 /** The finding as a sentence, in the language of the site. */

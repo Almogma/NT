@@ -1,5 +1,6 @@
 /** Questions in plain words, answered from the records alone. */
-import { answer, QUESTIONS, type Answer, type Fact } from "../answers";
+import { answer, type Fact } from "../answers";
+import { QUESTIONS, type Question } from "../asking";
 import { storeCard } from "./storecard";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
@@ -8,9 +9,11 @@ import { icon } from "../icons";
 import { openPalette } from "../palette";
 import { header, outside, type View } from "../view";
 
-const FULL: Partial<Record<Answer["question"], { text: Key; hash: string }>> = {
+const FULL: Partial<Record<Question, { text: Key; hash: string }>> = {
   cheapest: { text: "nav.hunter", hash: "#/hunter" }, landed: { text: "nav.calculator", hash: "#/calculator" }, paypal: { text: "nav.suppliers", hash: "#/suppliers?pay=paypal" }, distributors: { text: "nav.suppliers", hash: "#/suppliers?only=wholesale" },
   allocation: { text: "nav.hunter", hash: "#/hunter" }, closing: { text: "nav.calendar", hash: "#/calendar?view=list" }, new: { text: "nav.changes", hash: "#/changes?topic=new&since=today" }, changed: { text: "nav.changes", hash: "#/changes?since=1" },
+  offers: { text: "nav.hunter", hash: "#/hunter" }, prices: { text: "nav.changes", hash: "#/changes?since=7" }, terms: { text: "nav.changes", hash: "#/changes?topic=policy&since=30" }, deposit: { text: "nav.suppliers", hash: "#/suppliers" }, stale: { text: "nav.suppliers", hash: "#/suppliers" },
+  why: { text: "nav.opportunities", hash: "#/opportunities" }, official: { text: "nav.prices", hash: "#/prices?tab=official" },
   budget: { text: "budget.tab", hash: "#/calculator?view=budget" }, system: { text: "nav.agents", hash: "#/agents?tab=health" }, risks: { text: "review.title", hash: "#/agents?tab=review" },
   committed: { text: "nav.crm", hash: "#/crm" }, unanswered: { text: "nav.crm", hash: "#/crm" }, hot: { text: "nav.opportunities", hash: "#/opportunities" }, israel: { text: "nav.suppliers", hash: "#/suppliers?israel=1" }, release: { text: "nav.calendar", hash: "#/calendar" },
 };
@@ -22,10 +25,12 @@ const row = (f: Fact): Html => html`<li>
 function reply(asked: string): Html {
   const found = answer(asked);
   if (!found) return html`<article class="card answer"><p class="answer-say">${t("ask.unknown")}</p><p><button type="button" data-search>${icon("search")}${t("ask.unknown.search")}</button></p></article>`;
-  if ("store" in found) return html`<p class="answer-say">${t("ask.store", { name: found.store.name })}</p><ul class="suppliers">${storeCard(found.store)}</ul>`;
-  const full = FULL[found.question];
+  if ("store" in found) return html`<p class="answer-say">${t("ask.store", { name: found.store.name })}</p>${found.note && html`<p class="answer-gap">${icon("question")}<span>${found.note}</span></p>`}<ul class="suppliers">${storeCard(found.store)}</ul>`;
+  const full = found.question && FULL[found.question];
   return html`<article class="card answer">
     ${found.about.length > 0 && html`<p class="tags"><span class="muted">${t("ask.about")}</span>${found.about.map((x) => html`<span class="tag">${x}</span>`)}</p>`}
+    ${found.unread.length > 0 && html`<p class="answer-gap">${icon("question")}<span><b>${t("ask.unread")}:</b> <bdi>${found.unread.join(", ")}</bdi></span></p>`}
+    <p class="fine">${t(`ask.kind.${found.kind}`)}</p>
     <p class="answer-say">${found.say}</p>
     ${found.gap && html`<p class="answer-gap">${icon("question")}<span><b>${t("ask.gap")}</b> ${found.gap}</span></p>`}
     ${found.facts.length > 0 && html`<h2>${t("ask.sources")}</h2><ul class="facts-list">${found.facts.map(row)}</ul>`}

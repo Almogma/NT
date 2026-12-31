@@ -6,22 +6,26 @@ import random
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
+from functools import cache
 
 from sqlalchemy import Connection, Engine, RowMapping, text
 
 from ntintel.connectors import (
+    NOISE,
     OPEN,
     ZERO_DECIMAL,
     Listing,
     Unreadable,
     is_opening,
+    is_other_page,
     is_restock,
     read_lines,
     read_listing,
     read_product_links,
 )
-from ntintel.dataset import Dataset
+from ntintel.dataset import Dataset, read_dataset
 from ntintel.fetch import Fetcher, FetchError
+from ntintel.identity import Sought
 from ntintel.load import Loader
 
 MAX_BACKOFF = timedelta(hours=24)
@@ -193,7 +197,6 @@ def _save_listing(connection: Connection, source: RowMapping, page: str) -> int:
         .mappings()
         .one()
     )
-    now = read_listing(page, released=bool(offer["released"]))
     row = (
         connection.execute(
             text("SELECT state, price_minor, currency FROM offer_current WHERE offer_id = :id"),
@@ -203,6 +206,16 @@ def _save_listing(connection: Connection, source: RowMapping, page: str) -> int:
         .first()
     )
     before = Listing(row["state"], row["price_minor"], row["currency"]) if row else None
+    products = {p.id: p for p in _dataset().products}
+    watched = source["config"]["offer"]
+    now = read_listing(
+        page,
+        released=bool(offer["released"]),
+        goods=Sought(products[watched["product"]], watched["unit"]),
+        known=before,
+        asked=offer["url"],
+        address=getattr(page, "url", None) or offer["url"],
+    )
     now = settle(before, now, source["config"]["status_reliable"])
     if now == before:
         return 0
@@ -241,6 +254,11 @@ def _save_listing(connection: Connection, source: RowMapping, page: str) -> int:
     return 1
 
 
+@cache
+def _dataset() -> Dataset:
+    return read_dataset()
+
+
 def settle(before: Listing | None, now: Listing, status_reliable: bool) -> Listing:
     """Correct a reading for what is known about how shops mark their pages."""
     if not status_reliable:
@@ -271,7 +289,7 @@ def describe_change(before: Listing, now: Listing) -> Change | None:
     if now.state == "sold_out" and before.state in OPEN:
         return Change("other", "sold out", 3)
     if now.price_minor and before.price_minor and now.currency == before.currency:
-        if now.price_minor != before.price_minor:
+        if abs(now.price_minor / before.price_minor - 1) >= NOISE:
             down = now.price_minor < before.price_minor
             word = "price down" if down else "price up"
             return Change(
@@ -292,7 +310,14 @@ def _price(listing: Listing) -> str | None:
 
 
 def _save_official(connection: Connection, source: RowMapping, page: str) -> int:
-    return _save_lines(connection, source, read_lines(page), "page updated", 1)
+    lines = read_lines(page)
+    before = connection.scalar(
+        text("SELECT body FROM raw_item WHERE source_id = :id ORDER BY id DESC LIMIT 1"),
+        {"id": source["id"]},
+    )
+    if is_other_page(lines, (before or "").splitlines()):
+        raise Unreadable("the site answers with something else than this page")
+    return _save_lines(connection, source, lines, "page updated", 1)
 
 
 def _save_collection(connection: Connection, source: RowMapping, page: str) -> int:

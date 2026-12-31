@@ -1,6 +1,6 @@
 /** Notices from outside that the monitoring stopped, and says each stop and each return once. */
 import { renderEvent } from "./render";
-import { send, type Sender } from "./deliver";
+import { refused, send, type Sender } from "./deliver";
 import type { Settings } from "./settings";
 import type { Health, Words } from "./types";
 import { Voice } from "./words";
@@ -8,6 +8,8 @@ import { Voice } from "./words";
 const MINUTE = 60_000;
 /** A whole pass keeps short ones waiting for up to 15 minutes, so a shorter time would be a false alarm. */
 const SILENT = 30 * MINUTE;
+/** What two sound clocks may differ by. */
+const AHEAD = 10 * MINUTE;
 
 /** What came of asking GitHub to start a workflow: its answer, or why nobody asked. 0 is no answer. */
 export type Asked = "no key" | number;
@@ -43,6 +45,16 @@ export async function look({ store }: Sender, health: Health | null, meta: Reado
   if (meta.has("unread_told")) seen.news.push({ at: today, drop: ["unread_since", "unread_told"], title: (_, __, he) => (he ? "קובץ המצב של הניטור נקרא שוב." : "The monitoring's status file can be read again.") });
   else if (unread) await store.drop("unread_since");
 
+  // A time that has not come yet would hide a stop for as long as it is ahead. It says nothing of a stop either.
+  const newest = [last, health.quick_ok_at].filter((at) => at).toSorted((a, b) => Date.parse(b!) - Date.parse(a!))[0]!;
+  const ahead = Date.parse(newest) - now > AHEAD;
+  if (ahead !== meta.has("ahead_since")) {
+    seen.news.push(ahead
+      ? { at: today, set: [["ahead_since", today]], title: (_, when, he) => he ? `השעון של הניטור מקדים: הבדיקה האחרונה רשומה ל-${when(newest)}. עד שיתוקן, אי אפשר לדעת אם הניטור נעצר.` : `The monitoring's clock is ahead: its last check is dated ${when(newest)}. Until that is right, a stop cannot be noticed.` }
+      : { at: today, drop: ["ahead_since"], title: (_, __, he) => (he ? "השעון של הניטור שוב נכון." : "The monitoring's clock is right again.") });
+  }
+  if (ahead) return seen;
+
   seen.stopped = now - Date.parse(last) > (health.stopped_after_minutes ?? 90) * MINUTE;
   if (seen.stopped !== meta.has("stopped_since")) {
     seen.news.push(seen.stopped
@@ -62,14 +74,31 @@ export async function look({ store }: Sender, health: Health | null, meta: Reado
   return seen;
 }
 
-/** What Telegram did not take is told again in the next run. */
-export async function tell(to: Sender, settings: Settings, { news }: Seen, asked: Asked): Promise<void> {
+/** Which notice Telegram did not answer to. */
+const UNSURE = "notice_unsure";
+/** What Telegram did not take is told again in the next run. It is noted first, and without an answer it is sent once more and no further. */
+export async function tell(to: Sender, settings: Settings, { news }: Seen, asked: Asked, meta: ReadonlyMap<string, string>): Promise<void> {
+  if (to.resting?.()) return;
   const v = new Voice(settings);
   for (const { title, at, set = [], drop = [] } of news) {
-    const words: Words = { en: title(asked, (iso) => v.moment(iso), false), he: title(asked, (iso) => v.moment(iso), true) };
-    if (settings.categories.includes("health")) await send(to, renderEvent({ id: "watch", key: "health:monitor", at, category: "health", priority: 1, title: words }, settings));
     for (const [key, value] of set) await to.store.put(key, value);
     for (const key of drop) await to.store.drop(key);
+    if (!settings.categories.includes("health")) continue;
+    const words: Words = { en: title(asked, (iso) => v.moment(iso), false), he: title(asked, (iso) => v.moment(iso), true) };
+    const name = [...set.map(([key]) => key), ...drop].join();
+    try {
+      await send(to, renderEvent({ id: "watch", key: "health:monitor", at, category: "health", priority: 1, title: words }, settings));
+      if (meta.has(UNSURE)) await to.store.drop(UNSURE);
+    } catch (error) {
+      const last = !refused(error) && meta.get(UNSURE) === name;
+      if (last) await to.store.drop(UNSURE);
+      else {
+        for (const [key] of set) await (meta.has(key) ? to.store.put(key, meta.get(key)!) : to.store.drop(key));
+        for (const key of drop) if (meta.has(key)) await to.store.put(key, meta.get(key)!);
+        if (!refused(error)) await to.store.put(UNSURE, name);
+      }
+      throw error;
+    }
   }
 }
 

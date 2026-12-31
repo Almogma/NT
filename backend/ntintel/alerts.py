@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import smtplib
+import sys
 import time as clock
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
@@ -33,6 +34,7 @@ SITE = f"https://almogma.github.io/NT/{GAME.path}"
 SITE_ORIGIN = "https://almogma.github.io"  # push services take no path here
 MAX_LISTED = 10  # items spelled out in one message
 QUOTE_LIMIT = 500
+EVERYTHING = sys.maxsize
 WAITS = (2.0, 6.0)  # seconds before each new attempt to send
 LONGEST_WAIT = 30.0
 
@@ -40,7 +42,15 @@ log = logging.getLogger("ntintel.alerts")
 
 
 class AlertError(Exception):
-    """Safe to publish: says what went wrong without any address or key."""
+    """Safe to publish: says what went wrong without any address or key.
+
+    `settled` is how many items, from the first, must not be sent again: `ids` names the messages
+    that surely arrived, with `arrived` items, and the rest may have arrived without an answer."""
+
+    def __init__(self, problem: str, settled: int = 0) -> None:
+        super().__init__(problem)
+        self.settled, self.arrived = settled, 0
+        self.ids: list[str] = []
 
 
 # ---------- What to send ----------
@@ -290,7 +300,7 @@ def test_message(language: str, example: dict | None = None) -> Message:
     return Message(title, body, SITE, embeds)
 
 
-Sender = Callable[[Message], None]
+Sender = Callable[[Message], list[str] | None]  # gives the ids of the messages, when it knows
 
 
 def configured(env: Mapping[str, str], client: httpx.Client) -> dict[str, Sender]:
@@ -312,15 +322,21 @@ def configured(env: Mapping[str, str], client: httpx.Client) -> dict[str, Sender
 
 
 def _post(client: httpx.Client, url: str, body: dict) -> httpx.Response:
-    """Tries again when the service is busy or down. After that the message waits a whole pass."""
+    """Tries again when the service is busy or down. After that the message waits a whole pass.
+    Without an answer it may have arrived, so it is sent once more and then never again."""
+    unanswered = 0
     for wait in (*WAITS, None):
         try:
             response = client.post(url, json=body)
         except httpx.InvalidURL as error:
             raise AlertError(f"could not connect ({type(error).__name__})") from None
-        except httpx.HTTPError as error:
-            # Without an answer it may have arrived, and a message twice beats one that is lost.
+        except (httpx.ConnectError, httpx.ConnectTimeout, httpx.PoolTimeout) as error:
             problem = f"could not connect ({type(error).__name__})"
+        except httpx.HTTPError as error:
+            problem = f"no answer ({type(error).__name__})"
+            unanswered += 1
+            if unanswered == 2:
+                break
         else:
             if response.status_code < 400:
                 return response
@@ -332,7 +348,7 @@ def _post(client: httpx.Client, url: str, body: dict) -> httpx.Response:
         if wait is None:
             break
         clock.sleep(wait)
-    raise AlertError(problem)
+    raise AlertError(problem, EVERYTHING if unanswered == 2 else 0)
 
 
 def _asked_to_wait(response: httpx.Response, usual: float) -> float | None:
@@ -358,17 +374,36 @@ def _telegram(client: httpx.Client, env: Mapping[str, str], message: Message) ->
     )
 
 
-def _discord(client: httpx.Client, env: Mapping[str, str], message: Message) -> None:
+def _discord(client: httpx.Client, env: Mapping[str, str], message: Message) -> list[str]:
     plain = {"title": message.title[:250], "description": message.body[:3500], "url": message.url}
-    post_discord(client, env, message.embeds or [plain])
+    return post_discord(client, env, message.embeds or [plain])
 
 
-def post_discord(client: httpx.Client, env: Mapping[str, str], embeds: Iterable[dict]) -> None:
+def post_discord(client: httpx.Client, env: Mapping[str, str], embeds: Iterable[dict]) -> list[str]:
+    """Gives the ids of the messages. Discord confirms one that it saved only when asked to wait."""
     url = env.get("DISCORD_WEBHOOK_URL", "").strip()
     if not url.startswith(("https://discord.com/api/webhooks/", "https://discordapp.com/api/")):
         raise AlertError("DISCORD_WEBHOOK_URL is not a Discord webhook address")
+    waiting = str(httpx.URL(url).copy_merge_params({"wait": "true"}))
+    ids: list[str] = []
+    arrived = 0
     for part in discord.parts(embeds):
-        _post(client, url, discord.message(part))
+        try:
+            answer = _post(client, waiting, discord.message(part))
+        except AlertError as error:
+            error.settled = arrived + min(error.settled, len(part))
+            error.arrived, error.ids = arrived, ids
+            raise
+        arrived += len(part)
+        ids += _id_of(answer)
+    return ids
+
+
+def _id_of(answer: httpx.Response) -> list[str]:
+    try:
+        return [str(answer.json()["id"])]
+    except (ValueError, KeyError, TypeError):
+        return []
 
 
 def _email(env: Mapping[str, str], message: Message) -> None:
@@ -455,6 +490,17 @@ class Outcome:
     pending: list[str] = field(default_factory=list)
     sent: int = 0
     error: str | None = None
+    ids: list[str] = field(default_factory=list)  # of Discord's messages
+
+
+def told(send: Sender, message: Message, items: list[str]) -> Outcome:
+    """Sends news of these ids, in the message's order. What surely arrived, or may have, does not
+    stay pending."""
+    try:
+        return Outcome(sent=len(items), ids=send(message) or [])
+    except AlertError as error:
+        sent = min(error.arrived, len(items))
+        return Outcome(items[error.settled :], sent, str(error), error.ids)
 
 
 def deliver(
@@ -475,11 +521,11 @@ def deliver(
         wanted = [i for i in wanted if i not in held]
     if not wanted:
         return Outcome(pending=[i.id for i in held])
-    try:
-        send(compose(wanted, settings.language, quotes, cards))
-    except AlertError as error:
-        return Outcome(pending=[i.id for i in items if i in wanted or i in held], error=str(error))
-    return Outcome(pending=[i.id for i in held], sent=len(wanted))
+    wanted.sort(key=lambda i: i.priority)
+    outcome = told(send, compose(wanted, settings.language, quotes, cards), [i.id for i in wanted])
+    left = {*outcome.pending, *(i.id for i in held)}
+    outcome.pending = [i.id for i in items if i.id in left]
+    return outcome
 
 
 def environment() -> dict[str, str]:

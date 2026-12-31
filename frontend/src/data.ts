@@ -66,6 +66,11 @@ export interface Claim extends Source {
   /** The source's own wording, in its own language. */
   quote?: string | null;
 }
+/** Null or left out where the page gives no such figure. */
+export interface MinimumOrder extends Claim {
+  amount?: Money | null;
+  boxes?: number | null;
+}
 export interface Risk extends Claim {
   rule: string;
   severity: number;
@@ -105,7 +110,7 @@ export interface Shipping {
   carriers: string[];
   cost: Claim | null;
   delivery_time: Claim | null;
-  minimum_order: Claim | null;
+  minimum_order: MinimumOrder | null;
   restrictions: Claim | null;
   insurance: Claim | null;
   tracking: Claim | null;
@@ -115,6 +120,8 @@ export interface Shipping {
   rates?: ShippingRate[];
   /** Whether the shop delivers inside the USA. Missing until a page that answers it was read. */
   usa?: { answer: "yes" | "no"; evidence: Claim[]; cost?: Claim | null; delivery_time?: Claim | null } | null;
+  /** Who pays the import charges of the USA on what the shop sends there: in its price, or added at checkout. Missing when it does not say. */
+  usa_duty?: (Claim & { paid: UsaDuty }) | null;
   /** Whether the shop delivers to EU countries beyond its own. A page may name Europe without saying which countries. */
   europe?: { answer: "yes" | "no"; netherlands?: "yes" | "no" | null; evidence: Claim[]; cost?: Claim | null; delivery_time?: Claim | null } | null;
   /** Both are read from the shop's own words, and never worked out from its answer for the USA. */
@@ -125,6 +132,7 @@ export interface Shipping {
   /** Never in the files. The last automatic looks failed, so the answers above must be checked again. */
   reverify?: boolean;
 }
+export type UsaDuty = "included" | "at_checkout";
 /** A published price of sending one order to a country. */
 export interface ShippingRate extends Source {
   to: "IL" | "US" | "NL";
@@ -202,7 +210,8 @@ export interface Supplier {
   sells_cases: boolean | null;
   links: { kind: LinkKind; url: string }[];
   shipping: Shipping;
-  payments: { method: PaymentMethod; evidence: Claim }[];
+  /** `preorders` is false when the shop says it does not take it for pre-orders. */
+  payments: { method: PaymentMethod; evidence: Claim; preorders?: boolean }[];
   terms: Term[];
   discovered_at: string | null;
   verified_at: string | null;
@@ -244,7 +253,7 @@ export interface Parcel extends Claim {
 /** An Israeli import threshold, tax or clearance fee. */
 export interface ImportRule extends Claim {
   id: string;
-  topic: "vat_exempt" | "duty_exempt" | "vat" | "resale" | "commercial" | "clearance";
+  topic: "vat_exempt" | "duty_exempt" | "vat" | "resale" | "commercial" | "clearance" | "one_shipment" | "quantity";
   percent: number | null;
   fee: Money | null;
   over_usd: number | null;
@@ -252,6 +261,13 @@ export interface ImportRule extends Claim {
   /** "cif" adds shipping and insurance to the goods. */
   measured_on: "goods" | "cif";
   carrier: string | null;
+  /** The source leaves room for the other reading of `measured_on`. */
+  unclear?: boolean;
+  /** The first and the last day it holds. */
+  valid_from?: string | null;
+  valid_to?: string | null;
+  /** Parcels of one supplier that arrive this close together are taxed as one. */
+  hours?: number | null;
 }
 /** A service that receives parcels abroad and sends them on. */
 export interface Forwarder {
@@ -298,6 +314,10 @@ export interface Offer {
   price_kind?: "full" | "deposit";
   /** False when the store's page does not say which language it sells. Left out when it does. */
   language_stated?: boolean;
+  /** False when it does not say what the price buys, one item or a display. */
+  unit_stated?: boolean;
+  /** The only ways to pay for this very item. Left out: as in the shop. */
+  payments?: string[] | null;
 }
 export interface CalendarEvent {
   id: string;

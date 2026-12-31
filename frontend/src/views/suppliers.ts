@@ -1,4 +1,5 @@
 /** The supplier explorer: where to, the numbers, the filters, and the stores as cards, a table or a map. */
+import { priceNotes } from "../held";
 import { offerName, place } from "../cards";
 import { collections } from "../collections";
 import { credibilityOf, RULES } from "../credibility";
@@ -21,7 +22,7 @@ import { displayCurrency } from "../offers";
 import { offerPremium, premiumBadge } from "../premiums";
 import { blocked, load, save } from "../store";
 import { openWatch } from "../watchform";
-import { download, empty, header, kept, layoutOf, link, options, params as current, resultBar, saveListButton, select, toast, toCsv, type View } from "../view";
+import { download, empty, firstOf, header, kept, layoutOf, link, options, params as current, readyCount, resultBar, saveListButton, select, toast, toCsv, type View } from "../view";
 import { netherlands, originLine, SIGN, statusText, TONE } from "./delivery";
 import { profile } from "./profile";
 import { bandOptions, credibilityBadge, report } from "./report";
@@ -64,12 +65,13 @@ function quick(params: URLSearchParams): Html {
   const kept = local ? "" : (params.get("country") ?? "");
   const listed = isReady(params) || isReliable(params) || isUnprotected(params);
   const [ready, reliable, bare] = [isReady(params), isReliable(params), isUnprotected(params)];
+  const inReady = matches(ready ? params : new URLSearchParams(link("suppliers", params, { stock: "", unprotected: "", ready: "1" }).split("?")[1]));
   // Each of the three is a list of its own, so choosing one leaves the others.
   const none = { reliable: "", unprotected: "", ready: "", stock: "" };
   const [toReliable, toBare] = [{ ...none, reliable: "1", sort: "trust" }, { ...none, unprotected: "1", sells: "", sort: "trust" }];
   return html`<nav class="quick" aria-label="${t("quick.label")}">
-    <a class="quick-ready" data-reliable href="${link("suppliers", params, reliable ? { reliable: "", sells: "", sort: "" } : toReliable)}" ${reliable && html`aria-current="true"`}>${icon("shield")}<span>${t("quick.reliable")}</span><b>${formatNumber(count(params, reliable ? {} : toReliable))}</b></a>
-    <a class="quick-ready" data-ready href="${link("suppliers", params, ready ? { ready: "", sort: "" } : { ready: "1", sort: "trust", stock: "", unprotected: "" })}" ${ready && html`aria-current="true"`}>${icon("check")}<span>${t("quick.ready")}</span><b>${formatNumber(tally(ready ? params : new URLSearchParams(link("suppliers", params, { stock: "", unprotected: "" }).split("?")[1]), "ready", ["1"]).get("1")!)}</b></a>
+    <a class="quick-ready" data-reliable href="${link("suppliers", params, reliable ? { reliable: "", sells: "", sort: "" } : toReliable)}" ${reliable && html`aria-current="true"`}>${icon("shield")}<span>${t("quick.reliable", { n: RELIABLE_SCORE })}</span><b>${formatNumber(count(params, reliable ? {} : toReliable))}</b></a>
+    <a class="quick-ready" data-ready href="${link("suppliers", params, ready ? { ready: "", sort: "" } : { ready: "1", sort: "trust", stock: "", unprotected: "" })}" ${ready && html`aria-current="true"`}>${icon("check")}<span>${t("quick.ready.score", { n: READY_SCORE })}</span>${readyCount({ shelf: inReady.filter((f) => f.ready === "in_stock").length, preorder: inReady.filter((f) => f.ready === "preorder").length })}</a>
     <a class="quick-ready" data-unprotected href="${link("suppliers", params, bare ? { unprotected: "", sort: "" } : toBare)}" ${bare && html`aria-current="true"`}>${icon("card")}<span>${t("quick.unprotected")}</span><b>${formatNumber(count(params, bare ? {} : toBare))}</b></a>
     ${pick(icon("globe"), t("to.all"), { to: "all", country: kept, ...(listed && { ready: "", reliable: "", unprotected: "", sells: "", sort: "" }) }, to === "all" && !local && !listed)}
     ${pick(flag("IL"), t("quick.local"), { to: "all", country: "IL" }, local)}
@@ -84,7 +86,7 @@ function reliableHead(params: URLSearchParams): Html {
   const bare = matches(new URLSearchParams({ unprotected: "1" })).length;
   const game = (answers(params).get("sells") ?? []).includes("naruto");
   const choice = (sells: string, label: string, on: boolean) => html`<a class="button" href="${link("suppliers", params, { sells })}" ${on && html`aria-current="true"`}>${label} <b>${formatNumber(count(params, { sells }))}</b></a>`;
-  return html`<section class="reliable-head card" aria-label="${t("quick.reliable")}">
+  return html`<section class="reliable-head card" aria-label="${t("quick.reliable", { n: RELIABLE_SCORE })}">
     <p class="reliable-count"><b>${t("reliable.count", { n: here, goal: RELIABLE_GOAL })}</b></p>
     <span class="meter" aria-hidden="true"><i style="width:${Math.min(100, (100 * here) / RELIABLE_GOAL)}%"></i></span>
     <p>${tn("reliable.more", all - here)}</p>
@@ -155,7 +157,7 @@ function facets(params: URLSearchParams, shown: number): Html {
       <label>${t("stock.set")} <select name="set">${options([["", t("stock.set.all")], ...[...SETS].toReversed().map(([id, p]): [string, string] => [id, p.code ? `${p.code} ${p.name}` : p.name])], askedSet(params) ?? "")}</select></label>
       <label>${t("filter.sort")} <select name="sort">${SORTS.map((s) => html`<option value="${s}" ${s === (params.get("sort") ?? "") && "selected"}>${t(`sort.${s || "groups"}`)}</option>`)}</select></label>
       ${select(t("cred.filter"), "trust", bandOptions(), params)}
-      ${boxes("reliable", [["1", t("quick.reliable")]])}${boxes("unprotected", [["1", t("quick.unprotected")]])}${boxes("ready", [["1", t("quick.ready")]])}${words("stock", STOCKS, (v) => t(`stock.${v as "open"}`), t("stock.label"))}<p class="fine">${t("stock.help")}</p></div>
+      ${boxes("reliable", [["1", t("quick.reliable", { n: RELIABLE_SCORE })]])}${boxes("unprotected", [["1", t("quick.unprotected")]])}${boxes("ready", [["1", t("quick.ready.score", { n: READY_SCORE })]])}${words("stock", STOCKS, (v) => t(`stock.${v as "open"}`), t("stock.label"))}<p class="fine">${t("stock.help")}</p></div>
     ${group("shipping", html`${reach("israel")}${reach("usa")}${reach("europe")}${boxes("netherlands", [["1", t("facet.netherlands")]])}${reach("shipmycards")}${boxes("shipcheck", [["1", t("facet.shipcheck")]])}`)}
     ${group("origin", html`${boxes("origin", [...some(all.flatMap((f) => f.origins)).map(land), ["unknown", t("facet.origin.unknown")]])}${boxes("country", countries.map(land), t("facet.country"), 6)}`)}
     ${group("supplier", html`${words("verified", ["listed", "bandai", "check"], said("facet.verified"), t("facet.verified"))}
@@ -217,7 +219,7 @@ const table = (shown: Facts[], chosen: string[]): Html => html`<div class="table
       <td data-label="${t("cred.title")}"><a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBadge(f.trust)}</a></td>
       <td data-label="${t("filter.rating")}">${reviewFigure(f)}</td>
       <td data-label="${t("col.languages")}">${editionsOf(f).map((l) => language(l))}${!editionsOf(f).length && html`<span class="muted">${t("unknown")}</span>`}</td>
-      <td data-label="${t("col.premium")}">${low ? html`${stockOf(low.offer) !== "out" && premiumBadge(offerPremium(low.offer))}<small class="block muted">${offerName(low.product, low.offer.unit, low.offer)}, ${priceText(low.offer.price!)}${stockOf(low.offer) === "out" && html`, ${t("stock.out")}`}</small>` : html`<span class="muted">${t("price.none")}</span>`}</td>
+      <td data-label="${t("col.premium")}">${low ? html`${stockOf(low.offer) !== "out" && premiumBadge(offerPremium(low.offer))}<small class="block muted">${offerName(low.product, low.offer.unit, low.offer)}, ${priceText(low.offer.price!)}${priceNotes(low.offer)}${stockOf(low.offer) === "out" && html`, ${t("stock.out")}`}</small>` : html`<span class="muted">${t("price.none")}</span>`}</td>
       <td class="checked">${f.checked && formatStamp(f.checked)}</td>
       <td>${compareButton(s, chosen)}</td></tr>`;
   })}</tbody>
@@ -242,7 +244,7 @@ const FIRST = 20;
 function cards(shown: Facts[], params: URLSearchParams): Html {
   const [chosen, to, sort] = [picked(params), choiceOf(params), params.get("sort")];
   const lines = (all: Facts[]) => html`<ul class="orders">${all.map((f) => storeRow(f, compareButton(f.s, chosen), to, isReliable(params) ? "reliable" : isUnprotected(params) ? "unprotected" : isReady(params) ? "ready" : null))}</ul>`;
-  const grid = (all: Facts[]) => html`${lines(all.slice(0, FIRST))}${all.length > FIRST && html`<details class="orders-rest"><summary>${tn("stores.more", all.length - FIRST)}</summary>${lines(all.slice(FIRST))}</details>`}`;
+  const grid = (all: Facts[]) => firstOf(all, FIRST, lines, (n) => tn("stores.more", n));
   if (sort === "status") return html`${STATUS_GROUPS.map(([key, test]) => {
     const group = shown.filter((f) => test(f.s));
     return group.length > 0 && html`<h2 class="group-title">${t(`suppliers.group.${key}`)} <span class="tab-count">${group.length}</span></h2>${grid(group)}`;
@@ -250,13 +252,12 @@ function cards(shown: Facts[], params: URLSearchParams): Html {
   // Stores where nothing of the game was found stand last, whatever their score.
   const without = shown.filter((f) => f.stock === "none");
   if (isReliable(params)) {
-    // The list was asked for whole, so nothing of it waits behind a press.
     const [here, others] = [shown.filter((f) => f.s.naruto_listed || f.leads.length > 0), shown.filter((f) => !f.s.naruto_listed && !f.leads.length)];
-    return html`${([["reliable.game", null, here], ["reliable.other", "reliable.other.why", others]] as const).map(([title, why, group]) => group.length > 0 && html`<h2 class="group-title">${t(title)} <span class="tab-count">${group.length}</span></h2>${why && html`<p class="group-why">${t(why)}</p>`}${lines(group)}`)}`;
+    return html`${([["reliable.game", null, here], ["reliable.other", "reliable.other.why", others]] as const).map(([title, why, group]) => group.length > 0 && html`<h2 class="group-title">${t(title)} <span class="tab-count">${group.length}</span></h2>${why && html`<p class="group-why">${t(why)}</p>`}${grid(group)}`)}`;
   }
   if (isUnprotected(params)) return html`${([["fair", true], ["high", false], ["unknown", null]] as const).map(([name, fair]) => {
     const group = shown.filter((f) => fairPrice(f) === fair);
-    return group.length > 0 && html`<h2 class="group-title">${t(`unprotected.${name}`)} <span class="tab-count">${group.length}</span></h2><p class="group-why">${t(`unprotected.${name}.why`, { n: bands().edges[0] })}</p>${lines(group)}`;
+    return group.length > 0 && html`<h2 class="group-title">${t(`unprotected.${name}`)} <span class="tab-count">${group.length}</span></h2><p class="group-why">${t(`unprotected.${name}.why`, { n: bands().edges[0] })}</p>${grid(group)}`;
   })}`;
   if (isReady(params) && sort !== "best") return grid(shown);
   if (!sort || sort === "groups") return html`${GROUPS.map(([key, n, test]) => {
@@ -298,7 +299,7 @@ export const suppliersView: View = {
           ${params.get("sort") === "best" && html`<details class="how-best"><summary>${t("sort.why")}</summary><p class="fine">${t("sort.why.text", { ...WEIGHTS, place: t(`place.${to === "usa" || to === "europe" || to === "shipmycards" ? to : "israel"}`) })}</p></details>`}
           ${askedSet(params) && params.get("sort") !== "best" && !answers(params).has("stock") && shown.length > 0 && !shown.some((f) => f.stock === "open") && html`<p class="notice no-open">${icon("clock")}<span>${t("stock.noopen")}</span></p>`}
           ${layout === "map" && mapSwitch(params, shown)}
-          ${!shown.length ? empty(isUnprotected(params) ? t("unprotected.none") : isReady(params) ? t("quick.ready.none", { n: READY_SCORE }) : t("suppliers.none"), { text: t("do.clear.filters"), hash: "#/suppliers?to=all" }) : layout === "table" ? table(shown, picked(params)) : cards(shown, params)}
+          ${!shown.length ? empty(isUnprotected(params) ? t("unprotected.none") : isReady(params) ? t("quick.ready.none", { n: READY_SCORE }) : t("suppliers.none"), { text: t("do.clear.filters"), hash: "#/suppliers?to=all" }) : layout === "table" ? firstOf(shown, 40, (some) => table(some, picked(params)), (n) => tn("stores.more", n)) : cards(shown, params)}
           <details class="orders-rest numbers"><summary>${t("quick.numbers")}</summary>${dashboard(params)}${destinations(params)}</details>
           <p><a href="#/map?tab=forwarders">${t("ship.forwarders")}</a></p>
         </div>

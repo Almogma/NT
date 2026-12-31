@@ -220,8 +220,19 @@ PRICE_LABELS = ("MSRP", "希望小売価格", "建議售價", "建議零售價")
 SYMBOLS = {"$": "USD", "¥": "JPY", "￥": "JPY", "円": "JPY", "€": "EUR", "£": "GBP"}
 NUMBER = r"(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)"
 # Regional dollars come first, so that "HK$40" is never read as 40 US dollars.
-DOLLARS = {"HK$": "HKD", "NT$": "TWD", "S$": "SGD", "A$": "AUD", "C$": "CAD", "US$": "USD"}
-BEFORE = re.compile(rf"(HK\$|NT\$|US\$|S\$|A\$|C\$|(?<![A-Za-z])[$¥￥€£])\s*{NUMBER}(?![\d,])")
+DOLLARS = {
+    "CA$": "CAD",
+    "AU$": "AUD",
+    "HK$": "HKD",
+    "NT$": "TWD",
+    "S$": "SGD",
+    "A$": "AUD",
+    "C$": "CAD",
+    "US$": "USD",
+}
+BEFORE = re.compile(
+    rf"((?<![A-Za-z])(?:CA|AU|HK|NT|US|S|A|C)\$|(?<![A-Za-z])[$¥￥€£])\s*{NUMBER}(?![\d,])"
+)
 AFTER = re.compile(rf"(?<![\d,.]){NUMBER}\s*(USD|EUR|GBP|JPY|SGD|HKD|TWD|MYR|AUD|CAD|円)")
 UNITS = (
     (r"\b(?:per|1|/)\s*pack\b|/\s*pack\b|1\s*パック|パック(?:あたり|単価)|每包", "booster_pack"),
