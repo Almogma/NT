@@ -1190,7 +1190,7 @@ fieldset.stack legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 /* The footer starts below the first screen, so it does not jump when a page is drawn. */
 #main { min-height: 100vh; }
 /* Long lists draw what is near the screen first. */
-.suppliers:not(.row-scroll) > .card, .leads > .card, .posts > li { content-visibility: auto; contain-intrinsic-size: auto 460px; }
+.suppliers:not(.row-scroll) > .card, .leads > .card, .posts > li { content-visibility: auto; contain-intrinsic-size: auto 620px; }
 .suppliers:not(.row-scroll) > .card { contain-intrinsic-size: auto 760px; }
 
 /* Launch center */
