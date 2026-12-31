@@ -268,6 +268,7 @@ export const intel = {
   "ops.measure.offers_read": ["Open offers read lately", "הצעות פתוחות שנקראו לאחרונה"],
   "ops.measure.passes": ["Passes in 24 hours, of those planned", "סבבים ב-24 שעות, מתוך המתוכנן"],
   "ops.measure.runs_failed": ["Runs that failed", "ריצות שנכשלו"],
+  "ops.measure.changes_kept": ["Grades kept in the lasting history", "דירוגים שנשמרו בהיסטוריה הקבועה"],
   "ops.measure.offers_checked": ["Offers whose product was checked", "הצעות שזהות המוצר בהן נבדקה"],
   "ops.measure.waiting_review": ["Waiting for a person", "מחכים לבדיקה של אדם"],
   "ops.measure.telegram_sent": ["Accepted by Telegram in 24 hours", "התקבלו בטלגרם ב-24 שעות"],

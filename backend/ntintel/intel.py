@@ -21,7 +21,7 @@ from ntintel.grade import DANGER, GRADES, Grade
 from ntintel.health import Channel
 from ntintel.history import Change
 from ntintel.items import Text
-from ntintel.operations import BotDelivery, Collected, Operations, operations
+from ntintel.operations import BotDelivery, Collected, Kept, Operations, operations
 from ntintel.opportunities import Opportunities, Opportunity
 from ntintel.risks import Signal, signals
 from ntintel.rules import rules
@@ -212,8 +212,11 @@ def build(
     channels: Iterable[Channel],
     now: datetime,
     trust: Trust | None = None,
+    history: Kept | None = None,
 ) -> tuple[Intel, Profiles]:
-    return Builder(data, ranked, changes, sites, now, trust).run(runs, sources, bot, channels)
+    return Builder(data, ranked, changes, sites, now, trust).run(
+        runs, sources, bot, channels, history
+    )
 
 
 class Builder:
@@ -248,6 +251,7 @@ class Builder:
         sources: list[tuple[int, int | None]],
         bot: BotDelivery | None,
         channels: Iterable[Channel],
+        history: Kept | None = None,
     ) -> tuple[Intel, Profiles]:
         profiles = self._profiles()
         reviews = self._reviews(profiles)
@@ -273,6 +277,7 @@ class Builder:
             bot,
             next((c.last_error is not None for c in channels if c.channel == "discord"), None),
             self.now,
+            history,
         )
         intel = Intel(
             generated_at=self.now,

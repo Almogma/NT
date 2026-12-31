@@ -9,7 +9,7 @@
     "build:desk": "vite build --config desk/vite.config.ts",
     "build:bot": "vite build --config telegram/vite.config.ts",
     "preview": "vite preview",
-    "test": "vitest run src desk telegram catalog && VITE_GAME=one-piece vitest run src/data.he.test.ts src/games.test.ts",
+    "test": "vitest run src desk telegram catalog history && VITE_GAME=one-piece vitest run src/data.he.test.ts src/games.test.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {

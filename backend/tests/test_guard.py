@@ -162,6 +162,7 @@ def test_the_bots_own_count_of_messages_is_kept(tmp_path, monkeypatch):
     answer = Bot(connected=True, last_run_at=datetime.now(UTC), delivery={"sent": 9, "failed": 1})
     monkeypatch.setenv("TELEGRAM_BOT_TOKEN", TOKEN)
     monkeypatch.setattr(guard, "ask", lambda *_: answer)
+    monkeypatch.setattr(guard, "ask_history", lambda *_: None)
     monkeypatch.setattr(guard.alerts, "configured", lambda *_: {})
     monkeypatch.setattr("sys.argv", ["guard", str(tmp_path)])
     assert guard.main() == 0
@@ -174,6 +175,7 @@ def channels(monkeypatch):
     found = Channels()
     monkeypatch.setattr(guard, "_senders", lambda client: found.senders())
     monkeypatch.setattr(guard, "ask", lambda *_: bot())
+    monkeypatch.setattr(guard, "ask_history", lambda *_: None)
     monkeypatch.setattr(guard, "faults", lambda *_: {})
     monkeypatch.setattr(guard, "games_stopped", lambda *_: {})
     monkeypatch.setattr(keep, "refusals", lambda _: [])

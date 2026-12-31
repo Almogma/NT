@@ -39,6 +39,7 @@ A message that fails, or waits for quiet hours to end, is tried again for three 
 | `cards.json` | `cards.py` | The open offers of shops scored 70 or more, as the bot shows them. For a product that none of them sells, one other offer gives its reference price |
 | `health.json` | `health.py` | When the last pass ran, when the next is due, and what failed. Also in live.json |
 | `watchdog.json` | `guard.py` | Which faults of the bot were told, and since when |
+| `ledger.json` | `ledger.py` | One file for all the games: how each offer is graded in this pass, and two weeks of readings, for the [lasting history](HISTORY.md) |
 | `runs.json` | `runs.py` | Real runs of both agents, failures too |
 
 ### eBay

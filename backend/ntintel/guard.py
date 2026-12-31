@@ -4,8 +4,9 @@ not published.
 
 A part that stopped cannot say so. The bot's Worker tells when GitHub's passes stop. This tells when
 the Worker stops, when its messages fail, when the short passes that it starts do not come, and when
-the pages of another game are read no more, because the Worker looks only at Naruto's. It
-writes to Discord, and to Telegram without the Worker. Each fault is told once and so is its end.
+the pages of another game are read no more, because the Worker looks only at Naruto's. And when
+the history, a Worker of its own, takes nothing in any more (HISTORY.md). It writes to Discord, and
+to Telegram without the Worker. Each fault is told once and so is its end.
 
 watchdog.json, beside the monitoring's other files, remembers what was told. It is public, so it
 holds no address and no text of an error.
@@ -28,7 +29,7 @@ from ntintel.direct import address
 from ntintel.games import read_games
 from ntintel.health import STOPPED_AFTER, Health
 from ntintel.items import Text
-from ntintel.operations import BotDelivery
+from ntintel.operations import HISTORY_LATE, BotDelivery, Kept
 from ntintel.runs import write
 
 log = logging.getLogger(__name__)
@@ -41,7 +42,9 @@ AHEAD = timedelta(minutes=10)  # clocks differ by seconds
 QUICK_LATE = timedelta(minutes=45)  # a short pass comes every three minutes, but not in a whole one
 ASKED_AGAIN = (5, 15)  # seconds, before a silent bot counts as stopped
 
-# "bot", "sending", "quick", "saving", "clock", or "game:" and the id of a game
+BOT, HISTORY = "tcg-ma-bot", "tcg-ma-history"  # the names of the Workers
+
+# "bot", "sending", "quick", "saving", "clock", "history", or "game:" and the id of a game
 Fault = str
 WORDS: dict[Fault, tuple[Text, Text]] = {
     "bot": (
@@ -75,6 +78,15 @@ WORDS: dict[Fault, tuple[Text, Text]] = {
         ),
         Text(en="What the checks find is saved again", he="ממצאי הבדיקות שוב נשמרים"),
     ),
+    "history": (
+        Text(
+            en="The lasting history takes nothing in. The checks and the alerts go on, and what it"
+            " missed is filled in by itself if it works again within two weeks.",
+            he="ההיסטוריה הקבועה הפסיקה להתעדכן. הבדיקות וההתראות נמשכות, ומה שחסר יושלם לבד אם"
+            " התקלה תיפתר תוך שבועיים.",
+        ),
+        Text(en="The lasting history is kept again", he="ההיסטוריה הקבועה שוב מתעדכנת"),
+    ),
     "clock": (
         Text(
             en="A check was saved with a time that has not come yet, because a clock was ahead. The"
@@ -93,9 +105,9 @@ GAME_WORDS = (
     Text(en="The checks of {name} are back", he="הבדיקות של {name} חזרו"),
 )
 # The bot itself tells Telegram of these.
-ONLY_DISCORD: tuple[Fault, ...] = ("quick", "clock")
-ALONE: tuple[Fault, ...] = ("bot", "saving", "clock")  # known also while the bot is down
-LATER: tuple[Fault, ...] = ("saving", "clock")  # that an older version does not know
+ONLY_DISCORD: tuple[Fault, ...] = ("quick", "clock", "history")
+ALONE: tuple[Fault, ...] = ("bot", "saving", "clock", "history")  # known also while the bot is down
+LATER: tuple[Fault, ...] = ("saving", "clock", "history")  # that an older version does not know
 
 
 class Model(BaseModel):
@@ -117,6 +129,7 @@ class Told(Model):
 class Watchdog(Model):
     checked_at: AwareDatetime | None = None
     delivery: BotDelivery | None = None  # counts only, of the last answer
+    history: Kept | None = None  # what the history's Worker last said
     faults: list[Told] = []
     # Apart, because an older version knows only its own faults: those of games, and LATER.
     games: list[Told] = []
@@ -152,6 +165,19 @@ def ask(client: httpx.Client, token: str, sleep: Callable = clock.sleep) -> Bot 
         if wait:
             sleep(wait)
     return None
+
+
+def ask_history(client: httpx.Client, token: str) -> Kept | None:
+    """None when it did not answer, or has taken nothing in yet. It lives beside the bot."""
+    try:
+        event = address(client, token)
+        if not event.startswith(f"https://{BOT}."):
+            return None
+        place = event.removesuffix("/event").replace(f"//{BOT}.", f"//{HISTORY}.", 1)
+        answer = client.get(place + "/health")
+        return Kept.model_validate_json(answer.content) if answer.status_code == 200 else None
+    except (httpx.HTTPError, httpx.InvalidURL, ValidationError, ValueError, AttributeError):
+        return None  # Its text may hold the token or the address.
 
 
 def faults(bot: Bot | None, health: Health | None, now: datetime) -> dict[Fault, datetime | None]:
@@ -311,8 +337,12 @@ def main() -> int:
         bot = ask(client, token) if token else None
         if token:
             down |= faults(bot, health, now)
+            memory.history = ask_history(client, token) or memory.history
         else:
             print("no bot is set up")
+        kept = memory.history  # A history that never began is not one that stopped.
+        if kept and now - kept.last_at > HISTORY_LATE:
+            down["history"] = kept.last_at
         if bot and bot.delivery:
             told = bot.delivery
             memory.delivery = BotDelivery(
