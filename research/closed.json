@@ -794,5 +794,9 @@
   {
     "host": "ilbossdeltcg.it",
     "reason": "Its terms bar robots, scraping and AI tools."
+  },
+  {
+    "host": "flinchcollectibles.com.au",
+    "reason": "Its terms bar crawling and scraping."
   }
 ]
