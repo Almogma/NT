@@ -90,6 +90,7 @@ class Delivery(Model):
     at: AwareDatetime
     result: Literal["sent", "failed", "dead"]
     items: int = 1
+    ids: list[str] = []  # Discord's own of its messages
 
 
 class Worker(Model):

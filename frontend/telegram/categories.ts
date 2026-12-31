@@ -36,14 +36,16 @@ export const CATEGORY_IDS = Object.keys(CATEGORIES) as Category[];
 export const isCategory = (id: string): id is Category => Object.hasOwn(CATEGORIES, id);
 
 const NEWS = new Set(["update", "social"]);
+/** News of One Piece without a card names its offers under it, and the monitoring names only what the owner asked for there: a shop that was found credible, with what is open at it, or a list of what was too much at once. */
+const names = ({ card, category, key, also }: Partial<Event>): boolean => !card && Boolean(also?.length) && (category === "new_supplier" || key === "rest");
 /**
  * Everything that a piece of news is about: its own category, and what its tags add. The monitoring puts the tag "push" on what
  * the owner should hear of without asking.
  */
-export function about(event: Pick<Event, "category" | "tags" | "card" | "game">): string[] {
+export function about(event: Pick<Event, "category" | "tags" | "card" | "game"> & Partial<Pick<Event, "key" | "also">>): string[] {
   const { category, tags = [] } = event;
   // Another game has one switch for all, and only what the owner asked of it passes.
-  if ((event.game ?? event.card?.game) === ONE_PIECE) return tags.includes("push") && event.card && isBlister(event.card) ? ["one_piece"] : [];
+  if ((event.game ?? event.card?.game) === ONE_PIECE) return tags.includes("push") && (event.card ? isBlister(event.card) : names(event)) ? ["one_piece"] : [];
   const all = [category, ...tags];
   if (!tags.includes("push")) return all;
   if (category === "official" || (category === "new_product" && !event.card)) return [...all, "official"];

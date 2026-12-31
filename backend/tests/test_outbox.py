@@ -703,6 +703,70 @@ def test_what_is_marked_is_sent_once_and_waits_when_the_channel_is_down(days):
     assert "הבוקס חזר" in embed["title"] and "https://shop.test/2" in json.dumps(embed)
 
 
+def test_what_waited_is_sent_only_if_it_still_holds(days, data):
+    run, calls = days.check(hours=1, ratings=GOOD), []
+
+    def answer(request):
+        calls.append(json.loads(request.content))
+        return httpx.Response(200, json={"id": "77"})
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    base = next(o for o in days.files.opportunities.items if o.supplier and o.unit)
+    fine = base.model_copy(
+        update={"id": "open", "state": "preorder", "credibility": 90, "gates": []}
+    )
+    offers = [
+        fine,
+        fine.model_copy(update={"id": "closed", "state": "unknown"}),
+        fine.model_copy(update={"id": "weak", "credibility": 69}),
+    ]
+    about = {"url": "https://site.test/#/opportunities?id=closed", "title": WORDS}
+    shop = {"id": "x"}
+    queue = [
+        *(
+            push(id, ref=id, supplier=shop, also=[about])
+            for id in ("open", "closed", "weak", "gone")
+        ),
+        push("old", supplier=shop).model_copy(update={"at": NOW - 13 * HOUR}),
+        push("official").model_copy(update={"at": NOW - 13 * HOUR}),
+    ]
+    for e in queue[:4]:
+        e.card = {"id": e.ref}
+    kept = outbox.still_true(queue, offers, NOW)
+    assert [e.id for e in kept] == ["open", "official"] and kept[0].also == []
+    assert [e.id for e in outbox.still_true(queue, None, NOW)] == [
+        *("open", "closed", "weak", "gone"),
+        "official",
+    ]
+
+    run.now, run.state.deliveries = NOW + HOUR, []
+    run.state.pending["discord"] = ["closed", "old", "lost", "official"]
+    cloud.notify(run, DISCORD, client, test=False, problems=[], queue=queue, offers=offers)
+    [body] = calls
+    assert len(body["embeds"]) == 1 and run.state.pending["discord"] == []
+    noted = [(d.result, d.items, d.ids) for d in run.state.deliveries]
+    assert noted == [("dead", 3, []), ("sent", 1, ["77"])]
+
+
+def test_a_burst_never_pushes_out_what_the_owner_must_hear():
+    box = Outbox(generated_at=NOW)
+    waiting = [push(f"p{n}") for n in range(3)]
+    box.add([*waiting, *(event(id=f"q{n}", key=f"q{n}") for n in range(300))], 24 * HOUR, NOW)
+    later = NOW + HOUR
+    many = [
+        event(id=f"n{n}", key=f"n{n}", at=later, tags=["push"], card={"supplier": {"id": f"s{n}"}})
+        for n in range(1000)
+    ]
+    box.add(many, 24 * HOUR, later)
+    ids = [e.id for e in box.events]
+    pushed = [e for e in box.events if "push" in e.tags]
+    assert len(ids) == outbox.MOST and len(pushed) == 3 + MOST_AT_ONCE + 1
+    assert ids[:3] == ["p0", "p1", "p2"] and not any(id.startswith("q") for id in ids)
+    assert len(pushed[-1].also) == 1000 - MOST_AT_ONCE
+    text = discord.event(pushed[-1], "en")["description"]
+    assert "and 986 more" in text and "#/changes" in text and len(text) < 4096
+
+
 @pytest.mark.parametrize(
     ("hour", "last", "due"),
     [
@@ -742,6 +806,22 @@ def test_the_round_up_tells_what_changed_what_is_open_and_what_is_awaited(days, 
     quiet = discord.Roundup(NOW, NOW, 9, 2, [], [], [], [], 0)
     said = discord.roundup(quiet, "en")["description"]
     assert "9 pages" in said and "Nothing new" in said
+
+
+def test_a_round_up_that_may_have_arrived_is_not_sent_again(days, no_waiting):
+    run, calls = days.check(), []
+
+    def answer(request):
+        calls.append(request)
+        raise httpx.ReadTimeout("late")
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    run.now = NOW.replace(hour=12)
+    run.state.round = cloud.Round(sent_at=NOW - HOUR)
+    with pytest.raises(AlertError):
+        cloud.send_roundup(run, days.files, {}, DISCORD, client)
+    assert not cloud.send_roundup(run, days.files, {}, DISCORD, client)
+    assert len(calls) == 2
 
 
 def test_another_game_adds_only_what_was_asked_for(days, tmp_path, monkeypatch):

@@ -1,7 +1,7 @@
 /** What the owner asked of the bot. The site packs it into a link, and the bot keeps the only true copy. */
 import { ABOUT_OFFERS, CATEGORY_IDS, MODES, about, isCategory, type Category, type Mode } from "./categories";
 import { ships } from "./shipping";
-import { usable, vouched } from "./trust";
+import { ONE_PIECE, usable, vouched } from "./trust";
 import type { Event } from "./types";
 
 export const LANGUAGES = ["he", "en"] as const;
@@ -116,6 +116,9 @@ export interface Marks {
 }
 export type Decision = { send: "now" } | { send: "later"; at: number } | { send: "no"; because: string };
 
+/** One switch is for all of One Piece, whichever way it comes. */
+export const silenced = (event: Pick<Event, "game" | "card">, { categories }: Settings): boolean => (event.game ?? event.card?.game) === ONE_PIECE && !categories.includes("one_piece");
+
 /** `waited` is for news that was held already, so its turn has come unless these are quiet hours. */
 export function decide(event: Event, settings: Settings, marks: Marks, now: number, waited = false, radar = false): Decision {
   const no = (because: string): Decision => ({ send: "no", because });
@@ -129,6 +132,7 @@ export function decide(event: Event, settings: Settings, marks: Marks, now: numb
   const wanted = card && (marks.followed.has(card.product.id) || marks.saved.has(card.id));
   if (!wanted) {
     // A price drop of a sealed case is news for whoever asked for sealed cases only.
+    if (silenced(event, settings)) return no("category");
     if (!radar && !about(event).some((c) => isCategory(c) && settings.categories.includes(c))) return no("category");
     if (card && ABOUT_OFFERS.has(event.category)) {
       // What is not known does not pass.

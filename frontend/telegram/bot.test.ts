@@ -136,7 +136,7 @@ test("an alert has the lines that the owner asked for, in their order, under a l
   expect(m.large).toBe(true);
   expect(m.text.split("\n").map((l) => l.replace(/<[^>]*>/g, ""))).toEqual([
     "🇯🇵 Tom &amp; &lt;Jerry&gt; · 🟢 Back in stock / Pre-order open", expect.stringContaining("ENTER: Naruto Uzumaki"), "💰 ₪327 · $109 USD · NT-01 English",
-    "🎯 6% below our estimate", "🏠 At least ₪437 to your door directly from the store (estimate without shipping to your door)", "🛡 92/100 · 🚚 Israel ✅ USA ✅",
+    "🎯 6% below our estimate", "🏠 At least ₪437 to your door directly from the store (estimate without shipping to your door)", "🛡 92/100 · 🚚 Israel ✅ USA ✅", "💳 PayPal ✅ · 📊 Allocation: High · 🕐 24/12, 17:00",
   ]);
   expect(m.text).toMatch(/<a href="https:[^"]+">/);
   expect(m.buttons.map((r) => r.length)).toEqual([2]);
@@ -501,7 +501,7 @@ test("only Telegram may call the bot", async () => {
 });
 
 const mail = (more: object = {}, key = "k") => new Request("https://bot.example/mail", { method: "POST", headers: { authorization: `Bearer ${key}` }, body: JSON.stringify({ id: "m1", from: "Tom <news@mail.shop.example>", subject: "Back in stock", at: new Date(NOW).toISOString(), ...more }) });
-const post = (request: Request) => onMail(env, { call, store }, request, NOW);
+const post = (request: Request, now = NOW) => onMail(env, { call, store }, request, now);
 
 test("a shop's mail becomes one push, however often it is sent", async () => {
   expect(await post(mail())).toBe(401); // no key was made
@@ -512,7 +512,8 @@ test("a shop's mail becomes one push, however often it is sent", async () => {
   fail = new TelegramError("sendMessage: 500", 500);
   expect(await post(mail())).toBe(503);
   fail = null;
-  expect([await post(mail()), await post(mail())]).toEqual([200, 200]);
+  // The script comes again a minute later.
+  expect([await post(mail(), NOW + 60_000), await post(mail(), NOW + 60_000)]).toEqual([200, 200]);
   expect(calls).toHaveLength(1);
   expect(calls[0]!.body.text).toContain("Tom &amp; &lt;Jerry&gt;");
   expect(calls[0]!.body.reply_markup.inline_keyboard[0][0].url).toBe("https://shop.example/");
@@ -706,7 +707,7 @@ test("only the owner can opt into radar, and opening a deep link leaves it off",
 });
 
 test("radar uses one queue, honors mutes and filters and includes One Piece boxes", async () => {
-  await store.put("settings", JSON.stringify(settings({ images: false, categories: [], frequency: "daily", destinations: "direct" })));
+  await store.put("settings", JSON.stringify(settings({ images: false, categories: ["one_piece"], frequency: "daily", destinations: "direct" })));
   await write("/radar on");
   const fresh = exampleEvent("restock", new Date(NOW));
   const card = fresh.card!;

@@ -9,6 +9,12 @@ export const vouched = (event: Event): boolean => {
   const shop = event.card?.supplier ?? event.supplier;
   return shop ? reliable(shop) : !OF_A_SHOP.has(event.category) || (event.tags?.includes("push") ?? false);
 };
+/** Whether every part that is read of a card is there. A file of another version may lack one, and what cannot be read is neither listed nor told. */
+export const whole = (card: unknown): card is Card => {
+  const { id, product, price, shipping, purchase, verification } = (card ?? {}) as Partial<Card>;
+  return typeof id === "string" && typeof product?.id === "string" && typeof product.name === "string" && typeof product.language === "string"
+    && Boolean(price) && (price!.minor === null || Number.isFinite(price!.minor)) && Boolean(shipping) && typeof purchase?.state === "string" && !Number.isNaN(Date.parse(verification?.verified_at ?? ""));
+};
 /** A shop with a good score, and no open question that holds the offer back. */
 export const trusted = (card: Card): boolean => reliable(card.supplier) && card.tier !== "needs_verification" && card.tier !== "expired";
 export const OPEN = new Set(["preorder", "in_stock"]);

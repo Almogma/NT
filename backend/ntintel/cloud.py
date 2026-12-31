@@ -2096,7 +2096,13 @@ def send_roundup(
         blisters_waiting=len(awaited),
         first=counted.sent_at is None,
     )
-    alerts.post_discord(client, env, [discord.roundup(told, alerts.read_settings(env).language)])
+    try:
+        shown = discord.roundup(told, alerts.read_settings(env).language)
+        alerts.post_discord(client, env, [shown])
+    except alerts.AlertError as error:
+        if error.settled:  # it may have arrived
+            run.state.round = Round(sent_at=run.now)
+        raise
     run.state.round = Round(sent_at=run.now)
     return True
 
@@ -2159,18 +2165,23 @@ def share_with_bot(files: daily.Files, parent: Path, now: datetime) -> None:
 
 
 def send_events(
-    run: Pass, name: str, send: alerts.Sender, queue: list[outbox.Event], language: str
+    run: Pass,
+    name: str,
+    send: alerts.Sender,
+    queue: list[outbox.Event],
+    language: str,
+    offers: list[Opportunity] | None = None,  # as they are now
 ) -> alerts.Outcome:
-    """What the queue marks for the owner, and what waits from an earlier pass."""
+    """What the queue marks for the owner, and what waits from an earlier pass and still holds."""
     waiting = {*run.state.pending.get(name, [])}
-    due = [e for e in queue if e.id in waiting or (e.at == run.now and "push" in e.tags)]
+    fresh = [e for e in queue if e.at == run.now and "push" in e.tags]
+    late = outbox.still_true([e for e in queue if e.id in waiting], offers, run.now)
+    if gone := len(waiting - {e.id for e in (*late, *fresh)}):
+        _note(run, name, "dead", gone)
+    due = [*(e for e in late if e not in fresh), *fresh]
     if not due:
         return alerts.Outcome()
-    try:
-        send(alerts.of_events(due, language))
-    except alerts.AlertError as error:
-        return alerts.Outcome(pending=[e.id for e in due], error=str(error))
-    return alerts.Outcome(sent=len(due))
+    return alerts.told(send, alerts.of_events(due, language), [e.id for e in due])
 
 
 def notify(
@@ -2184,6 +2195,7 @@ def notify(
     cards: Mapping[str, dict] | None = None,
     queue: list[outbox.Event] | None = None,
     example: dict | None = None,  # an offer for the test message
+    offers: list[Opportunity] | None = None,
 ) -> None:
     """Send to each channel that has its secrets, and record honestly what happened.
 
@@ -2233,7 +2245,7 @@ def notify(
                 problems.append(f"{name}: {error}")
                 continue
         if queue is not None and not env.get("NOTIFY_RULES", "").strip():
-            outcome = send_events(run, name, send, queue, settings.language)
+            outcome = send_events(run, name, send, queue, settings.language, offers)
             _record(run, channel, outcome, problems)
             continue
         waiting = [*run.state.pending.get(name, []), *(item.id for item in run.found)]
@@ -2250,9 +2262,10 @@ def notify(
 def _record(run: Pass, channel: Channel, outcome: alerts.Outcome, problems: list[str]) -> None:
     name = channel.channel
     run.state.pending[name] = outcome.pending
-    if outcome.error or outcome.sent:
-        _note(run, name, "failed" if outcome.error else "sent", outcome.sent or 1)
+    if outcome.sent:
+        _note(run, name, "sent", outcome.sent, outcome.ids)
     if outcome.error:
+        _note(run, name, "failed", 1)
         channel.last_error = outcome.error
         problems.append(f"{name}: {outcome.error}")
     elif outcome.sent:
@@ -2260,9 +2273,10 @@ def _record(run: Pass, channel: Channel, outcome: alerts.Outcome, problems: list
         log.info("%s: sent", name)
 
 
-def _note(run: Pass, channel: str, result: str, items: int) -> None:
+def _note(run: Pass, channel: str, result: str, items: int, ids: Iterable[str] = ()) -> None:
     kept = [d for d in run.state.deliveries if run.now - d.at < system.KEEP_DELIVERIES]
-    kept.append(system.Delivery(channel=channel, at=run.now, result=result, items=items))  # type: ignore[arg-type]
+    note = system.Delivery(channel=channel, at=run.now, result=result, items=items, ids=[*ids])  # type: ignore[arg-type]
+    kept.append(note)
     run.state.deliveries = kept
 
 
@@ -2543,6 +2557,7 @@ def main() -> int:
             cards={e.ref: e.card for e in files.outbox.events if e.ref and e.card},
             queue=files.outbox.events,
             example=_example(run, files, ratings) if test else None,
+            offers=files.opportunities.items if files.opportunities else None,
         )
         measure_delivery(run, files)
         try:

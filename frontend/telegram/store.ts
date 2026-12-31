@@ -1,9 +1,10 @@
 /** What the bot remembers. See schema.sql. */
 import { restore, type Marks, type Settings } from "./settings";
 import type { Ask } from "./check";
+import { whole } from "./trust";
 import type { Event } from "./types";
 
-export type Status = "new" | "later" | "sending" | "retry" | "sent" | "edited" | "skipped" | "dead" | "old";
+export type Status = "new" | "later" | "sending" | "retry" | "unsure" | "sent" | "edited" | "skipped" | "dead" | "old" | "perhaps";
 export interface Row {
   id: string;
   key: string;
@@ -12,7 +13,15 @@ export interface Row {
   attempts: number;
 }
 export type MarkKind = "followed" | "saved" | "muted";
-export const WAITING = "('new', 'later', 'retry', 'sending')";
+export const WAITING = "('new', 'later', 'retry', 'unsure', 'sending')";
+const TAKEN_FOR = 600_000;
+/** One damaged row may not stop a query over all of them. */
+const inside = (path: string, json = "json"): string => `CASE WHEN json_valid(${json}) THEN json_extract(${json}, '$.${path}') END`;
+/** What broke off last time comes last, or it could stand in the way for ever. Then the critical, and then the oldest. */
+const TURN = (row: string, event: string): string => `${row}.status = 'sending', COALESCE(${inside("critical", `${event}.json`)}, 0) DESC, ${event}.at`;
+
+/** What this version can keep: news that has a name, a time and a kind. The rest of a file is not lost with one that has none. */
+export const sound = (events: unknown): Event[] => (Array.isArray(events) ? (events as (Partial<Event> | null)[]).filter((e): e is Event => [e?.id, e?.key, e?.at, e?.category].every((x) => typeof x === "string")) : []);
 
 /** What the monitoring may tell the owner but not pass on, for a source whose terms say so. */
 export const shared = (event: Event): boolean => !event.tags?.includes("owner-only");
@@ -50,6 +59,11 @@ export class Store {
   }
   put = (key: string, value: string): Promise<unknown> => this.db.prepare("INSERT INTO meta VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value").bind(key, value).run();
   drop = (key: string): Promise<unknown> => this.db.prepare("DELETE FROM meta WHERE key = ?").bind(key).run();
+  /** Writes only when nobody else did meanwhile, so that of two runs one goes on. */
+  swap = async (key: string, before: string | undefined, after: string): Promise<boolean> =>
+    (await this.db.prepare("INSERT INTO meta VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value WHERE meta.value IS ?").bind(key, after, before ?? null).run()).meta.changes > 0;
+  /** True for one caller only. */
+  pick = async (key: string): Promise<boolean> => (await this.db.prepare("DELETE FROM meta WHERE key = ?").bind(key).run()).meta.changes > 0;
 
   /** Turns a mark on or off, and says which it is now. */
   async toggle(kind: MarkKind, id: string, now: number): Promise<boolean> {
@@ -60,7 +74,8 @@ export class Store {
   }
 
   /** Keeps what is new. The same event read twice stays one row. News from before `since` is history. */
-  async add(events: Event[], since: string): Promise<void> {
+  async add(found: Event[], since: string): Promise<void> {
+    const events = sound(found);
     if (!events.length) return;
     // The file holds days of news, and nearly all of it is here already. Writing it all again took most of the 10 ms.
     const { results } = await this.db
@@ -88,15 +103,31 @@ export class Store {
   /** Takes what is due, so that a second run beside this one leaves it alone. A run that broke off gives it back after ten minutes. */
   async take(now: number, most: number): Promise<Row[]> {
     const { results } = await this.db
-      .prepare(`UPDATE events SET status = 'sending', next_at = ?, note = status WHERE id IN (SELECT id FROM events WHERE status IN ${WAITING} AND next_at <= ? ORDER BY at LIMIT ?) RETURNING id, key, json, note AS status, attempts`)
-      .bind(now + 600_000, now, most)
+      .prepare(`UPDATE events SET status = 'sending', next_at = ?, note = status, attempts = attempts + (status = 'sending') WHERE id IN (SELECT id FROM events WHERE status IN ${WAITING} AND next_at <= ? ORDER BY ${TURN("events", "events")} LIMIT ?) RETURNING id, key, json, note AS status, attempts`)
+      .bind(now + TAKEN_FOR, now, most)
       .all<Row>();
     return results;
   }
   /** A retry or a quiet-hour delay can leave an opening queued after the shop closed again. A new price does not end it. */
   async superseded(event: Event): Promise<boolean> {
-    const newer = this.db.prepare("SELECT 1 FROM events WHERE key = ? AND at > ? AND json_extract(json, '$.card.active') = 0 LIMIT 1");
+    const newer = this.db.prepare(`SELECT 1 FROM events WHERE key = ? AND at > ? AND (${inside("card.active")} = 0 OR ${inside("card.purchase.state")} NOT IN ('in_stock', 'preorder')) LIMIT 1`);
     return (await newer.bind(event.key, event.at).first()) !== null;
+  }
+
+  /** Whether the message about this offer tells something newer already. */
+  overtaken = async (event: Event): Promise<boolean> =>
+    (await this.db.prepare("SELECT 1 FROM events WHERE key = ? AND at > ? AND status IN ('sent', 'edited') LIMIT 1").bind(event.key, event.at).first()) !== null;
+  /** What became of offers that somebody has a message about. Another game's file is the only place that says it. */
+  async follow(found: Event[], since: string): Promise<void> {
+    const events = found.filter((e) => e.card && !e.tags?.includes("push"));
+    if (!events.length) return;
+    const { results } = await this.db
+      .prepare(`SELECT DISTINCT e.key FROM events AS e WHERE e.key IN (SELECT value FROM json_each(?)) AND ((e.message_id IS NOT NULL AND e.alone = 1)
+        OR EXISTS (SELECT 1 FROM inbox AS i WHERE i.id = e.id AND i.message_id IS NOT NULL AND i.alone = 1))`)
+      .bind(JSON.stringify([...new Set(events.map((e) => e.key))]))
+      .all<{ key: string }>();
+    const told = new Set(results.map((r) => r.key));
+    await this.add(events.filter((e) => told.has(e.key)), since);
   }
 
   /** One Piece closures can stay outside the main queue. Retire any outstanding radar-only retries. */
@@ -104,8 +135,8 @@ export class Store {
     const readings = events.filter((e) => e.card && !e.card.active).map(({ key, at }) => ({ key, at }));
     if (!readings.length) return;
     await this.db.prepare(`UPDATE events SET status = 'skipped', note = 'superseded'
-      WHERE status IN ('new', 'later', 'retry') AND EXISTS (
-        SELECT 1 FROM json_each(events.json, '$.tags') WHERE value = 'radar-only'
+      WHERE status IN ('new', 'later', 'retry', 'unsure') AND json_valid(json) AND EXISTS (
+        SELECT 1 FROM json_each(CASE WHEN json_valid(events.json) THEN events.json ELSE '{}' END, '$.tags') WHERE value = 'radar-only'
       ) AND EXISTS (
         SELECT 1 FROM json_each(?) WHERE value->>'key' = events.key AND value->>'at' > events.at
       )`).bind(JSON.stringify(readings)).run();
@@ -149,7 +180,14 @@ export class Store {
     this.db.prepare("SELECT id, message_id, alone, json FROM events WHERE key = ? AND message_id IS NOT NULL ORDER BY sent_at DESC LIMIT 1").bind(key).first();
   async since(iso: string): Promise<Event[]> {
     const { results } = await this.db.prepare("SELECT json FROM events WHERE at >= ? ORDER BY at DESC LIMIT 200").bind(iso).all<{ json: string }>();
-    return results.map((r) => JSON.parse(r.json) as Event);
+    return results.flatMap((r) => {
+      try {
+        const event = JSON.parse(r.json) as Event;
+        return event.card && !whole(event.card) ? [] : [event];
+      } catch {
+        return [];
+      }
+    });
   }
   /** False when this mail was taken before. */
   async takeMail(id: string, now: number): Promise<boolean> {
@@ -165,6 +203,20 @@ export class Store {
     return { sent: row?.sent ?? 0, waiting: row?.waiting ?? 0, failed: row?.failed ?? 0 };
   }
 
+  /** For whoever watches the bot from outside: what no switch let through although the monitoring marked it, what may have been lost without an answer,
+   * and how long the oldest news waits. News that is held on purpose counts from the end of its wait. */
+  async backlog(now: number): Promise<{ skipped_push: number; unconfirmed: number; oldest_waiting_minutes: number | null }> {
+    const [lost, oldest] = await this.db.batch<{ skipped: number | null; perhaps: number | null; since: number | null }>([
+      this.db.prepare(`SELECT SUM(CASE WHEN status = 'skipped' AND note = 'category' AND json_valid(events.json) THEN EXISTS (SELECT 1 FROM json_each(events.json, '$.tags') WHERE value = 'push') ELSE 0 END) AS skipped,
+        SUM(status = 'perhaps') AS perhaps FROM events WHERE at > ?`).bind(new Date(now - 86_400_000).toISOString()),
+      this.db.prepare(`SELECT MIN(CASE WHEN status = 'later' THEN next_at WHEN status = 'sending' AND note = 'later' THEN next_at - ${TAKEN_FOR} ELSE (julianday(at) - 2440587.5) * 86400000 END) AS since
+        FROM events WHERE status IN ${WAITING} AND NOT (status = 'later' AND next_at > ?)`).bind(now),
+    ]);
+    const { skipped, perhaps } = lost!.results[0]!;
+    const { since } = oldest!.results[0]!;
+    return { skipped_push: skipped ?? 0, unconfirmed: perhaps ?? 0, oldest_waiting_minutes: since === null ? null : Math.max(0, Math.floor((now - since) / 60_000)) };
+  }
+
   // ---------- Shops that were asked about ----------
 
   /** False when this person has too many waiting. Asking again changes nothing. */
@@ -177,6 +229,8 @@ export class Store {
   }
   asks = async (): Promise<Ask[]> => (await this.db.prepare("SELECT host, chat, at, state FROM asks ORDER BY at").all<Ask>()).results;
   moveAsk = ({ host, chat }: Ask, state: Ask["state"]): Promise<unknown> => this.db.prepare("UPDATE asks SET state = ? WHERE host = ? AND chat = ?").bind(state, host, chat).run();
+  /** As it was, whether it is still there or not. */
+  keepAsk = ({ host, chat, at, state }: Ask): Promise<unknown> => this.db.prepare("INSERT INTO asks VALUES (?, ?, ?, ?) ON CONFLICT (host, chat) DO UPDATE SET state = excluded.state").bind(host, chat, at, state).run();
   forgetAsk = ({ host, chat }: Ask): Promise<unknown> => this.db.prepare("DELETE FROM asks WHERE host = ? AND chat = ?").bind(host, chat).run();
 
   // ---------- Friends ----------
@@ -247,6 +301,10 @@ export class FriendStore extends Store {
   }
   override put = (key: string, value: string): Promise<unknown> => this.db.prepare("INSERT INTO friend_meta VALUES (?, ?, ?) ON CONFLICT (chat, key) DO UPDATE SET value = excluded.value").bind(this.chat, key, value).run();
   override drop = (key: string): Promise<unknown> => this.db.prepare("DELETE FROM friend_meta WHERE chat = ? AND key = ?").bind(this.chat, key).run();
+  override swap = async (key: string, before: string | undefined, after: string): Promise<boolean> =>
+    (await this.db.prepare("INSERT INTO friend_meta VALUES (?, ?, ?) ON CONFLICT (chat, key) DO UPDATE SET value = excluded.value WHERE friend_meta.value IS ?").bind(this.chat, key, after, before ?? null).run()).meta.changes > 0;
+  override overtaken = async (event: Event): Promise<boolean> =>
+    (await this.db.prepare("SELECT 1 FROM events AS e JOIN inbox AS i ON i.id = e.id AND i.chat = ? WHERE e.key = ? AND e.at > ? AND i.status IN ('sent', 'edited') LIMIT 1").bind(this.chat, event.key, event.at).first()) !== null;
   override async toggle(kind: MarkKind, id: string, now: number): Promise<boolean> {
     const gone = await this.db.prepare("DELETE FROM friend_marks WHERE chat = ? AND kind = ? AND id = ?").bind(this.chat, kind, id).run();
     if (gone.meta.changes) return false;
@@ -256,10 +314,10 @@ export class FriendStore extends Store {
 
   override async take(now: number, most: number): Promise<Row[]> {
     const { results } = await this.db
-      .prepare(`UPDATE inbox SET status = 'sending', next_at = ?1, note = status WHERE chat = ?2 AND id IN (
-          SELECT i.id FROM inbox AS i JOIN events AS e ON e.id = i.id WHERE i.chat = ?2 AND i.status IN ${WAITING} AND i.next_at <= ?3 ORDER BY e.at LIMIT ?4)
+      .prepare(`UPDATE inbox SET status = 'sending', next_at = ?1, note = status, attempts = attempts + (status = 'sending') WHERE chat = ?2 AND id IN (
+          SELECT i.id FROM inbox AS i JOIN events AS e ON e.id = i.id WHERE i.chat = ?2 AND i.status IN ${WAITING} AND i.next_at <= ?3 ORDER BY ${TURN("i", "e")} LIMIT ?4)
         RETURNING id, (SELECT key FROM events WHERE events.id = inbox.id) AS key, (SELECT json FROM events WHERE events.id = inbox.id) AS json, note AS status, attempts`)
-      .bind(now + 600_000, this.chat, now, most)
+      .bind(now + TAKEN_FOR, this.chat, now, most)
       .all<Row>();
     return results;
   }

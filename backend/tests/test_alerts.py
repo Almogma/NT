@@ -207,14 +207,15 @@ def test_discord_shows_an_offer_as_a_card():
     marks = dict.fromkeys(map(ord, "\u200f\u2066\u2069"))
     assert card["title"].translate(marks) == "🇪🇸 Good shop · 🟢 חזר למלאי / הזמנה מוקדמת פתוחה"
     lines = card["description"].translate(marks).splitlines()
-    assert lines[:3] == [
+    assert lines[:4] == [
         "[בוקס בוסטרים · ENTER](https://shop.test/box%281%29)",
         "💰 **₪495** · EUR 140.00 · `NT-01` אנגלית",
+        "🎯 12% מעל האומדן שלנו",
         "⏳ ההזמנות נסגרות ב-20.01",
     ]
     assert (
-        lines[3].startswith("🛡 84/100 · 🚚 ישראל ✅ ארה״ב ❔ · [פרטים](https://")
-        and len(lines) == 4
+        lines[4].startswith("🛡 84/100 · 🚚 ישראל ✅ ארה״ב ❔ · [פרטים](https://")
+        and len(lines) == 5
     )
     assert "נבדק 05.01 11:30" in card["footer"]["text"]
     assert "fields" not in plain and "הבוקס חזר" in plain["title"]
@@ -231,6 +232,63 @@ def test_a_card_says_plainly_where_a_shop_ships_what_moved_and_what_is_over():
     assert shown["title"].endswith("🔴 Sold out") and "🎯 6% below our estimate" in said
     assert "📉 \u2066EUR 150.00 → EUR 140.00" in said
     assert "📈 \u2066EUR 90.00" in discord.offer(CARD, "en", "", "9000")["description"]
+
+
+@pytest.mark.parametrize(
+    ("premium", "said"),
+    [
+        (-6.2, "🎯 6% below our estimate"),
+        (0.3, "🎯 At our estimate"),
+        (49.4, "🎯 49% above our estimate"),
+        (49.6, "🔴 50% above our estimate"),
+        (171, "🔴 171% above our estimate"),
+        (None, None),
+    ],
+)
+def test_a_card_always_says_how_far_the_price_is_from_the_reference(premium, said):
+    card = CARD | {"price": CARD["price"] | {"premium": premium}}
+    lines = discord.offer(card, "en", "")["description"].splitlines()
+    assert [x for x in lines if x[0] in "🎯🔴"] == ([said] if said else [])
+
+
+def test_a_part_that_arrived_is_not_sent_again():
+    calls, statuses = [], [200, 400]
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        return httpx.Response(statuses.pop(0), json={"id": str(len(calls))})
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    env = {"DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1/x?thread_id=7"}
+    send = alerts.configured(env, client)["discord"]
+    news = [item(id=str(n), priority=3 - n // 7) for n in range(14)]
+    outcome = deliver("discord", send, news, Settings(rules=[Rule()]), {}, rates, NOON)
+    assert dict(calls[0].url.params) == {"thread_id": "7", "wait": "true"}
+    assert (outcome.sent, outcome.ids, outcome.error) == (10, ["1"], "the service answered 400")
+    assert outcome.pending == ["3", "4", "5", "6"]  # the ten most urgent arrived
+
+
+@pytest.mark.parametrize(
+    ("problem", "asked", "pending"),
+    [(httpx.ReadTimeout, 2, []), (httpx.ConnectTimeout, 3, ["a"])],
+)
+def test_without_an_answer_it_is_sent_twice_at_most(monkeypatch, problem, asked, pending):
+    monkeypatch.setattr(alerts.clock, "sleep", lambda _: None)
+    calls = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        calls.append(request)
+        raise problem("late")
+
+    client = httpx.Client(transport=httpx.MockTransport(answer))
+    send = alerts.configured(
+        {"DISCORD_WEBHOOK_URL": "https://discord.com/api/webhooks/1/x"}, client
+    )
+    outcome = deliver(
+        "discord", send["discord"], [item()], Settings(rules=[Rule()]), {}, rates, NOON
+    )
+    assert (len(calls), outcome.pending, outcome.sent) == (asked, pending, 0)
+    assert problem.__name__ in outcome.error
 
 
 def test_the_title_does_not_say_one_thing_twice():
