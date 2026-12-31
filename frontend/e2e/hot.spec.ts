@@ -46,7 +46,7 @@ test("monitoring that stopped is never called active", async ({ page }) => {
 });
 
 test("the best offer leads, and one through a US warehouse is never shown as direct", async ({ page }) => {
-  await agents(page, { "opportunities.json": hot("hot", "super_hot", "hot_forwarding") });
+  await agents(page, { "opportunities.json": hot("super_hot", "hot", "hot_forwarding") });
   await page.goto("#/command");
   const cards = page.locator(`${zone} .hot-grid .opportunity`);
   await expect(cards).toHaveCount(3);

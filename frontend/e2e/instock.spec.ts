@@ -1,7 +1,5 @@
 import { agents, expect, test } from "./site";
 
-const number = async (text: Promise<string>): Promise<number> => Number((await text).replace(/\D/g, ""));
-
 test("a search on the hunt page lists everyone who has it, and In stock leaves what can be ordered", async ({ page }) => {
   await page.goto("#/hunter");
   const search = page.locator(".hunt-bar input[type=search]");
@@ -11,7 +9,7 @@ test("a search on the hunt page lists everyone who has it, and In stock leaves w
   await expect(page.locator(".order-what b").filter({ hasNotText: "NT-01" })).toHaveCount(0);
   await expect(page.locator(".lead .pill", { hasText: "Sold out" }).first()).toBeAttached();
   const all = await page.locator(".lead").count();
-  const stocked = await number(page.locator(".hunt-bar .stock-toggle b").innerText());
+  const stocked = (await page.locator(".hunt-bar .stock-toggle b").allInnerTexts()).reduce((n, x) => n + Number(x), 0);
   await page.locator(".hunt-bar .stock-toggle span").click();
   await expect(page).toHaveURL(/instock=1/);
   await expect(page.locator(".lead")).toHaveCount(stocked);

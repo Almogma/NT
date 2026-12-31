@@ -50,3 +50,18 @@ test("In stock leaves only what can be ordered, and a kind only its goods", asyn
   await expect(page).toHaveURL(/instock=1/);
   await expect(page.locator(".now-store")).toHaveCount(0);
 });
+
+test("a price is never printed over the name of the goods", async ({ page }) => {
+  await opened(page);
+  await page.goto("#/reliable");
+  await page.reload();
+  await expect(page.locator(".now-goods li").first()).toBeVisible();
+  const over = await page.locator(".now-goods li").evaluateAll((all) => all.filter((x) => {
+    const [name, price] = [x.querySelector(".now-what")!.getBoundingClientRect(), x.querySelector(".now-price")!];
+    const range = document.createRange();
+    range.selectNodeContents(price);
+    const p = range.getBoundingClientRect();
+    return p.left < name.right && name.left < p.right && p.top < name.bottom && name.top < p.bottom;
+  }).length);
+  expect(over).toBe(0);
+});
