@@ -8,6 +8,7 @@ import { kindInText } from "./labels";
 import type { FeedItem } from "./live";
 import { formatAbout, formatMoney, priceText, showPrice } from "./money";
 import { badge, BAND_IDS, bands, estimate, estimatedPremium, homeRegion, officialPrices, premium, type EstimatedPremium, type MsrpRecord, type NoPremium, type OfferLike, type Premium } from "./msrp";
+import { isOpen } from "./offers";
 import type { Post } from "./social";
 import { load } from "./store";
 import { sourceLink } from "./view";
@@ -158,7 +159,9 @@ export const itemPremium = (i: FeedItem): Html | null =>
 
 /** The listing with the lowest premium, or the reason none can be measured. */
 export function bestPremium(product: string): Result | null {
-  const all = offers.filter((o) => o.product === product && o.price).map(offerPremium);
+  const priced = offers.filter((o) => o.product === product && o.price);
+  const open = priced.filter(isOpen);
+  const all = (open.length ? open : priced).map(offerPremium);
   if (!all.length) return null;
   return all.filter(known).toSorted((a, b) => a.percent - b.percent)[0] ?? all[0]!;
 }

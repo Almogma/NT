@@ -1,5 +1,6 @@
 import { boxesIn, productById, supplierById, type Offer, type Product, type Supplier } from "./data";
 import { convert, displayCurrency } from "./money";
+import { stockOf } from "./stock";
 
 export interface Lead {
   offer: Offer;
@@ -16,7 +17,10 @@ export { displayCurrency };
 /** Stable across releases of the data, unlike a position in the list. */
 export const offerKey = (o: Pick<Offer, "supplier" | "product" | "unit">): string => `${o.supplier}~${o.product}~${o.unit}`;
 
-export const isOpen = (o: Offer): boolean => o.state === "preorder" || o.state === "in_stock";
+/** Open when it was last read, however long ago that was. */
+export const wasOpen = (o: Pick<Offer, "state">): boolean => o.state === "preorder" || o.state === "in_stock";
+/** Can be ordered now, as far as anyone knows: open, and read within the last day. The one meaning of "open" on every page. */
+export const isOpen = (o: Pick<Offer, "state" | "checked_at">): boolean => stockOf(o) === "open";
 
 export function toLead(offer: Offer, currency = displayCurrency()): Lead {
   const product = productById.get(offer.product)!;
@@ -29,6 +33,21 @@ export function toLead(offer: Offer, currency = displayCurrency()): Lead {
     converted,
     perBox: converted !== null && boxes ? converted / boxes : null,
   };
+}
+
+/** Price of one piece as the product is sold singly: a box of a set, or the deck or blister itself. Null when a unit's size is not known. */
+export function perPiece({ offer, product, perBox, converted }: Lead): number | null {
+  if (converted === null || offer.price_kind === "deposit") return null;
+  if (product.kind === "booster_pack") return perBox; // A loose pack is not a small box.
+  if (offer.unit === product.kind) return converted;
+  const pack = product.units.find((u) => u.kind === offer.unit && u.contains === product.kind);
+  return pack ? converted / pack.quantity : null;
+}
+/** The prices of single pieces that can be paid now. Without any, the last one that was read, which is a memory and not an offer. */
+export function piecePrices(leads: Lead[]): { now: number[]; last: { lead: Lead; price: number } | null } {
+  const priced = leads.flatMap((lead) => { const price = perPiece(lead); return price === null ? [] : [{ lead, price }]; });
+  const now = priced.filter((x) => isOpen(x.lead.offer)).map((x) => x.price).toSorted((a, b) => a - b);
+  return { now, last: now.length ? null : (priced.toSorted((a, b) => b.lead.offer.checked_at.localeCompare(a.lead.offer.checked_at) || a.price - b.price)[0] ?? null) };
 }
 
 /** Cheapest box first, then other priced units, and listings without a price last. */

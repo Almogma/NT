@@ -35,6 +35,7 @@ export const products = {
   "product.posts": ["Posts about it", "פוסטים עליו"],
   "product.sources": ["Sources", "מקורות"],
   "product.range": ["Price per box now", "מחיר לבוקס עכשיו"],
+  "product.range.each": ["Price of one now", "מחיר ליחידה עכשיו"],
   "product.range.value": ["{low} to {high}", "{low} עד {high}"],
   "product.countries": ["Listed in", "מוצג ב"],
   "product.name": ["Name", "שם"],

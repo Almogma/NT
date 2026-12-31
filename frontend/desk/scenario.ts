@@ -3,7 +3,7 @@ import { allocationOf } from "../src/allocation";
 import { forwarders, offers, productById, supplierById, type Money, type Offer } from "../src/data";
 import { convert, type Rates } from "../src/money";
 import { estimatedPremium, premium } from "../src/msrp";
-import { isOpen } from "../src/offers";
+import { wasOpen as isOpen } from "../src/offers"; // This page reads no live file, so its readings are always older.
 import { routeCost, type CostPart, type CostPartKey, type ForwarderChoice, type Purchase, type RouteCost, type RouteOptions, type Warning } from "../src/routes";
 import { ratio } from "./calc";
 import { isFirm, type Allocation, type SavedScenario, type ScenarioLine, type Target } from "./model";

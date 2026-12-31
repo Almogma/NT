@@ -24,6 +24,11 @@ export const isReleased = (p: Pick<Product, "release_date">): boolean => p.relea
 /** What the "In stock" filter shows: on the shelf, or an open pre-order of something that is not out yet. Read within the last day. */
 export const inStock = (o: Pick<Offer, "state" | "checked_at" | "product">, now = Date.now()): boolean =>
   stockOf(o, now) === "open" && (o.state === "in_stock" || !isReleased(productById.get(o.product)!));
+/** What "In stock" holds, told apart: on the shelf, and pre-orders of what is not out yet. */
+export const stockCount = (all: Pick<Offer, "state">[]): { shelf: number; preorder: number } => {
+  const preorder = all.filter((o) => o.state === "preorder").length;
+  return { shelf: all.length - preorder, preorder };
+};
 /** Whether a store has it, for news and posts that only name the two. */
 export const storeHas = (supplier: string | null | undefined, ids: string[] = [], unit?: string | null): boolean =>
   Boolean(supplier) && offers.some((o) => o.supplier === supplier && (!ids.length || ids.includes(o.product)) && (!unit || o.unit === unit) && inStock(o));
