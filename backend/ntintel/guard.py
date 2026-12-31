@@ -34,6 +34,7 @@ log = logging.getLogger(__name__)
 FILE = "watchdog.json"
 BOT_LATE = timedelta(minutes=15)  # its clock runs every minute
 SENDING_LATE = timedelta(minutes=10)  # one refusal is tried again and may pass
+WAITED_LONG = timedelta(minutes=45)  # counted from the event, and a whole pass takes its time
 QUICK_LATE = timedelta(minutes=45)  # a short pass comes every three minutes, but not in a whole one
 ASKED_AGAIN = (5, 15)  # seconds, before a silent bot counts as stopped
 
@@ -99,6 +100,8 @@ class Counted(Model):
     sent: int = 0
     waiting: int = 0
     failed: int = 0
+    # Of what may be sent now. None when nothing waits, and from a Worker that does not say.
+    oldest_waiting_minutes: int | None = None
 
 
 class Bot(Model):
@@ -135,6 +138,9 @@ def faults(bot: Bot | None, health: Health | None, now: datetime) -> dict[Fault,
     down: dict[Fault, datetime | None] = {}
     if bot.owner_failed_at and now - bot.owner_failed_at > SENDING_LATE:
         down["sending"] = bot.owner_failed_at
+    waited = timedelta(minutes=(bot.delivery and bot.delivery.oldest_waiting_minutes) or 0)
+    if waited > WAITED_LONG:  # The queue stands still, whatever the reason.
+        down.setdefault("sending", now - waited)
     if health and health.quick_ok_at and now - health.quick_ok_at > QUICK_LATE:
         down["quick"] = health.quick_ok_at
     return down

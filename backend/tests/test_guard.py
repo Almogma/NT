@@ -44,6 +44,15 @@ def test_what_is_down(answer, quick, down):
     assert guard.faults(answer, monitoring(quick), NOW) == down
 
 
+def test_a_queue_that_stands_still_is_a_fault_even_when_no_message_failed():
+    def waiting(oldest):
+        told = guard.Counted(waiting=3, oldest_waiting_minutes=oldest)
+        return guard.faults(bot().model_copy(update={"delivery": told}), monitoring(5), NOW)
+
+    assert waiting(None) == waiting(20) == {}
+    assert waiting(60) == {"sending": minutes(60)}
+
+
 class Channels:
     def __init__(self) -> None:
         self.said: list[tuple[str, str]] = []

@@ -256,8 +256,6 @@ export interface Opportunity {
   /** Its place in the one order of all offers, 1 the first. Missing in an older file. */
   rank?: number | null;
   score: number;
-  /** Its place in the one order that the site and the messages share. 1 is the first. Missing in an older file. */
-  rank?: number;
   /** How much of the weight is known, 0 to 100. */
   coverage: number;
   tier: Tier;
