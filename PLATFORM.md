@@ -74,6 +74,8 @@ An agent works around the clock only where the table says when it starts. The si
 
 ## Limits, said plainly
 
+An independent audit of 31 December 2026 calls the platform [not ready](audit/PRODUCTION_READINESS_SCORECARD.md) as a tool to trust without a look at the shop's page.
+
 - Shops are read by polling. A box that opens and sells out between two readings is missed.
 - 34 of 173 pages refuse GitHub's addresses. They are not read from elsewhere, because that would get around the refusal.
 - Until Bandai publishes a price for the Naruto cards, the reference is our estimate, and no offer can reach the highest grade.
