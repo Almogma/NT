@@ -15633,33 +15633,35 @@
  },
  {
   "supplier": "magic-madhouse",
-  "checked_at": "2026-12-26T09:31:19Z",
+  "checked_at": "2026-12-31T11:23:20Z",
   "reviews": [
    {
     "platform": "trustpilot",
     "url": "https://uk.trustpilot.com/review/www.magicmadhouse.co.uk",
     "rating": 4.7,
     "scale": 5,
-    "count": 45806,
-    "recent_count": 5100,
+    "count": 47426,
+    "recent_count": 5770,
     "one_star_percent": 3,
     "invited": true,
-    "replies_percent": 49,
-    "as_of": "2026-10-30T12:52:00Z",
+    "replies_percent": 43,
+    "as_of": "2026-12-31T11:23:20Z",
     "themes": [
      {
       "topic": "delivery",
       "direction": "positive",
       "reports": "several",
-      "text": "Buyers praise fast delivery.",
-      "text_he": "קונים משבחים משלוח מהיר."
+      "text": "Buyers praise fast delivery, also before Christmas.",
+      "text_he": "קונים משבחים משלוח מהיר, גם לפני חג המולד.",
+      "latest": "2026-12"
      },
      {
       "topic": "packaging",
       "direction": "positive",
       "reports": "several",
       "text": "Buyers praise careful packing.",
-      "text_he": "קונים משבחים אריזה קפדנית."
+      "text_he": "קונים משבחים אריזה קפדנית.",
+      "latest": "2026-12"
      },
      {
       "topic": "packaging",
@@ -15667,9 +15669,67 @@
       "reports": "several",
       "text": "Some buyers received bent cards or damaged boxes.",
       "text_he": "חלק מהקונים קיבלו קלפים כפופים או אריזות פגומות."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "A few parcels came late or not at all. One buyer wrote that emails about a missing parcel went unanswered.",
+      "text_he": "כמה חבילות הגיעו באיחור או לא הגיעו. קונה אחד כתב שפניות על חבילה חסרה נשארו בלי מענה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe getting scarce releases through a draw, on time.",
+      "text_he": "קונים מתארים שקיבלו מוצרים מבוקשים דרך הגרלה, בזמן.",
+      "latest": "2026-12"
      }
     ],
-    "checked_at": "2026-12-26T09:31:19Z"
+    "checked_at": "2026-12-31T11:23:20Z",
+    "caution": {
+     "en": "Almost all reviews are about goods in stock. We found none from 2026 about a cut pre-order or its refund.",
+     "he": "כמעט כל הביקורות הן על מוצרים במלאי. לא מצאנו ביקורת מ-2026 על הזמנה מוקדמת שקוצצה או על ההחזר עליה."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.reviews.io/company-reviews/store/www.magicmadhouse.co.uk",
+    "rating": 3.1,
+    "scale": 5,
+    "count": 54,
+    "themes": [
+     {
+      "topic": "sealed",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Some buyers over the years claim that Pokémon packs had been resealed. The claims are not confirmed.",
+      "text_he": "כמה קונים לאורך השנים טוענים שחבילות Pokémon נסגרו מחדש. הטענות לא אומתו."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Buyers describe messages about late orders that went unanswered.",
+      "text_he": "קונים מתארים פניות על הזמנות באיחור שנשארו בלי מענה.",
+      "latest": "2026-08"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says a game pre-ordered for December 2023 had not come by February 2024.",
+      "text_he": "קונה אחד כותב שמשחק שהוזמן מראש לדצמבר 2023 לא הגיע עד פברואר 2024.",
+      "latest": "2024-02"
+     }
+    ],
+    "checked_at": "2026-12-31T11:23:20Z",
+    "as_of": "2026-12-31T11:23:20Z",
+    "caution": {
+     "en": "Only 54 reviews over several years, against more than 47,000 on Trustpilot.",
+     "he": "רק 54 ביקורות לאורך כמה שנים, לעומת יותר מ-47,000 ב-Trustpilot."
+    }
    }
   ],
   "findings": [
@@ -15691,6 +15751,15 @@
     "topic": "trading",
     "direction": "supports",
     "since": "2012-02-29"
+   },
+   {
+    "url": "https://find-and-update.company-information.service.gov.uk/company/07969584",
+    "checked_at": "2026-12-31T11:23:20Z",
+    "kind": "official_statement",
+    "text": "The UK company register shows Magic Madhouse Limited, number 07969584, as active since 29 February 2012, with no accounts overdue. Its office is in Enfield, London.",
+    "text_he": "מרשם החברות הבריטי מציג את Magic Madhouse Limited, מספר 07969584, כפעילה מאז 29 בפברואר 2012, בלי דוחות באיחור. המשרד שלה באנפילד, לונדון.",
+    "topic": "registration",
+    "direction": "supports"
    }
   ],
   "risks": [],
