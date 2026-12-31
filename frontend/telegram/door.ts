@@ -19,7 +19,7 @@ export function doorOf(card: Card, ilsPer: Record<string, number>): Door | null 
     product: { language: product.language as Language, units: product.holds ?? [] },
     shop: {
       country, israel: { true: "confirmed", false: "no", null: null }[`${ships(shipping.israel)}`] as "confirmed" | "no" | null, rates: shipping.rates ?? [],
-      america: reachesAmerica(ships(shipping.shipmycards), ships(shipping.usa), country), netherlands: shipping.netherlands ?? null, minimum: shipping.minimum ?? null,
+      america: reachesAmerica(ships(shipping.shipmycards), ships(shipping.usa), country), netherlands: shipping.netherlands ?? null, minimum: shipping.minimum ?? null, usa_duty: shipping.usa_duty ?? null,
     },
   }, { ilsPer: { ...own, ILS: 1, ...ilsPer }, date: "", source: "" });
 }

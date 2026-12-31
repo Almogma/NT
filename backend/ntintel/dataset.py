@@ -322,6 +322,12 @@ class Premises(Claim):
     city: str | None = None
 
 
+class ImportDuty(Claim):
+    """Who pays the USA's import charges on goods sent there from abroad, by the shop's words."""
+
+    paid: Literal["included", "at_checkout"]  # in the price, or added to it at checkout
+
+
 class Shipping(Model):
     """Whether goods can reach Israel, and on what terms."""
 
@@ -340,6 +346,7 @@ class Shipping(Model):
     rates: list[ShippingRate] = []
     usa: Delivery | None = None
     europe: EuropeDelivery | None = None
+    usa_duty: ImportDuty | None = None  # None when the shop does not say
     arizona: Destination | None = None
     shipmycards: Destination | None = None
     origins: list[Origin] = []
@@ -1799,6 +1806,7 @@ def _all_sources(data: Dataset) -> list[Source | ChannelEvidence | Post]:
             shipping.restrictions,
             shipping.insurance,
             shipping.tracking,
+            shipping.usa_duty,
         ]
         found += [
             *s.claims,
