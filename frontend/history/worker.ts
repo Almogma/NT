@@ -1,6 +1,6 @@
 /**
  * Keeps the history of grades, prices and stock for good: a Cloudflare Worker of its own, `tcg-ma-history`, on the free plan.
- * Four times an hour it takes in ledger.json from the live-data branch. Nobody can write to it, and it tells nobody anything. See HISTORY.md.
+ * Every ten minutes it fetches ledger.json from the live-data branch, or takes in the one it fetched. Nobody can write to it, and it tells nobody anything. See HISTORY.md.
  *
  * The file goes to the database once, as it is, and SQLite takes it apart. So the Worker needs almost none of its 10 ms.
  */
@@ -21,7 +21,8 @@ const COLUMNS = [
 const COMPARED = COLUMNS.filter((c) => c !== "read_at");
 
 const PUT = "INSERT OR REPLACE INTO inbox (id, file) VALUES (1, ?)";
-const HEAD = "SELECT file ->> '$.version' version, at, offers, (SELECT max(at) FROM passes) last FROM inbox";
+/** Whether a whole file that is newer than the last pass was put there by an earlier run. */
+const WAITING = "SELECT 1 FROM inbox WHERE file ->> '$.version' = 1 AND offers > 0 AND at > coalesce((SELECT max(at) FROM passes), '')";
 const [WHOLE, AT, CODE] = ["(SELECT file FROM inbox)", "(SELECT at FROM inbox)", "(SELECT code FROM inbox)"];
 
 const GRADES = `INSERT INTO current (offer, at, code, ${COLUMNS.join(", ")})
@@ -49,18 +50,26 @@ const WITHDRAWN = `WITH sent AS MATERIALIZED (SELECT value ->> 0 offer, value ->
 
 const PASS = "INSERT INTO passes SELECT at, code, offers FROM inbox";
 
-/** What came of it, for the tests and the log. An older file than the last one changes nothing. All of a file is taken in, or none. */
-export async function take(env: Env, ask: typeof fetch = fetch): Promise<"kept" | "known" | "unread"> {
+/**
+ * One step of the work, because fetching a file and taking it apart in one run came to 9.5 ms of the 10 that a run may use.
+ * An older file than the last one changes nothing. All of a file is taken in, or none.
+ */
+export async function step(env: Env, ask: typeof fetch = fetch): Promise<"kept" | "fetched" | "unread"> {
+  if (await env.DB.prepare(WAITING).first()) {
+    try {
+      await env.DB.batch([GRADES, GONE, READINGS, WITHDRAWN, PASS].map((sql) => env.DB.prepare(sql)));
+    } catch (error) {
+      await env.DB.prepare("DELETE FROM inbox").run(); // or it would stand in the way of every later one
+      throw error;
+    }
+    return "kept";
+  }
   const answer = await ask(FILE, { signal: AbortSignal.timeout(15_000), cf: { cacheTtl: 0 } }).catch(() => null);
   if (!answer?.ok) return "unread";
   const file = await answer.text();
   if (file.length > LONGEST) throw new Error("ledger.json is too long for D1");
   await env.DB.prepare(PUT).bind(file).run();
-  const head = await env.DB.prepare(HEAD).first<{ version: number; at: string | null; offers: number; last: string | null }>();
-  if (head?.version !== 1 || !head.at || !head.offers) throw new Error("ledger.json has another shape");
-  if (head.last && head.at <= head.last) return "known";
-  await env.DB.batch([GRADES, GONE, READINGS, WITHDRAWN, PASS].map((sql) => env.DB.prepare(sql)));
-  return "kept";
+  return "fetched";
 }
 
 /** For guard.py: when a pass was last taken in, since when, and how many grades are kept. Each is one look at the end of a table. */
@@ -73,6 +82,6 @@ export default {
   fetch: (request: Request, env: Env): Promise<Response> | Response =>
     request.method === "GET" && new URL(request.url).pathname === "/health" ? health(env) : new Response(null, { status: 404 }),
   scheduled: async (_: ScheduledController, env: Env): Promise<void> => {
-    console.log(await take(env));
+    console.log(await step(env));
   },
 };
