@@ -13290,8 +13290,7 @@
       "reports": "several",
       "text": "Several buyers got shop points instead of money when an order was cancelled.",
       "text_he": "כמה קונים קיבלו נקודות לחנות במקום כסף כשהזמנה בוטלה.",
-      "latest": "2026-08",
-      "cards": false
+      "latest": "2026-08"
      },
      {
       "topic": "preorder",
@@ -13299,8 +13298,7 @@
       "reports": "several",
       "text": "Late or cancelled pre-orders of music and films, and shipping costs that rose a year after payment.",
       "text_he": "הזמנות מוקדמות של מוזיקה וסרטים שהתעכבו או בוטלו, ודמי משלוח שעלו שנה אחרי התשלום.",
-      "latest": "2026-12",
-      "cards": false
+      "latest": "2026-12"
      }
     ],
     "checked_at": "2026-12-25T08:10:51Z",
