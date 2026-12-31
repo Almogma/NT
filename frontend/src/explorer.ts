@@ -8,6 +8,7 @@ import { accepts, destinationsOf, type Place, type PlaceAnswer } from "./destina
 import { passesChecked } from "./freshness";
 import { byDoor, gaps, type DoorWay } from "./door";
 import { bestWay } from "./doors";
+import { holdOf } from "./held";
 import { EDITION_WORDS, kindName, countryWords } from "./labels";
 import { messages } from "./messages";
 import { deals } from "./mine";
@@ -74,8 +75,8 @@ export const fairPrice = (f: Facts): boolean | null => (f.premium === null ? nul
 
 /** What the listings say. A price that nobody can pay is still shown, but it is not compared with anything. */
 function goodsOf(s: Supplier, leads: Lead[], preorders: boolean): Pick<Facts, "leads" | "open" | "low" | "stock" | "ready" | "premium" | "landed"> {
-  const low = leads.filter((l) => l.offer.price).toSorted((a, b) => byStock(a, b) || byPrice(a, b))[0] ?? null;
-  const buyable = low && stockOf(low.offer) !== "out" ? low : null;
+  const low = leads.filter((l) => l.offer.price).toSorted((a, b) => byStock(a, b) || Number(holdOf(a.offer) !== null) - Number(holdOf(b.offer) !== null) || byPrice(a, b))[0] ?? null;
+  const buyable = low && stockOf(low.offer) !== "out" && !holdOf(low.offer) ? low : null;
   const measured = buyable && offerPremium(buyable.offer);
   const open = leads.filter((l) => stockOf(l.offer) === "open");
   return {
@@ -194,7 +195,7 @@ const ASK: Record<string, (f: Facts, value: string) => boolean> = {
   sells: (f, v) => SELLS[v]?.(f) ?? true,
   cases: (f) => SELLS.cases!(f),
   premium: (f, v) => f.premium !== null && (v === "below" ? f.premium < 0 : f.premium <= Number(v)),
-  max: (f, v) => f.leads.some((l) => stockOf(l.offer) !== "out" && (l.perBox ?? l.converted ?? Infinity) <= Number(v)),
+  max: (f, v) => f.leads.some((l) => stockOf(l.offer) !== "out" && !holdOf(l.offer) && (l.perBox ?? l.converted ?? Infinity) <= Number(v)),
   // A sum with a gap may turn out to be more.
   landed: (f, v) => f.landed !== null && !gaps(f.landed) && f.landed.total <= Number(v),
   drop: (f) => f.leads.some((l) => { const move = priceMove(l.offer); return move !== null && move !== "same" && move.percent < 0; }),
@@ -289,7 +290,7 @@ export function sorted(all: Facts[], sort: string, choice: Choice): Facts[] {
     "": byScore, groups: byScore, trust: byScore, name: byName,
     reviews: rise((f) => (f.reviews ? -f.reviews.count : null)), rating: rise((f) => (f.reviews ? -f.reviews.rating : null)),
     israel: rise((f) => ANSWER_ORDER.indexOf(reaches(f, "israel"))), usa: rise((f) => ANSWER_ORDER.indexOf(reaches(f, "usa"))),
-    premium: rise((f) => f.premium), landed: (a, b) => byDoor(a.landed, b.landed) || byScore(a, b), price: rise((f) => f.leads.find((l) => l.perBox !== null && stockOf(l.offer) !== "out")?.perBox ?? null),
+    premium: rise((f) => f.premium), landed: (a, b) => byDoor(a.landed, b.landed) || byScore(a, b), price: rise((f) => f.leads.find((l) => l.perBox !== null && stockOf(l.offer) !== "out" && !holdOf(l.offer))?.perBox ?? null),
     checked: rise((f) => (f.checked ? -Date.parse(f.checked) : null)), newest: rise((f) => (f.s.discovered_at ? -Date.parse(f.s.discovered_at) : null)),
     preorders: rise((f) => -f.open.filter((l) => l.offer.state === "preorder").length),
     status: (a, b) => STATUS_ORDER.indexOf(a.s.status) - STATUS_ORDER.indexOf(b.s.status) || byName(a, b),

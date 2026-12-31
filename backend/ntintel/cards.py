@@ -17,6 +17,13 @@ from ntintel.items import Text
 from ntintel.opportunities import Opportunity, Rating, shekels
 from ntintel.shipping import reaches_netherlands, reaches_warehouse
 
+# HOLDS in frontend/src/held.ts. The first that applies is told.
+HOLDS = (
+    "supplier_high_risk",
+    "preorders_broken",
+    "sign_waits_for_review",
+    "price_too_low",
+)
 CURRENCIES = ("USD", "EUR", "JPY", "GBP")
 Card = dict[str, Any]
 
@@ -90,6 +97,12 @@ class Deck:
             "game": GAME.id,
             "tier": item.tier,
             "active": item.stage in ("pending", "active"),
+            # Missing where nothing holds it, to keep the file small.
+            **(
+                {"held": held}
+                if (held := next((g for g in HOLDS if g in item.gates), None))
+                else {}
+            ),
             "url": item.url,
             "product": {
                 "id": product.id,

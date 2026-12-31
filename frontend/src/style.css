@@ -299,6 +299,7 @@ section.open-block { background: none; border: 0; box-shadow: none; padding: 0; 
 .tag, .lang, .state, .status, .age { padding: 2px 9px; border-radius: 8px; background: var(--raised); color: var(--ink-2); font-weight: 550; text-decoration: none; }
 .tag.strong { color: var(--ink); font-weight: 700; }
 .tag.urgent { background: var(--warn-soft); color: var(--warn); }
+.price-note { width: fit-content; font-size: 0.8rem; white-space: normal; }
 .lang { font-weight: 650; }
 .lang-en { background: var(--cool-soft); color: var(--cool); }
 .lang-fr { background: var(--raised); color: var(--ink-2); }

@@ -50,6 +50,8 @@ export interface Card {
   game?: string | null;
   tier: string;
   active: boolean;
+  /** Why the monitoring recommends it nowhere: a danger of the shop or a price nobody should believe yet. Missing when nothing holds it. */
+  held?: string | null;
   url: string;
   product: { id: string; name: string; name_he?: string | null; code: string | null; language: string; /** False when the shop's page does not name the language. */ language_stated?: boolean; unit: string | null; /** What is inside it, level by level. A case weighs what its boxes weigh. */ holds?: { kind: string; contains: string; quantity: number }[] };
   supplier: Shop | null;

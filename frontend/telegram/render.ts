@@ -258,7 +258,7 @@ export function renderCard(card: Card, settings: Settings, context: Context = {}
   const v = new Voice(settings, context.rates, context.now);
   const icon = { super_hot: "🔥", hot: "⚡", hot_forwarding: "📮", needs_verification: "🔎" }[card.tier] ?? "🃏";
   const head = `${icon} ${bold(v.site(`opp.tier.${card.tier}`) ?? escape(String(card.tier)))}`;
-  return { text: assemble(v, [[head, card.game === ONE_PIECE ? "🏴‍☠️ One Piece" : null], warning(v, card), ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
+  return { text: assemble(v, [[head, card.game === ONE_PIECE ? "🏴‍☠️ One Piece" : null], [card.held ? `⚠️ ${v.site(`opp.gate.${card.held}`) ?? ""}` : null], warning(v, card), ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
 }
 
 const NOW: Record<string, Word> = {

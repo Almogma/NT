@@ -1,3 +1,4 @@
+import { priceNotes } from "../held";
 import { accountOf } from "../accounts";
 import { doorLine } from "../doors";
 import { leadTable, moveBadge, offerLanguage, offerTitle, place, stateNow } from "../cards";
@@ -134,7 +135,7 @@ function orderRow({ offer: o, product, supplier, perBox }: Lead, extra: Html): H
   return html`<li class="lead order card"><details>
     <summary>${trustRing(trust)}
       <span class="order-what"><b class="lead-name">${offerTitle(product, o.unit)}</b> ${offerLanguage(product, o)}<small>${flag(supplier.country)} <bdi>${supplier.name}</bdi></small></span>
-      <span class="order-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong></span>
+      <span class="order-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong>${priceNotes(o)}</span>
       ${doorLine(o)}
       <span class="tags">${trustWord(trust.band)}${stockPill(stockOf(o))}${reachPill(reachOf(factsOf(supplier)))}${o.price && known(measured) && premiumBadge(measured)}${warningPills(supplier)}${followsOffer(o, supplier.country) && html`<span class="tag strong">${icon("star")}${t("offer.followed")}</span>`}${icon("chevron")}</span>
     </summary>

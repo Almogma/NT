@@ -291,6 +291,13 @@ class SourceState(Model):
     gone_at: AwareDatetime | None = None  # it said so again, long enough after the first time
 
 
+class DoubtedRate(Model):
+    """A rate far from the last one, until it has stayed there."""
+
+    rate: float
+    since: date
+
+
 class Seen(Model):
     """The dataset as the last pass saw it, to notice what research added."""
 
@@ -350,6 +357,7 @@ class State(Model):
     rates: dict[str, float] = {}  # the last ones received, for when the service is down
     rates_on: date | None = None  # the day they are of, and who gave them
     rates_from: str | None = None
+    rates_doubted: dict[str, DoubtedRate] = Field(default={}, exclude_if=lambda value: not value)
     deliveries: list[system.Delivery] = []
     discord_after: str | None = None  # the last message read in the owner's own channel
     research_missed: date | None = None  # the last day its absence was reported
@@ -2392,6 +2400,7 @@ RATES = "https://api.frankfurter.dev/v2/rates?base=ILS"
 # What most shops ask in. A table without one of them is damaged.
 MAIN_RATES = ("USD", "EUR", "GBP", "JPY", "CAD", "HKD")
 RATE_JUMP = 0.1  # more than this from the last table is no market but a mistake
+RATE_STAYS = timedelta(days=3)  # what a smaller currency is still worth by then is no mistake
 RATES_KNOWN = timedelta(days=30)  # an older table proves nothing about a new one
 RATES_LATE = timedelta(days=7)  # the service has a new table on every working day
 # For a shekel, where there is no last table. The other way round is outside of it.
@@ -2458,15 +2467,27 @@ def _wrong_rates(
 
 
 def _sound_rates(table: dict[str, float], state: State, on: date) -> dict[str, float]:
-    """A mistake in one of the smaller currencies costs only that one, which keeps its last rate."""
+    """A mistake in one of the smaller currencies costs only that one, which keeps its last rate.
+    A new level that the service still gives some days later is no mistake, and then it is taken."""
     known = not state.rates_on or on - state.rates_on < RATES_KNOWN
-    last = state.rates if known else {}
-    sound = {}
-    for name in table.keys() | last.keys():
-        now, was = table.get(name, 0), last.get(name)
-        good = 0 < now < float("inf") and (not was or abs(now / was - 1) <= RATE_JUMP)
-        if good or was:
-            sound[name] = now if good else was
+    sound, doubted = {}, {}
+    for name in table.keys() | state.rates.keys():
+        now, was = table.get(name, 0), state.rates.get(name)
+        if not 0 < now < float("inf"):
+            if was:
+                sound[name] = was
+        elif not was or not known or abs(now / was - 1) <= RATE_JUMP:
+            sound[name] = now
+        else:
+            first = state.rates_doubted.get(name)
+            same = first is not None and abs(now / first.rate - 1) <= RATE_JUMP
+            if same and on - first.since >= RATE_STAYS:
+                sound[name] = now
+                continue
+            sound[name] = was
+            doubted[name] = first if same else DoubtedRate(rate=now, since=on)
+            log.warning("the rate of %s went from %s to %s and waits", name, was, now)
+    state.rates_doubted = doubted
     return sound
 
 

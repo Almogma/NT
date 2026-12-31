@@ -1,4 +1,5 @@
 import { boxesIn, productById, supplierById, type Offer, type Product, type Supplier } from "./data";
+import { holdOf } from "./held";
 import { convert, displayCurrency } from "./money";
 import { stockOf } from "./stock";
 
@@ -6,7 +7,7 @@ export interface Lead {
   offer: Offer;
   product: Product;
   supplier: Supplier;
-  /** Price of one box in the display currency, when the unit is a box or a case of known size. */
+  /** Price of one box in the display currency, when the unit is a box or a case of known size. A deposit is no price of a box. */
   perBox: number | null;
   /** Price of the listed unit in the display currency. */
   converted: number | null;
@@ -31,7 +32,7 @@ export function toLead(offer: Offer, currency = displayCurrency()): Lead {
     product,
     supplier: supplierById.get(offer.supplier)!,
     converted,
-    perBox: converted !== null && boxes ? converted / boxes : null,
+    perBox: converted !== null && boxes && offer.price_kind !== "deposit" ? converted / boxes : null,
   };
 }
 
@@ -46,7 +47,7 @@ export function perPiece({ offer, product, perBox, converted }: Lead): number | 
 /** The prices of single pieces that can be paid now. Without any, the last one that was read, which is a memory and not an offer. */
 export function piecePrices(leads: Lead[]): { now: number[]; last: { lead: Lead; price: number } | null } {
   const priced = leads.flatMap((lead) => { const price = perPiece(lead); return price === null ? [] : [{ lead, price }]; });
-  const now = priced.filter((x) => isOpen(x.lead.offer)).map((x) => x.price).toSorted((a, b) => a - b);
+  const now = priced.filter((x) => isOpen(x.lead.offer) && !holdOf(x.lead.offer)).map((x) => x.price).toSorted((a, b) => a - b);
   return { now, last: now.length ? null : (priced.toSorted((a, b) => b.lead.offer.checked_at.localeCompare(a.lead.offer.checked_at) || a.price - b.price)[0] ?? null) };
 }
 
@@ -59,8 +60,8 @@ export function byPrice(a: Lead, b: Lead): number {
 /** The owner buys mainly English cards, so these stand first. The rest are shown after them, none before another. */
 export const englishFirst = (a: Product | undefined, b: Product | undefined): number => Number(b?.language === "en") - Number(a?.language === "en");
 
-/** Offers someone can act on now. */
-export const openLeads = (all: Offer[]): Lead[] => all.filter(isOpen).map((o) => toLead(o)).toSorted(byPrice);
+/** Offers someone can act on now. Those that the ranking holds back stand last, whatever their price. */
+export const openLeads = (all: Offer[]): Lead[] => all.filter(isOpen).map((o) => toLead(o)).toSorted((a, b) => Number(holdOf(a.offer) !== null) - Number(holdOf(b.offer) !== null) || byPrice(a, b));
 
 /** Two listings compare side by side only when they sell the same thing in the same amount. */
 export const comparable = (a: Offer, b: Offer): boolean => a.product === b.product && a.unit === b.unit;

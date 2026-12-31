@@ -1,4 +1,5 @@
 /** Cards that several pages share. */
+import { holdOf, priceNotes } from "./held";
 import { accountOf } from "./accounts";
 import type { Change } from "./activity";
 import { credibilityOf, type Assessment } from "./credibility";
@@ -79,7 +80,7 @@ export function leadCard({ offer: o, product, supplier, perBox }: Lead, extra?: 
       <p class="tags">${stateNow(o)}${o.unit === "booster_case" && html`<span class="tag">${icon("box")}${t("card.sealed")}</span>`}${age(o.checked_at)}</p>
       <h3 class="card-title">${outside(o.url, offerTitle(product, o.unit), "lead-name")}</h3>
       <div class="card-store"><div><a href="#/suppliers?id=${supplier.id}">${supplier.name}</a><p class="muted">${flag(supplier.country)} ${place(supplier)}</p></div>${trustLink(supplier)}</div>
-      <div class="card-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong></div>${doorLine(o)}
+      <div class="card-price"><strong>${o.price ? showPrice(o.price) : t("price.none")}</strong>${priceNotes(o)}</div>${doorLine(o)}
       <p class="tags">${o.price && premiumBadge(measured)}${moveBadge(o)}
         ${perBox !== null && o.unit === "booster_case" && html`<span class="tag">${t("price.perbox", { price: formatAbout(perBox, currency) })}</span>`}
         ${o.quantity !== null && html`<span class="tag">${tn("offer.listed", o.quantity)}</span>`}${o.max_per_customer !== null && html`<span class="tag">${t("offer.max", { n: o.max_per_customer })}</span>`}${accountOf(supplier.id)?.to_buy === "required" && html`<a class="tag" href="#/suppliers?id=${supplier.id}">${icon("card")}${t("accounts.buy.required")}</a>`}</p>
@@ -109,7 +110,7 @@ export function leadTable(leads: Lead[], extra?: (l: Lead) => Html): Html {
         <td>${flag(supplier.country)} <a href="#/suppliers?id=${supplier.id}">${supplier.name}</a><small class="block muted">${place(supplier)}</small></td>
         <td>${trustLink(supplier)}</td>
         <td>${stateNow(o)}</td>
-        <td class="num" data-label="${t("hunter.price")}">${o.price ? html`${showPrice(o.price)}${doorLine(o)}` : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
+        <td class="num" data-label="${t("hunter.price")}">${o.price ? html`${showPrice(o.price)}${priceNotes(o)}${doorLine(o)}` : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
         <td data-label="${t("card.previous")}">${o.price && (move === "same" ? html`<span class="muted">${t("card.move.same", { date: formatDate(live.history.find((h) => h.supplier === o.supplier && h.product === o.product && h.unit === o.unit)!.points[0]!.at) })}</span>` : (moveBadge(o) ?? html`<span class="muted">${t("card.move.unknown")}</span>`))}</td>
         <td data-label="${t("msrp.official")}">${o.price && premiumBadge(offerPremium(o))}</td>
         <td data-label="${t("card.israel")}">${t(`ship.${shippingStatus(supplier)}`)}</td>
@@ -132,7 +133,7 @@ export function productCard(p: Product): Html {
   const best = bestPremium(p.id);
   const leads = listed.map((o) => toLead(o)).filter((l) => l.converted !== null);
   // One piece is compared with one piece. A case only shows what one of its boxes comes to.
-  const payable = leads.filter((l) => isOpen(l.offer)).toSorted((a, b) => (perPiece(a) ?? Infinity) - (perPiece(b) ?? Infinity) || a.converted! - b.converted!)[0];
+  const payable = leads.filter((l) => isOpen(l.offer) && !holdOf(l.offer) && l.offer.price_kind !== "deposit").toSorted((a, b) => (perPiece(a) ?? Infinity) - (perPiece(b) ?? Infinity) || a.converted! - b.converted!)[0];
   const low = payable ?? piecePrices(leads).last?.lead ?? leads.toSorted((a, b) => b.offer.checked_at.localeCompare(a.offer.checked_at))[0];
   const each = payable ? perPiece(payable) : null;
   const stores = new Set(listed.map((o) => o.supplier)).size;

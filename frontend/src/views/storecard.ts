@@ -1,4 +1,5 @@
 /** The store card, the same on every page. It answers who, from where, to where, how reliable, what and for how much. */
+import { priceNotes } from "../held";
 import { accountOf } from "../accounts";
 import { credibilityBand, moveBadge, offerLanguage, offerName, offerTitle, place } from "../cards";
 import { monogram } from "../art";
@@ -50,7 +51,7 @@ export function stockBox(f: Facts, some = LINES): Html | null {
     const stock = stockOf(o);
     return html`<li><span>${outside(o.url, offerTitle(product, o.unit))} ${offerLanguage(product, o)}</span>
       ${(f.leads.length > 1 || stock === "open" || o.state === "interest_list") && html`<span class="pill pill-${STOCK_TONE[stock]}">${icon(STOCK_ICON[stock])}${stock === "lapsed" ? t("stock.lapsed") : stateName(o.state)}</span>`}
-      <small>${o.price ? html`${stock === "out" ? t("stock.price.out") : t("stock.price")} ${priceText(o.price)}. ` : null}${t("date.checked", { when: formatStamp(o.checked_at) })}</small></li>`;
+      <small>${o.price ? html`${stock === "out" ? t("stock.price.out") : t("stock.price")} ${priceText(o.price)}${priceNotes(o)}. ` : null}${t("date.checked", { when: formatStamp(o.checked_at) })}</small></li>`;
   });
   return html`<div class="stock stock-${f.stock}"><p class="stock-head">${stockPill(f.stock)}</p>
     ${lines.length ? html`<ul>${lines.slice(0, some)}</ul>${lines.length > some && html`<details><summary>${tn("stock.more", lines.length - some)}</summary><ul>${lines.slice(some)}</ul></details>`}`

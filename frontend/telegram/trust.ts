@@ -23,8 +23,8 @@ export const OPEN_FOR = 24 * 3_600_000;
 export const readLately = (card: Card, now: number): boolean => now - Date.parse(card.verification.verified_at) <= OPEN_FOR;
 /** Open when its page was last read, whenever that was. */
 export const wasOpen = (card: Card): boolean => card.active && OPEN.has(card.purchase.state) && card.purchase.quantity !== 0;
-/** The owner wants to hear only of what can be ordered now: in stock, or a pre-order that is open. Stock that a page does not state does not count. */
-export const orderable = (card: Card, now: number): boolean => wasOpen(card) && readLately(card, now);
+/** The owner wants to hear only of what can be ordered now: in stock, or a pre-order that is open. Stock that a page does not state does not count. What the monitoring holds back is no offer to anybody, not even to who follows it. */
+export const orderable = (card: Card, now: number): boolean => wasOpen(card) && readLately(card, now) && !card.held;
 /** News of an offer that can be ordered, or of no offer. A warning passes always, and that something sold out is said only to who asked for it. */
 export const usable = (event: Event): boolean => !event.card || orderable(event.card, Date.parse(event.at)) || event.category === "risk" || event.category === "sold_out";
 const TIERS = ["super_hot", "hot", "hot_forwarding", "interesting", "standard", "needs_verification", "expired"];

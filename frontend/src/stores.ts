@@ -1,4 +1,5 @@
 /** What a store's record says about it at a glance. */
+import { holdOf } from "./held";
 import { recordOf, type ReviewProfile } from "./credibility";
 import { offers, type Claim, type ShippingStatus, type Supplier } from "./data";
 import type { Tone } from "./signs";
@@ -25,7 +26,7 @@ export const deliveryClaims = (s: Supplier, to: Destination): Claim[] => (to ===
 export { takesPaypal } from "./credibility";
 
 export function cheapestBox(s: Supplier): number | null {
-  const boxes = offers.filter((o) => o.supplier === s.id).map((o) => toLead(o).perBox).filter((x) => x !== null);
+  const boxes = offers.filter((o) => o.supplier === s.id && !holdOf(o)).map((o) => toLead(o).perBox).filter((x) => x !== null);
   return boxes.length ? Math.min(...boxes) : null;
 }
 

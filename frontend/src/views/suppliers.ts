@@ -1,4 +1,5 @@
 /** The supplier explorer: where to, the numbers, the filters, and the stores as cards, a table or a map. */
+import { priceNotes } from "../held";
 import { offerName, place } from "../cards";
 import { collections } from "../collections";
 import { credibilityOf, RULES } from "../credibility";
@@ -218,7 +219,7 @@ const table = (shown: Facts[], chosen: string[]): Html => html`<div class="table
       <td data-label="${t("cred.title")}"><a class="cred-link" href="#/suppliers?report=${s.id}">${credibilityBadge(f.trust)}</a></td>
       <td data-label="${t("filter.rating")}">${reviewFigure(f)}</td>
       <td data-label="${t("col.languages")}">${editionsOf(f).map((l) => language(l))}${!editionsOf(f).length && html`<span class="muted">${t("unknown")}</span>`}</td>
-      <td data-label="${t("col.premium")}">${low ? html`${stockOf(low.offer) !== "out" && premiumBadge(offerPremium(low.offer))}<small class="block muted">${offerName(low.product, low.offer.unit, low.offer)}, ${priceText(low.offer.price!)}${stockOf(low.offer) === "out" && html`, ${t("stock.out")}`}</small>` : html`<span class="muted">${t("price.none")}</span>`}</td>
+      <td data-label="${t("col.premium")}">${low ? html`${stockOf(low.offer) !== "out" && premiumBadge(offerPremium(low.offer))}<small class="block muted">${offerName(low.product, low.offer.unit, low.offer)}, ${priceText(low.offer.price!)}${priceNotes(low.offer)}${stockOf(low.offer) === "out" && html`, ${t("stock.out")}`}</small>` : html`<span class="muted">${t("price.none")}</span>`}</td>
       <td class="checked">${f.checked && formatStamp(f.checked)}</td>
       <td>${compareButton(s, chosen)}</td></tr>`;
   })}</tbody>

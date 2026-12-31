@@ -318,6 +318,7 @@ export const intel = {
   "budget.out.one": ["One open offer that is in no plan, and why", "הצעה פתוחה אחת שלא נכנסה, ולמה"],
   "budget.out.other": ["{n} open offers that are in no plan, and why", "{n} הצעות פתוחות שלא נכנסו, ולמה"],
   "budget.out.high_risk": ["The store is marked high risk", "החנות מסומנת בסיכון גבוה"],
+  "budget.out.held": ["Held back until a person has looked at the store or the price", "מוקפאת עד שאדם יבדוק את החנות או את המחיר"],
   "budget.out.unrated": ["The store has no score", "לחנות אין ציון"],
   "budget.out.low_score": ["The store's score is too low", "ציון החנות נמוך מדי"],
   "budget.out.unprotected": ["The payment is not protected", "התשלום לא מוגן"],

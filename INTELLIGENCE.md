@@ -28,6 +28,8 @@ Seven parts with the weights of `agent.json`. **What is not known earns nothing.
 
 A price is more often one pack, a deposit or a mistake than a bargain when it is 40% or more under the reference, under what other credible shops ask for the same package or for one piece, or under what the offer itself cost before. **At every shop, however credible,** it earns nothing, makes no market for others, is not pushed, is in no deal and no price drop, and waits in the review queue (`price_too_low`). A price that is less than 10% under the reference is explained by it, however much more the others ask.
 
+What the ranking holds back for a danger of the shop or for such a price (`HOLDS`) is recommended nowhere else either: no answer, plan, lowest price, map or door sum on the site, and no list or message of the bot, not even to who follows the product. It stays listed, with the reason beside its price. A deposit is never shown as the price of a box.
+
 A fall is measured from the last price that there was no reason to doubt, so a fall in steps counts as one. It ends when at least three other credible shops ask at most a quarter more for a piece, when the price stood for 14 days, or when a person saw it in the shop's cart (`item_price` in `data/checkouts.json`, which no program and no research may file). The offer then says which of the three it was. A price that is too low beside the reference or the market stays held until a person saw it.
 
 Without a reference price an offer is at most Standard, and its price earns nothing: the other shops may all ask too much. A number of pieces that only one source gives may make an offer look worse, never better.

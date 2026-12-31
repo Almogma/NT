@@ -437,3 +437,25 @@ def test_files_from_before_are_still_read():
     live = Live.model_validate_json((SAMPLES / "live.json").read_text("utf-8"))
     assert "too_low" not in live.model_dump_json() and "stated" not in live.model_dump_json()
     assert "held" not in State().model_dump_json()
+
+
+def test_a_smaller_currency_that_stays_at_a_new_level_is_taken_after_three_days():
+    """R3-4: one move of over 10%, or a wrong first value, froze it for ever."""
+    state = State(rates={**MAIN, "KRW": 400.0}, rates_on=date(2026, 12, 24))
+    seen = [
+        rates(
+            state, {**MAIN, "KRW": 480.0}, f"2026-12-{day}", datetime(2026, 12, day, 12, tzinfo=UTC)
+        )["KRW"]
+        for day in range(25, 30)
+    ]
+    assert seen == [400.0, 400.0, 400.0, 480.0, 480.0]
+    assert state.rates_doubted == {}
+
+
+def test_one_wrong_rate_between_right_ones_starts_the_wait_again():
+    state = State(rates={**MAIN, "KRW": 400.0}, rates_on=date(2026, 12, 24))
+    for day, won in zip(range(25, 30), (4000, 401, 4000, 402, 4000), strict=True):
+        told = rates(
+            state, {**MAIN, "KRW": won}, f"2026-12-{day}", datetime(2026, 12, day, 12, tzinfo=UTC)
+        )
+        assert told["KRW"] < 410

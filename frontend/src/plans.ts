@@ -4,12 +4,13 @@ import { unprotected } from "./credibility";
 import { offers, productById, supplierById } from "./data";
 import { doorFor } from "./doors";
 import { factsOf } from "./explorer";
+import { holdOf } from "./held";
 import { offerKey } from "./offers";
 import { stockOf } from "./stock";
 import { boxesIn } from "./units";
 
 /** Why an open listing is in no plan. The first that applies is told. */
-export const LEFT_OUT = ["high_risk", "unrated", "low_score", "unprotected", "no_price", "minimum", "no_way", "unsure"] as const;
+export const LEFT_OUT = ["high_risk", "held", "unrated", "low_score", "unprotected", "no_price", "minimum", "no_way", "unsure"] as const;
 export type LeftOut = (typeof LEFT_OUT)[number];
 interface Pool { in: Candidate[]; out: { key: string; why: LeftOut }[] }
 
@@ -32,6 +33,7 @@ export function pool(product: string, least: number, gaps: boolean, risky: boole
     const first = Array.from({ length: Math.max(most, 1) }, (_, i) => i + 1).find((units) => !doorFor({ ...o, units })?.least);
     const door = first ? doorFor({ ...o, units: first }) : null;
     const why: LeftOut | null = facts.s.status === "high_risk" || facts.s.status === "blacklisted" ? "high_risk"
+      : holdOf(o) ? "held"
       : score === null ? "unrated" : score < least ? "low_score"
       : !risky && unprotected(facts.s) ? "unprotected"
       : !o.price || o.price_kind === "deposit" ? "no_price"

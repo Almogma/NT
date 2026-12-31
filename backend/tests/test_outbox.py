@@ -12,7 +12,7 @@ from test_alerts import MESSAGE
 from test_cloud import DISCORD, shop_page
 from test_daily import NOW, OFFER, Days, edit_offer, make_settings
 
-from ntintel import alerts, cloud, daily, discord, health, outbox, rules
+from ntintel import alerts, cards, cloud, daily, discord, health, outbox, rules
 from ntintel.alerts import AlertError
 from ntintel.cards import Cards
 from ntintel.cloud import Pass
@@ -20,7 +20,7 @@ from ntintel.dataset import ImportDuty, MinimumOrder, Money, ShippingRate, read_
 from ntintel.fetch import FetchError, Unchanged
 from ntintel.games import GAME
 from ntintel.history import Change
-from ntintel.hot import DANGERS
+from ntintel.hot import DANGERS, SHOP_DANGERS
 from ntintel.items import Item, Text
 from ntintel.opportunities import Rating
 from ntintel.outbox import MOST_AT_ONCE, OF_A_SHOP, Event, Outbox, build, never_told, trusted
@@ -1068,3 +1068,15 @@ def test_a_change_of_a_rule_or_of_a_weight_is_noticed(monkeypatch):
     monkeypatch.undo()
     monkeypatch.setattr(rules, "CODE", rules.CODE[1:])
     assert rules.marks.__wrapped__() != before
+
+
+def test_a_card_says_what_holds_the_offer_back(days):
+    """R3-2: the bot told a follower of a price that nobody should believe yet as a bargain."""
+    days.check()
+    items = days.files.opportunities.items
+    deck = cards.Deck(days.data, {}, {}, items[0].verified_at, {})
+    for gate in cards.HOLDS:
+        held = items[0].model_copy(update={"gates": ["israel_no", gate]})
+        assert deck.card(held)["held"] == gate
+    assert "held" not in deck.card(items[0].model_copy(update={"gates": ["israel_no"]}))
+    assert {*cards.HOLDS} == SHOP_DANGERS | {"price_too_low"}

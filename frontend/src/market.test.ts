@@ -1,7 +1,8 @@
 import { expect, test } from "vitest";
 
 import { offers, products, type Product } from "./data";
-import { deals, doubted, isCredible, nextSets, quotes, within } from "./market";
+import { holdOf } from "./held";
+import { deals, isCredible, nextSets, quotes, within } from "./market";
 import { research } from "./research";
 
 const at = "2026-12-24T09:00:00Z";
@@ -63,7 +64,7 @@ test("a price that waits for a person is no deal, no best price and no part of w
   const measured = deals().find((d) => d.gap !== null)!.lead.offer;
   const was = measured.price!;
   measured.price = { ...was, amount: was.amount / 20 };
-  expect(doubted(measured)).toBe(true);
+  expect(holdOf(measured)).toBe("price_too_low");
   expect(deals().some((d) => d.lead.offer === measured)).toBe(false);
   measured.price = was;
 });

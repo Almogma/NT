@@ -1,14 +1,13 @@
 /** What the market asks today for sealed boxes and cases. */
-import rules from "../../data/intelligence.json";
 import { offers, products, type Offer, type OfferState, type Product } from "./data";
 import { credibilityOf, RULES, unprotected } from "./credibility";
 import { factsOf, reaches, type Facts } from "./explorer";
 import { checkOffer } from "./identity";
+import { holdOf } from "./held";
 import { median } from "./insights";
 import { englishFirst, toLead, type Lead } from "./offers";
 import type { Opening, Window } from "./marketfile";
 import { estimateOf, known, offerPremium, type Result } from "./premiums";
-import { research } from "./research";
 import { setOf, stockOf } from "./stock";
 
 export const SEALED = ["booster_box", "booster_case"] as const;
@@ -20,13 +19,9 @@ export const comparable = (o: Offer): boolean => o.price_kind !== "deposit" && c
 
 export const isCredible = (supplier: string): boolean => (credibilityOf(supplier).score ?? -1) >= RULES.bands.credible;
 
-/** Its price is too low to be believed until a person looks, as the ranking says, or as the reference says before the ranking is read. */
-export function doubted(o: Offer): boolean {
-  const gap = gapOf(offerPremium(o));
-  const ranked = research.opportunities?.items.find((i) => i.id === `offer:${o.supplier}/${o.product}/${o.unit}`);
-  return ranked ? ranked.gates.includes("price_too_low") : gap !== null && gap <= rules.grades.far_below;
-}
-const sound = (o: Offer): boolean => comparable(o) && !doubted(o);
+const sound = (o: Offer): boolean => comparable(o) && holdOf(o) !== "price_too_low";
+/** The whole market is measured with every sound price. A store that is held back is no advice, whatever it asks. */
+const advised = (o: Offer): boolean => comparable(o) && holdOf(o) === null;
 
 /** Within the window, for sealed boxes and cases only. */
 export const within = <T extends { at: string; unit: string }>(items: T[], window: Window, now = Date.now()): T[] => {
@@ -69,7 +64,7 @@ function quote(product: Product, unit: Sealed, listed: Offer[]): Quote {
   const measured = alike.map(offerPremium).filter((r) => gapOf(r) !== null);
   return {
     product, unit, open: open.length, priced: leads.length, soon: stocks.filter((s) => s === "soon").length, out: stocks.filter((s) => s === "out").length,
-    middle: median(leads.map((l) => l.converted!)), best: leads.find((l) => isCredible(l.offer.supplier)) ?? null,
+    middle: median(leads.map((l) => l.converted!)), best: leads.find((l) => isCredible(l.offer.supplier) && advised(l.offer)) ?? null,
     over: median(measured.map((r) => gapOf(r)!)), measured: measured.length, official: measured.length > 0 && measured.every(known),
   };
 }
@@ -98,7 +93,7 @@ const REACH: Deal["reach"][] = ["israel", "shipmycards", "unknown", "no"];
 /** Boxes and cases that can be ordered now from a credible store. Those that reach the owner come first, then the best price against the reference. */
 export function deals(): Deal[] {
   const middle = new Map(quotes().map((q) => [`${q.product.id}~${q.unit}`, q.priced >= COMPARE ? q.middle : null]));
-  return offers.filter((o) => isSealed(o.unit) && o.price && stockOf(o) === "open" && isCredible(o.supplier) && sound(o)).map((o): Deal => {
+  return offers.filter((o) => isSealed(o.unit) && o.price && stockOf(o) === "open" && isCredible(o.supplier) && advised(o)).map((o): Deal => {
     const lead = toLead(o);
     const facts = factsOf(lead.supplier);
     const measured = offerPremium(o);

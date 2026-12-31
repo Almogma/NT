@@ -1,4 +1,5 @@
 /** Reliable stores, by one question: from whom can I order right now, what, and for how much. Every filter there is stays on the stores page. */
+import { priceNotes } from "../held";
 import { offerLanguage, offerTitle, place } from "../cards";
 import { shownSuppliers, type Offer } from "../data";
 import { doorFor } from "../doors";
@@ -42,7 +43,7 @@ function goods(l: Lead): Html {
   const best = doorFor(o)?.ways[0];
   const title = offerTitle(product, o.unit);
   return html`<li><span class="now-what"><b>${title}</b><small>${offerLanguage(product, o)} <span class="good-text">${stateName(o.state)}</span></small></span>
-    <span class="now-price">${o.price ? showPrice(o.price) : html`<span class="muted">${t("price.none")}</span>`}${best && html`<small>${t("now.door", { price: t(best.missing.length ? "door.sum.atleast" : "door.sum", { price: priceText({ amount: Math.round(best.total), currency: "ILS" }) }) })}</small>`}</span>
+    <span class="now-price">${priceNotes(o)}${o.price ? showPrice(o.price) : html`<span class="muted">${t("price.none")}</span>`}${best && html`<small>${t("now.door", { price: t(best.missing.length ? "door.sum.atleast" : "door.sum", { price: priceText({ amount: Math.round(best.total), currency: "ILS" }) }) })}</small>`}</span>
     ${outside(o.url, html`${t("now.buy")}<span class="sr">: ${t("now.buy.what", { product: title, store: l.supplier.name })}</span>`, "button small primary")}</li>`;
 }
 

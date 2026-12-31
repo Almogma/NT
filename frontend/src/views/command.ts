@@ -15,6 +15,7 @@ import { flag, kindInText, language, languageName, seal } from "../labels";
 import { live, liveSummary } from "../live";
 import { deals, followed } from "../mine";
 import { formatAbout, rates } from "../money";
+import { holdOf } from "../held";
 import { displayCurrency, isOpen, openLeads } from "../offers";
 import { agenda } from "../agenda";
 import { allPosts } from "../finds";
@@ -101,7 +102,7 @@ function nextStep(now: string, all: boolean): Html | null {
     );
   // Boxes of different sets are different goods, so the next set comes first, and the price names its set.
   const { code } = productById.get(mainProduct)!;
-  const boxes = openLeads(offers).filter((l) => l.perBox !== null);
+  const boxes = openLeads(offers).filter((l) => l.perBox !== null && !holdOf(l.offer));
   const best = boxes.find((l) => l.product.code === code) ?? boxes[0];
   if (!best) return null;
   return step(
@@ -162,7 +163,7 @@ export const command: View = {
     const now = today();
     const currency = displayCurrency();
     const leads = openLeads(offers);
-    const best = leads.find((l) => l.perBox !== null);
+    const best = leads.find((l) => l.perBox !== null && !holdOf(l.offer));
     const next = events.filter((e) => (e.end ?? e.start) >= now);
     const reached = suppliers.map(factsOf);
     const toIsrael = reached.filter((f) => goesTo(f, "israel")).length;

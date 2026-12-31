@@ -1,3 +1,4 @@
+import { holdOf, priceNotes } from "../held";
 import { offerLanguage, offerTitle, stateNow } from "../cards";
 import { bars } from "../charts";
 import { offers, products } from "../data";
@@ -24,7 +25,7 @@ const severalSets = (leads: Lead[]): boolean => new Set(leads.filter((l) => l.pe
 
 function chart(leads: Lead[], label: string): Html {
   const currency = displayCurrency();
-  const boxed = leads.filter((l) => l.perBox !== null);
+  const boxed = leads.filter((l) => l.perBox !== null && !holdOf(l.offer));
   if (!boxed.length) return html`<p class="quiet">${t("price.none")}</p>`;
   const several = severalSets(boxed);
   const mixed = boxed.some((l) => isOpen(l.offer)) && boxed.some((l) => !isOpen(l.offer));
@@ -52,8 +53,8 @@ function table(rows: Lead[]): Html {
         <td>${outside(o.url, offerTitle(p, o.unit))} ${offerLanguage(p, o)}${o.note && html`<p class="note">${tr(o.note)}</p>`}</td>
         <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block">${countryName(s.country)}</small></td>
         <td>${stateNow(o)}${o.quantity !== null && html`<small class="block">${tn("offer.listed", o.quantity)}</small>`}${o.max_per_customer !== null && html`<small class="block">${t("offer.max", { n: o.max_per_customer })}</small>`}</td>
-        <td class="num" data-label="${t("hunter.price")}">${o.price ? showPrice(o.price) : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
-        <td class="num" data-label="${t("hunter.perbox")}">${perBox !== null ? formatMoney(perBox, currency) : o.price && isBoxed(o.unit) && html`<span class="muted">${t("prices.norate")}</span>`}</td>
+        <td class="num" data-label="${t("hunter.price")}">${o.price ? html`${showPrice(o.price)}${priceNotes(o)}` : html`<span class="muted">${t("prices.notshown")}</span>`}</td>
+        <td class="num" data-label="${t("hunter.perbox")}">${perBox !== null ? formatMoney(perBox, currency) : o.price && o.price_kind !== "deposit" && isBoxed(o.unit) && html`<span class="muted">${t("prices.norate")}</span>`}</td>
         <td class="num" data-label="${t("prices.perpack")}">${perBox !== null && each && formatMoney(perBox / each, currency)}</td>
         <td data-label="${t("msrp.against")}">${o.price && premiumBadge(offerPremium(o))}</td>
         <td data-label="${t("door.short")}">${doorLine(o)}</td>
@@ -66,7 +67,7 @@ function table(rows: Lead[]): Html {
 
 function countries(rows: Lead[]): Html {
   const currency = displayCurrency();
-  const groups = [...Map.groupBy(rows.filter((l) => l.perBox !== null && l.supplier.country), (l) => l.supplier.country!)].map(([code, group]) => ({ code, best: group.find((l) => isOpen(l.offer)) ?? group[0]!, stores: new Set(group.map((l) => l.supplier.id)).size }));
+  const groups = [...Map.groupBy(rows.filter((l) => l.perBox !== null && !holdOf(l.offer) && l.supplier.country), (l) => l.supplier.country!)].map(([code, group]) => ({ code, best: group.find((l) => isOpen(l.offer)) ?? group[0]!, stores: new Set(group.map((l) => l.supplier.id)).size }));
   if (!groups.length) return empty(t("hunter.none"));
   return html`${section(t("prices.cheapest"), html`<div class="price-bars">${bars(groups.map((g) => ({
       label: html`${flag(g.code)} ${countryName(g.code)}`,
@@ -87,9 +88,9 @@ export const pricesView: View = {
     const only = params.get("only") ?? "";
     const tab = params.get("tab") ?? "";
     const currency = displayCurrency();
-    const rows = offers.filter((o) => (!product || o.product === product) && (only !== "open" || isOpen(o)) && (!params.has("instock") || inStock(o))).map((o) => toLead(o)).toSorted((a, b) => Number(isOpen(b.offer)) - Number(isOpen(a.offer)) || byPrice(a, b));
+    const rows = offers.filter((o) => (!product || o.product === product) && (only !== "open" || isOpen(o)) && (!params.has("instock") || inStock(o))).map((o) => toLead(o)).toSorted((a, b) => Number(isOpen(b.offer)) - Number(isOpen(a.offer)) || Number(holdOf(a.offer) !== null) - Number(holdOf(b.offer) !== null) || byPrice(a, b));
     // What nobody can order now is no lowest price.
-    const buyable = rows.filter((l) => l.perBox !== null && isOpen(l.offer));
+    const buyable = rows.filter((l) => l.perBox !== null && isOpen(l.offer) && !holdOf(l.offer));
     const boxes = buyable.map((l) => l.perBox!);
     const [low, middle, high] = [boxes[0], boxes[Math.floor((boxes.length - 1) / 2)], boxes.at(-1)];
     const now = rates();

@@ -215,6 +215,24 @@ test("settings survive the trip through a link", () => {
   for (const bad of ["", "short", "________________", `${encode(all)}!`]) expect(decode(bad)).toBeNull();
 });
 
+test("what the monitoring holds back is told as a bargain to nobody, and no list has it", () => {
+  // R3-2: a follower and the preset "all" got "price drop, 83% below" for a price that nobody should believe.
+  for (const held of ["supplier_high_risk", "preorders_broken", "sign_waits_for_review", "price_too_low"]) {
+    const card = { ...offer("offer:x"), held };
+    const every = settings({ categories: [...CATEGORY_IDS] });
+    for (const category of ["price_drop", "new_preorder", "restock", "sealed_case", "wholesale", "good_price", "trusted_offer", "new_product"]) {
+      const event = news("x", category, { card, tags: ["push"] });
+      for (const [s, marks] of [[DEFAULTS, none], [every, none], [DEFAULTS, { ...none, followed: new Set([card.product.id]) }], [DEFAULTS, { ...none, saved: new Set([card.id]) }]] as const)
+        expect(decide(event, s, marks, NOW).send, `${held} ${category}`).toBe("no");
+      expect(decide(news("x", category), every, none, NOW).send, category).toBe("now");
+    }
+    expect(decide(news("x", "risk", { card }), every, none, NOW).send).toBe("now");
+    const w = world({ data: { ...data, cards: [card] } });
+    for (const list of ["latest", "english", "cases", "drops", "prices"]) expect(open(w, list)!.text, list).not.toContain(card.supplier!.name);
+    expect(renderCard(card, settings({ language: "en" })).text).toMatch(/high risk|serious sign|cancelled or never came|far below the others/);
+  }
+});
+
 test("only what is worth buying is sent until the owner chooses more", () => {
   expect(modeOf(DEFAULTS)).toBe("deals");
   expect(decide(news("x", "good_price"), DEFAULTS, none, NOW).send).toBe("now");

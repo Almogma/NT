@@ -24,7 +24,9 @@ import { bestWay, gapText, sumText } from "./doors";
 import { officialPrices } from "./msrp";
 import { gateText } from "./views/oppcard";
 import { signalName } from "./views/dimensions";
+import { holdOf } from "./held";
 import { byPrice, isOpen, offerKey, openLeads, toLead, type Lead } from "./offers";
+import { stockOf } from "./stock";
 import { research } from "./research";
 import { shippingStatus, storeChecked, takesPaypal } from "./stores";
 import { factsOf } from "./views/news";
@@ -74,9 +76,13 @@ const trust = (s: Supplier): string => {
 const priced = (l: Lead): string => {
   return l.offer.price ? priceText(l.offer.price) : t("price.none");
 };
+/** Why the ranking holds it back, if it does. */
+const warningOf = (l: Lead): string | null => { const hold = holdOf(l.offer); return hold && t(`hold.${hold}`); };
+const heldBack = (l: Lead): boolean => holdOf(l.offer) !== null;
+const heldGap = (held: Lead[]): string | false => held.length > 0 && tn("ask.held", held.length);
 const offerFact = (l: Lead, value = priced(l)): Fact => ({
   title: `${offerName(l.product, l.offer.unit, l.offer)}, ${l.supplier.name}`, value,
-  detail: [l.supplier.country && countryName(l.supplier.country), stateName(l.offer.state), trust(l.supplier), t(`ship.${shippingStatus(l.supplier)}`)].filter(Boolean).join(", "),
+  detail: [l.supplier.country && countryName(l.supplier.country), stockOf(l.offer) === "lapsed" ? t("stock.lapsed") : stateName(l.offer.state), l.offer.price_kind === "deposit" && t("price.deposit"), trust(l.supplier), t(`ship.${shippingStatus(l.supplier)}`), warningOf(l)].filter(Boolean).join(", "),
   hash: `#/suppliers?id=${l.supplier.id}`, url: l.offer.url, at: l.offer.checked_at,
 });
 const storeFact = (s: Supplier, value: string, claim: Claim | undefined): Fact => ({
@@ -104,7 +110,8 @@ const LEAVING_FIELDS = ["cancellation", "refund"];
 const payable = (l: Lead): boolean => l.offer.price !== null && l.offer.price_kind !== "deposit";
 const ANSWERS: Record<Question, (s: Scope) => Body> = {
   cheapest(s) {
-    const open = openLeads(offers.filter(inScope(s))).filter(payable);
+    const [held, open] = [true, false].map((x) => openLeads(offers.filter(inScope(s))).filter((l) => payable(l) && heldBack(l) === x)) as [Lead[], Lead[]];
+    if (!open.length && held.length) return { say: t("ask.held.only"), facts: held.slice(0, SHOWN).map((l) => offerFact(l)), gap: null };
     const sorted = open.toSorted((a, b) => (a.converted ?? Infinity) - (b.converted ?? Infinity));
     const units = [...new Set(sorted.map((l) => l.offer.unit))];
     // A case and a box have no common price, so without a unit each has a line of its own.
@@ -121,25 +128,27 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
     const rated = leads.find((l) => credibilityOf(l.supplier.id).score !== null);
     const say = [t("ask.cheapest.say", { store: best.supplier.name, item: offerName(best.product, best.offer.unit, best.offer), price: priced(best) })];
     if (rated !== best) say.push(rated ? t("ask.cheapest.rated", { store: rated.supplier.name, price: priced(rated) }) : t("ask.cheapest.unrated"));
-    return { say: say.join(" "), facts: leads.map((l) => offerFact(l)), gap: t("ask.cheapest.gap") };
+    return { say: say.join(" "), facts: leads.map((l) => offerFact(l)), gap: [t("ask.cheapest.gap"), heldGap(held)].filter(Boolean).join(" ") };
   },
   landed(s) {
     // Without a unit, boxes and cases share the price of a box. A unit that was named is compared only with itself.
     const count = s.count ?? 1;
-    const found = openLeads(offers.filter(inScope(s))).flatMap((l) => {
+    const all = openLeads(offers.filter(inScope(s))).filter(payable);
+    const held = all.filter(heldBack);
+    const found = all.filter((l) => !heldBack(l)).flatMap((l) => {
       const boxes = s.unit ? 1 : boxesIn(l.offer.unit, l.product);
       const enough = Math.min(l.offer.max_per_customer ?? Infinity, l.offer.quantity ?? Infinity) >= count;
       const way = payable(l) && boxes && enough ? bestWay({ ...l.offer, units: count }) : null;
       return way ? [{ l, way: { ...way, total: way.total / boxes! } }] : [];
     }).toSorted((a, b) => byDoor(a.way, b.way));
     const best = found[0];
-    if (!best) return { say: t("ask.landed.none"), facts: [], gap: null };
+    if (!best) return { say: t(held.length && held.length === all.length ? "ask.held.only" : "ask.landed.none"), facts: held.slice(0, SHOWN).map((l) => offerFact(l)), gap: null };
     const complete = found.filter((x) => gaps(x.way) === 0).length;
     return {
       kind: "estimate",
       say: t(complete ? "ask.landed.say" : "ask.landed.least", { store: best.l.supplier.name, item: offerName(best.l.product, best.l.offer.unit, best.l.offer), price: formatAbout(best.way.total, "ILS"), what: s.count && s.count > 1 ? `${formatNumber(s.count)} × ${kindName(s.unit!)}` : kindName(s.unit ?? "booster_box"), missing: gapText(best.way) }),
       facts: found.slice(0, SHOWN).map(({ l, way }) => { const f = offerFact(l, sumText(way)); return { ...f, detail: [t(`door.way.${way.way}`), gapText(way), f.detail].filter(Boolean).join(". ") }; }),
-      gap: [t(count > 1 ? "ask.landed.gap.count" : "ask.landed.gap"), found.length > complete && tn("ask.landed.partial", found.length - complete)].filter(Boolean).join(" "),
+      gap: [t(count > 1 ? "ask.landed.gap.count" : "ask.landed.gap"), found.length > complete && tn("ask.landed.partial", found.length - complete), heldGap(held)].filter(Boolean).join(" "),
     };
   },
   offers(s) {

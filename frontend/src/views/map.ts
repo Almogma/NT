@@ -1,3 +1,4 @@
+import { holdOf } from "../held";
 import { supplierHead } from "../cards";
 import { credibilityOf } from "../credibility";
 import { forwarders, offers, products, shownSuppliers, suppliers, type Supplier } from "../data";
@@ -48,7 +49,7 @@ function stores(params: URLSearchParams): Html {
   const rows = [...groups].map(([code, group]) => {
     const leads = offers.filter((o) => group.some((s) => s.id === o.supplier)).map((o) => toLead(o));
     const open = leads.filter((l) => isOpen(l.offer));
-    const boxes = open.map((l) => l.perBox).filter((x) => x !== null);
+    const boxes = open.filter((l) => !holdOf(l.offer)).map((l) => l.perBox).filter((x) => x !== null);
     return { code, stores: group.length, naruto: group.filter((s) => s.naruto_listed).length, israel: group.filter(reachesIsrael).length, open: open.length, best: boxes.length ? Math.min(...boxes) : null, premium: bestOf(open) };
   }).toSorted((a, b) => (a.best ?? Infinity) - (b.best ?? Infinity) || b.stores - a.stores);
   const kept = new URLSearchParams([...params].filter(([key, value]) => key !== "country" && value));
