@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from ntintel import keep, runs
+from ntintel import cloud, daily, keep, runs
 from ntintel.cloud import Live, SourceHealth, SourceState, State
 from ntintel.daily import ReportIndex
 from ntintel.history import Change, Changes, Text
@@ -268,3 +268,73 @@ def test_a_day_can_be_restored_and_published(branch, live, tmp_path):
     for bad in ("2026-01-01", "../..", "$(id)"):
         code, said = branch.run("restore", tmp_path / "bad", bad)
         assert code != 0 and "no copy of that day" in said
+
+
+def unsaved(folder: Path) -> tuple[Live, State, daily.Files]:
+    live = Live.model_validate_json((folder / "live.json").read_text())
+    return (
+        live,
+        State.model_validate_json((folder / "state.json").read_text()),
+        daily.Files.load(folder),
+    )
+
+
+def test_a_pass_knows_before_it_is_saved_that_it_would_be_refused(live, monkeypatch):
+    monkeypatch.delenv("ALLOW_SHRINK", raising=False)
+    monkeypatch.setattr("sys.argv", ["keep", "mend", str(live)])
+    assert keep.main() == 0  # notes the sizes
+    for name in ("", "one-piece/"):
+        now, state, files = unsaved(live / name)
+        assert keep.pass_would_lose(live, name, now, state, files) == []
+        files.changes.items = files.changes.items[:30]
+        [line] = keep.pass_would_lose(live, name, now, state, files)
+        assert "changes: 30 left of 40" in line
+        (live / name / "changes.json").write_text(files.changes.model_dump_json())
+        assert any(line in said for said in keep.refusals(live))  # the save says the same
+        monkeypatch.setenv("ALLOW_SHRINK", "true")
+        assert keep.pass_would_lose(live, name, now, state, files) == []
+        monkeypatch.delenv("ALLOW_SHRINK")
+        assert keep.pass_would_lose(live, name, now, State(), files)
+
+
+def test_a_pass_that_would_be_refused_tells_nobody(tmp_path, monkeypatch, capsys):
+    root = tmp_path / "live"
+    root.mkdir()
+    keep._sizes(root).write_text(json.dumps({"": {"opportunities": 100_000}}))
+    told: list[str] = []
+    monkeypatch.setattr(cloud, "notify", lambda *_, **__: told.append("alerts"))
+    monkeypatch.setattr(cloud, "send_roundup", lambda *_: told.append("round-up"))
+    monkeypatch.setattr(cloud.Pass, "run", lambda run: None)
+    monkeypatch.setattr("sys.argv", ["cloud", str(root)])
+    monkeypatch.setenv("QUICK", "true")
+    monkeypatch.delenv("ALLOW_SHRINK", raising=False)
+    assert cloud.main() == 1
+    assert told == [] and not (root / "state.json").exists() and keep.refused(root).exists()
+    assert "of 100000" in capsys.readouterr().out
+    monkeypatch.setenv("ALLOW_SHRINK", "true")
+    assert cloud.main() == 0
+    assert told == ["alerts", "round-up"] and (root / "state.json").exists()
+
+
+def test_a_game_whose_folder_was_lost_comes_back_from_the_copy(branch, live, tmp_path):
+    branch.run("save", live)
+    branch.run("backup")
+    whole = files_of(live)
+    shutil.rmtree(live / "one-piece")
+    fresh = tmp_path / "fresh.git"
+    subprocess.run([GIT, "init", "-q", "--bare", fresh], check=True)
+    branch.git("push", "-q", str(fresh), "live-data-backup")
+    branch.remote = fresh
+    assert branch.run("save", live)[0] == 0
+    code, said = branch.run("load", tmp_path / "back")
+    assert code == 0 and "one-piece/ is missing" in said
+    assert files_of(tmp_path / "back") == whole
+
+
+def test_a_new_game_starts_where_no_copy_knows_it(branch, live, tmp_path):
+    shutil.rmtree(live / "one-piece")
+    branch.run("save", live)
+    for place in ("a", "b"):
+        assert branch.run("load", tmp_path / place)[0] == 0
+        assert files_of(tmp_path / place) == files_of(live)
+        branch.run("backup")

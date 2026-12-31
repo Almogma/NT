@@ -1,10 +1,12 @@
 import json
+import re
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import httpx
 import pytest
 
-from ntintel import guard, health
+from ntintel import guard, health, keep
 from ntintel.alerts import AlertError
 from ntintel.guard import Bot, Watchdog
 
@@ -165,3 +167,69 @@ def test_the_bots_own_count_of_messages_is_kept(tmp_path, monkeypatch):
     assert guard.main() == 0
     kept = Watchdog.model_validate_json((tmp_path / guard.FILE).read_text()).delivery
     assert (kept.sent_24h, kept.failed_24h, kept.waiting) == (9, 1, 0)
+
+
+@pytest.fixture
+def channels(monkeypatch):
+    found = Channels()
+    monkeypatch.setattr(guard, "_senders", lambda client: found.senders())
+    monkeypatch.setattr(guard, "ask", lambda *_: bot())
+    monkeypatch.setattr(guard, "faults", lambda *_: {})
+    monkeypatch.setattr(guard, "games_stopped", lambda *_: {})
+    monkeypatch.setattr(keep, "refusals", lambda _: [])
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", TOKEN)
+    return found
+
+
+def look(monkeypatch, channels, place, *mode) -> list[str]:
+    channels.said = []
+    monkeypatch.setattr("sys.argv", ["guard", str(place), *mode])
+    assert guard.main() == 0
+    return [text for _, text in channels.said]
+
+
+def test_a_refused_save_is_told_once_whoever_sees_it_and_so_is_its_end(
+    tmp_path, monkeypatch, channels
+):
+    place = tmp_path / "live"
+    place.mkdir()
+    said = look(monkeypatch, channels, place, "refused")
+    assert len(said) == 2 and all("לא נשמר" in text for text in said)
+    for _ in range(3):  # the short passes
+        assert look(monkeypatch, channels, place, "refused") == []
+    keep.refused(place).touch()
+    assert look(monkeypatch, channels, place) == []  # the whole pass
+    keep.refused(place).unlink()
+    assert [("שוב נשמרים" in text) for text in look(monkeypatch, channels, place)] == [True, True]
+    assert look(monkeypatch, channels, place) == []
+
+
+def test_a_refused_save_ends_nothing_that_was_told_before(tmp_path, monkeypatch, channels):
+    memory = Watchdog(
+        games=[guard.Told(fault="game:one-piece", since=NOW, channels=["telegram", "discord"])]
+    )
+    (tmp_path / guard.FILE).write_text(memory.model_dump_json())
+    said = look(monkeypatch, channels, tmp_path, "refused")
+    assert all("לא נשמר" in text for text in said)
+    kept = Watchdog.model_validate_json((tmp_path / guard.FILE).read_text())
+    # `faults` is all that an older version reads, and it stops at a fault it does not know.
+    assert kept.faults == [] and {t.fault for t in kept.games} == {"game:one-piece", "saving"}
+
+
+def test_a_time_that_has_not_come_yet_hides_no_stop(tmp_path):
+    assert not guard.clock_ahead(tmp_path, monitoring(5), NOW)
+    assert not guard.clock_ahead(tmp_path, monitoring(-5), NOW)
+    assert guard.clock_ahead(tmp_path, monitoring(-60), NOW)
+    ahead = guard.Ran(ran_at=NOW + timedelta(days=1)).model_dump_json()
+    (tmp_path / "live.json").write_text(ahead)
+    assert guard.clock_ahead(tmp_path, monitoring(5), NOW)
+    (tmp_path / "one-piece").mkdir()
+    (tmp_path / "one-piece/live.json").write_text(ahead)
+    assert "game:one-piece" in guard.games_stopped(tmp_path, NOW)
+
+
+def test_the_workflows_say_that_a_pass_was_refused():
+    folder = Path(__file__).parents[2] / ".github/workflows"
+    for name in ("monitor.yml", "quick.yml"):
+        steps = (folder / name).read_text()
+        assert re.search(r"ntintel\.guard \S+ refused", steps) and "failure()" in steps

@@ -1,4 +1,6 @@
 """Looks after the bot from outside: `python -m ntintel.guard DIRECTORY`, in every whole pass.
+With `refused` after it, DIRECTORY holds the last good files, and it only tells that newer ones were
+not published.
 
 A part that stopped cannot say so. The bot's Worker tells when GitHub's passes stop. This tells when
 the Worker stops, when its messages fail, when the short passes that it starts do not come, and when
@@ -35,10 +37,12 @@ FILE = "watchdog.json"
 BOT_LATE = timedelta(minutes=15)  # its clock runs every minute
 SENDING_LATE = timedelta(minutes=10)  # one refusal is tried again and may pass
 WAITED_LONG = timedelta(minutes=45)  # counted from the event, and a whole pass takes its time
+AHEAD = timedelta(minutes=10)  # clocks differ by seconds
 QUICK_LATE = timedelta(minutes=45)  # a short pass comes every three minutes, but not in a whole one
 ASKED_AGAIN = (5, 15)  # seconds, before a silent bot counts as stopped
 
-Fault = str  # "bot", "sending", "quick", or "game:" and the id of a game
+# "bot", "sending", "quick", "saving", "clock", or "game:" and the id of a game
+Fault = str
 WORDS: dict[Fault, tuple[Text, Text]] = {
     "bot": (
         Text(
@@ -61,6 +65,25 @@ WORDS: dict[Fault, tuple[Text, Text]] = {
         ),
         Text(en="The short stock checks are back", he="בדיקות המלאי הקצרות חזרו"),
     ),
+    "saving": (
+        Text(
+            en="What the checks found was not saved, because the new files are damaged or lost much"
+            " of what they held. The last good data stays, and no stock alerts are sent until it is"
+            " repaired. See ARCHITECTURE.md.",
+            he="מה שהבדיקות מצאו לא נשמר, כי הקבצים החדשים פגומים או שחסר בהם הרבה. הנתונים"
+            " התקינים האחרונים נשארים, והתראות מלאי לא יישלחו עד התיקון. הפרטים ב-ARCHITECTURE.md.",
+        ),
+        Text(en="What the checks find is saved again", he="ממצאי הבדיקות שוב נשמרים"),
+    ),
+    "clock": (
+        Text(
+            en="A check was saved with a time that has not come yet, because a clock was ahead. The"
+            " checks wait until that time.",
+            he="בדיקה נשמרה עם שעה שעוד לא הגיעה, כי שעון של מחשב הקדים. הבדיקות מחכות עד השעה"
+            " הזאת.",
+        ),
+        Text(en="The checks' clock is right again", he="השעון של הבדיקות שוב נכון"),
+    ),
 }
 GAME_WORDS = (
     Text(
@@ -69,8 +92,10 @@ GAME_WORDS = (
     ),
     Text(en="The checks of {name} are back", he="הבדיקות של {name} חזרו"),
 )
-# The bot itself tells Telegram of the short checks, because it starts them.
-ONLY_DISCORD: tuple[Fault, ...] = ("quick",)
+# The bot itself tells Telegram of these.
+ONLY_DISCORD: tuple[Fault, ...] = ("quick", "clock")
+ALONE: tuple[Fault, ...] = ("bot", "saving", "clock")  # known also while the bot is down
+LATER: tuple[Fault, ...] = ("saving", "clock")  # that an older version does not know
 
 
 class Model(BaseModel):
@@ -93,7 +118,8 @@ class Watchdog(Model):
     checked_at: AwareDatetime | None = None
     delivery: BotDelivery | None = None  # counts only, of the last answer
     faults: list[Told] = []
-    games: list[Told] = []  # apart, because an older version knows only its own faults
+    # Apart, because an older version knows only its own faults: those of games, and LATER.
+    games: list[Told] = []
 
 
 class Counted(Model):
@@ -156,9 +182,22 @@ def games_stopped(root: Path, now: datetime) -> dict[Fault, datetime | None]:
             ran_at = Ran.model_validate_json((root / game.live / "live.json").read_bytes()).ran_at
         except (OSError, ValueError):
             ran_at = None
+        if ran_at and ran_at - now > AHEAD:
+            ran_at = None
         if ran_at is None or now - ran_at > STOPPED_AFTER:
             down[f"game:{game.id}"] = ran_at
     return down
+
+
+def clock_ahead(root: Path, health: Health | None, now: datetime) -> bool:
+    """The last pass has a time still to come. Until then every pass stops, see `on_time`, and
+    nothing looks old."""
+    seen = [health.quick_ok_at if health else None]
+    try:
+        seen.append(Ran.model_validate_json((root / "live.json").read_bytes()).ran_at)
+    except (OSError, ValueError):
+        pass
+    return any(at - now > AHEAD for at in seen if at)
 
 
 def said(fault: Fault, over: bool) -> str:
@@ -188,7 +227,7 @@ def follow(
 ) -> list[str]:
     """Tell what changed. A channel that did not take a message gets it from the next pass."""
     problems: list[str] = []
-    known = {f"game:{g.id}" for g in read_games()}
+    known = {f"game:{g.id}" for g in read_games()} | {*LATER}
     told_of = [*memory.faults, *(t for t in memory.games if t.fault in known)]
 
     def send(channel: str, told: Told, over: bool) -> bool:
@@ -210,7 +249,7 @@ def follow(
                 told.channels.append(channel)
     for told in told_of:
         # While the bot is down, nothing is known of what depends on it.
-        apart = told.fault == "bot" or told.fault.startswith("game:")
+        apart = told.fault in ALONE or told.fault.startswith("game:")
         if told.fault not in down and (apart or "bot" not in down):
             told.channels = [c for c in told.channels if c in senders and not send(c, told, True)]
     left = [t for t in told_of if t.fault in down or t.channels]
@@ -238,16 +277,40 @@ def read_health(path: Path) -> Health | None:
         return None  # The next pass makes it again.
 
 
+def tell_refused(directory: Path, now: datetime) -> list[str]:
+    """In the last good files, because the new ones and what they remember are thrown away."""
+    memory = remembered(directory / FILE)
+    down = {t.fault: t.since for t in (*memory.faults, *memory.games)}
+    with httpx.Client(timeout=15, follow_redirects=False) as client:
+        problems = follow(memory, down | {"saving": down.get("saving")}, _senders(client), now)
+    write(directory / FILE, memory)
+    return problems
+
+
+def _senders(client: httpx.Client) -> dict[str, alerts.Sender]:
+    senders = alerts.configured(alerts.environment(), client)
+    return {n: s for n, s in senders.items() if n in ("telegram", "discord")}
+
+
 def main() -> int:
+    from ntintel import keep  # it builds on cloud.py too
+
     logging.getLogger("httpx").setLevel(logging.ERROR)  # It logs addresses, which hold the token.
     directory, now = Path(sys.argv[1]), datetime.now(UTC)
+    if sys.argv[2:] == ["refused"]:
+        for problem in tell_refused(directory, now):
+            print(f"::warning::{problem}")
+        return 0
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     memory = remembered(directory / FILE)
+    health = read_health(directory / "health.json")
     down = games_stopped(directory, now)
+    if clock_ahead(directory, health, now):
+        down["clock"] = None
     with httpx.Client(timeout=15, follow_redirects=False) as client:
         bot = ask(client, token) if token else None
         if token:
-            down |= faults(bot, read_health(directory / "health.json"), now)
+            down |= faults(bot, health, now)
         else:
             print("no bot is set up")
         if bot and bot.delivery:
@@ -255,9 +318,12 @@ def main() -> int:
             memory.delivery = BotDelivery(
                 at=now, sent_24h=told.sent, waiting=told.waiting, failed_24h=told.failed
             )
-        senders = alerts.configured(alerts.environment(), client)
-        senders = {n: s for n, s in senders.items() if n in ("telegram", "discord")}
-        problems = follow(memory, down, senders, now)
+        if keep.refused(directory).exists() or keep.refusals(directory):
+            # The rest follows from it. What was told before stays as it is.
+            down = {f: at for f, at in down.items() if f in ("bot", "sending")}
+            told_of = [*memory.games, *(t for t in memory.faults if t.fault == "quick")]
+            down |= {t.fault: t.since for t in told_of} | {"saving": None}
+        problems = follow(memory, down, _senders(client), now)
     write(directory / FILE, memory)
     print("down: " + ", ".join(down) if down else "all of it works")
     for problem in problems:

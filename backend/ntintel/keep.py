@@ -15,20 +15,24 @@ import shutil
 import sys
 from collections.abc import Iterator
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ValidationError
 
 from ntintel.cloud import Live, State
-from ntintel.daily import ReportIndex
+from ntintel.daily import ARCHIVED_AT_ONCE, ReportIndex
 from ntintel.evidence import FOLDER, Record
 from ntintel.games import read_games
-from ntintel.history import Changes
+from ntintel.history import KEEP_CHANGES, Changes
 from ntintel.opportunities import Opportunities
 from ntintel.outbox import Outbox
 from ntintel.rhythm import Rhythm
 from ntintel.runs import Runs, settle
 from ntintel.sites import Sites
 from ntintel.trust import Trust
+
+if TYPE_CHECKING:
+    from ntintel.daily import Files
 
 # They hold what no pass can find out again. live.json and state.json tell of the same moment.
 KEPT: dict[str, type[BaseModel]] = {
@@ -71,8 +75,16 @@ NEEDS_COPY = 3
 
 def folders(root: Path) -> list[str]:
     """The folder of each game that has files here. Naruto's are at the top."""
-    names = [game.live for game in read_games() if game.live is not None]
-    return [n for n in names if n == "" or (root / n).is_dir()]
+    return [n for n in _all_folders() if n == "" or (root / n).is_dir()]
+
+
+def _all_folders() -> list[str]:
+    return [game.live for game in read_games() if game.live is not None]
+
+
+def without_folder(root: Path) -> list[str]:
+    """The games whose folder is not there: new ones, or their files were lost. A copy shows it."""
+    return [n for n in _all_folders() if n not in folders(root)]
 
 
 def _fault(path: Path, model: type[BaseModel] | None) -> str | None:
@@ -172,6 +184,29 @@ def shrunk(before: dict[str, dict[str, int]], now: dict[str, dict[str, int]]) ->
     return found
 
 
+def pass_would_lose(root: Path, folder: str, live: Live, state: State, files: "Files") -> list[str]:
+    """What `check` would refuse of a pass that is not saved yet. A pass asks before it tells
+    anybody: what is refused is found again by the next pass, and was told each time."""
+    rows = len(files.changes.items)
+    if rows > KEEP_CHANGES + ARCHIVED_AT_ONCE:
+        rows = KEEP_CHANGES
+    records = files.evidence.records if files.evidence else {}
+    held = {
+        "changes": rows,
+        "runs": len(files.runs.runs),
+        "evidence": len(records) + bool(records),  # and their index
+        "opportunities": len(files.opportunities.items) if files.opportunities else 0,
+        "trust": len(files.trust.suppliers) if files.trust else 0,
+        "history": len(live.history),
+        "sources read": sum(s.last_checked_at is not None for s in state.sources.values()),
+    }
+    if folder == "":
+        held["sites"] = len(files.sites.suppliers) if files.sites else 0
+    before = {name: n for name, n in _before(root).get(folder, {}).items() if name in held}
+    less = [] if _allowed() else shrunk({folder: before}, {folder: held})
+    return less + [f"{folder}state.json is empty"] * (bool(live.sources) and not state.sources)
+
+
 def drop_made(root: Path) -> list[str]:
     """Damaged files that the next pass makes again. Left there, they would stop it."""
     dropped = []
@@ -187,6 +222,8 @@ def drop_made(root: Path) -> list[str]:
 def mend(root: Path, copy: Path) -> list[str]:
     """Put a day's copy in the place of what cannot be used. Returns what was put."""
     wanted = [*faults(root)]
+    for folder in without_folder(root):  # with its older months and days
+        wanted += [p.relative_to(copy).as_posix() for p in (copy / folder).rglob("*.json")]
     wanted += [f"{f}{n}" for f in folders(copy) for n in _kept(f) if not (root / f / n).exists()]
     for name in [*wanted]:
         folder, _, last = name.rpartition("/")
@@ -209,7 +246,8 @@ def main() -> int:
                 settle(root / folder)
             for name in drop_made(root):
                 print(f"::warning::{name} was damaged. The next pass makes it again.")
-            if found := faults(root):
+            found = faults(root) | dict.fromkeys(without_folder(root), "missing")
+            if found:
                 for name, fault in found.items():
                     print(f"::warning::{name} is {fault}")
                 return NEEDS_COPY
@@ -232,16 +270,10 @@ def main() -> int:
             for folder in folders(root):
                 settle(root / folder)
             drop_made(root)
-            found = {n: f for n, f in faults(root).items() if f != "missing" or n not in KEPT_ONCE}
-            if found:
-                for name, fault in found.items():
-                    print(f"::error::{name} is {fault}, so nothing is published")
-                return 1
-            path = _sizes(root)
-            before = json.loads(path.read_text("utf-8")) if path.exists() else {}
-            if (less := shrunk(before, sizes(root))) and os.environ.get("ALLOW_SHRINK") != "true":
-                for line in less:
+            if found := refusals(root):
+                for line in found:
                     print(f"::error::{line}. Nothing is published. See ARCHITECTURE.md")
+                refused(root).touch()
                 return 1
         case _:
             print(__doc__, file=sys.stderr)
@@ -253,7 +285,28 @@ def _sizes(root: Path) -> Path:
     return root.with_name(f"{root.name}.sizes")
 
 
+def refused(root: Path) -> Path:
+    """Is there when nothing of this pass is published. guard.py tells it."""
+    return root.with_name(f"{root.name}.refused")
+
+
+def _before(root: Path) -> dict[str, dict[str, int]]:
+    path = _sizes(root)
+    return json.loads(path.read_text("utf-8")) if path.exists() else {}
+
+
+def _allowed() -> bool:
+    return os.environ.get("ALLOW_SHRINK") == "true"
+
+
+def refusals(root: Path) -> list[str]:
+    """Why these files may not be published."""
+    found = [f"{n} is {f}" for n, f in faults(root).items() if f != "missing" or n not in KEPT_ONCE]
+    return found or ([] if _allowed() else shrunk(_before(root), sizes(root)))
+
+
 def _remember(root: Path) -> None:
+    refused(root).unlink(missing_ok=True)
     _sizes(root).write_text(json.dumps(sizes(root)), encoding="utf-8")
 
 

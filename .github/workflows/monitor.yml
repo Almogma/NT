@@ -74,6 +74,7 @@ jobs:
           PLANNED: ${{ inputs.planned }}
           SHOPS_BUSY: ${{ runner.temp }}/shops-busy
           NT_STOCK_SENTINEL: ${{ vars.NT_STOCK_SENTINEL || 'true' }}
+          ALLOW_SHRINK: ${{ inputs.accept_shrink }}
           REPORT_NOW: ${{ inputs.report_now }}
           RESEARCH_RUN: ${{ inputs.research_run }}
           NOTIFY_RULES: ${{ secrets.NOTIFY_RULES }}
@@ -98,6 +99,7 @@ jobs:
           PLANNED: ${{ inputs.planned }}
           SHOPS_BUSY: ${{ runner.temp }}/shops-busy
           NT_STOCK_SENTINEL: ${{ vars.NT_STOCK_SENTINEL || 'true' }}
+          ALLOW_SHRINK: ${{ inputs.accept_shrink }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_READ_TOKEN: ${{ secrets.DISCORD_READ_TOKEN }}
           DISCORD_READ_CHANNEL: ${{ secrets.DISCORD_READ_CHANNEL }}
@@ -155,16 +157,23 @@ jobs:
           uv run --no-sync python -m ntintel.games | while read -r game _; do
             NT_GAME=$game uv run --no-sync python -m ntintel.ebay < /dev/null
           done
-      # From the last good pass, fetched again: this one may have left its own files half done.
+      # From the last good pass, fetched again: this one may have left its own files half done. With it goes
+      # what the guard told, or every failed pass would tell it again.
       - name: Record a failed pass
         if: failure() && steps.load.outcome == 'success'
         env:
           PLANNED: ${{ inputs.planned }}
           GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
           .github/scripts/live-data.sh load "$RUNNER_TEMP/last"
-          (cd backend && uv run --no-sync python -m ntintel.runs "$RUNNER_TEMP/last")
-          .github/scripts/live-data.sh save "$RUNNER_TEMP/last"
+          if [ -f "$RUNNER_TEMP/live/watchdog.json" ]; then cp "$RUNNER_TEMP/live/watchdog.json" "$RUNNER_TEMP/last/"; fi
+          cd backend
+          uv run --no-sync python -m ntintel.runs "$RUNNER_TEMP/last"
+          if [ -e "$RUNNER_TEMP/live.refused" ]; then uv run --no-sync python -m ntintel.guard "$RUNNER_TEMP/last" refused; fi
+          ../.github/scripts/live-data.sh save "$RUNNER_TEMP/last"
 
   # GitHub turns schedules off in a repository without activity for 60 days. Enabling the
   # workflow again prevents that. A separate job, so the one that reads pages lacks this right.

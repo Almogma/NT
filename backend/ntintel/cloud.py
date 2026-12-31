@@ -2482,8 +2482,8 @@ def on_time(live: Live | None, state: State, now: datetime) -> datetime:
 
 
 def main() -> int:
-    from ntintel import sites
-    from ntintel.review import review  # it builds on this module
+    from ntintel import keep, sites  # they build on this module
+    from ntintel.review import review
 
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     # These log full addresses, and some addresses hold a token.
@@ -2563,6 +2563,12 @@ def main() -> int:
         if not quick:  # The record is of whole passes, and says that these come on time.
             files.runs.add(record.model_copy(update=me))
             files.runs.describe(settings, datetime.now(UTC))
+        if lost := keep.pass_would_lose(root, GAME.live or "", run.live, run.state, files):
+            for line in lost:
+                print(f"::error::{line}. Nothing is told or saved. See ARCHITECTURE.md")
+            if checks_stores:
+                keep.refused(root).touch()
+            return 1
         test = os.environ.get("TEST_NOTIFICATION") == "true"
         worker = settings.alerts.telegram == "worker"
         env = alerts.environment()
