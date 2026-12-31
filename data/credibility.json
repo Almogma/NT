@@ -22126,5 +22126,127 @@
   "findings": [],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "comic-planet-de",
+  "checked_at": "2026-12-31T10:32:00Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://www.trustpilot.com/review/www.comicplanet.de",
+    "rating": 3.4,
+    "scale": 5,
+    "count": 10,
+    "recent_count": 4,
+    "one_star_percent": 30,
+    "invited": false,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Fast shipping and good packing.",
+      "text_he": "משלוח מהיר ואריזה טובה."
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers claim that orders did not arrive. The claims are not confirmed.",
+      "text_he": "שני קונים טוענים שהזמנות לא הגיעו. הטענות לא אומתו."
+     },
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Slow or missing answers from support. One buyer also claims that a price went up during the order. The claims are not confirmed.",
+      "text_he": "תשובות איטיות או חסרות משירות הלקוחות. קונה אחד טוען גם שמחיר עלה במהלך ההזמנה. הטענות לא אומתו."
+     }
+    ],
+    "checked_at": "2026-12-31T10:32:00Z",
+    "as_of": "2026-10-24T03:58:00Z",
+    "caution": {
+     "en": "Only 10 reviews, so the rating says little.",
+     "he": "רק 10 ביקורות, ולכן הדירוג אומר מעט."
+    }
+   },
+   {
+    "platform": "other",
+    "url": "https://www.trustami.com/review/comic-planet-gmbh-cokg-rating",
+    "rating": 4.97,
+    "scale": 5,
+    "count": 35518,
+    "themes": [],
+    "checked_at": "2026-12-31T10:32:00Z",
+    "as_of": "2026-12-31T10:32:00Z",
+    "caution": {
+     "en": "Ratings of the shop's eBay and Amazon sales, collected by Trustami. They are not about orders on its own site, and the eBay part is no longer active.",
+     "he": "דירוגים על המכירות של החנות ב-eBay ובאמזון, שנאספו על ידי Trustami. הם לא על הזמנות באתר שלה, והחלק של eBay כבר לא פעיל."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.comicplanet.de/comic-planet-service/impressum/",
+    "checked_at": "2026-12-30T16:26:00Z",
+    "kind": "retailer_page",
+    "text": "The legal notice names Comic Planet GmbH & Co. KG, with an address, a register number and a VAT number.",
+    "text_he": "ההודעה המשפטית מציינת את Comic Planet GmbH & Co. KG, עם כתובת, מספר רישום ומספר מע״מ.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/DE/vat/265157790",
+    "checked_at": "2026-12-31T10:32:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number as active, without naming the holder.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, בלי לציין על שם מי.",
+    "quote": null,
+    "topic": "registration",
+    "direction": "neutral"
+   }
+  ],
+  "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "tpk-hobby-games",
+  "checked_at": "2026-12-31T10:32:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://tpkhobbygames.com/content/2-aviso-legal",
+    "checked_at": "2026-12-31T10:32:00Z",
+    "kind": "retailer_page",
+    "text": "The legal notice names TPK Hobby & Games SL, with a tax number and an address in Zaragoza.",
+    "text_he": "ההודעה המשפטית מציינת את TPK Hobby & Games SL, עם מספר מס וכתובת בסרגוסה.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/ES/vat/B56991045",
+    "checked_at": "2026-12-31T10:32:00Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register confirms the number as active, without naming the holder.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מאשר שהמספר פעיל, בלי לציין על שם מי.",
+    "quote": null,
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://legacy.fabtcg.com/en/locator/tpk-hobby-games",
+    "checked_at": "2026-12-31T10:32:00Z",
+    "kind": "third_party_report",
+    "text": "The store finder of the card game Flesh and Blood lists the shop at Calle Juan José Lorente 49, Zaragoza, with regular events.",
+    "text_he": "מאתר החנויות של משחק הקלפים Flesh and Blood מציג את החנות ב-Calle Juan José Lorente 49, סרגוסה, עם אירועים קבועים.",
+    "quote": null,
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]

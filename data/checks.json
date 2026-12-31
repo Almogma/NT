@@ -680,6 +680,46 @@
     "reason": null
   },
   {
+    "ref": "offer:curiosity-video-games/dp-01-en/double_pack",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T10:32:29.036333Z",
+    "verified_at": "2026-12-31T10:32:29.036333Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:curiosity-video-games/nt-01-en/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T10:32:29.976697Z",
+    "verified_at": "2026-12-31T10:32:29.976697Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:curiosity-video-games/st-01-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T10:32:30.965169Z",
+    "verified_at": "2026-12-31T10:32:30.965169Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:curiosity-video-games/st-02-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T10:32:31.951103Z",
+    "verified_at": "2026-12-31T10:32:31.951103Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:curiosity-video-games/st-03-en/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T10:32:32.896166Z",
+    "verified_at": "2026-12-31T10:32:32.896166Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
     "ref": "offer:darkwing-boardgames/dp-01-en/double_pack",
     "topic": "listing",
     "attempted_at": "2026-12-30T10:29:20.300938Z",
@@ -748,6 +788,22 @@
     "topic": "listing",
     "attempted_at": "2026-12-28T16:29:27.162262Z",
     "verified_at": "2026-12-28T16:29:27.162262Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:g-point-hobby-hk/nt-01-ja/booster_box",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T10:32:33.823084Z",
+    "verified_at": "2026-12-31T10:32:33.823084Z",
+    "failures": 0,
+    "reason": null
+  },
+  {
+    "ref": "offer:g-point-hobby-hk/st-01-ja/starter_deck",
+    "topic": "listing",
+    "attempted_at": "2026-12-31T10:32:34.795549Z",
+    "verified_at": "2026-12-31T10:32:34.795549Z",
     "failures": 0,
     "reason": null
   },
@@ -850,8 +906,8 @@
   {
     "ref": "offer:jumanji/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T04:29:26.023137Z",
-    "verified_at": "2026-12-30T04:29:26.023137Z",
+    "attempted_at": "2026-12-31T10:32:24.625406Z",
+    "verified_at": "2026-12-31T10:32:24.625406Z",
     "failures": 0,
     "reason": null
   },
@@ -898,10 +954,10 @@
   {
     "ref": "offer:lazarus-games/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T04:29:29.773422Z",
+    "attempted_at": "2026-12-31T10:32:36.691917Z",
     "verified_at": "2026-12-30T04:29:29.773422Z",
-    "failures": 0,
-    "reason": null
+    "failures": 1,
+    "reason": "unclear"
   },
   {
     "ref": "offer:lootable-au/nt-01-en/booster_box",
@@ -1018,8 +1074,8 @@
   {
     "ref": "offer:pokebox-au/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T04:29:28.284676Z",
-    "verified_at": "2026-12-30T04:29:28.284676Z",
+    "attempted_at": "2026-12-31T10:32:28.078246Z",
+    "verified_at": "2026-12-31T10:32:28.078246Z",
     "failures": 0,
     "reason": null
   },
@@ -1082,9 +1138,9 @@
   {
     "ref": "offer:sharkard-it/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T22:30:08.934048Z",
+    "attempted_at": "2026-12-31T10:32:35.742029Z",
     "verified_at": "2026-12-29T16:29:20.958211Z",
-    "failures": 1,
+    "failures": 2,
     "reason": "unclear"
   },
   {
@@ -1218,8 +1274,8 @@
   {
     "ref": "offer:tcg-market-it/st-01-en/starter_deck",
     "topic": "listing",
-    "attempted_at": "2026-12-30T04:29:26.712536Z",
-    "verified_at": "2026-12-30T04:29:26.712536Z",
+    "attempted_at": "2026-12-31T10:32:26.000288Z",
+    "verified_at": "2026-12-31T10:32:26.000288Z",
     "failures": 0,
     "reason": null
   },
@@ -1234,8 +1290,8 @@
   {
     "ref": "offer:tcg-zielona/nt-01-en/booster_box",
     "topic": "listing",
-    "attempted_at": "2026-12-30T04:29:27.419496Z",
-    "verified_at": "2026-12-30T04:29:27.419496Z",
+    "attempted_at": "2026-12-31T10:32:27.138568Z",
+    "verified_at": "2026-12-31T10:32:27.138568Z",
     "failures": 0,
     "reason": null
   },
@@ -1354,16 +1410,16 @@
   {
     "ref": "playmat-arriving-en/global/accessory",
     "topic": "msrp",
-    "attempted_at": "2026-12-30T04:29:47.409744Z",
-    "verified_at": "2026-12-30T04:29:47.409744Z",
+    "attempted_at": "2026-12-31T10:32:43.724912Z",
+    "verified_at": "2026-12-31T10:32:43.724912Z",
     "failures": 0,
     "reason": null
   },
   {
     "ref": "playmat-arriving-ja/japan/accessory",
     "topic": "msrp",
-    "attempted_at": "2026-12-30T04:29:46.643912Z",
-    "verified_at": "2026-12-30T04:29:46.643912Z",
+    "attempted_at": "2026-12-31T10:32:42.668580Z",
+    "verified_at": "2026-12-31T10:32:42.668580Z",
     "failures": 0,
     "reason": null
   },
@@ -2138,8 +2194,8 @@
   {
     "ref": "dp-01-en",
     "topic": "product",
-    "attempted_at": "2026-12-30T04:29:48.192330Z",
-    "verified_at": "2026-12-30T04:29:48.192330Z",
+    "attempted_at": "2026-12-31T10:32:44.657993Z",
+    "verified_at": "2026-12-31T10:32:44.657993Z",
     "failures": 0,
     "reason": null
   },
@@ -2186,8 +2242,8 @@
   {
     "ref": "bangerpack-se",
     "topic": "reviews",
-    "attempted_at": "2026-12-31T04:28:56.324431Z",
-    "verified_at": "2026-12-31T04:28:56.324431Z",
+    "attempted_at": "2026-12-31T10:32:37.918460Z",
+    "verified_at": "2026-12-31T10:32:37.918460Z",
     "failures": 0,
     "reason": null
   },
@@ -2218,8 +2274,8 @@
   {
     "ref": "dracoon",
     "topic": "reviews",
-    "attempted_at": "2026-12-26T04:27:54.540383Z",
-    "verified_at": "2026-12-26T04:27:54.540383Z",
+    "attempted_at": "2026-12-31T10:32:41.484210Z",
+    "verified_at": "2026-12-31T10:32:41.484210Z",
     "failures": 0,
     "reason": null
   },
@@ -2474,8 +2530,8 @@
   {
     "ref": "rgfk",
     "topic": "reviews",
-    "attempted_at": "2026-12-31T04:28:57.220426Z",
-    "verified_at": "2026-12-31T04:28:57.220426Z",
+    "attempted_at": "2026-12-31T10:32:40.348402Z",
+    "verified_at": "2026-12-31T10:32:40.348402Z",
     "failures": 0,
     "reason": null
   },
@@ -2538,10 +2594,10 @@
   {
     "ref": "the-one-piece-vault",
     "topic": "reviews",
-    "attempted_at": "2026-12-30T04:29:43.420168Z",
-    "verified_at": null,
-    "failures": 3,
-    "reason": "unclear"
+    "attempted_at": "2026-12-31T10:32:39.105875Z",
+    "verified_at": "2026-12-31T10:32:39.105875Z",
+    "failures": 0,
+    "reason": null
   },
   {
     "ref": "turol",
