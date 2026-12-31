@@ -19,7 +19,7 @@ class Grades(Model):
     min_credibility: int  # of a strong offer
     max_premium: int  # percent above the reference price
     max_market_gap: int  # percent from the median of other shops, where there is no reference
-    far_below: int  # percent: so low that it is a warning at a shop that is not credible
+    far_below: int  # percent from the reference: too low to be believed, at any shop
     low_credibility: int  # below it a shop is a risk, whatever it asks
     fresh_hours: int
 
@@ -29,6 +29,7 @@ class Dimensions(Model):
     fulfillment_reliability: dict[str, float]
     risk_cost: dict[str, int]  # points off, by the severity of an open risk
     gap_span: tuple[float, float]  # percent from the market that earn 100 and 0
+    min_confidence: int  # percent of evidence, below which a number would mislead
 
     @model_validator(mode="after")
     def _sums(self) -> "Dimensions":
@@ -40,7 +41,7 @@ class Dimensions(Model):
 
 class Risks(Model):
     young_domain_days: int
-    price_too_low: int
+    age_gap_years: int  # that a shop says it is older than its address
     term_change_days: int
     one_star_percent: int
     one_star_least: int  # reviews, before their share says anything

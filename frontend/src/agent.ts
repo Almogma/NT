@@ -52,11 +52,15 @@ export const VERIFY_GATES = [
   "supplier_unrated",
   "supplier_low",
   "supplier_high_risk",
+  "sign_waits_for_review",
+  "preorders_broken",
+  "price_too_low",
+  "stock_before_release",
   "stale",
   "state_unknown",
   "listing_unconfirmed",
 ] as const;
-/** These only keep it from being hot. The last three only from being super hot. */
+/** These only keep it from being hot. From "msrp_estimated" on only from being super hot. */
 export const CAP_GATES = [
   "identity_unverified",
   "no_reviews",
@@ -72,10 +76,16 @@ export const CAP_GATES = [
   "israel_old_proof",
   "risk_unchecked",
   "not_recent",
-  "preorders_broken",
   "not_comparable",
   "low_coverage",
+  "risk_on_record",
+  "payment_unprotected",
+  "payment_unknown",
+  "identity_unchecked",
+  "identity_unproven",
+  "allocation_low",
   "msrp_estimated",
+  "allocation_unproven",
   "small_unit",
   "terms_unread",
 ] as const;
@@ -117,6 +127,11 @@ export const REASONS = [
 ] as const;
 /** What a buyer must know before paying. */
 export const LIMITS = [
+  "no_protected_payment",
+  "price_too_low",
+  "no_reviews",
+  /** There are ratings, and all of them of the physical store or of another site. */
+  "no_order_reviews",
   "origin_changed",
   "shipping_lost",
   "above_msrp",
@@ -186,7 +201,7 @@ export type Flag = (typeof FLAGS)[number];
 export interface FactorScore {
   id: FactorId;
   weight: number;
-  /** Points out of the weight. Null when it is not known: then it does not count at all. */
+  /** Points out of the weight. Null when it is not known, which earns nothing. */
   earned: number | null;
 }
 export interface Opportunity {
@@ -217,7 +232,10 @@ export interface Opportunity {
   market_gap: number | null;
   credibility: number | null;
   ships_to_israel: ShippingStatus;
+  /** For this very item, which can differ from the rest of the shop. */
   paypal: boolean | null;
+  /** Whether a buyer of it can get money back. Null when nobody knows, missing in an older file. */
+  protected?: boolean | null;
   deadline: string | null;
   status: Verification;
   discovered_at: string;
@@ -235,6 +253,8 @@ export interface Opportunity {
   flags: Flag[];
   /** Where two sources disagree. Neither is chosen. */
   conflicts: { field: "price" | "deposit" | "deadline"; values: { value: string; url: string }[] }[];
+  /** Its place in the one order of all offers, 1 the first. Missing in an older file. */
+  rank?: number | null;
   score: number;
   /** How much of the weight is known, 0 to 100. */
   coverage: number;
@@ -247,7 +267,7 @@ export interface Opportunity {
   /** It needs verification, and its price makes that worth the work. */
   promising: boolean;
   /** All review pages as one, out of 5. The link is the page with the most reviews. */
-  reviews: { rating: number; count: number; url: string; at: string } | null;
+  reviews: { rating: number; count: number; url: string; at: string; /** Of these, how many can be of orders at the shop itself. */ orders?: number | null } | null;
   route: "direct" | "us_forwarding" | "none" | "unknown";
   /** It reaches the warehouse in the USA, by the owner's rule. Missing in an older file. */
   to_warehouse?: boolean;
@@ -272,7 +292,7 @@ export interface Opportunities {
   counts: Partial<Record<Tier, number>>;
   /** What keeps open offers from being hot, the most common first. */
   blockers: { gate: GateId; count: number }[];
-  /** Hot first, expired last, the higher score first within each. */
+  /** In the order of `rank`. */
   items: Opportunity[];
 }
 
@@ -651,20 +671,26 @@ export function agentHealth(
 /** Half up, as in Python's twin of this function. */
 const round = (value: number) => Math.floor(value + 0.5);
 
-/** Score and coverage with other weights, so they can be tried out before they are saved. */
+/**
+ * Score and coverage with other weights, so they can be tried out before they are saved. What is not
+ * known earns nothing. Only the quantity, which exists only for goods in hand, is worth points on top.
+ */
 export function total(factors: FactorScore[], weights: Record<FactorId, number>): { score: number; coverage: number } {
   let known = 0;
   let earned = 0;
   let everything = 0;
+  let extra = 0;
   for (const factor of factors) {
     const weight = weights[factor.id];
     everything += weight;
+    if (factor.id === "quantity") extra += weight;
     if (factor.earned === null || !factor.weight) continue;
     known += weight;
     earned += (weight * factor.earned) / factor.weight;
   }
+  const scale = everything - extra || everything;
   return {
-    score: known ? round((100 * earned) / known) : 0,
+    score: scale ? Math.min(100, round((100 * earned) / scale)) : 0,
     coverage: everything ? round((100 * known) / everything) : 0,
   };
 }

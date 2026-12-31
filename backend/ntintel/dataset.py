@@ -343,20 +343,24 @@ class Shipping(Model):
     reverify: bool = False  # set by the monitoring when its last looks failed, never in the files
 
 
+PaymentMethod = Literal[
+    "paypal",
+    "card",
+    "bank_transfer",
+    "wise",
+    "apple_pay",
+    "google_pay",
+    "klarna",
+    "cash_on_delivery",
+    "crypto",
+    "other",
+]
+
+
 class Payment(Model):
-    method: Literal[
-        "paypal",
-        "card",
-        "bank_transfer",
-        "wise",
-        "apple_pay",
-        "google_pay",
-        "klarna",
-        "cash_on_delivery",
-        "crypto",
-        "other",
-    ]
+    method: PaymentMethod
     evidence: Claim
+    preorders: bool = True  # false when the shop says it does not take it for pre-orders
 
 
 class Term(Claim):
@@ -516,6 +520,8 @@ class Offer(Model):
     price_kind: Literal["full", "deposit"] = "full"  # what `price` buys
     language_stated: bool = True  # false when the shop's page does not say which language it sells
     unit_stated: bool = True  # false when it does not say what the price buys, one or a display
+    # The only ways to pay for this very item, where its page limits them. None: as in the shop.
+    payments: list[PaymentMethod] | None = Field(None, min_length=1)
 
 
 class Event(Model):
@@ -686,6 +692,7 @@ class Post(Model):
 
 ReviewTopic = Literal[
     "delivery",
+    "undelivered",  # goods that never came, and not only came late
     "international",
     "packaging",
     "sealed",
@@ -744,6 +751,9 @@ class ReviewProfile(Model):
     recent_count: int | None = Field(default=None, ge=0)  # in the 12 months before as_of
     one_star_percent: int | None = Field(default=None, ge=0, le=100)
     invited: bool | None = None  # the store asks its customers for reviews
+    # What the number is about. unsourced: whoever shows it does not say where it comes from.
+    # None: orders at the shop itself, except on Google, which rates a place that people visit.
+    basis: Literal["own_orders", "physical_store", "other_channel", "unsourced"] | None = None
     replies_percent: int | None = Field(default=None, ge=0, le=100)  # of negative reviews
     as_of: (
         AwareDatetime  # when the page looked like this. A stored copy can be older than the check.
@@ -1431,6 +1441,9 @@ def _allocation_problems(data: Dataset) -> list[str]:
             source = row.basis.source
             if source.kind not in INDEPENDENT or _host(source.url) == hosts.get(row.supplier):
                 problems.append(f"{label}: only the distributor or Bandai can confirm that")
+        if row.basis and row.basis.value.endswith("_confirmed"):
+            if not (row.basis.source.quote and row.products):
+                problems.append(f"{label}: a confirmed allocation needs a quote and its products")
         if row.guaranteed and row.guaranteed.value == "yes" and row.basis:
             if row.basis.value in ("unconfirmed", "depends_on_distributor"):
                 problems.append(f"{label}: guaranteed, yet nothing is confirmed")

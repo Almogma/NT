@@ -51,6 +51,7 @@ def supplier_card(supplier: Supplier, rating: Rating | None, reviews: Reviews | 
         "credibility": rating.score if rating else None,
         "rating": reviews.rating if reviews else None,
         "reviews": reviews.count if reviews else None,
+        "order_reviews": reviews.orders if reviews else None,
         "wholesale": supplier.wholesale,
         "url": str(supplier.website) if supplier.website else None,
     }
@@ -72,7 +73,7 @@ class Deck:
         self.suppliers = {s.id: s for s in data.suppliers}
         records = {c.supplier: c for c in data.credibility}
         self.known = {
-            s.id: supplier_card(s, ratings.get(s.id), read_reviews(records.get(s.id)))
+            s.id: supplier_card(s, ratings.get(s.id), read_reviews(records.get(s.id), now.date()))
             for s in data.suppliers
         }
 

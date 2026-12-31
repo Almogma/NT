@@ -19,12 +19,23 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Literal
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qsl, quote, urlsplit
 
 import httpx
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel.credibility import PROTECTION, RULES, assess, domain_since, is_recent, open_risks
+from ntintel.credibility import (
+    RULES,
+    SURE,
+    assess,
+    basis_of,
+    counted,
+    domain_since,
+    is_protected,
+    is_recent,
+    open_risks,
+    ways_to_pay,
+)
 from ntintel.dataset import INDEPENDENT, Credibility, Dataset, Supplier
 from ntintel.fetch import USER_AGENT
 from ntintel.trust import Trust
@@ -43,6 +54,7 @@ CheckId = Literal[
     "payment",
 ]
 ConditionId = Literal["score", "register", "reviews", "risks", "consumer", "site"]
+ExtraId = Literal["fulfilment", "terms", "contact"]
 
 CERT_POLSKA = "https://hole.cert.pl/domains/v2/domains.txt"
 CERT_POLSKA_PAGE = "https://cert.pl/en/warning-list/"
@@ -94,12 +106,19 @@ class Condition(Model):
     result: Result
 
 
+class Extra(Model):
+    id: ExtraId
+    result: Result
+
+
 class SiteRecord(Model):
     url: str | None
     checked_at: AwareDatetime | None  # when the website itself was last checked
     listed: bool
     result: Literal["passed", "failed", "incomplete"]  # of the checks
     conditions: list[Condition]
+    # More of them, apart because older copies of the site know only the six above.
+    extra: list[Extra] = []
     checks: list[Check]
 
 
@@ -425,17 +444,27 @@ def _look_alike(named: bool, host: str, domain: str, known: set[str], now: datet
 # ---------- The checks of our own records ----------
 
 
+def _asks(url: str) -> bool:
+    """A search that we wrote ourselves holds whatever name we asked for."""
+    parts = urlsplit(url)
+    asked = {name for name, _ in parse_qsl(parts.query, keep_blank_values=True)}
+    return "search" in parts.path.lower().split("/") or bool(asked & {"q", "query", "search"})
+
+
 def _official_address(domain: str, record: Credibility | None, now: datetime) -> Check:
     """An independent page about the store names this very address, so it is not a copy of it."""
     source, when = None, now
+    slug = domain.replace(".", "-")  # as shop marks write it in their own addresses
     for review in record.reviews if record else []:
-        if domain in str(review.url).lower():
+        page = str(review.url).lower()
+        if (domain in page or slug in page) and not _asks(page):
             source, when = str(review.url), review.checked_at
             break
     else:
         for finding in record.findings if record else []:
             if finding.kind in INDEPENDENT and finding.topic != "domain":
-                if domain in f"{finding.url} {finding.text}".lower():
+                page = "" if _asks(str(finding.url)) else finding.url
+                if domain in f"{page} {finding.text}".lower():
                     source, when = str(finding.url), finding.checked_at
                     break
     return Check(
@@ -484,23 +513,23 @@ def _scam_reports(supplier: Supplier, record: Credibility | None, now: datetime)
     )
 
 
-def _payment(supplier: Supplier, now: datetime) -> Check:
-    protected = [p for p in supplier.payments if PROTECTION.get(p.method, 0) >= 0.8]
-    methods = {p.method for p in supplier.payments}
+def _payment(supplier: Supplier, record: Credibility | None, now: datetime) -> Check:
+    ways = ways_to_pay(supplier, record)
     result: Result
-    if protected or supplier.accepts_paypal:
+    if safe := is_protected(ways, SURE):
         result = "passed"
         text = "Accepts a payment method through which a buyer can claim the money back."
         text_he = "מקבלת אמצעי תשלום שמאפשר לקונה לבקש את הכסף בחזרה."
-    elif methods and methods <= PROTECTION.keys():
+    elif safe is False and ("other" not in ways or "irreversible" in ways):
         result = "failed"
-        text = "We found only payment methods without buyer protection."
-        text_he = "מצאנו רק אמצעי תשלום בלי הגנה לקונה."
+        text = "We found only payment methods without buyer protection for these cards."
+        text_he = "מצאנו לקלפים האלה רק אמצעי תשלום בלי הגנה לקונה."
     else:
         result = "unknown"
         text = "The payment methods were not confirmed yet."
         text_he = "אמצעי התשלום עוד לא אומתו."
-    source = next((p.evidence for p in protected or supplier.payments), None)
+    known = [p.evidence for p in supplier.payments if is_protected({p.method} & ways, SURE)]
+    source = next(iter([*known, *(p.evidence for p in supplier.payments)]), None)
     return Check(
         id="payment",
         result=result,
@@ -528,7 +557,7 @@ def _conditions(
     register = [
         f.direction for f in findings if f.topic == "registration" and f.kind in INDEPENDENT
     ]
-    reviews = record.reviews if record else []
+    reviews = [r for r in counted(record, today) if basis_of(r) == "own_orders"]
     count = sum(r.count for r in reviews)
     average = sum(5 * r.rating / r.scale * r.count for r in reviews) / count if count else 0
     recent = any(
@@ -570,6 +599,19 @@ def _conditions(
         ),
         Condition(id="consumer", result="passed" if anyone else "failed"),
         Condition(id="site", result=site),
+    ]
+
+
+def _extra(supplier: Supplier, record: Credibility | None, now: datetime) -> list[Extra]:
+    """Whether buyers get what they ordered, on terms that were read, from a shop that answers."""
+    arrived = assess(supplier, record, now.astimezone(UTC).date()).categories["fulfilment"]
+    good = arrived.value is not None and arrived.value >= LIMITS["fulfilment"]
+    bad = "failed" if arrived.confidence >= LIMITS["fulfilment_evidence"] else "unknown"
+    terms = {t.topic for t in supplier.terms} & {"refund", "cancellation"}
+    return [
+        Extra(id="fulfilment", result="passed" if good else bad),
+        Extra(id="terms", result="passed" if terms else "unknown"),
+        Extra(id="contact", result="passed" if supplier.contacts else "unknown"),
     ]
 
 
@@ -685,7 +727,7 @@ def update(
         checks = [_expired(c, now) for c in kept]
         if url:
             checks.append(_official_address(domain_of(url), record, now))
-        checks += [_scam_reports(supplier, record, now), _payment(supplier, now)]
+        checks += [_scam_reports(supplier, record, now), _payment(supplier, record, now)]
         site: Result = "passed"
         if any(c.result == "failed" for c in checks):
             site = "failed"
@@ -694,13 +736,15 @@ def update(
         watched = trust.suppliers.get(supplier.id) if trust else None
         # Without the history of a store nobody can say that nothing in it calls for a look.
         flagged = watched is None or bool(watched.flags)
+        extra = _extra(supplier, record, now)
         conditions = _conditions(supplier, record, audiences.get(supplier.id), flagged, site, now)
         result[supplier.id] = SiteRecord(
             url=url,
             checked_at=now if visited else seen.checked_at if seen else None,
-            listed=all(c.result == "passed" for c in conditions),
+            listed=all(c.result == "passed" for c in [*conditions, *extra]),
             result="incomplete" if site == "unknown" else site,
             conditions=conditions,
+            extra=extra,
             checks=checks,
         )
     return Sites(generated_at=now, suppliers=result)

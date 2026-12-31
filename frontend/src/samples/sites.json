@@ -33,6 +33,7 @@
      "result": "unknown"
     }
    ],
+   "extra": [],
    "checks": [
     {
      "id": "phishing_lists",
@@ -123,6 +124,7 @@
      "result": "unknown"
     }
    ],
+   "extra": [],
    "checks": [
     {
      "id": "phishing_lists",
@@ -213,6 +215,7 @@
      "result": "failed"
     }
    ],
+   "extra": [],
    "checks": [
     {
      "id": "phishing_lists",
@@ -300,6 +303,20 @@
     },
     {
      "id": "site",
+     "result": "passed"
+    }
+   ],
+   "extra": [
+    {
+     "id": "fulfilment",
+     "result": "passed"
+    },
+    {
+     "id": "terms",
+     "result": "passed"
+    },
+    {
+     "id": "contact",
      "result": "passed"
     }
    ],
@@ -393,6 +410,7 @@
      "result": "passed"
     }
    ],
+   "extra": [],
    "checks": [
     {
      "id": "phishing_lists",

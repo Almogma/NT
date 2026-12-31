@@ -28,11 +28,12 @@
     "gap_span": [
       -20,
       40
-    ]
+    ],
+    "min_confidence": 30
   },
   "risks": {
     "young_domain_days": 365,
-    "price_too_low": -40,
+    "age_gap_years": 2,
     "term_change_days": 14,
     "one_star_percent": 40,
     "one_star_least": 10,

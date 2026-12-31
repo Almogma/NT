@@ -16,6 +16,7 @@ from ntintel.sites import Sites
 
 SURE = {"nosolomerch": Rating(92, "excellent", identity=1.0, researched=True)}
 MSRP = 100
+TITLE = "Naruto Card Game Booster Box NT-01 English"
 
 
 def edit(data, name: str, match, **fields):
@@ -63,10 +64,12 @@ def data():
     data = edit_offer(
         pinned(read_dataset()),
         price=Money(amount=70, currency="EUR"),
-        state="in_stock",
+        state="preorder",
         quantity=24,
+        title=TITLE,
         checked_at=NOW - timedelta(hours=2),
     )
+    data = allocated(data, "retailer_confirmed")
     return with_terms(ship(reviewed(official(data, MSRP)), "confirmed", accepts_paypal=True))
 
 
@@ -101,7 +104,7 @@ BREAKS = {
     "supplier_unrated": lambda d: (d, {"ratings": {}}, "check"),
     "few_reviews": lambda d: (reviewed(d, count=4), {}, "interesting"),
     "weak_reviews": lambda d: (reviewed(d, rating=3.1), {}, "interesting"),
-    "not_orderable": lambda d: (edit_offer(d, state="announced"), {}, "interesting"),
+    "not_orderable": lambda d: (edit_offer(d, state="announced"), {}, "standard"),
     "state_unknown": lambda d: (edit_offer(d, state="unknown"), {}, "check"),
     "no_price": lambda d: (edit_offer(d, price=None), {}, "standard"),
     "no_msrp": lambda d: (official(d, None, estimates=[]), {}, "standard"),
@@ -147,7 +150,7 @@ def test_some_checks_bar_only_the_highest_class(data, gate):
 
 
 def test_a_low_price_does_not_make_up_for_an_unknown_seller(data):
-    item, _ = rank(edit_offer(data, price=Money(amount=5, currency="EUR")), ratings={})
+    item, _ = rank(edit_offer(data, price=Money(amount=65, currency="EUR")), ratings={})
     assert (item.tier, item.promising) == ("needs_verification", True)
 
 
@@ -349,13 +352,13 @@ def test_a_cart_nobody_tried_is_said_and_lowers_nothing(data):
 def test_a_cart_that_refuses_is_not_open_for_orders(data):
     item, _ = rank(cart(data, ("add_to_cart", "no")))
     assert "not_orderable" in item.gates
-    assert item.tier == "interesting"
+    assert item.tier == "standard"
     assert "cart_refused" in ids(item.limits)
 
 
 def test_within_a_class_the_offer_that_was_tried_comes_first(data):
     twins = {}
-    for name in ("suppliers", "offers", "credibility"):
+    for name in ("suppliers", "offers", "credibility", "allocations"):
         field = "id" if name == "suppliers" else "supplier"
         rows = getattr(data, name)
         same = [r for r in rows if getattr(r, field) == "nosolomerch"]
@@ -416,7 +419,9 @@ def complained(data, reports: str):
 
 
 def test_an_advertised_number_is_not_an_allocation(data):
-    item, _ = rank(data)  # 24 "in stock", half a year before the release
+    listed = edit_offer(data.model_copy(update={"allocations": []}), state="in_stock")
+    item, _ = rank(listed)  # 24 "in stock", half a year before the release
+    assert (item.tier, item.gates) == ("needs_verification", ["stock_before_release"])
     parts = {f.id: f.earned for f in item.factors}
     assert (item.quantity, parts["quantity"]) == (24, None)
     assert "quantity" not in ids(item.reasons)
@@ -428,19 +433,19 @@ def test_an_advertised_number_is_not_an_allocation(data):
     assert sure.credibility == item.credibility  # the two are never mixed
 
 
-def test_an_unconfirmed_allocation_is_said_and_bars_nothing(data):
+def test_an_unconfirmed_allocation_is_said_and_is_never_hot(data):
     item, _ = rank(allocated(data, "depends_on_distributor", reducible="yes"))
-    assert item.tier == "super_hot"
+    assert (item.tier, item.gates) == ("interesting", ["allocation_low"])
     assert {"allocation_unconfirmed", "allocation_terms"} <= ids(item.limits)
 
 
 def test_only_several_broken_preorders_keep_an_offer_from_being_hot(data):
     one, _ = rank(complained(data, "one"))
-    assert one.tier == "super_hot"
+    assert one.tier in opportunities.HOT
     assert "preorders_broken" in ids(one.limits)
     several, _ = rank(complained(data, "several"))
-    assert several.tier == "interesting"
-    assert several.gates == ["preorders_broken"]
+    assert several.tier == "needs_verification"
+    assert "preorders_broken" in several.gates
     assert ids(several.limits) >= {"preorders_broken"}
 
 
@@ -452,8 +457,6 @@ def test_what_a_store_says_of_its_allocation_is_kept_as_evidence(days, data):
 
 
 # ---------- Whether the price is that of the product ----------
-
-TITLE = "Naruto Card Game Booster Box NT-01 English"
 
 
 def test_a_deposit_is_never_measured_as_a_price(data):

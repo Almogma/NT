@@ -49,7 +49,7 @@ from ntintel.connectors import (
     read_sold_out,
     says_sold_out,
 )
-from ntintel.credibility import RULES, credibility, open_risks
+from ntintel.credibility import RULES, assess, open_risks
 from ntintel.dataset import (
     Dataset,
     Event,
@@ -85,6 +85,7 @@ from ntintel.runs import EVERY_MINUTES
 from ntintel.sentinel import rotate
 from ntintel.shipping import Laid
 from ntintel.sites import Sites
+from ntintel.trust import Trust
 from ntintel.value import priced_as_one
 
 EARLY = timedelta(minutes=10)  # a pass may come a little early; do not skip a whole turn for it
@@ -2175,21 +2176,26 @@ def gather_intelligence(run: Pass, files: daily.Files, root: Path) -> None:
         bot,
         run.live.health.delivery,
         run.now,
+        files.trust,
     )
 
 
-# A failed one keeps a shop's offers out of Hot. A young address or a chance likeness does not.
+# A failed one is as bad as a severe risk. A likeness to another shop is a sign, see risks.py, and a
+# young address is neither.
 UNSAFE = ("phishing_lists", "https_certificate", "scam_reports")
 
 
 def credibility_ratings(
-    data: Dataset, now: datetime, sites: Sites | None = None
+    data: Dataset, now: datetime, sites: Sites | None = None, trust: Trust | None = None
 ) -> dict[str, Rating]:
-    records = {c.supplier: c for c in data.credibility}
+    from ntintel.risks import serious  # it builds on this module
+
+    records, today = {c.supplier: c for c in data.credibility}, now.astimezone(UTC).date()
     ratings = {}
     for supplier in data.suppliers:
-        found = credibility(data, supplier.id, now)
-        risks = open_risks(supplier, records.get(supplier.id))
+        record = records.get(supplier.id)
+        found = assess(supplier, record, today)
+        risks = open_risks(supplier, record)
         severe = [str(r.url) for r in risks if r.severity >= RULES["severe_from"]]
         seen = sites.suppliers.get(supplier.id) if sites else None
         severe += [
@@ -2197,12 +2203,17 @@ def credibility_ratings(
             for c in (seen.checks if seen else [])
             if c.id in UNSAFE and c.result == "failed"
         ]
+        watched = trust.suppliers.get(supplier.id) if trust else None
+        flags = watched.flags if watched else []
+        sign, harsh = serious(supplier, record, sites, now, flags)
         ratings[supplier.id] = Rating(
             found.score,
             found.band,
             identity=found.categories["identity"].value,
             severe=severe[0] if severe else None,
             researched=found.checked,
+            sign=sign,
+            harsh=harsh,
         )
     return ratings
 
@@ -2337,7 +2348,7 @@ def main() -> int:
         run.run()
         if busy and run.told_to_slow_down():
             busy.touch()
-        ratings = credibility_ratings(data, run.now, files.sites)
+        ratings = credibility_ratings(data, run.now, files.sites, files.trust)
         me = run_log.identity(env)
         now = env.get("REPORT_NOW") == "true"
         record = review(run, files, settings, ratings, report_now=now, run_id=me["id"])

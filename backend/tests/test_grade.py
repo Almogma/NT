@@ -45,6 +45,7 @@ def without_reference(data, *prices: float, unit="booster_box"):  # noqa: F811
             update={
                 "supplier": name,
                 "unit": unit,
+                "title": None,
                 "price": Money(amount=price, currency="EUR"),
             }
         )
@@ -105,7 +106,7 @@ WORSE = {
     "supplier_unrated": (lambda d: d, {"nosolomerch": Rating(None, "x")}, "insufficient_evidence"),
     "no_price": (lambda d: edit_offer(d, price=None), {}, "insufficient_evidence"),
     "no_route": (lambda d: ship(d, "no"), {}, "standard"),
-    "route_unknown": (lambda d: ship(d, "international_unconfirmed"), {}, "interesting"),
+    "route_unknown": (lambda d: ship(d, "international_unconfirmed"), {}, "standard"),
     "payment_unknown": (
         lambda d: shop(d, payments=[], accepts_paypal=None),
         {},

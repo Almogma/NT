@@ -89,7 +89,13 @@ export interface Intel {
   version: 1;
   generated_at: string;
   counts: {
-    suppliers: number; suppliers_verified: number; suppliers_active: number; preorders: number; in_stock: number; grades: Partial<Record<Grade, number>>;
+    suppliers: number;
+    /** That pass the strict rule of the verified stores page. A file from before 31 December 2026 counts there what `suppliers_credible` counts now. */
+    suppliers_verified: number; suppliers_credible?: number;
+    /** From here to `in_stock` one rule: read within the day, can be ordered, and not high risk. */
+    suppliers_active: number; stores_open?: number; offers_open?: number;
+    /** That were open when last read, longer ago. */
+    offers_unread?: number; preorders: number; in_stock: number; grades: Partial<Record<Grade, number>>;
     new_suppliers_24h: number; restocks_24h: number; price_drops_24h: number; shipping_changes_24h: number; events_24h: number; risks_waiting: number; reviews_waiting: number;
   };
   operations: Operations;

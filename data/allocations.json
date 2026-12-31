@@ -333,7 +333,7 @@
   "supplier": "fantasiacards",
   "products": null,
   "basis": {
-   "value": "retailer_confirmed",
+   "value": "depends_on_distributor",
    "source": {
     "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
     "checked_at": "2026-12-23T08:56:00Z",
@@ -433,7 +433,7 @@
   "supplier": "magic-omens",
   "products": null,
   "basis": {
-   "value": "retailer_confirmed",
+   "value": "expected",
    "source": {
     "url": "https://magicomens.com/pages/faq",
     "checked_at": "2026-12-24T06:33:00Z",
