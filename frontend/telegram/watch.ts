@@ -1,6 +1,6 @@
 /** Notices from outside that the monitoring stopped, and says each stop and each return once. */
 import { renderEvent } from "./render";
-import { send, type Sender } from "./deliver";
+import { refused, send, type Sender } from "./deliver";
 import type { Settings } from "./settings";
 import type { Health, Words } from "./types";
 import { Voice } from "./words";
@@ -62,14 +62,31 @@ export async function look({ store }: Sender, health: Health | null, meta: Reado
   return seen;
 }
 
-/** What Telegram did not take is told again in the next run. */
-export async function tell(to: Sender, settings: Settings, { news }: Seen, asked: Asked): Promise<void> {
+/** Which notice Telegram did not answer to. */
+const UNSURE = "notice_unsure";
+/** What Telegram did not take is told again in the next run. It is noted first, and without an answer it is sent once more and no further. */
+export async function tell(to: Sender, settings: Settings, { news }: Seen, asked: Asked, meta: ReadonlyMap<string, string>): Promise<void> {
+  if (to.resting?.()) return;
   const v = new Voice(settings);
   for (const { title, at, set = [], drop = [] } of news) {
-    const words: Words = { en: title(asked, (iso) => v.moment(iso), false), he: title(asked, (iso) => v.moment(iso), true) };
-    if (settings.categories.includes("health")) await send(to, renderEvent({ id: "watch", key: "health:monitor", at, category: "health", priority: 1, title: words }, settings));
     for (const [key, value] of set) await to.store.put(key, value);
     for (const key of drop) await to.store.drop(key);
+    if (!settings.categories.includes("health")) continue;
+    const words: Words = { en: title(asked, (iso) => v.moment(iso), false), he: title(asked, (iso) => v.moment(iso), true) };
+    const name = [...set.map(([key]) => key), ...drop].join();
+    try {
+      await send(to, renderEvent({ id: "watch", key: "health:monitor", at, category: "health", priority: 1, title: words }, settings));
+      if (meta.has(UNSURE)) await to.store.drop(UNSURE);
+    } catch (error) {
+      const last = !refused(error) && meta.get(UNSURE) === name;
+      if (last) await to.store.drop(UNSURE);
+      else {
+        for (const [key] of set) await (meta.has(key) ? to.store.put(key, meta.get(key)!) : to.store.drop(key));
+        for (const key of drop) if (meta.has(key)) await to.store.put(key, meta.get(key)!);
+        if (!refused(error)) await to.store.put(UNSURE, name);
+      }
+      throw error;
+    }
   }
 }
 

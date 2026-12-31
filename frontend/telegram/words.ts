@@ -33,6 +33,7 @@ export const words = {
   "deposit": ["Deposit {price}", "מקדמה {price}"],
   "deadline": ["Orders close {date}", "ההזמנות נסגרות {date}"],
   "allocation": ["Allocation confidence: {level}", "ודאות ההקצאה: {level}"],
+  "allocation.short": ["Allocation: {level}", "הקצאה: {level}"],
   "paypal.yes": ["PayPal accepted", "אפשר לשלם ב-PayPal"],
   "now.restock": ["Back in stock", "חזר למלאי"],
   "now.preorder": ["Pre-order opened", "נפתחה הזמנה מוקדמת"],
@@ -88,6 +89,7 @@ export const words = {
   "example": ["Example only. The shop and the numbers are made up.", "דוגמה בלבד. החנות והמספרים מומצאים."],
   "test": ["Test message. This is how news arrives, with no press.", "הודעת בדיקה. כך מגיע חידוש, בלי שום לחיצה."],
   "also": ["More from this shop", "עוד מהחנות הזאת"],
+  "also.more": ["and {n} more", "ועוד {n}"],
   "many": ["{n} updates", "{n} עדכונים"],
 
   "warn.unscored": ["Not verified: this seller has no credibility score. Do not pay in advance.", "לא מאומת: למוכר הזה אין ציון אמינות. לא לשלם מראש."],
@@ -99,6 +101,7 @@ export const words = {
   "mail.stock": ["{name} wrote about stock", "{name} כתבו על מלאי"],
   "mail.news": ["{name} wrote about Naruto or blisters", "{name} כתבו על נארוטו או בליסטרים"],
   "mail.unread": ["This is what the shop's mail says. We did not check the stock ourselves yet.", "כך כתוב במייל של החנות. את המלאי עוד לא בדקנו בעצמנו."],
+  "mail.read": ["Our last reading: {state}, {when}", "הבדיקה האחרונה שלנו: {state}, {when}"],
   "mail.test": ["A test: shops' mails reach the bot", "בדיקה: המיילים של החנויות מגיעים לבוט"],
   "button.to_shop": ["🛒 Shop", "🛒 לחנות"],
   "button.more": ["📋 Details", "📋 פרטים"],
@@ -152,7 +155,7 @@ export class Voice {
     return table[key]?.[this.he ? 1 : 0].replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? ""));
   }
   category(id: string): { icon: string; name: string } {
-    if (!isCategory(id)) return { icon: "📰", name: id.replaceAll("_", " ") };
+    if (!isCategory(id)) return { icon: "📰", name: escape(id.replaceAll("_", " ")) };
     const [icon, en, he] = CATEGORIES[id];
     return { icon, name: this.he ? he : en };
   }
@@ -176,7 +179,7 @@ export class Voice {
     try {
       text = new Intl.NumberFormat("en", { style: "currency", currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount);
     } catch {
-      return this.keep(`${amount} ${currency}`);
+      return this.keep(`${amount} ${escape(currency)}`);
     }
     // Dollars and crowns share their signs, so the currency is named.
     return this.keep(/\$|kr/.test(text) ? `${text} ${currency}` : text);
@@ -216,10 +219,10 @@ export class Voice {
     const flag = this.flag(code);
     return flag && `${flag} ${new Intl.DisplayNames([this.locale], { type: "region" }).of(code!) ?? code}`;
   }
-  unit = (id: string | null): string | null => (id ? (this.site(`kind.${id}`) ?? id.replaceAll("_", " ")) : null);
-  edition = (id: string): string => this.site(`lang.${id}`) ?? id;
+  unit = (id: string | null): string | null => (id ? (this.site(`kind.${id}`) ?? escape(id.replaceAll("_", " "))) : null);
+  edition = (id: string): string => this.site(`lang.${id}`) ?? escape(id);
   /** The language of an offer, and that the shop does not name it. */
   language = ({ language, language_stated }: Card["product"]): string => this.edition(language) + (language_stated === false ? ` (${this.site("lang.unstated")})` : "");
-  state = (id: string): string => this.site(`state.${id}`) ?? id.replaceAll("_", " ");
+  state = (id: string): string => this.site(`state.${id}`) ?? escape(id.replaceAll("_", " "));
   list = (items: string[]): string => new Intl.ListFormat(this.locale, { type: "conjunction" }).format(items);
 }

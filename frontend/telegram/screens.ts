@@ -1,8 +1,9 @@
 /** The bot's own pages: menu, lists, a shop, prices, settings, status and the daily briefing. Pure, like the messages. */
 import { CATEGORIES, CATEGORY_IDS, MODES, about, isCategory, type Category, type Mode } from "./categories";
-import { SITE, assemble, bold, chunk, hash, headline, joined, line, links, picture, premium, renderCard, renderPage, reopened, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
+import { SITE, assemble, bold, chunk, hash, headline, joined, line, links, picture, beside, renderCard, renderPage, reopened, shippingLine, shopLines, shopName, web, type Button, type Message } from "./render";
 import { MISSING, VERDICTS, WARNINGS, measured, readPost } from "./post";
-import { CURRENCIES, DESTINATIONS, DETAILS, FREQUENCIES, dayIn, encode, modeOf, type Marks, type Settings } from "./settings";
+import { CURRENCIES, DESTINATIONS, DETAILS, FREQUENCIES, dayIn, encode, modeOf, silenced, type Marks, type Settings } from "./settings";
+import { EXTRA } from "./radar";
 import { ships } from "./shipping";
 import { HOT, OPEN, best, englishFirst, isBlister, isCase, isNaruto, orderable, reliable, trusted, usable, vouched } from "./trust";
 import type { Card, Cards, Event, Health, ListedShop } from "./types";
@@ -18,6 +19,8 @@ export interface World {
   recent: Event[];
   /** Asked by a friend and not by the owner. */
   friend?: boolean;
+  /** The reader turned on /radar. */
+  radar?: boolean;
   delivery: { sent: number; waiting: number; failed: number };
   now: number;
 }
@@ -178,7 +181,7 @@ const texts = {
   "mail": ["📬 Shops' mails", "📬 מיילים מחנויות"],
   "mail.none": ["Not connected yet. The script in your Google account needs this address, and gives a /mail command to send here.", "עוד לא מחובר. התוכנית שבחשבון Google שלך צריכה את הכתובת הזאת, והיא נותנת פקודת /mail לשלוח לכאן."],
   "mail.ready": ["Connected. Last mail: {when}.", "מחובר. מייל אחרון: {when}."],
-  "mail.passed": ["Last mail that was not passed on: from {name}. The shop is unknown, muted or scored below 70.", "המייל האחרון שלא הועבר: מ-{name}. החנות לא מוכרת, מושתקת או עם ציון מתחת ל-70."],
+  "mail.passed": ["Last mail that was not passed on: from {name}. The shop is unknown, muted or scored below 70, or the mail is about another game or something you switched off.", "המייל האחרון שלא הועבר: מ-{name}. החנות לא מוכרת, מושתקת או עם ציון מתחת ל-70, או שהמייל על משחק אחר או על משהו שכיבית."],
   "mail.never": ["none yet", "עוד לא הגיע"],
   "mail.address": ["Address", "כתובת"],
   "unknown": ["I don't know this command.", "אני לא מכיר את הפקודה הזאת."],
@@ -255,7 +258,9 @@ export function help(w: World): Message {
 // ---------- Offers ----------
 
 const cardsOf = (w: World, ids: string[]): Card[] => ids.map((id) => w.data.cards.find((c) => c.id === id)).filter((c) => c !== undefined);
-const newsCards = (w: World, wanted: (e: Event) => boolean): Card[] => cardsOf(w, [...new Set(w.recent.filter((e) => wanted(e) && e.card).map((e) => e.card!.id))]);
+/** Not One Piece with its switch off, nor what came only for the /radar of somebody else. */
+const heard = (w: World, e: Event): boolean => !silenced(e, w.settings) && (w.radar === true || !e.tags?.includes(EXTRA));
+const newsCards = (w: World, wanted: (e: Event) => boolean): Card[] => cardsOf(w, [...new Set(w.recent.filter((e) => wanted(e) && e.card && heard(w, e)).map((e) => e.card!.id))]);
 
 function offers(w: World, list: string): Card[] | null {
   const cards = w.data.cards.filter((c) => reliable(c.supplier) || w.marks.saved.has(c.id));
@@ -351,7 +356,7 @@ export function prices(w: World, product: string | null): Message {
   const rows = sorted.map((c, i) => {
     const s = c.supplier;
     return [
-      `${i + 1}. ${bold(v.both({ minor: c.price.minor!, currency: c.price.currency! }, c.price.ils))}${premium(v, c) ? ` · ${premium(v, c)}` : ""}`,
+      `${i + 1}. ${bold(v.both({ minor: c.price.minor!, currency: c.price.currency! }, c.price.ils))}${beside(v, c) ? ` · ${beside(v, c)}` : ""}`,
       joined([s && shopName(v, s.name), s && (s.credibility === null ? v.t("credibility.none") : v.t("credibility", { n: s.credibility })), c.product.language_stated === false && v.site("lang.unstated")]),
       shippingLine(v, { ...c.shipping, cost_ils: null }),
     ];
@@ -445,7 +450,7 @@ export function roundup(w: World, since: number): Message {
   const cards = new Map(w.data.cards.map((c) => [c.id, c]));
   // An offer that closed after its news is no news any more.
   const still = (e: Event): boolean => !e.card || orderable(cards.get(e.card.id) ?? e.card) || e.category === "risk";
-  const news = [...new Map(w.recent.filter((e) => still(e) && vouched(e) && Date.parse(e.at) >= since && about(e).some((c) => WORTH.has(c)) && !w.marks.muted.has(e.card?.supplier?.id ?? e.supplier?.id ?? "") && !e.tags?.some((t) => t === "test" || t === "roundup")).toReversed().map((e) => [e.key, e])).values()].toSorted((a, b) => a.priority - b.priority || b.at.localeCompare(a.at));
+  const news = [...new Map(w.recent.filter((e) => still(e) && heard(w, e) && vouched(e) && Date.parse(e.at) >= since && about(e).some((c) => WORTH.has(c)) && !w.marks.muted.has(e.card?.supplier?.id ?? e.supplier?.id ?? "") && !e.tags?.some((t) => t === "test" || t === "roundup")).toReversed().map((e) => [e.key, e])).values()].toSorted((a, b) => a.priority - b.priority || b.at.localeCompare(a.at));
   const reach = (c: Card): number => (ships(c.shipping.israel) || ships(c.shipping.shipmycards) ? 2 : ships(c.shipping.israel) === false && ships(c.shipping.shipmycards) !== null ? 0 : 1);
   const buyable = (kind: (c: Card) => boolean, most: number): Card[] => w.data.cards
     .filter((c) => orderable(c) && kind(c) && reliable(c.supplier) && c.price.minor !== null && c.price.kind !== "deposit" && reach(c) > 0 && !w.marks.muted.has(c.supplier?.id ?? ""))
@@ -481,7 +486,7 @@ export function roundup(w: World, since: number): Message {
 const AHEAD = 14 * 86_400_000;
 export function briefing(w: World, example = false): Message {
   const v = voice(w);
-  const recent = w.recent.filter((e) => { const shop = e.card?.supplier ?? e.supplier; return usable(e) && (!shop || reliable(shop)); });
+  const recent = w.recent.filter((e) => { const shop = e.card?.supplier ?? e.supplier; return usable(e) && heard(w, e) && (!shop || reliable(shop)); });
   const counts = new Map<Category, number>();
   // One offer that changed twice under one heading is one line of the briefing.
   for (const e of new Map(recent.map((e) => [`${e.category}|${e.key}`, e])).values()) if (isCategory(e.category)) counts.set(e.category, (counts.get(e.category) ?? 0) + 1);
@@ -601,7 +606,7 @@ export function postAnswer(w: World, text: string, host = ""): Message {
       [say(s, "post.title"), `${icon} ${bold(either(VERDICTS[post.verdict]))}`],
       [
         joined([product && v.keep(escape(product.code ?? product.name)), v.unit(post.unit), post.language && v.edition(post.language), post.quantity && `×${post.quantity}`]) || null,
-        post.price && `💰 ${bold(v.both(post.price))}${against ? ` · ${premium(v, against)}` : ""}`,
+        post.price && `💰 ${bold(v.both(post.price))}${against ? ` · ${beside(v, against)}` : ""}`,
         post.deadline && `⏰ ${v.t("deadline", { date: v.day(post.deadline) })}`,
         post.shop && `🏪 ${say(s, "post.shop", { name: shopNamed(post.shop) })}`,
         ...post.named.slice(0, 3).map((id) => `🏪 ${say(s, "post.named", { name: shopNamed(id) })}`),

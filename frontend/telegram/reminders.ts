@@ -29,7 +29,7 @@ export async function reminderCommand(store: Store, memory: Memory, option: stri
 export async function remind(to: Sender, memory: Memory, now: number, load: (path: string) => Promise<unknown>) {
   const since = Number(memory.meta.get(REMINDERS));
   const radar = Number(memory.meta.get(RADAR));
-  if (!Number.isFinite(since) || !Number.isFinite(radar)) return;
+  if (!Number.isFinite(since) || !Number.isFinite(radar) || to.resting?.()) return;
   const cache = new Map<string, Promise<unknown[]>>();
   let sent = 0;
   for (const row of await to.store.reminders(now)) {
