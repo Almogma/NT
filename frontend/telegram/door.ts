@@ -10,14 +10,17 @@ export function doorOf(card: Card, ilsPer: Record<string, number>): Door | null 
   if (price.minor === null || !price.currency) return null;
   const whole = price.currency === "JPY" || price.currency === "KRW";
   const country = supplier?.country ?? null;
+  const amount = price.minor / (whole ? 1 : 100);
+  // The bot's file has rates for the reader's currencies only. For any other, such as zloty, the card brings its own price in shekels.
+  const own = price.ils && amount ? { [price.currency]: price.ils / amount } : {};
   return toDoor({
-    price: { amount: price.minor / (whole ? 1 : 100), currency: price.currency }, deposit: price.kind === "deposit", unit: product.unit,
+    price: { amount, currency: price.currency }, deposit: price.kind === "deposit", unit: product.unit,
     product: { language: product.language as Language, units: product.holds ?? [] },
     shop: {
       country, israel: { true: "confirmed", false: "no", null: null }[`${ships(shipping.israel)}`] as "confirmed" | "no" | null, rates: shipping.rates ?? [],
       america: reachesAmerica(ships(shipping.shipmycards), ships(shipping.usa), country), netherlands: shipping.netherlands ?? null,
     },
-  }, { ilsPer: { ILS: 1, ...ilsPer }, date: "", source: "" });
+  }, { ilsPer: { ...own, ILS: 1, ...ilsPer }, date: "", source: "" });
 }
 
 /** In the reader's currency, or in shekels when it has no rate. */
