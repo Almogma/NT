@@ -22,7 +22,7 @@ The score is a judgement of the auditor on the evidence in the other reports. It
 
 | Gate | Result | Why |
 |---|---|---|
-| 0 open P0 | PASS | 12 found, 12 fixed. The four that were live (SUP-1, LND-1, LND-2, UX-1) stay live until the merge. |
+| 0 open P0 | PASS | 12 found, 12 fixed. The four that were live (SUP-1, LND-1, LND-2, UX-1) were live until the merge on 31 December, 11:57 UTC. |
 | 0 open P1 | **FAIL** | SEC-2 and SEC-4 open; OPP-9 and SUP-9 partly. |
 | Financial calculations validated | PASS with limits | Independent calculator, 0 differences. Unknown costs are named, not guessed. |
 | Security validated | **FAIL** | SEC-4 needs settings of the owner. SEC-7 is not enforced. |
@@ -42,7 +42,7 @@ The score is a judgement of the auditor on the evidence in the other reports. It
 
 ## What "not ready" means here
 
-2.0 is already live, by the owner's choice. The corrected branch is safer than what is live in every area measured, so merging it is recommended although it does not reach the bar. "Not ready" says that the product may not yet be trusted without a look at the shop's page before paying.
+2.0 was already live, by the owner's choice. The corrected code was safer than it in every area measured, so it was released on 31 December with the owner's approval although it does not reach the bar. The score is from before that release. "Not ready" says that the product may not yet be trusted without a look at the shop's page before paying.
 
 ## What would raise the score
 

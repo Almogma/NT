@@ -16,7 +16,7 @@ The 22 added rows were judged once, at the end: 14 VERIFIED, 8 PARTIAL.
 
 **How a final status was reached**
 
-- **VERIFIED**: seen to work with real data or in a test that attacks it. For a corrected point, it means verified on this branch; it becomes true of the live site when the branch is merged.
+- **VERIFIED**: seen to work with real data or in a test that attacks it. For a corrected point, it means verified on the branch before its release on 31 December. Rows that say "not live yet" describe the bot before 12:49 UTC of that day; its first real message is still to be seen.
 - A row moved up only if everything the reviewer missed was corrected and tested. A row with any other gap stayed PARTIAL.
 - **PARTIAL** also covers what is built and tested but was never seen with the real service. No row is MOCKED: no screen showed invented data as real.
 - The same requirement can stand in two rows, because two reviewers looked at it from two sides.
