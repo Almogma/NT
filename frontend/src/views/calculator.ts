@@ -6,18 +6,26 @@ import { html, type Html } from "../html";
 import { formatNumber, list, locale, t, tn, type Key } from "../i18n";
 import { icon } from "../icons";
 import { languageName } from "../labels";
-import { disputeWindow, landedCost, paymentPlan, type Line, type Part } from "../landed";
+import { disputeWindow, paymentPlan, type Line } from "../landed";
 import { convert, CURRENCIES, formatMoney, overrides, priceText, rates, refreshRates, setOverride } from "../money";
 import { offerKey } from "../offers";
 import { measure, asOfferLike, premiumBadge, premiumDetails } from "../premiums";
 import { load, save } from "../store";
 import { download, header, kept, link, options, outside, params as current, rerender, tabs, toast, toCsv, type View } from "../view";
 import { budgetPage } from "./budget";
-import { mountRoutes, routesPage } from "./routes";
+import { gapsIn, vatPercent, type CostPartKey, type RouteCost } from "../ways";
+import { carrierSelect, mountRoutes, orderCost, routesPage, setCarrier } from "./routes";
 
 const scenarios = (): Record<string, Partial<Draft>> => load("scenarios", {});
 const units = (d: Pick<Draft, "lines">): number => d.lines.reduce((sum, l) => sum + l.quantity, 0);
-const parts = (missing: Part[]): string => list(missing.map((m) => t(`cost.${m}`)));
+const partsText = (cost: RouteCost): string => list(gapsIn(cost.parts).map((p) => t(`route.part.${p.key}`)));
+/** What several parts come to together. Null when nothing of them is known. */
+function partSum(cost: RouteCost, ...keys: CostPartKey[]): number | null {
+  const known = cost.parts.flatMap((p) => (keys.includes(p.key) && p.ils !== null ? [p.ils] : []));
+  return known.length ? known.reduce((a, b) => a + b, 0) : null;
+}
+const PARTS = [["calc.goods", "goods"], ["calc.shipping", "international_shipping"], ["routes.insured", "insurance"], ["calc.fees", "payment_fee", "conversion_fee"], ["calc.duty", "duty"], ["calc.vat", "vat"], ["route.part.clearance", "clearance"]] as const;
+const rowsOf = (cost: RouteCost): [string, number | null][] => PARTS.filter(([, first]) => first !== "insurance" || !cost.parts.some((p) => p.key === "insurance" && p.status === "known")).map(([label, ...keys]) => [t(label), partSum(cost, ...keys)]);
 
 function lineFromOffer(offer: Offer | undefined): Line | null {
   if (!offer?.price) return null;
@@ -39,7 +47,7 @@ function against(): Html | null {
 function result(): Html {
   if (!draft.lines.length) return html`<p class="quiet">${t("calc.empty")}</p>`;
   const table = rates();
-  const cost = landedCost(draft, table);
+  const cost = orderCost(draft);
   if (!cost) return html`<p class="warn">${t("calc.norate")}</p>`;
   const usd = (ils: number) => convert({ amount: ils, currency: "ILS" }, "USD", table);
   const line = (label: string, value: number | null, className = "") => {
@@ -54,21 +62,21 @@ function result(): Html {
   const byCurrency = Object.entries(Object.groupBy(draft.lines, (l) => l.price.currency)).map(([currency, group]) =>
     formatMoney(group!.reduce((sum, l) => sum + l.price.amount * l.quantity, 0), currency),
   );
-  const plan = draft.depositPercent !== null && paymentPlan(cost.goods, draft.depositPercent, draft.rateShiftPercent);
+  const plan = draft.depositPercent !== null && paymentPlan(partSum(cost, "goods")!, draft.depositPercent, draft.rateShiftPercent);
   return html`
     <table class="result">
       <thead><tr><th><span class="sr">${t("calc.part")}</span></th><th class="num">ILS</th><th class="num">USD</th></tr></thead>
       <tbody>
-        ${line(t("calc.goods"), cost.goods)} ${line(t("calc.shipping"), cost.shipping)} ${line(t("calc.fees"), cost.fees)}
-        ${line(t("calc.duty"), cost.duty)} ${line(t("calc.vat"), cost.vat)}
-        ${line(t(cost.missing.length ? "calc.total.sofar" : "calc.total"), cost.total, "total")}
+        ${rowsOf(cost).map(([label, value]) => line(label, value))}
+        ${line(t(cost.complete ? "calc.total" : "calc.total.sofar"), cost.total, "total")}
         ${n > 1 && line(t("calc.each"), cost.total / n)}
       </tbody>
     </table>
     <p class="fine">${t("calc.original", { amounts: byCurrency.join(" + ") })}</p>
     ${against()}
     ${plan && html`<table class="result plan"><caption>${t("calc.deposit")}</caption><tbody>${line(t("calc.deposit.now"), plan.deposit)}${line(t("calc.deposit.later"), plan.balance)}${line(t("calc.deposit.worst", { n: draft.rateShiftPercent }), plan.worst)}</tbody></table>`}
-    ${cost.missing.length > 0 && html`<p class="warn">${t("calc.missing", { parts: parts(cost.missing) })}</p>`}
+    ${!cost.complete && html`<p class="warn">${t("calc.missing", { parts: partsText(cost) })}</p>`}
+    ${cost.warnings.map((w) => html`<p class="warn">${t(`route.warning.${w}`)}</p>`)}
   `;
 }
 
@@ -79,7 +87,7 @@ function dispute(): Html {
     : html`<p class="ok">${t("calc.dispute.open", { date: formatDate(endsOn), n: spareDays })}</p>`;
 }
 
-const percent = (name: "paymentFeePercent" | "conversionFeePercent" | "dutyPercent" | "vatPercent" | "depositPercent" | "rateShiftPercent", label: Key, hint: Key) =>
+const percent = (name: "paymentFeePercent" | "conversionFeePercent" | "dutyPercent" | "depositPercent" | "rateShiftPercent", label: Key, hint: Key) =>
   html`<label>${t(label)}<span class="unit"><input type="number" inputmode="decimal" min="0" step="0.1" name="${name}" value="${draft[name]}" placeholder="${t("unknown")}" />%</span><small>${t(hint)}</small></label>`;
 
 const lines = (): Html => html`${draft.lines.map(
@@ -103,9 +111,11 @@ const shippingRows = (): Html => html`${draft.shippingOptions.map(
   </li>`,
 )}`;
 
+const atLeast = (cost: RouteCost, ils: number): string => (cost.complete ? formatMoney(ils, "ILS") : t("routes.atleast", { amount: formatMoney(ils, "ILS") }));
+
 function optionTotal(index: number): string {
-  const cost = draft.lines.length ? landedCost({ ...draft, shipping: draft.shippingOptions[index]!.price }, rates()) : null;
-  return cost ? formatMoney(Math.round(cost.total), "ILS") : "–";
+  const cost = draft.lines.length ? orderCost(draft, draft.shippingOptions[index]!.price) : null;
+  return cost ? atLeast(cost, Math.round(cost.total)) : "–";
 }
 
 function rateRows(): Html {
@@ -127,16 +137,18 @@ function saved(): Html | null {
   if (!entries.length) return null;
   const rows = entries.map(([name, stored]) => {
     const scenario = { ...blank(), ...stored };
-    const cost = landedCost(scenario, rates());
+    const cost = orderCost(scenario);
     return { name, cost, each: cost ? cost.total / Math.max(units(scenario), 1) : null };
   });
-  const best = Math.min(...rows.map((r) => r.each ?? Infinity));
+  // A gap makes a sum look low, so only full sums are compared.
+  const whole = rows.filter((r) => r.cost?.complete);
+  const best = Math.min(...whole.map((r) => r.each!));
   return html`<h2>${t("calc.saved.title")}</h2>
     <ul class="scenarios">${rows.map(
       ({ name, cost, each }) => html`<li>
-        <div><b>${name}</b><span>${cost ? formatMoney(cost.total, "ILS") : t("calc.rates.norate")}${each !== null && html` (${t("calc.each")}: ${formatMoney(Math.round(each), "ILS")})`}</span>
-          ${cost && cost.missing.length > 0 && html`<span class="muted">${t("calc.saved.missing", { parts: parts(cost.missing) })}</span>`}
-          ${rows.length > 1 && each === best && html`<span class="tag strong">${t("calc.saved.best")}</span>`}</div>
+        <div><b>${name}</b><span>${cost ? atLeast(cost, cost.total) : t("calc.rates.norate")}${each !== null && html` (${t("calc.each")}: ${formatMoney(Math.round(each), "ILS")})`}</span>
+          ${cost && !cost.complete && html`<span class="muted">${t("calc.saved.missing", { parts: partsText(cost) })}</span>`}
+          ${rows.length > 1 && cost?.complete && each === best && html`<span class="tag strong">${t("calc.saved.best")}</span>`}</div>
         <button type="button" class="small" data-open="${name}">${t("do.open")}</button>
         <button type="button" class="small" data-delete="${name}" aria-label="${t("calc.delete", { name })}">${t("do.delete")}</button>
       </li>`,
@@ -171,8 +183,9 @@ export const calculatorView: View = {
               ${percent("paymentFeePercent", "calc.payment", "calc.payment.hint")}
               ${percent("conversionFeePercent", "calc.conversion", "calc.conversion.hint")}
               ${percent("dutyPercent", "calc.duty", "calc.duty.hint")}
-              ${percent("vatPercent", "calc.vat", "calc.vat.hint")}
+              ${carrierSelect()}
             </form>
+            <p class="fine">${t("calc.vat.rule", { n: vatPercent() })}</p>
             <h3>${t("calc.options")}</h3>
             <p class="fine">${t("calc.options.hint")}</p>
             <ul class="lines options" data-options>${shippingRows()}</ul>
@@ -285,8 +298,10 @@ export const calculatorView: View = {
         case "paymentFeePercent":
         case "conversionFeePercent":
         case "dutyPercent":
-        case "vatPercent":
           draft[field.name] = number;
+          break;
+        case "carrier":
+          kept(setCarrier(field.value));
           break;
         case "depositPercent":
           draft.depositPercent = number === null ? null : Math.min(number, 100);
@@ -350,15 +365,15 @@ export const calculatorView: View = {
         save("scenarios", rest);
         $("[data-scenarios]").innerHTML = String(saved() ?? "");
       } else if ("csv" in data) {
-        const cost = landedCost(draft, rates());
+        const cost = draft.lines.length ? orderCost(draft) : null;
         if (!draft.lines.length || !cost) return toast(t("calc.first.rate"));
         download("nt-estimate.csv", "text/csv", toCsv([
           [t("calc.item"), t("calc.quantity"), t("calc.unitprice"), t("calc.currency")],
           ...draft.lines.map((l) => [l.label, l.quantity, l.price.amount, l.price.currency]),
           [],
           [t("calc.part"), "ILS"],
-          [t("calc.goods"), cost.goods], [t("calc.shipping"), cost.shipping], [t("calc.fees"), cost.fees], [t("calc.duty"), cost.duty], [t("calc.vat"), cost.vat], [t("calc.total"), cost.total],
-          [t("calc.csv.missing"), parts(cost.missing) || t("calc.csv.nothing")],
+          ...rowsOf(cost), [t(cost.complete ? "calc.total" : "calc.total.sofar"), cost.total],
+          [t("calc.csv.missing"), partsText(cost) || t("calc.csv.nothing")],
         ]));
       } else if ("refresh" in data) {
         button.disabled = true;

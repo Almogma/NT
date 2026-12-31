@@ -1,12 +1,12 @@
 /** The part of the prices page that measures listings against Bandai's official prices. */
-import { landedUnit } from "../assumptions";
 import { offerLanguage, offerTitle, place } from "../cards";
 import { products, type Product } from "../data";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t } from "../i18n";
 import { flag, language, supplierStatus } from "../labels";
-import type { LandedCost } from "../landed";
-import { formatAbout, showPrice } from "../money";
+import { byDoor, type DoorWay } from "../door";
+import { bestWay, gapText, sumText } from "../doors";
+import { formatAbout, formatMoney, showPrice } from "../money";
 import { byPremium, market, premiumByLanguage, withinPremium } from "../msrp";
 import { displayCurrency, offerKey, type Lead } from "../offers";
 import { asOfferLike, bandLegend, crossRegion, estimateOf, known, offerPremium, premiumBadge, premiumDetails, type Result } from "../premiums";
@@ -16,13 +16,13 @@ import { shippingStatus } from "../stores";
 interface Row {
   lead: Lead;
   premium: Result;
-  landed: LandedCost | null;
+  landed: DoorWay | null;
 }
 
 const SORTS: Record<string, (a: Row, b: Row) => number> = {
   premium: (a, b) => byPremium(a.premium, b.premium),
   price: (a, b) => (a.lead.perBox ?? a.lead.converted ?? Infinity) - (b.lead.perBox ?? b.lead.converted ?? Infinity),
-  landed: (a, b) => (a.landed?.total ?? Infinity) - (b.landed?.total ?? Infinity),
+  landed: (a, b) => byDoor(a.landed, b.landed),
   country: (a, b) => place(a.lead.supplier).localeCompare(place(b.lead.supplier)),
 };
 const LIMITS = ["0", "25", "50", "100"] as const;
@@ -41,11 +41,13 @@ export function reasonNote(leads: Lead[]): Html | null {
   return names.length ? html`<p class="quiet">${t("msrp.why.none", { names: list(names) })}</p>` : null;
 }
 
-const shekels = (value: number | null): Html | string => (value === null ? html`<span class="muted">${t("unknown")}</span>` : formatAbout(value, "ILS"));
+const unknown = (): Html => html`<span class="muted">${t("unknown")}</span>`;
+const TAXES = new Set(["sales_tax", "transit_import", "duty", "vat", "clearance"]);
 
 function line({ lead: { offer: o, product: p, supplier: s }, premium: m, landed }: Row): Html {
   const cell = (label: string, content: Html | string | null, num = false) => html`<td class="${num && "num"}" data-label="${label}">${content}</td>`;
-  const tax = landed && (landed.duty === null && landed.vat === null ? null : (landed.duty ?? 0) + (landed.vat ?? 0));
+  const taxes = landed?.parts.filter((x) => TAXES.has(x.key)).reduce((sum, x) => sum + x.ils!, 0) ?? null;
+  const open = landed !== null && landed.missing.length > 0;
   return html`<tr>
     <td>${flag(s.country)} <a href="#/suppliers?id=${s.id}">${s.name}</a><small class="block muted">${place(s)}</small></td>
     <td>${outside(o.url, offerTitle(p, o.unit))} ${offerLanguage(p, o)}</td>
@@ -54,9 +56,8 @@ function line({ lead: { offer: o, product: p, supplier: s }, premium: m, landed 
     ${cell(t("msrp.col.premium"), premiumBadge(m))}
     ${cell(t("msrp.col.multiplier"), known(m) ? `${formatNumber(Math.round(m.multiplier * 100) / 100)}x` : "–", true)}
     ${cell(t("msrp.col.shipping"), s.shipping.cost ? own(s.shipping.cost) : html`<span class="muted">${t("unknown")}</span>`)}
-    ${cell(t("msrp.col.fees"), shekels(landed?.fees ?? null), true)}
-    ${cell(t("msrp.col.tax"), shekels(tax), true)}
-    ${cell(t("hunter.landed"), shekels(landed?.total ?? null), true)}
+    ${cell(t("msrp.col.tax"), taxes === null ? unknown() : t(open ? "door.sum.atleast" : "door.sum", { price: formatMoney(Math.round(taxes), "ILS") }), true)}
+    ${cell(t("hunter.landed"), landed ? html`${sumText(landed)}${gapText(landed) && html`<small class="block muted">${gapText(landed)}</small>`}` : unknown(), true)}
     ${cell(t("msrp.col.israel"), t(`ship.${shippingStatus(s)}`))}
     ${cell(t("msrp.col.status"), supplierStatus(s.status))}
     <td><a class="button small" href="#/calculator?add=${offerKey(o)}">${t("do.calculate")}</a></td>
@@ -85,10 +86,10 @@ export function against(leads: Lead[], params: URLSearchParams): Html {
   const limit = params.get("premium") ?? "";
   const priced = leads.filter((l) => l.offer.price);
   const rows = priced
-    .map((lead): Row => ({ lead, premium: offerPremium(lead.offer), landed: landedUnit(lead.offer.price!) }))
+    .map((lead): Row => ({ lead, premium: offerPremium(lead.offer), landed: bestWay(lead.offer) }))
     .filter((r) => limit === "" || withinPremium(known(r.premium) ? r.premium.percent : null, Number(limit)))
     .toSorted(SORTS[params.get("sort") ?? ""] ?? SORTS.premium);
-  const head = [["msrp.col.supplier"], ["filter.product"], ["msrp.official"], ["msrp.col.price", 1], ["msrp.col.premium"], ["msrp.col.multiplier", 1], ["msrp.col.shipping"], ["msrp.col.fees", 1], ["msrp.col.tax", 1], ["hunter.landed", 1], ["msrp.col.israel"], ["msrp.col.status"]] as const;
+  const head = [["msrp.col.supplier"], ["filter.product"], ["msrp.official"], ["msrp.col.price", 1], ["msrp.col.premium"], ["msrp.col.multiplier", 1], ["msrp.col.shipping"], ["msrp.col.tax", 1], ["hunter.landed", 1], ["msrp.col.israel"], ["msrp.col.status"]] as const;
   const editions = premiumByLanguage(priced.map((l) => asOfferLike(l.offer)), { crossRegion: crossRegion() });
   return html`
     <p class="muted">${t("msrp.lead")}</p>

@@ -1,7 +1,8 @@
 /** What you ask of a hot opportunity, on top of the checks every one of them must pass. Kept in this browser. */
 import type { Opportunity } from "./agent";
-import { landedUnit } from "./assumptions";
 import { supplierById, type Language, type Money } from "./data";
+import { gaps } from "./door";
+import { bestWay } from "./doors";
 import { convert } from "./money";
 import { load, save } from "./store";
 import { mainReview, outOfFive } from "./stores";
@@ -91,10 +92,9 @@ export function wishes(item: Opportunity, prefs = prefsFor(item.product), now = 
   if (prefs.rating !== null) ask("rating", atLeast(review && outOfFive(review), prefs.rating));
   if (prefs.premium !== null) ask("premium", over === null ? null : over <= prefs.premium);
   if (prefs.landed !== null) {
-    const price = priceOf(item);
-    const cost = price && landedUnit(price);
+    const cost = bestWay({ price: priceOf(item), price_kind: item.price_kind, product: item.product, unit: item.unit, supplier: item.supplier });
     // The known part may already be too much. When it is not, a missing part leaves the question open.
-    ask("landed", !cost ? null : cost.total > prefs.landed ? false : cost.missing.length ? null : true);
+    ask("landed", !cost ? null : cost.total > prefs.landed ? false : gaps(cost) ? null : true);
   }
   if (prefs.languages.length) ask("languages", prefs.languages.includes(item.language));
   if (prefs.countries.length) ask("countries", item.country === null ? null : prefs.countries.includes(item.country));

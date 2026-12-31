@@ -1,12 +1,13 @@
 /** Every opportunity, ranked, with filters and sorting. One of them opens on a page of its own. */
 import { type Opportunity, type Tier } from "../agent";
-import { landedUnit } from "../assumptions";
 import { trustLink } from "../cards";
 import { credibilityOf } from "../credibility";
 import { EDITIONS, productById, supplierById } from "../data";
 import { byGrade, GRADES, gradeOf } from "../intel";
 import { englishFirst } from "../offers";
 import { formatDate, formatStamp } from "../dates";
+import { byDoor } from "../door";
+import { bestWay } from "../doors";
 import { fitsPrefs, priceOf } from "../hotprefs";
 import { html, type Html } from "../html";
 import { formatNumber, t, type Key } from "../i18n";
@@ -20,7 +21,7 @@ import { inStock } from "../stock";
 import { onShelf, SHELVES, type Shelf } from "../shelves";
 import { empty, header, layoutOf, link, params as current, resultBar, saveListButton, select, stockToggle, tabs, waiting, type View } from "../view";
 import { mountPrefs, prefsTab } from "./hotprefs";
-import { measured, opportunityCard, opportunityHash, opportunityName, tierTag } from "./oppcard";
+import { askedOf, measured, opportunityCard, opportunityHash, opportunityName, tierTag } from "./oppcard";
 import { mountOpportunity, opportunityPage } from "./opportunity";
 import { bandOptions, passesBand } from "./report";
 
@@ -59,7 +60,7 @@ const SORTS = {
   score: null,
   premium: overReference,
   price: (i) => { const p = priceOf(i); return p && convert(p, "ILS"); },
-  landed: (i) => { const p = priceOf(i); return (p && landedUnit(p)?.total) ?? null; },
+  landed: null,
   trust: (i) => (i.credibility === null ? null : -i.credibility),
   deadline: (i) => (i.deadline ? Date.parse(i.deadline) : null),
   checked: (i) => -Date.parse(i.verified_at),
@@ -69,6 +70,8 @@ type Sort = keyof typeof SORTS;
 const sortAsked = (params: URLSearchParams): Sort => { const s = params.get("sort") ?? ""; return s in SORTS ? (s as Sort) : "score"; };
 /** What is not known goes last, whichever way the list is sorted. */
 function sorted(items: Opportunity[], sort: Sort): Opportunity[] {
+  // A sum with a part missing looks low, so full sums come first.
+  if (sort === "landed") return items.map((i) => [i, bestWay(askedOf(i))] as const).toSorted(([, a], [, b]) => byDoor(a, b)).map(([i]) => i);
   const by = SORTS[sort];
   if (!by) return items.toSorted((a, b) => byGrade(a, b) || englishFirst(productById.get(a.product), productById.get(b.product)) || Number(b.promising) - Number(a.promising) || b.score - a.score);
   return items.map((i) => [i, by(i)] as const).toSorted(([, a], [, b]) => (a === null ? 1 : 0) - (b === null ? 1 : 0) || (a ?? 0) - (b ?? 0)).map(([i]) => i);
