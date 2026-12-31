@@ -12,7 +12,7 @@ import { reachOf } from "../market";
 import { priceText, showPrice } from "../money";
 import type { Lead } from "../offers";
 import { trustRing } from "../signs";
-import { header, link, outside, segments, stockToggle, type View } from "../view";
+import { firstOf, header, later, link, outside, segments, stockToggle, type View } from "../view";
 import { reviewFigure, stockPill, warningPills } from "./storecard";
 
 const KINDS = { box: ["booster_box"], case: ["booster_case", "blister_case"], blister: ["blister", "blister_case"], deck: ["starter_deck", "starter_set", "starter_display", "double_pack"] } as const satisfies Record<string, readonly Offer["unit"][]>;
@@ -80,8 +80,8 @@ export const reliableView: View = {
       <div class="now-title"><h2>${open.length ? tn("now.open", open.length) : t("now.open.none")}</h2><p class="muted">${t("now.of", { n: formatNumber(every.length) })}</p></div>
       ${open.length > 0 && html`<ul class="now-stores">${open.map((x) => openStore(x.f, x.open))}</ul>`}
       ${!onlyOpen && closed.length > 0 && html`<div class="now-title"><h2>${t("now.closed")} <span class="tab-count">${closed.length}</span></h2><p class="muted">${t("now.closed.why")}</p></div>
-        ${lines(closed.slice(0, FIRST))}${closed.length > FIRST && html`<details class="orders-rest"><summary>${tn("stores.more", closed.length - FIRST)}</summary>${lines(closed.slice(FIRST))}</details>`}`}
-      ${!onlyOpen && without.length > 0 && html`<details class="orders-rest"><summary>${tn("now.without", without.length)}</summary>${lines(without, false)}</details>`}
+        ${firstOf(closed, FIRST, (some) => lines(some), (n) => tn("stores.more", n))}`}
+      ${!onlyOpen && without.length > 0 && html`<details class="orders-rest"><summary>${tn("now.without", without.length)}</summary>${later(() => lines(without, false))}</details>`}
       <p class="fine now-rule">${t("now.rule", { n: RELIABLE_SCORE })}</p>
       <p class="tags"><a class="button" href="#/suppliers?to=all">${icon("store")}${t("now.all")}</a><a class="button" href="#/suppliers?unprotected=1&sort=trust">${icon("card")}${t("now.unprotected")}</a></p>`;
   },

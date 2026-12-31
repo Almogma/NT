@@ -149,7 +149,7 @@ export const explorer = {
 
   "quick.label": ["Which stores?", "אילו חנויות?"],
   "quick.local": ["Located in Israel", "נמצאות בישראל"],
-  "quick.reliable": ["Reliable, with reviews", "אמינות עם ביקורות"],
+  "quick.reliable": ["Score {n}+, with reviews", "ציון {n} ומעלה, עם ביקורות"],
   "reliable.count": ["{n} reliable stores with {game} and reviews, out of {goal} wanted", "{n} חנויות אמינות עם {game} ועם ביקורות, מתוך יעד של {goal}"],
   "reliable.more.one": ["One more store is reliable and has reviews, without {game}.", "עוד חנות אחת אמינה ויש לה ביקורות, אבל בלי {game}."],
   "reliable.more.other": ["{n} more stores are reliable and have reviews, without {game}.", "עוד {n} חנויות אמינות ויש להן ביקורות, אבל בלי {game}."],
@@ -184,6 +184,7 @@ export const explorer = {
   "reliable.rating": ["{rating} of {scale}", "{rating} מתוך {scale}"],
   "reliable.quoted": ["{platform} through {host}", "{platform} דרך {host}"],
   "quick.ready": ["In stock", "In stock"],
+  "quick.ready.pre": ["+ open pre-order", "+ הזמנה מוקדמת"],
   "quick.ready.why": ["Reliable stores with a score of {n} or more that have stock, from the highest score to the lowest. The stock was read within the last day.", "חנויות אמינות עם ציון {n} ומעלה שיש להן מלאי, מהציון הגבוה לנמוך. המלאי נבדק ביממה האחרונה."],
   "quick.ready.preorders": ["Nothing here has been released yet, so an open pre-order counts as stock.", "עוד לא יצא כאן אף מוצר לחנויות, ולכן הזמנה מוקדמת פתוחה נחשבת כמלאי."],
   "quick.ready.none": ["No store with a score of {n} or more has stock right now.", "כרגע אין מלאי באף חנות עם ציון {n} ומעלה."],

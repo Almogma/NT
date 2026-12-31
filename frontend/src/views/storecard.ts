@@ -19,7 +19,7 @@ import { research } from "../research";
 import { stars, trustRing, trustWord } from "../signs";
 import { isListed } from "../sites";
 import { takesPaypal } from "../stores";
-import { followButton, outside } from "../view";
+import { followButton, later, outside } from "../view";
 import { destinationRows, routeBox } from "./delivery";
 import { proofBox } from "./glance";
 
@@ -148,7 +148,7 @@ export function storeRow(f: Facts, extra: Html, choice: Choice, list: "ready" | 
       <span class="order-what"><b class="lead-name">${s.name}</b><small>${flag(s.country)} ${place(s)}${long && s.kind !== "retailer" && html`, ${kindName(s.kind)}`}</small></span>
       <span class="tags">${trustWord(f.trust.band)}${list === "ready" && f.ready ? html`<span class="pill pill-yes">${icon("check")}${stateName(f.ready)}</span>` : stockPill(f.stock)}${EDITIONS.filter((l) => f.leads.some((x) => x.product.language === l)).map((l) => language(l))}${s.country === "IL" && html`<span class="pill pill-yes">${icon("pin")}${t("store.local")}</span>`}${long ? html`${toPill(f, "israel")}${toPill(f, "usa")}` : s.country !== "IL" && reachPill(reach)}${toPill(f, "europe")}${warningPills(s)}${icon("chevron")}</span>
     </summary>
-    <div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>
+    ${later(() => html`<div class="order-more">${storeBody(s, html`${followButton("supplier", s.id, s.name, true)}${extra}`, null, choice, f)}</div>`)}
   </details>${pay && html`<div class="row-pay">${lowPrice(f) || html`<p class="muted">${t("unprotected.price.none")}</p>`}${said && html`<p class="note">${tr(said)}</p>`}<p class="warn">${icon("card")}<span>${own(pay)} ${outside(pay.url, t("unprotected.source"))} <small>${t("date.checked", { when: formatStamp(pay.checked_at) })}</small></span></p></div>`}${long && html`<div class="row-reviews">${reviewFigure(f)}<p>${(recordOf.get(s.id)?.reviews ?? []).map(reviewLink)}</p></div>`}</li>`;
 }
 
