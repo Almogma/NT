@@ -61,7 +61,7 @@ export const calculator = {
   "calc.total.sofar": ["Total so far", "סך הכול עד כה"],
   "calc.each": ["Per unit", "ליחידה"],
   "calc.original": ["Goods in original currency: {amounts}.", "הסחורה במטבע המקורי: {amounts}."],
-  "calc.missing": ["Not included: {parts}. Fill them in for a full estimate, or enter 0 if there is none.", "לא כלולים: {parts}. להערכה מלאה צריך למלא אותם, או להזין 0 אם אין."],
+  "calc.missing": ["Not included: {parts}. For a full estimate, fill them in and choose who brings the parcel. Enter 0 where there is no charge.", "לא כלולים: {parts}. להערכה מלאה צריך למלא אותם ולבחור מי מביא את החבילה. איפה שאין חיוב מזינים 0."],
   "calc.save": ["Save scenario", "שמירת תרחיש"],
   "calc.saved": ["Scenario saved in this browser.", "התרחיש נשמר בדפדפן הזה."],
   "calc.saved.title": ["Saved scenarios", "תרחישים שמורים"],

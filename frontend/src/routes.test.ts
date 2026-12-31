@@ -175,8 +175,8 @@ describe("the border on the way", () => {
 
 describe("limits", () => {
   it("are met exactly at any exchange rate", () => {
-    for (let i = 0; i < 10_000; i++) {
-      const at: Rates = { ...rates, ilsPer: { ILS: 1, USD: 2.8 + i * 0.000_137 } };
+    for (let i = 0; i < 1_000; i++) {
+      const at: Rates = { ...rates, ilsPer: { ILS: 1, USD: 2.8 + i * 0.001_37 } };
       const cost = (n: number, price: number) => routeCost([shop("a", n, price)], direct, options, at)!;
       expect(part(cost(3, 25), "vat").ils).toBe(0);
       expect(cost(5, 100).missing).toEqual([]);

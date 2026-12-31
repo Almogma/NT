@@ -72,18 +72,22 @@ test("calculates a listing's landed cost and says what is missing", async ({ pag
   await page.locator("[name=quantity]").fill("12");
   const result = page.locator("[data-result]");
   await expect(result).toContainText("₪8,400");
-  await expect(result.locator(".warn")).toContainText("shipping");
+  await expect(result.locator(".warn").first()).toContainText("Shipping to Israel");
   await page.locator("[name=shippingAmount]").fill("100");
   for (const name of ["paymentFeePercent", "conversionFeePercent", "dutyPercent"]) await page.locator(`[name=${name}]`).fill("0");
-  await expect(result.locator(".total")).toContainText("₪10,384");
-  await expect(result.locator(".warn")).toHaveCount(0);
+  await expect(result.locator(".warn").first()).toContainText("Customs clearance");
+  await page.locator("[name=carrier]").selectOption("dhl");
+  // ₪8,800 with shipping, 18% on it, and ₪451.08 for clearance by DHL's list.
+  await expect(result.locator(".total")).toContainText("₪10,835");
+  await expect(result.getByText("Not included")).toHaveCount(0);
+  await expect(result.locator(".warn", { hasText: "Commercial import rules apply" })).toBeVisible();
   await expect(result.locator(".premium")).toHaveText(/% above the estimate$/);
 
   await page.locator("[data-save-scenario]").click();
   await page.locator("[data-clear]").click();
   await expect(result.locator(".total")).toHaveCount(0);
   await page.locator("[data-scenarios] [data-open]").click();
-  await expect(result.locator(".total")).toContainText("₪10,384");
+  await expect(result.locator(".total")).toContainText("₪10,835");
 });
 
 test("warns when the PayPal window closes before delivery", async ({ page }) => {
