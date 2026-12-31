@@ -176,7 +176,8 @@ test("drafts an inquiry in Japanese and never sends it", async ({ page }) => {
 test("reports what changed since the last visit", async ({ page }) => {
   await remember(page, { homeAdded: ["changes"] });
   await page.goto("");
-  await expect(page.locator(".hero")).toBeVisible();
+  // Kept once the live readings were asked for.
+  await page.waitForFunction(() => localStorage.getItem("nt.snapshot"));
   await page.evaluate(() => {
     const seen = JSON.parse(localStorage.getItem("nt.snapshot")!);
     seen.offers["nosolomerch~nt-01-en~booster_box"] = ["sold_out", 150, "EUR"];

@@ -4,7 +4,7 @@ import "@fontsource-variable/assistant";
 import "@fontsource-variable/rubik";
 import "./style.css";
 import { isDark, mountActions, otherLang, setTheme, switchLang } from "./actions";
-import { previousVisit, record } from "./activity";
+import { previousVisit, record, visit } from "./activity";
 import { formatDate } from "./dates";
 import { dressFilters } from "./filters";
 import { finds } from "./finds";
@@ -249,7 +249,7 @@ document.addEventListener("click", (event) => {
 });
 
 document.documentElement.dataset.game = game.id;
-record();
+visit();
 shell();
 mountActions();
 setTheme((document.documentElement.dataset.theme as "dark" | "light" | undefined) ?? null);
@@ -307,7 +307,7 @@ connect((news) => {
     const text = news.length === 1 ? pick(news[0].title) : t("feed.news", { n: news.length });
     toast(text, { label: t("feed.open"), run: () => (location.hash = "#/feed") });
   }
-}, () => path() === "radar");
+}, () => path() === "radar", record);
 
 /** The agents publish on their own schedule, apart from the live readings. */
 const followAgents = () =>
