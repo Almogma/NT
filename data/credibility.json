@@ -321,8 +321,8 @@
      "en": "We read one of three pages of reviews.",
      "he": "קראנו עמוד אחד מתוך שלושה של ביקורות."
     },
-    "as_of": "2026-12-25T22:27:49Z",
-    "checked_at": "2026-12-25T22:27:49Z",
+    "as_of": "2026-12-31T04:28:43Z",
+    "checked_at": "2026-12-31T04:28:43Z",
     "rating": 2.9,
     "count": 111,
     "recent_count": 64,
@@ -8288,18 +8288,18 @@
  },
  {
   "supplier": "playshop",
-  "checked_at": "2026-12-24T11:29:00Z",
+  "checked_at": "2026-12-31T03:22:14Z",
   "reviews": [
    {
     "platform": "trustpilot",
-    "url": "https://fr.trustpilot.com/review/playshop.fr",
+    "url": "https://www.trustpilot.com/review/playshop.fr",
     "rating": 4.2,
     "scale": 5,
     "count": 6,
     "recent_count": 6,
     "one_star_percent": 0,
     "invited": false,
-    "as_of": "2026-10-25T14:56:00Z",
+    "as_of": "2026-12-31T03:22:14Z",
     "themes": [
      {
       "topic": "delivery",
@@ -8318,7 +8318,7 @@
       "latest": "2026-10"
      }
     ],
-    "checked_at": "2026-12-24T11:29:00Z",
+    "checked_at": "2026-12-31T03:22:14Z",
     "caution": {
      "en": "Only six reviews, all from the site's first months.",
      "he": "רק שש ביקורות, כולן מהחודשים הראשונים של האתר."
@@ -8353,6 +8353,34 @@
     "topic": "domain",
     "direction": "supports",
     "since": "2026-05-04"
+   },
+   {
+    "url": "https://rubypayeur.com/societe/playshop-107429656",
+    "checked_at": "2026-12-31T03:22:14Z",
+    "kind": "third_party_report",
+    "text": "A copy of the French company register shows an active company, created on 9 July 2026.",
+    "text_he": "עותק של מרשם החברות הצרפתי מציג חברה פעילה שהוקמה ב-9 ביולי 2026.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2026-07-09"
+   },
+   {
+    "url": "https://pokescam.com/verifier/playshop.fr/",
+    "checked_at": "2026-12-31T03:22:14Z",
+    "kind": "third_party_report",
+    "text": "A French site that checks card shops had no scam report and no buyer review about it, and had not given a verdict yet.",
+    "text_he": "באתר צרפתי שבודק חנויות קלפים לא היו עליה דיווחי הונאה או ביקורות קונים, ועדיין לא ניתנה הכרעה.",
+    "topic": "community",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://playshop.fr/",
+    "checked_at": "2026-12-31T03:22:14Z",
+    "kind": "retailer_page",
+    "text": "The shop's own site shows 5 of 5 from 818 reviews that it collects itself. We do not count them, because no outside party checks them.",
+    "text_he": "באתר החנות מוצג ציון 5 מתוך 5 מ-818 ביקורות שהיא אוספת בעצמה. הן לא נספרות אצלנו, כי אף גורם חיצוני לא בודק אותן.",
+    "topic": "community",
+    "direction": "neutral"
    }
   ],
   "risks": [
@@ -18798,10 +18826,7 @@
    {
     "platform": "trustpilot",
     "url": "https://de.trustpilot.com/review/sogehttcg.de",
-    "rating": 4.3,
     "scale": 5,
-    "count": 7,
-    "recent_count": 7,
     "invited": false,
     "themes": [
      {
@@ -18821,12 +18846,25 @@
       "latest": "2026-12"
      }
     ],
-    "checked_at": "2026-12-28T08:07:13Z",
-    "as_of": "2026-12-28T08:07:13Z",
     "caution": {
      "en": "Only seven reviews, all with five stars and all from November and December 2026. The shop's own site shows many more, collected by the shop itself, so they are not counted here.",
      "he": "רק שבע ביקורות, כולן עם חמישה כוכבים וכולן מנובמבר ומדצמבר 2026. באתר החנות יש הרבה יותר, אבל החנות אספה אותן בעצמה ולכן הן לא נספרות כאן."
-    }
+    },
+    "as_of": "2026-12-31T04:28:43Z",
+    "checked_at": "2026-12-31T04:28:43Z",
+    "rating": 4.3,
+    "count": 7,
+    "recent_count": 7,
+    "one_star_percent": 0,
+    "history": [
+     {
+      "as_of": "2026-12-28T08:07:13Z",
+      "checked_at": "2026-12-28T08:07:13Z",
+      "rating": 4.3,
+      "count": 7,
+      "recent_count": 7
+     }
+    ]
    }
   ],
   "findings": [

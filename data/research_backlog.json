@@ -17,8 +17,8 @@
     "website": "https://bangkoktcg.com/",
     "reason": "Its address was registered on 22 March 2026. No independent reviews and no company were found, so there is no score.",
     "reason_he": "הכתובת שלה נרשמה ב-22 במרץ 2026. לא נמצאו ביקורות עצמאיות או חברה, ולכן אין לה ציון.",
-    "next_step": "Its site did not answer on 24 and 30 December 2026. Try again, then read shipping, payments and Bandai products.",
-    "next_step_he": "האתר לא ענה ב-24 וב-30 בדצמבר 2026. לנסות שוב, ואז לקרוא על משלוחים, תשלום ומוצרי Bandai.",
+    "next_step": "Its site did not answer on 24, 30 and 31 December 2026. Try again, then read shipping, payments and Bandai products.",
+    "next_step_he": "האתר לא ענה ב-24, ב-30 וב-31 בדצמבר 2026. לנסות שוב, ואז לקרוא על משלוחים, תשלום ומוצרי Bandai.",
     "found_at": "2026-12-23T19:19:00Z"
   },
   {
@@ -1203,10 +1203,10 @@
     "name": "CardXTCG",
     "country": "RO",
     "website": "https://www.cardxtcg.ro/",
-    "reason": "A Romanian company in Sibiu with One Piece boxes, all sold out when read. It quotes DHL shipping abroad one by one and does not name Israel. Its Naruto category was not opened.",
-    "reason_he": "חברה רומנית בסיביו עם בוקסים של One Piece, שכולם אזלו בעת הבדיקה. היא מתמחרת בנפרד משלוח DHL לחו\"ל ולא מזכירה את ישראל. קטגוריית נארוטו שלה לא נפתחה.",
-    "next_step": "Open its Naruto category and see whether it is Bandai's game.",
-    "next_step_he": "לפתוח את קטגוריית נארוטו ולבדוק אם זה המשחק של Bandai.",
+    "reason": "A Romanian company in Sibiu with One Piece boxes, all sold out when read. It quotes DHL shipping abroad one by one and does not name Israel. Its Naruto category holds only Mythos, another game, and all of it is sold out.",
+    "reason_he": "חברה רומנית בסיביו עם בוקסים של One Piece, שכולם אזלו בעת הבדיקה. היא מתמחרת בנפרד משלוח DHL לחו\"ל ולא מזכירה את ישראל. בקטגוריית נארוטו שלה יש רק Mythos, משחק אחר, והכול אזל.",
+    "next_step": "None unless it lists Bandai's Naruto cards.",
+    "next_step_he": "אין, אלא אם תציג את קלפי נארוטו של Bandai.",
     "found_at": "2026-12-25T04:31:42Z"
   },
   {
