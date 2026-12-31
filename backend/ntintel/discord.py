@@ -435,6 +435,8 @@ def _line(card: Card, language: str, ships: bool = False) -> str:
     shop = f"[{plain(card['supplier']['name'])}]({_escaped(card['url'], whole=True)})"
     kind = f"{getattr(unit, language) if unit else ''} {card['product']['code'] or ''}".strip()
     kind = " ".join(filter(None, (kind, _edition(card["product"], WORDS[language]))))
+    if price["kind"] == "deposit":
+        cost = f"{cost} ({WORDS[language]['deposit']})"
     parts = [f"• {kind}", shop, f"**{cost}**", f"🛡 {card['supplier']['credibility']}"]
     if ships:
         to = card["shipping"]["israel"]

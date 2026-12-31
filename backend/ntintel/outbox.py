@@ -24,7 +24,9 @@ from ntintel.opportunities import Opportunity
 
 SITE = f"{HOME}{GAME.path}"
 KEPT = timedelta(days=3)  # the bot takes older news as history (NEWS_FOR in deliver.ts)
-REMEMBERED = timedelta(days=7)  # what `_never_told` looks for
+REMEMBERED = timedelta(days=7)  # what `never_told` looks for
+# As on the site (OPEN_FOR_HOURS in stock.ts). What was read longer ago was open, no more.
+OPEN_FOR = timedelta(hours=24)
 STALE = timedelta(hours=12)  # news of an offer or a shop that could not be sent until then
 MOST = 400
 UNSEEN = 15  # changes that are no news of their own, in one pass. More is a batch of research
@@ -245,6 +247,7 @@ def wanted(
     offer: Opportunity | None,
     shops: Mapping[str, dict],
     selling: Iterable[str],
+    now: datetime,
 ) -> bool:
     """Whether the owner asked to hear of this without opening the bot. What a shop sells or says
     counts only when the shop is credible, whatever else is good about it. Since their message of
@@ -256,9 +259,9 @@ def wanted(
     if GAME.id == "one-piece" and (offer.unit if offer else first.unit) not in TOLD:
         return False
     if category in ALWAYS:
-        return offer is not None and offer.state in OPEN and trusted(offer)
+        return offer is not None and is_open(offer, now) and trusted(offer)
     if offer:
-        return trusted(offer) and _wanted_offer(about, offer)
+        return trusted(offer) and _wanted_offer(about, offer, now)
     if first.supplier:
         if (shops.get(first.supplier, {}).get("credibility") or 0) < CREDIBLE_SHOP:
             return False
@@ -293,8 +296,8 @@ def _with_reviews(title: Text, shop: dict) -> Text:
     return Text(en=f"{title.en}. {en}", he=f"{title.he}. {he}")
 
 
-def _wanted_offer(about: list[Item], offer: Opportunity) -> bool:
-    if offer.unit not in TOLD or offer.state not in OPEN:
+def _wanted_offer(about: list[Item], offer: Opportunity, now: datetime) -> bool:
+    if offer.unit not in TOLD or not is_open(offer, now):
         return False
     if about[0].kind == "deadline":
         return offer.route != "none"
@@ -370,7 +373,7 @@ def build(
     credible = {id: shop for id, shop in shops.items() if id not in risky}
     sold: dict[str, list[Opportunity]] = {}
     for offer in items.values():
-        open_ = offer.state in OPEN and offer.unit in TOLD and offer.route != "none"
+        open_ = is_open(offer, now) and offer.unit in TOLD and offer.route != "none"
         if offer.supplier and open_ and trusted(offer):
             sold.setdefault(offer.supplier, []).append(offer)
     risen = {
@@ -425,7 +428,7 @@ def build(
         rise = rises.get(first.supplier or "") if first.kind == "record_changed" else None
         if rise and not offer:
             continue  # told below, as what it means
-        if wanted(event.category, about, near, credible, sold):
+        if wanted(event.category, about, near, credible, sold, now):
             event.tags.insert(0, "push")
         elif event.category in LOUD:
             event.category = "update"
@@ -537,9 +540,13 @@ def _with_state(name: Text, state: str) -> Text:
     return Text(en=f"{name.en}: {said.en}", he=f"{name.he}: {said.he}") if said else name
 
 
-def can_order(offer: Opportunity) -> bool:
+def is_open(offer: Opportunity, now: datetime) -> bool:
+    return offer.state in OPEN and now - offer.verified_at <= OPEN_FOR
+
+
+def can_order(offer: Opportunity, now: datetime) -> bool:
     """It can be ordered, and it may reach the owner."""
-    return offer.state in OPEN and offer.unit in WANTED and offer.route != "none"
+    return is_open(offer, now) and offer.unit in WANTED and offer.route != "none"
 
 
 def still_true(
@@ -557,14 +564,14 @@ def still_true(
             continue
         if known is not None:
             offer = by_id.get(event.card.get("id") or event.ref or "") if event.card else None
-            if event.card and not (offer and offer.state in OPEN and trusted(offer)):
+            if event.card and not (offer and is_open(offer, now) and trusted(offer)):
                 continue
             if event.category == "new_supplier" and event.ref not in selling:
                 continue
             also = []
             for line in event.also:
                 about = by_id.get(unquote(line.url.partition("#/opportunities?id=")[2]))
-                if about is None or about.state in OPEN:
+                if about is None or is_open(about, now):
                     also.append(line)
             if event.key == "rest" and not also:
                 continue

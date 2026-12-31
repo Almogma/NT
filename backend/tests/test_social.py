@@ -108,7 +108,9 @@ def test_only_a_credible_shop_that_opens_orders_is_told(site, text, guild, score
     url = f"https://discord.com/channels/{guild}/2/3"
     run.take_posts([social.Followed("3", url, "Card Shop #news", text, guild)])
     [item] = run.found
-    assert outbox.wanted("social", [item], None, {"shop": {"credibility": score}}, []) is told
+    assert (
+        outbox.wanted("social", [item], None, {"shop": {"credibility": score}}, [], run.now) is told
+    )
 
 
 def test_a_shop_says_in_its_own_language_that_something_can_be_ordered():

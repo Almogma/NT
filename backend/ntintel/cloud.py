@@ -155,7 +155,6 @@ SUBJECTS = (
         r"|予約|抽選|再販|受注|預購|抽選|再版",
     ),
 )
-SEEN_LATELY = timedelta(hours=24)  # a reading that may still be called "open now"
 BULK = 5  # more new records of one kind than this become one line
 
 log = logging.getLogger("ntintel.cloud")
@@ -2016,7 +2015,7 @@ def _at_credible_shops(
         o
         for o in (files.opportunities.items if files.opportunities else [])
         if o.origin == "offer" and o.unit in units and outbox.trusted(o) and o.route != "none"
-        if now - o.verified_at <= SEEN_LATELY
+        if now - o.verified_at <= outbox.OPEN_FOR
     ]
     listed.sort(
         key=lambda o: (
@@ -2090,7 +2089,7 @@ def send_roundup(
         since=since,
         read=counted.read,
         failed=counted.failed,
-        news=_news_since(files, since),
+        news=_news_since(files, since, run.now),
         open=[deck.card(o) for o in offers[:SHOWN]],
         blisters=[known[o.id] for o in blisters if o.id in known][:SHOWN],
         blisters_waiting=len(awaited),
@@ -2107,19 +2106,19 @@ def send_roundup(
     return True
 
 
-def _news_since(files: daily.Files, since: datetime) -> list[outbox.Event]:
+def _news_since(files: daily.Files, since: datetime, now: datetime) -> list[outbox.Event]:
     """What happened at credible shops and can still be used, and news that is about no shop."""
     offers = {o.id: o for o in (files.opportunities.items if files.opportunities else [])}
     scores = {o.supplier: o.credibility or 0 for o in offers.values() if o.supplier}
     risky = {o.supplier for o in offers.values() if outbox.DANGERS & {*o.gates}}
-    selling = {o.supplier for o in offers.values() if outbox.can_order(o)}
+    selling = {o.supplier for o in offers.values() if outbox.can_order(o, now)}
     found: dict[str, outbox.Event] = {}
     for event in files.outbox.events if files.outbox else []:
         if event.at <= since or event.category not in NEWS:
             continue
         if event.game == GAME.id and event.card:
             offer = offers.get(event.card["id"])
-            if offer is None or offer.state not in OPEN or offer.route == "none":
+            if offer is None or not outbox.is_open(offer, now) or offer.route == "none":
                 continue
             if not outbox.trusted(offer) or offer.unit not in outbox.WANTED:
                 continue
