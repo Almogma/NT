@@ -66,6 +66,11 @@ export interface Claim extends Source {
   /** The source's own wording, in its own language. */
   quote?: string | null;
 }
+/** Null or left out where the page gives no such figure. */
+export interface MinimumOrder extends Claim {
+  amount?: Money | null;
+  boxes?: number | null;
+}
 export interface Risk extends Claim {
   rule: string;
   severity: number;
@@ -105,7 +110,7 @@ export interface Shipping {
   carriers: string[];
   cost: Claim | null;
   delivery_time: Claim | null;
-  minimum_order: Claim | null;
+  minimum_order: MinimumOrder | null;
   restrictions: Claim | null;
   insurance: Claim | null;
   tracking: Claim | null;
@@ -244,7 +249,7 @@ export interface Parcel extends Claim {
 /** An Israeli import threshold, tax or clearance fee. */
 export interface ImportRule extends Claim {
   id: string;
-  topic: "vat_exempt" | "duty_exempt" | "vat" | "resale" | "commercial" | "clearance";
+  topic: "vat_exempt" | "duty_exempt" | "vat" | "resale" | "commercial" | "clearance" | "one_shipment" | "quantity";
   percent: number | null;
   fee: Money | null;
   over_usd: number | null;
@@ -252,6 +257,13 @@ export interface ImportRule extends Claim {
   /** "cif" adds shipping and insurance to the goods. */
   measured_on: "goods" | "cif";
   carrier: string | null;
+  /** The source leaves room for the other reading of `measured_on`. */
+  unclear?: boolean;
+  /** The first and the last day it holds. */
+  valid_from?: string | null;
+  valid_to?: string | null;
+  /** Parcels of one supplier that arrive this close together are taxed as one. */
+  hours?: number | null;
 }
 /** A service that receives parcels abroad and sends them on. */
 export interface Forwarder {

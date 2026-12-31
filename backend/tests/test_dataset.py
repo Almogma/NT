@@ -74,6 +74,34 @@ def test_placeholder_price_of_zero_is_rejected(data):
         altered(data, "offers", 0, price={"amount": 0, "currency": "EUR"})
 
 
+def test_one_rule_of_a_kind_holds_on_every_day(data):
+    rules = [r.model_dump() for r in data.import_rules]
+    vat = next(r for r in rules if r["topic"] == "vat")
+
+    def problems(*changed: dict) -> list[str]:
+        others = [r for r in rules if r["topic"] != "vat"]
+        return find_problems(
+            Dataset.model_validate(data.model_dump() | {"import_rules": [*others, *changed]})
+        )
+
+    later = vat | {"id": "vat-next", "valid_from": "2030-01-01"}
+    assert problems(vat | {"valid_to": "2029-12-31"}, later) == []
+    assert problems(vat, later) == ["import rule vat: 2 hold on 2030-01-01"]
+    assert problems(vat | {"valid_to": "2029-06-30"}, later) == [
+        "import rule vat: 0 hold on 2029-07-01"
+    ]
+    assert problems(vat | {"valid_from": "2027-01-01", "valid_to": "2020-01-01"})[0] == (
+        f"import rule {vat['id']}: ends before it starts"
+    )
+
+
+def test_a_rule_about_parcels_together_says_how_many_hours(data):
+    index = next(i for i, r in enumerate(data.import_rules) if r.topic == "one_shipment")
+    assert find_problems(altered(data, "import_rules", index, hours=None)) == [
+        f"import rule {data.import_rules[index].id}: has no value"
+    ]
+
+
 def shipping(status: str, *texts: str) -> dict:
     page = {"url": "https://shop.example/shipping", "checked_at": "2026-12-23T12:00:00Z"}
     return {
