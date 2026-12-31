@@ -52265,7 +52265,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.noxcollectibles.it/policies/terms-of-service",
+            "checked_at": "2026-12-30T21:06:00Z",
+            "kind": "retailer_page",
+            "text": "The terms list delivery to 26 EU countries besides Italy, the Netherlands among them.",
+            "text_he": "התנאים מונים משלוח ל-26 מדינות באיחוד האירופי מלבד איטליה, ובהן הולנד."
+          }
+        ]
+      }
     }
   },
   {
@@ -52393,7 +52406,20 @@
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://tbhstore.eu/c-6982265/shipping-options/",
+            "checked_at": "2026-12-31T00:07:00Z",
+            "kind": "retailer_page",
+            "text": "The shop delivers in the Netherlands, its own country, and names Belgium too. Other countries are chosen in the cart and are not listed.",
+            "text_he": "החנות שולחת בתוך הולנד, המדינה שלה, ומזכירה גם את בלגיה. מדינות אחרות נבחרות בעגלה ואינן מפורטות."
+          }
+        ]
+      }
     }
   },
   {
