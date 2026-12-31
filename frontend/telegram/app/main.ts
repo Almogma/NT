@@ -95,10 +95,10 @@ const shipping = (c: Card): Html => html`<div class="chips">${chip(voice.t("to.i
 const large = (c: Card): Html => {
   const cost = amounts(c);
   return html`<li><button type="button" class="card" data-offer="${hash(c.id)}">
-    <span class="photo"><img src="${photo(c)}" alt="" width="1280" height="720" /><span class="state ${OPEN.has(c.purchase.state) && "open"}">${voice.state(c.purchase.state)}</span><span class="edition">${voice.edition(c.product.language)}</span></span>
+    <span class="photo"><img src="${photo(c)}" alt="" width="1280" height="720" /><span class="state ${OPEN.has(c.purchase.state) && "open"}">${voice.stateOf(c)}</span><span class="edition">${voice.edition(c.product.language)}</span></span>
     <span class="body">
       <span class="what">${name(c)}${c.product.language_stated === false && html` · ${voice.site("lang.unstated")}`}</span>
-      <span class="cost">${cost ? html`<b>${cost.main}</b>${cost.other && html`<small>${cost.other}</small>`}` : html`<small>${voice.t("price.none")}</small>`}</span>
+      <span class="cost">${cost ? html`<b>${cost.main}</b>${cost.other && html`<small>${cost.other}</small>`}${c.price.kind === "deposit" && html`<small>${voice.t("price.deposit")}</small>`}` : html`<small>${voice.t("price.none")}</small>`}</span>
       ${home(c)}
       ${gauge(c)}
       <span class="shop">${ring(score(c))}<span><b>${c.supplier?.name}</b><small>${flag(c.supplier?.country)}${place(c.supplier?.country)}</small></span></span>
@@ -110,7 +110,7 @@ const large = (c: Card): Html => {
 // ---------- The page ----------
 
 function shown(): Card[] {
-  const found = data!.cards.filter((c) => orderable(c) && reliable(c.supplier) && LISTS[list].of(c) && (!edition || c.product.language === edition));
+  const found = data!.cards.filter((c) => orderable(c, Date.now()) && reliable(c.supplier) && LISTS[list].of(c) && (!edition || c.product.language === edition));
   const cheap = (a: Card, b: Card): number => (a.price.ils ?? 1e9) - (b.price.ils ?? 1e9);
   return found.toSorted((a, b) => (sort === "price" ? cheap(a, b) : best(a, b)));
 }
@@ -119,7 +119,7 @@ function draw(): void {
   if (!data) return;
   const found = shown();
   const good = found;
-  const near = list === "hot" && !found.length ? data.cards.filter((c) => orderable(c) && isNaruto(c) && c.tier === "interesting" && reliable(c.supplier)).toSorted(best).slice(0, 3) : [];
+  const near = list === "hot" && !found.length ? data.cards.filter((c) => orderable(c, Date.now()) && isNaruto(c) && c.tier === "interesting" && reliable(c.supplier)).toSorted(best).slice(0, 3) : [];
   const press = (kind: string, value: string, label: string, on: boolean): Html => html`<button type="button" data-${new Html(kind)}="${value}" aria-pressed="${String(on)}">${label}</button>`;
   app.innerHTML = String(html`
     <header>
@@ -153,7 +153,7 @@ function openOffer(id: string): void {
   const { supplier: shop, purchase: p, verification: seen } = c;
   const buy = web(c.url);
   const facts: [string, string | null][] = [
-    [say("Availability", "זמינות"), voice.state(p.state)],
+    [say("Availability", "זמינות"), voice.stateOf(c)],
     [say("Reference", "ייחוס"), c.price.reference && voice.t(`reference.${c.price.reference.kind}`, { price: voice.both(c.price.reference) })],
     [say("Deposit", "מקדמה"), p.deposit_minor && p.deposit_currency ? voice.both({ minor: p.deposit_minor, currency: p.deposit_currency }) : null],
     [say("Orders close", "ההזמנות נסגרות"), p.deadline && voice.day(p.deadline)],
@@ -170,7 +170,7 @@ function openOffer(id: string): void {
     <div class="body">
       ${!trusted(c) && html`<p class="caution">${voice.t(score(c) === null ? "warn.unscored" : score(c)! < TRUSTED ? "warn.low" : "warn.open")}</p>`}
       <span class="what">${name(c)} · ${voice.language(c.product)}</span>
-      <span class="cost">${cost ? html`<b>${cost.main}</b>${cost.other && html`<small>${cost.other}</small>`}` : html`<small>${voice.t("price.none")}</small>`}</span>
+      <span class="cost">${cost ? html`<b>${cost.main}</b>${cost.other && html`<small>${cost.other}</small>`}${c.price.kind === "deposit" && html`<small>${voice.t("price.deposit")}</small>`}` : html`<small>${voice.t("price.none")}</small>`}</span>
       ${gauge(c)}
       <span class="shop">${ring(score(c))}<span><b>${shop?.name}</b><small>${flag(shop?.country)}${[place(shop?.country), shop?.city].filter(Boolean).join(" · ")}</small></span></span>
       ${shipping(c)}

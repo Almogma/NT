@@ -5,11 +5,14 @@ import { TelegramError, type Call } from "./api";
 import { deliver, type Sender } from "./deliver";
 import { exampleCard, exampleEvent } from "./examples";
 import { gameOf } from "./mail";
-import { renderBundle, renderCard, renderEvent, renderPage } from "./render";
-import { briefing, open, roundup, type World } from "./screens";
+import { line, renderBundle, renderCard, renderEvent, renderPage } from "./render";
+import { OPEN_FOR_HOURS } from "../src/stock";
+import { briefing, COMMANDS, open, roundup, type World } from "./screens";
 import { DEFAULTS, decide, type Marks, type Settings } from "./settings";
 import { Store } from "./store";
 import type { Card, Cards, Event } from "./types";
+import { OPEN_FOR, usable } from "./trust";
+import { Voice } from "./words";
 import schema from "./schema.sql?raw";
 import worker, { onEvents, onMail, sha256, tick, type Env } from "./worker";
 
@@ -73,7 +76,7 @@ beforeEach(async () => {
   calls = [];
   reached = [];
   fail = () => null;
-  files = { cards: data, outbox: { version: 1, events: [] }, health: { worker: { status: "ok", last_ok_at: at(100_000), next_at: null } } };
+  files = { cards: data, outbox: { version: 1, events: [] }, health: { worker: { status: "ok", last_ok_at: at(0), next_at: null }, stopped_after_minutes: 1e6 } };
   env = { DB: database(), DATA: "https://data.example", ADDRESS: "https://bot.example/telegram", TELEGRAM_BOT_TOKEN: "1:secret" };
   store = new Store(env.DB);
   to = { call, chat: OWNER, store };
@@ -497,4 +500,77 @@ test("the new version reads a queue that the old one left", async () => {
   expect(await status()).toEqual({ new: "sent", later: "sent", retry: "sent", sending: "sent", sent: "sent" });
   expect(sends()).toBe(4);
   expect(exampleEvent("restock").card).toBeTruthy();
+});
+
+// ---------- What was read long ago ----------
+
+const readAt = (card: Card, hours: number): Card => ({ ...card, verification: { ...card.verification, verified_at: new Date(NOW - hours * 60 * MIN).toISOString() } });
+
+test("an offer that was read more than a day ago is in no list of what can be ordered, as on the site", () => {
+  expect(OPEN_FOR).toBe(OPEN_FOR_HOURS * 60 * MIN);
+  const names = COMMANDS.filter((c) => c !== "help");
+  const pages = (hours: number) => {
+    const cards = [readAt(offer("offer:a"), hours), readAt(pirate("offer:b", "blister"), hours)];
+    const w = world({ data: { ...data, cards }, recent: cards.map((card) => news(card.id, "restock", { card })), settings: settings({ language: "en" }), marks: { ...none, followed: new Set(["offer:a"]) } });
+    return names.map((c) => [c, open(w, c)!.text]).concat([["roundup", roundup(w, 0).text], ["briefing", briefing(w).text]]);
+  };
+  expect(pages(23).filter(([, text]) => text!.includes("Tom")).map(([c]) => c)).toEqual(expect.arrayContaining(["restocks", "briefing"]));
+  for (const [name, text] of pages(24 * 7)) expect(text, name).not.toMatch(/In stock|open for orders|Pre-order open/i);
+  expect(pages(24 * 7).map(([, text]) => text).join()).toContain("not read for a day");
+});
+
+test("the page of an offer read a week ago says that it was open, and when that was", () => {
+  for (const [language, was, is] of [["en", "Was open, last read", "In stock"], ["he", "היה פתוח, נקרא לאחרונה", "במלאי"]] as const) {
+    const s = settings({ language });
+    const show = (hours: number) => plain([renderPage(readAt(offer("a"), hours), s, { now: NOW }, "").text, line(new Voice(s, {}, NOW), readAt(offer("a"), hours))].join());
+    expect(show(24 * 7)).toContain(was);
+    expect(show(24 * 7)).not.toContain(is);
+    expect(show(23)).toContain(is);
+    expect(show(23)).not.toContain(was);
+  }
+});
+
+test("news that waited keeps what was true when it was found", () => {
+  const card = offer("a");
+  expect(usable(news("a", "restock", { card }))).toBe(true);
+  expect(usable(news("a", "restock", { card: readAt(card, 25) }))).toBe(false);
+});
+
+test("a deposit is called one in every line of a list", () => {
+  const card = offer("a");
+  const paid = (kind: string) => ({ ...card, price: { ...card.price, kind } });
+  for (const [language, said] of [["en", /deposit/i], ["he", /מקדמה/]] as const) {
+    const v = new Voice(settings({ language }), {}, NOW);
+    expect(line(v, paid("deposit"))).toMatch(said);
+    expect(line(v, paid("full"))).not.toMatch(said);
+  }
+});
+
+test("our own cards pass beside another maker's, and a shop's birthday is no anniversary set", () => {
+  const games = {
+    "Naruto Kayou boxes and Bandai NT-01 available": "naruto", "NT-01 in stock, Kayou too": "naruto", "Naruto Kayou tier 3 in stock": null,
+    "Shop anniversary: One Piece OP-15 boxes -10%": null, "Our 5th anniversary! One Piece OP-15": null, "Anniversary sale: One Piece OP-15": null, "Anniversaire du magasin : One Piece OP-15": null, "Aniversario de la tienda: One Piece OP-15": null, "Happy Anniversary! One Piece OP-15": null,
+    "One Piece 4th Anniversary Set": "one-piece", "Shop the 4th Anniversary Set, One Piece": "one-piece", "One Piece 4th Anniversary back in stock": "one-piece", "ワンピース 4周年 セット": "one-piece", "Shop anniversary: One Piece blisters -10%": "one-piece",
+  };
+  for (const [subject, game] of Object.entries(games)) expect(gameOf(subject), subject).toBe(game);
+});
+
+test("a clock of the monitoring that is ahead is told once, and so is its return", async () => {
+  const said = async (minute: number) => {
+    calls = [];
+    await tick(env, env.ADDRESS, NOW + minute * MIN, call);
+    return calls.filter((c) => c.method === "sendMessage").map((c) => c.body.text as string).join();
+  };
+  const state = (whole: number, quick: number) => ({ worker: { status: "ok", last_ok_at: at(whole), next_at: null }, stopped_after_minutes: 90, quick_ok_at: at(quick) });
+  files.health = state(0, 0);
+  expect(await said(1)).toBe("");
+  files.health = state(300, 0);
+  expect(await said(2)).toContain("השעון של הניטור מקדים");
+  expect(await said(3)).toBe("");
+  files.health = state(5, 14);
+  expect(await said(5)).toContain("שוב נכון");
+  expect(await said(6)).toBe("");
+  // A time that is ahead can no longer hide a stop.
+  files.health = state(5, 5);
+  expect(await said(96)).toContain("הניטור נעצר");
 });

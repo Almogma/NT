@@ -98,7 +98,7 @@ function current(event: Event, cards: World["data"]["cards"], now: number): Even
     const card = cards.find((c) => c.id === decodeURIComponent(id));
     if (!card) return !old;
     const read = Date.parse(card.verification.verified_at);
-    return read < Date.parse(event.at) ? !old : orderable(card) && !(old && now - read > SURE_FOR);
+    return read < Date.parse(event.at) ? !old : orderable(card, now) && !(old && now - read > SURE_FOR);
   });
   return also.length === event.also.length ? event : { ...event, also };
 }

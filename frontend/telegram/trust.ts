@@ -18,10 +18,15 @@ export const whole = (card: unknown): card is Card => {
 /** A shop with a good score, and no open question that holds the offer back. */
 export const trusted = (card: Card): boolean => reliable(card.supplier) && card.tier !== "needs_verification" && card.tier !== "expired";
 export const OPEN = new Set(["preorder", "in_stock"]);
+/** As on the site (OPEN_FOR_HOURS in src/stock.ts): what was read longer ago was open, and nobody knows whether it still is. */
+export const OPEN_FOR = 24 * 3_600_000;
+export const readLately = (card: Card, now: number): boolean => now - Date.parse(card.verification.verified_at) <= OPEN_FOR;
+/** Open when its page was last read, whenever that was. */
+export const wasOpen = (card: Card): boolean => card.active && OPEN.has(card.purchase.state) && card.purchase.quantity !== 0;
 /** The owner wants to hear only of what can be ordered now: in stock, or a pre-order that is open. Stock that a page does not state does not count. */
-export const orderable = (card: Card): boolean => card.active && OPEN.has(card.purchase.state) && card.purchase.quantity !== 0;
+export const orderable = (card: Card, now: number): boolean => wasOpen(card) && readLately(card, now);
 /** News of an offer that can be ordered, or of no offer. A warning passes always, and that something sold out is said only to who asked for it. */
-export const usable = (event: Event): boolean => !event.card || orderable(event.card) || event.category === "risk" || event.category === "sold_out";
+export const usable = (event: Event): boolean => !event.card || orderable(event.card, Date.parse(event.at)) || event.category === "risk" || event.category === "sold_out";
 const TIERS = ["super_hot", "hot", "hot_forwarding", "interesting", "standard", "needs_verification", "expired"];
 export const HOT = new Set(TIERS.slice(0, 3));
 /** The owner buys mainly English cards, so these stand first everywhere. The other languages are shown after them, none before another. */

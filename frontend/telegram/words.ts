@@ -6,6 +6,7 @@ import { door } from "../src/messages/door";
 import { identity } from "../src/messages/identity";
 import { CATEGORIES, isCategory } from "./categories";
 import type { Settings } from "./settings";
+import { OPEN, readLately } from "./trust";
 import type { Amount, Card } from "./types";
 
 export const words = {
@@ -28,6 +29,7 @@ export const words = {
   "to.usa": ["USA", "ארה״ב"],
   "to.shipmycards": ["ShipMyCards", "ShipMyCards"],
   "shipping.cost": ["Shipping {price}", "משלוח {price}"],
+  "state.was": ["Was open, last read {when}", "היה פתוח, נקרא לאחרונה {when}"],
   "quantity": ["{n} on offer", "{n} יחידות בהצעה"],
   "limit": ["up to {n} per customer", "עד {n} ללקוח"],
   "deposit": ["Deposit {price}", "מקדמה {price}"],
@@ -142,6 +144,8 @@ export class Voice {
     private readonly settings: Pick<Settings, "language" | "currency">,
     /** Shekels for one unit of each currency. */
     readonly rates: Record<string, number> = {},
+    /** The moment that it speaks at. */
+    readonly now: number = Date.now(),
   ) {
     this.he = settings.language === "he";
     this.locale = this.he ? "he-IL" : "en-GB";
@@ -224,5 +228,7 @@ export class Voice {
   /** The language of an offer, and that the shop does not name it. */
   language = ({ language, language_stated }: Card["product"]): string => this.edition(language) + (language_stated === false ? ` (${this.site("lang.unstated")})` : "");
   state = (id: string): string => this.site(`state.${id}`) ?? escape(id.replaceAll("_", " "));
+  /** The state of an offer. One that was open longer than a day ago is not called open. */
+  stateOf = (card: Card): string => (OPEN.has(card.purchase.state) && !readLately(card, this.now) ? this.t("state.was", { when: this.moment(card.verification.verified_at) }) : this.state(card.purchase.state));
   list = (items: string[]): string => new Intl.ListFormat(this.locale, { type: "conjunction" }).format(items);
 }
