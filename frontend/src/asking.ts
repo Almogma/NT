@@ -159,7 +159,7 @@ const codesIn = (text: string): string[] => [...new Set([
 /** Editions without a code are known by the first words of their name. */
 export const nameOf = (name: string): string => name.toLowerCase().replace(/[^\p{L}\d ]+/gu, " ").replace(/^official /, "").trim().split(/ +/).slice(0, name.toLowerCase().includes("playmat") ? 1 : 2).join(" ");
 
-const COUNTRY_ALSO: Record<string, string[]> = { US: ["USA", "America", "American", 'ארה"ב', "אמריקה"], GB: ["UK", "Britain", "England", "אנגליה", "בריטניה"], IL: ["Israeli", "ישראלי", "ישראליות", "ישראלים"], CZ: ["Czech Republic"], NL: ["Holland"], CN: ["China"], KR: ["Korea"] };
+const COUNTRY_ALSO: Record<string, string[]> = { US: ["USA", "America", "American", 'ארה"ב', "אמריקה"], GB: ["UK", "Britain", "England", "אנגליה", "בריטניה"], IL: ["Israeli", "ישראלי", "ישראליות", "ישראלים"], CZ: ["Czech Republic"], NL: ["Holland"], CN: ["China"], KR: ["Korea"], HK: ["Hong Kong", "הונג קונג"] };
 const countryNames = (code: string): string[] => [...["en", "he"].map((l) => new Intl.DisplayNames([l], { type: "region" }).of(code) ?? ""), ...(COUNTRY_ALSO[code] ?? [])].filter(Boolean);
 const STORE = "(?:stores?|shops?|suppliers?|sellers?|distributors?|wholesalers?)", STORE_HE = "(?:חנו[א-ת]+|ספק[א-ת]*|מוכר[א-ת]*|אתר[א-ת]*|מפיצ[א-ת]*|מפיץ)";
 const JAPAN = new RegExp(`\\bjapan\\b|(?<![א-ת])[ומהבלש]{0,3}יפן(?![א-ת])|\\bjapanese (?:[a-z]+ )?${STORE}\\b|${STORE_HE} ה?יפנ(?:י|ים|יים|יות|ית)(?![א-ת])`);
@@ -174,7 +174,9 @@ const COUNTRIES = [...new Set(shownSuppliers.flatMap((s) => (s.country ? [s.coun
 /** Ships or takes PayPal, from the verb on, so that a "not" before the verb is seen. */
 const SHIPS = /\b(?:confirm[a-z]* )?(?:ship|deliver)[a-z]*(?: [^ ]+){0,4}? to israel\b|(?:שולח|משלוח|מגיע|לשלוח)[א-ת]*(?: [^ ]+){0,4}? ל(?:ישראל|ארץ)(?![א-ת])/;
 const PAYPAL = /(?:(?:\b(?:accept|tak|support|us|offer|pay)[a-z]*|(?:מקבל|תומכ|משלמ|לשלם)[א-ת]*)(?: [^ ]+){0,2}? )?[בהול]{0,2}(?:paypal|goods (?:and|&) services|g&s|פייפאל|פיי ?פל)/;
-const ENGLISH = /\benglish\b|\beng\b|(?<![א-ת])[והבלמש]{0,3}אנגלי(?:ת|ים|ות)?(?![א-ת])/, JAPANESE = /\bjapanese\b|(?<![א-ת])[והבלמש]{0,3}יפני(?:ת|ים|ות)?(?![א-ת])/;
+/** "English stores" may be a place or an edition, so it is neither. */
+const ENGLISH = new RegExp(`\\benglish\\b(?! (?:[a-z]+ )?${STORE}\\b)|\\beng\\b|(?<!${STORE_HE} ה?)(?<![א-ת])[והבלמש]{0,3}אנגלי(?:ת|ים|ות)?(?![א-ת])`);
+const JAPANESE = /\bjapanese\b|(?<![א-ת])[והבלמש]{0,3}יפני(?:ת|ים|ות)?(?![א-ת])/;
 const FRENCH = /\bfrench (?:edition|version|box|case|booster|pack)[a-z]*|in french\b|(?<![א-ת])[בה]?צרפתית(?![א-ת])/;
 /** Small words that may stand between "not" and what it is about. */
 const BETWEEN = /^[ -]*(?:(?:currently|still|even|yet|able|to|in|from|the|located|based|for|it|of|be|any) )*$/;
@@ -277,7 +279,7 @@ const COMMON = new Set(("a an the of for to in on at by from with and or is are 
   + " contact contacts manually upcoming allocation allocations allocate request reserve distributor distributors wholesale wholesaler wholesalers sellers business close closes closing deadline end ending ends about"
   + " reliable trusted trustworthy credible reputable verified confirmed official officially msrp rrp bandai opportunity opportunities ranking rank ranked score scored grade rated rating receive received specific top first best hot worth good"
   + " risk risks review reviews warning warnings suspicious dangerous working work works everything system status bot monitoring running ok healthy budget answer answered answers reply replied responded committed commit owe paid spent money shekel shekels dollar dollars euro euros usd ils eur nis"
-  + " asks ask asking below above under over after before than every each other another unrated new nearby same true false say said safe risky safely cheaply guaranteed guarantee guarantees promise double completed sales sale maybe also next only ever even need want looking known possible eu europe european asia asian german french italian spanish polish dutch british canadian australian korean chinese bank transfer card cash credit online local"
+  + " asks ask asking below above under over after before than every each other another unrated new nearby same true false say said safe risky safely cheaply guaranteed guarantee guarantees promise double completed sales sale maybe also next only ever even need want looking known possible expensive eu europe european asia asian german french italian spanish polish dutch british canadian australian korean chinese bank transfer card cash credit online local"
   + " not no never without haven't hasn't don't doesn't isn't aren't been checked read long ago longest oldest recently waiting they them their").split(" "));
 const COMMON_HE = new RegExp(`^[והבלמשכ]{0,3}(${("מה|מהו|מהי|מהם|מי|איז|אילו|אילו|איפה|היכן|מתי|כמה|למה|מדוע|האם|איך|יש|אין|את|של|על|עם|או|גם|רק|כל|הכי|ביותר|יותר|פחות|לי|אני|אנחנו|לנו|שלי|זה|זו|זאת|הזה|הזאת|הזו|כאן|שם|עכשיו|כרגע|כעת|עוד|כבר|אפשר|צריך|צריכ|כדאי|אשר|שאפשר|אחד|אחת|אל|אצל|לפי|מול|בין|הוא|היא|הם|הן|בבקשה|תראה|תן|"
   + "חנו|ספק|מוכר|מציע|מחזיק|אתר|מוצר|סט|קלפ|משחק|בוסטר|בוקס|קייס|קופס|קרטונ|קרטון|חבי|דיספליי|חפיס|סטארטר|בליסטר|מהדור|גרס|שפה|אנגלי|יפנ|יפן|צרפתי|התחלה|סגור|ישראל|ארץ|"
@@ -306,7 +308,9 @@ const kindOf = (text: string): Question | null => {
   // "Who ships to Israel the cheapest" is about the shipping, unless a product is named.
   if (WORDS.israel.test(text) && /cheap|lowest|זול|נמוכ/.test(text) && !WORDS.landed.test(text) && !unitsIn(text).length && !codesIn(text).length) return null;
   if (/\bwhen\b|מתי/.test(text) && WORDS.release.test(text)) return "release";
-  return QUESTIONS.find((q) => WORDS[q].test(text)) ?? null;
+  // "Which stores have shipped to Israel" is not about what they sell.
+  const about = (WORDS.israel.test(text) || WORDS.paypal.test(text)) && !unitsIn(text).length && !codesIn(text).length && !/sell|offer|stock|carr[yi]|\bbuy\b|מוכר|מציע|מלאי|לקנות/.test(text);
+  return QUESTIONS.find((q) => WORDS[q].test(text) && !(about && q === "offers")) ?? null;
 };
 export function readQuestion(asked: string): Question | null {
   const text = figures(plain(asked)).toLowerCase();

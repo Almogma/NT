@@ -35,7 +35,7 @@ const TAKEN: Record<Question, string[]> = {
   official: [...GOODS, ...words("official officially price prices cost costs msrp rrp bandai", "רשמי רשמית רשמיים מחיר מחירים בנדאי קבעה עולה")],
   allocation: [...STORES, ...GOODS, ...SELL, ...NOW, ...words("allocation allocations allocate request requests requesting reserve contact contacts contacting about upcoming manually pre-order pre-orders preorder preorders", "הקצאה הקצאות להקצות לבקש בקשה בקשות לשריין לפנות פנייה לגבי קרוב קרובה קרובות כדאי ידנית הזמנה הזמנות מוקדמת מוקדמות")],
   distributors: [...STORES, ...words("distributor distributors distribution wholesale wholesaler wholesalers contact contacts contacting", "מפיץ מפיצה מפיצים מפיצות סיטונאי סיטונאים סיטונאית סיטונאות לפנות פנייה כדאי")],
-  closing: [...NOW, ...words("close closes closing deadline deadlines end ends ending last day chance about soon next nearest pre-order pre-orders preorder preorders order orders offers", "נסגר נסגרת נסגרים נסגרות להיסגר סגירה מועד אחרון עומד עומדת עומדים עומדות להסתיים בקרוב הזמנה הזמנות מוקדמת מוקדמות הצעות")],
+  closing: [...words("now currently close closes closing deadline deadlines end ends ending last day chance about soon next nearest pre-order pre-orders preorder preorders order orders offers", "עכשיו כרגע נסגר נסגרת נסגרים נסגרות להיסגר סגירה מועד אחרון עומד עומדת עומדים עומדות להסתיים בקרוב הזמנה הזמנות מוקדמת מוקדמות הצעות")],
   hot: [...GOODS, ...SELL, ...NOW, ...words("hot best worth opportunity opportunities", "חם חמה חמות הזדמנות הזדמנויות כדאי טוב טובה")],
   cheapest: [...STORES, ...GOODS, ...PRICE, ...SELL, ...NOW],
   offers: [...STORES, ...GOODS, ...SELL, ...NOW],
