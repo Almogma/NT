@@ -1,5 +1,5 @@
 /** The same purchase on each way to Israel, side by side. The sums are in routes.ts; the shop's items come from the calculator. */
-import { draft, setDraft } from "../assumptions";
+import { draft, setDraft, type Draft } from "../assumptions";
 import { offerName } from "../cards";
 import { forwarders, importRules, offers, productById, supplierById, type Money, type Offer } from "../data";
 import { html, type Html } from "../html";
@@ -7,7 +7,7 @@ import { formatNumber, list, own, t } from "../i18n";
 import { icon } from "../icons";
 import { CURRENCIES, formatMoney, priceText, rates, showPrice } from "../money";
 import { offerKey } from "../offers";
-import { compareRoutes, COST_PARTS, plansOf, warehousesOf, type CostPart, type CostPartKey, type ForwarderChoice, type Purchase, type Route, type RouteCost, type RouteOptions } from "../routes";
+import { routeCost, compareRoutes, COST_PARTS, plansOf, warehousesOf, type CostPart, type CostPartKey, type ForwarderChoice, type Purchase, type Route, type RouteCost, type RouteOptions } from "../routes";
 import { load, save } from "../store";
 import { kept, options, section, sourceLink } from "../view";
 
@@ -33,8 +33,8 @@ const shopOf = (s: Setup, id: string): Shop => s.shops[id] ?? { parcels: null, d
 const listing = (key: string | undefined): Offer | undefined => offers.find((o) => offerKey(o) === key);
 
 /** The calculator's items as one order for each shop. Items typed by hand count as one shop. */
-export function purchasesOf(s: Pick<Setup, "shops">): Purchase[] {
-  const groups = Map.groupBy(draft.lines, (l) => listing(l.offer)?.supplier ?? OWN);
+export function purchasesOf(s: Pick<Setup, "shops">, all = draft.lines): Purchase[] {
+  const groups = Map.groupBy(all, (l) => listing(l.offer)?.supplier ?? OWN);
   return [...groups].map(([id, lines]) => {
     const { parcels, domestic, direct } = s.shops[id] ?? { parcels: null, domestic: null, direct: null };
     const quote = (price: Money | null) => price && { price, source: null };
@@ -48,8 +48,22 @@ export function purchasesOf(s: Pick<Setup, "shops">): Purchase[] {
 const choice = (x: Setup["through"][number]): ForwarderChoice =>
   forwarders.find((f) => f.id === x.id) ?? { id: OWN, name: x.name || t("routes.forwarder"), ships_to_israel: null, tariff: [] };
 
+const overridesOf = (s: Setup, id: string): Route["overrides"] => Object.fromEntries(Object.entries(s.mine[id] ?? {}).map(([key, amount]) => [key, { amount: amount!, currency: "ILS" }]));
+const optionsOf = (s: Setup, d: Draft): RouteOptions => ({
+  purpose: s.purpose, insured: s.insured, carrier: s.carrier, storageDays: s.storageDays,
+  paymentFeePercent: d.paymentFeePercent, conversionFeePercent: d.conversionFeePercent, dutyPercent: d.dutyPercent,
+});
+/** One order straight to Israel, as the calculator shows it. It is the first of the routes here, so the two pages always agree. */
+export function orderCost(d: Draft, shipping = d.shipping): RouteCost | null {
+  const s = setup();
+  return routeCost(purchasesOf(s, d.lines), { id: "direct", kind: "direct", overrides: { ...overridesOf(s, "direct"), ...(shipping && { international_shipping: shipping }) } }, optionsOf(s, d), rates());
+}
+/** The same choice of a carrier on both pages. */
+export const carrierSelect = (): Html => html`<label>${t("routes.carrier")}<select name="carrier" data-set="carrier">${options([["", t("routes.carrier.none")], ...carriers.map((c): [string, string] => [c, c.toUpperCase()])], setup().carrier ?? "")}</select></label>`;
+export const setCarrier = (carrier: string): boolean => save("routes", { ...setup(), carrier: carrier || null });
+
 function routesFor(s: Setup, purchases: Purchase[]): Route[] {
-  const overrides = (id: string) => Object.fromEntries(Object.entries(s.mine[id] ?? {}).map(([key, amount]) => [key, { amount: amount!, currency: "ILS" }]));
+  const overrides = (id: string) => overridesOf(s, id);
   const found: Route[] = [{ id: "direct", kind: "direct", overrides: overrides("direct") }];
   for (const x of s.through) {
     const same = { forwarder: choice(x), plan: x.plan, warehouse: x.warehouse };
@@ -75,7 +89,7 @@ function routeCard(r: RouteCost, s: Setup, many: boolean, cheapest: boolean): Ht
   const mine = s.mine[r.route.id] ?? {};
   // Parts that cost nothing on this route only make the list longer.
   const shown = r.parts.filter((p) => p.ils !== 0 || p.status !== "known" || p.original);
-  const editable = COST_PARTS.filter((k) => k !== "goods" && (r.route.kind !== "direct" || !["domestic_shipping", "forwarding", "warehouse", "consolidation"].includes(k)));
+  const editable = COST_PARTS.filter((k) => k !== "goods" && (r.route.kind !== "direct" || !["sales_tax", "domestic_shipping", "transit_import", "forwarding", "warehouse", "consolidation"].includes(k)));
   const name = nameOf(r.route, many);
   return html`<li class="route card ${cheapest && "route-best"}"><div class="card-body">
     <p class="tags">${cheapest && html`<span class="tag strong">${icon("star")}${t("routes.cheapest")}</span>`}${r.warnings.map((w) => html`<span class="tag urgent">${t(`route.warning.${w}`)}</span>`)}</p>
@@ -95,10 +109,7 @@ function routeCard(r: RouteCost, s: Setup, many: boolean, cheapest: boolean): Ht
 function result(s: Setup): Html {
   const purchases = purchasesOf(s);
   if (!purchases.length) return html`<p class="quiet">${t("routes.items.none")}</p>`;
-  const all = compareRoutes(purchases, routesFor(s, purchases), {
-    purpose: s.purpose, insured: s.insured, carrier: s.carrier, storageDays: s.storageDays,
-    paymentFeePercent: draft.paymentFeePercent, conversionFeePercent: draft.conversionFeePercent, dutyPercent: draft.dutyPercent,
-  }, rates());
+  const all = compareRoutes(purchases, routesFor(s, purchases), optionsOf(s, draft), rates());
   if (!all) return html`<p class="warn">${t("routes.norate")} <a href="#/calculator">${t("calc.rates")}</a></p>`;
   return html`${!all.cheapest && html`<p class="notice">${t("routes.cheapest.none")}</p>`}<ul class="routes">${all.routes.map((r) => routeCard(r, s, purchases.length > 1, r === all.cheapest))}</ul>`;
 }
@@ -129,7 +140,7 @@ function items(s: Setup): Html {
 const carriers = [...new Set(importRules.map((r) => r.carrier).filter((c) => c !== null && !forwarders.some((f) => f.id === c)))] as string[];
 const terms = (s: Setup): Html => html`<div class="fields">
   <label>${t("routes.purpose")}<select data-set="purpose">${options((["personal", "resale"] as const).map((p): [string, string] => [p, t(`routes.purpose.${p}`)]), s.purpose)}</select></label>
-  <label>${t("routes.carrier")}<select data-set="carrier">${options([["", t("routes.carrier.none")], ...carriers.map((c): [string, string] => [c, c.toUpperCase()])], s.carrier ?? "")}</select></label>
+  ${carrierSelect()}
   <label>${t("routes.storage")}<input type="number" min="0" step="1" inputmode="numeric" data-set="storageDays" value="${s.storageDays}" placeholder="${t("unknown")}" /></label>
   ${(["paymentFeePercent", "conversionFeePercent", "dutyPercent"] as const).map((k) => html`<label>${t(({ paymentFeePercent: "calc.payment", conversionFeePercent: "calc.conversion", dutyPercent: "calc.duty" } as const)[k])}<span class="unit"><input type="number" inputmode="decimal" min="0" step="0.1" data-percent="${k}" value="${draft[k]}" placeholder="${t("unknown")}" />%</span></label>`)}
   <label class="check"><input type="checkbox" data-set="insured" ${s.insured && "checked"} />${t("routes.insured")}</label></div>`;

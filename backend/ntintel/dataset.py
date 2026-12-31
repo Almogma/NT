@@ -7,7 +7,7 @@ one place. Run `python -m ntintel.dataset` to check them.
 import json
 import re
 from collections import Counter
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Annotated, Literal
 from zoneinfo import ZoneInfo, available_timezones
@@ -234,6 +234,13 @@ class Risk(Claim):
     game: Slug | None = None  # the only game whose products it holds for; none is the whole store
 
 
+class MinimumOrder(Claim):
+    """The smallest order a shop takes, with the figure when the page gives one."""
+
+    amount: Money | None = None
+    boxes: int | None = Field(default=None, gt=0)
+
+
 class Link(Model):
     kind: Literal[
         "facebook",
@@ -337,7 +344,7 @@ class Shipping(Model):
     shipmycards: Destination | None = None
     origins: list[Origin] = []
     delivery_time: Claim | None = None
-    minimum_order: Claim | None = None
+    minimum_order: MinimumOrder | None = None
     restrictions: Claim | None = None
     insurance: Claim | None = None
     tracking: Claim | None = None
@@ -466,13 +473,26 @@ class ImportRule(Claim):
     """An Israeli import threshold, tax or clearance fee."""
 
     id: Slug
-    topic: Literal["vat_exempt", "duty_exempt", "vat", "resale", "commercial", "clearance"]
+    topic: Literal[
+        "vat_exempt",
+        "duty_exempt",
+        "vat",
+        "resale",
+        "commercial",
+        "clearance",
+        "one_shipment",
+        "quantity",
+    ]
     percent: float | None = Field(ge=0)
     fee: Money | None
     over_usd: float | None = Field(ge=0)
     up_to_usd: float | None = Field(gt=0)
     measured_on: Literal["goods", "cif"]  # cif adds shipping and insurance
     carrier: str | None
+    unclear: bool = False  # the source leaves room for the other reading of measured_on
+    valid_from: date | None = None
+    valid_to: date | None = None
+    hours: int | None = Field(default=None, gt=0)  # parcels this close together are taxed as one
 
 
 class Forwarder(Model):
@@ -1230,11 +1250,29 @@ def find_problems(data: Dataset, now: datetime | None = None) -> list[str]:
             if tops != sorted(set(tops)):
                 problems.append(f"forwarder {f.id}: postage steps are not in order")
     needed = {"vat": "percent", "vat_exempt": "up_to_usd", "duty_exempt": "up_to_usd"}
+    needed |= {"one_shipment": "hours"}
     for rule in data.import_rules:
         if rule.topic != "resale" and getattr(rule, needed.get(rule.topic, "over_usd")) is None:
             problems.append(f"import rule {rule.id}: has no value")
         if rule.topic == "clearance" and not (rule.fee and rule.carrier):
             problems.append(f"import rule {rule.id}: has no fee or no carrier")
+        if rule.valid_from and rule.valid_to and rule.valid_to < rule.valid_from:
+            problems.append(f"import rule {rule.id}: ends before it starts")
+    days = {
+        now.date(),
+        *(r.valid_from for r in data.import_rules if r.valid_from),
+        *(r.valid_to + timedelta(days=1) for r in data.import_rules if r.valid_to),
+    }
+    for topic in ("vat", "vat_exempt", "duty_exempt", "commercial"):
+        rules = [r for r in data.import_rules if r.topic == topic]
+        for day in sorted(d for d in days if rules and d >= now.date()):
+            held = [
+                r
+                for r in rules
+                if (r.valid_from or day) <= day and (r.valid_to is None or day <= r.valid_to)
+            ]
+            if len(held) != 1:
+                problems.append(f"import rule {topic}: {len(held)} hold on {day}")
 
     for offer in data.offers:
         label = f"offer {offer.supplier}/{offer.product}/{offer.unit}"

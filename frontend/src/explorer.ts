@@ -1,13 +1,13 @@
 /** What the supplier explorer knows about each store, and how it searches, filters, counts and orders them. */
 import { accountOf } from "./accounts";
-import { landedUnit } from "./assumptions";
 import { priceMove } from "./cards";
 import { collections } from "./collections";
 import { credibilityOf, recordOf, RULES, unprotected, type Assessment } from "./credibility";
 import { EDITIONS, offers, productById, products, suppliers, type Product, type Supplier } from "./data";
 import { accepts, destinationsOf, type Place, type PlaceAnswer } from "./destinations";
 import { passesChecked } from "./freshness";
-import type { Part } from "./landed";
+import { byDoor, gaps, type DoorWay } from "./door";
+import { bestWay } from "./doors";
 import { EDITION_WORDS, kindName, countryWords } from "./labels";
 import { messages } from "./messages";
 import { deals } from "./mine";
@@ -44,10 +44,8 @@ export interface Facts {
   low: Lead | null;
   /** Percent above the official price, or above the marked estimate where Bandai published none. */
   premium: number | null;
-  /** In shekels, for one of `low`. It leaves out what is not known. */
-  landed: number | null;
-  /** What the estimate leaves out. */
-  left: Part[];
+  /** The best way to the door for one of `low`, with what its sum leaves out. */
+  landed: DoorWay | null;
   origins: string[];
   checked: string | null;
 }
@@ -75,17 +73,16 @@ export const payUnknown = (): Facts[] => suppliers.map(factsOf).filter((f) => sc
 export const fairPrice = (f: Facts): boolean | null => (f.premium === null ? null : f.premium <= bands().edges[0]);
 
 /** What the listings say. A price that nobody can pay is still shown, but it is not compared with anything. */
-function goodsOf(s: Supplier, leads: Lead[], preorders: boolean): Pick<Facts, "leads" | "open" | "low" | "stock" | "ready" | "premium" | "landed" | "left"> {
+function goodsOf(s: Supplier, leads: Lead[], preorders: boolean): Pick<Facts, "leads" | "open" | "low" | "stock" | "ready" | "premium" | "landed"> {
   const low = leads.filter((l) => l.offer.price).toSorted((a, b) => byStock(a, b) || byPrice(a, b))[0] ?? null;
   const buyable = low && stockOf(low.offer) !== "out" ? low : null;
   const measured = buyable && offerPremium(buyable.offer);
-  const cost = buyable && landedUnit(buyable.offer.price!);
   const open = leads.filter((l) => stockOf(l.offer) === "open");
   return {
     leads, open, low, ready: open.some((l) => l.offer.state === "in_stock") ? "in_stock" : preorders && open.length ? "preorder" : null,
     stock: bestStock(leads, s.naruto_listed),
     premium: measured ? (known(measured) ? measured.percent : (estimateOf(measured)?.percent ?? null)) : null,
-    landed: cost?.total ?? null, left: cost?.missing ?? [],
+    landed: buyable && bestWay(buyable.offer),
   };
 }
 
@@ -198,7 +195,8 @@ const ASK: Record<string, (f: Facts, value: string) => boolean> = {
   cases: (f) => SELLS.cases!(f),
   premium: (f, v) => f.premium !== null && (v === "below" ? f.premium < 0 : f.premium <= Number(v)),
   max: (f, v) => f.leads.some((l) => stockOf(l.offer) !== "out" && (l.perBox ?? l.converted ?? Infinity) <= Number(v)),
-  landed: (f, v) => f.landed !== null && f.landed <= Number(v),
+  // A sum with a gap may turn out to be more.
+  landed: (f, v) => f.landed !== null && !gaps(f.landed) && f.landed.total <= Number(v),
   drop: (f) => f.leads.some((l) => { const move = priceMove(l.offer); return move !== null && move !== "same" && move.percent < 0; }),
   pay: (f, v) => f.s.payments.some((p) => p.method === v) || (v === "paypal" && f.s.accepts_paypal === true),
   account: (f, v) => (accountOf(f.s.id)?.to_buy ?? "unknown") === v,
@@ -291,7 +289,7 @@ export function sorted(all: Facts[], sort: string, choice: Choice): Facts[] {
     "": byScore, groups: byScore, trust: byScore, name: byName,
     reviews: rise((f) => (f.reviews ? -f.reviews.count : null)), rating: rise((f) => (f.reviews ? -f.reviews.rating : null)),
     israel: rise((f) => ANSWER_ORDER.indexOf(reaches(f, "israel"))), usa: rise((f) => ANSWER_ORDER.indexOf(reaches(f, "usa"))),
-    premium: rise((f) => f.premium), landed: rise((f) => f.landed), price: rise((f) => f.leads.find((l) => l.perBox !== null && stockOf(l.offer) !== "out")?.perBox ?? null),
+    premium: rise((f) => f.premium), landed: (a, b) => byDoor(a.landed, b.landed) || byScore(a, b), price: rise((f) => f.leads.find((l) => l.perBox !== null && stockOf(l.offer) !== "out")?.perBox ?? null),
     checked: rise((f) => (f.checked ? -Date.parse(f.checked) : null)), newest: rise((f) => (f.s.discovered_at ? -Date.parse(f.s.discovered_at) : null)),
     preorders: rise((f) => -f.open.filter((l) => l.offer.state === "preorder").length),
     status: (a, b) => STATUS_ORDER.indexOf(a.s.status) - STATUS_ORDER.indexOf(b.s.status) || byName(a, b),

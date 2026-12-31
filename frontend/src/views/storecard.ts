@@ -13,7 +13,8 @@ import { formatNumber, list, own, t, term, tn, tr } from "../i18n";
 import { icon, type Icon } from "../icons";
 import { flag, kindName, language, stateName, supplierStatus, yesNo } from "../labels";
 import { reachOf, type Deal } from "../market";
-import { formatAbout, priceText, showPrice } from "../money";
+import { gapText, sumText } from "../doors";
+import { priceText, showPrice } from "../money";
 import { offerPremium, premiumBadge } from "../premiums";
 import { research } from "../research";
 import { stars, trustRing, trustWord } from "../signs";
@@ -70,7 +71,7 @@ export function goods(f: Facts): Html {
 export const lowPrice = (f: Facts): Html | false | null => f.low && stockOf(f.low.offer) !== "out" && html`<div class="low">
   <span class="muted">${t("fact.price")}: ${offerName(f.low.product, f.low.offer.unit, f.low.offer)}${f.low.offer.quantity !== null && html`, ${tn("offer.listed", f.low.offer.quantity)}`}</span>
   <b>${showPrice(f.low.offer.price!)}</b><span class="tags">${premiumBadge(offerPremium(f.low.offer))}${moveBadge(f.low.offer)}</span>
-  ${f.landed !== null && html`<small class="muted">${t("fact.landed")}: ${formatAbout(f.landed, "ILS")}</small>`}</div>`;
+  ${f.landed && html`<small class="muted">${t("fact.landed")}: ${sumText(f.landed)}</small>`}</div>`;
 
 /** Everything a card says below the name of the store. */
 function storeBody(s: Supplier, extra: Html | null | undefined, note: Html | null | undefined, choice: Choice, f: Facts): Html {
@@ -94,7 +95,7 @@ function storeBody(s: Supplier, extra: Html | null | undefined, note: Html | nul
           <div><dt>${t("supplier.wholesale")}</dt><dd>${yesNo(s.wholesale)}</dd></div>
           <div><dt>${t("supplier.cases")}</dt><dd>${yesNo(s.sells_cases)}</dd></div>
         </dl>
-        ${f.landed !== null && f.left.length > 0 && html`<p class="fine">${t("fact.landed.more", { parts: list(f.left.map((m) => t(`cost.${m}`))) })}</p>`}
+        ${f.landed && gapText(f.landed) && html`<p class="fine">${t("fact.landed")}: ${gapText(f.landed)}</p>`}
         ${s.risks.slice(1).map((r) => html`<p class="warn">${icon("question")}<span>${own(r)}</span></p>`)}
       </details>
       ${proofBox(s)}

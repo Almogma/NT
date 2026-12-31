@@ -25,6 +25,7 @@ const sum = (amount: number, sure: boolean): string => (sure ? shekels(amount) :
 
 function planCard(plan: Plan, budget: number, best: Plan, same: Goal[]): Html {
   const each = plan.total / plan.boxes;
+  const left = shekels(Math.max(0, budget - plan.total));
   const stores = new Set(plan.orders.map((o) => o.candidate.supplier)).size;
   const gives = [
     plan !== best && plan.boxes < best.boxes && tn("budget.fewer", best.boxes - plan.boxes),
@@ -36,7 +37,7 @@ function planCard(plan: Plan, budget: number, best: Plan, same: Goal[]): Html {
   return html`<li class="card plan-card"><div class="card-body">
     <h3>${[plan.goal, ...same].map((g) => t(minor(g))).join(". ")}</h3>
     <p class="plan-total"><strong>${tn("budget.boxes", plan.boxes)}</strong><span>${sum(plan.total, plan.sure)}</span></p>
-    <dl class="facts tight"><div><dt>${t("routes.perbox")}</dt><dd>${sum(each, plan.sure)}</dd></div><div><dt>${t("budget.left")}</dt><dd>${shekels(Math.max(0, budget - plan.total))}</dd></div></dl>
+    <dl class="facts tight"><div><dt>${t("routes.perbox")}</dt><dd>${sum(each, plan.sure)}</dd></div><div><dt>${t("budget.left")}</dt><dd>${plan.sure ? left : t("budget.left.atmost", { amount: left })}</dd></div></dl>
     <ul class="plan-orders">${plan.orders.map((o) => {
       const offer = offers.find((x) => offerKey(x) === o.candidate.id)!;
       const store = supplierById.get(offer.supplier)!;

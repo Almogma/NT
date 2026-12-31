@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import type { Change } from "./agent";
-import { days, median, money, myNumbers, payments } from "./insights";
+import { days, median, money, myNumbers, payments, sumsOf } from "./insights";
 import { newDeal, type Deal } from "./mine";
 
 const change = (over: Partial<Change>): Change => ({ id: "x", at: "2026-12-22T10:00:00Z", record: "opportunity", ref: "r", field: "added", before: null, after: null, before_he: null, after_he: null, title: { en: "", he: "" }, url: "", supplier: null, product: null, evidence: null, importance: "low", price: null, ...over });
@@ -38,4 +38,9 @@ it("never adds currencies together, and counts only confirmed deals as committed
 it("counts a store as waiting until it answers", () => {
   const found = myNumbers([deal({ stage: "contacted" }), deal({ stage: "awaiting_response" }), deal({ stage: "quote_received" }), deal({ stage: "ordered" })]);
   expect([found.asked, found.answered, found.waiting.length]).toEqual([4, 2, 2]);
+});
+
+it("never takes one store's overpayment off what is owed to another", () => {
+  const all = [deal({ quantity: 1, unitPrice: 100 }), deal({ quantity: 1, unitPrice: null }), deal({ quantity: 1, unitPrice: 100, paid: 400 })];
+  expect(sumsOf(all)).toEqual([{ currency: all[0]!.currency, total: 200, paid: 400, due: 100, over: 300 }]);
 });

@@ -4,7 +4,8 @@ import { allocationFor, allocationTag } from "./allocation";
 import { evidenceBox } from "./evidence";
 import { formatDate, formatStamp, relativeDays, today } from "../dates";
 import { html, type Html } from "../html";
-import { formatNumber, t } from "../i18n";
+import { formatNumber, t, tn } from "../i18n";
+import { sumsOf } from "../insights";
 import { icon } from "../icons";
 import { flag, kindName, language, languageName } from "../labels";
 import { balance, deals, newDeal, putDeal, removeDeal, STAGES, type Deal, type Stage } from "../mine";
@@ -51,12 +52,12 @@ const table = (): Html => html`<div class="table-wrap" tabindex="0" role="region
 /** Amounts in different currencies are never added together. */
 function sums(): Html | null {
   const open = deals.filter((d) => d.stage !== "delivered");
-  const groups = Object.entries(Object.groupBy(open, (d) => d.currency));
-  const cells = (pick: (d: Deal) => number | null) =>
-    groups.map(([currency, group]) => [currency, group!.reduce((sum, d) => sum + (pick(d) ?? 0), 0)] as const).filter(([, sum]) => sum !== 0).map(([currency, sum]) => formatMoney(sum, currency)).join(" + ") || "–";
   if (!open.length) return null;
+  const rows = sumsOf(open);
+  const unpriced = open.filter((d) => balance(d).total === null).length;
+  const cells = (key: "total" | "paid" | "due" | "over") => rows.filter((r) => r[key] !== 0).map((r) => formatMoney(r[key], r.currency)).join(" + ");
   return html`<div class="stats">
-    ${([["crm.total", (d: Deal) => balance(d).total], ["crm.paid.sum", (d: Deal) => balance(d).paid], ["crm.due", (d: Deal) => balance(d).due]] as const).map(([key, pick]) => html`<div class="stat"><span>${t(key)}</span><strong class="long">${cells(pick)}</strong></div>`)}
+    ${([["crm.total", "total"], ["crm.paid.sum", "paid"], ["crm.due", "due"], ["crm.over", "over"]] as const).filter(([, key]) => key !== "over" || cells(key)).map(([label, key]) => html`<div class="stat"><span>${t(label)}</span><strong class="long">${cells(key) || "–"}</strong>${unpriced > 0 && (key === "total" || key === "due") && html`<small>${tn("crm.unpriced", unpriced)}</small>`}</div>`)}
   </div>`;
 }
 

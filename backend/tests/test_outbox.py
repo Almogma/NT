@@ -16,7 +16,7 @@ from ntintel import alerts, cloud, daily, discord, health, outbox
 from ntintel.alerts import AlertError
 from ntintel.cards import Cards
 from ntintel.cloud import Pass
-from ntintel.dataset import Money, ShippingRate, read_dataset
+from ntintel.dataset import MinimumOrder, Money, ShippingRate, read_dataset
 from ntintel.fetch import FetchError, Unchanged
 from ntintel.games import GAME
 from ntintel.history import Change
@@ -775,8 +775,11 @@ def test_a_card_carries_what_the_price_to_the_door_needs_and_nothing_empty(days,
     about = {"url": "https://shop.test/", "checked_at": NOW, "kind": "retailer_page"}
     free = {"to": "NL", "price": None, "from": {"amount": 150, "currency": "EUR"}}
     rate = ShippingRate(**about | free | {"up_to": None, "up_to_kg": None})
+    least = MinimumOrder(**about, text="Orders from 5 boxes.", boxes=5)
     known = skyfox.model_copy(
-        update={"shipping": skyfox.shipping.model_copy(update={"rates": [rate]})}
+        update={
+            "shipping": skyfox.shipping.model_copy(update={"rates": [rate], "minimum_order": least})
+        }
     )
     shops = [known if s.id == "skyfox" else s for s in data.suppliers]
     days.data = sell(data.model_copy(update={"suppliers": shops}), "skyfox", 4000)
@@ -785,8 +788,10 @@ def test_a_card_carries_what_the_price_to_the_door_needs_and_nothing_empty(days,
     mine = next(c for c in cards if c["supplier"]["id"] == "skyfox")
     said = [{"to": "NL", "from": {"amount": 150.0, "currency": "EUR"}}]
     assert mine["shipping"]["rates"] == said and mine["shipping"]["netherlands"] is True
+    assert mine["shipping"]["minimum"] == {"boxes": 5}
     assert mine["product"]["holds"][-1]["contains"] == "booster_pack"
     others = [c["shipping"] for c in cards if c is not mine]
+    assert all(s.get("minimum") != {} for s in others)
     assert all(s.get("rates") != [] and s.get("netherlands", 0) is not None for s in others)
 
 

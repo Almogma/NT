@@ -40,15 +40,15 @@ export const MOST_UNITS = 12;
 export const SAFE_SCORE = 85;
 /** In "spread", no store holds more of the budget than this. */
 export const SHARE = 1 / 3;
-/** The most steps the budget is divided into. Costs are rounded up to a step, so a plan never goes over. */
-const STEPS = 4000;
+/** To the cent, so a sum that meets the budget exactly fits. */
+const within = (total: number, limit: number): boolean => Math.round(total * 100) <= Math.round(limit * 100);
 
 function optionsOf(c: Candidate, limit: number): Order[] {
   const found: Order[] = [];
   for (let units = 1; units <= Math.min(c.most, MOST_UNITS); units++) {
     const cost = c.cost(units);
     // A larger order can cost less, where shipping becomes free, so the search goes on past one that is too dear.
-    if (cost && cost.total > 0 && cost.total <= limit) found.push({ candidate: c, units, boxes: units * c.boxes, ...cost });
+    if (cost && cost.total > 0 && within(cost.total, limit)) found.push({ candidate: c, units, boxes: units * c.boxes, ...cost });
   }
   return found;
 }
@@ -69,24 +69,17 @@ export function planFor(goal: Goal, candidates: Candidate[], budget: number): Pl
     const best = options.toSorted((a, b) => a.total / a.boxes - b.total / b.boxes || a.total - b.total)[0]!;
     return done(goal, [best]);
   }
-  const step = Math.max(1, budget / STEPS);
-  const size = Math.floor(budget / step);
-  // best[w]: the most boxes that w steps of money can buy so far, and then the lowest cost.
-  let best: { boxes: number; total: number; orders: Order[] }[] = Array.from({ length: size + 1 }, () => ({ boxes: 0, total: 0, orders: [] }));
+  // For each number of boxes, the least it costs with the stores looked at so far.
+  let best = new Map<number, { total: number; orders: Order[] }>([[0, { total: 0, orders: [] }]]);
   for (const [, mine] of Map.groupBy(options, (o) => o.candidate.supplier)) {
-    best = best.map((before, w) => {
-      let top = before;
-      for (const o of mine) {
-        const left = w - Math.ceil(o.total / step);
-        if (left < 0) continue;
-        const rest = best[left]!;
-        const [boxes, total] = [rest.boxes + o.boxes, rest.total + o.total];
-        if (boxes > top.boxes || (boxes === top.boxes && total < top.total)) top = { boxes, total, orders: [...rest.orders, o] };
-      }
-      return top;
-    });
+    const next = new Map(best);
+    for (const [boxes, { total, orders }] of best) for (const o of mine) {
+      const [n, sum] = [boxes + o.boxes, total + o.total];
+      if (within(sum, budget) && sum < (next.get(n)?.total ?? Infinity)) next.set(n, { total: sum, orders: [...orders, o] });
+    }
+    best = next;
   }
-  const { orders } = best[size]!;
+  const { orders } = best.get(Math.max(...best.keys()))!;
   return orders.length ? done(goal, orders) : null;
 }
 

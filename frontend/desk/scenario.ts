@@ -29,6 +29,8 @@ export interface Outcome {
   firmShare: number | null;
   biggest: { name: string; share: number } | null;
   left: number | null;
+  /** Less may be left, because a cost here or an order made before has a part that is not known. */
+  leftOpen: boolean;
 }
 
 const NOBODY: ForwarderChoice = { id: "", name: "", ships_to_israel: null, tariff: [] };
@@ -66,12 +68,12 @@ function journeys(s: SavedScenario, lines: ScenarioLine[], rates: Rates | null):
     direct.length ? routeCost(purchases(direct, false, rates), { id: "direct", kind: "direct" }, options, rates) : null,
     through.length ? routeCost(purchases(through, true, rates), {
       id: "through", kind: s.combine ? "consolidated" : "forwarder", forwarder: forwarderOf(s), plan: s.plan ?? null, warehouse: s.warehouse ?? null,
-      overrides: { ...(s.onward && { international_shipping: s.onward }), ...(s.forwarding && { forwarding: s.forwarding, warehouse: nothing, consolidation: nothing }) },
+      overrides: { ...(s.abroad && { transit_import: s.abroad, sales_tax: nothing }), ...(s.onward && { international_shipping: s.onward }), ...(s.forwarding && { forwarding: s.forwarding, warehouse: nothing, consolidation: nothing }) },
     }, options, rates) : null,
   ].filter((r) => r !== null);
 }
 
-export function outcome(s: SavedScenario, rates: Rates | null, budget: { budget: number | null; left: number | null }): Outcome {
+export function outcome(s: SavedScenario, rates: Rates | null, budget: { budget: number | null; left: number | null; leftOpen?: boolean }): Outcome {
   const available = s.own ? budget.budget : budget.left;
   const priced = s.lines.filter((l) => l.price !== null && convert({ amount: 1, currency: l.currency }, "ILS", rates) !== null);
   const worth = (l: ScenarioLine) => convert({ amount: l.price! * l.quantity, currency: l.currency }, "ILS", rates)!;
@@ -103,6 +105,7 @@ export function outcome(s: SavedScenario, rates: Rates | null, budget: { budget:
     firmShare: goods ? (100 * priced.filter((l) => isFirm(l.allocation)).reduce((sum, l) => sum + worth(l), 0)) / goods : null,
     biggest: top && goods ? { name: top[0], share: (100 * top[1]) / goods } : null,
     left: available !== null && total !== null ? available - total : null,
+    leftOpen: unpriced || parts.some((p) => p.status === "missing") || (!s.own && budget.leftOpen === true),
   };
 }
 
@@ -111,7 +114,7 @@ export function reroute(s: SavedScenario, forwarder: string | null): SavedScenar
   const route = forwarder === null ? "israel" as const : "forwarder" as const;
   const stores = new Set(s.lines.map((l) => l.supplier ?? l.supplierName));
   return {
-    ...structuredClone(s), forwarder, plan: null, warehouse: null, forwarding: null, onward: null, combine: route === "forwarder" && stores.size > 1,
+    ...structuredClone(s), forwarder, plan: null, warehouse: null, forwarding: null, onward: null, abroad: null, combine: route === "forwarder" && stores.size > 1,
     lines: s.lines.map((l) => ({ ...l, route, shipping: l.shipping && (l.route ?? "israel") === route ? l.shipping : null })),
   };
 }

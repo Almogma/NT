@@ -36,9 +36,39 @@ describe("the price to the door", () => {
   it("puts a complete way before one with gaps, and says when ShipMyCards would win", () => {
     const door = toDoor(offer({ price: { amount: 100, currency: "USD" }, unit: "booster_box", product: box }, { country: "US", america: true, netherlands: false, rates: [free("US", 75)] }), rates)!;
     expect(door.ways.map((w) => w.way)).toEqual(["redbox_us", "shipmycards"]);
-    expect(door.ways[1]!.missing).toEqual(["international_shipping"]);
+    expect(door.ways.map((w) => w.missing)).toEqual([["sales_tax"], ["sales_tax", "international_shipping"]]);
     const [redbox, cards] = door.ways;
     expect(door.postage_below).toBeCloseTo((redbox!.total - cards!.total) / 1.18);
+  });
+
+  it("names the import into the warehouse's country, except inside one country or the EU", () => {
+    const abroad = (country: string | null, shop: Partial<DoorOffer["shop"]> = {}) => toDoor(offer({ unit: "booster_box", product: box }, { country, america: true, netherlands: true, rates: [flat("US", 10), flat("NL", 10)], ...shop }), rates)!.ways;
+    const named = (country: string | null) => Object.fromEntries(abroad(country).map((w) => [w.way, w.missing.includes("transit_import")]));
+    for (const country of ["CA", "JP", "GB", null]) expect(named(country)).toEqual({ redbox_us: true, shipmycards: true, redbox_eu: true });
+    expect(named("US")).toEqual({ redbox_us: false, shipmycards: false, redbox_eu: true });
+    expect(named("DE")).toEqual({ redbox_us: true, shipmycards: true, redbox_eu: false });
+    expect(abroad("US").find((w) => w.way === "redbox_us")!.missing).toEqual(["sales_tax"]);
+  });
+
+  it("warns of a commercial import, and that ShipMyCards does not name Israel", () => {
+    const ways = toDoor(offer({ price: { amount: 1200, currency: "USD" }, unit: "booster_case", product: box }, { country: "US", america: true, netherlands: false, rates: [free("US", 75)] }), rates)!.ways;
+    expect(Object.fromEntries(ways.map((w) => [w.way, w.warnings]))).toEqual({ redbox_us: ["commercial_rules"], shipmycards: ["israel_unconfirmed", "commercial_rules"] });
+  });
+
+  it("puts a way that is sure to reach Israel before one that is not", () => {
+    // Nobody weighed it, so both leave the same parts out.
+    const ways = toDoor(offer({ price: { amount: 100, currency: "USD" }, unit: "premium" }, { country: "US", america: true, netherlands: false, rates: [free("US", 75)] }), rates)!.ways;
+    expect(ways[0]!.way).toBe("redbox_us");
+  });
+
+  it("opens no way for less than the store's smallest order", () => {
+    const at = (units: number, minimum: NonNullable<DoorOffer["shop"]["minimum"]>, unit = "booster_box") => toDoor(offer({ units, unit, product: box }, { minimum }), rates)!;
+    const hundred = { amount: { amount: 540, currency: "EUR" } };
+    expect(at(2, hundred)).toMatchObject({ ways: [], closed: false, least: hundred });
+    expect(at(3, hundred).ways.length).toBe(1);
+    expect(at(4, { boxes: 5 }).least).toEqual({ boxes: 5 });
+    expect(at(1, { boxes: 5 }, "booster_case").least).toBeNull();
+    expect(at(1, { amount: { amount: 1, currency: "XYZ" } }).ways).toEqual([]);
   });
 
   it("chooses direct shipping when it is cheaper", () => {

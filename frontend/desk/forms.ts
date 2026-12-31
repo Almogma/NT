@@ -316,6 +316,7 @@ export function editScenario(start: SavedScenario, budget: Budget): void {
       ${d.lines.some((l) => l.route === "forwarder") && html`<h3>${w("r.forwarder")}</h3><div class="pair">
         ${dropdown("forwarder", t("routes.forwarder"), [["", t("routes.choose")], ...forwarderList], d.forwarder ?? "")}${choices("plan", plansOf(forwarderOf(d)), d.plan)}${choices("warehouse", warehousesOf(forwarderOf(d)), d.warehouse)}
         ${input("onward", w("s.onward"), d.onward?.amount ?? null, "number")}${dropdown("onwardcur", `${w("pay.currency")}, ${w("s.onward")}`, currencies, d.onward?.currency ?? "USD")}
+        ${input("abroad", w("s.abroad"), d.abroad?.amount ?? null, "number")}${dropdown("abroadcur", `${w("pay.currency")}, ${w("s.abroad")}`, currencies, d.abroad?.currency ?? "USD")}
         ${input("forwarding", w("s.forwarding"), d.forwarding?.amount ?? null, "number")}${dropdown("forwardcur", `${w("pay.currency")}, ${t("routes.forwarder")}`, currencies, d.forwarding?.currency ?? "USD")}${input("storageDays", t("routes.storage"), d.storageDays ?? null, "number")}</div>
         ${tick("combine", w("s.combine"), d.combine)}${tick("insured", t("routes.insured"), d.insured)}`}
       <h3>${t("routes.terms")}</h3><div class="pair">${dropdown("purpose", t("routes.purpose"), (["personal", "resale"] as const).map((p) => [p, t(`routes.purpose.${p}`)]), d.purpose ?? "personal")}${dropdown("carrier", t("routes.carrier"), [["", t("routes.carrier.none")], ...carriers.map((c): [string, string] => [c, c.toUpperCase()])], d.carrier ?? "")}${input("paymentFeePercent", w("s.payfee"), d.paymentFeePercent, "number")}${input("conversionFeePercent", w("s.convfee"), d.conversionFeePercent, "number")}${input("dutyPercent", w("s.duty"), d.dutyPercent, "number")}</div>`,
@@ -343,6 +344,8 @@ export function editScenario(start: SavedScenario, budget: Budget): void {
       else if (name === "combine" || name === "insured") d[name] = value === "true";
       else if (name === "onward") d.onward = setMoney(d.onward ?? { amount: 0, currency: box().querySelector<HTMLSelectElement>("#k-onwardcur")!.value }, value, null);
       else if (name === "onwardcur") d.onward = setMoney(d.onward ?? null, null, value);
+      else if (name === "abroad") d.abroad = setMoney(d.abroad ?? { amount: 0, currency: box().querySelector<HTMLSelectElement>("#k-abroadcur")!.value }, value, null);
+      else if (name === "abroadcur") d.abroad = setMoney(d.abroad ?? null, null, value);
       else if (name === "forwarding") d.forwarding = setMoney(d.forwarding ?? { amount: 0, currency: box().querySelector<HTMLSelectElement>("#k-forwardcur")!.value }, value, null);
       else if (name === "forwardcur") d.forwarding = setMoney(d.forwarding, null, value);
       else Object.assign(d, { [name]: num(value) });

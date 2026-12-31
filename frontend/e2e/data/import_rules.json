@@ -1,11 +1,11 @@
 [
   {
-    "url": "https://www.vtaxlaw.co.il/en/insights/tax-regulation-news/personal-import-vat-exemption",
-    "checked_at": "2026-12-23T16:54:00Z",
+    "url": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%95%D7%AA%D7%95%D7%9F_%D7%91%D7%A0%D7%95%D7%A9%D7%90_%D7%99%D7%91%D7%95%D7%90_%D7%90%D7%99%D7%A9%D7%99_(%D7%97%D7%91%D7%99%D7%9C%D7%95%D7%AA_%D7%9E%D7%97%D7%95%22%D7%9C)",
+    "checked_at": "2026-12-24T05:24:00Z",
     "kind": "third_party_report",
-    "text": "A personal order of up to $75 is free of import tax. Shipping listed separately does not count towards the $75.",
-    "text_he": "הזמנה אישית של עד 75 דולר פטורה ממסי יבוא. משלוח שרשום בנפרד לא נספר ב-75 הדולר.",
-    "quote": "The VAT exemption on personal imports currently stands at $75 per shipment.",
+    "text": "A personal order of up to $75 is free of import tax. Shipping listed separately does not count towards the $75. For a while in 2026 the limit was higher, and that ended on 1 June.",
+    "text_he": "הזמנה אישית של עד 75 דולר פטורה ממסי יבוא. משלוח שרשום בנפרד לא נספר ב-75 הדולר. במשך תקופה ב-2026 הסכום היה גבוה יותר, וזה הסתיים ב-1 ביוני.",
+    "quote": "מוצרים שעלו עד 75 דולר פטורים מכל מס (בין 25.02.2026 ל-01.06.2026 הפטור ניתן עד 130 דולר).",
     "id": "vat-exempt",
     "topic": "vat_exempt",
     "percent": null,
@@ -13,15 +13,16 @@
     "over_usd": null,
     "up_to_usd": 75,
     "measured_on": "goods",
-    "carrier": null
+    "carrier": null,
+    "valid_from": "2026-06-01"
   },
   {
-    "url": "https://www.vtaxlaw.co.il/en/insights/tax-regulation-news/personal-import-vat-exemption",
-    "checked_at": "2026-12-23T16:54:00Z",
-    "kind": "third_party_report",
+    "url": "https://fs.knesset.gov.il/25/Committees/25_cs_mmm_11334773.pdf",
+    "checked_at": "2026-12-24T05:24:00Z",
+    "kind": "official_statement",
     "text": "A personal order of $75 to $500 pays VAT but no customs duty.",
     "text_he": "הזמנה אישית של 75 עד 500 דולר חייבת במע״מ אבל לא במכס.",
-    "quote": "Exempt from customs duty, but subject to VAT and purchase tax where applicable.",
+    "quote": "ועד סכום של 500 דולר יש פטור ממכס",
     "id": "duty-exempt",
     "topic": "duty_exempt",
     "percent": null,
@@ -32,12 +33,12 @@
     "carrier": null
   },
   {
-    "url": "https://www.im-ex-port.co.il/%D7%9E%D7%9B%D7%A1-%D7%95%D7%9E%D7%A2%D7%9E-%D7%A2%D7%9C-%D7%99%D7%91%D7%95%D7%90-%D7%90%D7%99%D7%A9%D7%99/",
-    "checked_at": "2026-12-23T14:30:00Z",
-    "kind": "third_party_report",
+    "url": "https://www.btl.gov.il/Laws1/03_0022_000228.pdf",
+    "checked_at": "2026-12-24T05:24:00Z",
+    "kind": "official_statement",
     "text": "Import VAT is 18%, on the goods with shipping and insurance.",
     "text_he": "מע״מ היבוא הוא 18%, על הסחורה יחד עם המשלוח והביטוח.",
-    "quote": "מעל 75 דולר משלמים מע״מ של 18%, ומעל 500 דולר עשויים להתווסף גם מכס ומס קנייה, לפי סוג המוצר.",
+    "quote": "החל ביום 1.1.2025 השיעור הנקוב בסעיף 1 הוא 18%.",
     "id": "vat",
     "topic": "vat",
     "percent": 18,
@@ -45,7 +46,8 @@
     "over_usd": null,
     "up_to_usd": null,
     "measured_on": "goods",
-    "carrier": null
+    "carrier": null,
+    "valid_from": "2025-01-01"
   },
   {
     "url": "https://www.vtaxlaw.co.il/en/insights/tax-regulation-news/personal-import-vat-exemption",
@@ -80,6 +82,39 @@
     "carrier": null
   },
   {
+    "url": "https://fs.knesset.gov.il/25/Committees/25_cs_mmm_11334773.pdf",
+    "checked_at": "2026-12-24T05:24:00Z",
+    "kind": "official_statement",
+    "text": "A personal quantity is up to 30 units of one kind in a shipment of up to $1,000, and up to 5 units above that.",
+    "text_he": "כמות אישית היא עד 30 יחידות מאותו סוג במשלוח של עד 1,000 דולר, ועד 5 יחידות מעל הסכום הזה.",
+    "quote": "ובמשלוח שערכו מעל 1,000 דולר – חמש יחידות מאותו סוג באותו המשלוח.",
+    "id": "quantity-1000",
+    "topic": "quantity",
+    "percent": null,
+    "fee": null,
+    "over_usd": 1000,
+    "up_to_usd": null,
+    "measured_on": "goods",
+    "carrier": null
+  },
+  {
+    "url": "https://fs.knesset.gov.il/25/Committees/25_cs_mmm_11334773.pdf",
+    "checked_at": "2026-12-24T05:24:00Z",
+    "kind": "official_statement",
+    "text": "Parcels from one supplier that arrive within 72 hours are taxed as one shipment.",
+    "text_he": "חבילות מאותו ספק שמגיעות בתוך 72 שעות ממוסות כמשלוח אחד.",
+    "quote": "משלוחים מאותו ספק שהגיעו בטווח של 72 שעות יאוחדו למשלוח אחד מבחינת חישוב המיסים.",
+    "id": "one-shipment-72h",
+    "topic": "one_shipment",
+    "percent": null,
+    "fee": null,
+    "over_usd": null,
+    "up_to_usd": null,
+    "measured_on": "goods",
+    "carrier": null,
+    "hours": 72
+  },
+  {
     "url": "https://mydhl.express.dhl/content/dam/downloads/il/en/rate-guide/service_and_rate_guide_for_personal_goods_shippers_il_en.pdf.coredownload.pdf",
     "checked_at": "2026-12-24T05:24:00Z",
     "kind": "supplier_document",
@@ -96,7 +131,8 @@
     "over_usd": 75,
     "up_to_usd": 150,
     "measured_on": "goods",
-    "carrier": "dhl"
+    "carrier": "dhl",
+    "unclear": true
   },
   {
     "url": "https://mydhl.express.dhl/content/dam/downloads/il/en/rate-guide/service_and_rate_guide_for_personal_goods_shippers_il_en.pdf.coredownload.pdf",
@@ -115,7 +151,8 @@
     "over_usd": 150,
     "up_to_usd": 1000,
     "measured_on": "goods",
-    "carrier": "dhl"
+    "carrier": "dhl",
+    "unclear": true
   },
   {
     "url": "https://mydhl.express.dhl/content/dam/downloads/il/en/rate-guide/service_and_rate_guide_for_personal_goods_shippers_il_en.pdf.coredownload.pdf",
@@ -134,7 +171,8 @@
     "over_usd": 1000,
     "up_to_usd": null,
     "measured_on": "goods",
-    "carrier": "dhl"
+    "carrier": "dhl",
+    "unclear": true
   },
   {
     "url": "https://mydhl.express.dhl/content/dam/downloads/il/en/rate-guide/service_and_rate_guide_for_personal_goods_shippers_il_en.pdf.coredownload.pdf",
@@ -195,7 +233,7 @@
   },
   {
     "url": "https://redboxparcel.com/redboxPricing",
-    "checked_at": "2026-12-30T10:30:00Z",
+    "checked_at": "2026-12-24T05:24:00Z",
     "kind": "retailer_page",
     "text": "Redbox collects a computer fee of ₪21 above $100.",
     "text_he": "רדבוקס גובה אגרת מחשב של 21 ש״ח מעל 100 דולר.",
@@ -214,7 +252,7 @@
   },
   {
     "url": "https://redboxparcel.com/redboxPricing",
-    "checked_at": "2026-12-30T10:30:00Z",
+    "checked_at": "2026-12-24T05:24:00Z",
     "kind": "retailer_page",
     "text": "Redbox collects a computer fee of ₪42 above $1,000.",
     "text_he": "רדבוקס גובה אגרת מחשב של 42 ש״ח מעל 1,000 דולר.",
@@ -233,7 +271,7 @@
   },
   {
     "url": "https://redboxparcel.com/redboxPricing",
-    "checked_at": "2026-12-30T10:30:00Z",
+    "checked_at": "2026-12-24T05:24:00Z",
     "kind": "retailer_page",
     "text": "Redbox collects a security fee of ₪49 above $500.",
     "text_he": "רדבוקס גובה אגרת ביטחון של 49 ש״ח מעל 500 דולר.",
@@ -252,7 +290,7 @@
   },
   {
     "url": "https://redboxparcel.com/redboxPricing",
-    "checked_at": "2026-12-30T10:30:00Z",
+    "checked_at": "2026-12-24T05:24:00Z",
     "kind": "retailer_page",
     "text": "Redbox charges $65 to release goods worth over $1,000. Airport storage is extra.",
     "text_he": "רדבוקס גובה 65 דולר על שחרור סחורה בשווי מעל 1,000 דולר. אחסנה בשדה התעופה בנפרד.",
