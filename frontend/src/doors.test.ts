@@ -1,7 +1,8 @@
 import { expect, it, vi } from "vitest";
 import { offers, supplierById } from "./data";
-import { doorOf } from "../telegram/door";
+import { doorLine as botLine, doorOf } from "../telegram/door";
 import type { Card } from "../telegram/types";
+import { Voice } from "../telegram/words";
 
 const RATES = { ILS: 1, EUR: 4, USD: 3, JPY: 0.02, GBP: 5, PLN: 0.9, CAD: 2.2, SGD: 2.4, HKD: 0.4, MYR: 0.7, SEK: 0.3, DKK: 0.5, PHP: 0.05, AUD: 2, THB: 0.1, CHF: 4, NOK: 0.3, MXN: 0.2, NZD: 2, KRW: 0.002, TWD: 0.1 };
 vi.mock("./money", async (real) => ({ ...(await real<typeof import("./money")>()), rates: () => ({ ilsPer: RATES, date: "2026-12-30", source: "test" }) }));
@@ -32,4 +33,19 @@ it("agrees with the bot, which reads the same facts from its own file", () => {
   const s = supplierById.get(o.supplier)!;
   const card = { price: { minor: Math.round(o.price!.amount * 100), currency: o.price!.currency, kind: "full" }, product: { language: "en", unit: o.unit }, supplier: { country: s.country }, shipping: { israel: "no", usa: "no", shipmycards: "no", netherlands: true, rates: s.shipping.rates } } as unknown as Card;
   expect(doorOf(card, RATES)!.ways[0]!.total).toBeCloseTo(doorFor(o)!.ways.find((w) => w.way === "redbox_eu")!.total);
+});
+
+it("puts no import tax on goods that are in Israel already", () => {
+  const local = offers.filter((o) => supplierById.get(o.supplier)!.country === "IL" && o.price && o.price_kind !== "deposit");
+  for (const o of local) for (const w of doorFor(o)?.ways ?? []) expect(w.parts.map((p) => p.key), o.supplier).not.toContain("vat");
+});
+
+it("keeps the bot's line short, with its warning", () => {
+  const card = { price: { minor: 110000, currency: "USD", kind: "full" }, product: { language: "en", unit: "booster_box" }, supplier: { country: "US" }, shipping: { israel: "no", usa: "yes", shipmycards: "yes" } } as unknown as Card;
+  for (const language of ["en", "he"] as const) {
+    const line = botLine(new Voice({ language, currency: "ILS" }, RATES), card)!;
+    expect(line, language).toContain("⚠️");
+    expect(line, language).not.toMatch(/undefined|\{\w+\}/);
+    expect(line.replace(/<[^>]+>/g, "").length, line).toBeLessThan(230);
+  }
 });
