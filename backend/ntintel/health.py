@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from statistics import median, quantiles
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from ntintel.items import Text
 from ntintel.runs import EVERY_MINUTES, Runs
@@ -30,7 +30,10 @@ NAMED = 5  # shops in one message
 # Of one game: too many of its pages, or most of its open offers, were not read for so long. The
 # limits differ for the start and the end, so that a value near them is not told again and again.
 OLD_AFTER = timedelta(hours=24)
+OLD_UNTIL = timedelta(hours=20)
 MOST_OLD = {"start": 0.4, "end": 0.3}
+# A part that fails again so soon after a message about it is told only once it lasted that long.
+COOLDOWN = timedelta(hours=3)
 REFUSED_RUNS = 2  # of the research in a row, whose findings did not reach the site
 
 Part = Literal["monitoring", "official", "shops", "old", "research", "refused", "rates", "telegram"]
@@ -134,6 +137,7 @@ class Incident(Model):
     at: AwareDatetime
     ended_at: AwareDatetime | None = None
     what: Text
+    told: bool = Field(default=True, exclude_if=lambda told: told)  # False while it waits
 
 
 class Unread(Model):
@@ -193,7 +197,8 @@ def mostly_old(
     late = [at is None or now - at > max(OLD_AFTER, every) for at, every in pages]
     share = MOST_OLD["end" if already else "start"]
     ages = [now - at for at in offers]
-    return sum(late) > share * len(late) or (bool(ages) and median(ages) > OLD_AFTER)
+    limit = OLD_UNTIL if already else OLD_AFTER
+    return sum(late) > share * len(late) or (bool(ages) and median(ages) > limit)
 
 
 def follow_shops(
@@ -211,17 +216,26 @@ def follow_shops(
 
 
 def follow(health: Health, down: dict[Part, bool], now: datetime) -> list[tuple[Incident, bool]]:
-    """Open and close incidents by what this pass saw. Returns each that did, and if it is over."""
+    """Open and close incidents by what this pass saw. Returns those to tell of, and if over."""
     turned = []
     open_ = {i.part: i for i in health.incidents if i.ended_at is None}
     for part, bad in down.items():
-        if bad and part not in open_:
-            incident = Incident(part=part, at=now, what=WORDS[part][0])
-            health.incidents.insert(0, incident)
-            turned.append((incident, False))
-        elif not bad and part in open_:
-            open_[part].ended_at = now
-            turned.append((open_[part], True))
+        incident = open_.get(part)
+        if bad:
+            if incident is None:
+                incident = Incident(part=part, at=now, what=WORDS[part][0], told=False)
+                health.incidents.insert(0, incident)
+            last = max(
+                (i.ended_at or i.at for i in health.incidents if i.part == part and i.told),
+                default=None,
+            )
+            if not incident.told and (last is None or now - last >= COOLDOWN):
+                incident.told = True
+                turned.append((incident, False))
+        elif incident:
+            incident.ended_at = now
+            if incident.told:
+                turned.append((incident, True))
     del health.incidents[INCIDENTS:]
     return turned
 

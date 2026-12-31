@@ -196,6 +196,32 @@ def test_old_pages_open_an_incident_and_near_the_limit_it_does_not_flicker():
     assert not health.mostly_old(slow, [], NOW, False)
 
 
+def test_an_age_that_goes_up_and_down_around_the_limit_is_told_once():
+    record, told = health.begin(None, NOW), []
+    for n, hours in enumerate((23.5, 24.2, 23.8, 24.1, 23.7, 24.3, 21, 19)):
+        now = NOW + n * HOUR
+        bad = health.mostly_old([], [now - hours * HOUR], now, health.running(record, "old"))
+        told += [(n, over) for _, over in health.follow(record, {"old": bad}, now)]
+    assert told == [(1, False), (7, True)] and len(record.incidents) == 1
+
+
+def test_a_part_that_fails_again_soon_is_told_only_when_it_lasts():
+    record = health.begin(None, NOW)
+
+    def at(minutes: int, bad: bool) -> list[bool]:
+        nonlocal record
+        now = NOW + timedelta(minutes=minutes)
+        record = health.Health.model_validate_json(record.model_dump_json())
+        return [over for _, over in health.follow(record, {"shops": bad}, now)]
+
+    assert at(0, True) == [False] and at(30, False) == [True]
+    assert at(60, True) == [] and at(90, False) == []  # neither its start nor its end
+    assert at(120, True) == [] and at(200, True) == []
+    assert at(215, True) == [False] and at(220, True) == []  # it lasted
+    assert at(230, False) == [True]
+    assert at(600, True) == [False]
+
+
 def test_two_refused_runs_of_the_research_are_told_and_the_next_good_one_ends_it(days):
     def ran(number: int, refused: bool) -> None:
         errors = [runs.Failure(source="publishing", message="x")] if refused else []
