@@ -45,6 +45,7 @@ DANGER = ("supplier_high_risk", "preorders_broken")
 DOUBTFUL = (
     "sign_waits_for_review",
     "risk_on_record",
+    "fulfilment_weak",
     "identity_unchecked",
     "identity_unverified",
     "risk_unchecked",

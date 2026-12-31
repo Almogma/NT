@@ -1,7 +1,8 @@
 import { expect, test } from "vitest";
 
 import { offers, products, type Product } from "./data";
-import { deals, isCredible, nextSets, quotes, within } from "./market";
+import { deals, doubted, isCredible, nextSets, quotes, within } from "./market";
+import { research } from "./research";
 
 const at = "2026-12-24T09:00:00Z";
 const p = (id: string, release_date: string | null, kind = "booster_pack") => ({ ...products[0]!, id, release_date, kind, language: id.endsWith("ja") ? "ja" : "en" }) as Product;
@@ -34,4 +35,35 @@ test("a window keeps boxes and cases that moved inside it", () => {
   const items = [{ at, unit: "booster_box" }, { at: "2026-12-20T09:00:00Z", unit: "booster_case" }, { at, unit: "starter_deck" }];
   expect(within(items, "day", Date.parse(at)).length).toBe(1);
   expect(within(items, "week", Date.parse(at)).length).toBe(2);
+});
+
+test("a price that waits for a person is no deal, no best price and no part of what is usual", () => {
+  const boxes = offers.filter((o) => o.unit === "booster_box" && o.price && isCredible(o.supplier));
+  for (const o of boxes) Object.assign(o, { state: "preorder", checked_at: new Date().toISOString() });
+  const cheap = deals()[0]!.lead.offer;
+  const before = cheap.price;
+  cheap.price = { amount: 500, currency: "ILS" };
+  const mine = () => deals().some((d) => d.lead.offer === cheap);
+  const quoted = () => quotes().find((q) => q.product.id === cheap.product && q.unit === cheap.unit);
+  const priced = quoted()?.priced ?? 0;
+  const id = `offer:${cheap.supplier}/${cheap.product}/${cheap.unit}`;
+  const say = (...gates: string[]) => { research.opportunities = { items: [{ id, gates }] } as unknown as typeof research.opportunities; };
+  try {
+    say("israel_no");
+    expect(mine()).toBe(true);
+    say("price_too_low");
+    expect(mine()).toBe(false);
+    expect(quoted()?.best?.offer).not.toBe(cheap);
+    expect(quoted()?.priced ?? 0).toBe(priced - 1);
+  } finally {
+    research.opportunities = null;
+    cheap.price = before;
+  }
+  // Before the ranking is read, the reference decides.
+  const measured = deals().find((d) => d.gap !== null)!.lead.offer;
+  const was = measured.price!;
+  measured.price = { ...was, amount: was.amount / 20 };
+  expect(doubted(measured)).toBe(true);
+  expect(deals().some((d) => d.lead.offer === measured)).toBe(false);
+  measured.price = was;
 });

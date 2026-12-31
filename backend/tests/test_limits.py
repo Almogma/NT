@@ -14,7 +14,7 @@ from test_market import record as market_record
 from ntintel import freshness, history, intel
 from ntintel.dataset import Money, find_problems
 from ntintel.grade import dangers
-from ntintel.hot import over_market, too_low
+from ntintel.hot import classify, too_low
 from ntintel.items import Text
 from ntintel.opportunities import Current, shekels
 from ntintel.rules import rules
@@ -122,16 +122,21 @@ def test_a_price_far_below_is_a_danger_only_at_a_shop_that_is_not_trusted():
     assert "price_too_low" not in said(limits.min_credibility)
 
 
-def test_a_dear_offer_is_over_the_market_only_above_the_limit():
-    limits = SimpleNamespace(max_premium=20)
+def test_beside_other_shops_alone_no_price_is_called_interesting():
+    """They may all ask too much, and knowing no reference is no better than being far above it."""
+    limits = SimpleNamespace(super_hot=90, hot=80, interesting=65, max_premium=10)
 
-    def over(gap) -> bool:
+    def tier(gap, estimate) -> str:
         prices = SimpleNamespace(
-            per_piece=SimpleNamespace(gap=gap), msrp=None, estimate_premium=None
+            per_piece=SimpleNamespace(gap=gap), msrp=None, estimate_premium=estimate
         )
-        return over_market(SimpleNamespace(prices=prices, premium=None), limits)
+        item = SimpleNamespace(
+            prices=prices, premium=None, gates=["no_msrp"], score=79, route="direct"
+        )
+        return classify(item, limits)
 
-    assert [over(g) for g in (None, 20, 20.1)] == [False, False, True]
+    assert [tier(g, None) for g in (None, -30, 20)] == ["standard"] * 3
+    assert tier(-30, 40) == "interesting"
 
 
 def priced(before: int, after: int) -> history.Change:

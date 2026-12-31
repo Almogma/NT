@@ -8,7 +8,7 @@ from typing import get_args
 
 import pytest
 from test_daily import NOW, RATES, edit_offer, make_settings
-from test_hot import SURE, TITLE, allocated, data, edit, official, rank, reviewed, ship, shop  # noqa: F401
+from test_hot import MSRP, SURE, TITLE, allocated, data, edit, official, rank, reviewed, ship, shop  # noqa: F401
 
 from ntintel import hot, opportunities
 from ntintel.agent import Thresholds
@@ -53,7 +53,7 @@ def priced(data, amount):  # noqa: F811
 @pytest.mark.parametrize("score", [70, 92, 99])
 @pytest.mark.parametrize("below", [40, 41, 60, 90])
 def test_a_price_nobody_should_believe_is_held_at_every_shop(alone, score, below):
-    item, _ = rank(priced(alone, 100 - below), **rated(score))
+    item, _ = rank(priced(alone, MSRP * (100 - below) / 100), **rated(score))
     assert item.tier == "needs_verification" and "price_too_low" in item.gates
     assert item.grade == "insufficient_evidence" and "price_too_low" in item.grade_because
     assert next(f for f in item.factors if f.id == "price").earned is None
@@ -63,7 +63,7 @@ def test_a_price_nobody_should_believe_is_held_at_every_shop(alone, score, below
 
 
 def test_a_low_price_that_can_be_true_passes(alone):
-    item, _ = rank(priced(alone, 61))
+    item, _ = rank(priced(alone, MSRP * 0.61))
     assert item.tier == "super_hot" and cheap(item)
 
 
@@ -232,7 +232,7 @@ def test_a_reading_from_the_future_is_not_fresh(alone):
 
 CHANGES = {
     "price 20": lambda d: priced(d, 20),
-    "price 130": lambda d: priced(d, 130),
+    "price 195": lambda d: priced(d, 195),
     "no price": lambda d: edit_offer(d, price=None),
     "in stock": lambda d: edit_offer(d, state="in_stock"),
     "announced": lambda d: edit_offer(d, state="announced"),
@@ -311,7 +311,7 @@ def worse(first, second) -> bool:
 
 STARTS = {
     "perfect": lambda d: d,
-    "dear": lambda d: priced(d, 118),
+    "dear": lambda d: priced(d, 177),
     "poorly rated": lambda d: reviewed(d, 4.1, 25),
     "through the USA": lambda d: ship(d, "no"),
     "no protection": UNPROTECTED["only a transfer"],
@@ -351,16 +351,16 @@ def test_the_order_is_the_one_a_careful_buyer_would_choose(data):  # noqa: F811
     offers, sellers, records, terms, ratings = [], [], [], [], {}
     euro = lambda amount: Money(amount=amount, currency="EUR")  # noqa: E731
     by_hand = [
-        ("cheap-and-proven", {"price": euro(75)}, {}, 92),
-        ("fair-and-proven", {"price": euro(100)}, {}, 92),
-        ("cheap-without-allocation", {"price": euro(75)}, {"terms": False}, 92),
-        ("cheap-by-transfer", {"price": euro(75), "payments": ["bank_transfer"]}, {}, 92),
-        ("dear", {"price": euro(140)}, {}, 92),
-        ("closed", {"price": euro(75), "state": "announced"}, {}, 92),
-        ("unrated", {"price": euro(75)}, {}, None),
-        ("not-to-be-believed", {"price": euro(20)}, {}, 92),
-        ("poor-by-transfer", {"price": euro(75), "payments": ["bank_transfer"]}, {}, 45),
-        ("sold-out", {"price": euro(60), "state": "sold_out"}, {}, 92),
+        ("cheap-and-proven", {"price": euro(112)}, {}, 92),
+        ("fair-and-proven", {"price": euro(150)}, {}, 92),
+        ("cheap-without-allocation", {"price": euro(112)}, {"terms": False}, 92),
+        ("cheap-by-transfer", {"price": euro(112), "payments": ["bank_transfer"]}, {}, 92),
+        ("dear", {"price": euro(210)}, {}, 92),
+        ("closed", {"price": euro(112), "state": "announced"}, {}, 92),
+        ("unrated", {"price": euro(112)}, {}, None),
+        ("not-to-be-believed", {"price": euro(30)}, {}, 92),
+        ("poor-by-transfer", {"price": euro(112), "payments": ["bank_transfer"]}, {}, 45),
+        ("sold-out", {"price": euro(90), "state": "sold_out"}, {}, 92),
     ]
     for name, fields, more, score in by_hand:
         offers.append(model.model_copy(update={"supplier": name, **fields}))

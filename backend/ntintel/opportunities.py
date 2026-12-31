@@ -18,7 +18,7 @@ from ntintel.addresses import own
 from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
 from ntintel.allocation import Allocation, allocation, terms_of
 from ntintel.checkout import Purchase, checkout_of
-from ntintel.connectors import OPEN, ZERO_DECIMAL, last_stated
+from ntintel.connectors import NOISE, OPEN, ZERO_DECIMAL, last_stated
 from ntintel.credibility import is_protected, takes_paypal, ways_to_pay
 from ntintel.dataset import (
     AllocationTerms,
@@ -32,10 +32,12 @@ from ntintel.dataset import (
 )
 from ntintel.grade import GRADES, Grade, grade
 from ntintel.hot import (
+    BIG_DROP,
     SUPER_ONLY,
     Check,
     Comparable,
     Doubt,
+    Fall,
     Landed,
     Listed,
     Official,
@@ -45,12 +47,15 @@ from ntintel.hot import (
     Reviews,
     Route,
     Said,
+    Stood,
     TierChange,
     boosts,
     classify,
     comparable,
     explain,
+    fell,
     holds,
+    implausible,
     is_promising,
     premium_of,
     read_reviews,
@@ -58,13 +63,12 @@ from ntintel.hot import (
     run_checks,
     tier_change,
     too_low,
-    value_of,
 )
 from ntintel.identity import check_offer
 from ntintel.items import money
 from ntintel.msrp import estimated_premium, estimated_price, official_price, premium
 from ntintel.shipping import israel_price, reaches_warehouse
-from ntintel.value import measure
+from ntintel.value import measure, priced_as_one
 
 Tier = Literal[
     "super_hot",
@@ -85,7 +89,9 @@ Flag = Literal["restocked", "updated", "unreachable", "stale", "conflicting"]
 ARCHIVE_AFTER = timedelta(days=30)
 RECENT = timedelta(days=7)
 MARKET_MINIMUM = 3  # other sellers' prices needed before there is a market to compare with
-MARKET_SPAN = (-20, 30)  # percent from the other shops' median that earn all or none of the price
+FALL_STANDS = timedelta(days=14)  # that a price has to be read again before age alone explains it
+LEAP = 60  # percent up. The monitoring holds such a price as well, see JUMP in cloud.py
+ALIKE = 1.25  # times the price. A shop that asks up to this much confirms it
 CASE_BOXES = 12
 EXTRA: Factor = "quantity"
 POSTS = ("preorder", "interest_list", "allocation", "restock")
@@ -228,6 +234,7 @@ class Rating:
     researched: bool = False  # somebody looked into its background
     sign: str | None = None  # the page about a serious sign that nobody has cleared up
     harsh: str | None = None  # the page about something serious that is known for certain
+    unkept: bool = False  # most of what buyers say of their orders is bad
 
 
 @dataclass(frozen=True)
@@ -332,18 +339,19 @@ class Ranking:
     def rank(self) -> Opportunities:
         found = [self._from_offer(o) for o in self.data.offers]
         found = self._join(found, [o for p in self.data.posts for o in self._from_post(p)])
+        self._other_packages(found)
         # A price that is hardly the price of this package says nothing about the market either.
-        priced = [o for o in found if comparable(o) and not too_low(self._above(o))]
+        likely = [o for o in found if comparable(o) and not too_low(self._above(o))]
+        asked = self._piece_prices(likely, self._credible(likely))
+        for item in found:
+            self._follow_price(item, asked)
+        priced = [o for o in likely if not fell(o)]
         market = [
             (o.product, o.unit, o.supplier or o.id, price)
             for o in priced
             if (price := shekels(o.price_minor, o.currency, self.rates))
         ]
-        credible = {
-            o.supplier or o.id
-            for o in priced
-            if (o.credibility or 0) >= self.settings.thresholds.min_credibility and o.state in OPEN
-        }
+        credible = self._credible(priced)
         self.pieces = self._piece_prices(priced, credible)
         for item in found:
             self._score(item, market, credible)
@@ -360,11 +368,17 @@ class Ranking:
             items=found,
         )
 
+    def _credible(self, found: list[Opportunity]) -> set[str]:
+        least = self.settings.thresholds.min_credibility
+        return {
+            o.supplier or o.id for o in found if (o.credibility or 0) >= least and o.state in OPEN
+        }
+
     def _place(self, item: Opportunity) -> tuple:
         """The one order that every page and message uses, the best first. Nothing in it is better
         for being unknown. Of what is not proven, a price near the reference comes first, because
         it is worth the work of checking."""
-        above = premium_of(item)
+        above, piece = premium_of(item), item.prices.per_piece
         near = above is not None and above <= self.settings.thresholds.max_premium
         sure = item.grade not in ("insufficient_evidence", "high_risk")
         return (
@@ -376,6 +390,8 @@ class Ranking:
             _proof(item) if sure else not near or "price_too_low" in item.gates,
             -len(boosts(item, self.suppliers.get(item.supplier or ""))) if item.tier in HOT else 0,
             -item.score,
+            # Beside the other shops, where nothing better is known.
+            piece.gap if piece and piece.gap is not None else float("inf"),
             -item.coverage,
             item.id,
         )
@@ -543,13 +559,14 @@ class Ranking:
     ) -> dict[tuple[str, str], dict[str, float]]:
         """The lowest price of one piece at each credible shop, of what was read lately."""
         lately = timedelta(days=self.settings.thresholds.stale_days)
+        # What only one source says is in a package does not tell what others ask for a piece.
         prices: dict[tuple[str, str], dict[str, float]] = {}
         for item in found:
             seller = item.supplier or item.id
             size = measure(self.products[item.product], item.unit)
             amount = shekels(item.price_minor, item.currency, self.rates)
             fresh = self.now - item.verified_at <= lately
-            if not (size and amount and fresh and seller in credible):
+            if not (size and size.confirmed and amount and fresh and seller in credible):
                 continue
             if item.state not in OPEN:
                 continue
@@ -566,6 +583,11 @@ class Ranking:
         others = [p for seller, p in sellers.items() if seller != (item.supplier or item.id)]
         each = price / size.count
         middle = median(others) if others else None
+        gap = None
+        if middle and len(others) >= MARKET_MINIMUM:
+            gap = round((each / middle - 1) * 100, 1)
+        if gap is not None and gap < 0 and not size.confirmed and not too_low(gap):
+            gap = None  # It may only make the offer look worse.
         return PerPiece(
             piece=size.piece,
             count=size.count,
@@ -573,9 +595,7 @@ class Ranking:
             sellers=len(others),
             lowest_ils=round(min(others), 2) if others else None,
             median_ils=round(middle, 2) if middle else None,
-            gap=round((each / middle - 1) * 100, 1)
-            if middle and len(others) >= MARKET_MINIMUM
-            else None,
+            gap=gap,
         )
 
     def _score(self, item: Opportunity, market: list[tuple], credible: set[str]) -> None:
@@ -589,7 +609,7 @@ class Ranking:
         above = premium_of(item)
         if item.identity and above is not None:  # A price far too low is a doubt of its own.
             offer = self.offers[item.supplier, item.product, item.unit]
-            item.identity = self._identity(offer, above)
+            item.identity = self._identity(offer, None if item.prices.checked_at else above)
         if item.supplier:
             item.allocation = allocation(
                 item.state,
@@ -644,7 +664,8 @@ class Ranking:
 
     def _compare(self, item: Opportunity, others: dict[str, float], credible: set[str]) -> None:
         """The price beside Bandai's, beside other sellers', and beside what it was before."""
-        prices = item.prices = Prices()
+        was = item.prices
+        prices = item.prices = Prices(stood=was.stood, fall=was.fall, checked_at=was.checked_at)
         if not comparable(item):
             self._remember(item)
             return
@@ -727,6 +748,132 @@ class Ranking:
         seen = [earlier.prices.lowest_minor, earlier.price_minor, item.price_minor]
         prices.lowest_minor = min(filter(None, seen))
 
+    def _other_packages(self, found: list[Opportunity]) -> None:
+        """The price that research wrote down for a case may be that of one of its pieces. What the
+        monitoring reads was held against them already."""
+        shops: dict[tuple, dict[str, float]] = {}
+        for item in found:
+            if item.origin == "offer" and item.price_minor and comparable(item):
+                group = shops.setdefault((item.supplier, item.product, item.currency), {})
+                group[item.unit or ""] = item.price_minor
+        for item in found:
+            asked = shops.get((item.supplier, item.product, item.currency), {})
+            low = (
+                priced_as_one(self.products[item.product], item.unit or "", item.price_minor, asked)
+                if item.origin == "offer"
+                else None
+            )
+            if low:
+                said = item.identity.warnings if item.identity else []
+                item.identity = Listed(
+                    confidence="possible",
+                    comparable=False,
+                    warnings=[*said, Doubt(id="price_low", value=str(low))],
+                )
+                item.price_minor = item.currency = None
+
+    def _follow_price(self, item: Opportunity, asked: dict) -> None:
+        """Whether the price fell far below the last one that was plausible itself. A fall in steps
+        counts as one, because a lower price takes the place of the other only after some time."""
+        earlier = self.before.get(item.id)
+        had = earlier.prices if earlier else Prices()
+        prices = item.prices = Prices(stood=had.stood or self._stood(item, earlier), fall=had.fall)
+        if not item.price_minor or not item.currency or not comparable(item):
+            return
+        now = Stood(minor=item.price_minor, currency=item.currency, at=item.verified_at)
+        prices.checked_at = self._seen_by_person(item, now)
+        if prices.stood is None:
+            prices.stood = now
+            return
+        percent = self._between(prices.stood, now)
+        if percent is None or not too_low(percent):
+            kept = prices.fall if prices.fall and prices.fall.cleared_at else None
+            if kept and self.now - kept.cleared_at > FALL_STANDS:
+                kept = None
+            prices.fall = kept
+            old = now.at - prices.stood.at >= FALL_STANDS
+            # A leap up may be a mistake as well, so it proves nothing about what comes after it.
+            if percent is None or old or 0 <= percent <= LEAP:
+                prices.stood = now
+            return
+        fall = had.fall if had.fall and had.fall.cleared is None else None
+        if fall:  # A price that goes on falling has not stood yet.
+            on = self._between(Stood(minor=fall.minor, currency=fall.currency, at=fall.since), now)
+            fall = fall if on is not None and on > BIG_DROP else None
+        fall = fall or Fall(
+            percent=round(percent, 1),
+            before=prices.stood,
+            minor=now.minor,
+            currency=now.currency,
+            since=now.at,
+        )
+        cleared = (
+            "person"
+            if prices.checked_at
+            else "shops"
+            if self._others_ask_it(item, asked)
+            else "time"
+            if now.at - fall.since >= FALL_STANDS
+            else None
+        )
+        prices.fall = fall
+        if cleared:
+            prices.fall = fall.model_copy(update={"cleared": cleared, "cleared_at": self.now})
+            prices.stood = now
+
+    def _stood(self, item: Opportunity, earlier: Opportunity | None) -> Stood | None:
+        """For an offer that nobody followed yet: what is known of its earlier prices."""
+        if earlier and earlier.price_minor and earlier.currency and comparable(earlier):
+            last = earlier.prices.previous
+            if last and too_low(last.percent) and self.now - last.at < FALL_STANDS:
+                return Stood(minor=last.minor, currency=earlier.currency, at=last.at)
+            if not implausible(earlier):
+                return Stood(
+                    minor=earlier.price_minor, currency=earlier.currency, at=earlier.verified_at
+                )
+        if item.origin == "offer" and item.read_by == "monitoring":
+            offer = self.offers[item.supplier, item.product, item.unit]
+            if offer.price and offer.price_kind == "full":
+                minor, currency = _minor(offer.price)
+                return Stood(minor=minor, currency=currency, at=offer.checked_at)
+        return None
+
+    def _between(self, before: Stood, now: Stood) -> float | None:
+        """Percent. None where nobody knows the rate between two currencies."""
+        if before.currency == now.currency:
+            return (now.minor / before.minor - 1) * 100
+        was, is_ = (shekels(p.minor, p.currency, self.rates) for p in (before, now))
+        return (is_ / was - 1) * 100 if was and is_ else None
+
+    def _seen_by_person(self, item: Opportunity, price: Stood) -> datetime | None:
+        """Only a person can file such a fact: see `_carts_claimed` in research.py."""
+        if item.origin != "offer":
+            return None
+        record = self.checkouts.get((item.supplier, item.product, item.unit))
+        for fact in record.facts if record else []:
+            if fact.fact == "item_price" and fact.price and fact.method in ("cart", "store_reply"):
+                seen = Stood(
+                    minor=fact.price.minor,
+                    currency=fact.price.currency,
+                    at=fact.source.checked_at,
+                )
+                if seen.currency == price.currency and abs(price.minor / seen.minor - 1) < NOISE:
+                    return seen.at
+        return None
+
+    def _others_ask_it(self, item: Opportunity, asked: dict) -> bool:
+        size = measure(self.products[item.product], item.unit)
+        price = shekels(item.price_minor, item.currency, self.rates)
+        if not size or not size.confirmed or not price:
+            return False
+        others = asked.get((item.product, size.piece), {})
+        near = [
+            each
+            for seller, each in others.items()
+            if seller != (item.supplier or item.id) and each <= price / size.count * ALIKE
+        ]
+        return len(near) >= MARKET_MINIMUM
+
     def _official_page(self, product: str, region: str) -> str | None:
         records = [r for r in self.data.msrp if (r.product, r.region) == (product, region)]
         return next((str(r.source.url) for r in records if r.price), None)
@@ -736,9 +883,8 @@ class Ranking:
         landed, seen, above = item.prices.landed, item.reviews, premium_of(item)
         worth = None if above is None else between(above, -15, 50)
         if worth is None and item.prices.per_piece and item.prices.per_piece.gap is not None:
-            # Without a reference price: against what other credible shops ask for one piece.
-            worth = between(item.prices.per_piece.gap, *MARKET_SPAN)
-        if too_low(value_of(item)):  # It may be the price of something else.
+            worth = 0.0  # Known beside other shops only, which does not show that it is good.
+        if implausible(item):  # It may be the price of something else.
             worth = None
         shipping: float | None = {
             "confirmed": 0.7,  # the rest is for a known and reasonable cost

@@ -371,6 +371,8 @@ class Builder:
             return None
         if kind in ("price_drop", "price_rise") and item and item.state not in OPEN:
             return None
+        if kind == "price_drop" and item and "price_too_low" in item.gates:
+            return None  # A person looks first whether it is the price of this at all.
         if kind in ("new_supplier", "credibility") and not self.offers.get(change.ref):
             return None  # It sells nothing of this game.
         supplier = self.suppliers.get(change.supplier or "")

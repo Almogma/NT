@@ -44,7 +44,7 @@ const GATE_OF: Record<GateId, CheckId | null> = {
   supplier_unknown: "supplier", identity_unverified: "supplier", supplier_unrated: "credibility", supplier_low: "credibility",
   no_reviews: "reviews", few_reviews: "reviews", weak_reviews: "reviews", listing_unconfirmed: "listing", state_unknown: "availability", not_orderable: "availability",
   no_price: "price", no_msrp: "msrp", price_unmeasured: "attractive", not_attractive: "attractive", israel_no: "israel", israel_unconfirmed: "israel", israel_old_proof: "israel",
-  supplier_high_risk: "risk", sign_waits_for_review: "risk", risk_on_record: "risk", risk_unchecked: "risk", price_too_low: "attractive", stale: "recent", not_recent: "recent",
+  supplier_high_risk: "risk", sign_waits_for_review: "risk", risk_on_record: "risk", fulfilment_weak: "risk", risk_unchecked: "risk", price_too_low: "attractive", stale: "recent", not_recent: "recent",
   // These are about the offer as a whole.
   stock_before_release: null, allocation_low: null, allocation_unproven: null, payment_unprotected: null, payment_unknown: null, identity_unchecked: null, identity_unproven: null,
   preorders_broken: null, not_comparable: "price", low_coverage: null, msrp_estimated: null, small_unit: null, terms_unread: null,

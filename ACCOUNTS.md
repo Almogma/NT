@@ -63,7 +63,7 @@ A listing does not prove that a purchase is possible. No program opens a cart: r
 
 1. Put the product in the cart, go on until shipping is shown, and stop before payment. Take the product out again.
 2. Record what was seen on the private page, under "Cart and shipping checks". What was not looked at stays "not checked".
-3. What any guest would see (the cart took it, a limit, whether Israel is offered, the price of sending there) may be added to `data/checkouts.json` with the method `cart`, once the owner agrees. What was seen signed in, or depends on the address, stays on the private page.
+3. What any guest would see (the cart took it, a limit, whether Israel is offered, the price of sending there, the price of the goods as `item_price`, which ends a doubt about a price that is too low) may be added to `data/checkouts.json` with the method `cart`, once the owner agrees. What was seen signed in, or depends on the address, stays on the private page.
 
 `backend/ntintel/checkout.py` and `frontend/src/checkout.ts` turn the readings into levels: listing exists, available to purchase, checkout verified, shipping verified. A look at a page or a cart counts for 7 days and a policy for 30. The daily research may add what product and policy pages say, but never a `cart` reading or a shop's answer.
 

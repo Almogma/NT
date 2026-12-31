@@ -211,7 +211,8 @@ def _allocation(offers: list[Opportunity]) -> Dimension:
 
 def _pricing(offers: list[Opportunity]) -> Dimension:
     """Against the reference or the market, of what can be ordered now. The offers are the proof."""
-    now = [(value_of(o), o) for o in offers if o.state in OPEN and o.tier != "expired"]
+    ready = [o for o in offers if o.state in OPEN and o.tier != "expired"]
+    now = [(value_of(o), o) for o in ready if "price_too_low" not in o.gates]
     known = [(gap, o) for gap, o in now if gap is not None]
     if not known:
         return Dimension(id="pricing_competitiveness", score=None, confidence=0)
