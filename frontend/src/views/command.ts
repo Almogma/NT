@@ -29,6 +29,7 @@ import { listRow } from "./listrow";
 import { newsBlock } from "./news";
 import { openNow } from "./reliable";
 import { hotZone } from "./hotzone";
+import { centerBlock } from "./center";
 import { dealBoard, gameNews, marketToday, setsBlock, storesBlock } from "./home";
 import { kept, outside, rerender, section as plainSection, type View } from "../view";
 
@@ -135,7 +136,7 @@ const stat = (label: string, value: Html | string, sub: string, hash: string): H
   html`<a class="stat" href="${hash}"><span>${label}</span><strong>${value}</strong><small>${sub}</small></a>`;
 
 /** What the page is for, in the order it appears. Each part can be switched off. */
-const MAIN = { market: "market.title", top: "hot.title", sets: "sets.title", stores: "home.reliable", news: "home.news" } as const satisfies Record<string, Key>;
+const MAIN = { center: "center.title", market: "market.title", top: "hot.title", sets: "sets.title", stores: "home.reliable", news: "home.news" } as const satisfies Record<string, Key>;
 /** Every one of these also has a page of its own, so they stand here only for a reader who asks for them. */
 const EXTRA = { next: "command.next", today: "home.today", changes: "command.changes", report: "command.report", best: "command.best", radar: "home.radar", dates: "command.dates", mine: "home.mine", lists: "lists.title", watch: "command.watch", numbers: "home.numbers", monitoring: "command.monitoring", road: "command.road", products: "command.products", official: "command.official", social: "command.social" } as const satisfies Record<string, Key>;
 type Block = keyof typeof MAIN | keyof typeof EXTRA;
@@ -205,6 +206,7 @@ export const command: View = {
       ${cover && html`<p class="cover-credit">${t("home.cover.credit")} <bdi lang="ja" dir="ltr">${cover.credit}</bdi></p>`}
       ${doors()}
       ${nextStep(now, shows("next"))}
+      ${shows("center") && centerBlock(params)}
       ${shows("market") && marketToday(params)}
       ${shows("top") && hotZone(dealBoard(params))}
       ${shows("sets") && setsBlock(now)}

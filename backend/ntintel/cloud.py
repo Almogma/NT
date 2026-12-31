@@ -2019,6 +2019,33 @@ def measure_delivery(run: Pass, files: daily.Files) -> None:
     record.usage = system.usage(files.runs, run.now)
 
 
+def gather_intelligence(run: Pass, files: daily.Files, root: Path) -> None:
+    """The command center's files. Last, because they also tell how this pass's messages went."""
+    from ntintel import guard, intel  # they build on this module
+
+    if not files.opportunities:
+        return
+    watchdog = root / guard.FILE
+    bot = None
+    if watchdog.exists():
+        bot = guard.Watchdog.model_validate_json(watchdog.read_text("utf-8")).delivery
+    telegram = next((c for c in run.live.health.delivery if c.channel == "telegram"), None)
+    if bot and telegram:  # The bot sends to Telegram, so only it can count the messages.
+        telegram.sent_24h, telegram.failed_24h = bot.sent_24h, bot.failed_24h
+    states = [run.state.sources[w.id] for w in run.watched]
+    files.intel, files.profiles = intel.build(
+        run.data,
+        files.opportunities,
+        files.changes.items,
+        files.sites,
+        files.runs,
+        [(s.failures, s.last_status) for s in states],
+        bot,
+        run.live.health.delivery,
+        run.now,
+    )
+
+
 # A failed one keeps a shop's offers out of Hot. A young address or a chance likeness does not.
 UNSAFE = ("phishing_lists", "https_certificate", "scam_reports")
 
@@ -2172,6 +2199,11 @@ def main() -> int:
             example=_example(run, files, ratings) if test else None,
         )
         measure_delivery(run, files)
+        try:
+            gather_intelligence(run, files, root)
+        except Exception:  # The alerts and the readings of this pass must not be lost with it.
+            log.exception("the command center was not refreshed")
+            problems.append("The command center's files were not refreshed in this pass.")
         if checks_stores:
             try:
                 if send_roundup(run, files, ratings, env, client):

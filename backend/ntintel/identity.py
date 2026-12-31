@@ -181,10 +181,11 @@ def identify(
 
 
 def check_offer(data: Dataset, offer: Offer, percent: float | None = None) -> Identity | None:
-    """What the shop's own title says against the record. None when no title was recorded."""
-    if not offer.title:
-        return None
+    """What the shop's own title says against the record. Without a title the words in the page's
+    address can confirm the record, but never speak against it. None when nothing does either."""
     product = next(p for p in data.products if p.id == offer.product)
+    if not offer.title:
+        return _by_address(data, offer, product.language, percent)
     found = identify(
         data,
         offer.title,
@@ -197,6 +198,25 @@ def check_offer(data: Dataset, offer: Offer, percent: float | None = None) -> Id
     if found.product != offer.product:
         found.warnings.append(Finding("product_mismatch", found.product))
         found.comparable = False
+    return found
+
+
+def _by_address(
+    data: Dataset, offer: Offer, language: Language, percent: float | None
+) -> Identity | None:
+    words = _page_name(str(offer.url))
+    found = identify(
+        data,
+        words,
+        unit=offer.unit,
+        language=None if _states_language(words) else language,
+        price_kind=offer.price_kind,
+        percent=percent,
+    )
+    if found.product != offer.product or not found.comparable:
+        return None
+    found.confidence = "likely"  # An address can keep the words of an earlier listing.
+    found.reasons.append(Finding("address"))
     return found
 
 

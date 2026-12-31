@@ -51,6 +51,10 @@ export const windowsOf = (release: CalendarEvent, now = Date.now()): CalendarEve
     .filter((e) => (e.kind === "sale" || e.kind === "deadline") && e.language === release.language && e.start <= release.start && timing(e, now).phase !== "closed")
     .toSorted((a, b) => (timing(a, now).day ?? "").localeCompare(timing(b, now).day ?? ""));
 
+/** What is still to come in one language, the nearest first. */
+export const ahead = (language: CalendarEvent["language"], now = today()): CalendarEvent[] =>
+  events.filter((e) => e.language === language && e.kind !== "event" && (e.end ?? e.start) >= now).toSorted((a, b) => (a.start < now ? a.end! : a.start).localeCompare(b.start < now ? b.end! : b.start));
+
 /** Days, hours, minutes and seconds until a moment. */
 export function left(at: string, now = Date.now()): [number, number, number, number] {
   const seconds = Math.max(0, Math.floor((Date.parse(at) - now) / 1000));

@@ -11,7 +11,7 @@ import { formatNumber, own, t, tn, tr } from "../i18n";
 import { icon } from "../icons";
 import { flag, language, languageName, seal, state, supplierStatus } from "../labels";
 import {
-  chooseStore, clockOf, daysTo, entrants, isChosen, isRated, left, myStores, progress, readiness, releases, reminder, setBudget, setStep, stepsOf, STORE_STEPS, timing, windowsOf,
+  ahead, chooseStore, clockOf, daysTo, entrants, isChosen, isRated, left, myStores, progress, readiness, releases, reminder, setBudget, setStep, stepsOf, STORE_STEPS, timing, windowsOf,
   CHECKS, type CheckId, type Entry, type Release, type StoreStep,
 } from "../launch";
 import { live, liveSummary } from "../live";
@@ -147,6 +147,12 @@ function best(release: Release): Html {
   return items.length ? html`<ul class="opportunities">${items.map((i) => opportunityCard(i))}</ul>` : html`<p class="quiet">${t("launch.offers.none")}</p>`;
 }
 
+/** The two languages come out on days of their own, so neither one's dates stand in for the other's. */
+const timelines = (): Html => html`<p class="muted">${t("timeline.lead")}</p><div class="timelines">${(["en", "ja"] as const).map((l) => {
+  const all = ahead(l);
+  return html`<div><h3>${language(l)}</h3>${all.length ? html`<ol class="timeline-dates">${all.map((e) => html`<li><time datetime="${e.start}">${formatDate(e.start)}${e.end && e.end !== e.start && html`<small class="block muted">${formatDate(e.end)}</small>`}</time><div><b>${tr(e.title)}</b><p class="tags"><span class="key key-${e.kind}">${t(`event.${e.kind}`)}</span>${seal(e.status)}${sourceLink(e.source)}</p></div></li>`)}</ol>` : html`<p class="quiet">${t("timeline.none")}</p>`}</div>`;
+})}</div>`;
+
 export const launchView: View = {
   render(params) {
     const release = chosenRelease(params);
@@ -160,6 +166,7 @@ export const launchView: View = {
       ${tabs(t("launch.releases"), releases().map((r) => ({ text: `${r.products[0]!.code ?? tr(r.event.title)}, ${languageName(r.event.language)}`, hash: link("launch", params, { release: r.event.id }), on: r === release || r.event.id === release.event.id })))}
       ${hero(release)}
       ${section(t("launch.windows"), html`<p class="muted">${t("launch.windows.lead")}</p>${windows.length ? html`<ul class="windows">${windows.map(windowCard)}</ul>` : html`<p class="quiet">${t("launch.windows.none")}</p>`}`, { text: t("nav.calendar"), hash: "#/calendar?view=list" }, "open-block")}
+      ${section(t("timeline.title"), timelines(), { text: t("nav.calendar"), hash: "#/calendar" }, "open-block")}
       ${checklist(release)}
       ${section(t("launch.stores"), stores.length
         ? html`<p class="muted">${t("launch.stores.lead")}</p><ul class="entrants">${stores.slice(0, SHOWN).map(storeCard)}</ul>${stores.length > SHOWN && html`<details><summary>${tn("launch.stores.more", stores.length - SHOWN)}</summary><ul class="entrants">${stores.slice(SHOWN).map(storeCard)}</ul></details>`}`

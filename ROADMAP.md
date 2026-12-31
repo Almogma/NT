@@ -8,6 +8,7 @@
 | **4. Management** | Supplier CRM, pre-orders, allocations, orders, deposits, watchlists | Built, kept in the browser with a backup file. Planning, quotes and payments are on a [private page](PRIVATE.md) that opens on every device of the owner |
 | **5. Advanced** | AI extraction and translation, ranking, chat, supplier map, analytics, inventory | Ranking, map, analytics, collection and answers from the records built. Extraction and translation are done by the scheduled research |
 | **6. Production quality** | Security review, performance, accessibility, final visual review | First round done, 24 December 2026. Every page is tested against the WCAG 2.2 AA rules a machine can check |
+| **7. TCG MA 2.0** | Grades, supplier scores, command center, allocation center, budget plans, health of the whole | Built on `feature/tcg-ma-2.0-intelligence-platform`, waiting for the owner's look. Open: deals on every device, a lasting history of readings ([what it takes](PLATFORM.md#security-as-checked-on-31-december-2026)), completed sales, social connections |
 
 ## Phase 2, in order
 

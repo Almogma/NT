@@ -1,5 +1,6 @@
 /** What the agents last published. It loads after the page is drawn, and pages that use it are drawn again. */
 import { fetchChanges, fetchOpportunities, fetchReportIndex, fetchRuns, type Changes, type Opportunities, type ReportIndex, type Runs } from "./agent";
+import { fetchIntel, withoutBlocked, type Intel } from "./intel";
 import { blocked } from "./store";
 import { fetchMarket, type MarketFile } from "./marketfile";
 import { fetchOpenings, type Openings } from "./openings";
@@ -19,6 +20,7 @@ export const research = {
   sites: null as Sites | null,
   market: null as MarketFile | null,
   openings: null as Openings | null,
+  intel: null as Intel | null,
 };
 
 /** Without what comes from a store the user blocked. */
@@ -28,8 +30,8 @@ const shown = <T extends { items: { supplier: string | null }[] }>(file: T | nul
 /** True when there is something new to show. */
 export async function refresh(): Promise<boolean> {
   const before = JSON.stringify(research);
-  const answers = await Promise.allSettled([fetchOpportunities(), fetchRuns(), fetchChanges(), fetchReportIndex(), fetchTrust(), fetchSites(), fetchMarket(), fetchOpenings()]);
-  const [opportunities, runs, changes, reports, trust, sites, market, openings] = answers.map((a) => (a.status === "fulfilled" ? a.value : undefined));
+  const answers = await Promise.allSettled([fetchOpportunities(), fetchRuns(), fetchChanges(), fetchReportIndex(), fetchTrust(), fetchSites(), fetchMarket(), fetchOpenings(), fetchIntel()]);
+  const [opportunities, runs, changes, reports, trust, sites, market, openings, intel] = answers.map((a) => (a.status === "fulfilled" ? a.value : undefined));
   if (opportunities !== undefined) research.opportunities = shown(opportunities as Opportunities | null);
   if (runs !== undefined) research.runs = runs as Runs | null;
   if (changes !== undefined) research.changes = shown(changes as Changes | null);
@@ -37,6 +39,7 @@ export async function refresh(): Promise<boolean> {
   if (trust !== undefined) research.trust = trust as Trust | null;
   if (sites !== undefined) research.sites = sites as Sites | null;
   if (openings !== undefined) research.openings = openings as Openings | null;
+  if (intel !== undefined) research.intel = intel && withoutBlocked(intel as Intel, blocked);
   if (market !== undefined) {
     const file = market as MarketFile | null;
     research.market = file && { ...file, moves: file.moves.filter((m) => !blocked.has(m.supplier)), openings: file.openings.filter((o) => !blocked.has(o.supplier)) };

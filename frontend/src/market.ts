@@ -16,7 +16,7 @@ export const isCredible = (supplier: string): boolean => (credibilityOf(supplier
 
 /** Within the window, for sealed boxes and cases only. */
 export const within = <T extends { at: string; unit: string }>(items: T[], window: Window, now = Date.now()): T[] => {
-  const days = { day: 1, week: 7, month: 30 }[window];
+  const days = { day: 1, week: 7, month: 30, quarter: 90 }[window];
   return items.filter((i) => isSealed(i.unit) && now - Date.parse(i.at) <= days * 86_400_000);
 };
 const OPEN: OfferState[] = ["preorder", "in_stock"];

@@ -1,9 +1,10 @@
 /** Every opportunity, ranked, with filters and sorting. One of them opens on a page of its own. */
-import { TIERS, type Opportunity, type Tier } from "../agent";
+import { type Opportunity, type Tier } from "../agent";
 import { landedUnit } from "../assumptions";
 import { trustLink } from "../cards";
 import { credibilityOf } from "../credibility";
 import { EDITIONS, productById, supplierById } from "../data";
+import { byGrade, GRADES, gradeOf } from "../intel";
 import { englishFirst } from "../offers";
 import { formatDate, formatStamp } from "../dates";
 import { fitsPrefs, priceOf } from "../hotprefs";
@@ -41,10 +42,15 @@ const table = (items: Opportunity[]): Html => html`<div class="table-wrap" tabin
 const VIEWS = {
   verified: ["super_hot", "hot", "hot_forwarding", "interesting", "standard"],
   check: ["needs_verification"],
+  risk: [],
   expired: ["expired"],
 } as const satisfies Record<string, readonly Tier[]>;
 type Tab = keyof typeof VIEWS;
-const inTab = (item: Opportunity, tab: Tab): boolean => (VIEWS[tab] as readonly Tier[]).includes(item.tier);
+/** With grades the class decides the tab. Without, the older class does, and there is no tab for risks. */
+const inTab = (item: Opportunity, tab: Tab): boolean => item.grade
+  ? tab === (item.grade === "high_risk" ? "risk" : item.grade === "insufficient_evidence" ? "check" : "verified")
+  : (VIEWS[tab] as readonly Tier[]).includes(item.tier);
+const OPEN_GRADES = GRADES.filter((g) => g !== "insufficient_evidence" && g !== "high_risk");
 
 /** Percent over Bandai's price, or over our estimate while there is none. */
 const overReference = (i: Opportunity): number | null => i.premium ?? i.prices.estimate_premium;
@@ -64,7 +70,7 @@ const sortAsked = (params: URLSearchParams): Sort => { const s = params.get("sor
 /** What is not known goes last, whichever way the list is sorted. */
 function sorted(items: Opportunity[], sort: Sort): Opportunity[] {
   const by = SORTS[sort];
-  if (!by) return items.toSorted((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || englishFirst(productById.get(a.product), productById.get(b.product)) || Number(b.promising) - Number(a.promising) || b.score - a.score);
+  if (!by) return items.toSorted((a, b) => byGrade(a, b) || englishFirst(productById.get(a.product), productById.get(b.product)) || Number(b.promising) - Number(a.promising) || b.score - a.score);
   return items.map((i) => [i, by(i)] as const).toSorted(([, a], [, b]) => (a === null ? 1 : 0) - (b === null ? 1 : 0) || (a ?? 0) - (b ?? 0)).map(([i]) => i);
 }
 
@@ -72,7 +78,7 @@ function sorted(items: Opportunity[], sort: Sort): Opportunity[] {
 function wantedBy(params: URLSearchParams, items: Opportunity[]): Opportunity[] {
   const [product, country, lang, trust, limit, tier, show] = ["product", "country", "language", "trust", "premium", "tier", "show"].map((k) => params.get(k) ?? "");
   return items.filter((i) => (!product || i.product === product) && (!country || i.country === country) && (!lang || i.language === lang)
-    && (!tier || i.tier === tier) && (!(SHELVES as readonly string[]).includes(show!) || onShelf[show as Shelf](i)) && (!params.has("mine") || fitsPrefs(i))
+    && (!tier || gradeOf(i) === tier || i.tier === tier) && (!(SHELVES as readonly string[]).includes(show!) || onShelf[show as Shelf](i)) && (!params.has("mine") || fitsPrefs(i))
     && (!params.has("instock") || (productById.has(i.product) && inStock({ state: i.state, checked_at: i.verified_at, product: i.product })))
     && (!params.has("israel") || i.route === "direct") && (!params.has("cases") || i.unit === "booster_case") && (!params.has("paypal") || i.paypal === true)
     && (!trust || (i.supplier !== null && supplierById.has(i.supplier) && passesBand(credibilityOf(i.supplier), trust))) && (!limit || withinPremium(overReference(i), Number(limit))));
@@ -101,9 +107,10 @@ export const opportunitiesView: View = {
     const rules = params.get("view") === "rules";
     const wanted = file ? wantedBy(params, file.items) : [];
     const tab = tabAsked(params);
+    const graded = file?.items.some((i) => i.grade) ?? false;
     const top = html`${header(t("nav.opportunities"), t("opp.lead"))}
       ${tabs(t("opp.tabs"), [
-        ...(Object.keys(VIEWS) as Tab[]).map((key) => ({
+        ...(Object.keys(VIEWS) as Tab[]).filter((key) => key !== "risk" || graded).map((key) => ({
           text: t(`opp.tab.${key}`), on: !rules && key === tab, count: rules ? file?.items.filter((i) => inTab(i, key)).length : file ? wanted.filter((i) => inTab(i, key)).length : undefined,
           hash: link("opportunities", rules ? new URLSearchParams() : params, { view: key === "verified" ? "" : key, id: "", tier: "", for: "" }),
         })),
@@ -120,14 +127,14 @@ export const opportunitiesView: View = {
     const draw = (items: Opportunity[]) => (layoutOf("opportunities") === "table" ? table(items) : html`<ul class="opportunities">${items.map((i) => opportunityCard(i))}</ul>`);
     // Groups follow the class. Any other order runs through all of them.
     const groups: [Key, Opportunity[]][] = sort !== "score" ? [] : tab === "verified"
-      ? VIEWS.verified.map((tier) => [`opp.tier.${tier}`, shown.filter((i) => i.tier === tier)])
-      : tab === "check" ? [["hot.shelf.promising", shown.filter((i) => i.promising)], ["opp.tier.needs_verification", shown.filter((i) => !i.promising)]] : [];
+      ? graded ? OPEN_GRADES.map((g) => [`grade.${g}`, shown.filter((i) => i.grade === g)]) : VIEWS.verified.map((tier) => [`opp.tier.${tier}`, shown.filter((i) => i.tier === tier)])
+      : tab === "check" ? [["hot.shelf.promising", shown.filter((i) => i.promising)], [graded ? "grade.insufficient_evidence" : "opp.tier.needs_verification", shown.filter((i) => !i.promising)]] : [];
     return html`
       ${top}
       <form class="filters" data-filters>
         <input type="hidden" name="view" value="${tab === "verified" ? "" : tab}" />
         ${select(t("filter.sort"), "sort", (Object.keys(SORTS) as Sort[]).map((s): [string, string] => [s === "score" ? "" : s, t(`hot.sort.${s}`)]), params)}
-        ${tab === "verified" && select(t("hot.class"), "tier", [any, ...VIEWS.verified.map((x): [string, string] => [x, t(`opp.tier.${x}`)])], params)}
+        ${tab === "verified" && select(t("hot.class"), "tier", [any, ...(graded ? OPEN_GRADES.map((x): [string, string] => [x, t(`grade.${x}`)]) : VIEWS.verified.map((x): [string, string] => [x, t(`opp.tier.${x}`)]))], params)}
         ${select(t("filter.show"), "show", [any, ...SHELVES.map((x): [string, string] => [x, t(`hot.shelf.${x}`)])], params)}
         ${select(t("filter.product"), "product", [any, ...codes.map((x): [string, string] => { const p = productById.get(x)!; return [x, productLabel(p)]; })], params)}
         ${select(t("filter.language"), "language", [any, ...EDITIONS.map((l): [string, string] => [l, languageName(l)])], params)}
@@ -143,6 +150,7 @@ export const opportunitiesView: View = {
       </form>
       ${resultBar("opportunities", shown.length, file.items.length)}
       ${tab === "check" && html`<p class="notice">${t("opp.check.lead")}</p>`}
+      ${tab === "risk" && html`<p class="notice">${t("opp.risk.lead")}</p>`}
       ${id && gone(id)}
       ${!shown.length
         ? empty(t(tab === "verified" && unverified ? "opp.none.verified" : "opp.none"), tab === "verified" && unverified ? { text: `${t("opp.tab.check")} (${unverified})`, hash: link("opportunities", params, { view: "check", tier: "" }) } : { text: t("do.clear.filters"), hash: "#/opportunities" })

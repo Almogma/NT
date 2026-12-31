@@ -28,6 +28,7 @@ import { evidenceBox } from "./evidence";
 import { freshSection } from "./fresh";
 import { proof } from "./glance";
 import { historyOf } from "./history";
+import { riskSigns, scores } from "./dimensions";
 import { historySection } from "./news";
 import { credibilitySummary, review } from "./report";
 import { goods, lowPrice, reliability, stockBox } from "./storecard";
@@ -77,7 +78,8 @@ function contact(s: Supplier): Html {
 const PARTS: Record<Tab, (s: Supplier) => Html> = {
   overview: (s) => html`
     ${relation(s)}
-    ${s.risks.length > 0 && section(t("supplier.risks"), html`<ul class="claims risks">${s.risks.map((r) => html`<li>${own(r)} ${sourceLink(r)}</li>`)}</ul>`)}
+    ${scores(s.id)}
+    ${riskSigns(s.id) ?? (s.risks.length > 0 && section(t("supplier.risks"), html`<ul class="claims risks">${s.risks.map((r) => html`<li>${own(r)} ${sourceLink(r)}</li>`)}</ul>`))}
     <div class="split even"><div>
       ${section(t("loc.business"), locations(s))}
       ${section(t("supplier.known"), claimList(s.claims))}

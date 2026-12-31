@@ -16,6 +16,8 @@ export interface Asked {
   unit: string | null;
   supplier: string | null;
   state?: string | null;
+  /** How many of it in one order. One when left out. */
+  units?: number;
 }
 
 const said = (a: PlaceAnswer): boolean | null => (accepts(a) ? true : a.status === "unsupported" || a.status === "restricted" ? false : null);
@@ -26,13 +28,13 @@ function reachesNetherlands(s: Supplier, europe: PlaceAnswer, refuses: boolean):
   return s.country === "NL" || s.shipping.rates?.some((r) => r.to === "NL") ? true : null;
 }
 
-export function doorFor({ price, price_kind, product, unit, supplier }: Asked): Door | null {
+export function doorFor({ price, price_kind, product, unit, supplier, units }: Asked): Door | null {
   const [p, s] = [productById.get(product), supplierById.get(supplier ?? "")];
   if (!price || !p || !s) return null;
   const to = destinationsOf(s);
   const refuses = ["unsupported", "restricted"].includes(s.shipping.shipmycards?.status ?? "");
   return toDoor({
-    price, deposit: price_kind === "deposit", unit, product: p,
+    price, deposit: price_kind === "deposit", unit, units, product: p,
     shop: { country: s.country, israel: s.shipping.status, rates: s.shipping.rates ?? [], israel_rate: s.shipping.israel_rate, america: refuses ? false : reachesAmerica(said(to.shipmycards), said(to.usa), s.country), netherlands: reachesNetherlands(s, to.europe, refuses) },
   }, rates());
 }

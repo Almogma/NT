@@ -52,6 +52,14 @@ def test_an_offer_without_a_title_has_no_reading(data):
     assert check_offer(data, offer()) is None
 
 
+def test_the_address_confirms_an_offer_without_a_title_and_never_speaks_against_it(data):
+    said = offer(url="https://shop.test/naruto-card-game-nt-01-booster-box-english.html")
+    found = check_offer(data, said)
+    assert (found.confidence, found.comparable) == ("likely", True)
+    other = offer(url="https://shop.test/naruto-card-game-st-01-starter-deck.html")
+    assert check_offer(data, other) is None
+
+
 def test_the_record_supplies_what_the_title_leaves_out(data):
     found = check_offer(data, offer(title="NARUTO CG NT-01 ENTER: NARUTO UZUMAKI BOOSTER"))
     assert (found.confidence, found.comparable) == ("certain", True)

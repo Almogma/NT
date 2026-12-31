@@ -62,7 +62,9 @@ export function evidenceStrip(i: Opportunity): Html | false {
 }
 
 export const scoreRing = (i: Opportunity, big = false): Html => ring(i.score, `opp ring-${i.tier}`, `${t("card.rank")} ${t("cred.of", { n: formatNumber(i.score) })}`, big);
-export const tierTag = (i: Opportunity): Html => html`<span class="tier tier-${i.tier}">${i.tier === "super_hot" && icon("flame")}${t(`opp.tier.${i.tier}`)}</span>`;
+/** The class in words. A file from before the grades shows the older one. */
+export const className = (i: Opportunity): string => t(i.grade ? `grade.${i.grade}` : `opp.tier.${i.tier}`);
+export const tierTag = (i: Opportunity): Html => i.grade ? html`<span class="tier grade-${i.grade}">${i.grade === "critical" && icon("flame")}${className(i)}</span>` : html`<span class="tier tier-${i.tier}">${i.tier === "super_hot" && icon("flame")}${t(`opp.tier.${i.tier}`)}</span>`;
 export const deadlineTag = (i: Opportunity, now = today()): Html | null =>
   i.deadline ? html`<span class="tag ${i.deadline.slice(0, 10) >= now && "urgent"}" title="${formatDate(i.deadline)}">${icon("clock")}${t("opp.deadline", { when: relativeDays(now, i.deadline) })}</span>` : null;
 
@@ -130,6 +132,7 @@ export function opportunityCard(item: Opportunity, now = today(), featured = fal
         ${deposit && html`<span class="tag">${t("opp.deposit", { price: priceText(deposit) })}</span>`}</p>
       ${evidenceStrip(item)}
       <ul class="signs">${routeSign(item)}${sign("card", t("card.paypal"), toneOf(item.paypal), `${t("supplier.paypal")}: ${yesNo(item.paypal)}`)}</ul>
+      ${item.grade === "high_risk" && html`<p class="warn">${icon("shield")}<span>${(item.grade_because ?? []).map((x) => term("why", x)).join(". ")}</span></p>`}
       ${points("reason", reasons, most)}${points("limit", limits, 2)}
       ${againstRules(item)}
       ${conflictBox(item)}

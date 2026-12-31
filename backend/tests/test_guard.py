@@ -145,3 +145,14 @@ def test_a_shop_is_told_once_when_it_is_unread_for_long_and_once_when_it_is_read
     assert health.follow_shops(record, read, NOW) == ([], [])
     assert health.follow_shops(record, {"old": NOW}, NOW) == ([], ["old"])
     assert record.unread == []  # a shop that is not awaited any more leaves in silence
+
+
+def test_the_bots_own_count_of_messages_is_kept(tmp_path, monkeypatch):
+    answer = Bot(connected=True, last_run_at=datetime.now(UTC), delivery={"sent": 9, "failed": 1})
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", TOKEN)
+    monkeypatch.setattr(guard, "ask", lambda *_: answer)
+    monkeypatch.setattr(guard.alerts, "configured", lambda *_: {})
+    monkeypatch.setattr("sys.argv", ["guard", str(tmp_path)])
+    assert guard.main() == 0
+    kept = Watchdog.model_validate_json((tmp_path / guard.FILE).read_text()).delivery
+    assert (kept.sent_24h, kept.failed_24h, kept.waiting) == (9, 1, 0)
