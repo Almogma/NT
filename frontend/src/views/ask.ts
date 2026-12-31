@@ -29,9 +29,9 @@ function reply(asked: string): Html {
   const full = found.question && FULL[found.question];
   return html`<article class="card answer">
     ${found.about.length > 0 && html`<p class="tags"><span class="muted">${t("ask.about")}</span>${found.about.map((x) => html`<span class="tag">${x}</span>`)}</p>`}
+    ${found.unread.length > 0 && html`<p class="answer-gap">${icon("question")}<span><b>${t("ask.unread")}:</b> <bdi>${found.unread.join(", ")}</bdi></span></p>`}
     <p class="fine">${t(`ask.kind.${found.kind}`)}</p>
     <p class="answer-say">${found.say}</p>
-    ${found.unread.length > 0 && html`<p class="answer-gap">${icon("question")}<span><b>${t("ask.unread")}:</b> <bdi>${found.unread.join(", ")}</bdi></span></p>`}
     ${found.gap && html`<p class="answer-gap">${icon("question")}<span><b>${t("ask.gap")}</b> ${found.gap}</span></p>`}
     ${found.facts.length > 0 && html`<h2>${t("ask.sources")}</h2><ul class="facts-list">${found.facts.map(row)}</ul>`}
     ${full && html`<p><a class="button" href="${full.hash}">${t(full.text)}</a></p>`}
