@@ -9,6 +9,7 @@ from collections import Counter
 from collections.abc import Iterable, Mapping
 from datetime import datetime, timedelta
 from typing import Any, Literal, get_args
+from urllib.parse import unquote
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
@@ -23,6 +24,7 @@ from ntintel.opportunities import Opportunity
 SITE = f"{HOME}{GAME.path}"
 KEPT = timedelta(days=3)  # the bot takes older news as history (NEWS_FOR in deliver.ts)
 REMEMBERED = timedelta(days=7)  # what `_never_told` looks for
+STALE = timedelta(hours=12)  # news of an offer or a shop that could not be sent until then
 MOST = 400
 UNSEEN = 15  # changes that are no news of their own, in one pass. More is a batch of research
 FLAPS = timedelta(hours=3)  # stock that comes and goes is told again only after this long
@@ -174,7 +176,7 @@ class Outbox(Model):
         # What was said lately leaves first, or it could take other news of its shop with it.
         fresh = [e for e in asked if e.id not in ids and not self._said(e, cooldown)]
         repeated = len(asked) - len(fresh)
-        self.events = [*self.events, *_gather(fresh, now)][-MOST:]
+        self.events = _shorten([*self.events, *_gather(fresh, now)], now)
         return repeated
 
     def _said(self, event: Event, cooldown: timedelta) -> bool:
@@ -189,6 +191,15 @@ class Outbox(Model):
             and _signature(e) == _signature(event)
             for e in self.events
         )
+
+
+def _shorten(events: list[Event], now: datetime) -> list[Event]:
+    """Down to MOST, the oldest first. What the owner must hear of stays, however much it is, and
+    what this pass found leaves last."""
+    quiet = [e for e in events if "push" not in e.tags]
+    quiet.sort(key=lambda e: (_of_a_shop(e), e.at == now, e.at))
+    cut = {e.id for e in quiet[: max(len(events) - MOST, 0)]}
+    return [e for e in events if e.id not in cut]
 
 
 def _signature(event: Event) -> tuple:
@@ -507,6 +518,38 @@ def can_order(offer: Opportunity) -> bool:
     return offer.state in OPEN and offer.unit in WANTED and offer.route != "none"
 
 
+def still_true(
+    events: Iterable[Event], offers: Iterable[Opportunity] | None, now: datetime
+) -> list[Event]:
+    """Of the news that could not be sent in its own pass, what still helps: the offer can be
+    ordered now, and the news is not old. `offers` are None when nobody knows how they are."""
+    known = None if offers is None else [*offers]
+    by_id = {o.id: o for o in known or []}
+    selling = {o.supplier for o in known or [] if can_order(o) and trusted(o)}
+    kept = []
+    for event in events:
+        about_shop = event.card is not None or event.supplier is not None
+        if now - event.at > (STALE if about_shop else KEPT):
+            continue
+        if known is not None:
+            offer = by_id.get(event.card.get("id") or event.ref or "") if event.card else None
+            if event.card and not (offer and offer.state in OPEN and trusted(offer)):
+                continue
+            if event.category == "new_supplier" and event.ref not in selling:
+                continue
+            also = []
+            for line in event.also:
+                about = by_id.get(unquote(line.url.partition("#/opportunities?id=")[2]))
+                if about is None or about.state in OPEN:
+                    also.append(line)
+            if event.key == "rest" and not also:
+                continue
+            title = _many(len(also)) if event.key == "rest" else event.title
+            event = event.model_copy(update={"also": also, "title": title})
+        kept.append(event)
+    return kept
+
+
 def _gather(events: list[Event], now: datetime) -> list[Event]:
     """A message for each product, up to a few of one shop, whose other news joins the first of
     them. What is too much at once becomes one list."""
@@ -537,10 +580,13 @@ def _gather(events: list[Event], now: datetime) -> list[Event]:
         )
         for event in left:
             _join(rest, event)
-        count = len(rest.also)
-        rest.title = Text(en=f"{count} more updates", he=f"עוד {count} עדכונים")
+        rest.title = _many(len(rest.also))
         events = [*events, rest]
     return events
+
+
+def _many(count: int) -> Text:
+    return Text(en=f"{count} more updates", he=f"עוד {count} עדכונים")
 
 
 def later(event: Event) -> bool:

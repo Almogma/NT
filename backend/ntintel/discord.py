@@ -24,6 +24,7 @@ LONGEST = 5800  # characters of all embeds in one message. Discord allows 6,000
 TEXT = 1000
 WAITING = 6
 ALSO = 8
+FAR_ABOVE = 50  # percent over the reference. The bot marks it from here too
 GREEN, AMBER, ORANGE, BLUE = 0x2ECC71, 0xF1C40F, 0xE67E22, 0x3498DB
 GOLD, RED, GREY = 0xC9A227, 0xE74C3C, 0x95A5A6
 STYLES = {  # an icon, and a colour for what has no price
@@ -59,6 +60,7 @@ WORDS = {
         "test": "🧪 *A test, not news. The offer is real.*",
         "below": "{n}% below {what}",
         "at": "At {what}",
+        "above": "{n}% above {what}",
         "official": "the official price",
         "estimate": "our estimate",
         "shop": "🏪 Store",
@@ -116,6 +118,7 @@ WORDS = {
         "test": "🧪 *הודעת בדיקה, לא חידוש. ההצעה אמיתית.*",
         "below": "{n}% מתחת ל{what}",
         "at": "כמו {what}",
+        "above": "{n}% מעל {what}",
         "official": "המחיר הרשמי",
         "estimate": "האומדן שלנו",
         "shop": "🏪 חנות",
@@ -262,6 +265,8 @@ def event(news: Event, language: str, large: bool = True) -> Embed:
             f"• [{plain(getattr(a.title, language))}]({_escaped(a.url, whole=True)})"
             for a in news.also[:ALSO]
         ]
+        if (left := len(news.also) - ALSO) > 0:
+            more.append(f"[{words['round_more'].format(n=left)}]({SITE}#/changes)")
         text = "\n".join([f"**{words['also']}**", *more])
         shown["description"] = f"{shown['description']}\n\n{_sides(text, language)}".strip()
     return shown | {"timestamp": news.at.isoformat()}
@@ -339,10 +344,11 @@ def _price(card: Card, words: Mapping[str, str], was: str | None) -> list[str]:
         # The mark shows the way only when both prices are in one currency.
         up = _amount(before) < _amount(now) and before[:3] == now[:3]
         lines.append(f"{'📈' if up else '📉'} {_ltr(f'{before} → {now}')}")
-    if price["reference"] and price["premium"] is not None and price["premium"] <= 0:
+    if price["reference"] and price["premium"] is not None:
         n = round(price["premium"])
         what = words["estimate" if price["reference"]["kind"] == "estimate" else "official"]
-        lines.append(f"🎯 {words['below' if n else 'at'].format(n=abs(n), what=what)}")
+        said = words["above" if n > 0 else "below" if n else "at"].format(n=abs(n), what=what)
+        lines.append(f"{'🔴' if n >= FAR_ABOVE else '🎯'} {said}")
     return lines
 
 
