@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { offers, products, type Product } from "./data";
-import { isCredible, nextSets, quotes, within } from "./market";
+import { deals, isCredible, nextSets, quotes, within } from "./market";
 
 const at = "2026-12-24T09:00:00Z";
 const p = (id: string, release_date: string | null, kind = "booster_pack") => ({ ...products[0]!, id, release_date, kind, language: id.endsWith("ja") ? "ja" : "en" }) as Product;
@@ -18,6 +18,16 @@ test("the usual price is the middle of the listings that can be ordered, and a s
   expect(q).toMatchObject({ open: 3, priced: 3, out: 1, middle: 300 });
   expect(quotes([{ ...one(100), checked_at: "2020-01-01T00:00:00Z" }])).toEqual([]);
   if (q!.best) expect(isCredible(q!.best.offer.supplier)).toBe(true);
+});
+
+test("a deposit, or a price of something else, is no part of the usual price", () => {
+  const box = offers.find((o) => o.unit === "booster_box" && o.price)!;
+  const one = (amount: number, more = {}) => ({ ...box, title: undefined, price: { amount, currency: "ILS" }, state: "preorder", checked_at: new Date().toISOString(), ...more }) as typeof box;
+  const alike = [one(500), one(520)];
+  const [q] = quotes([...alike, one(20, { price_kind: "deposit" }), one(5000, { title: "Naruto Card Game NT-01 Booster Case" }), one(90, { unit_stated: false })]);
+  expect(q).toMatchObject({ open: 5, priced: 2, middle: 510 });
+  expect(q!.measured).toBeLessThanOrEqual(2);
+  for (const d of deals()) expect(d.lead.offer.price_kind).not.toBe("deposit");
 });
 
 test("a window keeps boxes and cases that moved inside it", () => {

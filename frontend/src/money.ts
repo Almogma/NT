@@ -9,7 +9,7 @@ export type { Rates };
 export const CURRENCIES = ["USD", "ILS", "EUR", "JPY", "GBP", "AUD", "CAD", "SGD", "MYR", "PHP", "HKD", "THB"];
 
 /** Stores ask in these too. They are converted, and not offered as a currency to show prices in. */
-const ASKED_IN = ["PLN", "SEK", "NOK", "DKK", "CHF", "MXN", "NZD", "KRW", "TWD"];
+const ASKED_IN = ["PLN", "SEK", "NOK", "DKK", "CHF", "MXN", "NZD", "KRW", "TWD", "PEN", "CLP"];
 
 
 interface Row {

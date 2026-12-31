@@ -84,6 +84,7 @@ export const command = {
   "market.col.middle": ["Usual price", "מחיר מקובל"],
   "market.col.best": ["Lowest at a reliable store", "הכי זול בחנות אמינה"],
   "market.col.gap": ["Against the reference", "מול מחיר הייחוס"],
+  "market.over.of": ["{n} of {all} listings", "{n} מתוך {all} מודעות"],
   "market.col.stock": ["Listings", "מודעות"],
   "market.best.none": ["None open", "אין פתוח"],
   "market.open.one": ["{n} open", "אחת פתוחה"],

@@ -2667,7 +2667,7 @@
     "state": "sold_out",
     "quantity": null,
     "max_per_customer": null,
-    "note": "The shop says its online sales are paused, apart from pre-orders.",
+    "note": "The shop says its online sales are paused, apart from pre-orders. Its page gives EUR 6.50, which is this shop's price of one blister, so the price of the case is unknown.",
     "url": "https://en.fantasysphere.net/product/carton-de-24-boosters-blister-op17-one-piece-cg-op-17-fr-10042443",
     "checked_at": "2026-12-24T11:13:00Z",
     "status": "unverified",
