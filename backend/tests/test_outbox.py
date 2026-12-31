@@ -405,8 +405,8 @@ def test_a_reliable_shop_that_is_not_read_for_long_is_told(days, data):
     shop = next(w.offer.supplier for w in awaited if w.status_reliable)
     name = next(s.name for s in data.suppliers if s.id == shop)
     pages = [w.id for w in data.watch if w.offer and w.offer.supplier == shop]
-    for page in pages:
-        days.state.sources[page].last_checked_at = days.now - timedelta(hours=13)
+    for page, source in days.state.sources.items():  # the others were read, or that is told instead
+        source.last_checked_at = days.now - timedelta(hours=13 if page in pages else 1)
     run = days.check(hours=1, ratings=ratings)
     [told] = [i for i in run.found if i.source == "health:unread"]
     assert name in told.title.he and shop in [u.shop for u in days.live.health.unread]

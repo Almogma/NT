@@ -60,6 +60,11 @@ WHY = {
     "checkout_verified": T(en="tried up to the cart", he="נבדקה עד לעגלה"),
     "paypal": T(en="accepts PayPal", he="מקבל PayPal"),
 }
+EDITIONS = {
+    "en": T(en="English edition", he="מהדורה אנגלית"),
+    "ja": T(en="Japanese edition", he="מהדורה יפנית"),
+    "fr": T(en="French edition", he="מהדורה צרפתית"),
+}
 LISTS = ("collection_page", "product_sitemap", "shop_page", "news_feed")  # where new things appear
 LOST = {
     "not_orderable": T(en="orders are closed", he="ההזמנות נסגרו"),
@@ -130,6 +135,7 @@ OPENING = timedelta(days=2)  # before and after an official date
 QUIET = timedelta(days=14)
 HOTTEST, FASTER, SLOWER = 0.0, 1 / 3, 2.0  # 0: as often as is polite
 BOXES = ("booster_box", "booster_case")
+PARTIAL_FROM = 0.25  # of the pages that a pass asked for
 EVERY_PASS = 0.75  # like FASTER, but no reason to start a pass early
 AWAITED = 75  # the owner waits for what is sold out at shops with this score
 
@@ -243,6 +249,7 @@ class Review:
             history.opportunities(ranked),
         )
         self._take_back_editions()
+        self.changes = [c for c in self.changes if not self._same_price(c)]
         self._log(self.changes)
         log = self.files.changes
         moved = shipnews.recent(log.items, self.now, self.said)
@@ -279,6 +286,23 @@ class Review:
             [c for c in found if c.record != "msrp" or (c.ref, c.at) not in wrong]
             for found in (self.changes, log.items)
         )
+
+    def _same_price(self, change: history.Change) -> bool:
+        """Some shops show one visitor dollars and the next one euros. A price that comes back in a
+        currency as it last was there did not change."""
+        if (change.record, change.field) != ("opportunity", "price"):
+            return False
+        if not change.before or not change.after:
+            return False
+        currency = change.after.split()[0]
+        if change.before.split()[0] == currency:
+            return False
+        for old in self.files.changes.items:  # the newest first
+            if (old.ref, old.field) == (change.ref, "price"):
+                for value in (old.after, old.before):
+                    if value and value.split()[0] == currency:
+                        return value == change.after
+        return False
 
     def _take_back_pages(self) -> None:
         """Take readings of another edition's page out of the evidence of an official price."""
@@ -326,7 +350,7 @@ class Review:
 
     def _log(self, changes: list[history.Change]) -> None:
         log = self.files.changes
-        log.items = [*changes, *log.items][: history.KEEP_CHANGES]
+        log.items = [*changes, *log.items]  # daily.py moves the oldest to the archive
 
     def _follow_trust(self) -> None:
         """Keep the history of every credibility score, and log what a person should look at."""
@@ -684,9 +708,8 @@ class Review:
         def words(en: str, he: str) -> str:
             return en if language == "en" else he
 
-        lines = [words("English edition", "מהדורה אנגלית")]
-        if item.language == "ja":
-            lines = [words("Japanese edition", "מהדורה יפנית")]
+        edition = EDITIONS.get(item.language)
+        lines = [getattr(edition, language)] if edition else []
         if price := money(item.price_minor, item.currency):
             lines.append(words(f"Price: {price}", f"מחיר: {price}"))
         why = [
@@ -760,15 +783,14 @@ class Review:
             record.quick_ok_at = self.now
         self.live.health = self.files.health = record
         gap = None if self.pass_.quick else system.note_gap(record, before, self.now)
-        if gap:
+        if gap and GAME.id == "naruto":  # Of another game guard.py tells, while it lasts.
             hours = f"{(self.now - gap.at).total_seconds() / 3600:.1f}"
             words = system.WORDS["monitoring"][1]
             title = Text(en=f"{words.en}, after {hours} hours", he=f"{words.he}, אחרי {hours} שעות")
             self._add_health("monitoring", title)
-        for incident, over in system.follow(record, self._down(), self.now):
+        for incident, over in system.follow(record, self._down(record), self.now):
             self._add_health(incident.part, system.WORDS[incident.part][over])
-        if GAME.id == "naruto":
-            self._follow_shops(record)
+        self._follow_shops(record)
 
         sources = [(w, self.state.sources[w.id]) for w in self.pass_.watched]
         news = [s.last_checked_at for w, s in sources if w.offer or w.kind == "official_site"]
@@ -796,7 +818,7 @@ class Review:
             if at is None and source.failures < system.OFFICIAL_FAILURES:
                 continue  # A new page, which has not had its chances yet.
             read[shop] = max(filter(None, (at, read.get(shop))), default=None)
-        new, back = system.follow_shops(record, read, self.now)
+        new, back = system.follow_shops(record, read, self.now, system.running(record, "old"))
 
         def names(shops: list[str], more: str) -> str:
             known = [self.pass_.suppliers[s].name for s in shops]
@@ -824,7 +846,7 @@ class Review:
                 ),
             )
 
-    def _down(self) -> dict[system.Part, bool]:
+    def _down(self, record: system.Health) -> dict[system.Part, bool]:
         """Every part whose state this pass can tell."""
         down: dict[system.Part, bool] = {}
         sources = self.state.sources
@@ -835,16 +857,51 @@ class Review:
         tried = [s for s in shops if s.last_attempt_at]
         if len(tried) >= 5:
             down["shops"] = sum(s.failures > 0 for s in tried) > system.MOST_SHOPS * len(tried)
+            down["old"] = system.mostly_old(
+                [self._due_within(w) for w in self.pass_.watched if self._had_chances(w)],
+                self._open_since(),
+                self.now,
+                system.running(record, "old"),
+            )
         last = self.files.runs.latest("research")
         if last and not self.settings.research.paused:
             wait = timedelta(hours=self.settings.research.every_hours) + run_log.RESEARCH_GRACE
             down["research"] = self.now - last.started_at > wait
+            latest = [r for r in self.files.runs.runs if r.agent == "research"]
+            refused = [
+                any(e.source == "publishing" for e in r.errors)
+                for r in latest[: system.REFUSED_RUNS]
+            ]
+            down["refused"] = len(refused) == system.REFUSED_RUNS and all(refused)
+            if system.running(record, "refused"):
+                down["refused"] = refused[0]  # The first one that is not refused ends it.
         telegram = next((c for c in self.live.channels if c.channel == "telegram"), None)
         if telegram and telegram.configured:  # as the pass before this one left it
             down["telegram"] = telegram.last_error is not None
         return down
 
+    def _open_since(self) -> list[datetime]:
+        """When the open offers on the watched pages were last read."""
+        states = {(o.supplier, o.product, o.unit): o.state for o in self.live.offers}
+        return [
+            at
+            for w in self.pass_.watched
+            if w.offer and states.get((w.offer.supplier, w.offer.product, w.offer.unit)) in OPEN
+            if (at := self.state.sources[w.id].last_checked_at)
+        ]
+
+    def _had_chances(self, watch: Watch) -> bool:
+        """A page that was just added is not old."""
+        source = self.state.sources[watch.id]
+        return source.last_checked_at is not None or source.failures >= system.OFFICIAL_FAILURES
+
+    def _due_within(self, watch: Watch) -> tuple[datetime | None, timedelta]:
+        every = timedelta(minutes=self.pass_.minutes(watch))
+        return self.state.sources[watch.id].last_checked_at, 2 * every
+
     def _add_health(self, part: str, title: Text) -> None:
+        if GAME.id != "naruto":
+            title = Text(en=f"{GAME.name_en}: {title.en}", he=f"{GAME.name_he}: {title.he}")
         self.pass_._add(
             f"health:{part}",
             kind="health",
@@ -1111,7 +1168,8 @@ class Review:
             agent="monitor",
             started_at=self.now,
             finished_at=max(self.now, datetime.now(UTC)),
-            status="partial" if failed else "ok",
+            # Some page always fails, and a word that is always there says nothing.
+            status="partial" if len(failed) > PARTIAL_FROM * len(self.pass_.read) else "ok",
             trigger="manual",
             sources_checked=len(self.pass_.read),
             sources_failed=len(failed),

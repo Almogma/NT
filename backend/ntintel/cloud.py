@@ -59,8 +59,9 @@ from ntintel.dataset import (
     find_problems,
     read_dataset,
 )
+from ntintel.evidence import matched
 from ntintel.fetch import Fetcher, FetchError, Unchanged
-from ntintel.games import GAME, data_file
+from ntintel.games import GAME, data_file, read_games
 from ntintel.history import Facts
 from ntintel.hot import CREDIBLE_SHOP, premium_of, refused
 from ntintel.identity import identify
@@ -90,6 +91,9 @@ QUICK_OF_A_SHOP = 3
 # Then it stops reading: quick.yml ends a pass at 150, before it is published. The other games have
 # less, because Naruto's next short pass waits for them.
 QUICK_SECONDS = 75 if GAME.id == "naruto" else 45
+# A whole pass stops reading too: monitor.yml ends another game's pass at 240, and with it all that
+# the pass read.
+WHOLE_SECONDS = 420 if GAME.id == "naruto" else 170
 QUICK_AFTER_NEWS = (
     15  # seconds a short pass still reads once a sale opened, so its news leaves soon
 )
@@ -98,13 +102,24 @@ SHARED_MINUTES = 5  # Shopify counts all requests from GitHub together, so its s
 QUICK_LASTS = timedelta(hours=1)  # without a short pass for so long, none is counted on
 FEED_SIZE = 300
 HISTORY_POINTS = 500
+MEASURED = 5  # good readings, from which the real pace of a page is worked out
+# An offer counts as watched while its page was read well within three turns of it, and at any rate
+# within a day. A slower page has until its last reading is too old to rely on.
+TURNS, WATCHED, WATCHED_MOST = 3, timedelta(hours=24), timedelta(hours=36)
+GONE_AFTER = timedelta(hours=1)  # between two answers that a page does not exist
 KNOWN_LINES = 3000
 PENDING_FOR = timedelta(days=3)  # older news is no longer worth a notification
 STALE_AFTER = timedelta(days=7)
 # Of all shops together, in one pass. The games are read one after another from one address.
 SHOP_PAGES = 28 if GAME.id == "naruto" else 10
+TURN_PAGES = 20  # of another game, when it is its turn to ask Shopify first
+# In one of so many passes another game asks Shopify first, and Naruto leaves it alone. Naruto's
+# awaited pages come again with the next short pass, three minutes later. Without short passes they
+# would wait for half an hour, so Naruto then gives up fewer turns.
+EVERY_TURN = {"whole": 2, "quick": 3, "whole_alone": 3}
 OTHERS_SHARE = 3  # one in so many turns is for pages that are not urgent
-ASKED_AGAIN = 8  # refused pages in one pass, read last and only where Shopify answers
+ASKED_AGAIN = 8  # refused pages in one pass, most of them last and only where Shopify answers
+AGAIN_FIRST = 2  # of them, those that waited longest come before the other pages
 LATER = timedelta(hours=6)  # what a page of cards that are not in English lets others go first
 SITEMAPS = 4  # in one pass, after everything else: Shopify must not refuse the stock pages for them
 SITEMAP_AFTER = 2  # pages of Shopify in a short pass, which show that it answers this machine
@@ -114,6 +129,8 @@ SALE_OPENED = ("preorder_open", "restock")
 CLOSED = ("announced", "interest_list", "sold_out")  # nothing can be ordered
 READ_WHOLE = timedelta(hours=24)
 PROBLEM_AFTER = 5  # failures in a row
+GONE = (404, 410)
+CLOCKS_DIFFER = timedelta(minutes=2)
 DEADLINE_DAYS = (14, 3, 1, 0)
 JUST_OPENED = timedelta(hours=2)  # later than this it is no news that a sale opened
 ISRAEL = ZoneInfo("Asia/Jerusalem")
@@ -153,6 +170,8 @@ class SourceHealth(Model):
     next_run_at: AwareDatetime | None
     offer: WatchedOffer | None = Field(default=None, exclude_if=lambda value: value is None)
     status_reliable: bool | None = Field(default=None, exclude_if=lambda value: value is None)
+    # How often it was really read well lately. `every_minutes` is only the aim.
+    measured_minutes: int | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class CurrentOffer(Model):
@@ -163,6 +182,9 @@ class CurrentOffer(Model):
     price_minor: int | None
     currency: str | None
     checked_at: AwareDatetime
+    # Its page is still read, and was read well not long ago.
+    lately: bool = Field(default=True, exclude_if=lambda value: value)
+    gone_at: AwareDatetime | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class Point(Model):
@@ -170,6 +192,7 @@ class Point(Model):
     state: str
     price_minor: int | None
     currency: str | None
+    raw: str | None = Field(default=None, exclude_if=lambda value: value is None)  # see evidence.py
 
 
 class History(Model):
@@ -236,6 +259,9 @@ class SourceState(Model):
     changed: list[str] = []  # what the changed lines are about
     sold_out: list[str] | None = None  # slugs that a list marked, when it was last read
     hinted: bool = False  # a list showed that this product's page may have changed
+    read_at: list[AwareDatetime] = []  # the last good readings, the oldest first
+    gone_since: AwareDatetime | None = None  # the shop answers that there is no such page
+    gone_at: AwareDatetime | None = None  # it said so again, long enough after the first time
 
 
 class Seen(Model):
@@ -284,6 +310,10 @@ class State(Model):
     round: Round | None = None
     quick: list[str] = []  # the watches of the short passes, the most awaited first
     quick_at: AwareDatetime | None = None
+    # Shopify answers a machine a few times and then refuses it. So the games take turns at asking
+    # its shops first. How many whole and short passes there were, and whose turn the last one was.
+    turns: dict[str, int] = {}
+    turn: str | None = None
     host_retry_at: dict[str, AwareDatetime] = Field(
         default_factory=dict, exclude_if=lambda hosts: not hosts
     )
@@ -312,10 +342,8 @@ def load(directory: Path) -> tuple[Live | None, State]:
 
 def store(directory: Path, live: Live, state: State) -> None:
     directory.mkdir(parents=True, exist_ok=True)
-    for name, record in (("live.json", live), ("state.json", state)):
-        temporary = directory / f"{name}.new"
-        temporary.write_text(record.model_dump_json(indent=1) + "\n", encoding="utf-8")
-        temporary.replace(directory / name)
+    run_log.write(directory / "live.json", live)
+    run_log.write(directory / "state.json", state)
 
 
 # ---------- One pass ----------
@@ -385,6 +413,7 @@ class Pass:
         self.read: list[Watch] = []  # tried in this pass
         self.pages: dict[str, str | Exception] = {}  # by address, for this pass only
         self.seconds: dict[str, float] = {}  # how long each of them took
+        self.seconds_left = QUICK_SECONDS if quick else WHOLE_SECONDS
 
     def _take_back_editions(self) -> None:
         """On 24 December 2026 the price on an English page was once read as the price of the
@@ -411,10 +440,10 @@ class Pass:
         ]
 
     def run(self) -> None:
-        until, silent = time.monotonic() + QUICK_SECONDS, set()
+        until, silent = time.monotonic() + self.seconds_left, set()
         for watch in self._due_quickly() if self.quick else self._due():
-            if self.quick and time.monotonic() > until:
-                log.info("out of time: the rest is left for the next short pass")
+            if time.monotonic() > until:
+                log.info("out of time: the rest is left for the next pass")
                 break
             if self._cooling(watch):
                 continue
@@ -428,7 +457,7 @@ class Pass:
             if not (_shares_a_limit(watch) and self.told_to_slow_down()):
                 source, known = self.state.sources[watch.id], len(self.found)
                 self._check(watch, source)
-                if any(i.kind in SALE_OPENED for i in self.found[known:]):
+                if self.quick and any(i.kind in SALE_OPENED for i in self.found[known:]):
                     until = min(until, time.monotonic() + QUICK_AFTER_NEWS)
                 if source.last_error and source.last_status is None:
                     silent.add(watch.url.host)
@@ -565,12 +594,13 @@ class Pass:
     def _due(self) -> list[Watch]:
         """What this pass reads. Of the shops' pages, those that waited longest.
 
-        A page that was refused last time comes after the others, so it can't cost them their turn.
+        Most of the pages that were refused last time come after the others, so that they can't
+        cost them their turn.
         """
         due = []
         for watch in self.watched:
             source = self.state.sources.setdefault(watch.id, SourceState())
-            if self._cooling(watch):
+            if self._cooling(watch) or (self.patience == 0 and _shares_a_limit(watch)):
                 continue
             awaited = self._was_refused(watch) and (source.hinted or watch.id in self.state.quick)
             if awaited or source.next_run_at is None or source.next_run_at <= self.now + EARLY:
@@ -598,7 +628,12 @@ class Pass:
         left_out = {w.id for w in shops} - {w.id for w in self._turns(shops, refused)}
         due = [w for w in due if w.id not in left_out]
         again = [w for w in shops if w.id in refused and w.id not in left_out]
-        chosen = _alternate([w for w in due if w.id not in refused]) + again + sitemaps
+        # Shopify refuses the machine and not the page, so whichever is asked first is the one
+        # refused. The refused pages that waited longest start, or a machine that answers for a
+        # while would never come to them. One more refusal must not end it all, though.
+        waited = sorted(again, key=self._longest)[: AGAIN_FIRST if self.patience > 1 else 0]
+        again = [w for w in again if w not in waited]
+        chosen = waited + _alternate([w for w in due if w.id not in refused]) + again + sitemaps
         # A page that is asked for tells about everything on it, so nothing on it has to ask again.
         return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
 
@@ -665,21 +700,25 @@ class Pass:
                 "shipping_page": self._read_shipping,
             }[watch.connector]
             read(watch, source, page)
+            if watch.connector == "product_page":
+                self._keep_words(watch, page)
         except Unchanged:
-            source.last_error, source.last_status, source.failures = None, 200, 0
-            source.last_checked_at = self.now
+            self._read_well(source)
         except FetchError as failure:
             source.last_error, source.last_status = str(failure), failure.status
+            if failure.status in GONE:
+                self._note_gone(watch, source)
             retry_after = failure.retry_after or 0
         except Unreadable as failure:
             source.last_error, source.last_status = str(failure), 200
+            source.gone_since = source.gone_at = None
         except Exception as failure:  # One broken page must not stop the others.
             log.exception("reading %s", watch.id)
             source.last_error = f"unexpected {type(failure).__name__}"
             source.last_status = None
         else:
-            source.last_error, source.last_status, source.failures = None, 200, 0
-            source.last_checked_at = source.read_whole_at = self.now
+            self._read_well(source)
+            source.read_whole_at = self.now
         self.seconds[watch.id] = time.monotonic() - started
         source.last_attempt_at = self.now
         if source.last_status == 200:
@@ -693,7 +732,7 @@ class Pass:
             self.state.etags.pop(str(watch.url), None)  # Read it whole next time.
             source.failures += 1
             log.warning("%s: %s", watch.id, source.last_error)
-            if source.failures == PROBLEM_AFTER:
+            if source.failures == PROBLEM_AFTER and not source.gone_at:
                 self._report_problem(watch)
         wait = min(every * 2 ** min(source.failures, 10), max(MAX_BACKOFF, every))
         if watch.supplier and (source.failures or source.candidate is not None):
@@ -714,6 +753,54 @@ class Pass:
             if retry or (source.last_status == 429 and not shared):
                 until = self.now + retry if shared else source.next_run_at
                 self.state.host_retry_at[watch.url.host] = until
+
+    def _read_well(self, source: SourceState) -> None:
+        source.last_error, source.last_status, source.failures = None, 200, 0
+        source.gone_since = source.gone_at = None
+        before = source.last_checked_at
+        earlier = source.read_at or ([before] if before else [])
+        source.read_at = [*earlier, self.now][-MEASURED - 1 :]
+        source.last_checked_at = max(before, self.now) if before else self.now
+
+    def _keep_words(self, watch: Watch, page: str) -> None:
+        """Beside a reading, the page's own price and stock mark, for whoever doubts it later."""
+        points = self._history(watch).points
+        last = points[-1]
+        if last.raw is None:
+            words = watch.sold_out_words if last.state == "sold_out" else []
+            last.raw = matched(page, last.state, last.price_minor, last.currency, words)
+
+    def _note_gone(self, watch: Watch, source: SourceState) -> None:
+        """A page that is gone sells nothing. One such answer may be a slip, so it takes two."""
+        source.gone_since = source.gone_since or self.now
+        if source.gone_at or self.now - source.gone_since < GONE_AFTER or not watch.offer:
+            return
+        source.gone_at = self.now
+        points = self._history(watch).points
+        before = points[-1].state
+        if before == "sold_out":
+            return  # That is still the last thing the shop said of it.
+        points.append(Point(at=self.now, state="unknown", price_minor=None, currency=None))
+        if before not in OPEN:
+            return
+        product = self.products[watch.offer.product]
+        self._add(
+            f"gone:{watch.id}",
+            kind="source_problem",
+            title=Text(
+                en=f"{watch.name}: the shop removed the page, so it may not be sold any more",
+                he=f"{watch.name}: החנות הסירה את הדף, וייתכן שהמוצר כבר לא נמכר שם",
+            ),
+            url=str(watch.url),
+            source=watch.id,
+            status="verified",
+            priority=2,
+            product=product.id,
+            supplier=watch.offer.supplier,
+            unit=watch.offer.unit,
+            language=product.language,
+            state="unknown",
+        )
 
     def _page(self, url: str) -> str:
         """Asked for once in a pass, also where a box and its case are on one page."""
@@ -1568,21 +1655,33 @@ class Pass:
         watched = {
             (w.offer.supplier, w.offer.product, w.offer.unit): w for w in self.watched if w.offer
         }
+        # An offer keeps its last reading when its page is not watched any more. Without it the
+        # offer would go back to what the research once wrote, and seem to open again.
+        listed = {(o.supplier, o.product, o.unit) for o in self.data.offers}
         self.live.history = [
-            h for h in self.live.history if (h.supplier, h.product, h.unit) in watched
+            h for h in self.live.history if (h.supplier, h.product, h.unit) in {*watched} | listed
         ]
-        self.live.offers = []
+        before = {(o.supplier, o.product, o.unit): o for o in self.live.offers}
+        offers = []
         for history in self.live.history:
-            source = self.state.sources[watched[history.supplier, history.product, history.unit].id]
-            if source.last_checked_at:
-                last = history.points[-1].model_dump(exclude={"at"})
-                self.live.offers.append(
+            key = (history.supplier, history.product, history.unit)
+            watch = watched.get(key)
+            source = self.state.sources[watch.id] if watch else SourceState()
+            at = max(filter(None, (source.last_checked_at, source.gone_at)), default=None)
+            if watch and at:
+                last = history.points[-1]
+                offers.append(
                     CurrentOffer(
                         **history.model_dump(exclude={"points"}),
-                        **last,
-                        checked_at=source.last_checked_at,
+                        **last.model_dump(exclude={"at", "raw"}),
+                        checked_at=at,
+                        lately=self._lately(watch, source),
+                        gone_at=source.gone_at if last.state == "unknown" else None,
                     )
                 )
+            elif key in before:
+                offers.append(before[key].model_copy(update={"lately": False}))
+        self.live.offers = offers
         self.live.sources = [
             SourceHealth(
                 watch=watch.id,
@@ -1590,6 +1689,7 @@ class Pass:
                 kind=watch.kind,
                 url=str(watch.url),
                 every_minutes=self.minutes(watch),
+                measured_minutes=self._measured(source),
                 offer=watch.offer if watch.connector == "product_page" else None,
                 status_reliable=watch.status_reliable
                 if watch.connector == "product_page"
@@ -1609,6 +1709,19 @@ class Pass:
         self.live.feed = [*reversed(self.found), *self.live.feed][:FEED_SIZE]
         self.live.problems = self._problems(watched)
 
+    def _lately(self, watch: Watch, source: SourceState) -> bool:
+        limit = min(max(TURNS * timedelta(minutes=self.minutes(watch)), WATCHED), WATCHED_MOST)
+        at = source.last_checked_at
+        return at is not None and self.now - at <= limit
+
+    def _measured(self, source: SourceState) -> int | None:
+        """The usual time between two good readings, or the time since the last if it is longer."""
+        if len(source.read_at) < 2 or not source.last_checked_at:
+            return None
+        first, *_, last = source.read_at
+        usual = (last - first) / (len(source.read_at) - 1)
+        return round(max(usual, self.now - source.last_checked_at).total_seconds() / 60)
+
     def _problems(self, watched: dict[tuple[str, str, str], Watch]) -> list[Problem]:
         problems = []
         for offer in self.data.offers:
@@ -1618,7 +1731,7 @@ class Pass:
             current = next(
                 (o for o in self.live.offers if (o.supplier, o.product, o.unit) == key), None
             )
-            if current and offer.url == watched[key].url:
+            if current and key in watched and offer.url == watched[key].url:
                 price = (offer.price.minor, offer.price.currency) if offer.price else (None, None)
                 if current.price_minor and price != (current.price_minor, current.currency):
                     problems.append(
@@ -1632,7 +1745,7 @@ class Pass:
                 )
         for watch in self.watched:
             source = self.state.sources[watch.id]
-            if source.last_status in (404, 410):
+            if source.last_status in GONE:
                 since = source.last_checked_at or self.now
                 problems.append(
                     Problem(kind="page_gone", record=watch.id, url=str(watch.url), since=since)
@@ -1877,9 +1990,13 @@ def share_with_bot(files: daily.Files, parent: Path, now: datetime) -> None:
         return
     fresh = [e for e in files.outbox.events if e.at == now and "push" in e.tags]
     tag = GAME.id.replace("-", "_")
-    main.outbox.add(
-        [e.model_copy(update={"tags": [*e.tags, tag]}) for e in fresh], timedelta(hours=24), now
-    )
+
+    def shared(event: outbox.Event) -> outbox.Event:
+        if event.category == "health":  # It is about the system, and names the game in its title.
+            return event.model_copy(update={"game": "naruto", "key": f"{event.key}:{GAME.id}"})
+        return event.model_copy(update={"tags": [*event.tags, tag]})
+
+    main.outbox.add([shared(e) for e in fresh], timedelta(hours=24), now)
     main.cards.cards = [c for c in main.cards.cards if c.get("game") != GAME.id]
     main.cards.cards += [
         c
@@ -2028,7 +2145,7 @@ def gather_intelligence(run: Pass, files: daily.Files, root: Path) -> None:
     watchdog = root / guard.FILE
     bot = None
     if watchdog.exists():
-        bot = guard.Watchdog.model_validate_json(watchdog.read_text("utf-8")).delivery
+        bot = guard.remembered(watchdog).delivery
     telegram = next((c for c in run.live.health.delivery if c.channel == "telegram"), None)
     if bot and telegram:  # The bot sends to Telegram, so only it can count the messages.
         telegram.sent_24h, telegram.failed_24h = bot.sent_24h, bot.failed_24h
@@ -2111,6 +2228,32 @@ def _read_discord(
     run.take_posts(posts)
 
 
+def take_turn(state: State, quick: bool, now: datetime) -> str:
+    """Whose turn it is to ask Shopify first. Naruto's pass comes first and decides for them all."""
+    others = [g.id for g in read_games() if g.live and g.id != "naruto"]
+    kind = "quick" if quick else "whole"
+    number = state.turns[kind] = state.turns.get(kind, 0) + 1
+    alone = not quick and not (state.quick_at and now - state.quick_at < QUICK_LASTS)
+    turn, late = divmod(number, EVERY_TURN["whole_alone" if alone else kind])
+    state.turn = "naruto" if late or not others else others[turn % len(others)]
+    return state.turn
+
+
+def turn_at(root: Path) -> str | None:
+    """What Naruto's pass on this machine decided."""
+    path = root / "state.json"
+    return json.loads(path.read_text("utf-8")).get("turn") if path.exists() else None
+
+
+def on_time(live: Live | None, state: State, now: datetime) -> datetime:
+    """The clocks of two machines differ by seconds. One that is further behind would file its
+    readings before those that are already there, and the older ones would count as news."""
+    last = max(filter(None, (live.ran_at if live else None, state.quick_at)), default=now)
+    if last - now > CLOCKS_DIFFER:
+        raise SystemExit(f"This machine's clock is behind the last pass, {last:%F %T} UTC")
+    return max(last, now)
+
+
 def main() -> int:
     from ntintel import sites
     from ntintel.review import review  # it builds on this module
@@ -2123,11 +2266,14 @@ def main() -> int:
     data = read_dataset()
     if found := find_problems(data):
         raise SystemExit("\n".join(found))
+    checks_stores = GAME.id == "naruto"
+    root = directory if checks_stores else directory.parent
+    run_log.settle(root)
     live, state = load(directory)
+    started = on_time(live, state, datetime.now(UTC))
     settings, files, env = read_settings(), daily.Files.load(directory), dict(os.environ)
     # The stores are the same in every game, so only Naruto's pass checks their websites.
     quick = env.get("QUICK") == "true"
-    checks_stores = GAME.id == "naruto"
     if not checks_stores:
         files.sites = daily.Files.load(directory.parent).sites
     if told := env.get("RESEARCH_RUN", "").strip():
@@ -2140,7 +2286,6 @@ def main() -> int:
         files.store()
         log.info("paused in data/agent.json: no page was read")
         return 0
-    root = directory if checks_stores else directory.parent
     habits = rhythm.load(root)
     hosts = {w.url.host for w in data.watch if w.allowed and w.publish and w.url.host}
     shared = {w.url.host for w in data.watch if w.url.host and _shares_a_limit(w)}
@@ -2150,16 +2295,22 @@ def main() -> int:
     busy = Path(env["SHOPS_BUSY"]) if env.get("SHOPS_BUSY") else None
     if resting := bool(busy and busy.exists()):
         log.info("the shops asked for fewer requests: one more refusal is enough to stop")
+    turn = take_turn(state, quick, started) if checks_stores else turn_at(root)
+    mine = turn == GAME.id
+    patience = (0 if resting else 1) if quick else 1 if resting else SLOW_DOWN_AFTER
+    if checks_stores and not mine:
+        patience = 0
+        log.info("this time %s asks Shopify's shops first", turn)
     with httpx.Client(timeout=10 if quick else 20, follow_redirects=False) as client:
         run = Pass(
             data,
             live,
             state,
             Fetcher(client, hosts, etags=state.etags, shared=shared),
-            datetime.now(UTC),
+            started,
             _rates_once(client),
-            shop_pages=SHOP_PAGES,
-            patience=(0 if resting else 1) if quick else 1 if resting else SLOW_DOWN_AFTER,
+            shop_pages=SHOP_PAGES if checks_stores or not mine else TURN_PAGES,
+            patience=patience,
             intervals=settings.intervals,
             quick=quick,
             radar_priority=env.get("NT_RADAR_PRIORITY", ""),
@@ -2168,7 +2319,7 @@ def main() -> int:
         )
         _read_discord(run, client, env, problems)
         run.run()
-        if busy and run.told_to_slow_down():
+        if busy and patience and run.told_to_slow_down():
             busy.touch()
         ratings = credibility_ratings(data, run.now, files.sites)
         me = run_log.identity(env)
@@ -2216,17 +2367,18 @@ def main() -> int:
                 log.info("discord: %d open offers sent", count)
             except alerts.AlertError as error:
                 problems.append(f"discord: {error}")
-    store(directory, run.live, run.state)
-    if habits:
-        habits.learn({s.id: s.country for s in data.suppliers}, run.now)
-        run_log.write(root / rhythm.FILE, habits)
-    else:
-        problems.append(f"{rhythm.FILE} is damaged: the shops' hours were not learned.")
     if not checks_stores:
         files.sites = None  # it stays in the one place where the site reads it
-    files.store()
-    if not checks_stores:
-        share_with_bot(files, directory.parent, run.now)
+    with run_log.Together(root):  # state.json knows what was told, and the others tell it
+        store(directory, run.live, run.state)
+        if habits:
+            habits.learn({s.id: s.country for s in data.suppliers}, run.now)
+            run_log.write(root / rhythm.FILE, habits)
+        else:
+            problems.append(f"{rhythm.FILE} is damaged: the shops' hours were not learned.")
+        files.store()
+        if not checks_stores:
+            share_with_bot(files, directory.parent, run.now)
     ok = sum(s.health == "ok" for s in run.live.sources)
     log.info("%d of %d pages read, %d new", ok, len(run.live.sources), len(run.found))
     for problem in problems:

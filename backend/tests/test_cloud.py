@@ -8,6 +8,7 @@ from pinned import pinned
 
 from ntintel.alerts import Settings
 from ntintel.cloud import (
+    AGAIN_FIRST,
     ASKED_AGAIN,
     ISRAEL,
     SITEMAPS,
@@ -192,12 +193,13 @@ def test_shops_are_read_a_few_at_a_time_and_left_alone_when_busy(site):
     Pass(site.data, None, State(), Busy(), START, patience=1).run()
     assert sum(url in shopify for url in Busy.asked) == 1
 
-    # A refused page never takes the turn of one that was not, however long it waited.
+    # The two that were refused the longest ago start, and the others come after what was not.
     Busy.asked.clear()
     late = Pass(site.data, first.live, first.state, Busy(), START + timedelta(days=1))
     order = [w.id for w in late._due() if counted(w)]
     refused = {i for i in order if late.state.sources[i].last_status == 429}
-    assert refused and set(order[-len(refused) :]) == refused
+    assert len(refused) > AGAIN_FIRST and set(order[:AGAIN_FIRST]) <= refused
+    assert set(order[-len(refused) + AGAIN_FIRST :]) == refused - set(order[:AGAIN_FIRST])
 
 
 def test_official_news_is_announced_but_its_text_is_never_published(site):
@@ -267,7 +269,8 @@ def test_a_refused_page_is_asked_again_however_many_others_are_due(site):
     order = [w.id for w in Pass(site.data, None, state, None, START, shop_pages=6)._due()]
     again = [i for i in order if i in refused]
     assert set(again) == set([*refused][:ASKED_AGAIN])  # those that waited longest
-    assert order.index(again[0]) >= 6  # after the others
+    assert order[:AGAIN_FIRST] == again[:AGAIN_FIRST] == [*refused][:AGAIN_FIRST]
+    assert order.index(again[AGAIN_FIRST]) >= 6 + AGAIN_FIRST  # after the others
 
 
 def test_urgent_pages_leave_turns_for_the_others(site):
