@@ -5,8 +5,10 @@ import { today } from "../src/dates";
 import { html } from "../src/html";
 import { setLang, t } from "../src/i18n";
 import { balance, type Deal } from "../src/mine";
+import { Damaged } from "../src/shapes";
 import { toCsv } from "../src/view";
-import { baselineOf, confirmedUnits, dues, exposure, money, progress, purchaseOf } from "./calc";
+import { orderRows, workbook } from "./book";
+import { baselineOf, confirmedUnits, money, progress, purchaseOf } from "./calc";
 import { approve, editInstalment, editLimits, editOrder, editPlan, editQuote, editScenario, editTarget, guard, keep, notice, open, scenarioById, sure } from "./forms";
 import { receive } from "./inbox";
 import { newOrder, type Channel, type Order, type SavedScenario } from "./model";
@@ -14,11 +16,11 @@ import { editReady, readyActions, readyField } from "./prepare";
 import { blankScenario, fill, forwarderOf, reroute } from "./scenario";
 import { editSet, editShop, filterField, shopActions } from "./shops";
 import { joinCollection, joinNote, readCollections } from "./shelf";
-import { toXlsx, type Cell } from "./sheets";
-import { app, base, forTheSite, fromSite, gameOf, he, instalments, loaded, notes, orders, plan, productName, quotes, rates, rows, scenarios, scores, shelf, short, stageName, targets, unitName } from "./state";
+import { toXlsx } from "./sheets";
+import { app, base, forTheSite, fromSite, gameOf, he, instalments, loaded, notes, orders, plan, rates, rows, scenarios, scores, shelf, short, targets, unitName } from "./state";
 import { w } from "./text";
 import { history, PAGES, ui, VIEWS, waiting, current, type Page } from "./views";
-import { checkBackup, dealsIn, isLocked, joinSettings, KEEP_VERSIONS, KEPT, lock, readSiteFile, siteFile, unlock, Vault, type Backup, type Data, type Db } from "./vault";
+import { checkBackup, dealsIn, isLocked, joinSettings, KEEP_VERSIONS, KEPT, lock, readSiteFile, siteFile, unlock, Vault, whole, type Backup, type Data, type Db } from "./vault";
 
 type Tab = Page | "accounts";
 interface Claude {
@@ -88,28 +90,6 @@ const history_ = (hash: string): void => {
 
 // ---------- Files that leave the page ----------
 
-const headings = (en: string[], heb: string[]): string[] => (he() ? heb : en);
-function orderRows(): Cell[][] {
-  return [
-    headings(["Supplier", "Product", "Unit", "Stage", "Asked", "Allocated", "Received", "Unit price", "Currency", "Total", "Paid", "Still to pay", "Allocation", "Refundable", "Expected arrival", "Tracking", "Cancelled"], ["ספק", "מוצר", "יחידה", "שלב", "כמות מבוקשת", "הוקצה", "התקבל", "מחיר ליחידה", "מטבע", "סך הכול", "שולם", "נותר לשלם", "הקצאה", "ניתן להחזר", "הגעה צפויה", "מעקב", "בוטלה"]),
-    ...orders().map((o): Cell[] => {
-      const b = balance(o);
-      return [o.supplierName, productName(o.product), unitName(o.unit), stageName(o.stage), o.quantity, o.allocated, o.received, o.unitPrice, o.currency, b.total, b.paid, b.due, w(`al.${o.allocation}` as "al.null"), o.refundable === null ? w("unknown") : w(o.refundable ? "yes" : "no"), o.arrivesOn, o.tracking, o.cancelled ? w("yes") : ""];
-    }),
-  ];
-}
-function workbook(): Uint8Array<ArrayBuffer> {
-  const r = (n: number) => Math.round(n * 100) / 100;
-  const b = money(orders(), instalments(), plan(), rates());
-  return toXlsx([
-    { name: w("o.title"), rows: orderRows() },
-    { name: w("pay.title"), rows: [headings(["Date", "Supplier", "Amount", "Currency", "Paid", "Kind"], ["תאריך", "ספק", "סכום", "מטבע", "שולם", "סוג"]), ...dues(orders(), instalments()).map((d): Cell[] => [d.on, d.who, d.amount, d.currency, w(d.paid ? "yes" : "no"), w(d.order ? "kind.orders" : "pay.plan")])] },
-    { name: w("t.title"), rows: [[w("t.product"), w("t.unit"), w("t.quantity"), w("t.requested"), w("t.confirmed"), w("t.bought"), w("t.received"), w("t.missing")], ...targets().map((t): Cell[] => { const p = progress(t, orders()); return [productName(t.product), unitName(t.unit), t.quantity, r(p.requested), r(p.confirmed), r(p.bought), r(p.received), r(p.missing)]; })] },
-    { name: w("p.risk"), rows: [[w("o.supplier"), `${w("m.risk")} (ILS)`, `${w("m.due")} (ILS)`, `${w("e.nonref")} (ILS)`, `${w("e.refunk")} (ILS)`, w("e.open")], ...exposure(orders(), rates()).map((e): Cell[] => [e.name, r(e.atRisk.known), r(e.due.known), r(e.nonRefundable.known), r(e.refundUnknown.known), e.open])] },
-    { name: w("m.budget"), rows: [["", "ILS"], ...([["m.budget", b.budget], ["m.orders", b.orders.known], ["m.shipping", b.shipping.known], ["m.planned", b.planned.known], ["m.left", b.left]] as const).map(([k, v]): Cell[] => [w(k), v === null ? w("unknown") : r(v)])] },
-    { name: w("q.title"), rows: [[w("pay.on"), w("f.supplier"), w("f.code"), w("f.language"), w("f.unit"), w("f.quantity"), w("f.boxPrice"), w("f.casePrice"), w("f.currency"), w("f.deposit"), w("f.shipping"), w("f.expires")], ...quotes().flatMap((q) => q.lines.map((l): Cell[] => [q.at.slice(0, 10), ...(["supplier", "code", "language", "unit"] as const).map((f) => l[f]?.value ?? ""), ...(["quantity", "boxPrice", "casePrice"] as const).map((f) => (l[f] ? Number(l[f].value) : null)), ...(["currency", "deposit", "shipping", "expires"] as const).map((f) => l[f]?.value ?? "")]))] },
-  ], he());
-}
 async function send(name: string, content: string | Uint8Array<ArrayBuffer>): Promise<void> {
   try {
     await app.save!(name, content);
@@ -136,6 +116,7 @@ async function takeSite(file: File): Promise<void> {
     if (now && String(now.updatedAt ?? "") >= String(deal.updatedAt ?? "")) continue;
     const next: Order = { ...newOrder(), ...(now as Partial<Order> | null), ...deal, payments: deal.payments ?? [], arrivesOn: deal.arrivesOn ?? "" };
     if (next.supplier && !next.baseline && balance(next).paid > 0) next.baseline = baselineOf(next.supplier, scores, new Date().toISOString());
+    if (!whole("orders", deal.id, next as unknown as Data)) continue;
     if (await keep("orders", deal.id, next, now, true)) n += 1;
   }
   const old = rows.settings.find((r) => r.id === "siteMeta")?.data as { exported_at?: string } | undefined;
@@ -163,14 +144,15 @@ async function takeSite(file: File): Promise<void> {
   await keep("settings", "siteMeta", { exported_at: joined.exported_at }, base("settings", "siteMeta"), true);
   notice(w("d.site.done", { n, k, c, m }));
 }
+const refusal = (error: unknown): string => (error instanceof Damaged ? w("d.damaged", { what: error.parts.slice(0, 5).join(", ") }) : w("d.bad"));
 async function takeBackup(file: File): Promise<void> {
   let backup: Backup;
   try {
     let content: unknown = JSON.parse(await file.text());
     if (isLocked(content)) content = JSON.parse(await unlock(content, $<HTMLInputElement>("k-lock")?.value ?? ""));
     backup = checkBackup(content);
-  } catch {
-    return notice(w("d.bad"));
+  } catch (error) {
+    return notice(refusal(error));
   }
   notice(w("d.restored", { n: await app.vault!.restore(backup) }));
 }
@@ -245,8 +227,11 @@ const actions: Record<string, (value: string, button: HTMLElement) => unknown> =
     await app.vault!.force(kind, id, e.before!);
     notice(w("saved"));
   }),
-  restore: (v, b) => sure(b, w("d.restore.sure")) && guard(async () => notice(w("d.restored", { n: await app.vault!.restore(await app.vault!.readBackup(v)) }))),
-  excel: () => send(`tcg-ma-private-${today()}.xlsx`, workbook()), csv: () => send(`tcg-ma-orders-${today()}.csv`, toCsv(orderRows())),
+  restore: (v, b) => sure(b, w("d.restore.sure")) && guard(async () => {
+    const backup = await app.vault!.readBackup(v).catch((error: unknown) => notice(refusal(error)));
+    if (backup) notice(w("d.restored", { n: await app.vault!.restore(backup) }));
+  }),
+  excel: () => send(`tcg-ma-private-${today()}.xlsx`, toXlsx(workbook(), he())), csv: () => send(`tcg-ma-orders-${today()}.csv`, toCsv(orderRows())),
   json: () => guard(async () => {
     const password = $<HTMLInputElement>("k-lock").value;
     const text = JSON.stringify(await app.vault!.everything(), null, password ? 0 : 2);

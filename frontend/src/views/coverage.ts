@@ -4,7 +4,7 @@ import { productById, supplierById } from "../data";
 import { formatDate, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, pick, t } from "../i18n";
-import { isDue, lifecycle } from "../lifecycle";
+import { isDue, lifecycle, statusNow } from "../lifecycle";
 import { empty, outside, select, waiting } from "../view";
 import { freshBadge, whyNot } from "./fresh";
 
@@ -22,11 +22,11 @@ const SHOWN = 80;
 export function coverage(params: URLSearchParams): Html {
   const file = lifecycle.file;
   if (!file) return lifecycle.state === "waiting" ? waiting(t("agent.loading"), 9) : empty(t(lifecycle.state === "failed" ? "agent.failed" : "fresh.none"), undefined, "clock");
-  const live = file.records.filter((r) => r.status !== "archived");
-  const current = live.filter((r) => r.status === "fresh" || r.status === "expiring").length;
+  const live = file.records.filter((r) => statusNow(r) !== "archived");
+  const current = live.filter((r) => statusNow(r) === "fresh" || statusNow(r) === "expiring").length;
   const [topic, status] = [params.get("topic") ?? "", params.get("status") ?? ""];
-  const open = live.filter((r) => r.status !== "fresh");
-  const rows = file.records.filter((r) => (!topic || r.topic === topic) && (status ? r.status === status : r.status !== "fresh" && r.status !== "archived"))
+  const open = live.filter((r) => statusNow(r) !== "fresh");
+  const rows = file.records.filter((r) => (!topic || r.topic === topic) && (status ? statusNow(r) === status : statusNow(r) !== "fresh" && statusNow(r) !== "archived"))
     .toSorted((a, b) => b.failures - a.failures || (a.verified_at ?? "").localeCompare(b.verified_at ?? ""));
   const all: [string, string] = ["", t("filter.all")];
   return html`
@@ -34,7 +34,7 @@ export function coverage(params: URLSearchParams): Html {
     <h2 class="sr">${t("cover.topic")}</h2>
     <ul class="cover-cards">${TOPICS.map((k) => {
       const mine = live.filter((r) => r.topic === k);
-      const good = mine.filter((r) => r.status === "fresh" || r.status === "expiring").length;
+      const good = mine.filter((r) => statusNow(r) === "fresh" || statusNow(r) === "expiring").length;
       const day = file.today.topics[k];
       return html`<li class="cover-card"><div class="fresh-head"><h3>${t(`topic.${k}`)}</h3><b>${mine.length ? `${share(good, mine.length)}%` : "–"}</b></div>
         <span class="meter" aria-hidden="true"><i style="width:${share(good, mine.length)}%"></i></span>
@@ -52,8 +52,8 @@ export function coverage(params: URLSearchParams): Html {
       <thead><tr><th>${t("cover.record")}</th><th>${t("cover.topic")}</th><th>${t("cover.status")}</th><th>${t("cover.why")}</th><th>${t("fresh.verified")}</th><th>${t("fresh.next")}</th></tr></thead>
       <tbody>${rows.slice(0, SHOWN).map((r) => {
         const hash = r.record === "supplier" && supplierById.has(r.ref) ? `#/suppliers?id=${r.ref}` : r.record === "opportunity" ? `#/opportunities?id=${encodeURIComponent(r.ref)}` : r.record === "product" && productById.has(r.ref) ? `#/products?id=${r.ref}` : null;
-        return html`<tr><td>${hash ? html`<a href="${hash}">${pick(r.title)}</a>` : outside(r.url, pick(r.title))}</td><td data-label="${t("cover.topic")}">${t(`topic.${r.topic}`)}</td><td>${freshBadge(r.status)}</td><td data-label="${t("cover.why")}">${whyNot(r) ?? "–"}</td>
-          <td data-label="${t("fresh.verified")}">${r.verified_at ? formatStamp(r.verified_at) : t("fresh.never")}</td><td data-label="${t("fresh.next")}">${r.status === "manual" || r.status === "archived" ? "–" : isDue(r) ? t("fresh.next.now") : formatStamp(r.next_check_at)}</td></tr>`;
+        return html`<tr><td>${hash ? html`<a href="${hash}">${pick(r.title)}</a>` : outside(r.url, pick(r.title))}</td><td data-label="${t("cover.topic")}">${t(`topic.${r.topic}`)}</td><td>${freshBadge(statusNow(r))}</td><td data-label="${t("cover.why")}">${whyNot(r) ?? "–"}</td>
+          <td data-label="${t("fresh.verified")}">${r.verified_at ? formatStamp(r.verified_at) : t("fresh.never")}</td><td data-label="${t("fresh.next")}">${statusNow(r) === "manual" || statusNow(r) === "archived" ? "–" : isDue(r) ? t("fresh.next.now") : formatStamp(r.next_check_at)}</td></tr>`;
       })}</tbody></table></div>${rows.length > SHOWN && html`<p class="fine">${t("cover.more", { n: formatNumber(rows.length - SHOWN) })}</p>`}` : html`<p class="quiet">${t("cover.none")}</p>`}
     <h2 class="group-title">${t("cover.today", { date: formatDate(file.today.date) })}</h2>
     ${dayChecks(file.today.topics)}

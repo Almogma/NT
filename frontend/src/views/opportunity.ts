@@ -16,7 +16,7 @@ import { live } from "../live";
 import { convert, showPrice } from "../money";
 import { byPrice, displayCurrency, isOpen, offerKey, toLead } from "../offers";
 import { officialPrice, premiumDetails } from "../premiums";
-import { readingOf } from "../shelves";
+import { flagsNow, readingOf } from "../shelves";
 import { stage } from "../signs";
 import { followButton, link, outside, section, sourceLink } from "../view";
 import { allocationSection } from "./allocation";
@@ -101,7 +101,7 @@ export function opportunityPage(i: Opportunity, all: Opportunity[]): Html {
     <article class="opp-page edge-${i.tier}">
       ${product && stage(i.language, html`<span class="lead-art">${productArt(product, i.unit ?? undefined)}</span>`, { start: language(i.language), end: scoreRing(i, true) })}
       <div class="opp-main">
-        <p class="tags">${tierTag(i)}${stateNow(readingOf(i))}${deadlineTag(i)}${seal(i.status)}${i.flags.map((f) => html`<span class="sign-flag sign-flag-${f}">${t(`opp.flag.${f}`)}</span>`)}</p>
+        <p class="tags">${tierTag(i)}${stateNow(readingOf(i))}${deadlineTag(i)}${seal(i.status)}${flagsNow(i).map((f) => html`<span class="sign-flag sign-flag-${f}">${t(`opp.flag.${f}`)}</span>`)}</p>
         <h1 tabindex="-1">${title}</h1>
         <div class="card-store"><div>${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${i.supplier_name}</bdi>`}<p class="muted">${flag(i.country)} ${countryName(i.country)}</p></div>${supplier && trustLink(supplier)}</div>
         ${reviewsLine(i)}${priceBlock(i)}${evidenceStrip(i)}

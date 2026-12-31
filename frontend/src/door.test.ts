@@ -50,6 +50,13 @@ describe("the price to the door", () => {
     expect(abroad("US").find((w) => w.way === "redbox_us")!.missing).toEqual(["sales_tax"]);
   });
 
+  it("counts no import charge in the USA only when the store's price holds it", () => {
+    const missing = (usa_duty: "included" | "at_checkout" | null, way: string) =>
+      toDoor(offer({ unit: "booster_box", product: box }, { country: "JP", america: true, netherlands: true, rates: [flat("US", 10), flat("NL", 10)], usa_duty }), rates)!.ways.find((w) => w.way === way)!.missing.includes("transit_import");
+    expect(["included", "at_checkout", null].map((paid) => missing(paid as "included", "redbox_us"))).toEqual([false, true, true]);
+    expect(missing("included", "redbox_eu")).toBe(true);
+  });
+
   it("warns of a commercial import, and that ShipMyCards does not name Israel", () => {
     const ways = toDoor(offer({ price: { amount: 1200, currency: "USD" }, unit: "booster_case", product: box }, { country: "US", america: true, netherlands: false, rates: [free("US", 75)] }), rates)!.ways;
     expect(Object.fromEntries(ways.map((w) => [w.way, w.warnings]))).toEqual({ redbox_us: ["commercial_rules"], shipmycards: ["israel_unconfirmed", "commercial_rules"] });

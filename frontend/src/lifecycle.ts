@@ -1,5 +1,6 @@
 /** How current each record is. A large file, so it is read only when a page that shows it opens. */
 import { fetchFreshness, type Freshness, type FreshRecord } from "./agent";
+import { tooOld } from "./freshness";
 import { rerender } from "./view";
 
 export const lifecycle = { file: null as Freshness | null, state: "waiting" as "waiting" | "ready" | "none" | "failed" };
@@ -33,5 +34,7 @@ export function needFreshness(root: HTMLElement): void {
 
 export const recordsOf = (record: FreshRecord["record"] | FreshRecord["record"][], ref: string): FreshRecord[] =>
   lifecycle.file?.records.filter((r) => r.ref === ref && ([] as string[]).concat(record).includes(r.record)) ?? [];
+/** What it is now. The file says what it was when it was written, and a record whose time passed hours ago is no longer current. */
+export const statusNow = (r: FreshRecord): FreshRecord["status"] => ((r.status === "fresh" || r.status === "expiring") && tooOld(r.next_check_at) ? "stale" : r.status);
 /** Past its time, and nobody has looked again. */
 export const isDue = (r: FreshRecord): boolean => r.status !== "manual" && r.status !== "archived" && Date.parse(r.next_check_at) <= Date.now();

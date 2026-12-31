@@ -70,6 +70,7 @@ export const msrp = {
   "msrp.highest": ["Highest", "הגבוה"],
   "msrp.average": ["Average", "ממוצע"],
   "msrp.average.premium": ["Average premium", "פער ממוצע"],
+  "price.deposit.only": ["Deposit only", "מקדמה בלבד"],
   "msrp.sellers": ["Sellers", "מוכרים"],
   "msrp.bylanguage": ["Average premium by edition", "פער ממוצע לפי מהדורה"],
   "msrp.bylanguage.none": ["No listing of this edition can be measured yet.", "עוד אי אפשר למדוד אף מודעה של המהדורה הזאת."],

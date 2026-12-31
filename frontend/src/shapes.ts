@@ -1,25 +1,32 @@
 /** What each kept value must look like. A browser or a backup file may hold anything, and one wrong value must not stop the page. */
-type Check = (value: unknown) => boolean;
+export type Check = (value: unknown) => boolean;
 type Shape = { list: Check } | { map: Check } | { fields: Record<string, Check> } | { one: Check };
 
-const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
-const text: Check = (v) => typeof v === "string";
-const number: Check = (v) => typeof v === "number" && Number.isFinite(v);
-const flag: Check = (v) => typeof v === "boolean";
-const code: Check = (v) => typeof v === "string" && /^[A-Z]{3}$/.test(v);
-const moment: Check = (v) => typeof v === "string" && !Number.isNaN(Date.parse(v));
-const among = (...allowed: string[]): Check => (v) => allowed.includes(v as string);
+export const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+export const text: Check = (v) => typeof v === "string";
+export const number: Check = (v) => typeof v === "number" && Number.isFinite(v);
+export const flag: Check = (v) => typeof v === "boolean";
+export const code: Check = (v) => typeof v === "string" && /^[A-Z]{3}$/.test(v);
+export const moment: Check = (v) => typeof v === "string" && !Number.isNaN(Date.parse(v));
+export const among = (...allowed: string[]): Check => (v) => allowed.includes(v as string);
 /** An empty date field is kept as "". */
-const day: Check = (v) => v === "" || moment(v);
+export const day: Check = (v) => v === "" || moment(v);
 /** Null, or missing in what an older version of the page kept. */
-const maybe = (check: Check): Check => (v) => v === null || v === undefined || check(v);
-const list = (check: Check): Check => (v) => Array.isArray(v) && v.every(check);
-const map = (check: Check): Check => (v) => isObject(v) && Object.values(v).every(check);
-const has = (fields: Record<string, Check>): Check => (v) => isObject(v) && Object.entries(fields).every(([key, check]) => check(v[key]));
+export const maybe = (check: Check): Check => (v) => v === null || v === undefined || check(v);
+export const list = (check: Check): Check => (v) => Array.isArray(v) && v.every(check);
+export const map = (check: Check): Check => (v) => isObject(v) && Object.values(v).every(check);
+export const has = (fields: Record<string, Check>): Check => (v) => isObject(v) && Object.entries(fields).every(([key, check]) => check(v[key]));
 
 const texts = list(text);
-const money = has({ amount: number, currency: code });
+export const money = has({ amount: number, currency: code });
 const goods = { product: text, unit: text };
+
+/** A purchase in the calculator. What is missing is filled in when it opens. */
+const DRAFT: Record<string, Check> = {
+  lines: list(has({ label: text, quantity: number, price: money })), shipping: maybe(money), paymentFeePercent: maybe(number), conversionFeePercent: maybe(number), dutyPercent: maybe(number),
+  vatPercent: maybe(number), payOn: day, expectedOn: day, depositPercent: maybe(number), rateShiftPercent: number, shippingOptions: list(has({ name: text, price: money })),
+};
+const purchase: Check = (v) => isObject(v) && Object.entries(v).every(([key, x]) => DRAFT[key]?.(x) ?? true);
 
 const SHAPES: Record<string, Shape> = {
   blocked: { list: text }, bookmarks: { list: text }, recent: { list: text }, homeHidden: { list: text }, homeAdded: { list: text },
@@ -33,7 +40,7 @@ const SHAPES: Record<string, Shape> = {
   deals: {
     list: has({
       id: text, supplier: maybe(text), supplierName: text, ...goods, currency: code, stage: text, createdAt: moment, updatedAt: moment, arrivesOn: maybe(day), followUpOn: maybe(day),
-      quantity: maybe(number), allocated: maybe(number), unitPrice: maybe(number), deposit: maybe(number), paid: maybe(number), refunded: maybe(number),
+      quantity: maybe(number), allocated: maybe(number), unitPrice: maybe(number), deposit: maybe(number), paid: maybe(number), refunded: maybe(number), refundFor: maybe(among("owed", "goodwill")),
       payments: maybe(list(has({ id: text, due: day, amount: maybe(number), paid: flag }))), log: list(has({ at: moment, text })),
     }),
   },
@@ -43,14 +50,9 @@ const SHAPES: Record<string, Shape> = {
       values: list(has({ id: text, on: day, amount: number, currency: code, basis: text })), sales: list(has({ id: text, on: day, quantity: number, price: number, currency: code, fees: maybe(number) })),
     }),
   },
-  notes: { map: text }, layouts: { map: text }, watches: { map: texts }, rateOverrides: { map: number }, scenarios: { map: isObject }, reviewed: { map: has({ verdict: text, at: moment }) },
+  notes: { map: text }, layouts: { map: text }, watches: { map: texts }, rateOverrides: { map: number }, scenarios: { map: purchase }, reviewed: { map: has({ verdict: text, at: moment }) },
   follows: { fields: { product: texts, country: texts, channel: texts, opportunity: texts } },
-  draft: {
-    fields: {
-      lines: list(has({ label: text, quantity: number, price: maybe(money) })), shipping: maybe(money), paymentFeePercent: maybe(number), conversionFeePercent: maybe(number), dutyPercent: maybe(number),
-      vatPercent: maybe(number), payOn: day, expectedOn: day, depositPercent: maybe(number), rateShiftPercent: number, shippingOptions: list(has({ name: text, price: money })),
-    },
-  },
+  draft: { fields: DRAFT },
   hotPrefs: { fields: { all: isObject, products: map(isObject) } },
   launch: { fields: { stores: map(texts), budget: texts } },
   routes: { fields: { purpose: text, insured: flag, carrier: maybe(text), storageDays: maybe(number), shops: map(isObject), mine: map(isObject), through: list(isObject) } },
@@ -75,3 +77,16 @@ export function usable(key: string, value: unknown): unknown {
 }
 /** Whether nothing in it is damaged. */
 export const sound = (key: string, value: unknown): boolean => JSON.stringify(usable(key, value)) === JSON.stringify(value);
+/** A file whose record is damaged. `parts` names them. */
+export class Damaged extends Error {
+  constructor(readonly parts: string[]) {
+    super(`Damaged: ${parts.join(", ")}`);
+  }
+}
+/** The name of a kept value, with how many of its records are damaged when only some are. */
+export function damageOf(key: string, value: unknown): string | null {
+  if (sound(key, value)) return null;
+  const left = usable(key, value);
+  const [all, good] = [value, left].map((v) => (Array.isArray(v) ? v.length : isObject(v) ? Object.keys(v).length : 0));
+  return all && left !== undefined ? `${key} (${all - good!}/${all})` : key;
+}

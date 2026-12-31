@@ -3,7 +3,7 @@ import { relativeDays, formatMonth, today } from "../src/dates";
 import { href, html, type Html } from "../src/html";
 import { formatNumber, t } from "../src/i18n";
 import { balance } from "../src/mine";
-import { active, alerts, committed, delivered, dues, exposure, firmness, logOf, money, progress, purchases, timeline, totals, unscheduled, type Alert, type Budget, type Exposure } from "./calc";
+import { active, alerts, committed, delivered, dues, exposure, firmness, logOf, money, owedBack, progress, purchases, stillDue, timeline, totals, unscheduled, type Alert, type Budget, type Exposure } from "./calc";
 import { CHANNELS, QUOTE_FIELDS, type Order, type Quote, type QuoteLine, type SavedScenario } from "./model";
 import { atLeast, missingText, outcomeCard, percent } from "./parts";
 import { findingText } from "../src/identity";
@@ -43,7 +43,7 @@ function sentence(a: Alert): string {
   const f: Alert["facts"] = { ...a.facts, limit: limits().share };
   for (const k of ["on", "checked"]) if (k in f) f[k] = f[k] ? day(String(f[k])) : w("undated");
   if (a.kind === "payment_overdue") f.amount = f.amount === "" ? w("unknown") : cash(Number(f.amount), String(f.currency));
-  if (a.kind === "refund_due") f.amount = cash(Number(f.amount), String(f.currency));
+  if (a.kind === "refund_due" || a.kind === "overpaid") f.amount = cash(Number(f.amount), String(f.currency));
   if (a.kind.startsWith("share_")) f.amount = ils(Number(f.amount));
   if (f.topic) f.topic = w(`topic.${f.topic}` as Word);
   if (f.status) f.status = site(`vendor.${f.status as "high_risk"}`);
@@ -144,16 +144,21 @@ function months(): Html {
   const list = timeline(orders(), instalments(), today(), lastRelease(), rates());
   const most = Math.max(1, ...list.map((m) => m.open.known + m.paid.known));
   return html`<div class="row k-key"><span><i class="a"></i>${w("pay.open")}</span><span><i class="b"></i>${w("pay.paid")}</span></div>
-    <ol class="k-months">${list.map((m) => html`<li><details ${m.month === today().slice(0, 7) && m.dues.length > 0 && "open"}><summary><span class="k-when">${formatMonth(`${m.month}-01`)}</span>${bar([{ share: (100 * m.open.known) / most, tone: "a" }, { share: (100 * m.paid.known) / most, tone: "b" }], `${w("pay.open")}: ${ils(m.open.known)}, ${w("pay.paid")}: ${ils(m.paid.known)}`)}<b>${m.dues.length ? ils(m.open.known) : w("pay.empty")}</b></summary>
+    <ol class="k-months">${list.map((m) => html`<li><details ${m.month === today().slice(0, 7) && m.dues.length > 0 && "open"}><summary><span class="k-when">${formatMonth(`${m.month}-01`)}</span>${bar([{ share: (100 * m.open.known) / most, tone: "a" }, { share: (100 * m.paid.known) / most, tone: "b" }], `${w("pay.open")}: ${ils(m.open.known)}, ${w("pay.paid")}: ${ils(m.paid.known)}`)}${m.dues.length ? html`<span class="k-sum">${sum(m.open)}</span>` : html`<b>${w("pay.empty")}</b>`}</summary>
       ${m.dues.length > 0 && html`<ul class="k-list">${m.dues.map((d) => html`<li><button type="button" class="k-row" data-do="${d.order ? "order" : "instalment"}" data-value="${d.order ?? d.instalment}"><span><bdi>${d.who}</bdi><small class="muted">${day(d.on)}${!d.order && `, ${w("pay.plan")}`}${d.paid && `, ${w("pay.paid")}`}</small></span><b>${cash(d.amount, d.currency)}</b></button></li>`)}</ul>`}${m.open.unknown + m.paid.unknown > 0 && html`<small class="muted">${w("unknown.count", { n: m.open.unknown + m.paid.unknown })}</small>`}</details></li>`)}</ol>
     ${orders().filter((o) => committed(o) && !delivered(o) && (unscheduled(o) ?? 0) > 0.005).map((o) => html`<p class="note warn">${w("pay.unscheduled")}: <bdi>${o.supplierName}</bdi>, ${cash(unscheduled(o), o.currency)}</p>`)}`;
 }
+/** What is still to pay, or what has to come back. */
+export const dueFacts = (o: Order): Html => {
+  const back = owedBack(o);
+  return html`${!o.cancelled && !back.length && fact(w("o.due"), html`<b>${cash(stillDue(o), o.currency)}</b>`)}${back.length > 0 && fact(w("o.back"), html`<b>${back.map(cashOf).join(" + ")}</b>`)}`;
+};
 function orderCard(o: Order): Html {
   const b = balance(o);
   return html`<article class="card ${o.cancelled && "k-off"}"><div class="row between"><h3><bdi>${o.supplierName}</bdi></h3>${pill(o.cancelled ? w("o.cancelled") : stageName(o.stage))}</div>
     <p>${o.quantity !== null && `${formatNumber(o.quantity)} × `}${unitName(o.unit)}, <bdi>${short(o.product)}</bdi></p>
     <div class="row">${pill(`${w("o.allocation")}: ${w(`al.${o.allocation}` as Word)}`, { firm: "good", soft: "warn", unknown: "" }[firmness(o.allocation)])}${premiumPill(above({ product: o.product, unit: o.unit, price: o.unitPrice, currency: o.currency, supplier: o.supplier }, rates()))}${o.followUpOn && active(o) && !delivered(o) && pill(w("o.followup", { when: relativeDays(today(), o.followUpOn) }), o.followUpOn <= today() ? "warn" : "")}</div>
-    <dl class="f">${fact(w("o.total"), cash(b.total, o.currency))}${fact(w("pay.paid"), cash(b.paid, o.currency))}${fact(w("o.due"), html`<b>${cash(b.due, o.currency)}</b>`)}${o.allocated !== null && fact(w("o.allocated"), `${formatNumber(o.allocated)}${o.quantity !== null ? ` / ${formatNumber(o.quantity)}` : ""}`)}${o.arrivesOn && fact(w("o.arrives"), day(o.arrivesOn))}${fact(w("o.shipping"), cashOf(o.shipping))}</dl>
+    <dl class="f">${fact(w("o.total"), cash(b.total, o.currency))}${fact(w("pay.paid"), cash(b.paid, o.currency))}${dueFacts(o)}${o.allocated !== null && fact(w("o.allocated"), `${formatNumber(o.allocated)}${o.quantity !== null ? ` / ${formatNumber(o.quantity)}` : ""}`)}${o.arrivesOn && fact(w("o.arrives"), day(o.arrivesOn))}${fact(w("o.shipping"), cashOf(o.shipping))}</dl>
     <div class="foot">${button("order", w("edit"), o.id)}</div></article>`;
 }
 /** Several things bought together from one store, under one order number. */
@@ -167,7 +172,7 @@ function purchaseCard(all: Order[]): Html {
   return html`<article class="card k-purchase ${!live.length && "k-off"}"><div class="row between"><h3><bdi>${o.supplierName}</bdi></h3>${pill(live.length ? (stage ? stageName(stage) : w("o.title")) : w("o.cancelled"), stage && live.length ? "good" : "")}</div>
     <p class="muted">${w("o.number")}: <bdi>${o.number}</bdi></p>
     <ul class="k-list">${all.map((x) => html`<li><button type="button" class="k-row" data-do="order" data-value="${x.id}"><span><bdi>${productName(x.product)}</bdi><small class="muted">${x.quantity !== null && `${formatNumber(x.quantity)} × `}${unitName(x.unit)}${x.cancelled && `, ${w("o.cancelled")}`}${!stage && `, ${stageName(x.stage)}`}${productById.get(x.product)?.release_date && `, ${w("o.release", { on: day(productById.get(x.product)!.release_date!) })}`}</small></span><b>${cash(balance(x).total, x.currency)}</b></button></li>`)}</ul>
-    <dl class="f">${fact(w("o.goods"), cashOf(sums.goods))}${fact(w("o.postage"), cashOf(sums.shipping))}${fact(w("o.total"), html`<b>${cashOf(sums.total)}</b>`)}${fact(w("pay.paid"), cashOf(sums.paid))}${arrives && fact(w("o.arrives"), day(arrives))}${dispute && fact(w("o.dispute"), day(dispute))}</dl>
+    <dl class="f">${fact(w("o.goods"), cashOf(sums.goods))}${fact(w("o.postage"), cashOf(sums.shipping))}${fact(w("o.total"), html`<b>${cashOf(sums.total)}</b>`)}${fact(w("pay.paid"), cashOf(sums.paid))}${all.some((x) => owedBack(x).length) && fact(w("o.back"), html`<b>${all.flatMap(owedBack).map(cashOf).join(" + ")}</b>`)}${arrives && fact(w("o.arrives"), day(arrives))}${dispute && fact(w("o.dispute"), day(dispute))}</dl>
     ${live.length > 0 && allocation !== null && html`<div class="row">${pill(`${w("o.allocation")}: ${w(`al.${allocation}` as Word)}`, firmness(allocation) === "firm" ? "good" : "warn")}</div>`}
     ${log.length > 0 && html`<details><summary>${w("o.log")}</summary><ul>${log.slice(0, 12).map((l) => html`<li><small class="muted">${l.at.slice(0, 10)}</small> <span dir="auto">${l.text}</span></li>`)}</ul></details>`}</article>`;
 }
@@ -211,7 +216,7 @@ function exposureCard(e: Exposure): Html {
   const s = ui.by === "supplier" ? supplierById.get(e.key) : undefined;
   const now = s ? scores(s.id) : null;
   const note = s && (fromSite().notes as Record<string, string> | undefined)?.[s.id];
-  return html`<article class="card"><div class="row between"><h3><bdi>${ui.by === "country" ? country(e.key || null) : e.name}</bdi></h3><span class="k-price">${e.atRisk.known || !e.atRisk.unknown ? ils(e.atRisk.known) : w("unknown")}</span></div>
+  return html`<article class="card"><div class="row between"><h3><bdi>${ui.by === "country" ? country(e.key || null) : e.name}</bdi></h3><div class="k-price">${sum(e.atRisk)}</div></div>
     ${bar([{ share: e.share, tone: "a" }], w("e.share", { n: Math.round(e.share) }))}<p class="small muted">${w("e.share", { n: Math.round(e.share) })}${ui.by === "supplier" && `, ${country(e.country)}`}</p>
     ${now && html`<p>${now.score === null ? w("e.noscore") : w("e.score", { n: now.score })}</p>`}
     <dl class="f">${fact(w("m.deposits"), sum(e.deposits))}${fact(w("m.due"), sum(e.due))}${(e.refund.known > 0 || e.refund.unknown > 0) && fact(w("m.refund"), sum(e.refund))}${fact(w("e.nonref"), sum(e.nonRefundable))}${fact(w("e.refunk"), sum(e.refundUnknown))}${fact(w("e.open"), e.open)}${fact(w("e.prepaid"), e.prepaid)}${fact(w("e.softs"), e.soft)}${e.units.length > 0 && fact(w("e.waiting"), e.units.map((u) => `${formatNumber(u.quantity)} × ${unitName(u.unit)} ${short(u.product)}`).join(", "))}</dl>
@@ -237,7 +242,7 @@ function difference(before: Data | null, after: Data | null): [string, unknown, 
   const keys = new Set([...Object.keys(before ?? {}), ...Object.keys(after ?? {})]);
   return [...keys].filter((k) => !HIDE.has(k) && JSON.stringify(before?.[k]) !== JSON.stringify(after?.[k])).map((k) => [k, before?.[k], after?.[k]]);
 }
-const FIELD: Partial<Record<string, Word>> = { supplierName: "o.supplier", stage: "o.stage", quantity: "t.quantity", allocated: "o.allocated", received: "o.received", unitPrice: "o.price", currency: "pay.currency", deposit: "o.deposit", paid: "pay.paid", refunded: "o.refunded", payments: "o.payments", shipping: "o.shipping", allocation: "o.allocation", refundable: "o.refundable", confirmBy: "o.confirmby", arrivesOn: "o.arrives", followUpOn: "o.follow", product: "t.product", unit: "t.unit", budget: "m.budget", maxPremium: "plan.premium", suppliers: "plan.suppliers", name: "s.name", amount: "pay.amount", due: "pay.on", cancelled: "o.cancelled", number: "o.number", disputeBy: "o.dispute", shippingPaid: "o.postage.paid", stores: "g.stores", text: "n.title" };
+const FIELD: Partial<Record<string, Word>> = { supplierName: "o.supplier", stage: "o.stage", quantity: "t.quantity", allocated: "o.allocated", received: "o.received", unitPrice: "o.price", currency: "pay.currency", deposit: "o.deposit", paid: "pay.paid", refunded: "o.refunded", refundFor: "o.refundfor", payments: "o.payments", shipping: "o.shipping", allocation: "o.allocation", refundable: "o.refundable", confirmBy: "o.confirmby", arrivesOn: "o.arrives", followUpOn: "o.follow", product: "t.product", unit: "t.unit", budget: "m.budget", maxPremium: "plan.premium", suppliers: "plan.suppliers", name: "s.name", amount: "pay.amount", due: "pay.on", cancelled: "o.cancelled", number: "o.number", disputeBy: "o.dispute", shippingPaid: "o.postage.paid", stores: "g.stores", text: "n.title" };
 interface Entry { id: string; at: string; path: string; before: Data | null; deleted: boolean }
 export const history = (): Entry[] => rows.history.map((r) => ({ id: r.id, ...(r.data as unknown as Omit<Entry, "id">) })).toSorted((a, b) => b.id.localeCompare(a.id));
 /** What a record looked like after this change: what the next change replaced, or what is there now. */

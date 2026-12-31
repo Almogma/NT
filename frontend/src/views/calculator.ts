@@ -50,12 +50,13 @@ function result(): Html {
   const cost = orderCost(draft);
   if (!cost) return html`<p class="warn">${t("calc.norate")}</p>`;
   const usd = (ils: number) => convert({ amount: ils, currency: "ILS" }, "USD", table);
-  const line = (label: string, value: number | null, className = "") => {
+  const line = (label: string, value: number | null, className = "", least = false) => {
     const dollars = value === null ? null : usd(value);
+    const sum = (amount: number, currency: string) => (least ? t("routes.atleast", { amount: formatMoney(amount, currency) }) : formatMoney(amount, currency));
     return html`<tr class="${className}">
       <th scope="row">${label}</th>
-      <td class="num">${value === null ? t("unknown") : formatMoney(value, "ILS")}</td>
-      <td class="num">${dollars === null ? "" : formatMoney(dollars, "USD")}</td>
+      <td class="num">${value === null ? t("unknown") : sum(value, "ILS")}</td>
+      <td class="num">${dollars === null ? "" : sum(dollars, "USD")}</td>
     </tr>`;
   };
   const n = units(draft);
@@ -69,7 +70,7 @@ function result(): Html {
       <tbody>
         ${rowsOf(cost).map(([label, value]) => line(label, value))}
         ${line(t(cost.complete ? "calc.total" : "calc.total.sofar"), cost.total, "total")}
-        ${n > 1 && line(t("calc.each"), cost.total / n)}
+        ${n > 1 && line(t("calc.each"), cost.total / n, "", !cost.complete)}
       </tbody>
     </table>
     <p class="fine">${t("calc.original", { amounts: byCurrency.join(" + ") })}</p>
@@ -146,7 +147,7 @@ function saved(): Html | null {
   return html`<h2>${t("calc.saved.title")}</h2>
     <ul class="scenarios">${rows.map(
       ({ name, cost, each }) => html`<li>
-        <div><b>${name}</b><span>${cost ? atLeast(cost, cost.total) : t("calc.rates.norate")}${each !== null && html` (${t("calc.each")}: ${formatMoney(Math.round(each), "ILS")})`}</span>
+        <div><b>${name}</b><span>${cost ? atLeast(cost, cost.total) : t("calc.rates.norate")}${each !== null && html` (${t("calc.each")}: ${atLeast(cost!, Math.round(each))})`}</span>
           ${cost && !cost.complete && html`<span class="muted">${t("calc.saved.missing", { parts: partsText(cost) })}</span>`}
           ${rows.length > 1 && cost?.complete && each === best && html`<span class="tag strong">${t("calc.saved.best")}</span>`}</div>
         <button type="button" class="small" data-open="${name}">${t("do.open")}</button>

@@ -1,4 +1,5 @@
 import type { Least, Rate } from "../src/door";
+import type { UsaDuty } from "../src/data";
 
 /** What the monitoring publishes for the bot on the live-data branch. Null means not known, and is never guessed. */
 export interface Words {
@@ -40,6 +41,8 @@ export interface Shipping {
   rates?: Rate[] | null;
   /** The smallest order it takes, when it says a figure. */
   minimum?: Least | null;
+  /** Who pays the import charges of the USA. Missing when the shop does not say. */
+  usa_duty?: UsaDuty | null;
 }
 export interface Card {
   id: string;

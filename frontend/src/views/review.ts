@@ -15,7 +15,7 @@ const KINDS = ["risk", "conflict", "price", "identity", "promising", "stale"] as
 function name(r: Review): Html {
   const item = r.offer && research.opportunities?.items.find((i) => i.id === r.offer);
   const store = supplierById.get(r.supplier ?? "");
-  return html`${item && html`<a href="#/opportunities?id=${encodeURIComponent(item.id)}">${opportunityName(item)}</a>, `}${store ? html`<a href="#/suppliers?id=${store.id}">${store.name}</a> ${flag(store.country)}` : item && html`<bdi>${item.supplier_name}</bdi>`}`;
+  return html`${item && html`<a href="#/opportunities?id=${encodeURIComponent(item.id)}">${opportunityName(item)}</a>, `}${store ? html`<a href="#/suppliers?id=${store.id}">${store.name}</a> ${flag(store.country)}` : html`<bdi>${item ? item.supplier_name : new URL(r.url).hostname.replace(/^www\./, "")}</bdi>`}`;
 }
 const because = (r: Review): string => r.because.map((b) => (r.kind === "risk" ? signalName(b) : term("why", b))).join(". ");
 
@@ -34,7 +34,7 @@ export function reviewTab(params: URLSearchParams): Html {
   const decided = file.reviews.filter((r) => r.id in done);
   return html`<p>${t("review.lead")}</p>
     ${segments(t("review.title"), [{ text: `${t("filter.all")} ${formatNumber(open.length)}`, hash: link("agents", params, { kind: "" }), on: !kind }, ...KINDS.filter((k) => open.some((r) => r.kind === k)).map((k) => ({ text: `${t(`review.kind.${k}` as Key)} ${formatNumber(open.filter((r) => r.kind === k).length)}`, hash: link("agents", params, { kind: k }), on: k === kind }))])}
-    ${shown.length ? html`<ul class="review-list">${shown.map(row)}</ul>` : html`<p class="quiet">${t("review.none")}</p>`}
+    ${shown.length ? html`<h2 class="sr">${t("review.title")}</h2><ul class="review-list">${shown.map(row)}</ul>` : html`<p class="quiet">${t("review.none")}</p>`}
     ${decided.length > 0 && html`<details><summary>${t("review.done")} <span class="tab-count">${formatNumber(decided.length)}</span></summary><ul class="review-list">${decided.map((r) => html`<li class="review-item"><div><h3>${name(r)}</h3><p>${t(`review.${done[r.id]!.verdict}`)}. <time class="muted">${formatStamp(done[r.id]!.at)}</time></p></div><button type="button" class="small" data-decide="" data-id="${r.id}">${t("review.undo")}</button></li>`)}</ul></details>`}`;
 }
 

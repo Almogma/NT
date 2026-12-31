@@ -145,8 +145,8 @@ async function refreshCloud(): Promise<FeedItem[]> {
 
 const CLOUD_EVERY = 5 * 60_000;
 
-/** Follows a backend that serves this page, and otherwise what the scheduled job publishes. */
-export function connect(onChange: (news: FeedItem[]) => void, onRadar = () => false): void {
+/** Follows a backend that serves this page, and otherwise what the scheduled job publishes. "onNothing": the job has not published yet. */
+export function connect(onChange: (news: FeedItem[]) => void, onRadar = () => false, onNothing = () => {}): void {
   function lost(): void {
     if (live.worker === "lost") return;
     Object.assign(live, { worker: "lost", trusted: false });
@@ -171,7 +171,7 @@ export function connect(onChange: (news: FeedItem[]) => void, onRadar = () => fa
       checking = true;
       last = performance.now();
       // Offline or unreachable: what was read before stays, and its age says how old it is.
-      refreshCloud().then((news) => live.connected && onChange(news)).catch(() => {
+      refreshCloud().then((news) => (live.connected ? onChange(news) : onNothing())).catch(() => {
         if (!live.connected && !live.failed) {
           live.failed = true;
           onChange([]);

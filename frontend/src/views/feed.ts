@@ -3,7 +3,7 @@ import { addDays, formatDate, formatStamp, today } from "../dates";
 import { editFind } from "../findform";
 import { allPosts, findOf, finds } from "../finds";
 import { html, type Html } from "../html";
-import { formatNumber, own, pick, t, term } from "../i18n";
+import { formatNumber, own, pick, t, term, tn } from "../i18n";
 import { icon, platformIcon, type Icon } from "../icons";
 import { countryName, countryWords, flag, language, languageName, productLabel, seal } from "../labels";
 import { live, liveSummary, type FeedItem } from "../live";
@@ -11,7 +11,7 @@ import { itemPremium } from "../premiums";
 import { storeHas } from "../stock";
 import { channelById, isClosed, postCard } from "../posts";
 import { channels, type Channel, type Post } from "../social";
-import { empty, followButton, header, link, outside, params as current, saveListButton, select, sourceLink, stockToggle, tabs, type View } from "../view";
+import { empty, firstOf, followButton, header, link, outside, params as current, saveListButton, select, sourceLink, stockToggle, tabs, type View } from "../view";
 
 const isOfficial = (item: { status: string }) => item.status === "verified";
 
@@ -77,6 +77,7 @@ function entries(params: URLSearchParams): Entry[] {
 /** What a saved list counts. Communities are a directory, not news, so they stay out. */
 export const feedIds = (params: URLSearchParams): string[] => entries(params).map((e) => e.id);
 
+const SHOWN = 30;
 const MORE = ["platform", "country", "product", "status", "when", "open"];
 
 function updates(params: URLSearchParams): Html {
@@ -106,7 +107,7 @@ function updates(params: URLSearchParams): Html {
       </div></details>
       ${saveListButton()}
     </form>
-    ${items.length ? html`<ol class="posts feed">${items.map((i) => i.card())}</ol>` : empty(t("feed.none"), { text: t("do.clear.filters"), hash: "#/feed" })}
+    ${items.length ? firstOf(items, SHOWN, (some) => html`<ol class="posts feed">${some.map((i) => i.card())}</ol>`, (n) => tn("prices.rest", n)) : empty(t("feed.none"), { text: t("do.clear.filters"), hash: "#/feed" })}
   `;
 }
 

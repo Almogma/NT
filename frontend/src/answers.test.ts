@@ -26,7 +26,7 @@ it("reads the edition, the unit, the code and the country", () => {
 
 it("gives a source and a time for every fact from the research", () => {
   for (const q of ["cheapest", "paypal", "distributors", "allocation", "closing", "israel", "release"] as const) {
-    const found = answer(ask[`ask.q.${q}`][0]);
+    const found = answer(ask[`ask.q.${q}`][0].replace("{code}", "NT-01"));
     if (!found || "store" in found) throw new Error(q);
     expect(found.facts.length, q).toBeGreaterThan(0);
     for (const f of found.facts) {
@@ -94,7 +94,8 @@ it("keeps every condition of the question, or says which it left out", () => {
     for (const f of said(asked).facts) expect(supplierById.get(f.hash!.split("=")[1]!)!.country).toBe("IL");
   }
   expect(said("Who ships to Israel quickly?").unread).toEqual(["quickly"]);
-  expect(said("Which risks need a review for NT-01?").unread).toContain("NT-01");
+  // A product changes what is asked, so leaving it out is a reason to refuse.
+  refused("Which risks need a review for NT-01?", /cannot take this into account: NT-01/);
 });
 
 it("reads the name of a store as a name, and common words as words", () => {

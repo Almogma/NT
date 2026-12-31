@@ -51,20 +51,20 @@ export interface Answer {
   facts: Fact[];
   /** What the records do not say. */
   gap: string | null;
-  /** Words of the question that the answer does not take into account. */
+  /** Words of the question that the answer leaves out, and that do not change it. Any other one is a reason to refuse. */
   unread: string[];
 }
 
 const storeFits = (s: Scope) => (x: Supplier): boolean =>
-  (!s.country || x.country === s.country) && (!s.ships || shippingStatus(x) === "confirmed") && (!s.paypal || takesPaypal(x) === true)
+  (!s.country || (x.country === s.country) !== Boolean(s.elsewhere) && x.country !== null) && (s.ships === undefined || shippingStatus(x) === (s.ships ? "confirmed" : "no")) && (s.paypal === undefined || takesPaypal(x) === s.paypal)
   && (s.trust !== "official" || x.status === "verified_supplier") && (s.trust !== "scored" || (credibilityOf(x.id).score ?? 0) >= SCORED);
 const inScope = (s: Scope) => (o: Offer): boolean => {
   const l = toLead(o);
-  return storeFits(s)(l.supplier) && (!s.named || nameOf(l.product.name) === s.named) && (!s.stocked || o.state === "in_stock") && (!s.language || l.product.language === s.language) && (!s.unit || o.unit === s.unit) && (!s.product || l.product.code === s.product);
+  return storeFits(s)(l.supplier) && (!s.named || nameOf(l.product.name) === s.named) && (!s.stocked || o.state === "in_stock") && (!s.preorder || o.state === "preorder") && (!s.language || l.product.language === s.language) && (!s.unit || o.unit === s.unit) && (!s.product || l.product.code === s.product);
 };
 /** The stores a question is about. One that names a product is about stores where it can be ordered. */
 const storesIn = (s: Scope): Supplier[] => {
-  const selling = s.product || s.named || s.unit || s.language || s.stocked ? new Set(offers.filter((o) => isOpen(o) && inScope(s)(o)).map((o) => o.supplier)) : null;
+  const selling = s.product || s.named || s.unit || s.language || s.stocked || s.preorder ? new Set(offers.filter((o) => isOpen(o) && inScope(s)(o)).map((o) => o.supplier)) : null;
   return shownSuppliers.filter((x) => storeFits(s)(x) && (!selling || selling.has(x.id)));
 };
 const trust = (s: Supplier): string => {
@@ -85,7 +85,14 @@ const storeFact = (s: Supplier, value: string, claim: Claim | undefined): Fact =
 });
 const byTrust = (a: Supplier, b: Supplier): number => (credibilityOf(b.id).score ?? -1) - (credibilityOf(a.id).score ?? -1) || a.name.localeCompare(b.name);
 
-type Body = Pick<Answer, "say" | "facts" | "gap"> & { kind?: Kind };
+/** Stores that may refuse PayPal, or shipping to Israel, without saying so are not counted as refusing. */
+const silence = (s: Scope): string | null => {
+  const asked = (test: (x: Supplier) => boolean): number => storesIn({ ...s, ships: undefined, paypal: undefined }).filter(test).length;
+  if (s.paypal === false) return tn("ask.silent", asked((x) => takesPaypal(x) === null && (s.ships !== true || shippingStatus(x) === "confirmed")));
+  return s.ships === false ? tn("ask.silent", asked((x) => !["confirmed", "no"].includes(shippingStatus(x)))) : null;
+};
+
+type Body = Pick<Answer, "say" | "facts" | "gap"> & { kind?: Kind; about?: string[] };
 const SHOWN = 12;
 /** The owner's rule for a store worth a push. */
 const SCORED = 70;
@@ -98,8 +105,14 @@ const payable = (l: Lead): boolean => l.offer.price !== null && l.offer.price_ki
 const ANSWERS: Record<Question, (s: Scope) => Body> = {
   cheapest(s) {
     const open = openLeads(offers.filter(inScope(s))).filter(payable);
-    // Different units have no common price, so without one the comparison is by box.
-    const leads = (s.unit ? open.toSorted((a, b) => (a.converted ?? Infinity) - (b.converted ?? Infinity)) : open).slice(0, SHOWN);
+    const sorted = open.toSorted((a, b) => (a.converted ?? Infinity) - (b.converted ?? Infinity));
+    const units = [...new Set(sorted.map((l) => l.offer.unit))];
+    // A case and a box have no common price, so without a unit each has a line of its own.
+    if (!s.unit && units.length > 1) {
+      const lowest = units.map((u) => sorted.find((l) => l.offer.unit === u)!);
+      return { say: `${t("ask.cheapest.units")} ${lowest.map((l) => t("ask.cheapest.unit", { item: offerName(l.product, l.offer.unit, l.offer), price: priced(l), store: l.supplier.name, trust: trust(l.supplier) })).join(" ")}`, facts: [...lowest, ...sorted.filter((l) => !lowest.includes(l))].slice(0, SHOWN).map((l) => offerFact(l)), gap: t("ask.cheapest.gap") };
+    }
+    const leads = sorted.slice(0, SHOWN);
     const best = leads[0];
     if (!best) {
       const known = offers.filter(inScope(s)).map((o) => toLead(o)).filter(payable).toSorted(byPrice).slice(0, 5);
@@ -111,10 +124,12 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
     return { say: say.join(" "), facts: leads.map((l) => offerFact(l)), gap: t("ask.cheapest.gap") };
   },
   landed(s) {
-    // Boxes and cases share the price of a box. Any other unit is compared only with itself.
+    // Without a unit, boxes and cases share the price of a box. A unit that was named is compared only with itself.
+    const count = s.count ?? 1;
     const found = openLeads(offers.filter(inScope(s))).flatMap((l) => {
-      const boxes = s.unit && s.unit !== "booster_case" ? 1 : boxesIn(l.offer.unit, l.product);
-      const way = payable(l) && boxes ? bestWay(l.offer) : null;
+      const boxes = s.unit ? 1 : boxesIn(l.offer.unit, l.product);
+      const enough = Math.min(l.offer.max_per_customer ?? Infinity, l.offer.quantity ?? Infinity) >= count;
+      const way = payable(l) && boxes && enough ? bestWay({ ...l.offer, units: count }) : null;
       return way ? [{ l, way: { ...way, total: way.total / boxes! } }] : [];
     }).toSorted((a, b) => byDoor(a.way, b.way));
     const best = found[0];
@@ -122,9 +137,9 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
     const complete = found.filter((x) => gaps(x.way) === 0).length;
     return {
       kind: "estimate",
-      say: t(complete ? "ask.landed.say" : "ask.landed.least", { store: best.l.supplier.name, item: offerName(best.l.product, best.l.offer.unit, best.l.offer), price: formatAbout(best.way.total, "ILS"), missing: gapText(best.way) }),
+      say: t(complete ? "ask.landed.say" : "ask.landed.least", { store: best.l.supplier.name, item: offerName(best.l.product, best.l.offer.unit, best.l.offer), price: formatAbout(best.way.total, "ILS"), what: s.count && s.count > 1 ? `${formatNumber(s.count)} × ${kindName(s.unit!)}` : kindName(s.unit ?? "booster_box"), missing: gapText(best.way) }),
       facts: found.slice(0, SHOWN).map(({ l, way }) => { const f = offerFact(l, sumText(way)); return { ...f, detail: [t(`door.way.${way.way}`), gapText(way), f.detail].filter(Boolean).join(". ") }; }),
-      gap: [t("ask.landed.gap"), found.length > complete && tn("ask.landed.partial", found.length - complete)].filter(Boolean).join(" "),
+      gap: [t(count > 1 ? "ask.landed.gap.count" : "ask.landed.gap"), found.length > complete && tn("ask.landed.partial", found.length - complete)].filter(Boolean).join(" "),
     };
   },
   offers(s) {
@@ -265,13 +280,17 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
   },
   budget(s) {
     const sum = budgetIn(s.text ?? "");
-    const product = products.find((p) => p.code && p.code === (s.product ?? productById.get(mainProduct)!.code) && p.language === (s.language ?? "en"))?.id ?? mainProduct;
+    const code = s.product ?? productById.get(mainProduct)!.code;
+    const product = products.find((p) => p.code && p.code === code && p.language === (s.language ?? "en")) ?? (s.language ? null : products.find((p) => p.code && p.code === code));
     const budget = sum && convert(sum, "ILS");
-    if (!sum || budget === null) return { say: t(sum ? "calc.norate" : "ask.budget.sum"), facts: [], gap: null };
-    const { in: usable, out } = pool(product, 70, false, false);
+    const about = sum && product ? [formatMoney(sum.amount, sum.currency), product.code!, kindName("booster_box"), languageName(product.language)] : [];
+    if (!sum || budget === null) return { about, say: t(sum ? "calc.norate" : "ask.budget.sum"), facts: [], gap: null };
+    if (!product) return { say: t("budget.none.offers"), facts: [], gap: null };
+    const { in: usable, out } = pool(product.id, 70, false, false);
     const plan = planFor("most", usable, budget);
     return {
-      say: plan ? t("ask.budget.say", { sum: formatMoney(sum.amount, sum.currency), boxes: tn("budget.boxes", plan.boxes), total: formatMoney(Math.ceil(plan.total), "ILS") }) : t(usable.length ? "budget.none.money" : "budget.none.offers"),
+      about,
+      say: plan ? t("ask.budget.say", { sum: formatMoney(sum.amount, sum.currency), boxes: tn("budget.boxes", plan.boxes), total: formatMoney(Math.ceil(plan.total), "ILS") }) : `${formatMoney(sum.amount, sum.currency)}: ${t(usable.length ? "budget.none.money" : "budget.none.offers")}`,
       facts: (plan?.orders ?? []).map((o) => offerFact(toLead(offers.find((x) => offerKey(x) === o.candidate.id)!), `${formatNumber(o.units)} × ${formatMoney(Math.ceil(o.total / o.units), "ILS")}`)),
       gap: out.length ? tn("ask.budget.gap", out.length) : null,
     };
@@ -309,7 +328,7 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
       return { say: refuse.length ? tn("ask.israel.no", refuse.length) : t("ask.israel.no.none"), facts: refuse.map((x) => storeFact(x, t("ship.no"), x.shipping.evidence[0])), gap: tn("ask.silent", asked.filter((x) => !["confirmed", "no"].includes(shippingStatus(x))).length) };
     }
     const found = asked.filter((x) => shippingStatus(x) === "confirmed").toSorted(byTrust);
-    return { say: found.length ? tn("ask.israel.say", found.length) : t("ask.israel.none"), facts: found.map((x) => storeFact(x, x.shipping.cost ? own(x.shipping.cost) : t("ask.israel.nocost"), x.shipping.evidence[0])), gap: t("ask.israel.gap") };
+    return { say: found.length ? tn("ask.israel.say", found.length) : t(s.paypal === undefined ? "ask.israel.none" : "ask.israel.none.all"), facts: found.map((x) => storeFact(x, x.shipping.cost ? own(x.shipping.cost) : t("ask.israel.nocost"), x.shipping.evidence[0])), gap: [silence(s), t("ask.israel.gap")].filter(Boolean).join(" ") };
   },
   release(s) {
     const found = products.filter((p) => productFits(s, p));
@@ -361,12 +380,14 @@ export function depositIn(text: string, country: string | null): { percent: numb
 
 const CALCULATED: readonly Question[] = ["cheapest", "budget", "committed", "hot"];
 /** What of the question an answer looks at. All of it when it is not here. */
-const USES: Partial<Record<Question, (keyof Scope)[]>> = {
-  system: [], committed: [], unanswered: [], budget: ["product", "language"], closing: ["language"], risks: ["country", "ships", "paypal", "trust"],
-  official: ["product", "named", "unit", "language"], release: ["product", "named", "unit", "language"],
+const STORE_PARTS = ["country", "ships", "paypal", "trust"] as const;
+const USES: Partial<Record<Question, readonly (keyof Scope)[]>> = {
+  system: [], committed: [], unanswered: [], budget: ["product", "language"], closing: ["language"], risks: STORE_PARTS, terms: STORE_PARTS,
+  official: ["product", "named", "unit", "language"], release: ["product", "named", "language"],
 };
-const refusal = (r: Refusal, { scope, missing }: Reading): Omit<Answer, "about"> => {
+const refusal = (r: Refusal, { scope, missing }: Reading, names: string[] = []): Omit<Answer, "about"> => {
   const nothing = { question: null, kind: "unknown", gap: null, unread: [] as string[] } as const;
+  if (r === "unread") return { ...nothing, facts: [], say: t("ask.no.unread", { names: list(names) }) };
   if (r === "missing") return { ...nothing, facts: [], say: tn("ask.no.missing", missing.length, { names: list(missing) }) };
   // The nearest records are shown for what they are, and never as the answer.
   const near = r === "past" ? ANSWERS.prices({ ...scope, days: 30 }) : r === "premise" ? ANSWERS.official({ ...scope }) : null;
@@ -376,20 +397,26 @@ const refusal = (r: Refusal, { scope, missing }: Reading): Omit<Answer, "about">
 /** Null when the question is not one the records can answer. */
 export function answer(asked: string): Answer | { store: Supplier; note: string | null } | null {
   const reading = read(asked);
-  const { store, scope: s, question, refused } = reading;
-  if (store && refused !== "missing") {
+  const { store, scope: s, question } = reading;
+  if (store && reading.refused !== "missing" && reading.refused !== "one") {
     if (!shownSuppliers.includes(store)) return { question: null, kind: "unknown", about: [], say: t("ask.hidden", { name: store.name }), facts: [], gap: null, unread: [] };
-    return { store, note: refused && t(`ask.no.${refused}`) };
+    return { store, note: reading.refused && t(`ask.no.${reading.refused}`) };
   }
-  const uses = question && USES[question];
+  // The plan of a budget is of boxes in any case.
+  const uses = question === "budget" && s.unit === "booster_box" ? [...USES.budget!, "unit"] : question && USES[question];
+  const country = s.country && countryName(s.country);
   const parts: [keyof Scope, string | null | undefined | false][] = [
-    ["product", s.product], ["named", s.named && products.find((p) => nameOf(p.name) === s.named)?.name], ["unit", s.unit && kindName(s.unit)], ["language", s.language && languageName(s.language)], ["country", s.country && countryName(s.country)],
-    ["ships", s.ships && t("ask.about.ships")], ["paypal", s.paypal && t("pay.paypal")], ["stocked", s.stocked && t("state.in_stock")], ["trust", s.trust && t(`ask.about.${s.trust}`, { n: formatNumber(SCORED) })],
+    ["product", s.product], ["named", s.named && products.find((p) => nameOf(p.name) === s.named)?.name], ["unit", s.unit && (s.count ? `${formatNumber(s.count)} × ${kindName(s.unit)}` : kindName(s.unit))], ["language", s.language && languageName(s.language)], ["country", country && (s.elsewhere ? t("ask.about.elsewhere", { country }) : country)],
+    ["ships", s.ships !== undefined && t(s.ships ? "ask.about.ships" : "ship.no")], ["paypal", s.paypal !== undefined && t(s.paypal ? "pay.paypal" : "ask.paypal.refuses")], ["stocked", s.stocked && t("state.in_stock")], ["preorder", s.preorder && t("state.preorder")], ["trust", s.trust && t(`ask.about.${s.trust}`, { n: formatNumber(SCORED) })],
+    ["negated", s.negated && t(question === "israel" ? "ship.no" : "ask.paypal.refuses")],
   ];
   const named = (used: boolean) => parts.flatMap(([k, text]) => (text && (!uses || uses.includes(k)) === used ? [text] : []));
+  // Whatever the answer cannot take into account may change its meaning, so there is none.
+  const unread = question ? [...new Set([...named(false), ...reading.unread])] : [];
+  const refused = reading.refused ?? (unread.length ? "unread" : null);
   const about = named(true);
-  if (refused) return { ...refusal(refused, reading), about: refused === "missing" ? [] : about };
+  if (refused) return { ...refusal(refused, reading, unread), about: refused === "missing" || refused === "one" || refused === "unread" ? [] : about };
   if (!question) return null;
   const body = ANSWERS[question](s);
-  return { question, about, unread: [...named(false), ...reading.unread], ...body, kind: !body.facts.length ? "unknown" : body.kind ?? (question === "budget" ? "estimate" : CALCULATED.includes(question) ? "calculation" : "fact") };
+  return { question, about, unread: reading.aside, ...body, kind: !body.facts.length ? "unknown" : body.kind ?? (question === "budget" ? "estimate" : CALCULATED.includes(question) ? "calculation" : "fact") };
 }

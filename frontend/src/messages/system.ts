@@ -82,6 +82,7 @@ export const system = {
   "settings.backup": ["Save a backup", "שמירת גיבוי"],
   "settings.restore": ["Restore a backup", "שחזור גיבוי"],
   "settings.restore.failed": ["This file is not a backup from this site. Nothing was changed.", "הקובץ הזה אינו גיבוי של האתר. שום דבר לא השתנה."],
+  "settings.restore.damaged": ["This backup is from this site, but a part of it is damaged: {parts}. Nothing was changed.", "זה גיבוי של האתר, אבל חלק ממנו פגום: {parts}. שום דבר לא השתנה."],
   "settings.restore.confirm": ["The backup replaces the notes, deals and rules saved here now.", "הגיבוי מחליף את ההערות, העסקאות והכללים ששמורים כאן עכשיו."],
   "settings.restore.do": ["Replace", "להחליף"],
   "settings.search": ["What the research looks for", "מה החיפוש מחפש"],

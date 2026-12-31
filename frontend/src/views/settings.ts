@@ -10,6 +10,7 @@ import { CURRENCIES } from "../money";
 import { displayCurrency } from "../offers";
 import { supplierById } from "../data";
 import { flag } from "../labels";
+import { Damaged } from "../shapes";
 import { blocked, save } from "../store";
 import { mountWeights, weightSettings } from "./report";
 import { download, header, kept, options, section, toast, type View } from "../view";
@@ -82,8 +83,8 @@ export const settingsView: View = {
         run: () => {
           try {
             restore(text);
-          } catch {
-            return toast(t("settings.restore.failed"));
+          } catch (error) {
+            return toast(error instanceof Damaged ? t("settings.restore.damaged", { parts: error.parts.join(", ") }) : t("settings.restore.failed"));
           }
           location.reload(); // Everything in memory still holds the old data.
         },

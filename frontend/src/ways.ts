@@ -2,7 +2,7 @@
  * The site (routes.ts) and the Telegram bot (door.ts) both use it. So it imports nothing of the page, and is told about stores and products. */
 import importRulesJson from "../../data/import_rules.json";
 import parcelsJson from "../../data/parcels.json";
-import type { Forwarder, ForwarderFee, ImportRule, Money, Parcel, Product, ShippingRate, ShippingStatus, Source } from "./data";
+import type { Forwarder, ForwarderFee, ImportRule, Money, Parcel, Product, ShippingRate, ShippingStatus, Source, UsaDuty } from "./data";
 import { exchange as convert, type Rates } from "./exchange";
 import { landedCost, type Line, type Scenario } from "./landedcost";
 import { boxesIn } from "./units";
@@ -18,6 +18,7 @@ export interface ShopFacts {
   israel: ShippingStatus | null;
   rates: ShippingRate[];
   israel_rate?: { price: Money; source: Source } | null;
+  usa_duty?: UsaDuty | null;
 }
 export type ProductFacts = Pick<Product, "language"> & { units: Pick<Product["units"][number], "kind" | "contains" | "quantity">[] };
 export interface Book {
@@ -312,9 +313,12 @@ const countryOf = ({ forwarder, warehouse: at }: Through): string | null =>
 const EU = new Set(["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK"]);
 
 /** Nothing inside one country or inside the EU. Across any other border the charge depends on where the goods were made, and no rate for cards was verified. */
-function transitImport(from: string | null, to: string | null): Bare {
+function transitImport(shop: ShopFacts | undefined, to: string | null): Bare {
+  const from = shop?.country ?? null;
   const inside = from !== null && to !== null && (from === to || (EU.has(from) && EU.has(to)));
-  return inside ? known("transit_import", 0) : missing("transit_import", "transit_unverified");
+  // Only a price that holds them already makes them nothing. Added at checkout, their amount is still not known.
+  const paid = to === "US" && shop?.usa_duty === "included";
+  return inside || paid ? known("transit_import", 0) : missing("transit_import", "transit_unverified");
 }
 /** An American shop charges the tax of the state it sends to. Oregon has none. */
 const salesTax = (from: string | null, to: string | null, state: string | null): Bare =>
@@ -349,7 +353,7 @@ function shipment(purchases: Purchase[], route: Route, options: RouteOptions, bo
   return {
     purchases, goods, goodsUsd, local: direct && purchases.every((p) => book.shop(p.supplier ?? "")?.country === "IL"),
     salesTax: direct ? known("sales_tax", 0) : merge("sales_tax", from.map((c) => salesTax(c, countryOf(route), route.warehouse))),
-    transit: direct ? known("transit_import", 0) : merge("transit_import", from.map((c) => transitImport(c, countryOf(route)))),
+    transit: direct ? known("transit_import", 0) : merge("transit_import", purchases.map((p) => transitImport(book.shop(p.supplier ?? ""), countryOf(route)))),
     domestic: direct ? known("domestic_shipping", 0) : merge("domestic_shipping", purchases.map((p) => toWarehouse(p, route, book, rates))),
     international: direct ? merge("international_shipping", purchases.map((p) => toIsrael(p, book, rates))) : postage(route, purchases, book, rates),
     insurance: insurance(route, goodsUsd, options.insured, rates),

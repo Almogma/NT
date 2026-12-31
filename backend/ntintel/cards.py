@@ -258,6 +258,7 @@ def _door(supplier: Supplier | None) -> Card:
         **({} if netherlands is None else {"netherlands": netherlands}),
         **({"rates": rates} if rates else {}),
         **({"minimum": least} if least else {}),
+        **({"usa_duty": duty.paid} if (duty := supplier.shipping.usa_duty) else {}),
     }
 
 

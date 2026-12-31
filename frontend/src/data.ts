@@ -120,6 +120,8 @@ export interface Shipping {
   rates?: ShippingRate[];
   /** Whether the shop delivers inside the USA. Missing until a page that answers it was read. */
   usa?: { answer: "yes" | "no"; evidence: Claim[]; cost?: Claim | null; delivery_time?: Claim | null } | null;
+  /** Who pays the import charges of the USA on what the shop sends there: in its price, or added at checkout. Missing when it does not say. */
+  usa_duty?: (Claim & { paid: UsaDuty }) | null;
   /** Whether the shop delivers to EU countries beyond its own. A page may name Europe without saying which countries. */
   europe?: { answer: "yes" | "no"; netherlands?: "yes" | "no" | null; evidence: Claim[]; cost?: Claim | null; delivery_time?: Claim | null } | null;
   /** Both are read from the shop's own words, and never worked out from its answer for the USA. */
@@ -130,6 +132,7 @@ export interface Shipping {
   /** Never in the files. The last automatic looks failed, so the answers above must be checked again. */
   reverify?: boolean;
 }
+export type UsaDuty = "included" | "at_checkout";
 /** A published price of sending one order to a country. */
 export interface ShippingRate extends Source {
   to: "IL" | "US" | "NL";

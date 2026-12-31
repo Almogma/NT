@@ -1,7 +1,7 @@
 /** Everything personal: what you follow, your purchases and your alert rules. Kept in this browser only. */
 import { joined, type Collection } from "./collections";
 import { mainProduct } from "./data";
-import { sound, usable } from "./shapes";
+import { damageOf, Damaged, usable } from "./shapes";
 import { bookmarks, load, save, toggleBookmark } from "./store";
 
 export type Followed = "product" | "supplier" | "country" | "channel" | "opportunity";
@@ -50,6 +50,8 @@ export interface Deal {
   deposit: number | null;
   paid: number | null;
   refunded: number | null;
+  /** Why the money came back. "goodwill": the store gave it although nothing was wrong with the sum, so the order costs that much less. "owed": it was the buyer's. Missing in older records, and then the same as "owed". */
+  refundFor?: RefundFor | null;
   payments: Payment[];
   carrier: string;
   tracking: string;
@@ -60,6 +62,9 @@ export interface Deal {
   createdAt: string;
   updatedAt: string;
 }
+
+export const REFUND_FOR = ["owed", "goodwill"] as const;
+export type RefundFor = (typeof REFUND_FOR)[number];
 
 /** Deals saved before a field existed get its empty value. */
 export const deals = load<Deal[]>("deals", []).map((d): Deal => ({ ...d, payments: d.payments ?? [], arrivesOn: d.arrivesOn ?? "" }));
@@ -95,7 +100,8 @@ export interface Balance {
 /** The amount follows what was allocated once that is known, since shops often allocate less than asked. */
 export function balance(deal: Deal): Balance {
   const units = deal.allocated ?? deal.quantity;
-  const total = units !== null && deal.unitPrice !== null ? units * deal.unitPrice : null;
+  const gift = deal.refundFor === "goodwill" ? (deal.refunded ?? 0) : 0;
+  const total = units !== null && deal.unitPrice !== null ? Math.max(0, units * deal.unitPrice - gift) : null;
   const planned = deal.payments.reduce((sum, p) => sum + (p.paid ? (p.amount ?? 0) : 0), 0);
   const paid = planned + (deal.deposit ?? 0) + (deal.paid ?? 0) - (deal.refunded ?? 0);
   return { total, paid, due: total === null ? null : total - paid };
@@ -126,8 +132,8 @@ export function backup(): string {
 export function restore(text: string): void {
   const file = JSON.parse(text) as { app?: string; data?: Record<string, unknown> };
   if (file?.app !== "nt-command-center" || typeof file.data !== "object" || file.data === null) throw new Error("Not a backup file");
-  const damaged = Object.entries(file.data).filter(([key, value]) => !sound(key, value));
-  if (damaged.length) throw new Error(`Damaged: ${damaged.map(([key]) => key).join(", ")}`);
+  const damaged = Object.entries(file.data).flatMap(([key, value]) => damageOf(key, value) ?? []);
+  if (damaged.length) throw new Damaged(damaged);
   // The names in the file already say which game a record belongs to.
   const before = Object.keys(file.data).map((key) => [PREFIX + key, localStorage.getItem(PREFIX + key)] as const);
   try {

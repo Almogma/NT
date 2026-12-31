@@ -2,6 +2,9 @@
  * Keeps the private records. The store underneath is the private page's database, which only its owner can open.
  * Two devices can write at once, so each save names the version it started from, and nobody's change is lost silently.
  */
+import { REFUND_FOR, STAGES } from "../src/mine";
+import { among, code, Damaged, day, flag, has, isObject, list, map, maybe, moment, money, number, sound, text, type Check } from "../src/shapes";
+
 export type Data = Record<string, unknown>;
 export interface Row {
   id: string;
@@ -185,6 +188,31 @@ export class Vault {
   }
 }
 
+const said = has({ text });
+/** What the screens count on in each kind of record. A field that an older version did not write may be missing. */
+const RECORDS: Record<Exclude<Kept, "settings">, Check> = {
+  orders: has({
+    supplier: maybe(text), supplierName: text, product: text, unit: text, currency: code, stage: among(...STAGES), createdAt: maybe(moment), updatedAt: maybe(moment),
+    ...Object.fromEntries(["quantity", "allocated", "received", "unitPrice", "deposit", "paid", "refunded"].map((k) => [k, maybe(number)])),
+    ...Object.fromEntries(["contact", "number", "tracking", "carrier", "quote", "allocation"].map((k) => [k, maybe(text)])),
+    ...Object.fromEntries(["arrivesOn", "followUpOn", "confirmBy", "disputeBy"].map((k) => [k, maybe(day)])),
+    ...Object.fromEntries(["cancelled", "refundable", "shippingPaid"].map((k) => [k, maybe(flag)])),
+    refundFor: maybe(among(...REFUND_FOR)), shipping: maybe(money), payments: maybe(list(has({ id: text, due: day, amount: maybe(number), paid: flag }))), log: maybe(list(has({ at: text, text }))),
+    baseline: maybe(has({ at: text, score: maybe(number), status: text, risks: list(said), terms: map(list(said)) })),
+  }),
+  targets: has({ product: text, unit: text, quantity: number }),
+  instalments: has({ supplierName: text, due: maybe(day), amount: number, currency: code, paid: maybe(flag) }),
+  scenarios: has({ name: text, lines: list(has({ product: text, unit: text, quantity: number, price: maybe(number), currency: code, shipping: maybe(money) })), ...Object.fromEntries(["forwarding", "abroad", "onward"].map((k) => [k, maybe(money)])) }),
+  quotes: has({ at: text, state: text, lines: list(map(has({ value: text }))), orders: list(text), text: maybe(text) }),
+};
+const PLAN = has({ budget: maybe(money), maxPremium: maybe(number), suppliers: maybe(list(text)), destinations: maybe(list(text)) });
+const LIMIT = has(Object.fromEntries(["share", "floor", "scoreDrop", "paymentDays", "recheckDays"].map((k) => [k, maybe(number)])));
+/** Whether every screen can read the record. */
+export function whole(kind: Kept, id: string, data: Data): boolean {
+  if (kind !== "settings") return RECORDS[kind](data);
+  return id === "plan" ? PLAN(data) : id === "limits" ? LIMIT(data) : id.startsWith("site.") ? !["notes", "rateOverrides"].includes(id.slice(5)) || sound(id.slice(5), data.value) : isObject(data);
+}
+
 export interface Backup {
   app: "nt-private-desk";
   version: 1;
@@ -197,6 +225,8 @@ export function checkBackup(file: unknown): Backup {
   const fine = f?.app === "nt-private-desk" && f.version === 1 && typeof f.data === "object" && f.data !== null
     && SAVED.every((k) => f.data[k] === undefined || (typeof f.data[k] === "object" && Object.entries(f.data[k] ?? {}).every(([id, d]) => /^[\w.~:@+-]{1,200}$/.test(id) && id !== "." && id !== ".." && typeof d === "object" && d !== null && !Array.isArray(d))));
   if (!fine) throw new Error("Not a backup of this desk");
+  const damaged = KEPT.flatMap((kind) => Object.entries(f.data[kind] ?? {}).flatMap(([id, d]) => (whole(kind, id, d) ? [] : [`${kind}/${id}`])));
+  if (damaged.length) throw new Damaged(damaged);
   return f;
 }
 

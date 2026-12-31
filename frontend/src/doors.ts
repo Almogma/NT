@@ -36,7 +36,7 @@ export function doorFor({ price, price_kind, product, unit, supplier, units }: A
   const refuses = ["unsupported", "restricted"].includes(s.shipping.shipmycards?.status ?? "");
   return toDoor({
     price, deposit: price_kind === "deposit", unit, units, product: p,
-    shop: { country: s.country, israel: s.shipping.status, rates: s.shipping.rates ?? [], israel_rate: s.shipping.israel_rate, america: refuses ? false : reachesAmerica(said(to.shipmycards), said(to.usa), s.country), netherlands: reachesNetherlands(s, to.europe, refuses), minimum: s.shipping.minimum_order },
+    shop: { country: s.country, israel: s.shipping.status, rates: s.shipping.rates ?? [], israel_rate: s.shipping.israel_rate, america: refuses ? false : reachesAmerica(said(to.shipmycards), said(to.usa), s.country), netherlands: reachesNetherlands(s, to.europe, refuses), minimum: s.shipping.minimum_order, usa_duty: s.shipping.usa_duty?.paid },
   }, rates());
 }
 
