@@ -21,6 +21,7 @@ SHARED = {
     "parcels",
     "scoring",
     "monitoring",
+    "intelligence",
 }
 
 
