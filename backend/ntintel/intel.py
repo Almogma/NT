@@ -12,7 +12,7 @@ from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
-from ntintel.connectors import OPEN
+from ntintel.connectors import OPEN, is_opening
 from ntintel.credibility import assess
 from ntintel.dataset import AllocationTerms, Dataset, Supplier
 from ntintel.dimensions import Dimension, dimensions
@@ -521,7 +521,7 @@ def _kind(change: Change) -> EventKind | None:
         case "opportunity", "state":
             if change.after == "sold_out":
                 return "sold_out"
-            if change.after in OPEN and change.before not in OPEN and change.before != "unknown":
+            if is_opening(change.since, change.after) and change.since != "unknown":
                 return "preorder_opened" if change.after == "preorder" else "restock"
         case "opportunity", "price" if change.price and change.price.percent:
             if abs(change.price.percent) < SMALLEST_MOVE:

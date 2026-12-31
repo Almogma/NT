@@ -24,9 +24,10 @@ OFFICIAL_FAILURES = 3  # in a row, of every page of Bandai's
 MOST_SHOPS = 0.9  # of the shops' pages failing at once
 # All awaited pages of a reliable shop. That Shopify refuses for some hours is no fault.
 UNREAD_AFTER = timedelta(hours=12)
+RATES_OLD = timedelta(days=3)
 NAMED = 5  # shops in one message
 
-Part = Literal["monitoring", "official", "shops", "research", "telegram"]
+Part = Literal["monitoring", "official", "shops", "research", "rates", "telegram"]
 WORDS: dict[Part, tuple[Text, Text]] = {
     "monitoring": (
         Text(en="The monitoring stopped", he="המעקב הפסיק לפעול"),
@@ -43,6 +44,10 @@ WORDS: dict[Part, tuple[Text, Text]] = {
     "research": (
         Text(en="The web research did not run on time", he="החיפוש ברשת לא רץ בזמן"),
         Text(en="The web research runs again", he="החיפוש ברשת חזר לרוץ"),
+    ),
+    "rates": (
+        Text(en="The exchange rates are more than 3 days old", he="שערי המטבע בני יותר מ-3 ימים"),
+        Text(en="The exchange rates are up to date again", he="שערי המטבע שוב מעודכנים"),
     ),
     "telegram": (
         Text(en="Telegram messages fail", he="ההודעות בטלגרם נכשלות"),

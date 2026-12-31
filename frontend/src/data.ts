@@ -298,6 +298,8 @@ export interface Offer {
   price_kind?: "full" | "deposit";
   /** False when the store's page does not say which language it sells. Left out when it does. */
   language_stated?: boolean;
+  /** False when it does not say what the price buys, one item or a display. */
+  unit_stated?: boolean;
 }
 export interface CalendarEvent {
   id: string;

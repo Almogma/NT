@@ -992,7 +992,8 @@
     "url": "https://zh.up-next.com.hk/products/naruto-card-game-booster-pack-enter-naruto-uzumaki-nt-01",
     "checked_at": "2026-12-23T22:26:00Z",
     "status": "unverified",
-    "title": "火影忍者咭牌遊戲 補充包 第一彈 漩渦鳴人登場! [NT-01]"
+    "title": "火影忍者咭牌遊戲 補充包 第一彈 漩渦鳴人登場! [NT-01]",
+    "language_stated": false
   },
   {
     "supplier": "acardtcg",
@@ -1009,7 +1010,8 @@
     "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
     "checked_at": "2026-12-27T04:29:12Z",
     "status": "unverified",
-    "title": "【NT-01】《參上！漩渦鳴人》擴充盒"
+    "title": "【NT-01】《參上！漩渦鳴人》擴充盒",
+    "language_stated": false
   },
   {
     "supplier": "acardtcg",
@@ -1025,7 +1027,8 @@
     "note": "Deposit of HKD 2,000, the rest a week before release. Supply is not guaranteed. The page does not state the edition, read here as Japanese.",
     "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
     "checked_at": "2026-12-27T04:29:12Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "acardtcg",
@@ -1042,7 +1045,8 @@
     "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
     "checked_at": "2026-12-27T04:29:12Z",
     "status": "unverified",
-    "title": "【ST-01】《漩渦鳴人》起始牌組"
+    "title": "【ST-01】《漩渦鳴人》起始牌組",
+    "language_stated": false
   },
   {
     "supplier": "pochacards",
@@ -1252,7 +1256,8 @@
     "note": "Sold as one \"unit\". The page does not say whether that is a single item or a whole display.",
     "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st01-naruto-uzumaki-starter-deck-2027-06-25",
     "checked_at": "2026-12-24T16:27:22Z",
-    "status": "unverified"
+    "status": "unverified",
+    "unit_stated": false
   },
   {
     "supplier": "banana-games",
@@ -1268,7 +1273,8 @@
     "note": "Sold as one \"unit\". The page does not say whether that is a single item or a whole display.",
     "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st02-sasuke-uchiha-starter-deck-2027-06-25",
     "checked_at": "2026-12-24T16:27:22Z",
-    "status": "unverified"
+    "status": "unverified",
+    "unit_stated": false
   },
   {
     "supplier": "banana-games",
@@ -1284,7 +1290,8 @@
     "note": "Sold as one \"unit\". The page does not say whether that is a single item or a whole display.",
     "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st03-gaara-starter-deck-2027-06-25",
     "checked_at": "2026-12-24T16:27:22Z",
-    "status": "unverified"
+    "status": "unverified",
+    "unit_stated": false
   },
   {
     "supplier": "banana-games",
@@ -1300,7 +1307,8 @@
     "note": "Sold as one \"unit\". The page does not say whether that is a single item or a whole display.",
     "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-dp01-double-pack-set-vol-1-2027-08-20",
     "checked_at": "2026-12-24T16:27:22Z",
-    "status": "unverified"
+    "status": "unverified",
+    "unit_stated": false
   },
   {
     "supplier": "toywiz",
@@ -1313,7 +1321,8 @@
     "note": "The page does not name the language, read here as English.",
     "url": "https://toywiz.com/enter-naruto-uzumaki-booster-box-nt-01-24-packs/",
     "checked_at": "2026-12-28T22:25:30Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "pochacards",
@@ -1688,7 +1697,8 @@
     "url": "https://hobby-genki.com/en/210-naruto-series",
     "checked_at": "2026-12-25T09:09:00Z",
     "status": "unverified",
-    "title": "NARUTO Card Game Premium Card Collection Chakra Set vol00"
+    "title": "NARUTO Card Game Premium Card Collection Chakra Set vol00",
+    "language_stated": false
   },
   {
     "supplier": "cardboard-collectible",
@@ -1735,7 +1745,8 @@
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
     "checked_at": "2026-12-30T10:28:00Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "darkwing-boardgames",
@@ -1751,7 +1762,8 @@
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-naruto-uzumaki-st-01/",
     "checked_at": "2026-12-30T10:28:00Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "darkwing-boardgames",
@@ -1767,7 +1779,8 @@
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-sasuke-uchiha-st-02/",
     "checked_at": "2026-12-30T10:28:00Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "darkwing-boardgames",
@@ -1783,7 +1796,8 @@
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-gaara-st-03/",
     "checked_at": "2026-12-30T10:28:00Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "darkwing-boardgames",
@@ -1799,7 +1813,8 @@
     "note": "Pre-orders close on 3 January 2027, with a deposit of MXN 100 a unit, only by message or in the shop: the online stock is zero. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-double-pack-set-vol-1-dp-01/",
     "checked_at": "2026-12-30T10:28:00Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "az-card-games",
@@ -1833,7 +1848,8 @@
     "url": "https://hobbytown.com.my/collections/naruto-tcg",
     "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified",
-    "title": "Naruto - TCG - ENTER: Naruto Uzumaki [NT-01] Booster Box"
+    "title": "Naruto - TCG - ENTER: Naruto Uzumaki [NT-01] Booster Box",
+    "language_stated": false
   },
   {
     "supplier": "hobbytown-my",
@@ -1850,7 +1866,8 @@
     "url": "https://hobbytown.com.my/collections/naruto-tcg",
     "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified",
-    "title": "Naruto - TCG - STARTER DECK Naruto Uzumaki [ST-01]"
+    "title": "Naruto - TCG - STARTER DECK Naruto Uzumaki [ST-01]",
+    "language_stated": false
   },
   {
     "supplier": "hobbytown-my",
@@ -1867,7 +1884,8 @@
     "url": "https://hobbytown.com.my/collections/naruto-tcg",
     "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified",
-    "title": "Naruto - TCG - STARTER DECK Sasuke Uchiha [ST-02]"
+    "title": "Naruto - TCG - STARTER DECK Sasuke Uchiha [ST-02]",
+    "language_stated": false
   },
   {
     "supplier": "hobbytown-my",
@@ -1884,7 +1902,8 @@
     "url": "https://hobbytown.com.my/collections/naruto-tcg",
     "checked_at": "2026-12-26T04:27:50Z",
     "status": "unverified",
-    "title": "Naruto - TCG - STARTER DECK Gaara [ST-03]"
+    "title": "Naruto - TCG - STARTER DECK Gaara [ST-03]",
+    "language_stated": false
   },
   {
     "supplier": "card-noya-hk",
@@ -1901,7 +1920,8 @@
     "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
     "checked_at": "2026-12-27T10:29:00Z",
     "status": "unverified",
-    "title": "NARUTO CARD GAME NT-01 pre-order"
+    "title": "NARUTO CARD GAME NT-01 pre-order",
+    "language_stated": false
   },
   {
     "supplier": "pokebox-au",
@@ -2539,7 +2559,8 @@
     "note": "The page does not say which language the cards are in.",
     "url": "https://yumeinihon.de/products/naruto-nt-01-enter-naruto-uzumaki-booster-display",
     "checked_at": "2026-12-26T22:45:00Z",
-    "status": "unverified"
+    "status": "unverified",
+    "language_stated": false
   },
   {
     "supplier": "la-cite-des-nuages",
@@ -2633,7 +2654,8 @@
     "url": "https://otakumart.co.nz/products/nt-01-enter-naruto-uzumaki-booster-box-naruto-card-game",
     "checked_at": "2026-12-27T10:29:00Z",
     "status": "unverified",
-    "title": "NT-01 ENTER: Naruto Uzumaki Booster Box | Naruto Card Game"
+    "title": "NT-01 ENTER: Naruto Uzumaki Booster Box | Naruto Card Game",
+    "language_stated": false
   },
   {
     "supplier": "otakumart-nz",
@@ -2647,7 +2669,8 @@
     "url": "https://otakumart.co.nz/products/st-01-naruto-uzumaki-starter-deck-naruto-card-game",
     "checked_at": "2026-12-27T10:29:00Z",
     "status": "unverified",
-    "title": "ST-01 Naruto Uzumaki Starter Deck | Naruto Card Game"
+    "title": "ST-01 Naruto Uzumaki Starter Deck | Naruto Card Game",
+    "language_stated": false
   },
   {
     "supplier": "otakumart-nz",
@@ -2661,7 +2684,8 @@
     "url": "https://otakumart.co.nz/products/st-02-sasuke-uchiha-starter-deck-naruto-card-game",
     "checked_at": "2026-12-27T10:29:00Z",
     "status": "unverified",
-    "title": "ST-02 Sasuke Uchiha Starter Deck | Naruto Card Game"
+    "title": "ST-02 Sasuke Uchiha Starter Deck | Naruto Card Game",
+    "language_stated": false
   },
   {
     "supplier": "otakumart-nz",
@@ -2675,7 +2699,8 @@
     "url": "https://otakumart.co.nz/products/st-03-gaara-starter-deck-naruto-card-game",
     "checked_at": "2026-12-27T10:29:00Z",
     "status": "unverified",
-    "title": "ST-03 Gaara Starter Deck | Naruto Card Game"
+    "title": "ST-03 Gaara Starter Deck | Naruto Card Game",
+    "language_stated": false
   },
   {
     "supplier": "otakumart-nz",
@@ -2689,7 +2714,8 @@
     "url": "https://otakumart.co.nz/products/dp-01-double-pack-vol-1-naruto-card-game",
     "checked_at": "2026-12-27T10:29:00Z",
     "status": "unverified",
-    "title": "DP-01 Double Pack Vol.1 | Naruto Card Game"
+    "title": "DP-01 Double Pack Vol.1 | Naruto Card Game",
+    "language_stated": false
   },
   {
     "supplier": "logic-dream-hk",
@@ -2706,7 +2732,8 @@
     "url": "https://www.logicdreamhk.com/products/%E9%A0%90%E8%A8%8227%E5%B9%B46%E6%9C%88-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C%E9%81%8A%E6%88%B2-%E8%A3%9C%E5%85%85%E5%8C%85-%E7%AC%AC%E4%B8%80%E5%BD%88-%E6%BC%A9%E6%B8%A6%E9%B3%B4%E4%BA%BA%E7%99%BB%E5%A0%B4-nt-01-%E5%8E%9F%E7%AE%B1%EF%BC%88%E8%A8%82%E9%87%91hk2000%EF%BC%8F%E5%85%A8%E6%AC%BEhk4800%EF%BC%89",
     "checked_at": "2026-12-27T03:52:00Z",
     "status": "unverified",
-    "title": "[預訂]27年6月 火影忍者卡牌遊戲 補充包 第一彈 漩渦鳴人登場 NT-01 原箱（訂金HK$2000／全數HK$4800）"
+    "title": "[預訂]27年6月 火影忍者卡牌遊戲 補充包 第一彈 漩渦鳴人登場 NT-01 原箱（訂金HK$2000／全數HK$4800）",
+    "language_stated": false
   },
   {
     "supplier": "logic-dream-hk",
@@ -2723,7 +2750,8 @@
     "url": "https://www.logicdreamhk.com/products/%E9%A0%90%E8%A8%8227%E5%B9%B46%E6%9C%88-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C%E9%81%8A%E6%88%B2-%E8%B5%B7%E5%A7%8B%E5%8D%A1%E7%B5%84-%E6%BC%A9%E6%B8%A6%E9%B3%B4%E4%BA%BA-st-01%EF%BC%88%E8%A8%82%E9%87%91hk60%EF%BC%8F%E5%85%A8%E6%AC%BEhk120%EF%BC%89",
     "checked_at": "2026-12-27T03:52:00Z",
     "status": "unverified",
-    "title": "[預訂]27年6月 火影忍者卡牌遊戲 起始卡組-漩渦鳴人 ST-01（訂金HK$60／全數HK$120）"
+    "title": "[預訂]27年6月 火影忍者卡牌遊戲 起始卡組-漩渦鳴人 ST-01（訂金HK$60／全數HK$120）",
+    "language_stated": false
   },
   {
     "supplier": "logic-dream-hk",
@@ -2740,7 +2768,8 @@
     "url": "https://www.logicdreamhk.com/products/%E9%A0%90%E8%A8%8227%E5%B9%B46%E6%9C%88-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C%E9%81%8A%E6%88%B2-%E8%B5%B7%E5%A7%8B%E5%8D%A1%E7%B5%84-%E5%AE%87%E6%99%BA%E6%B3%A2%E4%BD%90%E5%8A%A9-st-02%EF%BC%88%E8%A8%82%E9%87%91hk60%EF%BC%8F%E5%85%A8%E6%AC%BEhk120%EF%BC%89",
     "checked_at": "2026-12-27T03:52:00Z",
     "status": "unverified",
-    "title": "[預訂]27年6月 火影忍者卡牌遊戲 起始卡組-宇智波佐助 ST-02（訂金HK$60／全數HK$120）"
+    "title": "[預訂]27年6月 火影忍者卡牌遊戲 起始卡組-宇智波佐助 ST-02（訂金HK$60／全數HK$120）",
+    "language_stated": false
   },
   {
     "supplier": "logic-dream-hk",
@@ -2757,7 +2786,8 @@
     "url": "https://www.logicdreamhk.com/products/%E9%A0%90%E8%A8%8227%E5%B9%B46%E6%9C%88-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C%E9%81%8A%E6%88%B2-%E8%B5%B7%E5%A7%8B%E5%8D%A1%E7%B5%84-%E6%88%91%E6%84%9B%E7%BE%85-st-03%EF%BC%88%E8%A8%82%E9%87%91hk60%EF%BC%8F%E5%85%A8%E6%AC%BEhk120%EF%BC%89",
     "checked_at": "2026-12-27T03:52:00Z",
     "status": "unverified",
-    "title": "[預訂]27年6月 火影忍者卡牌遊戲 起始卡組-我愛羅 ST-03（訂金HK$60／全數HK$120）"
+    "title": "[預訂]27年6月 火影忍者卡牌遊戲 起始卡組-我愛羅 ST-03（訂金HK$60／全數HK$120）",
+    "language_stated": false
   },
   {
     "supplier": "gethemall-hk",
@@ -3297,7 +3327,8 @@
     "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
     "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
-    "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-01 漩渦鳴人"
+    "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-01 漩渦鳴人",
+    "language_stated": false
   },
   {
     "supplier": "tc-sundries-hk",
@@ -3314,7 +3345,8 @@
     "url": "https://www.tcsundries.com/products/naruto-card-game-st-02-starter-deck-sasuke-uchiha",
     "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
-    "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-02 宇智波佐助"
+    "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-02 宇智波佐助",
+    "language_stated": false
   },
   {
     "supplier": "tc-sundries-hk",
@@ -3331,7 +3363,8 @@
     "url": "https://www.tcsundries.com/products/naruto-card-game-st-03-starter-deck-gaara",
     "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
-    "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-03 我愛羅"
+    "title": "預訂 火影忍者咭牌遊戲 起始卡組 ST-03 我愛羅",
+    "language_stated": false
   },
   {
     "supplier": "bangerpack-se",
@@ -3801,7 +3834,8 @@
     "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
     "checked_at": "2026-12-30T04:28:00Z",
     "status": "unverified",
-    "title": "Bandai NARUTO CARD GAME Booster Pack 火影忍者 卡牌遊戲 補充包 第一彈 漩渦鳴人登場! [NT-01] (原盒24包 / 原箱12盒) (行版)"
+    "title": "Bandai NARUTO CARD GAME Booster Pack 火影忍者 卡牌遊戲 補充包 第一彈 漩渦鳴人登場! [NT-01] (原盒24包 / 原箱12盒) (行版)",
+    "language_stated": false
   },
   {
     "supplier": "g-point-hobby-hk",
@@ -3818,7 +3852,8 @@
     "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
     "checked_at": "2026-12-30T04:28:00Z",
     "status": "unverified",
-    "title": "Bandai NARUTO CARD GAME Booster Pack 火影忍者 卡牌遊戲 補充包 第一彈 漩渦鳴人登場! [NT-01] (原盒24包 / 原箱12盒) (行版)"
+    "title": "Bandai NARUTO CARD GAME Booster Pack 火影忍者 卡牌遊戲 補充包 第一彈 漩渦鳴人登場! [NT-01] (原盒24包 / 原箱12盒) (行版)",
+    "language_stated": false
   },
   {
     "supplier": "g-point-hobby-hk",
@@ -3835,7 +3870,8 @@
     "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/4755211077681152",
     "checked_at": "2026-12-30T04:28:00Z",
     "status": "unverified",
-    "title": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -漩渦鳴人- [ST-01] (行版) Naruto Uzumaki"
+    "title": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -漩渦鳴人- [ST-01] (行版) Naruto Uzumaki",
+    "language_stated": false
   },
   {
     "supplier": "g-point-hobby-hk",
@@ -3852,7 +3888,8 @@
     "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/6723483255832576",
     "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
-    "title": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -宇智波佐助- [ST-02] (行版) Sasuke Uchiha"
+    "title": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -宇智波佐助- [ST-02] (行版) Sasuke Uchiha",
+    "language_stated": false
   },
   {
     "supplier": "g-point-hobby-hk",
@@ -3869,7 +3906,8 @@
     "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/5883593811165184",
     "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
-    "title": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -我愛羅- [ST-03] (行版) Gaara"
+    "title": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -我愛羅- [ST-03] (行版) Gaara",
+    "language_stated": false
   },
   {
     "supplier": "curiosity-video-games",
@@ -4102,7 +4140,8 @@
     "url": "https://hobby-genki.com/en/naruto-series/107737-naruto-card-game-official-playmat-naruto-vs-sasuke-.html",
     "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
-    "title": "NARUTO Card Game Official Playmat -Naruto vs Sasuke-"
+    "title": "NARUTO Card Game Official Playmat -Naruto vs Sasuke-",
+    "language_stated": false
   },
   {
     "supplier": "hobby-genki",
@@ -4119,7 +4158,8 @@
     "url": "https://hobby-genki.com/en/naruto-series/107738-naruto-card-game-official-playmat-arriving-2027-.html",
     "checked_at": "2026-12-30T10:28:00Z",
     "status": "unverified",
-    "title": "NARUTO Card Game Official Playmat -Arriving 2027-"
+    "title": "NARUTO Card Game Official Playmat -Arriving 2027-",
+    "language_stated": false
   },
   {
     "supplier": "adventurecardz-de",

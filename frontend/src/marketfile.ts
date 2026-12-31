@@ -18,6 +18,9 @@ export interface Trend {
   ready_on: string | null;
 }
 export interface MarketPart {
+  /** Open offers, and those whose distance from the reference is known. Files of before leave the second out. */
+  open: number;
+  measured?: number;
   trends: Record<Window, Trend>;
 }
 export interface MarketGroup extends MarketPart {
@@ -52,6 +55,9 @@ export interface Opening {
 export interface MarketFile {
   version: 1;
   generated_at: string;
+  /** The day of the exchange rates and who gave them. */
+  rates_on?: string | null;
+  rates_from?: string | null;
   since: string | null; // the first price the monitoring read, if it read one
   all: MarketPart;
   units: Partial<Record<string, MarketPart>>;

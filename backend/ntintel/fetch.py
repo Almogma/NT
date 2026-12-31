@@ -1,8 +1,11 @@
 """Polite page fetching: only reviewed hosts, robots.txt first, bounded size and time."""
 
+import math
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin, urlsplit
 
 import httpx
@@ -28,6 +31,17 @@ class FetchError(Exception):
 
 class Unchanged(Exception):
     """The site says the page is the one that was read last time."""
+
+
+class Page(str):
+    """The text of a page, and the address it was found at, after the site sent the reader on."""
+
+    url: str
+
+    def __new__(cls, text: str, url: str) -> "Page":
+        page = super().__new__(cls, text)
+        page.url = url
+        return page
 
 
 @dataclass(frozen=True)
@@ -61,7 +75,7 @@ class Fetcher:
         self._last: dict[str, float] = {}
         self._robots: dict[str, tuple[float, Protego]] = {}
 
-    def get(self, url: str) -> str:
+    def get(self, url: str) -> Page:
         asked = url
         for _ in range(MAX_REDIRECTS + 1):
             self._check_host(url)
@@ -81,7 +95,7 @@ class Fetcher:
                 self.etags.pop(url, None)
                 if response.etag and url == asked:
                     self.etags[url] = response.etag
-            return response.text
+            return Page(response.text, url)
         raise FetchError("too many redirects")
 
     def _check_host(self, url: str) -> None:
@@ -126,15 +140,26 @@ class Fetcher:
                     body += chunk
                     if len(body) > MAX_BYTES:
                         raise FetchError("the page is too large", response.status_code)
-                retry_after = response.headers.get("retry-after", "")
                 return Response(
                     status=response.status_code,
                     text=body.decode(response.encoding or "utf-8", errors="replace"),
                     location=response.headers.get("location") if response.is_redirect else None,
-                    retry_after=int(retry_after) if retry_after.isdecimal() else None,
+                    retry_after=_seconds(response.headers.get("retry-after", "")),
                     etag=response.headers.get("etag"),
                 )
         except httpx.HTTPError as error:
             raise FetchError(f"could not reach the site ({type(error).__name__})") from error
         finally:
             self._last[host] = self.clock()
+
+
+def _seconds(retry_after: str) -> int | None:
+    """How long a site asks to be left alone. It may name the moment instead."""
+    if retry_after.isdecimal():
+        return int(retry_after)
+    try:
+        at = parsedate_to_datetime(retry_after)
+    except ValueError:
+        return None
+    at = at if at.tzinfo else at.replace(tzinfo=UTC)
+    return max(0, math.ceil((at - datetime.now(UTC)).total_seconds()))

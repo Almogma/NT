@@ -10,9 +10,9 @@ from collections.abc import Iterable, Mapping
 from datetime import datetime
 from typing import Literal, get_args
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
-from ntintel.connectors import OPEN
+from ntintel.connectors import OPEN, last_stated
 from ntintel.dataset import Claim, Dataset, MsrpRecord, Shipping, Supplier, Term
 from ntintel.items import UNITS, Text, money
 from ntintel.opportunities import HOT, RENAMED, Opportunities, Opportunity, Rating
@@ -100,6 +100,13 @@ class Change(Model):
     importance: Importance = "medium"
     price: PriceChange | None = None
     because: list[str] = []  # of a change of tier: gates, or "score"
+    # Of a state after one that says nothing: what was said before that.
+    stated: str | None = Field(default=None, exclude_if=lambda value: value is None)
+
+    @property
+    def since(self) -> str | None:
+        """What a new state is compared with."""
+        return last_stated([self.before, self.stated]) or self.before
 
 
 class Changes(Model):
@@ -356,6 +363,8 @@ def compare(
         alike = not was or not item or was.monitored == item.monitored
         if kind == "opportunity" and name == "price" and alike:
             change.price = _price_change(was, item)
+        if name == "state" and was and change.before == "unknown":
+            change.stated = last_stated([item.stated if item else None, was.stated])
         moved = current[ref].tier_changed if name == "tier" and ref in current else None
         if moved and moved.at == at:
             change.because = moved.because
@@ -410,6 +419,8 @@ def importance(change: Change, item: Opportunity | None) -> Importance:
         case "opportunity", "added":
             return "high" if change.after in OPEN else "medium"
         case "opportunity", "state":
+            if change.before == "unknown" and change.since == change.after:
+                return "low"  # The page left it out for a while.
             if change.after in OPEN:
                 return "critical" if case else "high"
             return "medium"

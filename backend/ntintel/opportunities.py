@@ -12,12 +12,12 @@ from datetime import date, datetime, timedelta
 from statistics import median
 from typing import Literal, get_args
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from ntintel.agent import FACTORS, ZONE, AgentSettings, Factor
 from ntintel.allocation import Allocation, allocation_of
 from ntintel.checkout import Purchase, checkout_of
-from ntintel.connectors import OPEN, ZERO_DECIMAL
+from ntintel.connectors import OPEN, ZERO_DECIMAL, last_stated
 from ntintel.dataset import Dataset, Language, Money, Offer, Post, Supplier, comes_later
 from ntintel.grade import Grade, grade
 from ntintel.hot import (
@@ -118,6 +118,8 @@ class Opportunity(Model):
     language_stated: bool = True  # false when the shop's page does not name it
     unit: str | None
     state: str
+    # Where the page says nothing of the stock, or did not until now: what was said before.
+    stated: str | None = Field(default=None, exclude_if=lambda value: value is None)
     price_minor: int | None
     currency: str | None
     price_kind: Literal["full", "deposit"] = "full"  # what the price buys
@@ -211,6 +213,8 @@ class Current:
     price_minor: int | None
     currency: str | None
     checked_at: datetime
+    stated: str | None = None
+    too_low: int | None = None  # percent, see `priced_as_one` in value.py
 
 
 def total(factors: list[FactorScore], weights: Mapping[str, int]) -> tuple[int, int]:
@@ -334,6 +338,9 @@ class Ranking:
         if earlier:
             fields["discovered_at"] = earlier.discovered_at
             fields["reopened_at"] = earlier.reopened_at
+        if fields["state"] == "unknown":
+            was = [earlier.state, earlier.stated] if earlier else []
+            fields["stated"] = last_stated([fields.get("stated"), *was])
         looked = self.attempts.get(fields["id"])
         if looked and looked.verified_at:
             fields["verified_at"] = max(fields["verified_at"], looked.verified_at)
@@ -372,8 +379,13 @@ class Ranking:
         key = (offer.supplier, offer.product, offer.unit)
         price, currency = _minor(offer.price)
         state, checked = offer.state, offer.checked_at
-        now = self.current.get(key)
+        now, stated, identity = self.current.get(key), None, self._identity(offer)
         if now and now.checked_at > checked:
+            stated = now.stated
+            if now.too_low:  # The page's price is not of this package.
+                low = Doubt(id="price_low", value=str(now.too_low))
+                said = identity.warnings if identity else []
+                identity = Listed(confidence="possible", comparable=False, warnings=[*said, low])
             state, price, currency, checked = (
                 now.state,
                 now.price_minor,
@@ -391,10 +403,11 @@ class Ranking:
             language_stated=offer.language_stated,
             unit=offer.unit,
             state=state,
+            stated=stated,
             price_minor=price,
             currency=currency,
             price_kind=offer.price_kind,
-            identity=self._identity(offer),
+            identity=identity,
             quantity=offer.quantity if not now or now.checked_at <= offer.checked_at else None,
             max_per_customer=offer.max_per_customer,
             monitored=now is not None,

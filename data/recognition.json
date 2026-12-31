@@ -4,13 +4,15 @@
   "own_code": "NT",
   "game_name": "st-01",
   "other_games": "mythos|kayou|卡游|little ?dino|ninja council|doujin|boruto card game|collectible card game",
+  "other_brands": "one ?piece|ワンピース|pok[eé]mon|ポケモン|yu-?gi-?oh|magic:? the gathering|(?<![a-z])mtg(?![a-z])|lorcana|digimon|dragon ?ball|gundam|union arena|weiss schwarz|flesh and blood|star wars|riftbound|sorcery|grand archive|hololive|battle spirits|cardfight|vanguard",
   "codes": "(?<![a-z0-9])(nt|st|dp|eb|prb)[\\s_-]?(\\d{2})(?!\\d)",
   "code_kinds": {"NT": "booster_pack", "EB": "booster_pack", "PRB": "booster_pack", "ST": "starter_deck", "DP": "double_pack"},
   "kinds": [
     ["starter_set", "limited (edition )?(starter|set)|starter set|リミテッドスターターセット|限定.{0,4}(套裝|起始)|ערכת התחלה"],
     ["premium", "premium card collection|chakra set|プレミアムカードコレクション|チャクラセット"],
-    ["accessory", "play ?mats?|プレイマット|(card )?sleeves?(?![a-z])|スリーブ|משטח משחק"],
+    ["accessory", "play ?mats?|プレイマット|protectors?(?![a-z])|acrylic|storage (box|case)|(card )?(?<!paper )sleeves?(?![a-z])|スリーブ|משטח משחק"],
     ["double_pack", "double ?packs?|ダブルパック|חבילה כפולה"],
+    ["blister", "blisters?(?![a-z])|sleeved boosters?(?![a-z])|paper sleeves?(?![a-z])|ブリスター|בליסטר"],
     ["starter_deck", "starters?(?![a-z])|begg?inn?ers?(?![a-z])|スタートデッキ|起始(卡組|牌組)|mazos? de inicio|deck de d[ée]marrage|חפיס(ת|ות) התחלה"],
     ["booster_pack", "boosters?(?![a-z])|ブースター|補充包|擴充|부스터|בוסטר|enter\\W{0,3}naruto|參上|参上"],
     ["promo", "(?<![a-z])promo(tional)?s?(?![a-z])|プロモ|פרומו"]
@@ -30,7 +32,7 @@
   "other_editions": "simplified chinese|chinese (version|edition)|简体|簡體|korean (version|edition)|한글판",
   "kana": "[\\u3041-\\u309f\\u30a1-\\u30fa]",
   "levels": {
-    "case": "(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<![a-z])cases?(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון|קייס",
+    "case": "(?<!card )(?<!deck )(?<!acrylic )(?<!storage )(?<!per )(?<!of a )(?<!from a )(?<!1/12 )(?<!1/6 )(?<![a-z])cases?(?! ?-?fresh)(?![a-z])|(?<!per )cart[oó]n(s|e|i|es)?(?![a-z])|kart[oö]ng?s?(?![a-z])|カートン|原箱|一箱|קרטון|קייס",
     "box": "(?<![a-z])box(es)?(?![a-z])|displays?(?![a-z])|bo[iî]tes?(?![a-z])|(?<![a-z])cajas?(?![a-z])|ボックス|原盒|一盒|擴充盒|קופס|בוקס|מארז",
     "single": "(?<!double )(?<![a-z])packs?(?![a-z])|(?<![a-z])sobres?(?![a-z])|bust(a|e|ina|ine)(?![a-z])|パック|補充包|一包|חבילת|(?<![a-z])decks?(?![a-z])|(?<![a-z])mazos?(?![a-z])|デッキ|卡組|牌組|חפיסת"
   },
@@ -42,9 +44,10 @@
     "in_display": "display (?:of )?\\(?([1-9]\\d?)\\)?(?![\\d-])|([1-9]\\d?)[x×] naruto|\\(([1-9]\\d?) ?(?:ct)?\\)$"
   },
   "price_kinds": {
-    "deposit": "(?<!no )(?<!without )(?<![a-z])deposit(?! refund)|anzahlung|acompte|acconto|dep[oó]sito|訂金|定金|按金|内金|內金|מקדמה|פיקדון",
+    "deposit": "(?<!no )(?<!without )(down ?payment|part(ial)? payment|pre-?order fee|reservation fee|booking fee)|(?<![a-z])se[ñn]al(?![a-z])|(?<![a-z])reserva (de )?\\d+ ?(€|eur)|zaliczk|zadatek|z[aá]loha|aanbetaling|handpenning|(?<!no )(?<!without )(?<![a-z])deposit(?! refund)|anzahlung|acompte|acconto|dep[oó]sito|訂金|定金|按金|内金|內金|מקדמה|פיקדון",
     "interest": "wait(ing)? ?list|interest (list|check)|(register|registration|expression) (of |your )?interest|notify me|invitation (request|only)|lista de espera|lista d.attesa|warteliste|liste d.attente|登記|רשימת המתנה|הרשמה להתעניינות"
   },
+  "whole_price": "full (price|payment)|全款|全數|總價",
   "suspicious": [
     ["not_genuine", "(?<![a-z])prox(y|ies)(?![a-z])|fan ?made|orica(?![a-z])|replica|custom (card|made|art)|unofficial"],
     ["not_sealed", "(?<!un)(?<!not )opened(?![a-z])|unsealed|not sealed|no (shrink|seal)|without (shrink|seal)|resealed|loose packs?"],

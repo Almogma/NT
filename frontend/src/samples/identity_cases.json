@@ -2281,8 +2281,8 @@
     "unit": "booster_box",
     "language": "en",
     "price_kind": "unknown",
-    "confidence": "certain",
-    "comparable": true,
+    "confidence": "likely",
+    "comparable": false,
     "reasons": [
      "code:NT-01",
      "language:en",
@@ -2503,6 +2503,190 @@
     ],
     "warnings": [
      "unit_unstated"
+    ]
+   }
+  },
+  {
+   "name": "a down payment is a deposit",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English - 50% down payment"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "deposit",
+    "confidence": "certain",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "price_deposit"
+    ]
+   }
+  },
+  {
+   "name": "part of the price in Spanish",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English señal 20€"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "deposit",
+    "confidence": "certain",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "price_deposit"
+    ]
+   }
+  },
+  {
+   "name": "part of the price in Polish",
+   "listing": {
+    "title": "Naruto Card Game NT-01 Booster Box English zaliczka"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "deposit",
+    "confidence": "certain",
+    "comparable": false,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": [
+     "price_deposit"
+    ]
+   }
+  },
+  {
+   "name": "a box fresh from its case is a box",
+   "listing": {
+    "title": "NT-01 Case Fresh Booster Box English"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "one of the twelve in a case is a box",
+   "listing": {
+    "title": "NT-01 Booster Box 1/12 Case English"
+   },
+   "expected": {
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "certain",
+    "comparable": true,
+    "reasons": [
+     "code:NT-01",
+     "language:en",
+     "unit:booster_box"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "something to keep a box in",
+   "listing": {
+    "title": "NT-01 English Booster Box (Display Protector)"
+   },
+   "expected": {
+    "product": null,
+    "unit": null,
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [],
+    "warnings": [
+     "code_and_name:NT-01",
+     "product_unclear"
+    ]
+   }
+  },
+  {
+   "name": "sleeved boosters have a case of their own",
+   "listing": {
+    "title": "NT-01 sleeved booster case 144 English"
+   },
+   "expected": {
+    "product": null,
+    "unit": "blister_case",
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [],
+    "warnings": [
+     "code_and_name:NT-01",
+     "product_unclear"
+    ]
+   }
+  },
+  {
+   "name": "a page read for this set need not name the game",
+   "listing": {
+    "title": "Gaara Starter Deck English",
+    "product": "st-03-en"
+   },
+   "expected": {
+    "product": "st-03-en",
+    "unit": "starter_deck",
+    "language": "en",
+    "price_kind": "unknown",
+    "confidence": "likely",
+    "comparable": true,
+    "reasons": [
+     "name",
+     "language:en",
+     "unit:starter_deck"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "name": "nor one of another set",
+   "listing": {
+    "title": "Pikachu Booster Box English",
+    "product": "st-03-en"
+   },
+   "expected": {
+    "product": null,
+    "unit": null,
+    "language": null,
+    "price_kind": "unknown",
+    "confidence": "none",
+    "comparable": false,
+    "reasons": [],
+    "warnings": [
+     "not_this_game"
     ]
    }
   }

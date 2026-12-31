@@ -2,6 +2,7 @@
 import { offers, products, type Offer, type OfferState, type Product } from "./data";
 import { credibilityOf, RULES, unprotected } from "./credibility";
 import { factsOf, reaches, type Facts } from "./explorer";
+import { checkOffer } from "./identity";
 import { median } from "./insights";
 import { englishFirst, toLead, type Lead } from "./offers";
 import type { Opening, Window } from "./marketfile";
@@ -11,6 +12,9 @@ import { setOf, stockOf } from "./stock";
 export const SEALED = ["booster_box", "booster_case"] as const;
 export type Sealed = (typeof SEALED)[number];
 const isSealed = (unit: string): unit is Sealed => (SEALED as readonly string[]).includes(unit);
+
+/** Whether its price is one of this package. Not a deposit, and not of something else as far as the title says. The backend's rule is in market.py. */
+export const comparable = (o: Offer): boolean => o.price_kind !== "deposit" && checkOffer(o)?.comparable !== false;
 
 export const isCredible = (supplier: string): boolean => (credibilityOf(supplier).score ?? -1) >= RULES.bands.credible;
 
@@ -28,7 +32,7 @@ export const COMPARE = 3;
 export interface Quote {
   product: Product;
   unit: Sealed;
-  /** Listings that can be ordered, and those of them with a price in a currency that can be converted. */
+  /** Listings that can be ordered, and those of them with a price that can be compared and converted. */
   open: number;
   priced: number;
   soon: number;
@@ -39,6 +43,8 @@ export interface Quote {
   best: Lead | null;
   /** The middle distance from the reference, in percent. */
   over: number | null;
+  /** The listings with such a distance. */
+  measured: number;
   /** Whether every one of those distances is from Bandai's own price. */
   official: boolean;
 }
@@ -48,12 +54,13 @@ export const gapOf = (r: Result): number | null => (known(r) ? r.percent : (esti
 function quote(product: Product, unit: Sealed, listed: Offer[]): Quote {
   const stocks = listed.map((o) => stockOf(o));
   const open = listed.filter((o) => stockOf(o) === "open");
-  const leads = open.map((o) => toLead(o)).filter((l) => l.converted !== null).toSorted((a, b) => a.converted! - b.converted!);
-  const measured = open.map(offerPremium).filter((r) => gapOf(r) !== null);
+  const alike = open.filter(comparable);
+  const leads = alike.map((o) => toLead(o)).filter((l) => l.converted !== null).toSorted((a, b) => a.converted! - b.converted!);
+  const measured = alike.map(offerPremium).filter((r) => gapOf(r) !== null);
   return {
     product, unit, open: open.length, priced: leads.length, soon: stocks.filter((s) => s === "soon").length, out: stocks.filter((s) => s === "out").length,
     middle: median(leads.map((l) => l.converted!)), best: leads.find((l) => isCredible(l.offer.supplier)) ?? null,
-    over: median(measured.map((r) => gapOf(r)!)), official: measured.length > 0 && measured.every(known),
+    over: median(measured.map((r) => gapOf(r)!)), measured: measured.length, official: measured.length > 0 && measured.every(known),
   };
 }
 /** One line for each set, edition and unit that some store lists, those with the most open listings first. */
@@ -81,7 +88,7 @@ const REACH: Deal["reach"][] = ["israel", "shipmycards", "unknown", "no"];
 /** Boxes and cases that can be ordered now from a credible store. Those that reach the owner come first, then the best price against the reference. */
 export function deals(): Deal[] {
   const middle = new Map(quotes().map((q) => [`${q.product.id}~${q.unit}`, q.priced >= COMPARE ? q.middle : null]));
-  return offers.filter((o) => isSealed(o.unit) && o.price && stockOf(o) === "open" && isCredible(o.supplier)).map((o): Deal => {
+  return offers.filter((o) => isSealed(o.unit) && o.price && stockOf(o) === "open" && isCredible(o.supplier) && comparable(o)).map((o): Deal => {
     const lead = toLead(o);
     const facts = factsOf(lead.supplier);
     const measured = offerPremium(o);
