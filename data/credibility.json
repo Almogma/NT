@@ -22433,5 +22433,63 @@
   ],
   "risks": [],
   "searched": []
+ },
+ {
+  "supplier": "makers-tcg-au",
+  "checked_at": "2026-12-31T15:18:04Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/search/Makers+TCG+Haymarket+NSW",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 10,
+    "as_of": "2026-12-31T15:04:00Z",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "themes": [],
+    "caution": {
+     "en": "Only ten reviews, of the shop in Sydney. They are not about online orders.",
+     "he": "רק עשר ביקורות, על החנות בסידני. הן לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.google.com/maps/search/Makers+TCG+Haymarket+NSW",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "kind": "third_party_report",
+    "text": "Google Maps lists it as a shop in Haymarket, Sydney.",
+    "text_he": "Google Maps מציג אותה כחנות ב-Haymarket, סידני.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.australiacheck.com/business/43658496489",
+    "checked_at": "2026-12-31T15:18:04Z",
+    "kind": "third_party_report",
+    "text": "A copy of the Australian register shows Makers TCG as a business name of Sky Vue Cleaning Pty Ltd, an active company in Sydney since April 2022. The shop's site gives its number, but not this company name.",
+    "text_he": "עותק של המרשם האוסטרלי מציג את Makers TCG כשם עסק של Sky Vue Cleaning Pty Ltd, חברה פעילה בסידני מאז אפריל 2022. באתר החנות מופיע המספר שלה, אבל לא שם החברה.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.australiacheck.com/business/43658496489",
+    "checked_at": "2026-12-31T15:18:04Z",
+    "kind": "third_party_report",
+    "text": "The company moved to the shop's postcode and registered for sales tax in September 2026, so the shop itself looks new.",
+    "text_he": "החברה עברה למיקוד של החנות ונרשמה למס מכירות בספטמבר 2026, ולכן נראה שהחנות עצמה חדשה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2026-09-05"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2026-12-31T15:18:04Z"
+   }
+  ]
  }
 ]

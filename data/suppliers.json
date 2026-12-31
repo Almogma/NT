@@ -53086,6 +53086,15 @@
           "checked_at": "2026-12-31T15:04:00Z",
           "kind": "retailer_page"
         }
+      },
+      {
+        "channel": "phone",
+        "value": "0402 706 856",
+        "source": {
+          "url": "https://makerstcg.com.au/",
+          "checked_at": "2026-12-31T15:18:04Z",
+          "kind": "retailer_page"
+        }
       }
     ],
     "claims": [
@@ -53177,6 +53186,28 @@
           "kind": "retailer_page",
           "text": "Accepts PayPal.",
           "text_he": "מקבלת PayPal.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://makerstcg.com.au/",
+          "checked_at": "2026-12-31T15:18:04Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods the shop lists.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://makerstcg.com.au/",
+          "checked_at": "2026-12-31T15:18:04Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among the payment methods the shop lists.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
       }
