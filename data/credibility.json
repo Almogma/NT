@@ -12660,10 +12660,7 @@
    {
     "platform": "trusted_shops",
     "url": "https://www.trustedshops.es/evaluacion/comicstores-es",
-    "rating": 4.62,
     "scale": 5,
-    "count": 1141,
-    "as_of": "2026-12-26T00:00:00Z",
     "themes": [
      {
       "topic": "delivery",
@@ -12681,12 +12678,24 @@
      }
     ],
     "invited": true,
-    "one_star_percent": 6,
-    "checked_at": "2026-12-26T07:50:38Z",
     "caution": {
      "en": "Trusted Shops asks buyers for these reviews after an order.",
      "he": "Trusted Shops מבקש מהקונים את הביקורות האלה אחרי הזמנה."
-    }
+    },
+    "as_of": "2026-12-31T16:29:12Z",
+    "checked_at": "2026-12-31T16:29:12Z",
+    "rating": 4.62,
+    "count": 1174,
+    "one_star_percent": 6,
+    "history": [
+     {
+      "as_of": "2026-12-26T00:00:00Z",
+      "checked_at": "2026-12-26T07:50:38Z",
+      "rating": 4.62,
+      "count": 1141,
+      "one_star_percent": 6
+     }
+    ]
    }
   ],
   "findings": [
