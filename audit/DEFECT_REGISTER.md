@@ -9,7 +9,7 @@
 | P2 | 75 | 66 | 8 | 1 | 0 |
 | P3 | 27 | 21 | 4 | 1 | 1 |
 
-- **FIXED** means: corrected in code, with a test that runs in CI. It does not mean live: the corrections go live only with the owner's approval.
+- **FIXED** means: corrected in code, with a test that runs in CI. The corrections are live since 31 December, 11:57 UTC (site and monitoring) and 12:49 UTC (bot).
 - Rounds: 1 = ten reviews of the release; 2 = attack on the corrections; 3 = second attack by a reviewer who wrote none of them. The corrections of round 3 (R3, INT-1, UX-17) were tested by their author only.
 - "Live" describes the site and the data on 31 December. A **latent** defect was reproduced in a copy; no live record showed it.
 - Four entries (SEC-1, SEC-2, SEC-4, GATES-9) leave out details on purpose, because this repository is public. The owner has them.

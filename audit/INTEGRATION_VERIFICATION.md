@@ -20,7 +20,7 @@
 | Email and web push out | No keys | - | `configured: false` |
 | Completed sales, Cardmarket, TCGplayer | Not connected | - | Asking prices only, and marked so |
 | ShipMyCards, Redbox | No connection | - | Prices read by hand, 23 to 30 December |
-| Cloudflare D1 | **Proven** for the bot | New columns: copy only | Orders database not opened |
+| Cloudflare D1 | **Proven** for the bot | Same tables; new queries, live since 12:49 UTC | Orders database not opened |
 | Shopify's catalog | Switched off | - | Last round 30 December |
 
 ## From a find to the message
