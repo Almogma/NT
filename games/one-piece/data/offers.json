@@ -4252,5 +4252,123 @@
     "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will",
     "checked_at": "2026-12-30T18:04:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "makers-tcg-au",
+    "product": "op-18-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 18,
+      "currency": "AUD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://makerstcg.com.au/products/one-piece-op-18-blister-pack",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "status": "unverified",
+    "language_stated": false
+  },
+  {
+    "supplier": "makers-tcg-au",
+    "product": "op-17-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 27.5,
+      "currency": "AUD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://makerstcg.com.au/products/one-piece-op-17-the-worlds-strongest-warriors-blister-pack",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "makers-tcg-au",
+    "product": "op-16-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 20.99,
+      "currency": "AUD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://makerstcg.com.au/products/one-piece-op-16-the-time-of-battle-blister-pack",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "status": "unverified",
+    "language_stated": false
+  },
+  {
+    "supplier": "makers-tcg-au",
+    "product": "op-15-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 21.99,
+      "currency": "AUD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://makerstcg.com.au/products/one-piece-op15-adventure-on-kamis-island-blister-pack",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "status": "unverified",
+    "language_stated": false
+  },
+  {
+    "supplier": "makers-tcg-au",
+    "product": "op-14-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 22.95,
+      "currency": "AUD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://makerstcg.com.au/products/one-piece-op-14-the-azure-seas-seven-blister-pack",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "status": "unverified",
+    "language_stated": false
+  },
+  {
+    "supplier": "makers-tcg-au",
+    "product": "op-13-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 45,
+      "currency": "AUD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://makerstcg.com.au/products/one-piece-op13-carrying-on-his-will-blister-pack",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "status": "unverified",
+    "language_stated": false
+  },
+  {
+    "supplier": "makers-tcg-au",
+    "product": "eb-05-blister-en",
+    "unit": "blister",
+    "price": {
+      "amount": 25,
+      "currency": "AUD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://makerstcg.com.au/products/one-piece-eb-05-heroines-edition-vol-2-sleeved-booster-pack",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "status": "unverified",
+    "language_stated": false
   }
 ]

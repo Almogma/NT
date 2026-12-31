@@ -53063,5 +53063,154 @@
         "quote": null
       }
     }
+  },
+  {
+    "id": "makers-tcg-au",
+    "name": "Makers TCG",
+    "country": "AU",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://makerstcg.com.au/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@makerstcg.com.au",
+        "source": {
+          "url": "https://makerstcg.com.au/policies/refund-policy",
+          "checked_at": "2026-12-31T15:04:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://makerstcg.com.au/products/naruto-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+        "checked_at": "2026-12-31T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at AUD 240 on pre-order, sold out. A notice by email can be asked for.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-240 דולר אוסטרלי בהזמנה מוקדמת. הוא אזל, ואפשר לבקש הודעה במייל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/search/Makers+TCG+Haymarket+NSW",
+        "checked_at": "2026-12-31T15:04:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 5.0 from 10 reviews on Google Maps.",
+        "text_he": "דירוג 5.0 מ-10 ביקורות ב-Google Maps.",
+        "quote": null
+      },
+      {
+        "url": "https://makerstcg.com.au/policies/terms-of-service",
+        "checked_at": "2026-12-31T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "The terms give the business number ABN 43 658 496 489 and an address in Sussex Arcade, Haymarket.",
+        "text_he": "בתנאים מופיעים מספר עסק ABN 43 658 496 489 וכתובת ב-Sussex Arcade, ‏Haymarket.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Sydney",
+    "premises": [
+      {
+        "url": "https://makerstcg.com.au/policies/terms-of-service",
+        "checked_at": "2026-12-31T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Sydney.",
+        "text_he": "יש לה חנות בסידני.",
+        "quote": null,
+        "use": "store",
+        "country": "AU",
+        "city": "Sydney"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://makerstcg.com.au/policies/shipping-policy",
+          "checked_at": "2026-12-31T15:04:00Z",
+          "kind": "retailer_page",
+          "text": "Ships abroad to selected countries, listed only at checkout. Israel is not named.",
+          "text_he": "שולחת לחו\"ל למדינות נבחרות, שמופיעות רק בקופה. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://makerstcg.com.au/policies/terms-of-service",
+          "checked_at": "2026-12-31T15:04:00Z",
+          "kind": "retailer_page",
+          "text": "Accepts bank cards.",
+          "text_he": "מקבלת כרטיסי אשראי.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://makerstcg.com.au/policies/terms-of-service",
+          "checked_at": "2026-12-31T15:04:00Z",
+          "kind": "retailer_page",
+          "text": "Accepts PayPal.",
+          "text_he": "מקבלת PayPal.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://makerstcg.com.au/policies/terms-of-service",
+        "checked_at": "2026-12-31T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid in full at checkout.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בקופה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://makerstcg.com.au/policies/refund-policy",
+        "checked_at": "2026-12-31T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "If the publisher cuts its allocation, buyers get a full refund for what the shop cannot supply.",
+        "text_he": "אם המוציא לאור מקצץ את ההקצאה, הקונים מקבלים החזר מלא על מה שהחנות לא יכולה לספק.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://makerstcg.com.au/policies/refund-policy",
+        "checked_at": "2026-12-31T15:04:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order cannot be cancelled for a change of mind.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת בגלל שינוי דעה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2026-12-31T15:04:00Z",
+    "verified_at": "2026-12-31T15:04:00Z"
   }
 ]

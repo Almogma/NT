@@ -4530,5 +4530,21 @@
     "status": "unverified",
     "title": "Beginners Deck Naruto Uzumaki Inglés - Naruto",
     "price_kind": "deposit"
+  },
+  {
+    "supplier": "makers-tcg-au",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 240,
+      "currency": "AUD"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://makerstcg.com.au/products/naruto-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "checked_at": "2026-12-31T15:04:00Z",
+    "status": "unverified"
   }
 ]
