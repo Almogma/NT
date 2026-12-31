@@ -8,8 +8,20 @@ const CACHE = `${GAME}__BUILD__`;
 const FILES = ["__FILES__"].flat();
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["./", "./theme.js", "./icon.svg", ...FILES])));
+  event.waitUntil(fill());
 });
+
+/** Hashed files that an earlier build already brought are copied, and only the new ones are loaded. */
+async function fill() {
+  const cache = await caches.open(CACHE);
+  const missing = [];
+  await Promise.all(FILES.map(async (file) => {
+    const known = file.includes("assets/") && (await caches.match(file));
+    if (known) await cache.put(file, known);
+    else missing.push(file);
+  }));
+  await cache.addAll(["./", "./theme.js", "./icon.svg", ...missing]);
+}
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(

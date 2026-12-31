@@ -155,6 +155,7 @@ class Deck:
                 "status": item.status,
                 "sources": [item.url, *item.also_at][:4],
                 "score": item.score,
+                **({"grade": item.grade} if item.grade else {}),
                 "why": [_said(s) for s in item.reasons],
                 "but": [_said(s) for s in item.limits],
                 "conflicts": len(item.conflicts),

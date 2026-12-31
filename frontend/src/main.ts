@@ -18,7 +18,7 @@ import { connect } from "./live";
 import { keepFolds } from "./folds";
 import { CURRENCIES, rates, refreshRates } from "./money";
 import { displayCurrency } from "./offers";
-import { MAIN, ON_BAR, ordersPage, pageAt, pages } from "./pages";
+import { ON_BAR, ordersPage, pageAt, pages, PINNED, views } from "./pages";
 import { mountPalette, openPalette } from "./palette";
 import { load, save } from "./store";
 import { options, params, path, rerender, toast, waiting } from "./view";
@@ -34,9 +34,8 @@ function showCurrency(): void {
 
 function shell(): void {
   applyLang();
-  const groups = [...new Set(pages.map((p) => p.group))];
-  const item = (p: (typeof pages)[number]) =>
-    html`<a class="nav" href="#/${p.path}" data-path="${p.path}" title="${t(p.title)}">${icon(p.icon)}<span>${t(p.title)}</span></a>`;
+  const item = (p: (typeof pages)[number], title = p.title) =>
+    html`<a class="nav" href="#/${p.path}" data-path="${p.path}" title="${t(title)}">${icon(p.icon)}<span>${t(title)}</span></a>`;
   const orders = html`<a class="nav my-orders" href="#/orders" data-path="orders" title="${t("nav.orders")}. ${t("nav.orders.note")}">${icon(ordersPage.icon)}<span>${t(ordersPage.title)}<small>${t("nav.orders.note")}</small></span></a>`;
   const slim = load("railSlim", false);
   const mark = logo ? html`<img class="logo" src="${logo.src}" alt="${game.official_name}" width="${logo.width}" height="${logo.height}" />` : html`<img src="./icon.svg" alt="" width="36" height="36" />`;
@@ -46,15 +45,8 @@ function shell(): void {
       <div class="rail-head"><a class="brand" href="#/command">${mark}<span>${t("app.short")}</span></a>
         <button type="button" class="icon-only fold" data-fold aria-expanded="${String(!slim)}" aria-label="${t(slim ? "nav.unfold" : "nav.fold")}" title="${t(slim ? "nav.unfold" : "nav.fold")}">${icon("sidebar")}</button></div>
       ${orders}
-      ${groups.map(
-        (group) => {
-          const links = pages.filter((p) => p.group === group).map(item);
-          // Icons alone have no headings to press, so a narrow menu shows them all.
-          return group === MAIN || slim
-            ? html`<div class="nav-group">${links}</div>`
-            : html`<details class="nav-group"><summary>${t(group)}${icon("chevron")}</summary>${links}</details>`;
-        },
-      )}
+      ${item(pageAt(PINNED))}
+      ${views.map(({ title, lead, inside }) => html`<div class="nav-group">${item(lead, title)}${inside.length > 1 && html`<div class="nav-sub">${inside.map((p) => item(p))}</div>`}</div>`)}
     </nav>
     <div class="page">
       <header class="topbar">
@@ -80,7 +72,8 @@ function shell(): void {
     </nav>
     <dialog id="more" class="sheet" aria-label="${t("nav.all")}">
       <div class="sheet-head"><h2>${t("nav.all")}</h2><button type="button" class="icon-only" data-close aria-label="${t("do.close")}">${icon("cross")}</button></div>
-      ${groups.map((group) => html`<div class="more-group">${group !== MAIN && html`<h3>${t(group)}</h3>`}<div class="more-grid">${pages.filter((p) => p.group === group).map(item)}</div></div>${group === MAIN && orders}`)}
+      ${orders}
+      ${views.map(({ title, inside }) => html`<div class="more-group">${inside.length > 1 && html`<h3>${t(title)}</h3>`}<div class="more-grid">${inside.map((p) => item(p, inside.length > 1 ? p.title : title))}</div></div>`)}
       <label class="more-currency">${t("bar.currency")} ${currencySelect()}</label>
     </dialog>
     <dialog id="palette" aria-label="${t("search.title")}"></dialog>
@@ -207,8 +200,8 @@ async function render(): Promise<void> {
     if (link.dataset.path === page.path) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  // The group of the open page is unfolded, so the menu always shows where the reader is.
-  document.querySelector(".rail details:has([aria-current])")?.setAttribute("open", "");
+  // The pages of the open view are unfolded, so the menu always shows where the reader is.
+  for (const group of document.querySelectorAll(".rail .nav-group")) group.classList.toggle("open", group.querySelector("[aria-current]") !== null);
   showCurrency();
   const place = `${page.path}#${params().get("id") ?? params().get("report") ?? ""}`;
   if (shown && shown !== place) {
@@ -279,7 +272,8 @@ document.addEventListener("keydown", (event) => {
 const typing = () =>
   Boolean(document.querySelector("dialog[open]")) ||
   Boolean(document.activeElement?.closest("main input, main textarea, main select"));
-const busy = () => path() === "calculator" || typing();
+/** The budget plans keep everything in the address, so they can follow new readings. The other calculators hold what was typed. */
+const busy = () => (path() === "calculator" && params().get("view") !== "budget") || typing();
 /** A filter that was chosen a while ago keeps the focus, and would otherwise stop the stock page from ever being drawn again. */
 const FORGOTTEN = 45_000;
 let touched = 0;

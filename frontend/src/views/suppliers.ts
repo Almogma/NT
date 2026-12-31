@@ -8,6 +8,7 @@ import {
   answers, DESTINATION_CHOICES, factsOf, fairPrice, matches, PRICE_CHOICES, sorted, onlyPreorders, payUnknown, READY_SCORE, RELIABLE_GOAL, RELIABLE_SCORE, SORTS, tally, WEIGHTS, type Choice, type Facts,
 } from "../explorer";
 import { checkedOptions } from "../freshness";
+import { needProfiles } from "../intel";
 import { needFreshness } from "../lifecycle";
 import { html, type Html } from "../html";
 import { formatNumber, list, own, t, term, tn } from "../i18n";
@@ -306,6 +307,7 @@ export const suppliersView: View = {
   },
   mount(root) {
     if (current().has("id")) needFreshness(root);
+    if (current().has("id")) needProfiles(root);
     const form = root.querySelector<HTMLFormElement>("#explorer");
     const world = root.querySelector<HTMLElement>("[data-world]");
     if (world) void drawMap(world);

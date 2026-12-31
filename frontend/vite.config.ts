@@ -60,6 +60,10 @@ export default defineConfig({
   build: {
     target: "es2022", assetsInlineLimit: 0, chunkSizeWarningLimit: 900,
     // tg/ is the page that opens inside Telegram. The bot is about Naruto only, so no other game has it.
-    ...(GAME === "naruto" && { rolldownOptions: { input: ["index.html", "tg/index.html"] } }),
+    rolldownOptions: {
+      ...(GAME === "naruto" && { input: ["index.html", "tg/index.html"] }),
+      // Data and code change on their own days, so a reader who has one of them does not load it again with the other.
+      output: { codeSplitting: { groups: [{ name: "stores", test: /\/data\/(suppliers|credibility)\.json/ }, { name: "records", test: /\/data\/(offers|channels|posts|events|watch|accounts|allocations|checkouts|listings|research_backlog)\.json/ }] } },
+    },
   },
 });

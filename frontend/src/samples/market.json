@@ -38,6 +38,15 @@
     "same": 0,
     "percent": null,
     "ready_on": "2027-01-22"
+   },
+   "quarter": {
+    "status": "collecting",
+    "compared": 0,
+    "up": 0,
+    "down": 0,
+    "same": 0,
+    "percent": null,
+    "ready_on": "2027-03-23"
    }
   }
  },
@@ -77,6 +86,15 @@
      "same": 0,
      "percent": null,
      "ready_on": "2027-01-22"
+    },
+    "quarter": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-03-23"
     }
    }
   },
@@ -115,6 +133,15 @@
      "same": 0,
      "percent": null,
      "ready_on": "2027-01-23"
+    },
+    "quarter": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-03-24"
     }
    }
   }
@@ -155,13 +182,30 @@
      "same": 0,
      "percent": null,
      "ready_on": null
+    },
+    "quarter": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
     }
    },
    "product": "dp-01-en",
    "unit": "display",
    "language": "en",
    "prices": null,
-   "reference": null
+   "reference": null,
+   "activity": {
+    "sellers": 0,
+    "countries": 0,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
+   }
   },
   {
    "offers": 4,
@@ -198,13 +242,30 @@
      "same": 0,
      "percent": null,
      "ready_on": "2027-01-23"
+    },
+    "quarter": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-03-24"
     }
    },
    "product": "dp-01-en",
    "unit": "double_pack",
    "language": "en",
    "prices": null,
-   "reference": null
+   "reference": null,
+   "activity": {
+    "sellers": 0,
+    "countries": 0,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
+   }
   },
   {
    "offers": 47,
@@ -241,6 +302,15 @@
      "same": 0,
      "percent": null,
      "ready_on": "2027-01-22"
+    },
+    "quarter": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-03-23"
     }
    },
    "product": "nt-01-en",
@@ -256,6 +326,14 @@
     "minor": 11564,
     "currency": "USD",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 14,
+    "countries": 3,
+    "spread": 113.1,
+    "opened": 0,
+    "sold_out": 1,
+    "open_hours": null
    }
   },
   {
@@ -293,6 +371,15 @@
      "same": 0,
      "percent": null,
      "ready_on": "2027-01-23"
+    },
+    "quarter": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-03-24"
     }
    },
    "product": "nt-01-en",
@@ -308,6 +395,14 @@
     "minor": 138773,
     "currency": "USD",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 2,
+    "countries": 2,
+    "spread": 94.2,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -345,6 +440,15 @@
      "same": 0,
      "percent": null,
      "ready_on": "2027-01-23"
+    },
+    "quarter": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-03-24"
     }
    },
    "product": "nt-01-ja",
@@ -360,6 +464,14 @@
     "minor": 5465,
     "currency": "JPY",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 3,
+    "countries": 3,
+    "spread": 20.8,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -397,6 +509,15 @@
      "same": 0,
      "percent": null,
      "ready_on": null
+    },
+    "quarter": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
     }
    },
    "product": "nt-01-ja",
@@ -412,6 +533,14 @@
     "minor": 65578,
     "currency": "JPY",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 1,
+    "countries": 1,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -449,6 +578,15 @@
      "same": 0,
      "percent": null,
      "ready_on": null
+    },
+    "quarter": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
     }
    },
    "product": "nt-01-ja",
@@ -459,6 +597,14 @@
     "minor": 228,
     "currency": "JPY",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 1,
+    "countries": 1,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -496,6 +642,15 @@
      "same": 0,
      "percent": null,
      "ready_on": null
+    },
+    "quarter": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
     }
    },
    "product": "pcc-00-ja",
@@ -506,6 +661,14 @@
     "minor": 1650,
     "currency": "JPY",
     "kind": "official"
+   },
+   "activity": {
+    "sellers": 0,
+    "countries": 0,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -543,6 +706,15 @@
      "same": 0,
      "percent": null,
      "ready_on": "2027-01-23"
+    },
+    "quarter": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-03-24"
     }
    },
    "product": "st-01-en",
@@ -553,6 +725,14 @@
     "minor": 1379,
     "currency": "USD",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 0,
+    "countries": 0,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -590,6 +770,15 @@
      "same": 0,
      "percent": null,
      "ready_on": null
+    },
+    "quarter": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
     }
    },
    "product": "st-01-en",
@@ -605,6 +794,14 @@
     "minor": 8273,
     "currency": "USD",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 1,
+    "countries": 1,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -642,6 +839,15 @@
      "same": 0,
      "percent": null,
      "ready_on": "2027-01-23"
+    },
+    "quarter": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-03-24"
     }
    },
    "product": "st-01-ja",
@@ -657,6 +863,14 @@
     "minor": 1139,
     "currency": "JPY",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 3,
+    "countries": 3,
+    "spread": 15.0,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -694,6 +908,15 @@
      "same": 0,
      "percent": null,
      "ready_on": null
+    },
+    "quarter": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
     }
    },
    "product": "st-02-en",
@@ -704,6 +927,14 @@
     "minor": 1379,
     "currency": "USD",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 0,
+    "countries": 0,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -741,6 +972,15 @@
      "same": 0,
      "percent": null,
      "ready_on": null
+    },
+    "quarter": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
     }
    },
    "product": "st-02-ja",
@@ -756,6 +996,14 @@
     "minor": 1139,
     "currency": "JPY",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 1,
+    "countries": 1,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -793,6 +1041,15 @@
      "same": 0,
      "percent": null,
      "ready_on": "2027-01-23"
+    },
+    "quarter": {
+     "status": "collecting",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": "2027-03-24"
     }
    },
    "product": "st-03-en",
@@ -803,6 +1060,14 @@
     "minor": 1379,
     "currency": "USD",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 0,
+    "countries": 0,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   },
   {
@@ -840,6 +1105,15 @@
      "same": 0,
      "percent": null,
      "ready_on": null
+    },
+    "quarter": {
+     "status": "too_few",
+     "compared": 0,
+     "up": 0,
+     "down": 0,
+     "same": 0,
+     "percent": null,
+     "ready_on": null
     }
    },
    "product": "st-03-ja",
@@ -855,6 +1129,14 @@
     "minor": 1139,
     "currency": "JPY",
     "kind": "estimate"
+   },
+   "activity": {
+    "sellers": 1,
+    "countries": 1,
+    "spread": null,
+    "opened": 0,
+    "sold_out": 0,
+    "open_hours": null
    }
   }
  ],

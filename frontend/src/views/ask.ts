@@ -11,6 +11,7 @@ import { header, outside, type View } from "../view";
 const FULL: Partial<Record<Answer["question"], { text: Key; hash: string }>> = {
   cheapest: { text: "nav.hunter", hash: "#/hunter" }, landed: { text: "nav.calculator", hash: "#/calculator" }, paypal: { text: "nav.suppliers", hash: "#/suppliers?pay=paypal" }, distributors: { text: "nav.suppliers", hash: "#/suppliers?only=wholesale" },
   allocation: { text: "nav.hunter", hash: "#/hunter" }, closing: { text: "nav.calendar", hash: "#/calendar?view=list" }, new: { text: "nav.changes", hash: "#/changes?topic=new&since=today" }, changed: { text: "nav.changes", hash: "#/changes?since=1" },
+  budget: { text: "budget.tab", hash: "#/calculator?view=budget" }, system: { text: "nav.agents", hash: "#/agents?tab=health" }, risks: { text: "review.title", hash: "#/agents?tab=review" },
   committed: { text: "nav.crm", hash: "#/crm" }, unanswered: { text: "nav.crm", hash: "#/crm" }, hot: { text: "nav.opportunities", hash: "#/opportunities" }, israel: { text: "nav.suppliers", hash: "#/suppliers?israel=1" }, release: { text: "nav.calendar", hash: "#/calendar" },
 };
 const row = (f: Fact): Html => html`<li>

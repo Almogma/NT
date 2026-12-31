@@ -1,12 +1,12 @@
 import { expect, remember, test } from "./site";
 
-test("the menu shows the main pages, and unfolds the group of the open page", async ({ page, isMobile }) => {
+test("the menu shows ten views, and the pages behind the open one", async ({ page, isMobile }) => {
   test.skip(isMobile, "a phone has the bottom bar");
   await page.goto("#/command");
   const rail = page.locator(".rail");
-  for (const name of ["Home", "Reliable stores", "Products", "What can be ordered", "Live stock"]) await expect(rail.getByRole("link", { name, exact: true })).toBeVisible();
+  for (const name of ["Reliable stores", "Command center", "Live availability", "Market intelligence", "Supplier directory", "Shipping optimizer", "Release radar", "My procurement", "System"]) await expect(rail.getByRole("link", { name, exact: true })).toBeVisible();
   await expect(rail.getByRole("link", { name: "Calendar" })).toBeHidden();
-  await rail.getByText("News and dates").click();
+  await rail.getByRole("link", { name: "Release radar" }).click();
   await rail.getByRole("link", { name: "Calendar" }).click();
   await expect(page.locator("h1")).toHaveText("Calendar");
   await page.reload();

@@ -170,6 +170,8 @@ class Files:
     health: Health | None = None
     cards: Cards | None = None
     market: MarketToday | None = None  # made anew by every pass
+    intel: BaseModel | None = None  # intel.py, which builds on this module
+    profiles: BaseModel | None = None  # the same
     report: Report | None = None  # only when this pass wrote one
     weekly: Weekly | None = None  # the same
 
@@ -215,6 +217,10 @@ class Files:
             run_log.write(self.directory / "cards.json", self.cards, indent=None)
         if self.market:
             run_log.write(self.directory / "market.json", self.market)
+        if self.intel and self.profiles:
+            for name, file in (("intel", self.intel), ("profiles", self.profiles)):
+                text = file.model_dump_json(exclude_none=True)
+                (self.directory / f"{name}.json").write_text(text + "\n", "utf-8")
         if self.evidence:
             self.evidence.store(datetime.now(UTC))
         run_log.write(self.directory / "changes.json", self.changes)

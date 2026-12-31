@@ -7,15 +7,19 @@ import { allPosts } from "./finds";
 import { landedUnit } from "./assumptions";
 import { offerName } from "./cards";
 import { credibilityOf } from "./credibility";
-import { offers, products, shownSuppliers, type Claim, type Language, type Offer, type Supplier } from "./data";
+import { mainProduct, offers, productById, products, shownSuppliers, type Money, type Claim, type Language, type Offer, type Supplier } from "./data";
 import { daysBetween, formatDate, relativeDays, today } from "./dates";
 import { formatNumber, own, t, tn } from "./i18n";
-import { money } from "./insights";
+import { openReviews, verdictOf } from "./intel";
+import { money, myNumbers } from "./insights";
 import { countryName, countryWords, kindName, languageName, stateName } from "./labels";
 import { deals } from "./mine";
-import { formatAbout, formatMoney, priceText } from "./money";
+import { convert, formatAbout, formatMoney, priceText } from "./money";
 import { newsSince } from "./news";
-import { byPrice, openLeads, toLead, type Lead } from "./offers";
+import { planFor } from "./budget";
+import { pool } from "./plans";
+import { signalName } from "./views/dimensions";
+import { byPrice, offerKey, openLeads, toLead, type Lead } from "./offers";
 import { research } from "./research";
 import { shippingStatus } from "./stores";
 import { factsOf } from "./views/news";
@@ -41,11 +45,14 @@ export interface Answer {
 }
 
 /** In this order: the first that fits wins, so the more specific ones come first. */
-export const QUESTIONS = ["unanswered", "committed", "landed", "allocation", "distributors", "closing", "paypal", "hot", "changed", "new", "israel", "release", "cheapest"] as const;
+export const QUESTIONS = ["unanswered", "committed", "budget", "system", "risks", "landed", "allocation", "distributors", "closing", "paypal", "hot", "changed", "new", "israel", "release", "cheapest"] as const;
 export type Question = (typeof QUESTIONS)[number];
 const WORDS: Record<Question, RegExp> = {
   unanswered: /not (answered|replied|responded)|no (answer|reply)|unanswered|haven.t (answered|replied)|לא (ענו|ענה|השיבו|הגיבו|חזרו)|ממתינ.* לתשובה/,
   committed: /commit|how much (have i|do i|did i)|i owe|outstanding|deposits? (have i|paid)|התחייב|כמה (שילמתי|אני חייב|הוצאתי|כסף)|יתרה/,
+  budget: /budget|what can i (buy|get)|(for|with|have) [\d,.]+ ?(ils|shekel|usd|dollar|eur|₪|\$|€)|תקציב|מה אפשר לקנות|מה לקנות ב/,
+  system: /(everything|system|bot|monitoring) .*(work|run|ok|healthy)|system status|הכול עובד|המערכת (עובדת|תקינה)|הבוט עובד|מצב המערכת/,
+  risks: /\brisks?\b|warning|suspicious|dangerous|need.* review|סיכונ|סיכון|אזהר|חשוד|מסוכ|דורש.* בדיקה/,
   landed: /landed|total cost|all.?in|including (tax|vat|shipping)|עלות ה?(סופית|כוללת|מלאה)|כולל (מע|משלוח|מס)/,
   allocation: /allocation|allocate|reserve|הקצא|להקצות|לשריין/,
   distributors: /distribut|wholesal|מפיצ|סיטונא/,
@@ -64,6 +71,8 @@ interface Scope {
   unit: string | null;
   product: string | null;
   country: string | null;
+  /** The question itself, for the few answers that read a number in it. */
+  text?: string;
 }
 const UNITS: [string, RegExp][] = [["blister_case", /(cases?|carton|קייס).{0,12}(blister|בליסטר)|blister (case|carton)/], ["blister", /blister|בליסטר/], ["booster_case", /\bcases?\b|carton|קרטונ|קרטון|קייס/], ["booster_box", /\bbox(es)?\b|קופס|בוקס/], ["starter_deck", /starter|deck|חפיס|סטארטר/], ["booster_pack", /\bpacks?\b|חבילת|חבילה|בוסטר בודד/]];
 const JAPAN = /japan|יפנ|יפן/;
@@ -156,20 +165,51 @@ const ANSWERS: Record<Question, (s: Scope) => Body> = {
     if (!deals.length) return { say: t("ask.deals.none"), facts: [], gap: null };
     return {
       say: rows.length ? t("ask.committed.say", { total: rows.map((r) => formatMoney(r.total, r.currency)).join(" + "), paid: rows.map((r) => formatMoney(r.paid, r.currency)).join(" + "), due: rows.map((r) => formatMoney(r.due, r.currency)).join(" + ") }) : t("ask.committed.none"),
-      facts: deals.filter((d) => ["allocation_confirmed", "deposit_paid", "fully_paid", "shipped", "delivered"].includes(d.stage)).map((d) => ({ title: d.supplierName, value: d.unitPrice === null ? t("price.none") : formatMoney(d.unitPrice * (d.allocated ?? d.quantity ?? 0), d.currency), detail: t(`stage.${d.stage}`), hash: `#/crm?id=${d.id}`, url: null, at: d.updatedAt })),
+      facts: deals.filter((d) => ["ordered", "allocation_confirmed", "deposit_paid", "fully_paid", "shipped", "delivered"].includes(d.stage)).map((d) => ({ title: d.supplierName, value: d.unitPrice === null ? t("price.none") : formatMoney(d.unitPrice * (d.allocated ?? d.quantity ?? 0), d.currency), detail: t(`stage.${d.stage}`), hash: `#/crm?id=${d.id}`, url: null, at: d.updatedAt })),
       gap: unpriced ? tn("an.money.unpriced", unpriced) : null,
     };
   },
   unanswered() {
-    const waiting = deals.filter((d) => d.stage === "contacted").toSorted((a, b) => a.updatedAt.localeCompare(b.updatedAt));
+    const waiting = myNumbers(deals).waiting.toSorted((a, b) => a.updatedAt.localeCompare(b.updatedAt));
     return { say: !deals.length ? t("ask.deals.none") : waiting.length ? tn("ask.unanswered.say", waiting.length) : t("ask.unanswered.none"), facts: waiting.map((d) => ({ title: d.supplierName, value: tn("ask.waiting", daysBetween(today(new Date(d.updatedAt)), today())), detail: d.contact, hash: `#/crm?id=${d.id}`, url: null, at: d.updatedAt })), gap: waiting.length ? t("an.answers.note") : null };
+  },
+  budget(s) {
+    const sum = budgetIn(s.text ?? "");
+    const product = products.find((p) => p.code && p.code === (s.product ?? productById.get(mainProduct)!.code) && p.language === (s.language ?? "en"))?.id ?? mainProduct;
+    const budget = sum && convert(sum, "ILS");
+    if (!sum || budget === null) return { say: t(sum ? "calc.norate" : "ask.budget.sum"), facts: [], gap: null };
+    const { in: usable, out } = pool(product, 70, false, false);
+    const plan = planFor("most", usable, budget);
+    return {
+      say: plan ? t("ask.budget.say", { sum: formatMoney(sum.amount, sum.currency), boxes: tn("budget.boxes", plan.boxes), total: formatMoney(Math.ceil(plan.total), "ILS") }) : t(usable.length ? "budget.none.money" : "budget.none.offers"),
+      facts: (plan?.orders ?? []).map((o) => offerFact(toLead(offers.find((x) => offerKey(x) === o.candidate.id)!), `${formatNumber(o.units)} × ${formatMoney(Math.ceil(o.total / o.units), "ILS")}`)),
+      gap: out.length ? tn("ask.budget.gap", out.length) : null,
+    };
+  },
+  system() {
+    const { intel } = research;
+    if (!intel) return { say: t(research.loaded ? "agent.failed" : "agent.loading"), facts: [], gap: null };
+    return {
+      say: t(`ops.state.${verdictOf(intel)}`), gap: null,
+      facts: intel.operations.steps.map((x) => ({ title: t(`ops.step.${x.id}`), value: t(`ops.state.${verdictOf(intel) === "unknown" ? "unknown" : x.state}`), detail: "", hash: "#/agents?tab=health", url: null, at: intel.operations.at })),
+    };
+  },
+  risks() {
+    const { intel } = research;
+    if (!intel) return { say: t(research.loaded ? "agent.failed" : "agent.loading"), facts: [], gap: null };
+    const open = openReviews(intel).filter((r) => r.kind === "risk");
+    return {
+      say: open.length ? tn("ask.risks.say", open.length) : t("ask.risks.none"),
+      facts: open.slice(0, SHOWN).map((r) => ({ title: shownSuppliers.find((x) => x.id === r.supplier)?.name ?? t("unknown"), value: r.because.map((b) => signalName(b)).join(". "), detail: "", hash: r.supplier ? `#/suppliers?id=${r.supplier}` : "#/agents?tab=review", url: r.url, at: r.at ?? null })),
+      gap: t("ask.risks.gap"),
+    };
   },
   hot() {
     const file = research.opportunities;
     if (!file) return { say: t(research.loaded ? "agent.failed" : "agent.loading"), facts: [], gap: null };
     const hot = file.items.filter((i) => ["super_hot", "hot", "hot_forwarding"].includes(i.tier));
     const shown = (hot.length ? hot : file.items.filter((i) => i.stage === "active" && i.tier !== "expired" && i.tier !== "needs_verification")).slice(0, 5);
-    return { say: hot.length ? tn("ask.hot.say", hot.length) : t("ask.hot.none"), facts: shown.map((i) => ({ title: `${products.find((p) => p.id === i.product)?.code ?? i.product} ${i.unit ? kindName(i.unit) : ""}, ${i.supplier_name}`, value: t(`opp.tier.${i.tier}`), detail: t("ask.checks", { n: i.checks.filter((c) => c.passed === true).length, all: i.checks.length }), hash: `#/opportunities?id=${encodeURIComponent(i.id)}`, url: i.url, at: i.verified_at })), gap: null };
+    return { say: hot.length ? tn("ask.hot.say", hot.length) : t("ask.hot.none"), facts: shown.map((i) => ({ title: `${products.find((p) => p.id === i.product)?.code ?? i.product} ${i.unit ? kindName(i.unit) : ""}, ${i.supplier_name}`, value: t(i.grade ? `grade.${i.grade}` : `opp.tier.${i.tier}`), detail: t("ask.checks", { n: i.checks.filter((c) => c.passed === true).length, all: i.checks.length }), hash: `#/opportunities?id=${encodeURIComponent(i.id)}`, url: i.url, at: i.verified_at })), gap: null };
   },
   israel(s) {
     const found = shownSuppliers.filter((x) => shippingStatus(x) === "confirmed" && (!s.country || x.country === s.country)).toSorted(byTrust);
@@ -192,6 +232,13 @@ function news(period: "today" | "1"): Body {
   };
 }
 
+/** The first sum in a question. Shekels when it names no currency. */
+export function budgetIn(text: string): Money | null {
+  const amount = Number(/\d[\d,]*(?:\.\d+)?/.exec(text.replace(/\b[a-z]+-?\d+\b/g, ""))?.[0].replace(/,/g, ""));
+  const currency = /\busd\b|dollar|\$|דולר/.test(text) ? "USD" : /\beur\b|euro|€|אירו|יורו/.test(text) ? "EUR" : "ILS";
+  return amount > 0 ? { amount, currency } : null;
+}
+
 /** A store by its name, when the question is only about it. */
 function storeIn(text: string): Supplier | undefined {
   return shownSuppliers.filter((s) => s.name.length > 3 && text.includes(s.name.toLowerCase())).toSorted((a, b) => b.name.length - a.name.length)[0];
@@ -206,7 +253,7 @@ export function answer(asked: string): Answer | { store: Supplier } | null {
   if (store) return { store };
   const question = readQuestion(text);
   if (!question) return null;
-  const s = scopeOf(text, question);
+  const s = { ...scopeOf(text, question), text };
   const about = [s.product, s.unit && kindName(s.unit), s.language && languageName(s.language), s.country && countryName(s.country)].filter((x): x is string => Boolean(x));
   return { question, about, ...ANSWERS[question](s) };
 }

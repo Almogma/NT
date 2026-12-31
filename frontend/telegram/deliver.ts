@@ -5,7 +5,7 @@ import { EXTRA, opening } from "./radar";
 import { renderBundle, renderEvent, type Message } from "./render";
 import { briefing, roundup, type World } from "./screens";
 import { covers, dayIn, decide, hourIn, type Settings } from "./settings";
-import { englishFirst } from "./trust";
+import { englishFirst, OPEN } from "./trust";
 import type { Row, Store } from "./store";
 import type { Event } from "./types";
 
@@ -49,6 +49,17 @@ export async function edit({ call, chat }: Sender, message_id: number, message: 
   }
 }
 
+/** After this long nobody can say that something is still for sale, unless it was read again. */
+const SURE_FOR = 12 * HOUR;
+/** Why news that something can be ordered may not hold any more. The published cards are read again just before every sending. */
+export function outdated({ at, card }: Pick<Event, "at" | "card">, cards: World["data"]["cards"], now: number): string | null {
+  if (!card || !OPEN.has(card.purchase.state)) return null;
+  const current = cards.find((c) => c.id === card.id && Date.parse(c.verification.verified_at) >= Date.parse(card.verification.verified_at));
+  if (current && !OPEN.has(current.purchase.state)) return "closed since";
+  const read = Date.parse((current ?? card).verification.verified_at);
+  return now - Date.parse(at) > SURE_FOR && now - read > SURE_FOR ? "not confirmed since" : null;
+}
+
 /** Nothing leaves the queue before Telegram confirmed it. */
 export async function deliver(to: Sender, world: World, radarSince = NaN, meta: ReadonlyMap<string, string> = new Map()): Promise<void> {
   const { store } = to;
@@ -86,6 +97,11 @@ export async function deliver(to: Sender, world: World, radarSince = NaN, meta: 
     // It waited, and meanwhile the offer closed.
     if (!kind && !extra && decision.send === "now" && event.card?.active && await store.superseded(event)) {
       settled.push({ id: row.id, status: "skipped", note: "superseded" });
+      continue;
+    }
+    const late = decision.send === "now" ? outdated(event, world.data.cards, now) : null;
+    if (late) {
+      settled.push({ id: row.id, status: "skipped", note: late });
       continue;
     }
     if (now - Date.parse(event.at) > NEWS_FOR) settled.push({ id: row.id, status: "dead", note: "too old" });

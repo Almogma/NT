@@ -107,7 +107,7 @@ export function myNumbers(all: Deal[]): MyNumbers {
   const known = units.filter((d) => d.allocated !== null);
   const sum = (list: Deal[], of: (d: Deal) => number) => list.reduce((n, d) => n + of(d), 0);
   return {
-    asked: asked.length, answered: asked.filter((d) => reached(d, "negotiating")).length, waiting: asked.filter((d) => d.stage === "contacted"),
+    asked: asked.length, answered: asked.filter((d) => reached(d, "quote_received")).length, waiting: asked.filter((d) => !reached(d, "quote_received")),
     requested: sum(units, (d) => d.quantity!), confirmed: sum(known, (d) => d.allocated!), pending: sum(units.filter((d) => d.allocated === null), (d) => d.quantity!),
     short: sum(known, (d) => Math.max(0, d.quantity! - d.allocated!)),
   };

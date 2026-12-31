@@ -1,0 +1,299 @@
+"""Warning signs, the seven scores of a supplier, honest health, and the command center's file."""
+
+import json
+import re
+from datetime import date, timedelta
+from pathlib import Path
+from typing import get_args
+
+import pytest
+from pinned import SAMPLES, pinned
+from test_daily import NOW, OFFER, RATED, Days, edit_offer
+
+from ntintel import grade, guard, intel
+from ntintel.cloud import gather_intelligence
+from ntintel.dataset import Finding, Payment, ReviewTheme, Risk, read_dataset
+from ntintel.dimensions import DIMENSIONS, dimensions
+from ntintel.health import Channel
+from ntintel.history import Change
+from ntintel.items import Text
+from ntintel.operations import BotDelivery, Collected, operations
+from ntintel.risks import Signal, signals
+from ntintel.rules import rules
+
+SHOP = "nosolomerch"
+GRADE = Path(grade.__file__).read_text()
+PAGE = {"url": "https://page.test/", "checked_at": NOW, "text": "Said.", "text_he": "נאמר."}
+
+
+@pytest.fixture(scope="module")
+def data():
+    return pinned(read_dataset())
+
+
+@pytest.fixture
+def shop(data):
+    """A shop with nothing on record but one review page that says nothing."""
+    supplier = next(s for s in data.suppliers if s.id == SHOP)
+    record = next(c for c in data.credibility if c.supplier == SHOP)
+    page = record.reviews[0].model_copy(
+        update={"rating": 4.5, "scale": 5, "count": 100, "one_star_percent": 4, "themes": []}
+    )
+    return (
+        supplier.model_copy(update={"risks": [], "terms": [], "links": []}),
+        record.model_copy(update={"risks": [], "findings": [], "reviews": [page]}),
+    )
+
+
+def risk(rule: str, severity: int, kind="third_party_report") -> Risk:
+    return Risk(rule=rule, severity=severity, kind=kind, **PAGE)
+
+
+def theme(topic: str, reports: str) -> ReviewTheme:
+    return ReviewTheme(topic=topic, direction="negative", reports=reports, text="a", text_he="א")
+
+
+def found(shop, *risks: Risk, themes=(), changes=(), **supplier) -> dict:
+    who, record = shop
+    page = record.reviews[0].model_copy(update={"themes": [*themes]})
+    record = record.model_copy(update={"risks": [*risks], "reviews": [page]})
+    who = who.model_copy(update=supplier)
+    return {s.id: s for s in signals(who, record, [], changes, None, NOW)}
+
+
+def test_what_a_sign_proves_depends_on_who_says_it(shop):
+    signs = found(
+        shop,
+        risk("undelivered_orders", 4),
+        risk("fraud_report_unconfirmed", 3),
+        risk("cancellation_fee", 2, "retailer_page"),
+        themes=[theme("delivery", "one")],
+    )
+    assert {name: s.category for name, s in signs.items() if s.id != "refund_terms_unread"} == {
+        "undelivered_orders": "allegation",
+        "fraud_report_unconfirmed": "allegation",
+        "cancellation_fee": "confirmed_fact",
+    }
+    assert signs["undelivered_orders"].review and signs["fraud_report_unconfirmed"].review
+    assert not signs["cancellation_fee"].review
+
+    several = found(shop, risk("undelivered_orders", 4), themes=[theme("delivery", "several")])
+    assert several["undelivered_orders"].category == "verified_complaint"
+    # Several buyers who complain of something else confirm nothing.
+    other = found(shop, risk("undelivered_orders", 4), themes=[theme("refund", "several")])
+    assert other["undelivered_orders"].category == "allegation"
+
+
+def paid_by(method: str) -> Payment:
+    return Payment(method=method, evidence={"kind": "retailer_page", **PAGE})
+
+
+def test_a_program_only_suspects(shop):
+    bank = {"payments": [paid_by("bank_transfer")], "accepts_paypal": None}
+    sign = found(shop, **bank)["unprotected_payment"]
+    assert (sign.category, sign.review, sign.url) == ("automated_indicator", True, PAGE["url"])
+    # Somebody already wrote it down, so it is not told twice.
+    known = found(shop, risk("irreversible_payment_only", 3, "retailer_page"), **bank)
+    assert "unprotected_payment" not in known
+    assert "unprotected_payment" not in found(shop, payments=[paid_by("card")])
+
+
+def paying(before: str, after: str, days: int = 1) -> Change:
+    return Change(
+        id="x", at=NOW - timedelta(days=days), record="supplier", ref=SHOP, field="payments",
+        before=before, after=after, title=Text(en="", he=""), url="https://page.test/pay",
+    )  # fmt: skip
+
+
+def test_a_safe_way_to_pay_that_is_gone_is_told_and_a_new_one_is_not(shop):
+    bank = {"payments": [paid_by("bank_transfer")], "accepts_paypal": None}
+    lost = [paying("card, paypal", "bank_transfer")]
+    assert found(shop, changes=lost, **bank)["safe_payment_gone"].value == "card, paypal"
+    learned = [paying("bank_transfer", "bank_transfer, crypto")]
+    assert "safe_payment_gone" not in found(shop, changes=learned, **bank)
+    old = [paying("card", "bank_transfer", days=rules().risks.term_change_days + 1)]
+    assert "safe_payment_gone" not in found(shop, changes=old, **bank)
+
+
+def test_a_young_address(shop):
+    who, record = shop
+
+    def since(day: date) -> dict:
+        finding = Finding(
+            topic="domain", direction="supports", since=day, kind="third_party_report", **PAGE
+        )
+        about = record.model_copy(update={"findings": [finding]})
+        return {s.id: s for s in signals(who, about, [], [], None, NOW)}
+
+    assert "young_domain" in since(NOW.date() - timedelta(days=100))
+    assert "young_domain" not in since(NOW.date() - timedelta(days=400))
+
+
+def scores(shop, *signs) -> dict:
+    return {d.id: d for d in dimensions(*shop, [], [*signs], NOW)}
+
+
+def test_the_seven_scores_never_guess(shop):
+    known = scores(shop)
+    assert tuple(known) == DIMENSIONS and len(DIMENSIONS) == 7
+    # Nothing is offered, so there is no price and no allocation to judge. That is not a zero.
+    for name in ("pricing_competitiveness", "allocation_confidence"):
+        assert (known[name].score, known[name].confidence) == (None, 0)
+    assert known["fulfillment_reliability"].proof[0].url == str(shop[1].reviews[0].url)
+
+
+def test_a_sign_lowers_only_its_own_scores_and_brings_its_page(shop):
+    signs = found(shop, risk("undelivered_orders", 4), themes=[theme("delivery", "several")])
+    before, after = scores(shop), scores(shop, signs["undelivered_orders"])
+    changed = {name for name in DIMENSIONS if before[name].score != after[name].score}
+    assert changed == {"fulfillment_reliability"}
+    lost = before["fulfillment_reliability"].score - after["fulfillment_reliability"].score
+    assert lost == rules().dimensions.risk_cost["4"]
+    assert after["fulfillment_reliability"].proof[0].url == PAGE["url"]
+    # What nobody has confirmed counts half.
+    alone = found(shop, risk("undelivered_orders", 4))["undelivered_orders"]
+    half = scores(shop, alone)["fulfillment_reliability"].score
+    assert before["fulfillment_reliability"].score - half == pytest.approx(lost / 2, abs=1)
+
+
+GOOD = Collected(
+    sources=100, failing=5, refused=5, offers=50, offers_read=48, offers_checked=49,
+    runs=50, runs_failed=0, passes=47, passes_due=48, waiting_review=3,
+)  # fmt: skip
+BOT = BotDelivery(at=NOW, sent_24h=9, waiting=0, failed_24h=0)
+
+
+def state(bot=BOT, discord=False, **changes) -> tuple[str, dict[str, str]]:
+    record = operations(GOOD.model_copy(update=changes), bot, discord, NOW)
+    return record.state, {s.id: s.state for s in record.steps}
+
+
+def test_healthy_means_that_all_four_steps_work():
+    assert state() == ("ok", dict.fromkeys(state()[1], "ok"))
+    assert list(state()[1]) == ["collecting", "processing", "validating", "delivering"]
+
+
+@pytest.mark.parametrize(
+    ("changes", "step", "expected"),
+    [
+        ({"failing": 52, "refused": 51}, "collecting", "degraded"),  # One Piece, 31 December
+        ({"failing": 95}, "collecting", "down"),
+        ({"offers_read": 20}, "collecting", "degraded"),
+        ({"offers_read": 5}, "collecting", "down"),
+        ({"runs_failed": 1}, "processing", "degraded"),
+        ({"passes": 20}, "processing", "degraded"),
+        ({"offers_checked": 30}, "validating", "degraded"),
+        ({"bot": None}, "delivering", "unknown"),
+        ({"bot": BOT.model_copy(update={"at": NOW - timedelta(hours=3)})}, "delivering", "unknown"),
+        ({"bot": BOT.model_copy(update={"failed_24h": 1})}, "delivering", "degraded"),
+        ({"discord": True}, "delivering", "degraded"),
+    ],
+)
+def test_one_weak_step_is_enough(changes, step, expected):
+    whole, steps = state(**changes)
+    assert (whole, steps[step]) == (expected, expected)
+    assert [name for name, value in steps.items() if value != "ok"] == [step]
+
+
+@pytest.fixture
+def after(data, tmp_path):
+    """Two passes: the shop's price fell by half and its orders reopened between them."""
+    days = Days(edit_offer(data, state="sold_out"), tmp_path)
+    days.check(hours=20, ratings=RATED)
+    lower = next(o for o in data.offers if o.supplier == SHOP).price.model_copy(
+        update={"amount": 70}
+    )
+    days.data = edit_offer(data, price=lower, state="preorder", checked_at=days.now)
+    run = days.check(ratings=RATED)
+    return days, run
+
+
+def test_an_event_carries_everything_the_owner_asked_for(after):
+    days, run = after
+    gather_intelligence(run, days.files, days.directory)
+    days.files.store()
+    record = json.loads((days.directory / "intel.json").read_text())
+    events = {(e["offer"], e["kind"]): e for e in record["events"] if e.get("offer") == OFFER}
+    assert {kind for _, kind in events} == {"preorder_opened", "price_drop"}
+    event = events[OFFER, "price_drop"]
+    needed = {
+        "kind", "product", "supplier", "country", "detected_at", "verified_at", "price_minor",
+        "currency", "confidence", "evidence", "url", "next",
+    }  # fmt: skip
+    assert needed <= set(event) and event["percent"] == -50
+    assert record["counts"]["price_drops_24h"] == 1
+    assert record["operations"]["state"] in ("degraded", "down")  # no page answered in this test
+    profiles = json.loads((days.directory / "profiles.json").read_text())
+    assert len(profiles["suppliers"]) == len(days.data.suppliers)
+
+
+def test_nothing_private_or_unknown_reaches_the_files(after):
+    days, run = after
+    gather_intelligence(run, days.files, days.directory)
+    text = days.files.intel.model_dump_json(exclude_none=True)
+    assert ":null" not in text and "@" not in text
+
+
+def test_an_interest_list_is_never_an_order(after):
+    days, run = after
+    gather_intelligence(run, days.files, days.directory)
+    items = {o.id: o for o in days.files.opportunities.items}
+    for row in days.files.intel.allocations:
+        if items[row.offer].state == "interest_list":
+            assert row.status == "registration_of_interest"
+        if row.status in ("supplier_confirmed", "guaranteed"):
+            assert (
+                items[row.offer].allocation.kind
+                in (
+                    "distributor_confirmed",
+                    "retailer_confirmed",
+                )
+                or row.guaranteed == "yes"
+            )
+
+
+def test_the_bots_own_count_replaces_a_zero(after):
+    days, run = after
+    memory = guard.Watchdog(checked_at=run.now, delivery=BOT.model_copy(update={"at": run.now}))
+    (days.directory / guard.FILE).write_text(memory.model_dump_json())
+    run.live.health.delivery = [
+        Channel(channel="telegram", sent_24h=0, failed_24h=0, last_error=None)
+    ]
+    gather_intelligence(run, days.files, days.directory)
+    assert run.live.health.delivery[0].sent_24h == 9
+    [step] = [s for s in days.files.intel.operations.steps if s.id == "delivering"]
+    assert (step.state, step.measures[0].value) == ("ok", 9)
+
+
+def test_research_that_learns_is_not_a_shop_that_changes():
+    def kind(field: str, before: str | None, after: str, method="research"):
+        change = paying(before, after).model_copy(update={"field": field, "method": method})
+        return intel._kind(change)
+
+    assert kind("payments", "card", "card, paypal") is None
+    assert kind("israel", "not_investigated", "confirmed") == "shipping_learned"
+    assert kind("israel", "no", "confirmed", "monitoring") == "shipping_policy"
+    assert kind("credibility", "84", "86") is None
+    assert kind("credibility", "68", "72") == "credibility"
+
+
+def test_the_samples_of_the_site_have_this_shape():
+    for name, model in {"intel": intel.Intel, "profiles": intel.Profiles}.items():
+        text = (SAMPLES / f"{name}.json").read_text()
+        kept = model.model_validate_json(text).model_dump_json(exclude_none=True)
+        assert json.loads(kept) == json.loads(text)
+
+
+def test_the_site_has_words_for_every_code_it_can_get():
+    words = (SAMPLES.parent / "messages/intel.ts").read_text()
+    codes = {
+        "event.kind": get_args(intel.EventKind),
+        "event.step": get_args(intel.NextStep),
+        "review.kind": get_args(intel.ReviewKind),
+        "grade": grade.GRADES,
+        "why": [*grade.UNPROVEN, *grade.DANGER, *re.findall(r'append\(\s*"(\w+)"', GRADE)],
+        "dim": DIMENSIONS,
+        "signal.kind": get_args(Signal.model_fields["category"].annotation),
+    }
+    said = [f'"{group}.{code}":' for group, all in codes.items() for code in all]
+    assert [key for key in said if key not in words] == []

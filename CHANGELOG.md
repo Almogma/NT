@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- TCG MA 2.0 ([map of the platform](PLATFORM.md)). The home screen opens with a command center: whether everything works, what the last day brought and what waits for a person, each event with its source, time and next step. The menu has ten views
+- Every open offer has one of seven classes. A low price never makes up for a risk sign, unprotected payment or an unchecked seller ([how](INTELLIGENCE.md)). Every supplier has seven separate scores, and its warning signs are told apart by how sure they are
+- The allocation center (`#/allocations`) keeps an interest list, a pre-order, a deposit and a confirmed quantity apart, with what the store wrote about each
+- "By budget" in the calculator: what a sum buys to the door, as up to four plans with what each gives up, and why every other open offer was left out
+- The launch page shows the English and the Japanese dates side by side
+- Four more stages for a deal, from waiting for a reply to an order placed by hand
+- The bot checks news again before it sends it. An offer that closed meanwhile, or that nobody confirmed for 12 hours, is not sent. Its full card names the class of the offer
+- "Ask the data" answers what a budget buys, whether everything works and which risks need a person
+- The stores' data loads as a file of its own, and a new version of the site takes unchanged files from the device
 - English cards stand first wherever the site orders offers by itself: what can be ordered, a store's own goods, the best prices and the opportunities. Other languages follow with their language named, and a sort by price that the reader chose is left alone
 - Reliable stores have a page of their own (`#/reliable`), first in the menu and on the home screen: the stores that can be ordered from now, highest score first, each with what is open, its language, price and price to the door. The page with every store and filter is under "More about stores"
 - The private page has a "Ready to order" tab: for each reliable store that lists the cards, which address to use, whether an account is needed and open, whether a payment that works for the owner is accepted, and what is still missing ([how](PRIVATE.md))

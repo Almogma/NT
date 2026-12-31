@@ -12,6 +12,7 @@ import { offerKey } from "../offers";
 import { measure, asOfferLike, premiumBadge, premiumDetails } from "../premiums";
 import { load, save } from "../store";
 import { download, header, kept, link, options, outside, params as current, rerender, tabs, toast, toCsv, type View } from "../view";
+import { budgetPage } from "./budget";
 import { mountRoutes, routesPage } from "./routes";
 
 const scenarios = (): Record<string, Partial<Draft>> => load("scenarios", {});
@@ -146,9 +147,11 @@ export const calculatorView: View = {
   render(params) {
     const listed = offers.filter((o) => o.price);
     const routes = params.get("view") === "routes";
+    const budget = params.get("view") === "budget";
     const top = html`${header(t("calc.title"), t("calc.lead"))}
-      ${tabs(t("calc.view"), [{ text: t("calc.view.order"), hash: "#/calculator", on: !routes }, { text: t("calc.view.routes"), hash: "#/calculator?view=routes", on: routes }])}`;
+      ${tabs(t("calc.view"), [{ text: t("calc.view.order"), hash: "#/calculator", on: !routes && !budget }, { text: t("calc.view.routes"), hash: "#/calculator?view=routes", on: routes }, { text: t("budget.tab"), hash: "#/calculator?view=budget", on: budget }])}`;
     if (routes) return html`${top}${routesPage()}`;
+    if (budget) return html`${top}${budgetPage(params)}`;
     return html`
       ${top}
       <div class="calculator">
@@ -223,6 +226,7 @@ export const calculatorView: View = {
       return rerender();
     }
     if (routes) return mountRoutes(root);
+    if (current().get("view") === "budget") return;
     const $ = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
     const update = (withRows = false) => {
       kept(setDraft(draft));

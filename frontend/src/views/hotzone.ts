@@ -6,6 +6,7 @@ import { fitsPrefs, generalPrefs, productsWithPrefs } from "../hotprefs";
 import { html, type Html } from "../html";
 import { formatNumber, t, tn, type CountKey } from "../i18n";
 import { icon, type Icon } from "../icons";
+import type { Grade } from "../intel";
 import { live } from "../live";
 import { englishFirst } from "../offers";
 import { research } from "../research";
@@ -32,6 +33,8 @@ function monitoring(): Html {
 }
 
 const count = (n: number, tier: Tier): Html => html`<a class="hot-count tier-${tier} ${n > 0 && "on"}" href="${all(`tier=${tier}`)}"><strong>${formatNumber(n)}</strong><span>${t(`opp.tier.${tier}`)}</span></a>`;
+
+const gradeCount = (n: number, grade: Grade): Html => html`<a class="hot-count grade-${grade} ${n > 0 && "on"}" href="${all(`tier=${grade}`)}"><strong>${formatNumber(n)}</strong><span>${t(`grade.${grade}`)}</span></a>`;
 
 const shelf = (id: Shelf, items: Opportunity[]): Html => html`<section class="hot-shelf ${!items.length && "hot-shelf-empty"}">
   <h3>${icon(SHELF_ICON[id])}<span>${t(`hot.shelf.${id}`)}</span><b class="tab-count">${formatNumber(items.length)}</b></h3>
@@ -72,7 +75,7 @@ export function hotZone(board: Html | null = null): Html {
   const shelves = SHELVES.map((id) => [id, file.items.filter(onShelf[id])] as const);
   const [fixed, extra] = [shelves.filter(([id]) => FIXED.includes(id)), shelves.filter(([id, items]) => !FIXED.includes(id) && items.length > 0)];
   return frame(html`
-    <div class="hot-bar"><div class="hot-counts">${HOT_TIERS.map((tier) => count(mine.filter((i) => i.tier === tier).length, tier))}</div><div>${monitoring()}<p class="fine">${t("opp.updated", { when: formatStamp(file.generated_at) })}</p></div></div>
+    <div class="hot-bar"><div class="hot-counts">${file.items.some((i) => i.grade) ? (["critical", "exceptional", "strong"] as const).map((g) => gradeCount(file.items.filter((i) => i.grade === g && fitsPrefs(i)).length, g)) : HOT_TIERS.map((tier) => count(mine.filter((i) => i.tier === tier).length, tier))}</div><div>${monitoring()}<p class="fine">${t("opp.updated", { when: formatStamp(file.generated_at) })}</p></div></div>
     ${first ? html`<ul class="opportunities hot-grid">${opportunityCard(first, now, true)}${others.slice(0, 6).map((i) => opportunityCard(i, now))}</ul>${earned.length > mine.length && html`<p class="fine"><a href="${all("view=rules")}">${tn("hot.none.rules" satisfies CountKey, earned.length - mine.length)}</a></p>`}` : html`<p class="hot-empty"><b>${t("hot.none")}</b> ${t("hot.none.why")}</p>`}
     ${board}
     <details class="hot-more"><summary>${t(first ? "hot.more" : "hot.more.why")}</summary>

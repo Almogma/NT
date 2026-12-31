@@ -19,6 +19,7 @@ from ntintel.allocation import Allocation, allocation_of
 from ntintel.checkout import Purchase, checkout_of
 from ntintel.connectors import OPEN, ZERO_DECIMAL
 from ntintel.dataset import Dataset, Language, Money, Offer, Post, Supplier, comes_later
+from ntintel.grade import Grade, grade
 from ntintel.hot import (
     SUPER_ONLY,
     Check,
@@ -27,6 +28,7 @@ from ntintel.hot import (
     Landed,
     Listed,
     Official,
+    PerPiece,
     Previous,
     Prices,
     Reviews,
@@ -49,6 +51,7 @@ from ntintel.identity import check_offer
 from ntintel.items import money
 from ntintel.msrp import estimated_premium, estimated_price, official_price, premium
 from ntintel.shipping import israel_price, reaches_warehouse
+from ntintel.value import measure
 
 Tier = Literal[
     "super_hot",
@@ -69,6 +72,7 @@ Flag = Literal["restocked", "updated", "unreachable", "stale", "conflicting"]
 ARCHIVE_AFTER = timedelta(days=30)
 RECENT = timedelta(days=7)
 MARKET_MINIMUM = 3  # other sellers' prices needed before there is a market to compare with
+MARKET_SPAN = (-20, 30)  # percent from the other shops' median that earn all or none of the price
 CASE_BOXES = 12
 POSTS = ("preorder", "interest_list", "allocation", "restock")
 POST_STATE = {
@@ -146,6 +150,9 @@ class Opportunity(Model):
     coverage: int
     tier: Tier
     tier_changed: TierChange | None = None
+    # How far a buyer can rely on it, and what decided that. None once it is over. See grade.py.
+    grade: Grade | None = None
+    grade_because: list[str] = []
     promising: bool = False  # it needs verification, and looks worth the work
     stage: Stage = "pending"
     flags: list[Flag] = []
@@ -298,6 +305,7 @@ class Ranking:
             and o.credibility >= self.settings.thresholds.min_credibility
             and o.state in OPEN
         }
+        self.pieces = self._piece_prices(found, credible)
         for item in found:
             self._score(item, market, credible)
         found.sort(
@@ -453,6 +461,46 @@ class Ranking:
 
     # ---------- Scoring ----------
 
+    def _piece_prices(
+        self, found: list[Opportunity], credible: set[str]
+    ) -> dict[tuple[str, str], dict[str, float]]:
+        """The lowest price of one piece at each credible shop, of what was read lately."""
+        lately = timedelta(days=self.settings.thresholds.stale_days)
+        prices: dict[tuple[str, str], dict[str, float]] = {}
+        for item in found:
+            seller = item.supplier or item.id
+            size = measure(self.products[item.product], item.unit)
+            amount = shekels(item.price_minor, item.currency, self.rates)
+            fresh = self.now - item.verified_at <= lately
+            if not (size and amount and fresh and seller in credible):
+                continue
+            if item.state not in OPEN or not comparable(item):
+                continue
+            sellers = prices.setdefault((item.product, size.piece), {})
+            each = amount / size.count
+            sellers[seller] = min(each, sellers.get(seller, each))
+        return prices
+
+    def _per_piece(self, item: Opportunity, price: float) -> PerPiece | None:
+        size = measure(self.products[item.product], item.unit)
+        if size is None:
+            return None
+        sellers = self.pieces.get((item.product, size.piece), {})
+        others = [p for seller, p in sellers.items() if seller != (item.supplier or item.id)]
+        each = price / size.count
+        middle = median(others) if others else None
+        return PerPiece(
+            piece=size.piece,
+            count=size.count,
+            ils=round(each, 2),
+            sellers=len(others),
+            lowest_ils=round(min(others), 2) if others else None,
+            median_ils=round(middle, 2) if middle else None,
+            gap=round((each / middle - 1) * 100, 1)
+            if middle and len(others) >= MARKET_MINIMUM
+            else None,
+        )
+
     def _score(self, item: Opportunity, market: list[tuple], credible: set[str]) -> None:
         others: dict[str, float] = {}
         for product, unit, seller, amount in market:
@@ -497,6 +545,7 @@ class Ranking:
             "expired" if closed or item.state == "sold_out" else classify(item, limits)  # type: ignore[assignment]
         )
         item.promising = is_promising(item, limits)
+        item.grade, item.grade_because = grade(item, supplier, self.now)
         earlier = self.before.get(item.id)
         if earlier:
             changed = tier_change(earlier.tier, earlier.gates, item, self.now)
@@ -547,6 +596,7 @@ class Ranking:
                 gap=round((price / median(good) - 1) * 100, 1),
             )
         if price:
+            prices.per_piece = self._per_piece(item, price)
             supplier = self.suppliers.get(item.supplier or "")
             freight = (
                 israel_price(supplier, price, lambda m: shekels(*_minor(m), self.rates))
@@ -600,6 +650,10 @@ class Ranking:
     def _parts(self, item: Opportunity) -> dict[Factor, float | None]:
         """How good each part is, from 0 to 1. None when it is not known."""
         landed, seen, above = item.prices.landed, item.reviews, premium_of(item)
+        worth = None if above is None else between(above, -15, 50)
+        if worth is None and item.prices.per_piece and item.prices.per_piece.gap is not None:
+            # Without a reference price: against what other credible shops ask for one piece.
+            worth = between(item.prices.per_piece.gap, *MARKET_SPAN)
         shipping: float | None = {
             "confirmed": 0.7,  # the rest is for a known and reasonable cost
             "international_unconfirmed": 0.3,
@@ -621,7 +675,7 @@ class Ranking:
         if item.unit == "booster_case":
             many = 1.0
         return {
-            "price": None if above is None else between(above, -15, 50),
+            "price": worth,
             "credibility": None if item.credibility is None else item.credibility / 100,
             "shipping": shipping,
             # Few reviews say little, however good they are.

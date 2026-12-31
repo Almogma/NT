@@ -2,7 +2,7 @@
 import { fetchFile, AGENT_DATA_URL } from "./agent";
 import type { Language, OfferState } from "./data";
 
-export const WINDOWS = ["day", "week", "month"] as const;
+export const WINDOWS = ["day", "week", "month", "quarter"] as const;
 export type Window = (typeof WINDOWS)[number];
 
 /** The median change of the same listings, each in its own currency. See backend/ntintel/market.py. */

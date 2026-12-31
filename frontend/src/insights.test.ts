@@ -34,3 +34,8 @@ it("never adds currencies together, and counts only confirmed deals as committed
   expect(money(all)).toEqual({ rows: [{ currency: "EUR", total: 200, paid: 50, due: 150, deposits: 50 }, { currency: "JPY", total: 30000, paid: 0, due: 30000, deposits: 0 }], unpriced: 1 });
   expect(payments([deal({ currency: "EUR", payments: [{ id: "a", due: "2027-02-01", amount: 10, paid: false }, { id: "b", due: "2027-01-01", amount: 7, paid: false }, { id: "c", due: "2027-01-05", amount: 9, paid: true }] })])).toEqual([{ month: "2027-01", currency: "EUR", amount: 7 }, { month: "2027-02", currency: "EUR", amount: 10 }]);
 });
+
+it("counts a store as waiting until it answers", () => {
+  const found = myNumbers([deal({ stage: "contacted" }), deal({ stage: "awaiting_response" }), deal({ stage: "quote_received" }), deal({ stage: "ordered" })]);
+  expect([found.asked, found.answered, found.waiting.length]).toEqual([4, 2, 2]);
+});
