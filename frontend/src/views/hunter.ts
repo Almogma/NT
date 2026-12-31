@@ -185,6 +185,7 @@ export const hunterView: View = {
     const byPriceFirst = params.get("sort") === "price";
     const [here, ready] = [inTab(params, wanted), params.has("instock")];
     const stocked = here.filter((l) => inStock(l.offer));
+    const apart = tab === "open" ? here.length - stocked.length : 0;
     const found = ready ? stocked : here;
     const shown = byPriceFirst ? found : found.toSorted(byTrust);
     const lapsed = tab === "open" ? wanted.filter((l) => TABS.lapsed(l.offer)).length : 0;
@@ -230,7 +231,7 @@ export const hunterView: View = {
         </form>
       </div>
       <h2 class="sr">${t("supplier.listings")}</h2>
-      <div class="result-bar"><output>${tn(tab === "open" ? "order.count.open" : "order.count", shown.length)}</output>${lapsed > 0 && html`<a href="${link("hunter", params, { state: "lapsed", instock: "" })}">${tn("order.count.stale", lapsed)}</a>`}${shop && html`<a href="${link("hunter", params, { supplier: "" })}">${t("hunter.oneshop", { name: shop.name })}</a>`}<div class="chosen" data-chosen></div></div>
+      <div class="result-bar"><output>${tn(tab === "open" ? "order.count.open" : "order.count", shown.length)}</output>${apart > 0 && html`<span class="muted">${tn("instock.apart", apart)}</span>`}${lapsed > 0 && html`<a href="${link("hunter", params, { state: "lapsed", instock: "" })}">${tn("order.count.stale", lapsed)}</a>`}${shop && html`<a href="${link("hunter", params, { supplier: "" })}">${t("hunter.oneshop", { name: shop.name })}</a>`}<div class="chosen" data-chosen></div></div>
       ${shown.length > 0 && trustLegend()}
       ${picked.length > 0 && compareTable(picked.map((o) => toLead(o)), params)}
       ${shown.length

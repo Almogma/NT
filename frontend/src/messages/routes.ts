@@ -75,7 +75,7 @@ export const routes = {
   "routes.plan": ["Plan", "מנוי"],
   "routes.warehouse": ["Warehouse", "מחסן"],
   "routes.choose": ["Not chosen", "לא נבחר"],
-  "routes.remove": ["Remove {name}", "הסרת {name}"],
+  "routes.remove": ["Remove {name}", "הסרה: {name}"],
   "routes.name.direct": ["Straight to Israel", "ישירות לישראל"],
   "routes.name.forwarder": ["Through {name}", "דרך {name}"],
   "routes.name.apart": ["{name}, each parcel by itself", "{name}, כל חבילה בנפרד"],

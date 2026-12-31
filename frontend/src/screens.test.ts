@@ -1,15 +1,23 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import changes from "./samples/changes.json";
 import opportunities from "./samples/opportunities.json";
+import intel from "./samples/intel.json";
 import runs from "./samples/runs.json";
-import { fetchFile, runTally, type AgentRun, type Opportunity } from "./agent";
+import { fetchFile, runTally, type AgentRun, type FreshRecord, type Opportunity } from "./agent";
 import { productCard, stateNow } from "./cards";
-import { offers, products, productById, type Offer } from "./data";
+import { offers, products, productById, suppliers, type Offer } from "./data";
 import { filterSuppliers } from "./explorer";
-import { published } from "./shelves";
+import type { Intel } from "./intel";
+import { statusNow } from "./lifecycle";
+import { research } from "./research";
+import { flagsNow, published, readingOf } from "./shelves";
 import { isOpen, offerKey, piecePrices, toLead } from "./offers";
 import { inStock, stockCount } from "./stock";
 import { live } from "./live";
+import { against } from "./views/against";
+import { allocationsView } from "./views/allocations";
+import { centerBlock } from "./views/center";
+import { verifiedView } from "./views/verified";
 import { changeText } from "./views/changes";
 import { dimScore, dimTone } from "./views/dimensions";
 import { reason } from "./views/health";
@@ -143,4 +151,55 @@ it("nothing is shown in the words of the program", () => {
   expect(packing).toContain("Case of blisters: 144 blisters");
   expect(reason("lxml can only parse strings")).toBe(reason("no price or availability"));
   expect(productById.size).toBeGreaterThan(0);
+});
+
+describe("the pages say the same", () => {
+  beforeEach(() => vi.stubGlobal("location", { hash: "#/command", href: "https://example.org/", search: "", pathname: "/" }));
+  const text = (page: unknown): string => String(page).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const site = (listed: boolean, extra?: object[]) => ({ url: null, checked_at: at(1), listed, result: listed ? "passed" : "failed", conditions: [], checks: [], ...(extra && { extra }) });
+  const during = (over: Partial<typeof research>, run: () => void) => {
+    const before = { ...research };
+    try { Object.assign(research, { loaded: true, ...over }); run(); } finally { Object.assign(research, before); }
+  };
+  const file = (extra?: object[]) => ({ version: 1, generated_at: at(1), suppliers: { [suppliers[0]!.id]: site(true, extra), [suppliers[1]!.id]: site(false, extra) } }) as unknown as typeof research.sites;
+
+  it("the verified page names a condition only when the file says it was checked", () => {
+    during({ sites: file() }, () => expect(text(verifiedView.render(new URLSearchParams()))).not.toMatch(/orders came as promised|terms were read|how to contact/));
+    during({ sites: file([{ id: "terms", result: "passed" }]) }, () => expect(text(verifiedView.render(new URLSearchParams()))).toMatch(/orders came as promised.*terms were read.*how to contact/));
+  });
+  it("the first screen counts as passed what the verified page lists, whatever else the summary counted", () => {
+    const summary = { ...structuredClone(intel), generated_at: at(1) } as unknown as Intel;
+    summary.counts = { ...summary.counts, suppliers_credible: 170, suppliers_verified: 185 };
+    during({ sites: file(), intel: summary }, () => expect(text(centerBlock(new URLSearchParams()))).toMatch(/ 1 of which passed every check/));
+  });
+  it("an allocation follows the listing of the site, and a release that is past is not expected", () => {
+    const l = offers.find((o) => o.price)!, before = { ...l }, id = `offer:${l.supplier}/${l.product}/${l.unit}`;
+    const row = { offer: id, status: "preorder", release: "2026-10-30", url: "https://example.org/", at: at(1) };
+    const opportunity = item({ id, origin: "offer", supplier: l.supplier, product: l.product, unit: l.unit, state: "preorder", verified_at: at(2) });
+    Object.assign(l, { state: "preorder", checked_at: at(30) });
+    live.connected = true;
+    try {
+      during({ intel: { ...structuredClone(intel), allocations: [row] } as unknown as Intel, opportunities: { ...opportunities, items: [opportunity] } as unknown as typeof research.opportunities }, () => {
+        const page = text(allocationsView.render(new URLSearchParams()));
+        expect(page).toContain("already past");
+        expect(page).not.toContain("Expected release");
+        expect(isOpen(readingOf(opportunity))).toBe(false);
+        live.connected = false;
+        expect(isOpen(readingOf(opportunity))).toBe(true);
+      });
+    } finally { Object.assign(l, before); live.connected = false; }
+  });
+  it("a record whose next check is long past is not current any more", () => {
+    const record = { status: "fresh", next_check_at: at(1) } as FreshRecord;
+    expect([statusNow(record), statusNow({ ...record, next_check_at: at(4) }), statusNow({ ...record, status: "archived", next_check_at: at(99) })]).toEqual(["fresh", "stale", "archived"]);
+    const hot = item({ flags: ["updated"] });
+    during({ opportunities: { ...opportunities, generated_at: at(1) } as never }, () => expect(flagsNow(hot)).toEqual(["updated"]));
+    during({ opportunities: { ...opportunities, generated_at: at(72) } as never }, () => expect(flagsNow(hot)).toEqual([]));
+  });
+  it("a deposit is no price of a product", () => {
+    const leads = [500, 520].map((n, i) => lead({ price: ils(n), supplier: suppliers[i]!.id }));
+    const page = text(against([...leads, lead({ price: ils(20), price_kind: "deposit", supplier: suppliers[2]!.id })], new URLSearchParams()));
+    expect(page).toContain("Deposit only");
+    expect(page.slice(page.indexOf("Average premium"))).toMatch(/English 2 ₪500 .*₪510 ₪520/);
+  });
 });

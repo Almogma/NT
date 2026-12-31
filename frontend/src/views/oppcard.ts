@@ -13,7 +13,7 @@ import { icon } from "../icons";
 import { countryName, flag, language, yesNo } from "../labels";
 import { formatMoney, formatPrice, priceText, showPrice } from "../money";
 import { estimateOf, known, measure, premiumBadge, type Result } from "../premiums";
-import { readingOf } from "../shelves";
+import { flagsNow, readingOf } from "../shelves";
 import { ring, sign, stage, stars, toneOf, type Tone } from "../signs";
 import { followButton, outside } from "../view";
 import { conflictBox } from "./fresh";
@@ -126,7 +126,7 @@ export function opportunityCard(item: Opportunity, now = today(), featured = fal
     ${product && stage(item.language, html`<span class="lead-art">${productArt(product, item.unit ?? undefined)}</span>`, { start: language(item.language), end: scoreRing(item, featured) })}
     <div class="card-body">
       <p class="tags">${tierTag(item)}${stateNow(readingOf(item))}${deadlineTag(item, now)}${target && html`<span class="tag strong">${icon("target")}${t("hot.target.reached", { price: formatPrice(target.price) })}</span>`}</p>
-      ${(item.flags.length > 0 || item.stage === "archived") && html`<p class="tags">${item.stage === "archived" && html`<span class="tag">${icon("box")}${t("opp.stage.archived")}</span>`}${item.flags.map((f) => html`<span class="sign-flag sign-flag-${f}">${t(`opp.flag.${f}`)}</span>`)}</p>`}
+      ${(flagsNow(item).length > 0 || item.stage === "archived") && html`<p class="tags">${item.stage === "archived" && html`<span class="tag">${icon("box")}${t("opp.stage.archived")}</span>`}${flagsNow(item).map((f) => html`<span class="sign-flag sign-flag-${f}">${t(`opp.flag.${f}`)}</span>`)}</p>`}
       <h3 class="card-title"><a class="lead-name" href="${opportunityHash(item)}">${title}</a>${product?.code && html`<small class="block muted"><bdi>${product.name}</bdi></small>`}</h3>
       <div class="card-store">${supplier && monogram(supplier.name)}<div>${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${item.supplier_name}</bdi>`}<p class="muted">${flag(item.country)} ${countryName(item.country)}</p></div>${supplier && trustLink(supplier)}</div>
       ${reviewsLine(item)}

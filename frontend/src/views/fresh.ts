@@ -4,7 +4,7 @@ import { ago, formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, pick, t, term, tn } from "../i18n";
 import { icon, type Icon } from "../icons";
-import { isDue, lifecycle } from "../lifecycle";
+import { isDue, lifecycle, statusNow } from "../lifecycle";
 import { formatMoney } from "../money";
 import { formatDate } from "../dates";
 import { outside, section } from "../view";
@@ -26,7 +26,7 @@ export function whyNot(r: FreshRecord): string | null {
 const card = (r: FreshRecord, named: boolean): Html => {
   const why = whyNot(r);
   return html`<li class="fresh-card">
-    <div class="fresh-head"><h3>${t(`topic.${r.topic}`)}</h3>${freshBadge(r.status)}</div>
+    <div class="fresh-head"><h3>${t(`topic.${r.topic}`)}</h3>${freshBadge(statusNow(r))}</div>
     ${named && html`<p>${outside(r.url, pick(r.title))}</p>`}
     <dl class="facts">
       <div><dt>${t("fresh.verified")}</dt><dd>${when(r.verified_at)}</dd></div>

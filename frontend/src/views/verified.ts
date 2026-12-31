@@ -40,11 +40,13 @@ export const verifiedView: View = {
     const close = file ? near(file.suppliers) : [];
     const toggle = (name: string, text: string) => html`<label class="toggle"><input type="checkbox" name="${name}" value="1" ${params.has(name) && "checked"} /><span>${text}</span></label>`;
     const codes = [...new Set(all.map((s) => s.country).filter((c) => c !== null))];
+    // An older file was written before these were checked, so nobody passed them.
+    const asked = Object.values(file?.suppliers ?? {}).some((r) => r.extra?.length) || !file ? [...CONDITIONS, ...EXTRAS] : CONDITIONS;
     const old = file && Date.now() - Date.parse(file.generated_at) > 3 * 86_400_000;
     return html`
       ${header(t("nav.verified"), t("ver.lead"))}
       <details class="card how" ${!all.length && "open"}><summary>${t("ver.how")}</summary>
-        <ul class="checks">${[...CONDITIONS, ...EXTRAS].map((id) => html`<li>${icon("check")}<span>${condition(id)}</span></li>`)}</ul>
+        <ul class="checks">${asked.map((id) => html`<li>${icon("check")}<span>${condition(id)}</span></li>`)}</ul>
         <p class="fine">${t("siteresult.note")} ${t("ver.pay")}</p></details>
       ${all.length > 0 && html`<form class="filters" data-filters>
         ${select(t("filter.country"), "country", [["", t("filter.all")], ...codes.map((c): [string, string] => [c, countryName(c)])], params)}

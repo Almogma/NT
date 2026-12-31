@@ -35,3 +35,9 @@ it("calls a scenario the cheapest only when nothing is missing from it", () => {
   expect(list.indexOf("Cheapest per unit")).toBeGreaterThan(list.indexOf("All of it"));
   expect(list.slice(0, list.indexOf("All of it"))).toMatch(/at least/i);
 });
+
+it("says the price of one unit as a lower bound beside a total that is one", async () => {
+  kept.set("nt.scenarios", { "Two, nothing about shipping": { lines: [{ label: "x", quantity: 2, price: usd(40) }], vatPercent: 18 } });
+  const text = String(calculatorView.render(new URLSearchParams())).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  expect(text.slice(text.indexOf("Two, nothing"))).toMatch(/Per unit: At least ₪/);
+});

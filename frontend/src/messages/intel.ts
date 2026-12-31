@@ -355,6 +355,7 @@ export const intel = {
   "alloc.abroad": ["Shipping abroad", "משלוח לחו״ל"],
   "alloc.terms": ["Terms", "תנאים"],
   "alloc.deposit": ["Deposit now", "מקדמה עכשיו"],
+  "alloc.released": ["Release date, already past", "תאריך היציאה, שכבר עבר"],
   "alloc.release": ["Expected release", "יציאה צפויה"],
   "alloc.more.one": ["One more offer", "עוד הצעה אחת"],
   "alloc.more.other": ["{n} more offers", "עוד {n} הצעות"],

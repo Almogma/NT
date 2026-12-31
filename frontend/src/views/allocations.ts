@@ -3,7 +3,7 @@ import { ALLOCATION_QUESTIONS } from "../allocation";
 import type { Opportunity } from "../agent";
 import { offerName, stateNow } from "../cards";
 import { productById, supplierById } from "../data";
-import { formatDate, formatStamp } from "../dates";
+import { formatDate, formatStamp, today } from "../dates";
 import { html, type Html } from "../html";
 import { formatNumber, t, tn, type Key } from "../i18n";
 import type { AllocationRow } from "../intel";
@@ -42,7 +42,7 @@ function row(a: AllocationRow, item: Opportunity): Html {
       ${said.map((q) => html`<div><dt>${t(`allocation.question.${q}`)}</dt><dd>${t(`allocation.answer.${q}.${a[q]}` as Key)}</dd></div>`)}
       <div><dt>${t("allocation.confidence")}</dt><dd>${a.confidence === undefined ? t("allocation.level.unknown") : t("allocation.of", { n: formatNumber(a.confidence) })}</dd></div>
       <div><dt>${t("alloc.abroad")}</dt><dd>${t(`ship.${item.ships_to_israel}`)}</dd></div>
-      ${a.release && html`<div><dt>${t("alloc.release")}</dt><dd>${formatDate(a.release)}</dd></div>`}
+      ${a.release && html`<div><dt>${t(a.release <= today() ? "alloc.released" : "alloc.release")}</dt><dd>${formatDate(a.release)}</dd></div>`}
     </dl>
     ${!said.length && html`<p class="fine">${t("alloc.unread")}</p>`}
     <p class="fine">${outside(a.url, t("event.source"), "source")} <time datetime="${a.at}">${formatStamp(a.at)}</time>${a.proof && html` ${outside(a.proof, t("alloc.terms"), "source")}`}</p>
