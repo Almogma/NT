@@ -51,6 +51,27 @@ export const tabs = (label: string, items: { text: string; hash: string; on: boo
 export const segments = (label: string, items: { text: string; hash: string; on: boolean }[]): Html =>
   html`<p class="segments" role="group" aria-label="${label}">${items.map((i) => html`<a href="${i.hash}" ${i.on && "aria-current=true"}>${i.text}</a>`)}</p>`;
 
+/* What a fold holds is drawn when it is first opened, so a long list costs only what is looked at. */
+const undrawn = new Map<string, () => Html>();
+let parts = 0;
+export function later(body: () => Html): Html {
+  const id = String(++parts);
+  undrawn.set(id, body);
+  return html`<div data-later="${id}"></div>`;
+}
+export function drawFold(fold: HTMLDetailsElement): void {
+  for (const place of fold.querySelectorAll<HTMLElement>(":scope > [data-later]")) {
+    const body = undrawn.get(place.dataset.later!);
+    undrawn.delete(place.dataset.later!);
+    if (body) place.outerHTML = String(body());
+  }
+}
+/** A page that is about to be drawn again leaves nothing behind. */
+export const forgetFolds = (): void => undrawn.clear();
+/** The first of a long list, and the rest behind one press. */
+export const firstOf = <T>(all: T[], first: number, list: (some: T[]) => Html, more: (n: number) => string): Html =>
+  html`${list(all.slice(0, first))}${all.length > first && html`<details class="orders-rest"><summary>${more(all.length - first)}</summary>${later(() => list(all.slice(first)))}</details>`}`;
+
 export const empty = (text: string, action?: { text: string; hash: string }, name: Icon = "search"): Html =>
   html`<div class="empty">${icon(name)}<p>${text}</p>${action && html`<a class="button" href="${action.hash}">${action.text}</a>`}</div>`;
 
@@ -77,16 +98,19 @@ export function options(entries: [string, string][], selected: string): Html {
 export const select = (label: string, name: string, entries: [string, string][], now: URLSearchParams): Html =>
   html`<label>${label} <select name="${name}">${options(entries, now.get(name) ?? "")}</select></label>`;
 
+/** "In stock" also lets through open pre-orders of what is not out yet, so its number says which is which. */
+export const readyCount = ({ shelf, preorder }: { shelf: number; preorder: number }): Html =>
+  html` <b>${formatNumber(shelf)}</b>${preorder > 0 && html` <em class="ready-pre">${t("quick.ready.pre")} <b>${formatNumber(preorder)}</b></em>`}`;
 /** The same switch on every page that lists goods or who sells them. `form` names the form when it stands outside it. */
-export const stockToggle = (now: URLSearchParams, more: { form?: string; count?: number } = {}): Html =>
-  html`<label class="toggle stock-toggle" title="${t("instock.why")}"><input type="checkbox" name="instock" value="1" ${more.form && html`form="${more.form}"`} ${now.has("instock") && "checked"} /><span>${icon("check")}${t("quick.ready")}${more.count !== undefined && html` <b>${formatNumber(more.count)}</b>`}</span></label>`;
+export const stockToggle = (now: URLSearchParams, more: { form?: string; count?: { shelf: number; preorder: number } } = {}): Html =>
+  html`<label class="toggle stock-toggle" title="${t("instock.why")}"><input type="checkbox" name="instock" value="1" ${more.form && html`form="${more.form}"`} ${now.has("instock") && "checked"} /><span>${icon("check")}${t("quick.ready")}${more.count && readyCount(more.count)}</span></label>`;
 
 /** One offer is saved. A store, a product or a country is followed. */
 export const followText = (kind: Followed, on: boolean): string => t(kind === "opportunity" ? (on ? "do.saved" : "do.save") : on ? "do.following" : "do.follow");
 /** The click is handled in actions.ts, on any page. */
 export function followButton(kind: Followed, id: string, name: string, small = false): Html {
   const on = isFollowed(kind, id);
-  return html`<button type="button" class="follow ${small && "icon-only"}" data-follow="${kind}:${id}" aria-pressed="${String(on)}" aria-label="${t(kind === "opportunity" ? "do.save.name" : "do.follow.name", { name })}" title="${t(kind === "opportunity" ? "do.save.name" : "do.follow.name", { name })}">${icon("star")}${!small && html`<span>${followText(kind, on)}</span>`}</button>`;
+  return html`<button type="button" class="follow ${small && "icon-only"}" data-follow="${kind}:${id}" aria-pressed="${String(on)}" ${small && html`aria-label="${t(kind === "opportunity" ? "do.save.name" : "do.follow.name", { name })}"`} title="${t(kind === "opportunity" ? "do.save.name" : "do.follow.name", { name })}">${icon("star")}${!small && html`<span>${followText(kind, on)}</span>`}</button>`;
 }
 
 /** Lists open as cards. Whoever compares many rows can switch a page to a table, and it stays that way. */

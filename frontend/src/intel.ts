@@ -1,6 +1,7 @@
 /** What the command center shows: the published events, the review queue, the health verdict and the seven scores of each store. */
-import { GRADES, type Grade } from "./grades";
-import { AGENT_DATA_URL, fetchFile, TIERS, type Change, type Opportunity, type Tier } from "./agent";
+import type { Grade } from "./grades";
+import { tooOld } from "./freshness";
+import { AGENT_DATA_URL, fetchFile, type Change, type Opportunity, type Tier } from "./agent";
 import { load, save } from "./store";
 import { rerender } from "./view";
 
@@ -143,17 +144,15 @@ export function withoutBlocked(file: Intel, blocked: ReadonlySet<string>): Intel
 }
 
 export const groupOf = (kind: EventKind): EventGroup => (Object.keys(EVENT_GROUPS) as EventGroup[]).find((g) => (EVENT_GROUPS[g] as readonly string[]).includes(kind)) ?? "store";
-/** A day of events, with those that ask for an action first. Listing every quiet change would bury the few that matter. */
+/** A day of events, with those that ask for an action first and those nobody is sure of last. Listing every quiet change would bury the few that matter. */
 const URGENT: Partial<Record<EventKind, number>> = { restock: 0, preorder_opened: 0, official_price: 0, price_drop: 1, risk: 1, release: 1, shipping_policy: 2, new_listing: 3, price_rise: 3 };
 export function ordered(events: IntelEvent[]): IntelEvent[] {
   const day = (e: IntelEvent) => e.detected_at.slice(0, 10);
-  return events.toSorted((a, b) => day(b).localeCompare(day(a)) || (URGENT[a.kind] ?? 4) - (URGENT[b.kind] ?? 4) || b.detected_at.localeCompare(a.detected_at));
+  return events.toSorted((a, b) => day(b).localeCompare(day(a)) || Number(a.confidence === "low") - Number(b.confidence === "low") || (URGENT[a.kind] ?? 4) - (URGENT[b.kind] ?? 4) || b.detected_at.localeCompare(a.detected_at));
 }
 
 /** The class a buyer reads. A file from before grades existed has only the older class. */
 export const gradeOf = (i: Pick<Opportunity, "grade" | "tier">): Grade | Tier => i.grade ?? i.tier;
-const RANK: readonly string[] = [...GRADES, ...TIERS];
-export const byGrade = (a: Opportunity, b: Opportunity): number => RANK.indexOf(gradeOf(a)) - RANK.indexOf(gradeOf(b));
 
 /** What the reader decided about a question. It stays in this browser, and is never published. */
 export type Verdict = "fine" | "problem";
@@ -187,6 +186,5 @@ export function needProfiles(root: HTMLElement): void {
   });
 }
 
-/** A verdict from an old pass says nothing about now, so it turns into "not measured". */
-const TOO_OLD = 3 * 3_600_000;
-export const verdictOf = (file: Intel, now = Date.now()): StepState => (now - Date.parse(file.operations.at) > TOO_OLD ? "unknown" : file.operations.state);
+/** A verdict from an old pass says nothing about now. */
+export const verdictOf = (file: Intel, now = Date.now()): StepState | "old" => (tooOld(file.operations.at, now) ? "old" : file.operations.state);

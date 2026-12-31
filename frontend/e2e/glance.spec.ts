@@ -34,6 +34,7 @@ test("a store that ships to the USA says yes, with the page that says so", async
 
 test("a store with no answer about the USA says so", async ({ page }) => {
   await page.goto("./#/suppliers?usa=unknown");
+  await openRows(page);
   await expect(page.locator("#main .supplier .dest").nth(1)).toContainText(/Not verified yet|Verify again/);
 });
 

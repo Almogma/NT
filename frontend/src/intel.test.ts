@@ -36,6 +36,8 @@ describe("the command center's file", () => {
   it("puts what can be acted on first within a day, and newer days first", () => {
     const list = ordered([event({ id: "a" }), event({ id: "b", kind: "restock", detected_at: "2026-12-24T01:00:00Z" }), event({ id: "c", detected_at: "2026-12-25T01:00:00Z" })]);
     expect(list.map((e) => e.id)).toEqual(["c", "b", "a"]);
+    const unsure = ordered([event({ id: "a", kind: "restock", confidence: "low" }), event({ id: "b" })]);
+    expect(unsure.map((e) => e.id)).toEqual(["b", "a"]);
   });
   it("leaves out stores the reader blocked", () => {
     const supplier = file.events.find((e) => e.supplier)!.supplier!;
@@ -45,7 +47,7 @@ describe("the command center's file", () => {
   it("says nothing about now from an old measurement", () => {
     const at = Date.parse(file.operations.at);
     expect(verdictOf(file, at + 60_000)).toBe(file.operations.state);
-    expect(verdictOf(file, at + 5 * 3_600_000)).toBe("unknown");
+    expect(verdictOf(file, at + 5 * 3_600_000)).toBe("old");
   });
   it("keeps a decision here, and takes it back", () => {
     const id = file.reviews[0]!.id;

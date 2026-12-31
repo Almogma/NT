@@ -14,7 +14,7 @@ import { empty, header, layoutOf, link, resultBar, select, stockToggle, type Vie
 import { factsOf, newsCard, newsTable } from "./news";
 
 const localDay = (at: string): string => today(new Date(at));
-const DAILY = 60;
+const DAILY = 20;
 
 export const changesView: View = {
   render(params) {

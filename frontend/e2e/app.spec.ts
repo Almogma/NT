@@ -52,7 +52,7 @@ test("follows a product and shows it on the watchlist after a reload", async ({ 
 });
 
 test("compares only the same product in the same unit", async ({ page }) => {
-  await page.goto("#/hunter?product=nt-01-en");
+  await page.goto("#/hunter?product=nt-01-en&state=all");
   await openRows(page);
   await page.locator('[data-compare="nosolomerch~nt-01-en~booster_box"]').click();
   await expect(page.locator(".compare-block")).toBeVisible();

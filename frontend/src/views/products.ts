@@ -1,5 +1,5 @@
 import { drawing, productArt } from "../art";
-import { leadCard, productCard } from "../cards";
+import { leadCard, productCard, stateText } from "../cards";
 import { EDITIONS, events, hasPictures, offers, productById, products, setOfProduct, type Product, type Language } from "../data";
 import { formatDate, formatMonth, formatRange, relativeDays, today } from "../dates";
 import { game } from "../game";
@@ -15,11 +15,11 @@ import { identifier, recognition } from "./identify";
 import { historySection } from "./news";
 import { countOf, countryName, flag, kindName, language, languageName, seal } from "../labels";
 import { formatAbout } from "../money";
-import { byPrice, displayCurrency, toLead } from "../offers";
+import { byPrice, displayCurrency, piecePrices, toLead } from "../offers";
 import { bestPremium, officialPrice, estimateTable, officialTable, premiumBadge } from "../premiums";
 import { allPosts } from "../finds";
-import { empty, followButton, header, layoutOf, link, outside, params as current, resultBar, saveListButton, section, select, sourceLink, stockToggle, tabs, type View } from "../view";
-import { inStock } from "../stock";
+import { empty, firstOf, followButton, header, layoutOf, link, outside, params as current, resultBar, saveListButton, section, select, sourceLink, stockToggle, tabs, type View } from "../view";
+import { byStock, inStock } from "../stock";
 
 /** The same product in the other language shares an id apart from its ending. */
 const family = (p: Product): string => p.id.replace(/-(en|ja|fr)$/, "");
@@ -80,8 +80,8 @@ function aboutSet(p: Product): Html | null {
 }
 
 function detail(p: Product, params: URLSearchParams): Html {
-  const leads = offers.filter((o) => o.product === p.id).map((o) => toLead(o)).toSorted(byPrice);
-  const boxes = leads.map((l) => l.perBox).filter((x) => x !== null);
+  const leads = offers.filter((o) => o.product === p.id).map((o) => toLead(o)).toSorted((a, b) => byStock(a, b) || byPrice(a, b));
+  const { now, last } = piecePrices(leads);
   const countries = [...new Set(leads.map((l) => l.supplier.country).filter((c) => c !== null))];
   const about = allPosts().filter((post) => post.products.includes(p.id));
   const dates = events.filter((e) => e.language === p.language && e.start === p.release_date);
@@ -90,6 +90,7 @@ function detail(p: Product, params: URLSearchParams): Html {
   const views = unitsOf(p);
   const shown = views.includes(params.get("unit") ?? "") ? params.get("unit")! : p.kind;
   const currency = displayCurrency();
+  const each = p.kind === "booster_pack" ? "product.range" : "product.range.each";
   return html`
     <a class="back" href="#/products">${t("products.gallery")}</a>
     <article class="detail">
@@ -106,7 +107,8 @@ function detail(p: Product, params: URLSearchParams): Html {
           <div><dt>${t("filter.type")}</dt><dd>${kindName(p.kind)}</dd></div>
           <div><dt>${t("event.release")}</dt><dd>${releaseText(p)}</dd></div>
           <div><dt>${t("product.msrp")}</dt><dd>${officialPrice(p)}</dd></div>
-          ${boxes.length > 0 && html`<div><dt>${t("product.range")}</dt><dd>${t("product.range.value", { low: formatAbout(Math.min(...boxes), currency), high: formatAbout(Math.max(...boxes), currency) })}</dd></div>`}
+          ${now.length > 0 && html`<div><dt>${t(each)}</dt><dd>${now[0] === now.at(-1) ? formatAbout(now[0]!, currency) : t("product.range.value", { low: formatAbout(now[0]!, currency), high: formatAbout(now.at(-1)!, currency) })}</dd></div>`}
+          ${last && html`<div><dt>${t("card.lowest")}</dt><dd>${formatAbout(last.price, currency)} <small class="block muted">${t("date.checked", { when: formatDate(last.lead.offer.checked_at.slice(0, 10)) })}. ${stateText(last.lead.offer)}</small></dd></div>`}
           ${countries.length > 0 && html`<div><dt>${t("product.countries")}</dt><dd class="flags">${countries.map((c) => html`<a href="#/suppliers?country=${c}" title="${countryName(c)}">${flag(c)}<span class="sr">${countryName(c)}</span></a>`)}</dd></div>`}
         </dl>
         ${aboutSet(p)}
@@ -126,7 +128,7 @@ function detail(p: Product, params: URLSearchParams): Html {
     ${recognition(p)}
     ${section(t("msrp.official.title"), officialTable([p]), { text: t("msrp.tab"), hash: `#/prices?tab=msrp&product=${p.id}` })}
     ${estimateTable([p])}
-    ${section(t("product.listings.title"), leads.length ? html`<ul class="leads">${leads.map((l) => leadCard(l))}</ul>` : html`<p class="quiet">${t("product.nolistings")}</p>`, leads.length ? { text: t("nav.prices"), hash: `#/prices?product=${p.id}` } : null)}
+    ${section(t("product.listings.title"), leads.length ? firstOf(leads, FIRST, (some) => html`<ul class="leads">${some.map((l) => leadCard(l))}</ul>`, (n) => tn("deal.more", n)) : html`<p class="quiet">${t("product.nolistings")}</p>`, leads.length ? { text: t("nav.prices"), hash: `#/prices?product=${p.id}` } : null)}
     ${live.history.some((h) => h.product === p.id) && section(t("supplier.history"), historyOf((h) => h.product === p.id))}
     ${historySection({ product: p.id })}
     ${freshSection(recordsOf(["product", "msrp"], p.id))}
@@ -163,8 +165,7 @@ const cardsOf = (some: Product[]): Html => html`<div class="products">${some.map
 /** Every kind of product under its own name. A long kind shows its first cards, and the rest at a press. */
 const byKind = (shown: Product[]): Html => html`${[...Map.groupBy(shown, (p) => p.kind)].map(([kind, all]) => {
   const some = all.toSorted(byUse);
-  return html`<section class="kind-group"><h2 class="group-title">${kindName(kind)} <span class="tab-count">${some.length}</span></h2>${cardsOf(some.slice(0, FIRST))}
-    ${some.length > FIRST && html`<details class="orders-rest"><summary>${tn("products.rest", some.length - FIRST)}</summary>${cardsOf(some.slice(FIRST))}</details>`}</section>`;
+  return html`<section class="kind-group"><h2 class="group-title">${kindName(kind)} <span class="tab-count">${some.length}</span></h2>${firstOf(some, FIRST, cardsOf, (n) => tn("products.rest", n))}</section>`;
 })}`;
 
 /** The kinds as buttons. Each number is what a press shows. */

@@ -9,6 +9,7 @@ import { blocked } from "./store";
 
 export interface SourceHealth {
   watch: string;
+  measured_minutes?: number;
   health: "ok" | "failing" | "waiting";
   last_checked_at: string | null;
   last_error: string | null;
@@ -44,6 +45,8 @@ export interface History {
 /** What the monitoring last said: the scheduled job on the public site, or a backend that serves this page itself. */
 export const live = {
   connected: false,
+  /** What the job publishes could not be read since the page opened. */
+  failed: false,
   /** False once checks stop arriving, so old readings are not taken for live ones. */
   trusted: false,
   from: null as "cloud" | "local" | null,
@@ -130,7 +133,7 @@ async function refreshCloud(): Promise<FeedItem[]> {
     premium: i.premium ?? null, previous_premium: i.previous_premium ?? null, wholesale: i.wholesale ?? false })));
   const worker = pulse(pass);
   Object.assign(live, {
-    connected: true, from: "cloud", worker, trusted: worker === "running", ranAt: pass.ran_at, everyMinutes: pass.every_minutes,
+    connected: true, failed: false, from: "cloud", worker, trusted: worker === "running", ranAt: pass.ran_at, everyMinutes: pass.every_minutes,
     sources: pass.sources, readings: pass.offers, channels: pass.channels, problems: pass.problems, health: pass.health ?? null,
     history: pass.history.map((h: CloudHistory): History => ({ ...h, points: h.points.map((p) => ({ at: p.at, state: p.state, price: money(p.price_minor, p.currency) })) })),
   });
@@ -169,7 +172,10 @@ export function connect(onChange: (news: FeedItem[]) => void, onRadar = () => fa
       last = performance.now();
       // Offline or unreachable: what was read before stays, and its age says how old it is.
       refreshCloud().then((news) => live.connected && onChange(news)).catch(() => {
-        if (live.connected && live.trusted && live.ranAt && pulse({ ran_at: live.ranAt, every_minutes: live.everyMinutes! }) !== "running") {
+        if (!live.connected && !live.failed) {
+          live.failed = true;
+          onChange([]);
+        } else if (live.connected && live.trusted && live.ranAt && pulse({ ran_at: live.ranAt, every_minutes: live.everyMinutes! }) !== "running") {
           Object.assign(live, { worker: "late", trusted: false });
           onChange([]);
         } else if (onRadar()) {

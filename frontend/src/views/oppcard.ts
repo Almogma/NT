@@ -1,22 +1,27 @@
 /** One opportunity as a card: what it costs, what was checked, why it stands out and what speaks against it. */
 import { CHECKS, FACTORS, type FactorId, type FactorScore, type GateId, type Opportunity, type Said, type Tier, HOT_TIERS } from "../agent";
 import { monogram, productArt } from "../art";
-import { offerName, trustLink } from "../cards";
+import { offerName, stateNow, trustLink } from "../cards";
 import { doorLine, type Asked } from "../doors";
 import { productById, supplierById } from "../data";
 import { formatDate, formatStamp, relativeDays, today } from "../dates";
 import { minorToMoney, priceOf, reached, wishes } from "../hotprefs";
 import { html, type Html } from "../html";
+import type { Grade } from "../grades";
 import { formatNumber, t, term, tn } from "../i18n";
 import { icon } from "../icons";
-import { countryName, flag, language, state, yesNo } from "../labels";
+import { countryName, flag, language, yesNo } from "../labels";
 import { formatMoney, formatPrice, priceText, showPrice } from "../money";
 import { estimateOf, known, measure, premiumBadge, type Result } from "../premiums";
+import { readingOf } from "../shelves";
 import { ring, sign, stage, stars, toneOf, type Tone } from "../signs";
 import { followButton, outside } from "../view";
 import { conflictBox } from "./fresh";
 
-export const isHot = (i: Opportunity): boolean => (HOT_TIERS as readonly Tier[]).includes(i.tier);
+const FAILED: readonly (string | undefined)[] = ["high_risk", "insufficient_evidence"] satisfies Grade[];
+/** Too little is known, or something speaks against it. No score is shown then, because it would look like praise. */
+export const unproven = (i: Pick<Opportunity, "grade">): boolean => FAILED.includes(i.grade);
+export const isHot = (i: Opportunity): boolean => (HOT_TIERS as readonly Tier[]).includes(i.tier) && !unproven(i);
 export const opportunityHash = (i: Opportunity): string => `#/opportunities?id=${encodeURIComponent(i.id)}`;
 /** "NT-01 booster box", for other pages. */
 export const opportunityName = (item: Opportunity): string => {
@@ -61,7 +66,8 @@ export function evidenceStrip(i: Opportunity): Html | false {
     <span>${t("hot.passed", { n: formatNumber(n), total: formatNumber(CHECKS.length) })}</span></div>`;
 }
 
-export const scoreRing = (i: Opportunity, big = false): Html => ring(i.score, `opp ring-${i.tier}`, `${t("card.rank")} ${t("cred.of", { n: formatNumber(i.score) })}`, big);
+/** The score with how much of what it asks is known. */
+export const scoreRing = (i: Opportunity, big = false): Html | false => !unproven(i) && html`<span class="score-mark">${ring(i.score, `opp ring-${i.tier}`, `${t("card.rank")} ${t("cred.of", { n: formatNumber(i.score) })}`, big)}<small>${t("opp.known", { n: formatNumber(i.coverage) })}</small></span>`;
 /** The class in words. A file from before the grades shows the older one. */
 export const className = (i: Opportunity): string => t(i.grade ? `grade.${i.grade}` : `opp.tier.${i.tier}`);
 export const tierTag = (i: Opportunity): Html => i.grade ? html`<span class="tier grade-${i.grade}">${i.grade === "critical" && icon("flame")}${className(i)}</span>` : html`<span class="tier tier-${i.tier}">${i.tier === "super_hot" && icon("flame")}${t(`opp.tier.${i.tier}`)}</span>`;
@@ -119,7 +125,7 @@ export function opportunityCard(item: Opportunity, now = today(), featured = fal
   return html`<li class="opportunity card edge-${item.tier} ${featured && "featured"}" id="${item.id}">
     ${product && stage(item.language, html`<span class="lead-art">${productArt(product, item.unit ?? undefined)}</span>`, { start: language(item.language), end: scoreRing(item, featured) })}
     <div class="card-body">
-      <p class="tags">${tierTag(item)}${state(item.state)}${deadlineTag(item, now)}${target && html`<span class="tag strong">${icon("target")}${t("hot.target.reached", { price: formatPrice(target.price) })}</span>`}</p>
+      <p class="tags">${tierTag(item)}${stateNow(readingOf(item))}${deadlineTag(item, now)}${target && html`<span class="tag strong">${icon("target")}${t("hot.target.reached", { price: formatPrice(target.price) })}</span>`}</p>
       ${(item.flags.length > 0 || item.stage === "archived") && html`<p class="tags">${item.stage === "archived" && html`<span class="tag">${icon("box")}${t("opp.stage.archived")}</span>`}${item.flags.map((f) => html`<span class="sign-flag sign-flag-${f}">${t(`opp.flag.${f}`)}</span>`)}</p>`}
       <h3 class="card-title"><a class="lead-name" href="${opportunityHash(item)}">${title}</a>${product?.code && html`<small class="block muted"><bdi>${product.name}</bdi></small>`}</h3>
       <div class="card-store">${supplier && monogram(supplier.name)}<div>${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${item.supplier_name}</bdi>`}<p class="muted">${flag(item.country)} ${countryName(item.country)}</p></div>${supplier && trustLink(supplier)}</div>

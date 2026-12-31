@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { AxeResults } from "axe-core";
-import { expect, PAGES, remember, test } from "./site";
+import { expect, openFolds, PAGES, remember, test } from "./site";
 
 const axe = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const [first] = JSON.parse(readFileSync(new URL("../../games/one-piece/data/products.json", import.meta.url), "utf8")) as { id: string }[];
@@ -142,6 +142,7 @@ for (const path of ["", "one-piece/"]) {
     await button.click();
     await expect(button).toHaveAttribute("aria-current", "true");
     const rows = page.locator("#main .supplier");
+    await openFolds(page);
     await expect(rows).toHaveCount(promised);
     for (const row of await rows.all()) {
       expect(Number(/(\d+) of 100/.exec((await row.locator("> details > summary").textContent())!)![1])).toBeGreaterThanOrEqual(70);
@@ -153,6 +154,8 @@ for (const path of ["", "one-piece/"]) {
     const some = Number(await game.locator("b").innerText());
     await expect(page.locator(".reliable-count")).toContainText(`${some} reliable`);
     await game.click();
+    await expect(page).toHaveURL(/sells=/);
+    await openFolds(page);
     await expect(rows).toHaveCount(some);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await button.click();
@@ -190,8 +193,8 @@ for (const path of ["", "one-piece/"]) {
     await expect(button).toHaveAttribute("aria-current", "true");
     const rows = page.locator("#main .supplier");
     // The live data may arrive after the page opens and change both, so they are read together.
-    const promise = async () => Number(await button.locator("b").innerText());
-    await expect.poll(async () => (await rows.count()) - (await promise())).toBe(0);
+    const promise = async () => (await button.locator("b").allInnerTexts()).reduce((n, x) => n + Number(x), 0);
+    await expect.poll(async () => { await openFolds(page); return (await rows.count()) - (await promise()); }).toBe(0);
     const promised = await promise();
     await expect(page.locator("#main .group-title")).toHaveCount(0);
     // The figure in the ring. The real data may have no such store on some days, and then the page says so.
@@ -221,10 +224,12 @@ test("my orders are in the menu of One Piece too", async ({ page }) => {
 test("products stand under their kind, and each number is true in One Piece too", async ({ page }) => {
   await page.goto("one-piece/#/products");
   const all = Number(await page.locator(".kinds a").first().locator("b").innerText());
+  await openFolds(page);
   await expect(page.locator("#main .product")).toHaveCount(all);
   const kind = page.locator(".kinds a").nth(1);
   const n = Number(await kind.locator("b").innerText());
   await kind.click();
   await expect(page.locator("#main .kind-group")).toHaveCount(1);
+  await openFolds(page);
   await expect(page.locator("#main .product")).toHaveCount(n);
 });

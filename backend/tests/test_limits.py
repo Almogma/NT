@@ -109,7 +109,7 @@ def test_a_reading_from_the_future_is_named(data):  # noqa: F811
 
 
 def test_a_price_far_below_is_a_danger_only_at_a_shop_that_is_not_trusted():
-    """At every shop it is held for a person (see test_hot); at an unproven one it is also a risk."""
+    """At every shop it is held for a person (see test_hot); elsewhere it is also a risk."""
     limits = rules().grades
     assert too_low(limits.far_below) and not too_low(limits.far_below + 0.1)
 

@@ -1,27 +1,26 @@
 /** Every opportunity, ranked, with filters and sorting. One of them opens on a page of its own. */
 import { type Opportunity, type Tier } from "../agent";
-import { trustLink } from "../cards";
+import { stateNow, trustLink } from "../cards";
 import { credibilityOf } from "../credibility";
 import { EDITIONS, productById, supplierById } from "../data";
-import { byGrade, GRADES, gradeOf } from "../intel";
-import { englishFirst } from "../offers";
+import { GRADES, gradeOf } from "../intel";
 import { formatDate, formatStamp } from "../dates";
 import { byDoor } from "../door";
 import { bestWay } from "../doors";
 import { fitsPrefs, priceOf } from "../hotprefs";
 import { html, type Html } from "../html";
-import { formatNumber, t, type Key } from "../i18n";
+import { formatNumber, t, tn, type Key } from "../i18n";
 import { icon } from "../icons";
-import { countryName, flag, language, languageName, productLabel, state } from "../labels";
+import { countryName, flag, language, languageName, productLabel } from "../labels";
 import { convert, showPrice } from "../money";
 import { withinPremium } from "../msrp";
 import { premiumBadge } from "../premiums";
 import { research } from "../research";
-import { inStock } from "../stock";
-import { onShelf, SHELVES, type Shelf } from "../shelves";
-import { empty, header, layoutOf, link, params as current, resultBar, saveListButton, select, stockToggle, tabs, waiting, type View } from "../view";
+import { inStock, stockOf, type Stock } from "../stock";
+import { onShelf, published, readingOf, SHELVES, type Shelf } from "../shelves";
+import { empty, firstOf, header, layoutOf, link, params as current, resultBar, saveListButton, select, stockToggle, tabs, waiting, type View } from "../view";
 import { mountPrefs, prefsTab } from "./hotprefs";
-import { askedOf, measured, opportunityCard, opportunityHash, opportunityName, tierTag } from "./oppcard";
+import { askedOf, measured, opportunityCard, opportunityHash, opportunityName, tierTag, unproven } from "./oppcard";
 import { mountOpportunity, opportunityPage } from "./opportunity";
 import { bandOptions, passesBand } from "./report";
 
@@ -31,13 +30,13 @@ const table = (items: Opportunity[]): Html => html`<div class="table-wrap" tabin
     const asked = priceOf(i);
     const against = measured(i);
     const supplier = i.supplier ? supplierById.get(i.supplier) : undefined;
-    return html`<tr class="opportunity"><td class="num" data-label="${t("card.rank")}"><b>${formatNumber(i.score)}</b><small class="block">${tierTag(i)}</small></td>
+    return html`<tr class="opportunity"><td class="num" data-label="${t("card.rank")}">${!unproven(i) && html`<b>${formatNumber(i.score)}</b> <small class="muted">${t("opp.known", { n: formatNumber(i.coverage) })}</small>`}<small class="block">${tierTag(i)}</small></td>
       <td><a href="${opportunityHash(i)}">${opportunityName(i)}</a> ${language(i.language)}</td>
       <td>${flag(i.country)} ${supplier ? html`<a href="#/suppliers?id=${supplier.id}">${supplier.name}</a>` : html`<bdi>${i.supplier_name}</bdi>`}</td>
       <td data-label="${t("cred.title")}">${supplier ? trustLink(supplier) : t("unknown")}</td>
       <td class="num" data-label="${t("hunter.price")}">${asked ? showPrice(asked) : "–"}</td>
       <td data-label="${t("msrp.against")}">${against && premiumBadge(against)}</td>
-      <td>${state(i.state)}</td><td data-label="${t("card.israel")}">${t(`hot.route.${i.route}`)}</td><td data-label="${t("event.deadline")}">${i.deadline ? formatDate(i.deadline) : "–"}</td><td class="checked">${formatStamp(i.verified_at)}</td></tr>`;
+      <td>${stateNow(readingOf(i))}</td><td data-label="${t("card.israel")}">${t(`hot.route.${i.route}`)}</td><td data-label="${t("event.deadline")}">${i.deadline ? formatDate(i.deadline) : "–"}</td><td class="checked">${formatStamp(i.verified_at)}</td></tr>`;
   })}</tbody></table></div>`;
 
 const VIEWS = {
@@ -67,13 +66,15 @@ const SORTS = {
   found: (i) => -Date.parse(i.discovered_at),
 } as const satisfies Record<string, ((i: Opportunity) => number | null) | null>;
 type Sort = keyof typeof SORTS;
+const FIRST = 8;
+const PLACES = [["stock.open", ["open"]], ["stock.lapsed", ["lapsed"]], ["opp.notopen", ["soon", "unknown", "out"]]] as const satisfies [Key, readonly Stock[]][];
 const sortAsked = (params: URLSearchParams): Sort => { const s = params.get("sort") ?? ""; return s in SORTS ? (s as Sort) : "score"; };
 /** What is not known goes last, whichever way the list is sorted. */
 function sorted(items: Opportunity[], sort: Sort): Opportunity[] {
   // A sum with a part missing looks low, so full sums come first.
   if (sort === "landed") return items.map((i) => [i, bestWay(askedOf(i))] as const).toSorted(([, a], [, b]) => byDoor(a, b)).map(([i]) => i);
   const by = SORTS[sort];
-  if (!by) return items.toSorted((a, b) => byGrade(a, b) || englishFirst(productById.get(a.product), productById.get(b.product)) || Number(b.promising) - Number(a.promising) || b.score - a.score);
+  if (!by) return published(items);
   return items.map((i) => [i, by(i)] as const).toSorted(([, a], [, b]) => (a === null ? 1 : 0) - (b === null ? 1 : 0) || (a ?? 0) - (b ?? 0)).map(([i]) => i);
 }
 
@@ -82,7 +83,7 @@ function wantedBy(params: URLSearchParams, items: Opportunity[]): Opportunity[] 
   const [product, country, lang, trust, limit, tier, show] = ["product", "country", "language", "trust", "premium", "tier", "show"].map((k) => params.get(k) ?? "");
   return items.filter((i) => (!product || i.product === product) && (!country || i.country === country) && (!lang || i.language === lang)
     && (!tier || gradeOf(i) === tier || i.tier === tier) && (!(SHELVES as readonly string[]).includes(show!) || onShelf[show as Shelf](i)) && (!params.has("mine") || fitsPrefs(i))
-    && (!params.has("instock") || (productById.has(i.product) && inStock({ state: i.state, checked_at: i.verified_at, product: i.product })))
+    && (!params.has("instock") || (productById.has(i.product) && inStock({ ...readingOf(i), product: i.product })))
     && (!params.has("israel") || i.route === "direct") && (!params.has("cases") || i.unit === "booster_case") && (!params.has("paypal") || i.paypal === true)
     && (!trust || (i.supplier !== null && supplierById.has(i.supplier) && passesBand(credibilityOf(i.supplier), trust))) && (!limit || withinPremium(overReference(i), Number(limit))));
 }
@@ -127,11 +128,9 @@ export const opportunitiesView: View = {
     const any: [string, string] = ["", t("filter.all")];
     const codes = [...new Set(file.items.map((i) => i.product))].filter((x) => productById.has(x));
     const places = [...new Set(file.items.map((i) => i.country).filter((c) => c !== null))];
-    const draw = (items: Opportunity[]) => (layoutOf("opportunities") === "table" ? table(items) : html`<ul class="opportunities">${items.map((i) => opportunityCard(i))}</ul>`);
-    // Groups follow the class. Any other order runs through all of them.
-    const groups: [Key, Opportunity[]][] = sort !== "score" ? [] : tab === "verified"
-      ? graded ? OPEN_GRADES.map((g) => [`grade.${g}`, shown.filter((i) => i.grade === g)]) : VIEWS.verified.map((tier) => [`opp.tier.${tier}`, shown.filter((i) => i.tier === tier)])
-      : tab === "check" ? [["hot.shelf.promising", shown.filter((i) => i.promising)], [graded ? "grade.insufficient_evidence" : "opp.tier.needs_verification", shown.filter((i) => !i.promising)]] : [];
+    const draw = (items: Opportunity[]) => firstOf(items, FIRST, (some) => (layoutOf("opportunities") === "table" ? table(some) : html`<ul class="opportunities">${some.map((i) => opportunityCard(i))}</ul>`), (n) => tn("deal.more", n));
+    // What can be ordered comes before what cannot, whatever their scores. Any other order runs through all of them.
+    const groups: [Key, Opportunity[]][] = sort !== "score" || tab === "expired" ? [] : PLACES.map(([name, stocks]) => [name, shown.filter((i) => (stocks as readonly Stock[]).includes(stockOf(readingOf(i))))]);
     return html`
       ${top}
       <form class="filters" data-filters>

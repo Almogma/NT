@@ -2,6 +2,7 @@ import type { Change } from "../agent";
 import { formatStamp } from "../dates";
 import { html, type Html } from "../html";
 import { lang, pick, t, term, tn } from "../i18n";
+import { countOf, kindName } from "../labels";
 import { outside } from "../view";
 
 const GROUP: Partial<Record<Change["field"], string>> = { israel: "ship", usa: "place", arizona: "place", shipmycards: "place", status: "vendor", state: "state", tier: "opp.tier", stage: "opp.stage", health: "log.health", flag: "log.flag" };
@@ -13,6 +14,8 @@ export function value(field: Change["field"], raw: string | null): string {
   // The rules behind risk signs have no names. How many are open says what changed.
   if (field === "risks") return tn("risks.open", raw.split(",").length);
   if (field === "payments") return raw.split(/,\s*/).map((p) => term("pay", p)).join(", ");
+  // "blister_case=144 blister, ...", as the monitoring keeps it.
+  if (field === "packaging") return raw.replace(/(\w+)=(\d+) (\w+)/g, (_, unit: string, n: string, holds: string) => `${kindName(unit)}: ${countOf(Number(n), holds)}`);
   const group = GROUP[field];
   return group ? term(group, raw) : raw;
 }

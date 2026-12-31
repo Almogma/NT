@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, openFilters, test, remember } from "./site";
+import { expect, openFilters, openFolds, test, remember } from "./site";
 
 const at = (time: string) => `2026-12-24T${time}:00Z`;
 const item = (id: number, over: object) => ({
@@ -92,6 +92,8 @@ test("live readings replace the researched price", async ({ page }) => {
   await backend(page, running);
   await page.goto("#/prices");
   const row = page.locator(".price-table tr", { hasText: "Turol Games" });
+  await expect(page.locator(".price-table").first()).toBeVisible();
+  await openFolds(page);
   await expect(row).toContainText("€99.50");
   await expect(row).toContainText("Sold out");
 });
@@ -100,7 +102,7 @@ test("source health says what is wrong", async ({ page }) => {
   await backend(page, running);
   await page.goto("#/sources");
   await expect(page.getByText("2 of 3 pages are being read. 1 is not working.").first()).toBeVisible();
-  await expect(page.locator(".health-failing")).toContainText("the site answered 503");
+  await expect(page.locator(".health-failing")).toContainText("The site answered with error 503");
 });
 
 test("a stopped worker is not passed off as live", async ({ page }) => {

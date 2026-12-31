@@ -1,6 +1,5 @@
 /** The hot section of the home page. When nothing earns the name, it says what is missing and what comes closest. */
-import { agentHealth, HOT_TIERS, TIERS, type Opportunity, type Tier } from "../agent";
-import { productById } from "../data";
+import { agentHealth, HOT_TIERS, type Opportunity, type Tier } from "../agent";
 import { ago, formatStamp, today } from "../dates";
 import { fitsPrefs, generalPrefs, productsWithPrefs } from "../hotprefs";
 import { html, type Html } from "../html";
@@ -8,9 +7,8 @@ import { formatNumber, t, tn, type CountKey } from "../i18n";
 import { icon, type Icon } from "../icons";
 import type { Grade } from "../intel";
 import { live } from "../live";
-import { englishFirst } from "../offers";
 import { research } from "../research";
-import { onShelf, SHELVES, type Shelf } from "../shelves";
+import { onShelf, published, SHELVES, type Shelf } from "../shelves";
 import { waiting } from "../view";
 import { rulesSet } from "./hotprefs";
 import { evidenceStrip, gateText, isHot, opportunityCard, opportunityHash, opportunityName, opportunityRow, passedCount, tierTag } from "./oppcard";
@@ -43,7 +41,7 @@ const shelf = (id: Shelf, items: Opportunity[]): Html => html`<section class="ho
 
 /** The offers that pass the most checks, whatever their score. */
 const nearest = (items: Opportunity[]): Opportunity[] =>
-  items.filter((i) => i.tier !== "expired" && !isHot(i) && i.checks.length > 0).toSorted((a, b) => passedCount(b) - passedCount(a) || b.score - a.score).slice(0, 3);
+  published(items).filter((i) => i.tier !== "expired" && !isHot(i) && i.checks.length > 0).toSorted((a, b) => passedCount(b) - passedCount(a)).slice(0, 3);
 
 function nothingHot(items: Opportunity[], hiddenByRules: number): Html {
   const blockers = (research.opportunities!.blockers ?? []).slice(0, 4);
@@ -69,7 +67,7 @@ export function hotZone(board: Html | null = null): Html {
   const frame = (body: Html) => html`<section class="hot-zone" aria-labelledby="hot-title">${head}${body}</section>`;
   if (!file) return frame(html`${!research.loaded ? waiting(t("agent.loading"), 2) : html`<p class="quiet">${t(research.failed ? "agent.failed" : "opp.none.yet")}</p>`}${board}`);
   const earned = file.items.filter(isHot);
-  const mine = earned.filter(fitsPrefs).toSorted((a, b) => TIERS.indexOf(a.tier) - TIERS.indexOf(b.tier) || englishFirst(productById.get(a.product), productById.get(b.product)) || b.score - a.score);
+  const mine = published(earned.filter(fitsPrefs));
   const [first, ...others] = mine;
   const now = today();
   const shelves = SHELVES.map((id) => [id, file.items.filter(onShelf[id])] as const);
