@@ -19,6 +19,7 @@ from ntintel import (
 from ntintel import health as system
 from ntintel import runs as run_log
 from ntintel.agent import ZONE, AgentSettings
+from ntintel.allocation import broke_promises
 from ntintel.cloud import (
     BULK,
     FEED_SIZE,
@@ -72,6 +73,7 @@ LOST = {
     "deadline": T(en="the deadline passed", he="המועד האחרון עבר"),
     "not_attractive": T(en="the price rose", he="המחיר עלה"),
     "no_price": T(en="the price is no longer shown", he="המחיר כבר לא מוצג"),
+    "price_too_low": T(en="the price is too low to be believed", he="המחיר נמוך מכדי להאמין לו"),
     "no_msrp": T(en="there is no reference price", he="אין מחיר ייחוס"),
     "not_comparable": T(
         en="the price may be for something else", he="ייתכן שהמחיר הוא של משהו אחר"
@@ -936,11 +938,26 @@ class Review:
             now=self.now,
             counts={k: len(v) for k, v in files.report.sections.items()} if files.report else None,
             queue=files.outbox.events,
+            held=self._held_shops(),
         )
         cooldown = timedelta(hours=self.settings.alerts.cooldown_hours)
         self.repeated = files.outbox.add(events, cooldown, self.now)
         files.cards = deck.deal(ranked.items)
         files.cards.rates_on, files.cards.rates_from = self.state.rates_on, self.state.rates_from
+
+    def _held_shops(self) -> set[str]:
+        """The gates of offers say it only of shops that sell something of this game already."""
+        records, today = {c.supplier: c for c in self.data.credibility}, self.now.date()
+        held = set()
+        for shop in self.data.suppliers:
+            rating = self.ratings.get(shop.id)
+            if (
+                shop.status in ("high_risk", "blacklisted")
+                or (rating and (rating.severe or rating.sign))
+                or broke_promises(shop, records.get(shop.id), today)
+            ):
+                held.add(shop.id)
+        return held
 
     # ---------- Freshness and pace ----------
 

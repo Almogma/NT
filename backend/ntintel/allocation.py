@@ -36,6 +36,7 @@ AllocationClass = Literal[
     "interest_list",
 ]
 Level = Literal["high", "medium", "low", "unknown"]
+UNPROVEN_TO = 4  # the severity that needs more than one unproven report, see CREDIBILITY.md
 ORDERED_AHEAD = ("preorder", "allocation")
 PROVEN = {"in_hand", "distributor_confirmed", "retailer_confirmed"}
 
@@ -138,6 +139,12 @@ def _past(supplier: Supplier | None, record: Credibility | None, today: date) ->
     return [found[name] for name in ("kept", "broken") if name in found]
 
 
+def broke_promises(supplier: Supplier, record: Credibility | None, today: date) -> bool:
+    """Several buyers wrote lately that their pre-orders of cards were cancelled or never came."""
+    full = LIMITS["broken"]["several"]
+    return any(r.id == "past_broken" and r.effect <= full for r in _past(supplier, record, today))
+
+
 def _reported(risk: Risk, record: Credibility | None, today: date) -> tuple[str, bool] | None:
     """By how many buyers, and whether lately, as the reviews behind the risk tell it. None when
     they are all of other goods."""
@@ -151,6 +158,7 @@ def _reported(risk: Risk, record: Credibility | None, today: date) -> tuple[str,
     mine = [t for t in themes if t.cards is not False]
     if themes and not mine:
         return None
-    several = any(t.reports == "several" for t in mine) if mine else True
+    # Where nobody filed what the buyers wrote, a mild risk may be of one of them.
+    several = any(t.reports == "several" for t in mine) if mine else risk.severity >= UNPROVEN_TO
     recent = any(is_recent(t, today) for t in mine) if mine else True
     return "several" if several and risk.severity >= LIMITS["several_from"] else "one", recent

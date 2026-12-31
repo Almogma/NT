@@ -347,6 +347,7 @@ def build(
     now: datetime,
     counts: dict[str, int] | None = None,
     queue: Iterable[Event] = (),  # what earlier passes said
+    held: Iterable[str] = (),  # shops that nothing is recommended of, with an offer here or not
 ) -> list[Event]:
     """One event for each offer that something happened to, and one for each other piece of news."""
     items = {o.id: o for o in ranked}
@@ -366,7 +367,7 @@ def build(
             about = item.source.removeprefix("health:")
         news.setdefault(ref or f"{category_of(item)}:{about}:{item.id}", []).append(item)
 
-    risky = {o.supplier for o in items.values() if SHOP_DANGERS & {*o.gates}}
+    risky = {*held} | {o.supplier for o in items.values() if SHOP_DANGERS & {*o.gates}}
     credible = {id: shop for id, shop in shops.items() if id not in risky}
     sold: dict[str, list[Opportunity]] = {}
     for offer in items.values():

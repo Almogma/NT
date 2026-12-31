@@ -13,13 +13,13 @@ from collections.abc import Iterable
 from datetime import date, datetime, timedelta
 from typing import Literal, get_args
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
-from ntintel.credibility import PROTECTION, RULES, is_protected, ways_to_pay
-from ntintel.dataset import INDEPENDENT, Credibility, Risk, Supplier
+from ntintel.credibility import PROTECTION, RULES, is_protected, is_recent, ways_to_pay
+from ntintel.dataset import INDEPENDENT, Credibility, ReviewTheme, Risk, Supplier
 from ntintel.games import GAME
 from ntintel.history import Change
-from ntintel.hot import too_low, value_of
+from ntintel.hot import lowest_measure
 from ntintel.opportunities import Opportunity
 from ntintel.rules import rules
 from ntintel.sites import Sites
@@ -66,6 +66,8 @@ class Signal(BaseModel):
     value: str | None = None
     url: str | None = None
     at: AwareDatetime | None = None
+    # What buyers wrote of other goods says little of cards.
+    other_goods: bool = Field(default=False, exclude_if=lambda value: not value)
     review: bool = False  # serious, and not proven: a person should look
 
 
@@ -86,14 +88,17 @@ def signals(
             value = f"{flag.before} → {flag.after}"
             about = {"value": value, "url": flag.url, "at": now}
             found.append(Signal(id=flag.kind, category="automated_indicator", severity=3, **about))
+    if lost := _never_came(record, now.date()):
+        found.append(lost)
     known = {s.id for s in found if s.category != "automated_indicator"}
     # A person already wrote down what the program would only suspect.
     same = {"young_domain": "new_domain", "unprotected_payment": "irreversible_payment_only"}
+    same["orders_never_came"] = "undelivered_orders"
     found = [s for s in found if s.category != "automated_indicator" or same.get(s.id) not in known]
     least = rules().risks.review_from_severity
     for signal in found:
         open_ = signal.category in ("allegation", "automated_indicator")
-        signal.review = open_ and signal.severity >= least
+        signal.review = open_ and signal.severity >= least and not signal.other_goods
     return sorted(found, key=lambda s: (-s.severity, CATEGORIES.index(s.category), s.id))
 
 
@@ -110,7 +115,7 @@ def serious(
     open_: str | None = None
     certain: str | None = None
     for signal in signals(supplier, record, (), (), sites, now, flags):
-        if signal.severity < least or signal.id in OF_PAYMENT:
+        if signal.severity < least or signal.id in OF_PAYMENT or signal.other_goods:
             continue
         page = signal.url or str(supplier.website or supplier.claims[0].url)
         if signal.category == "confirmed_fact":
@@ -134,7 +139,42 @@ def _recorded(supplier: Supplier, record: Credibility | None) -> Iterable[Signal
             text_he=risk.text_he,
             url=str(risk.url),
             at=risk.checked_at,
+            other_goods=_of_other_goods(risk, record),
         )
+
+
+def _never_came(record: Credibility | None, today: date) -> Signal | None:
+    """Several buyers wrote lately that what they paid for never came, and nobody weighed it yet."""
+    for page in record.reviews if record else []:
+        for theme in page.themes:
+            told = (theme.topic, theme.direction, theme.reports)
+            if told != ("undelivered", "negative", "several") or theme.cards is False:
+                continue
+            if is_recent(theme, today):
+                about = {"value": theme.latest, "url": str(page.url), "at": page.checked_at}
+                about |= {"text": theme.text, "text_he": theme.text_he}
+                name = "orders_never_came"
+                return Signal(id=name, category="automated_indicator", severity=3, **about)
+    return None
+
+
+def _behind(risk: Risk, record: Credibility | None) -> list[ReviewTheme]:
+    """The complaints in the reviews that speak of the same thing as a risk."""
+    about = TOPICS.get(risk.rule)
+    return [
+        theme
+        for page in (record.reviews if record else [])
+        for theme in page.themes
+        if theme.direction == "negative" and (about is None or theme.topic in about)
+    ]
+
+
+def _of_other_goods(risk: Risk, record: Credibility | None) -> bool:
+    """Whether every complaint behind it is of other goods than cards."""
+    if risk.kind != "third_party_report" or risk.rule not in COMPLAINTS or risk.rule not in TOPICS:
+        return False
+    themes = _behind(risk, record)
+    return bool(themes) and all(theme.cards is False for theme in themes)
 
 
 def _category(risk: Risk, record: Credibility | None) -> Category:
@@ -144,14 +184,7 @@ def _category(risk: Risk, record: Credibility | None) -> Category:
         return "confirmed_fact"
     if risk.rule not in COMPLAINTS:
         return "allegation"
-    about = TOPICS.get(risk.rule)
-    several = any(
-        theme.reports == "several"
-        and theme.direction == "negative"
-        and (about is None or theme.topic in about)
-        for page in (record.reviews if record else [])
-        for theme in page.themes
-    )
+    several = any(theme.reports == "several" for theme in _behind(risk, record))
     return "verified_complaint" if several else "allegation"
 
 
@@ -192,9 +225,11 @@ def _worked_out(
             yield sign("many_one_star", 3, value=str(share), url=str(page.url), at=page.checked_at)
             break
     for item in offers:
-        worth = value_of(item)
-        if item.tier != "expired" and worth is not None and too_low(worth):
-            yield sign("price_far_below", 3, value=f"{worth:g}", url=item.url, at=item.verified_at)
+        if item.tier != "expired" and "price_too_low" in item.gates:
+            fall = item.prices.fall
+            low = [lowest_measure(item), fall.percent if fall and not fall.cleared else None]
+            value = f"{min(p for p in low if p is not None):g}"
+            yield sign("price_far_below", 3, value=value, url=item.url, at=item.verified_at)
             break
     # Research adds methods as it finds them, which is no change at the shop. A lost one may be.
     lately = timedelta(days=limits.term_change_days)
