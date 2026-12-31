@@ -10,7 +10,7 @@ import { icon } from "../icons";
 import { countryName, flag } from "../labels";
 import { research } from "../research";
 import { storeHas } from "../stock";
-import { CONDITIONS, isListed, type ConditionId, type SiteCheck, type SiteRecord } from "../sites";
+import { CONDITIONS, EXTRAS, isListed, type ConditionId, type SiteCheck, type SiteRecord } from "../sites";
 import { reachesIsrael, takesPaypal } from "../stores";
 import { empty, header, outside, section, select, stockToggle, type View, waiting } from "../view";
 
@@ -29,7 +29,7 @@ function near(records: Record<string, SiteRecord>): { s: Supplier; r: SiteRecord
     return r && !r.listed && passed("score") && passed("consumer") ? [{ s, r }] : [];
   }).toSorted((a, b) => open(a.r).length - open(b.r).length || a.s.name.localeCompare(b.s.name));
 }
-const open = (r: SiteRecord) => r.conditions.filter((c) => c.result !== "passed");
+const open = (r: SiteRecord) => [...r.conditions, ...(r.extra ?? [])].filter((c) => c.result !== "passed");
 
 export const verifiedView: View = {
   render(params) {
@@ -44,7 +44,7 @@ export const verifiedView: View = {
     return html`
       ${header(t("nav.verified"), t("ver.lead"))}
       <details class="card how" ${!all.length && "open"}><summary>${t("ver.how")}</summary>
-        <ul class="checks">${CONDITIONS.map((id) => html`<li>${icon("check")}<span>${condition(id)}</span></li>`)}</ul>
+        <ul class="checks">${[...CONDITIONS, ...EXTRAS].map((id) => html`<li>${icon("check")}<span>${condition(id)}</span></li>`)}</ul>
         <p class="fine">${t("siteresult.note")} ${t("ver.pay")}</p></details>
       ${all.length > 0 && html`<form class="filters" data-filters>
         ${select(t("filter.country"), "country", [["", t("filter.all")], ...codes.map((c): [string, string] => [c, countryName(c)])], params)}

@@ -6,12 +6,12 @@
  */
 import credibilityJson from "../../data/credibility.json";
 import rulesJson from "../../data/scoring.json";
-import { supplierById, type Claim, type Risk, type Supplier } from "./data";
+import { supplierById, type Claim, type Offer, type Risk, type Supplier } from "./data";
 import { today } from "./dates";
 import { game } from "./game";
 import { load, save } from "./store";
 
-export type ReviewTopic = "delivery" | "international" | "packaging" | "sealed" | "preorder" | "allocation" | "refund" | "cancellation" | "authenticity" | "price" | "service";
+export type ReviewTopic = "delivery" | "undelivered" | "international" | "packaging" | "sealed" | "preorder" | "allocation" | "refund" | "cancellation" | "authenticity" | "price" | "service";
 export interface ReviewTheme {
   topic: ReviewTopic;
   direction: "positive" | "negative";
@@ -41,6 +41,8 @@ export interface ReviewProfile {
   recent_count?: number | null;
   one_star_percent?: number | null;
   invited?: boolean | null;
+  /** What the rating is of. Left out: Google rates the physical store, any other page the orders. */
+  basis?: "own_orders" | "physical_store" | "other_channel" | "unsourced" | null;
   replies_percent?: number | null;
   /** When the page looked like this. A stored copy can be older than the check. */
   as_of: string;
@@ -88,8 +90,8 @@ export const BANDS = Object.keys(rulesJson.bands) as Exclude<Band, "unrated">[];
 export const records = credibilityJson as CredibilityRecord[];
 export const recordOf = new Map(records.map((r) => [r.supplier, r]));
 
-const PROTECTION: Record<string, number> = { paypal: 1, card: 0.8, klarna: 0.8, apple_pay: 0.8, google_pay: 0.8, cash_on_delivery: 0.6, wise: 0, bank_transfer: 0, crypto: 0 };
-const DELIVERS = new Set<string>(["delivery", "international", "packaging", "sealed", "preorder", "allocation", "refund", "cancellation", "authenticity"]);
+const PROTECTION: Record<string, number> = { paypal: 1, card: 0.8, klarna: 0.8, apple_pay: 0.8, google_pay: 0.8, cash_on_delivery: 0.6, wise: 0, bank_transfer: 0, crypto: 0, irreversible: 0 };
+const DELIVERS = new Set<string>(["delivery", "undelivered", "international", "packaging", "sealed", "preorder", "allocation", "refund", "cancellation", "authenticity"]);
 /** Closest to what is bought here, so they count double. */
 const PROMISED = new Set<string>(["preorder", "allocation"]);
 const UNKNOWN: Category = { value: null, confidence: 0 };
@@ -105,10 +107,24 @@ export const openRisks = (s: Supplier, record?: CredibilityRecord): Risk[] =>
 export const unprotected = (s: Supplier, record = recordOf.get(s.id), here = game.id): Risk | null =>
   openRisks(s, record).find((r) => r.rule === "irreversible_payment_only" && (!r.game || r.game === here)) ?? null;
 
+/** How this game's cards can be paid for at the shop, or this very offer. Empty: nobody has read it. */
+export function waysToPay(s: Supplier, record = recordOf.get(s.id), offer?: Pick<Offer, "payments" | "state">, here = game.id): Set<string> {
+  if (offer?.payments) return new Set(offer.payments);
+  const ways = new Set<string>(s.payments.filter((p) => p.preorders !== false || offer?.state === "in_stock").map((p) => p.method));
+  if (s.accepts_paypal && !s.payments.some((p) => p.method === "paypal")) ways.add("paypal");
+  return unprotected(s, record, here) ? new Set([...[...ways].filter((way) => !PROTECTION[way]), "irreversible"]) : ways;
+}
+/** Null when it is not known. */
+export function takesPaypal(s: Supplier, record = recordOf.get(s.id), offer?: Pick<Offer, "payments" | "state">, here = game.id): boolean | null {
+  const ways = waysToPay(s, record, offer, here);
+  if (ways.has("paypal")) return true;
+  return s.accepts_paypal === null && !ways.has("irreversible") && !offer?.payments ? null : false;
+}
+
 export function assess(s: Supplier, record: CredibilityRecord | undefined, day: string, weights: Weights = rulesJson.weights): Assessment {
   const categories: Record<CategoryName, Category> = {
     identity: identity(s, record),
-    reviews: reviews(record),
+    reviews: reviews(record, day),
     history: history(s, record, day),
     fulfilment: fulfilment(record, day),
     payment: payment(s),
@@ -135,24 +151,35 @@ export function assess(s: Supplier, record: CredibilityRecord | undefined, day: 
   let score = Math.max(0, Math.floor((100 * earned) / known + 0.5) - penalty);
   if (risks.some((r) => r.severity >= rulesJson.severe_from)) score = Math.min(score, rulesJson.severe_cap);
   if (coverage < rulesJson.high_min_coverage) score = Math.min(score, rulesJson.bands.high - 1); // the top class needs most of the picture
-  if (fewReviews(record)) score = Math.min(score, rulesJson.bands.credible - 1); // papers in order do not show that buyers were served
-  if (manyUnhappy(record)) score = Math.min(score, rulesJson.unhappy_cap); // a store is not reliable when so many buyers gave it one star
+  if (fewReviews(record, day)) score = Math.min(score, rulesJson.bands.credible - 1); // papers in order do not show that buyers were served
+  if (manyUnhappy(record, day)) score = Math.min(score, rulesJson.unhappy_cap); // a store is not reliable when so many buyers gave it one star
   return { score, band: BANDS.find((b) => score >= rulesJson.bands[b])!, ...rest };
 }
 
-export function fewReviews(record?: CredibilityRecord): boolean {
-  return (record?.reviews ?? []).reduce((n, r) => n + r.count, 0) < rulesJson.credible_min_reviews;
+export const basisOf = (r: ReviewProfile): keyof typeof rulesJson.review_basis => r.basis ?? (r.platform === "google" ? "physical_store" : "own_orders");
+/** What a page showed long ago says less about the shop of today, and in the end nothing. */
+function ageWeight(r: ReviewProfile, day: string): number {
+  const months = (Date.parse(day) - Date.parse(new Date(r.as_of).toISOString().slice(0, 10))) / 86_400_000 / 30.4375;
+  return months <= rulesJson.review_months.half ? 1 : months <= rulesJson.review_months.none ? 0.5 : 0;
 }
+/** The pages that say something: with a source, and not from years ago. */
+export const counted = (record: CredibilityRecord | undefined, day = today()): ReviewProfile[] =>
+  (record?.reviews ?? []).filter((r) => rulesJson.review_basis[basisOf(r)] && ageWeight(r, day));
+/** How many reviews can be of orders at the shop itself. */
+export const orderReviews = (record?: CredibilityRecord, day = today()): number =>
+  counted(record, day).filter((r) => basisOf(r) === "own_orders").reduce((n, r) => n + r.count, 0);
+export const fewReviews = (record?: CredibilityRecord, day = today()): boolean => orderReviews(record, day) < rulesJson.credible_min_reviews;
 
 /**
  * One star reviews out of all reviews. A page that does not show its share counts as none.
  * Google ratings are mostly about the physical store, so they may not hide the other pages, once
  * those hold enough reviews to go by.
  */
-export function manyUnhappy(record?: CredibilityRecord): boolean {
-  const elsewhere = (record?.reviews ?? []).filter((r) => r.platform !== "google");
+export function manyUnhappy(record?: CredibilityRecord, day = today()): boolean {
+  const pages = counted(record, day);
+  const elsewhere = pages.filter((r) => r.platform !== "google");
   const enough = elsewhere.reduce((n, r) => n + r.count, 0) >= rulesJson.unhappy_least;
-  const all = enough ? elsewhere : (record?.reviews ?? []);
+  const all = enough ? elsewhere : pages;
   const count = all.reduce((n, r) => n + r.count, 0);
   return count > 0 && all.reduce((n, r) => n + r.count * (r.one_star_percent ?? 0), 0) >= rulesJson.unhappy_percent * count;
 }
@@ -168,22 +195,27 @@ function identity(s: Supplier, record?: CredibilityRecord): Category {
   return doubt ? { value: 0, confidence: 0.6 } : UNKNOWN;
 }
 
-function reviews(record?: CredibilityRecord): Category {
-  let [count, total] = [0, 0];
-  for (const r of record?.reviews ?? []) {
+function reviews(record: CredibilityRecord | undefined, day: string): Category {
+  let [count, total, known] = [0, 0, 0];
+  for (const r of counted(record, day)) {
     // Invited customers are more often happy ones, so their reviews carry half the weight.
-    const weight = Math.min(r.count, 500) * (r.invited ? 0.5 : 1);
+    let weight = Math.min(r.count, 500) * (r.invited ? 0.5 : 1) * ageWeight(r, day);
+    count += weight;
+    // A rating of a place or of another site yields to one of orders at the shop itself.
+    weight *= rulesJson.review_basis[basisOf(r)];
     const lowest = r.scale === 5 ? 1 : 0;
     total += weight * Math.max(0, (r.rating - lowest) / (r.scale - lowest));
-    count += weight;
+    known += weight;
   }
-  return count ? { value: total / count, confidence: count / (count + 20) } : UNKNOWN;
+  return known ? { value: total / known, confidence: count / (count + 20) } : UNKNOWN;
 }
 
 function history(s: Supplier, record: CredibilityRecord | undefined, day: string): Category {
-  const dates = (topic: string) => (record?.findings ?? []).flatMap((f) => (f.topic === topic && f.since ? [f.since] : []));
-  const trading = dates("trading");
-  const earliest = [...trading, ...dates("domain")].toSorted()[0];
+  const dated = (topic: string) => (record?.findings ?? []).flatMap((f) => (f.topic === topic && f.since ? [{ since: f.since, own: !isIndependent(f) }] : []));
+  const domain = dated("domain").map((f) => f.since).toSorted();
+  // What a shop says of its own age counts only as far as its address is old too.
+  const trading = dated("trading").filter((f) => !f.own || domain.length).map((f) => (f.own && f.since < domain[0]! ? domain[0]! : f.since));
+  const earliest = [...trading, ...domain].toSorted()[0];
   let [value, confidence] = [0, 0];
   if (earliest) {
     const years = (Date.parse(day) - Date.parse(earliest)) / 86_400_000 / 365.25;
@@ -260,12 +292,12 @@ export function questions(s: Supplier, record?: CredibilityRecord): Question[] {
   const asked: [Question, boolean][] = [
     ["allocation", true],
     ["company", !namedByBandai(s) && !known("registration")],
-    ["protection", !(s.accepts_paypal || s.payments.some((p) => (PROTECTION[p.method] ?? 0) >= 0.8))],
+    ["protection", ![...waysToPay(s, record)].some((way) => (PROTECTION[way] ?? 0) >= 0.8)],
     ["cancel", !term("cancellation") || complaints.includes("cancellation")],
     ["refund", !term("refund") || complaints.includes("refund")],
     ["israel", s.shipping.status !== "confirmed"],
     ["sealed", s.sells_cases !== true || complaints.includes("sealed")],
-    ["delay", complaints.includes("preorder") || complaints.includes("delivery")],
+    ["delay", complaints.some((topic) => topic === "preorder" || topic === "delivery" || topic === "undelivered")],
     ["references", !record?.reviews.length],
   ];
   return asked.filter(([, ask]) => ask).map(([name]) => name);

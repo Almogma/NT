@@ -701,6 +701,301 @@
     "past_broken",
     "high_risk"
    ]
+  },
+  {
+   "name": "a serious risk with no review behind it counts in full",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "retailer_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [
+    {
+     "url": "https://news.example/shop",
+     "checked_at": "2026-12-20T12:00:00Z",
+     "kind": "third_party_report",
+     "text": "Invented",
+     "text_he": "מומצא",
+     "quote": null,
+     "rule": "preorders_cancelled",
+     "severity": 4
+    }
+   ],
+   "record": null,
+   "expected": {
+    "kind": "retailer_confirmed",
+    "confidence": 45,
+    "level": "medium"
+   },
+   "reasons": [
+    "retailer_confirmed",
+    "past_broken"
+   ]
+  },
+  {
+   "name": "a small risk counts as one report",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "retailer_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [
+    {
+     "url": "https://news.example/shop",
+     "checked_at": "2026-12-20T12:00:00Z",
+     "kind": "third_party_report",
+     "text": "Invented",
+     "text_he": "מומצא",
+     "quote": null,
+     "rule": "preorders_cancelled",
+     "severity": 2
+    }
+   ],
+   "record": null,
+   "expected": {
+    "kind": "retailer_confirmed",
+    "confidence": 58,
+    "level": "medium"
+   },
+   "reasons": [
+    "retailer_confirmed",
+    "past_broken"
+   ]
+  },
+  {
+   "name": "a risk behind which one buyer stands counts once",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "retailer_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [
+    {
+     "url": "https://news.example/shop",
+     "checked_at": "2026-12-20T12:00:00Z",
+     "kind": "third_party_report",
+     "text": "Invented",
+     "text_he": "מומצא",
+     "quote": null,
+     "rule": "preorders_cancelled",
+     "severity": 4
+    }
+   ],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-01T00:00:00Z",
+    "reviews": [
+     {
+      "platform": "other",
+      "url": "https://reviews.example/shop",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-01T00:00:00Z",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "negative",
+        "reports": "one",
+        "cards": true,
+        "latest": "2026-11",
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ],
+    "findings": [],
+    "risks": [],
+    "searched": []
+   },
+   "expected": {
+    "kind": "retailer_confirmed",
+    "confidence": 58,
+    "level": "medium"
+   },
+   "reasons": [
+    "retailer_confirmed",
+    "past_broken"
+   ]
+  },
+  {
+   "name": "a risk about other goods does not count",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "retailer_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [
+    {
+     "url": "https://news.example/shop",
+     "checked_at": "2026-12-20T12:00:00Z",
+     "kind": "third_party_report",
+     "text": "Invented",
+     "text_he": "מומצא",
+     "quote": null,
+     "rule": "preorders_cancelled",
+     "severity": 4
+    }
+   ],
+   "record": {
+    "supplier": "shop",
+    "checked_at": "2026-12-01T00:00:00Z",
+    "reviews": [
+     {
+      "platform": "other",
+      "url": "https://reviews.example/shop",
+      "rating": 4,
+      "scale": 5,
+      "count": 50,
+      "as_of": "2026-12-01T00:00:00Z",
+      "checked_at": "2026-12-01T00:00:00Z",
+      "themes": [
+       {
+        "topic": "preorder",
+        "direction": "negative",
+        "reports": "several",
+        "cards": false,
+        "latest": "2026-11",
+        "text": "Invented",
+        "text_he": "מומצא"
+       }
+      ]
+     }
+    ],
+    "findings": [],
+    "risks": [],
+    "searched": []
+   },
+   "expected": {
+    "kind": "retailer_confirmed",
+    "confidence": 65,
+    "level": "medium"
+   },
+   "reasons": [
+    "retailer_confirmed"
+   ]
+  },
+  {
+   "name": "a risk of another game does not count",
+   "state": "preorder",
+   "released_on": "2027-06-25",
+   "terms": {
+    "supplier": "shop",
+    "products": null,
+    "basis": {
+     "value": "retailer_confirmed",
+     "source": {
+      "url": "https://shop.example/terms",
+      "checked_at": "2026-12-20T12:00:00Z",
+      "kind": "retailer_page",
+      "text": "Invented",
+      "text_he": "מומצא",
+      "quote": null
+     }
+    },
+    "guaranteed": null,
+    "reducible": null,
+    "refund_if_cut": null,
+    "cancellation": null,
+    "deposit": null
+   },
+   "status": "needs_verification",
+   "risks": [
+    {
+     "url": "https://news.example/shop",
+     "checked_at": "2026-12-20T12:00:00Z",
+     "kind": "third_party_report",
+     "text": "Invented",
+     "text_he": "מומצא",
+     "quote": null,
+     "rule": "preorders_cancelled",
+     "severity": 4,
+     "game": "one-piece"
+    }
+   ],
+   "record": null,
+   "expected": {
+    "kind": "retailer_confirmed",
+    "confidence": 65,
+    "level": "medium"
+   },
+   "reasons": [
+    "retailer_confirmed"
+   ]
   }
  ]
 }

@@ -22,7 +22,7 @@ export function delivers(s: Supplier, to: Destination): Answer {
 }
 export const deliveryClaims = (s: Supplier, to: Destination): Claim[] => (to === "usa" ? (s.shipping.usa?.evidence ?? []) : s.shipping.evidence);
 
-export const takesPaypal = (s: Supplier): boolean | null => (s.payments.some((p) => p.method === "paypal") ? true : s.accepts_paypal);
+export { takesPaypal } from "./credibility";
 
 export function cheapestBox(s: Supplier): number | null {
   const boxes = offers.filter((o) => o.supplier === s.id).map((o) => toLead(o).perBox).filter((x) => x !== null);

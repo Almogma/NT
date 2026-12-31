@@ -145,11 +145,14 @@ def test_repeated_recent_complaints_about_money_are_flagged(data):
         return [(f.kind, f.name) for f in review_flags(record_of(changed), NOW.date())]
 
     assert found() == [("complaints", "refund")]
+    assert found(topic="undelivered") == [("complaints", "undelivered")]
+    assert found(latest="2026-01") == [("complaints", "refund")]  # a pre-order takes a year
     for harmless in (
         {"reports": "one"},
         {"direction": "positive"},
         {"topic": "price"},
-        {"latest": "2026-05"},
+        {"topic": "delivery"},  # slow post
+        {"latest": "2025-11"},
         {"latest": None},
     ):
         assert found(**harmless) == []

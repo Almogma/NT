@@ -80,6 +80,7 @@ export const credibility = {
   "topic.allocation": ["Allocations", "הקצאות"],
   "topic.refund": ["Refunds", "החזרים"],
   "topic.cancellation": ["Cancellations", "ביטולים"],
+  "topic.undelivered": ["Goods that never came", "סחורה שלא הגיעה"],
   "topic.authenticity": ["Authenticity", "מקוריות"],
   "topic.price": ["Price", "מחיר"],
   "topic.service": ["Service", "שירות"],

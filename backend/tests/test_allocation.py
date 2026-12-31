@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from ntintel.allocation import LIMITS, allocation, allocation_of, terms_of
+from ntintel.allocation import LIMITS, allocation, terms_of
 from ntintel.dataset import (
     AllocationTerms,
     Credibility,
@@ -71,13 +71,14 @@ def answer(value: str, **source) -> dict:
 def test_only_the_distributor_can_confirm_for_the_distributor(data):
     wrong = "allocation cardotaku: only the distributor or Bandai can confirm that"
     confirmed = "distributor_confirmed"
-    own = answer(confirmed, kind="third_party_report")
-    outside = answer(
-        confirmed, kind="official_statement", url="https://www.naruto-cardgame.com/en/retailers/"
-    )
-    assert problems(data, {"basis": answer(confirmed)}) == [wrong]
-    assert problems(data, {"basis": own}) == [wrong]
-    assert problems(data, {"basis": outside}) == []
+    named = {"products": ["nt-01-en"]}
+    said = {"quote": "Allocation confirmed."}
+    own = answer(confirmed, kind="third_party_report", **said)
+    url = "https://www.naruto-cardgame.com/en/retailers/"
+    outside = answer(confirmed, kind="official_statement", url=url, **said)
+    assert problems(data, named | {"basis": answer(confirmed, **said)}) == [wrong]
+    assert problems(data, named | {"basis": own}) == [wrong]
+    assert problems(data, named | {"basis": outside}) == []
 
 
 def test_a_row_says_something_once_about_a_known_store(data):
@@ -110,12 +111,12 @@ def test_every_class_has_a_value_and_more_proof_is_worth_more():
     assert values == sorted(values, reverse=True)
 
 
-def test_reads_an_offer_from_the_dataset(data):
-    row = AllocationTerms.model_validate(ROW | {"basis": answer("retailer_confirmed")})
-    known = data.model_copy(update={"allocations": [row], "credibility": []})
-    result = allocation_of(known, "cardotaku", "nt-01-en", "preorder", date(2026, 12, 24))
-    assert (result.kind, result.confidence) == ("retailer_confirmed", 65)
-    assert result.reasons[0].url == SOURCE["url"]
-    assert result.reasons[0].checked_at == datetime(2026, 12, 20, 12, tzinfo=UTC)
-    nobody = allocation_of(known, "nobody", "nothing", "preorder", date(2026, 12, 24))
-    assert (nobody.kind, nobody.confidence) == ("unconfirmed", None)
+def test_a_confirmed_allocation_names_its_words_and_its_products(data):
+    """The false entry of 31 December 2026: a shop's own offer read as a confirmed allocation."""
+    bare = {"basis": answer("retailer_confirmed")}
+    wrong = "allocation cardotaku: a confirmed allocation needs a quote and its products"
+    assert problems(data, bare) == [wrong]
+    assert problems(data, bare | {"products": ["nt-01-en"]}) == [wrong]
+    quoted = {"basis": answer("retailer_confirmed", quote="Our allocation is confirmed.")}
+    assert problems(data, quoted) == [wrong]
+    assert problems(data, quoted | {"products": ["nt-01-en"]}) == []

@@ -202,7 +202,8 @@ export interface Supplier {
   sells_cases: boolean | null;
   links: { kind: LinkKind; url: string }[];
   shipping: Shipping;
-  payments: { method: PaymentMethod; evidence: Claim }[];
+  /** `preorders` is false when the shop says it does not take it for pre-orders. */
+  payments: { method: PaymentMethod; evidence: Claim; preorders?: boolean }[];
   terms: Term[];
   discovered_at: string | null;
   verified_at: string | null;
@@ -298,6 +299,8 @@ export interface Offer {
   price_kind?: "full" | "deposit";
   /** False when the store's page does not say which language it sells. Left out when it does. */
   language_stated?: boolean;
+  /** The only ways to pay for this very item. Left out: as in the shop. */
+  payments?: string[] | null;
 }
 export interface CalendarEvent {
   id: string;

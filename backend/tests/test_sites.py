@@ -359,3 +359,48 @@ def test_every_date_in_a_text_is_the_date_of_the_evidence(data, history):
     known = next(f for f in record(data).findings if f.topic == "domain")
     check = next(c for c in run(data, history).suppliers[STORE].checks if c.id == "domain_age")
     assert isinstance(known.since, date) and str(known.since) in check.text
+
+
+def test_buyers_must_get_their_goods_on_terms_that_were_read(data, history):
+    def extra(changed):
+        store = run(changed, history).suppliers[STORE]
+        assert store.listed is all(c.result == "passed" for c in [*store.conditions, *store.extra])
+        return {c.id: c.result for c in store.extra}
+
+    def shop(**fields):
+        rows = [s.model_copy(update=fields) if s.id == STORE else s for s in data.suppliers]
+        return data.model_copy(update={"suppliers": rows})
+
+    assert set(extra(data).values()) == {"passed"}
+    assert extra(shop(terms=[]))["terms"] == "unknown"
+    assert extra(shop(contacts=[]))["contact"] == "unknown"
+    page = record(data).reviews[0]
+    bad = page.themes[0].model_copy(
+        update={"topic": "undelivered", "direction": "negative", "reports": "several"}
+    )
+    never = [bad, bad.model_copy(update={"topic": "refund"})]
+    told = edit(data, reviews=[page.model_copy(update={"themes": never})], findings=[])
+    assert extra(told)["fulfilment"] == "failed"
+    one = [bad.model_copy(update={"reports": "one"})]
+    told = edit(data, reviews=[page.model_copy(update={"themes": one})], findings=[])
+    assert extra(told)["fulfilment"] == "unknown"
+
+
+def test_ratings_of_a_place_do_not_list_an_online_shop(data, history):
+    page = record(data).reviews[0]
+    for basis in ("physical_store", "other_channel", "unsourced"):
+        result = run(edit(data, reviews=[page.model_copy(update={"basis": basis})]), history)
+        assert conditions(result)["reviews"] != "passed", basis
+        assert not result.suppliers[STORE].listed
+
+
+def test_our_own_search_for_an_address_does_not_prove_it(data):
+    page = record(data).reviews[0]
+    asked = f"https://www.google.com/maps/search/?api=1&query={HOST}"
+    told = record(data).model_copy(
+        update={"reviews": [page.model_copy(update={"url": asked})], "findings": []}
+    )
+    assert sites._official_address(HOST, told, NOW).result == "unknown"
+    named = page.model_copy(update={"url": f"https://www.trustpilot.com/review/{HOST}"})
+    told = told.model_copy(update={"reviews": [named]})
+    assert sites._official_address(HOST, told, NOW).result == "passed"

@@ -14,9 +14,9 @@ from typing import Literal, get_args
 from pydantic import AwareDatetime, BaseModel, ConfigDict
 
 from ntintel.connectors import OPEN
-from ntintel.credibility import PROTECTION, Category, assess, is_recent
+from ntintel.credibility import PROTECTION, Category, assess, is_recent, ways_to_pay
 from ntintel.dataset import Credibility, ReviewProfile, Source, Supplier
-from ntintel.grade import value_of
+from ntintel.hot import value_of
 from ntintel.opportunities import Opportunity, between
 from ntintel.risks import Signal
 from ntintel.rules import rules
@@ -116,8 +116,9 @@ def dimensions(
         )
     ]
 
-    safest = parts["payment"].value
-    ways = sorted({p.method for p in supplier.payments if PROTECTION.get(p.method, 0) > 0})
+    known_ways = ways_to_pay(supplier, record) & PROTECTION.keys()
+    safest = max((PROTECTION[way] for way in known_ways), default=None)
+    ways = sorted(way for way in known_ways if PROTECTION[way] > 0)
     first.append(
         Dimension(
             id="payment_safety",
@@ -133,7 +134,8 @@ def dimensions(
         f"{t.topic}_{'good' if t.direction == 'positive' else 'bad'}"
         for page in reviews
         for t in page.themes
-        if is_recent(t, today) and t.topic in ("delivery", "preorder", "international", "refund")
+        if is_recent(t, today)
+        and t.topic in ("delivery", "undelivered", "preorder", "international", "refund")
     }
     first.append(
         Dimension(
@@ -156,6 +158,8 @@ def dimensions(
     )
     for each in first:
         _lower(each, found)
+        if each.confidence < limits.min_confidence:
+            each.score = None
     return first
 
 

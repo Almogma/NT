@@ -4,9 +4,11 @@ import { STORES_DATA_URL, fetchFile } from "./agent";
 /** Unknown never counts as passed. */
 export type SiteResult = "passed" | "failed" | "unknown";
 
-/** Everything a store must pass. */
+/** Everything a store must pass, and `EXTRAS`. */
 export const CONDITIONS = ["score", "register", "reviews", "risks", "consumer", "site"] as const;
-export type ConditionId = (typeof CONDITIONS)[number];
+/** As binding as the others. They are a list of their own because an older copy of the site has no words for them. */
+export const EXTRAS = ["fulfilment", "terms", "contact"] as const;
+export type ConditionId = (typeof CONDITIONS)[number] | (typeof EXTRAS)[number];
 
 /** The safety checks behind the condition "site". */
 export const SITE_CHECKS = [
@@ -37,6 +39,8 @@ export interface SiteRecord {
   listed: boolean;
   result: "passed" | "failed" | "incomplete";
   conditions: { id: ConditionId; result: SiteResult }[];
+  /** Missing in an older file. */
+  extra?: { id: (typeof EXTRAS)[number]; result: SiteResult }[];
   checks: SiteCheck[];
 }
 export interface Sites {

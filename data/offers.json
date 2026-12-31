@@ -2247,7 +2247,11 @@
     "note": null,
     "url": "https://www.myhobby.com.my/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-",
     "checked_at": "2026-12-26T07:50:30Z",
-    "status": "unverified"
+    "status": "unverified",
+    "payments": [
+      "bank_transfer",
+      "other"
+    ]
   },
   {
     "supplier": "desk-monxter",
@@ -3885,7 +3889,12 @@
     "note": "The shop sends an invoice by hand. For this item it takes only ACH, cash, check, Bitcoin or store credit, not cards. Requests are due by 3 January 2027.",
     "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
     "checked_at": "2026-12-30T06:05:00Z",
-    "status": "unverified"
+    "status": "unverified",
+    "payments": [
+      "bank_transfer",
+      "crypto",
+      "other"
+    ]
   },
   {
     "supplier": "curiosity-video-games",

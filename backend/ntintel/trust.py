@@ -41,7 +41,7 @@ METHOD = hashlib.sha256(
         sort_keys=True,
     ).encode()
 ).hexdigest()[:12]
-COMPLAINTS = ("refund", "cancellation", "allocation", "preorder")
+COMPLAINTS = ("refund", "cancellation", "allocation", "preorder", "undelivered")
 WATCH = RULES["watch"]
 # Which parts of the score a background finding can move.
 MOVES = {
@@ -232,6 +232,7 @@ def explain(before: Evidence, now: Evidence) -> list[Reason]:
             if old == new or name in explained:
                 continue
             aged = name in ("history", "fulfilment") and old and None not in (old[0], new[0])
+            aged = aged or (name == "reviews" and old and old[0] is not None)
             # A gain in confidence needs new evidence. Age alone only moves the value, or lowers it.
             if aged and new[1] <= old[1]:
                 reasons.append(Reason(kind="time", name=name))

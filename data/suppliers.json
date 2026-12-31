@@ -11237,7 +11237,8 @@
           "text": "PayPal is listed, but not for pre-order purchases.",
           "text_he": "PayPal מופיע כאמצעי תשלום, אך לא להזמנות מוקדמות.",
           "quote": "niet geschikt voor pre-order bestellingen"
-        }
+        },
+        "preorders": false
       },
       {
         "method": "bank_transfer",
@@ -11270,7 +11271,8 @@
           "text": "Klarna is listed, but not for pre-orders.",
           "text_he": "Klarna מופיע כאמצעי תשלום, אך לא להזמנות מוקדמות.",
           "quote": null
-        }
+        },
+        "preorders": false
       },
       {
         "method": "other",
@@ -46967,7 +46969,8 @@
           "text": "Accepts cash on delivery, but not for pre-orders.",
           "text_he": "מקבלת תשלום במזומן במסירה, אבל לא בהזמנה מוקדמת.",
           "quote": null
-        }
+        },
+        "preorders": false
       },
       {
         "method": "other",

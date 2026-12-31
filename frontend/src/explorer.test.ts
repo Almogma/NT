@@ -3,7 +3,7 @@ import { joined, type Collection } from "./collections";
 import { offerName } from "./cards";
 import { offers, productById, products, suppliers } from "./data";
 import { languageName } from "./labels";
-import { unprotected, type CredibilityRecord } from "./credibility";
+import { takesPaypal, unprotected, waysToPay, type CredibilityRecord } from "./credibility";
 import { destinationsOf } from "./destinations";
 import { answers, DESTINATION_CHOICES, factsOf, fairPrice, filterSuppliers, fit, matches, onlyPreorders, READY_SCORE, RELIABLE_SCORE, SORTS, tally } from "./explorer";
 import { setOf } from "./stock";
@@ -113,6 +113,21 @@ test("a store is there only by a page that says so, and only in the game that th
   expect(unprotected(s, record([risk]), "one-piece")).toMatchObject(risk);
   expect(unprotected(s, record([{ ...risk, game: "naruto" }]), "naruto")).not.toBeNull();
   expect(unprotected(s, record([{ ...risk, game: "naruto" }]), "one-piece")).toBeNull();
+});
+
+test("PayPal for other goods, for later or for another item is no PayPal for this one", () => {
+  const evidence = suppliers[0]!.claims[0]!;
+  const s = { ...suppliers[0]!, risks: [], payments: [{ method: "paypal" as const, evidence, preorders: false }], accepts_paypal: true };
+  const none = { supplier: s.id, checked_at: "", reviews: [], findings: [], risks: [], searched: [] } as CredibilityRecord;
+  expect(takesPaypal(s, none)).toBe(false);
+  expect(takesPaypal(s, none, { state: "in_stock" })).toBe(true);
+  const all = { ...s, payments: [] };
+  expect(takesPaypal(all, none)).toBe(true);
+  expect(takesPaypal(all, none, { state: "preorder", payments: ["bank_transfer"] })).toBe(false);
+  const bare = { ...none, risks: [{ rule: "irreversible_payment_only", severity: 3, url: "https://a.example/pay", checked_at: "2026-12-24T08:00:00Z", kind: "retailer_page" as const, text: "Bank transfer only.", text_he: null, quote: null }] };
+  expect(takesPaypal(all, bare as CredibilityRecord)).toBe(false);
+  expect([...waysToPay(all, bare as CredibilityRecord)]).toEqual(["irreversible"]);
+  expect(takesPaypal({ ...all, accepts_paypal: null }, none)).toBeNull();
 });
 
 test("a listing is named with its language, and says so when the store does not", () => {

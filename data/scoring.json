@@ -11,6 +11,8 @@
   "min_coverage": 50,
   "high_min_coverage": 75,
   "credible_min_reviews": 5,
+  "review_basis": { "own_orders": 1, "physical_store": 0.5, "other_channel": 0.5, "unsourced": 0 },
+  "review_months": { "half": 12, "none": 24 },
   "unhappy_percent": 40,
   "unhappy_least": 20,
   "unhappy_cap": 69,
@@ -31,7 +33,7 @@
     "burst_percent": 50,
     "burst_days": 30,
     "burst_least": 20,
-    "complaint_months": 3,
+    "complaint_months": 12,
     "score_drop": 10
   },
   "listing": {
@@ -40,6 +42,8 @@
     "rating": 4,
     "recent_reviews": 5,
     "risk_from": 3,
+    "fulfilment": 0.5,
+    "fulfilment_evidence": 0.4,
     "domain_years": 2,
     "research_days": 45,
     "site_days": 3,
@@ -67,6 +71,7 @@
     "unproven_cap": 60,
     "high_risk_cap": 15,
     "max": 95,
+    "several_from": 3,
     "broken_risks": ["cancelled_preorder", "preorders_cancelled", "refund_not_paid"],
     "levels": { "high": 70, "medium": 45, "low": 0 }
   }
