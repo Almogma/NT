@@ -3524,7 +3524,7 @@
     "terms_checked_at": "2026-12-28T12:40:00Z",
     "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
-    "status_reliable": false
+    "status_reliable": true
   },
   {
     "id": "shop-baruzcard-op-13-blister-case-en",
@@ -3542,7 +3542,7 @@
     "terms_checked_at": "2026-12-28T12:40:00Z",
     "terms_note": "Terms bar copying the content and say nothing against automated reading. Only price and availability are kept, never the text.",
     "allowed": true,
-    "status_reliable": false
+    "status_reliable": true
   },
   {
     "id": "list-baruzcard-op-cases",
