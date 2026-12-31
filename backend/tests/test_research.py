@@ -142,7 +142,8 @@ class Repository:
             else:
                 shutil.copy(source, self.work / part)
         (self.work / "research").mkdir()
-        shutil.copy(ROOT / "research/excluded.json", self.work / "research")
+        for name in ("excluded", "also_at"):
+            shutil.copy(ROOT / f"research/{name}.json", self.work / "research")
         # The script calls uv. Here the tests' own Python stands in for it.
         tools = place / "tools"
         tools.mkdir()
