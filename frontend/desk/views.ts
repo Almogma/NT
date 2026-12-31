@@ -30,6 +30,8 @@ export const current = (): Alert[] => alerts(orders(), limits(), scores, rates()
 export const waiting = (): Quote[] => quotes().filter((q) => q.state === "waiting");
 const budget = () => money(orders(), instalments(), plan(), rates());
 
+/** What is left is a maximum while an amount of an order is not known. */
+const left = (b: Budget): Html => html`<b class="${b.left !== null && b.left < 0 && "k-over"}">${b.left === null ? w("m.nobudget") : b.leftOpen ? w("c.atmost", { amount: ils(b.left) }) : ils(b.left)}</b>${b.left !== null && html`<small class="muted">${w("m.left.note")}</small>`}`;
 const footnote = (): Html => {
   const r = rates();
   return html`<p class="muted small">${w("facts", { on: day(FACTS_ON) })} ${r ? r.date && w("facts.rates", { on: day(r.date) }) : w("facts.norates")}</p>`;
@@ -41,6 +43,7 @@ function sentence(a: Alert): string {
   const f: Alert["facts"] = { ...a.facts, limit: limits().share };
   for (const k of ["on", "checked"]) if (k in f) f[k] = f[k] ? day(String(f[k])) : w("undated");
   if (a.kind === "payment_overdue") f.amount = f.amount === "" ? w("unknown") : cash(Number(f.amount), String(f.currency));
+  if (a.kind === "refund_due") f.amount = cash(Number(f.amount), String(f.currency));
   if (a.kind.startsWith("share_")) f.amount = ils(Number(f.amount));
   if (f.topic) f.topic = w(`topic.${f.topic}` as Word);
   if (f.status) f.status = site(`vendor.${f.status as "high_risk"}`);
@@ -76,7 +79,7 @@ function home(): Html {
   const quotesNow = waiting().length;
   return html`<section class="band k-first"><div class="in"><div class="row between"><h2>${w("home.title")}</h2>${button("target", w("t.add"))}</div>
       ${targets().length ? targetRow() : nothing(w("t.none"))}
-      <div class="k-figures"><div><span>${w("m.risk")}</span>${sum(atRisk)}</div><div><span>${w("m.due")}</span>${sum(b.due)}</div><div><span>${w("m.left")}</span><b class="${b.left !== null && b.left < 0 && "k-over"}">${b.left === null ? w("m.nobudget") : ils(b.left)}</b></div><div><span>${w("home.waiting")}</span><b><a href="#desk-quotes" data-do="go" data-value="quotes">${quotesNow}</a></b></div></div></div></section>
+      <div class="k-figures"><div><span>${w("m.risk")}</span>${sum(atRisk)}</div><div><span>${w("m.due")}</span>${sum(b.due)}</div><div><span>${w("m.left")}</span>${left(b)}</div><div><span>${w("home.waiting")}</span><b><a href="#desk-quotes" data-do="go" data-value="quotes">${quotesNow}</a></b></div></div></div></section>
     <section class="band"><div class="in two"><div><h2>${w("home.next")}</h2>${next.length ? html`<ul class="k-list">${next.map((d) => html`<li><button type="button" class="k-row" data-do="${d.order ? "order" : "instalment"}" data-value="${d.order ?? d.instalment}"><span><bdi>${d.who}</bdi> ${!d.order && html`<small class="muted">${w("pay.plan")}</small>`}<small class="muted">${day(d.on)}, ${relativeDays(today(), d.on)}</small></span><b>${cash(d.amount, d.currency)}</b></button></li>`)}</ul>` : nothing(w("home.next.none"))}</div>
       <div><h2>${w("home.alerts")}</h2>${found.length ? html`<ul class="k-list">${found.slice(0, 3).map(alertCard)}</ul>${found.length > 3 && button("go", w("more", { n: found.length - 3 }), "risk")}` : nothing(w("home.alerts.none"))}</div></div></section>
     <section class="band"><div class="in">${footnote()}</div></section>`;
@@ -179,7 +182,7 @@ function planning(): Html {
   const b = budget();
   const p = plan();
   return html`${band(w("t.title"), targets().length ? targetRow() : nothing(w("t.none")), { button: button("target", w("t.add"), "", true) })}
-    ${band(w("m.budget"), html`<div class="k-figures k-plain"><div><span>${w("m.budget")}</span><b>${p.budget ? cashOf(p.budget) : w("m.nobudget")}</b></div><div><span>${w("m.orders")}</span>${sum(b.orders)}</div><div><span>${w("m.deposits")}</span>${sum(b.deposits)}</div><div><span>${w("m.due")}</span>${sum(b.due)}</div><div><span>${w("m.shipping")}</span>${sum(b.shipping)}</div><div><span>${w("m.planned")}</span>${sum(b.planned)}</div><div><span>${w("m.left")}</span><b class="${b.left !== null && b.left < 0 && "k-over"}">${b.left === null ? w("m.nobudget") : ils(b.left)}</b></div></div>
+    ${band(w("m.budget"), html`<div class="k-figures k-plain"><div><span>${w("m.budget")}</span><b>${p.budget ? cashOf(p.budget) : w("m.nobudget")}</b></div><div><span>${w("m.orders")}</span>${sum(b.orders)}</div><div><span>${w("m.deposits")}</span>${sum(b.deposits)}</div><div><span>${w("m.due")}</span>${sum(b.due)}</div><div><span>${w("m.shipping")}</span>${sum(b.shipping)}</div>${(b.refund.known > 0 || b.refund.unknown > 0) && html`<div><span>${w("m.refund")}</span>${sum(b.refund)}</div>`}<div><span>${w("m.planned")}</span>${sum(b.planned)}</div><div><span>${w("m.left")}</span>${left(b)}</div></div>
       ${(b.possible.known > 0 || b.possible.unknown > 0) && html`<p class="k-maybe"><span>${w("m.possible")}</span> ${sum(b.possible)} <small class="muted">${w("m.possible.note")}</small></p>`}
       <p class="muted small">${[p.maxPremium !== null && `${w("plan.premium")}: ${formatNumber(p.maxPremium)}`, p.suppliers.length > 0 && `${w("plan.suppliers")}: ${p.suppliers.map((s) => supplierById.get(s)?.name ?? s).join(", ")}`, p.destinations.length > 0 && `${w("plan.dest")}: ${p.destinations.map((d) => w(`plan.dest.${d}` as Word)).join(", ")}`].filter(Boolean).join(" · ")}</p>`, { button: button("plan", w("plan.settings")) })}
     ${band(w("pay.title"), months(), { lead: w("pay.lead"), button: button("instalment", w("pay.add")) })}
@@ -211,7 +214,7 @@ function exposureCard(e: Exposure): Html {
   return html`<article class="card"><div class="row between"><h3><bdi>${ui.by === "country" ? country(e.key || null) : e.name}</bdi></h3><span class="k-price">${e.atRisk.known || !e.atRisk.unknown ? ils(e.atRisk.known) : w("unknown")}</span></div>
     ${bar([{ share: e.share, tone: "a" }], w("e.share", { n: Math.round(e.share) }))}<p class="small muted">${w("e.share", { n: Math.round(e.share) })}${ui.by === "supplier" && `, ${country(e.country)}`}</p>
     ${now && html`<p>${now.score === null ? w("e.noscore") : w("e.score", { n: now.score })}</p>`}
-    <dl class="f">${fact(w("m.deposits"), sum(e.deposits))}${fact(w("m.due"), sum(e.due))}${fact(w("e.nonref"), sum(e.nonRefundable))}${fact(w("e.refunk"), sum(e.refundUnknown))}${fact(w("e.open"), e.open)}${fact(w("e.prepaid"), e.prepaid)}${fact(w("e.softs"), e.soft)}${e.units.length > 0 && fact(w("e.waiting"), e.units.map((u) => `${formatNumber(u.quantity)} × ${unitName(u.unit)} ${short(u.product)}`).join(", "))}</dl>
+    <dl class="f">${fact(w("m.deposits"), sum(e.deposits))}${fact(w("m.due"), sum(e.due))}${(e.refund.known > 0 || e.refund.unknown > 0) && fact(w("m.refund"), sum(e.refund))}${fact(w("e.nonref"), sum(e.nonRefundable))}${fact(w("e.refunk"), sum(e.refundUnknown))}${fact(w("e.open"), e.open)}${fact(w("e.prepaid"), e.prepaid)}${fact(w("e.softs"), e.soft)}${e.units.length > 0 && fact(w("e.waiting"), e.units.map((u) => `${formatNumber(u.quantity)} × ${unitName(u.unit)} ${short(u.product)}`).join(", "))}</dl>
     ${now && now.risks.length > 0 && html`<details><summary>${w("e.risks")} (${now.risks.length})</summary><ul>${now.risks.map((r) => html`<li>${say(r)}</li>`)}</ul></details>`}
     ${note && html`<p class="note"><small class="muted">${w("e.note")}</small><br /><span dir="auto">${note}</span></p>`}
     <div class="foot">${e.orders.map((o) => button("order", `${short(o.product)}, ${stageName(o.stage)}`, o.id))}</div></article>`;

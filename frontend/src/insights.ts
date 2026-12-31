@@ -4,7 +4,7 @@ import { offers, productById, supplierById, suppliers, type Language, type Offer
 import { shippingStatus } from "./stores";
 import { addDays, daysBetween } from "./dates";
 import { credibilityOf, type Band } from "./credibility";
-import { balance, STAGES, type Deal } from "./mine";
+import { balance, type Balance, STAGES, type Deal } from "./mine";
 import { convert } from "./money";
 import { isOpen } from "./offers";
 
@@ -119,6 +119,13 @@ export interface Money {
   paid: number;
   due: number;
   deposits: number;
+}
+/** By currency. What one store owes back is never taken off what is owed to another. */
+export function sumsOf(all: Deal[]): { currency: string; total: number; paid: number; due: number; over: number }[] {
+  return [...Map.groupBy(all, (d) => d.currency)].map(([currency, group]) => {
+    const sum = (of: (b: Balance) => number) => group.reduce((n, d) => n + of(balance(d)), 0);
+    return { currency, total: sum((b) => b.total ?? 0), paid: sum((b) => b.paid), due: sum((b) => Math.max(0, b.due ?? 0)), over: sum((b) => Math.max(0, -(b.due ?? 0))) };
+  });
 }
 /** Confirmed deals only. Currencies are never added together, and deals without a price are counted apart. */
 export function money(all: Deal[]): { rows: Money[]; unpriced: number } {

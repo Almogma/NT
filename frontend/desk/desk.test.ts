@@ -105,7 +105,31 @@ describe("exposure", () => {
     expect(kinds([o])).toEqual(expect.arrayContaining(["late", "short", "payment_overdue", "share_supplier"]));
     expect(kinds([o]).filter((k) => k === "payment_overdue")).toHaveLength(1);
     expect(kinds([order({ stage: "allocation_requested", confirmBy: "2027-01-02", quantity: 1 })])).toEqual(["confirm_missed"]);
-    expect(kinds([{ ...o, cancelled: true }])).toEqual([]);
+    expect(kinds([order({ stage: "ordered", quantity: 10, allocated: 6, arrivesOn: "2027-01-05", cancelled: true })])).toEqual([]);
+  });
+  it("keeps the money of a cancelled order in sight until it came back", () => {
+    const o = order({ stage: "deposit_paid", quantity: 10, unitPrice: 100, deposit: 500, cancelled: true });
+    const plan = { ...NO_PLAN, budget: { amount: 10_000, currency: "ILS" } };
+    expect(money([o], [], plan, rates)).toMatchObject({ paid: { known: 2000 }, refund: { known: 2000 }, orders: { known: 0 }, left: 8000 });
+    expect(exposure([o], rates)[0]).toMatchObject({ atRisk: { known: 2000 }, refund: { known: 2000 }, open: 0, units: [], due: { known: 0 } });
+    expect(kinds([o])).toContain("refund_due");
+    const back = { ...o, refunded: 500 };
+    expect([money([back], [], plan, rates).left, exposure([back], rates), kinds([back])]).toEqual([10_000, [], []]);
+    expect(exposure([{ ...o, refunded: 200, shippingPaid: true, shipping: { amount: 20, currency: "EUR" } }], rates)[0]!.atRisk.known).toBe(1300);
+  });
+  it("keeps the part of a delivery that did not arrive at risk", () => {
+    const o = order({ stage: "delivered", quantity: 10, unitPrice: 100, paid: 1000, received: 6 });
+    expect(exposure([o], rates)[0]).toMatchObject({ atRisk: { known: 1600 }, units: [{ quantity: 4 }] });
+    expect(kinds([o])).toContain("undelivered");
+    expect(exposure([{ ...o, received: 10 }, { ...o, received: null }], rates)).toEqual([]);
+    expect(exposure([{ ...o, stage: "shipped" }], rates)[0]!.atRisk.known).toBe(1600);
+    expect(exposure([{ ...o, unitPrice: null }], rates)[0]!.atRisk.known).toBe(1600);
+  });
+  it("says that what is left is a maximum while an amount is not known", () => {
+    const plan = { ...NO_PLAN, budget: { amount: 10_000, currency: "ILS" } };
+    const known = order({ stage: "ordered", quantity: 1, unitPrice: 100, shipping: { amount: 10, currency: "EUR" } });
+    expect(money([known], [], plan, rates)).toMatchObject({ left: 9550, leftOpen: false });
+    for (const o of [{ ...known, unitPrice: null }, { ...known, shipping: null }, { ...known, currency: "PLN" }]) expect(money([o], [], plan, rates).leftOpen).toBe(true);
   });
 });
 
