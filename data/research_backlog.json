@@ -2022,5 +2022,16 @@
     "next_step": "Look for reviews, and find out the language of the packs.",
     "next_step_he": "לחפש ביקורות, ולברר באיזו שפה החבילות.",
     "found_at": "2026-12-30T21:05:00Z"
+  },
+  {
+    "id": "hypeville-us",
+    "name": "Hypeville",
+    "country": "US",
+    "website": "https://hypevilleus.com/",
+    "reason": "A card shop in Dunellen, New Jersey, rated 4.7 of 5 from 12 Google reviews, as a shop directory quotes it. It listed One Piece sleeved boosters of OP-17 at USD 13 and EB-05 at USD 13.50, both sold out; the card language is not stated. It ships in the US and abroad without naming countries, and all sales are final.",
+    "reason_he": "חנות קלפים בדאנלן, ניו ג'רזי, עם ציון 4.7 מתוך 5 מ-12 ביקורות ב-Google, לפי מדריך חנויות. היו בה בוסטרים מוסלבים של One Piece, ‏OP-17 ב-13 דולר ו-EB-05 ב-13.50 דולר, ושניהם אזלו. שפת הקלפים לא כתובה. היא שולחת בארה\"ב ולחו\"ל בלי לפרט מדינות, וכל המכירות סופיות.",
+    "next_step": "Look for more reviews, and check whether sleeved boosters return.",
+    "next_step_he": "לחפש עוד ביקורות, ולבדוק אם הבוסטרים המוסלבים חוזרים למלאי.",
+    "found_at": "2026-12-31T09:05:00Z"
   }
 ]
