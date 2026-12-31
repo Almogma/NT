@@ -16,7 +16,7 @@ from ntintel.dataset import Money, find_problems
 from ntintel.grade import dangers
 from ntintel.hot import over_market
 from ntintel.items import Text
-from ntintel.opportunities import shekels
+from ntintel.opportunities import Current, shekels
 from ntintel.rules import rules
 
 
@@ -40,6 +40,25 @@ def test_what_is_not_the_same_product_or_is_old_makes_no_market(data):  # noqa: 
     assert sellers(altered(checked_at=NOW - timedelta(days=60))) == 2
     assert sellers(altered(state="sold_out")) == 2
     assert sellers(altered(price_kind="deposit")) == 2
+
+
+def test_a_deposit_for_a_case_is_not_the_price_of_its_boxes(data):  # noqa: F811
+    full = without_reference(data, 100, 110, 120)
+    box = next(o for o in full.offers if o.supplier == OTHERS[0])
+    case = {"unit": "booster_case", "price_kind": "deposit"}
+    case = box.model_copy(update=case | {"price": Money(amount=120, currency="EUR")})
+    item, _ = rank(full.model_copy(update={"offers": [*full.offers, case]}), ratings=KNOWN)
+    assert item.prices.per_piece.lowest_ils == 400
+
+
+def test_the_later_of_two_readings_counts_whoever_made_it(data):  # noqa: F811
+    key = ("nosolomerch", "nt-01-en", "booster_box")
+    seen = []
+    for hours in (1, 3):  # the research read it two hours ago
+        read = Current("sold_out", None, None, NOW - timedelta(hours=hours))
+        seen.append(rank(data, current={key: read})[0])
+    assert [o.state for o in seen] == ["sold_out", "in_stock"]
+    assert [o.read_by for o in seen] == ["monitoring", "research"]
 
 
 def test_two_currencies_are_no_rise_and_no_fall(data):  # noqa: F811

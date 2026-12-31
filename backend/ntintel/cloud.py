@@ -360,6 +360,7 @@ class Pass:
         rates: Callable[[], alerts.Rates] = dict,
         shop_pages: int | None = None,
         patience: int = SLOW_DOWN_AFTER,
+        of_a_shop: int | None = None,
         intervals: Intervals | None = None,
         quick: bool = False,
         radar_priority: str = "",
@@ -375,6 +376,7 @@ class Pass:
         self.intervals = intervals or Intervals()
         self.data = data
         self.shop_pages = shop_pages  # how many a pass may read; the others wait for the next
+        self.of_a_shop = of_a_shop  # the most pages of one shop on Shopify in a whole pass
         self.patience = patience  # refusals by Shopify before its other shops are left alone
         self.state = state
         self.fetcher = fetcher
@@ -634,8 +636,23 @@ class Pass:
         waited = sorted(again, key=self._longest)[: AGAIN_FIRST if self.patience > 1 else 0]
         again = [w for w in again if w not in waited]
         chosen = waited + _alternate([w for w in due if w.id not in refused]) + again + sitemaps
+        chosen = self._few_of_each(chosen)
         # A page that is asked for tells about everything on it, so nothing on it has to ask again.
         return [*{w.id: w for first in chosen for w in self._on_page(first)}.values()]
+
+    def _few_of_each(self, chosen: list[Watch]) -> list[Watch]:
+        """Many pages of one shop may have waited together. It should not get them all at once."""
+        if self.of_a_shop is None:
+            return chosen
+        pages: dict[str | None, list[object]] = {}
+        for watch in chosen:
+            if watch.url not in (found := pages.setdefault(watch.url.host, [])):
+                found.append(watch.url)
+        return [
+            w
+            for w in chosen
+            if not _shares_a_limit(w) or w.url in pages[w.url.host][: self.of_a_shop]
+        ]
 
     def _turns(self, shops: list[Watch], refused: set[str]) -> list[Watch]:
         """The shops' pages of this pass, from all that are due in their order.
@@ -2311,6 +2328,7 @@ def main() -> int:
             _rates_once(client),
             shop_pages=SHOP_PAGES if checks_stores or not mine else TURN_PAGES,
             patience=patience,
+            of_a_shop=None if checks_stores or not mine else QUICK_OF_A_SHOP,
             intervals=settings.intervals,
             quick=quick,
             radar_priority=env.get("NT_RADAR_PRIORITY", ""),

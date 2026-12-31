@@ -1,6 +1,7 @@
 """What the monitoring may still say of a page it can no longer read, and whose turn it is."""
 
 import json
+from collections import Counter
 from datetime import timedelta
 from types import SimpleNamespace
 
@@ -161,6 +162,15 @@ def test_in_another_games_turn_shopify_is_not_asked(data):  # noqa: F811
     Pass(data, None, State(), Pages(), START, patience=0).run()
     shared = {str(w.url) for w in data.watch if cloud._shares_a_limit(w)}
     assert asked and not shared & {*asked}
+
+
+def test_a_shop_whose_pages_all_waited_does_not_get_them_all_at_once(data):  # noqa: F811
+    due = Pass(data, None, State(), None, START, of_a_shop=2)._due()
+    pages = {str(w.url) for w in due if cloud._shares_a_limit(w)}
+    per_shop = Counter(url.split("/")[2] for url in pages)
+    assert max(per_shop.values()) == 2
+    every = Pass(data, None, State(), None, START)._due()
+    assert {w.url.host for w in due} == {w.url.host for w in every}
 
 
 def test_a_clock_that_is_behind_does_not_put_readings_before_the_last():
