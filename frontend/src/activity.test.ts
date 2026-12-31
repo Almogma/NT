@@ -55,3 +55,13 @@ it("drops what an older version of the page wrongly kept as changes of offers", 
   await opening("2026-12-31T10:05:00Z", null);
   expect((JSON.parse(kept.get("nt.changes")!) as Change[]).map((c) => c.kind)).toEqual(["event_new"]);
 });
+
+it("tells the page to draw again when it found news, also without the live readings", async () => {
+  await opening("2026-12-31T09:00:00Z", null);
+  const { record } = await import("./activity");
+  expect(record(new Date("2026-12-31T10:00:00Z"))).toBe(false);
+  const seen = JSON.parse(kept.get("nt.snapshot")!) as Snapshot;
+  seen.suppliers.pop();
+  kept.set("nt.snapshot", JSON.stringify(seen));
+  expect(record(new Date("2026-12-31T10:05:00Z"))).toBe(true);
+});

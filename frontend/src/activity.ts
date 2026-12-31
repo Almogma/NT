@@ -81,12 +81,13 @@ export function visit(now = new Date()): void {
   save("visits", visits);
 }
 
-/** Call only once the live readings arrived or failed. Before that, the page holds the older ones it was built with. */
-export function record(now = new Date()): void {
+/** Call only once the live readings arrived or failed. Before that, the page holds the older ones it was built with. True when there is news to show. */
+export function record(now = new Date()): boolean {
   visit(now);
   const at = now.toISOString();
   const before = load<Snapshot | null>("snapshot", null);
   const after = snapshot();
+  let news = false;
   if (before) {
     // Older versions took each opening of the page for a change and back again, so what they kept about offers is not known to be true.
     if (Object.values(before.offers).some((o) => o.length < 4)) {
@@ -104,9 +105,11 @@ export function record(now = new Date()): void {
     if (found.length) {
       changes = [...found, ...changes].slice(0, KEEP);
       save("changes", changes);
+      news = true;
     }
   }
   save("snapshot", after);
+  return news;
 }
 
 export const previousVisit = (): string | null => visits?.previous ?? null;

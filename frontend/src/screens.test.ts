@@ -24,6 +24,7 @@ import { reason } from "./views/health";
 import { matchOffers } from "./views/hunter";
 import { isHot, scoreRing } from "./views/oppcard";
 import { opportunitiesView } from "./views/opportunities";
+import { reviewTab } from "./views/review";
 import { dataNotice } from "./views/stale";
 import { drawFold, firstOf } from "./view";
 import { html } from "./html";
@@ -202,4 +203,11 @@ describe("the pages say the same", () => {
     expect(page).toContain("Deposit only");
     expect(page.slice(page.indexOf("Average premium"))).toMatch(/English 2 ₪500 .*₪510 ₪520/);
   });
+});
+
+it("names every review, also one whose store and offer are not on file", () => {
+  const file = intel as unknown as Intel;
+  Object.assign(research, { loaded: true, intel: { ...file, reviews: [{ id: "x", kind: "risk", because: ["payment"], url: "https://www.example.org/a", severity: 2 }] } });
+  expect(String(reviewTab(new URLSearchParams()))).toContain("<h3><bdi>example.org</bdi></h3>");
+  Object.assign(research, { loaded: false, intel: null });
 });

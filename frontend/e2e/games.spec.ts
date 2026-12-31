@@ -155,8 +155,8 @@ for (const path of ["", "one-piece/"]) {
     await expect(page.locator(".reliable-count")).toContainText(`${some} reliable`);
     await game.click();
     await expect(page).toHaveURL(/sells=/);
-    await openFolds(page);
-    await expect(rows).toHaveCount(some);
+    // The address changes before the new rows are drawn with folds of their own.
+    await expect.poll(async () => { await openFolds(page); return rows.count(); }).toBe(some);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await button.click();
     await expect(page).not.toHaveURL(/reliable=1|sells=/);

@@ -15,7 +15,7 @@ const KINDS = ["risk", "conflict", "price", "identity", "promising", "stale"] as
 function name(r: Review): Html {
   const item = r.offer && research.opportunities?.items.find((i) => i.id === r.offer);
   const store = supplierById.get(r.supplier ?? "");
-  return html`${item && html`<a href="#/opportunities?id=${encodeURIComponent(item.id)}">${opportunityName(item)}</a>, `}${store ? html`<a href="#/suppliers?id=${store.id}">${store.name}</a> ${flag(store.country)}` : item && html`<bdi>${item.supplier_name}</bdi>`}`;
+  return html`${item && html`<a href="#/opportunities?id=${encodeURIComponent(item.id)}">${opportunityName(item)}</a>, `}${store ? html`<a href="#/suppliers?id=${store.id}">${store.name}</a> ${flag(store.country)}` : html`<bdi>${item ? item.supplier_name : new URL(r.url).hostname.replace(/^www\./, "")}</bdi>`}`;
 }
 const because = (r: Review): string => r.because.map((b) => (r.kind === "risk" ? signalName(b) : term("why", b))).join(". ");
 

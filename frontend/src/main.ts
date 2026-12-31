@@ -307,7 +307,7 @@ connect((news) => {
     const text = news.length === 1 ? pick(news[0].title) : t("feed.news", { n: news.length });
     toast(text, { label: t("feed.open"), run: () => (location.hash = "#/feed") });
   }
-}, () => path() === "radar", record);
+}, () => path() === "radar", () => { if (record() && !busy()) void render(); });
 
 /** The agents publish on their own schedule, apart from the live readings. */
 const followAgents = () =>
