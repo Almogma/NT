@@ -8,7 +8,7 @@
 
 2.0 went live with errors that could have misled a buyer. All 12 P0 and 54 of 58 P1 defects are fixed on the branch. The reasons that remain are listed in [PRODUCTION_READINESS_SCORECARD.md](PRODUCTION_READINESS_SCORECARD.md).
 
-**The live site still has the errors.** Nothing from this audit is live before the owner agrees to the merge.
+**The corrections are live** since 31 December, with the owner's approval: see "After the release" below. The verdict stays.
 
 ## How it was done
 
@@ -50,7 +50,7 @@ Live data of 31 December, same moment, old code against new.
 | What | 2.0 as released | Corrected |
 |---|---|---|
 | "Verified" shops on the home page | 185 | 19 that passed every check |
-| Shops at 70 or more, with reviews | 170 | 159 |
+| Shops at 70 or more | 170 | 159 |
 | Open offers, Naruto | 50, of them 10 read over 24 h ago | 40, the rest marked "was open" |
 | Open offers, One Piece | 148, of them 80 older | 68 |
 | "Price per box now", NT-01 English | ₪332 to 1,943, with sold-out offers | ₪433 to 1,272 |
@@ -67,6 +67,20 @@ Live data of 31 December, same moment, old code against new.
 | Frontend tests | 629 | 851 |
 
 No offer was graded Strong or higher, before or after. None was invented to fill the list.
+
+## After the release
+
+31 December 2026, UTC.
+
+| Step | Time | Seen |
+|---|---|---|
+| Merge, `ca49bf7` | 11:57 | All checks passed again on the merged commit |
+| Site | 12:10 | 10 screens in each game on a phone: no script error, no page wider than the screen |
+| First whole pass | 12:31 | `live-data-backup` made. 20 shops passed every check. One push: the expected note on unread One Piece pages. No offer push from the change of rules |
+| Bot, version `2f92cb0e` | 12:49 | Runs each minute, nothing waiting or stuck, 0 dead |
+| New fields of `/health` | 12:58 | The guard read the new bot: 4 sent in 24 h, 0 waiting, 0 failed, no fault. The age of the oldest waiting message is empty, because nothing waits |
+
+**Not seen yet:** a new message with the line on payment, allocation and time, and a Discord message with a kept id. No news was due, and no test was sent. The first two runs of the new bot used 26 and 37 ms of processor time and the next two 9 ms; the free plan names 10 ms, and none was stopped.
 
 ## Remaining limitations
 
