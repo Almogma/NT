@@ -1,6 +1,7 @@
 /** Everything personal: what you follow, your purchases and your alert rules. Kept in this browser only. */
 import { joined, type Collection } from "./collections";
 import { mainProduct } from "./data";
+import { sound, usable } from "./shapes";
 import { bookmarks, load, save, toggleBookmark } from "./store";
 
 export type Followed = "product" | "supplier" | "country" | "channel" | "opportunity";
@@ -108,17 +109,34 @@ const NOT_BACKED_UP = /^nt\.([a-z-]+\.)?(rates|snapshot|webPushLine)$/;
 export function backup(): string {
   const data: Record<string, unknown> = {};
   for (const key of Object.keys(localStorage)) {
-    if (key.startsWith(PREFIX) && !NOT_BACKED_UP.test(key)) data[key.slice(PREFIX.length)] = JSON.parse(localStorage.getItem(key)!);
+    if (!key.startsWith(PREFIX) || NOT_BACKED_UP.test(key)) continue;
+    const name = key.slice(PREFIX.length);
+    try {
+      // What is damaged would make the whole file one that cannot be restored.
+      const value = usable(name, JSON.parse(localStorage.getItem(key)!));
+      if (value !== undefined) data[name] = value;
+    } catch {
+      continue;
+    }
   }
   return JSON.stringify({ app: "nt-command-center", version: 1, exported_at: new Date().toISOString(), data }, null, 2);
 }
 
-/** Replaces what is stored with the backup. Throws when the file is not one of ours, before anything changes. */
+/** Replaces what is stored with the backup. Throws when the file is not one of ours or is damaged, before anything changes. */
 export function restore(text: string): void {
   const file = JSON.parse(text) as { app?: string; data?: Record<string, unknown> };
-  if (file.app !== "nt-command-center" || typeof file.data !== "object" || file.data === null) throw new Error("Not a backup file");
+  if (file?.app !== "nt-command-center" || typeof file.data !== "object" || file.data === null) throw new Error("Not a backup file");
+  const damaged = Object.entries(file.data).filter(([key, value]) => !sound(key, value));
+  if (damaged.length) throw new Error(`Damaged: ${damaged.map(([key]) => key).join(", ")}`);
   // The names in the file already say which game a record belongs to.
-  for (const [key, value] of Object.entries(file.data)) localStorage.setItem(PREFIX + key, JSON.stringify(key === "collections" ? joined(load<Collection[]>(key, []), value as Collection[]) : value));
+  const before = Object.keys(file.data).map((key) => [PREFIX + key, localStorage.getItem(PREFIX + key)] as const);
+  try {
+    for (const [key, value] of Object.entries(file.data)) localStorage.setItem(PREFIX + key, JSON.stringify(key === "collections" ? joined(load<Collection[]>(key, []), value as Collection[]) : value));
+  } catch (error) {
+    // No room for all of it. Half a backup would mix two states.
+    for (const [key, value] of before) value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value);
+    throw error;
+  }
 }
 
 /** What a store gave you of what you asked for, in the orders it has answered. Null without any. */
