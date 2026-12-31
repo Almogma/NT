@@ -189,6 +189,8 @@ def answers(data: Dataset, sites: Sites | None, now: datetime) -> list[ShopAnswe
         ]
         of_shop = [Warned(text=r.text, text_he=r.text_he or r.text, url=str(r.url)) for r in risks]
         warnings = [*of_site, *of_shop] if blocked else [*of_shop, *of_site]
+        if advice == "ok" and not checks:  # The score speaks of the address it was read for.
+            advice, warnings = "careful", [*warnings[: WARNINGS - 1], _unchecked(supplier)]
         reviews = read_reviews(record)
         rows.append(
             ShopAnswer(
@@ -206,6 +208,14 @@ def answers(data: Dataset, sites: Sites | None, now: datetime) -> list[ShopAnswe
             )
         )
     return rows
+
+
+def _unchecked(supplier: Supplier) -> Warned:
+    return Warned(
+        text="The website's current address was not checked yet.",
+        text_he="הכתובת הנוכחית של האתר עוד לא נבדקה.",
+        url=str(supplier.website),
+    )
 
 
 def _site(url: str) -> str:

@@ -96,7 +96,7 @@ def test_an_unknown_shop_waits_with_a_first_look_at_its_website(data, tmp_path):
 
 def test_a_shop_with_an_answer_does_not_wait(data, tmp_path):
     rows = asked.answers(data, None, NOW)
-    known = next(r.site for r in rows if r.advice == "ok" and "/" not in r.site)
+    known = next(r.site for r in rows if r.advice == "careful" and "/" not in r.site)
     unrated = next(r.site for r in rows if r.advice == "unknown" and "/" not in r.site)
     hosts = [known, unrated, "shop.collectorsemporium.com"]
     found = asked.update(tmp_path, hosts, data, World(), NOW)
