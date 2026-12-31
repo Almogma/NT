@@ -173,6 +173,9 @@ test("every push says what the offer costs at the owner's door, by the cheapest 
   expect(renderBundle([news("x", "restock", { card: blisters })], he, { rates: data.rates }).text).toContain("🏠 ≈");
   const full = renderCard(blisters, he, { rates: data.rates }).text;
   for (const part of ["עד הבית, הערכה ליחידה אחת", "ממה מורכב המחיר", "הביטוח של Redbox לא מכסה קלפי אספנות", "עמלות כרטיס והמרה לא כלולות"]) expect(full).toContain(part);
+  // A shop's currency that the bot has no rate for: the card says what its price is in shekels.
+  const zloty = { ...blisters, price: { ...blisters.price, minor: 74118, currency: "PLN" }, shipping: { ...blisters.shipping, rates: [{ to: "NL" as const, price: { amount: 41.18, currency: "PLN" } }] } };
+  expect(push(zloty)).toContain("🏠 ≈ ₪899 עד הבית דרך Redbox באירופה");
   // A reader without a rate for the chosen currency sees shekels.
   expect(renderEvent(news("x", "restock", { card: blisters }), settings({ language: "en", currency: "JPY" }), { rates: { EUR: 3.5, USD: 3 } }).text).toContain("≈ <b>₪899</b> to your door");
 });
