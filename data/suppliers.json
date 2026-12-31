@@ -2206,12 +2206,28 @@
           "quote": null
         }
       ],
-      "carriers": [],
+      "carriers": [
+        "PostNL"
+      ],
       "cost": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://tcghaven.nl/policies/shipping-policy",
+        "checked_at": "2026-12-31T04:28:27Z",
+        "kind": "retailer_page",
+        "text": "1 to 3 working days in the Netherlands. Pre-orders leave up to 12 weeks after release.",
+        "text_he": "1 עד 3 ימי עסקים בהולנד. הזמנות מוקדמות יוצאות עד 12 שבועות אחרי ההשקה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
-      "insurance": null,
+      "insurance": {
+        "url": "https://tcghaven.nl/policies/shipping-policy",
+        "checked_at": "2026-12-31T04:28:27Z",
+        "kind": "retailer_page",
+        "text": "Every parcel is insured up to EUR 500. More cover costs extra.",
+        "text_he": "כל חבילה מבוטחת עד 500 אירו. כיסוי גבוה יותר עולה תוספת.",
+        "quote": null
+      },
       "tracking": null,
       "usa": {
         "answer": "no",
@@ -2662,8 +2678,8 @@
       {
         "method": "paypal",
         "evidence": {
-          "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
-          "checked_at": "2026-12-22T19:41:00Z",
+          "url": "https://www.universetcg.com/policies/refund-policy",
+          "checked_at": "2026-12-31T04:28:43Z",
           "kind": "retailer_page",
           "text": "The product page lists PayPal as a payment method.",
           "text_he": "בעמוד המוצר PayPal מופיע כאמצעי תשלום.",
@@ -2673,8 +2689,8 @@
       {
         "method": "card",
         "evidence": {
-          "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
-          "checked_at": "2026-12-22T19:41:00Z",
+          "url": "https://www.universetcg.com/policies/refund-policy",
+          "checked_at": "2026-12-31T04:28:43Z",
           "kind": "retailer_page",
           "text": "The product page lists Visa and Mastercard as a payment method.",
           "text_he": "בעמוד המוצר כרטיס אשראי מופיע כאמצעי תשלום.",
@@ -2684,8 +2700,8 @@
       {
         "method": "apple_pay",
         "evidence": {
-          "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
-          "checked_at": "2026-12-22T19:41:00Z",
+          "url": "https://www.universetcg.com/policies/refund-policy",
+          "checked_at": "2026-12-31T04:28:43Z",
           "kind": "retailer_page",
           "text": "The product page lists Apple Pay as a payment method.",
           "text_he": "בעמוד המוצר Apple Pay מופיע כאמצעי תשלום.",
@@ -2695,8 +2711,8 @@
       {
         "method": "google_pay",
         "evidence": {
-          "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
-          "checked_at": "2026-12-22T19:41:00Z",
+          "url": "https://www.universetcg.com/policies/refund-policy",
+          "checked_at": "2026-12-31T04:28:43Z",
           "kind": "retailer_page",
           "text": "The product page lists Google Pay as a payment method.",
           "text_he": "בעמוד המוצר Google Pay מופיע כאמצעי תשלום.",
@@ -2731,6 +2747,15 @@
         "text_he": "הזמנה מוקדמת לא מבטיחה אספקה. הזמנה של כמה יחידות עשויה להצטמצם, ומה שחסר מוחזר.",
         "quote": null,
         "topic": "allocation"
+      },
+      {
+        "url": "https://www.universetcg.com/policies/refund-policy",
+        "checked_at": "2026-12-31T04:28:43Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled only if the shop agrees in writing, and payment fees are then kept back. If the shop cancels for lack of supply, it refunds what was paid.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת רק בהסכמת החנות בכתב, ואז עמלות התשלום לא מוחזרות. אם החנות מבטלת כי אין אספקה, היא מחזירה את מה ששולם.",
+        "quote": null,
+        "topic": "cancellation"
       }
     ],
     "discovered_at": "2026-12-22T19:41:00Z",
@@ -15321,7 +15346,7 @@
       "evidence": [
         {
           "url": "https://www.stalozaidimai.eu/en/delivery",
-          "checked_at": "2026-12-23T22:26:00Z",
+          "checked_at": "2026-12-31T04:28:27Z",
           "kind": "retailer_page",
           "text": "The delivery page lists 25 European countries and no others, so not Israel.",
           "text_he": "דף המשלוחים מפרט 25 מדינות באירופה בלבד, בלי ישראל.",
@@ -15331,7 +15356,14 @@
       "carriers": [],
       "cost": null,
       "israel_rate": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://www.stalozaidimai.eu/en/delivery",
+        "checked_at": "2026-12-31T04:28:27Z",
+        "kind": "retailer_page",
+        "text": "1 to 3 working days in Lithuania, and up to 8 days elsewhere in Europe.",
+        "text_he": "1 עד 3 ימי עסקים בליטא, ועד 8 ימים בשאר אירופה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -15341,7 +15373,7 @@
         "evidence": [
           {
             "url": "https://www.stalozaidimai.eu/en/delivery",
-            "checked_at": "2026-12-24T00:43:00Z",
+            "checked_at": "2026-12-31T04:28:27Z",
             "kind": "retailer_page",
             "text": "Lists 25 European countries and ships to no others.",
             "text_he": "מפרטת 25 מדינות באירופה ולא שולחת לאחרות.",
@@ -15355,7 +15387,7 @@
         "evidence": [
           {
             "url": "https://www.stalozaidimai.eu/en/delivery",
-            "checked_at": "2026-12-30T10:19:00Z",
+            "checked_at": "2026-12-31T04:28:27Z",
             "kind": "retailer_page",
             "text": "Ships to 25 European countries. To the Netherlands it costs EUR 10 by courier.",
             "text_he": "שולחת ל-25 מדינות באירופה. להולנד המשלוח עולה 10 אירו עם שליח."
@@ -15373,7 +15405,7 @@
           "up_to": null,
           "up_to_kg": null,
           "url": "https://www.stalozaidimai.eu/en/delivery",
-          "checked_at": "2026-12-30T10:19:00Z",
+          "checked_at": "2026-12-31T04:28:27Z",
           "kind": "retailer_page"
         }
       ]
@@ -15858,6 +15890,22 @@
         "text": "Trade number J2010000006306, VAT number 26390136, Marinesti, Romania.",
         "text_he": "מספר מסחרי J2010000006306, מספר מע\"מ 26390136, Marinesti, רומניה.",
         "quote": null
+      },
+      {
+        "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+        "checked_at": "2026-12-31T04:28:27Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for a sealed case of 12 English NT-01 boxes at $3,037, paid in full.",
+        "text_he": "מקבלת הזמנות מוקדמות לקייס אטום של 12 בוקסים NT-01 באנגלית ב-3,037 דולר, בתשלום מלא.",
+        "quote": null
+      },
+      {
+        "url": "https://www.theonepiecevault.com/",
+        "checked_at": "2026-12-31T04:28:27Z",
+        "kind": "retailer_page",
+        "text": "Shipping is paused over the holidays and resumes on 4 January 2027.",
+        "text_he": "המשלוחים מושהים בתקופת החגים ומתחדשים ב-4 בינואר 2027.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -15868,7 +15916,7 @@
     "naruto_languages": [
       "en"
     ],
-    "sells_cases": null,
+    "sells_cases": true,
     "links": [
       {
         "kind": "facebook",
@@ -19025,7 +19073,7 @@
       "evidence": [
         {
           "url": "https://shumiya.com.hk/pages/shipping",
-          "checked_at": "2026-12-23T22:26:00Z",
+          "checked_at": "2026-12-31T04:28:27Z",
           "kind": "retailer_page",
           "text": "The shipping page says it delivers only within Hong Kong, so not to Israel, although Israel is in the checkout list.",
           "text_he": "דף המשלוחים אומר שהיא שולחת רק בתוך הונג קונג, כלומר לא לישראל, אף שישראל מופיעה ברשימת הקופה.",
@@ -19043,9 +19091,23 @@
       "carriers": [
         "SF Express"
       ],
-      "cost": null,
+      "cost": {
+        "url": "https://shumiya.com.hk/pages/shipping",
+        "checked_at": "2026-12-31T04:28:27Z",
+        "kind": "retailer_page",
+        "text": "Free inside Hong Kong from HK$500. Below that the buyer pays SF Express on delivery.",
+        "text_he": "חינם בתוך הונג קונג מ-500 דולר הונג קונגי. מתחת לזה הקונה משלם ל-SF Express במסירה.",
+        "quote": null
+      },
       "israel_rate": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://shumiya.com.hk/pages/shipping",
+        "checked_at": "2026-12-31T04:28:27Z",
+        "kind": "retailer_page",
+        "text": "About 7 to 14 working days inside Hong Kong.",
+        "text_he": "כ-7 עד 14 ימי עסקים בתוך הונג קונג.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -19055,7 +19117,7 @@
         "evidence": [
           {
             "url": "https://shumiya.com.hk/pages/shipping",
-            "checked_at": "2026-12-24T07:22:00Z",
+            "checked_at": "2026-12-31T04:28:27Z",
             "kind": "retailer_page",
             "text": "Delivers only within Hong Kong.",
             "text_he": "שולחת רק בתוך הונג קונג.",
@@ -23651,7 +23713,7 @@
     "website": "https://playshop.fr/",
     "status": "needs_verification",
     "naruto_listed": false,
-    "ships_to_israel": false,
+    "ships_to_israel": true,
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -23706,24 +23768,54 @@
       }
     ],
     "shipping": {
-      "status": "no",
+      "status": "confirmed",
       "evidence": [
         {
           "url": "https://playshop.fr/policies/shipping-policy",
-          "checked_at": "2026-10-25T00:52:00Z",
+          "checked_at": "2026-12-31T03:22:14Z",
           "kind": "retailer_page",
-          "text": "The shipping page names France, Andorra, Monaco, the EU, Switzerland and French overseas territories. Israel is not named.",
-          "text_he": "עמוד המשלוחים מונה את צרפת, אנדורה, מונקו, האיחוד האירופי, שווייץ והטריטוריות הצרפתיות. ישראל לא מוזכרת.",
+          "text": "The shipping page names Israel among the countries it delivers to.",
+          "text_he": "עמוד המשלוחים מציין את ישראל בין המדינות שהיא שולחת אליהן.",
           "quote": null
         }
       ],
-      "carriers": [],
+      "carriers": [
+        "Colissimo"
+      ],
       "cost": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://playshop.fr/policies/shipping-policy",
+        "checked_at": "2026-12-31T03:22:14Z",
+        "kind": "retailer_page",
+        "text": "To Israel, 5 to 10 working days after it is sent.",
+        "text_he": "לישראל, 5 עד 10 ימי עבודה אחרי השליחה.",
+        "quote": null
+      },
       "minimum_order": null,
-      "restrictions": null,
-      "insurance": null,
-      "tracking": null,
+      "restrictions": {
+        "url": "https://playshop.fr/policies/shipping-policy",
+        "checked_at": "2026-12-31T03:22:14Z",
+        "kind": "retailer_page",
+        "text": "Delivery to Israel is to the door and needs a signature. The buyer pays Israeli VAT, customs and local taxes on delivery.",
+        "text_he": "המשלוח לישראל מגיע עד הבית ודורש חתימה. הקונה משלם מע\"מ, מכס ומיסים בישראל בזמן המסירה.",
+        "quote": null
+      },
+      "insurance": {
+        "url": "https://playshop.fr/policies/shipping-policy",
+        "checked_at": "2026-12-31T03:22:14Z",
+        "kind": "retailer_page",
+        "text": "If the carrier loses the parcel, the shop sends it again or refunds it at no cost to the buyer.",
+        "text_he": "אם חברת המשלוחים מאבדת את החבילה, החנות שולחת שוב או מחזירה את הכסף בלי עלות לקונה.",
+        "quote": null
+      },
+      "tracking": {
+        "url": "https://playshop.fr/policies/shipping-policy",
+        "checked_at": "2026-12-31T03:22:14Z",
+        "kind": "retailer_page",
+        "text": "A tracking number comes by email when the parcel is sent.",
+        "text_he": "מספר מעקב מגיע במייל כשהחבילה נשלחת.",
+        "quote": null
+      },
       "europe": {
         "answer": "yes",
         "netherlands": "yes",
@@ -23798,7 +23890,7 @@
     "terms": [
       {
         "url": "https://playshop.fr/policies/refund-policy",
-        "checked_at": "2026-12-24T11:29:00Z",
+        "checked_at": "2026-12-31T03:22:14Z",
         "kind": "supplier_document",
         "text": "Pre-orders can be cancelled until they ship, with a full refund.",
         "text_he": "אפשר לבטל הזמנה מוקדמת עד המשלוח, עם החזר מלא.",
@@ -23807,12 +23899,30 @@
       },
       {
         "url": "https://playshop.fr/policies/refund-policy",
-        "checked_at": "2026-12-24T11:29:00Z",
+        "checked_at": "2026-12-31T03:22:14Z",
         "kind": "supplier_document",
         "text": "Returns are accepted within 14 days. An opened sealed product may lose its whole value.",
         "text_he": "אפשר להחזיר תוך 14 יום. מוצר אטום שנפתח עלול לאבד את כל ערכו.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://playshop.fr/policies/terms-of-sale",
+        "checked_at": "2026-12-31T03:22:14Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full when it is placed, and its price does not change later.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בזמן ההזמנה, והמחיר לא משתנה אחר כך.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://playshop.fr/policies/terms-of-sale",
+        "checked_at": "2026-12-31T03:22:14Z",
+        "kind": "retailer_page",
+        "text": "If its supplier cuts or cancels the allocation, what cannot be delivered is refunded in full within 14 days.",
+        "text_he": "אם הספק מקצץ או מבטל את ההקצאה, מה שלא ניתן לספק מוחזר במלואו בתוך 14 ימים.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-24T11:13:00Z",
@@ -45737,10 +45847,10 @@
     "claims": [
       {
         "url": "https://cardlantis.de/products/bandai-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-booster-en-sofort-lieferbar",
-        "checked_at": "2026-12-28T07:57:00Z",
+        "checked_at": "2026-12-30T20:58:00Z",
         "kind": "retailer_page",
-        "text": "Takes pre-orders for the English NT-01 box at EUR 129.99, with shipping on 25 June 2027.",
-        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית ב-129.99 אירו, עם משלוח ב-25 ביוני 2027.",
+        "text": "Takes pre-orders for the English NT-01 box at EUR 139.99, with shipping on 25 June 2027.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית ב-139.99 אירו, עם משלוח ב-25 ביוני 2027.",
         "quote": null
       }
     ],
@@ -46187,7 +46297,14 @@
       "evidence": [],
       "carriers": [],
       "cost": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://www.tcgroyal.com/terms",
+        "checked_at": "2026-12-31T04:28:27Z",
+        "kind": "retailer_page",
+        "text": "1 to 3 working days in Slovenia and 3 to 7 elsewhere in the EU. The countries appear only at checkout.",
+        "text_he": "1 עד 3 ימי עסקים בסלובניה ו-3 עד 7 בשאר האיחוד האירופי. המדינות מופיעות רק בקופה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -46215,6 +46332,17 @@
           "kind": "retailer_page",
           "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.tcgroyal.com/terms",
+          "checked_at": "2026-12-31T04:28:27Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is offered for some orders.",
+          "text_he": "העברה בנקאית אפשרית בחלק מההזמנות.",
           "quote": null
         }
       }
