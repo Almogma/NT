@@ -6929,6 +6929,15 @@
           "checked_at": "2026-12-23T17:43:00Z",
           "kind": "retailer_page"
         }
+      },
+      {
+        "channel": "email",
+        "value": "admin@bdvtrading.com",
+        "source": {
+          "url": "https://www.bdvtrading.com/terms-and-conditions/",
+          "checked_at": "2027-01-01T16:29:56Z",
+          "kind": "retailer_page"
+        }
       }
     ],
     "claims": [
@@ -6971,6 +6980,14 @@
         "text": "Each seller sets the shipping price and may turn on shipping abroad. The guide names no countries.",
         "text_he": "כל מוכר קובע את מחיר המשלוח, ויכול לאפשר משלוח לחו\"ל. במדריך לא מצוינות מדינות.",
         "quote": null
+      },
+      {
+        "url": "https://www.bdvtrading.com/terms-and-conditions/",
+        "checked_at": "2027-01-01T16:29:56Z",
+        "kind": "retailer_page",
+        "text": "Payment goes through the provider PayPlus and is held until the order is complete. The terms name no registered company.",
+        "text_he": "התשלום עובר דרך ספק הסליקה PayPlus ומוחזק עד להשלמת ההזמנה. בתנאים לא מצוין שם של חברה רשומה.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -6992,6 +7009,10 @@
       {
         "kind": "instagram",
         "url": "https://www.instagram.com/BDVTrading"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.bdvtrading.com/returns/"
       }
     ],
     "shipping": {
@@ -7015,7 +7036,26 @@
       "tracking": null
     },
     "payments": [],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://www.bdvtrading.com/terms-and-conditions/",
+        "checked_at": "2027-01-01T16:29:56Z",
+        "kind": "retailer_page",
+        "text": "Pre-sale items are generally a final sale. A change of mind or of the price is no ground to cancel, except where consumer law gives that right.",
+        "text_he": "פריטים במכירה מוקדמת הם בדרך כלל מכירה סופית. שינוי דעה או שינוי במחיר אינם עילה לביטול, חוץ ממה שחוק הגנת הצרכן מתיר.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.bdvtrading.com/terms-and-conditions/",
+        "checked_at": "2027-01-01T16:29:56Z",
+        "kind": "retailer_page",
+        "text": "Items that do not arrive or are not as described go through its dispute process. Refunds come first as store credit, and as money on request where the law requires it.",
+        "text_he": "פריט שלא הגיע או שלא תואם את התיאור מטופל בהליך המחלוקות שלה. ההחזר ניתן קודם כזיכוי באתר, ובכסף לפי בקשה כשהחוק מחייב.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2026-12-23T17:43:00Z",
     "verified_at": "2026-12-24T11:48:37Z"
   },
