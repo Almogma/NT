@@ -39538,9 +39538,18 @@
           "quote": null
         }
       ],
-      "carriers": [],
+      "carriers": [
+        "USPS"
+      ],
       "cost": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://victoryroadcollections.com/policies/shipping-policy",
+        "checked_at": "2027-01-01T22:27:23Z",
+        "kind": "retailer_page",
+        "text": "Orders leave within 2 working days by USPS Ground. No delivery time is given.",
+        "text_he": "הזמנות יוצאות תוך 2 ימי עסקים ב-USPS Ground. זמן ההגעה לא כתוב.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
@@ -53257,7 +53266,7 @@
     "status": "needs_verification",
     "naruto_listed": true,
     "ships_to_israel": null,
-    "accepts_paypal": null,
+    "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
     "contacts": [
@@ -53328,7 +53337,30 @@
         "url": "https://tpkhobbygames.com/content/31-devoluciones"
       }
     ],
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://tpkhobbygames.com/content/5-pago-seguro",
+          "checked_at": "2027-01-01T22:27:23Z",
+          "kind": "retailer_page",
+          "text": "Visa and Mastercard, through a bank gateway with 3D Secure.",
+          "text_he": "Visa ו-Mastercard, דרך מסוף בנקאי עם אימות 3D Secure.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://tpkhobbygames.com/content/5-pago-seguro",
+          "checked_at": "2027-01-01T22:27:23Z",
+          "kind": "retailer_page",
+          "text": "Takes PayPal, and says PayPal's buyer protection applies.",
+          "text_he": "מקבלת PayPal, וכותבת שהגנת הקונה של PayPal חלה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://tpkhobbygames.com/content/3-terminos-y-condiciones-de-uso",
@@ -53846,7 +53878,19 @@
         }
       ]
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://yasuee.com/QnA",
+          "checked_at": "2027-01-01T22:27:23Z",
+          "kind": "retailer_page",
+          "text": "Cards are the only payment method its help page speaks of. A pre-order takes a deposit now and the rest when the goods arrive.",
+          "text_he": "כרטיס אשראי הוא אמצעי התשלום היחיד שעמוד העזרה מדבר עליו. בהזמנה מוקדמת משלמים מקדמה עכשיו ואת השאר כשהסחורה מגיעה.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://yasuee.com/TermsConditions",

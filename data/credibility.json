@@ -1515,7 +1515,7 @@
      "he": "החנות מזמינה לקוחות לכתוב ביקורת, וזה נוטה להעלות את הדירוג."
     },
     "as_of": "2026-12-27T10:27:00Z",
-    "checked_at": "2026-12-27T10:29:59Z",
+    "checked_at": "2027-01-01T22:28:08Z",
     "rating": 4.5,
     "count": 305,
     "recent_count": 43,
@@ -16086,9 +16086,20 @@
  },
  {
   "supplier": "rockets-tcg-mx",
-  "checked_at": "2026-12-26T09:44:07Z",
+  "checked_at": "2027-01-01T22:27:23Z",
   "reviews": [],
-  "findings": [],
+  "findings": [
+   {
+    "url": "https://rocketstcg.com/politicas/terminos-de-uso",
+    "checked_at": "2027-01-01T22:27:23Z",
+    "kind": "supplier_document",
+    "text": "The terms name ROCKETS TCG LLC as the business, without a register number or a street address.",
+    "text_he": "התנאים מציינים את ROCKETS TCG LLC כבעלת העסק, בלי מספר רישום ובלי כתובת רחוב.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "neutral"
+   }
+  ],
   "risks": [],
   "searched": [
    {
@@ -17116,9 +17127,7 @@
    {
     "platform": "other",
     "url": "https://www.kaina24.lt/www/gameroom/",
-    "rating": 3.8,
     "scale": 5,
-    "count": 9,
     "themes": [
      {
       "topic": "delivery",
@@ -17138,12 +17147,14 @@
       "latest": "2025-06"
      }
     ],
-    "checked_at": "2026-12-26T22:48:36Z",
-    "as_of": "2026-12-26T22:48:36Z",
     "caution": {
      "en": "Few reviews over seven years on a Lithuanian price comparison site. The 2025 complaint may be the same as one on Trustpilot.",
      "he": "מעט ביקורות לאורך שבע שנים באתר השוואת מחירים ליטאי. ייתכן שהתלונה מ-2025 היא אותה תלונה שמופיעה ב-Trustpilot."
-    }
+    },
+    "as_of": "2026-12-26T22:48:36Z",
+    "checked_at": "2027-01-01T22:28:08Z",
+    "rating": 3.8,
+    "count": 9
    }
   ],
   "findings": [
