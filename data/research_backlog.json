@@ -2055,5 +2055,16 @@
     "next_step": "Look for reviews, and ask which countries it delivers to.",
     "next_step_he": "לחפש ביקורות, ולשאול לאילו מדינות היא שולחת.",
     "found_at": "2026-12-31T18:08:00Z"
+  },
+  {
+    "id": "paradise-cards-collectibles-ca",
+    "name": "Paradise Cards & Collectibles",
+    "country": "CA",
+    "website": "https://paradisescc.ca/",
+    "reason": "An online shop that sells single One Piece sleeved boosters. OP-18 costs CAD 11.79 and could be added to the cart; the card language is not stated. It offers Canada and the US as store countries, and its delivery page names no others. All sales are final. It gives no address, and no reviews of it were found.",
+    "reason_he": "חנות מקוונת שמוכרת בוסטרים מוסלבים של One Piece בבודדים. ‏OP-18 עולה 11.79 דולר קנדי ואפשר היה להוסיף אותו לסל. שפת הקלפים לא כתובה. אפשר לבחור בה את קנדה או ארה\"ב, ועמוד המשלוח לא מזכיר מדינות אחרות. כל המכירות סופיות. אין בה כתובת, ולא נמצאו עליה ביקורות.",
+    "next_step": "Look for reviews and a business name, and ask for the card language.",
+    "next_step_he": "לחפש ביקורות ושם עסק, ולשאול על שפת הקלפים.",
+    "found_at": "2027-01-01T00:04:00Z"
   }
 ]
