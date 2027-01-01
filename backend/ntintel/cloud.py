@@ -119,10 +119,11 @@ STALE_AFTER = timedelta(days=7)
 # Of all shops together, in one pass. The games are read one after another from one address.
 SHOP_PAGES = 28 if GAME.id == "naruto" else 10
 TURN_PAGES = 20  # of another game, when it is its turn to ask Shopify first
-# In one of so many passes another game asks Shopify first, and Naruto leaves it alone. Naruto's
-# awaited pages come again with the next short pass, three minutes later. Without short passes they
-# would wait for half an hour, so Naruto then gives up fewer turns.
-EVERY_TURN = {"whole": 2, "quick": 3, "whole_alone": 3}
+# In one of so many passes another game asks Shopify first, and Naruto leaves it alone. Naruto
+# matters most to the user: with every second whole pass given up, its pages were read too late.
+# Its awaited pages come again with the next short pass, three minutes later. Without short passes
+# they would wait for half an hour, so Naruto then gives up fewer turns.
+EVERY_TURN = {"whole": 4, "quick": 6, "whole_alone": 6}
 OTHERS_SHARE = 3  # one in so many turns is for pages that are not urgent
 ASKED_AGAIN = 8  # refused pages in one pass, most of them last and only where Shopify answers
 AGAIN_FIRST = 2  # of them, those that waited longest come before the other pages
