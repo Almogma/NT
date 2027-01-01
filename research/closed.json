@@ -814,5 +814,13 @@
   {
     "host": "klakie.com",
     "reason": "Its terms ask not to use bots to buy items or copy the site."
+  },
+  {
+    "host": "rocketstcg.com",
+    "reason": "Its terms of use (section 5) bar robots, scrapers and crawlers that extract information, prices or stock without written permission."
+  },
+  {
+    "host": "openshop.com.hk",
+    "reason": "Its user agreement (section 8.4) bars copying, linking to or scraping its content without written permission."
   }
 ]
