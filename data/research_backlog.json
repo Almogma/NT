@@ -2066,5 +2066,16 @@
     "next_step": "Look for reviews and a business name, and ask for the card language.",
     "next_step_he": "לחפש ביקורות ושם עסק, ולשאול על שפת הקלפים.",
     "found_at": "2027-01-01T00:04:00Z"
+  },
+  {
+    "id": "diamond-hill-tcg-us",
+    "name": "Diamond Hill TCG",
+    "country": "US",
+    "website": "https://diamondhilltcg.com/",
+    "reason": "A small online shop in Lake, Mississippi, that sells single One Piece sleeved boosters: OP-18 at USD 8, with 19 in stock, and EB-05 at USD 14. The card language is not stated. Delivery in the US costs USD 6.99 and is free from USD 170; no other country is named. It has no reviews on its own page, and none were found elsewhere.",
+    "reason_he": "חנות מקוונת קטנה מלייק, מיסיסיפי, שמוכרת בוסטרים מוסלבים של One Piece בבודדים: ‏OP-18 ב-8 דולר, עם 19 במלאי, ו-EB-05 ב-14 דולר. שפת הקלפים לא כתובה. המשלוח בארה\"ב עולה 6.99 דולר וחינם מ-170 דולר, ומדינות אחרות לא מוזכרות. בעמוד הביקורות שלה אין ביקורות, וגם במקומות אחרים לא נמצאו.",
+    "next_step": "Look for reviews, and ask for the card language.",
+    "next_step_he": "לחפש ביקורות, ולשאול על שפת הקלפים.",
+    "found_at": "2027-01-01T03:04:00Z"
   }
 ]
