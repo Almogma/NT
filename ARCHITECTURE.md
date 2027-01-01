@@ -99,7 +99,7 @@ When a pass says that a file holds much less than before and that is right, run 
 - `measured_minutes` in `live.json` is the real time between the last good readings of a page, beside its target in `every_minutes`.
 - An offer is `monitored` only while its page was read within three turns of it, at least 24 hours and at most 36. An open offer that nobody read for 36 hours is `pending`. When its page is no longer watched, it keeps what the program last read. `read_by` says who read it.
 - A page that answers "gone" twice, an hour apart, sells nothing: the state becomes unknown and the offer unavailable, with the time in `gone_at`.
-- Shopify answers a machine a few times and then refuses. So the games take turns: in every second whole pass and every third short one (every third whole one without short passes) another game asks Shopify first, and Naruto leaves it alone. Whoever asks first begins with the two refused pages that waited longest. No shop is asked more often for it, and a refusal still ends that part of the pass.
+- Shopify answers a machine a few times and then refuses. So the games take turns: in every fourth whole pass and every sixth short one (every sixth whole one without short passes) another game asks Shopify first, and Naruto leaves it alone. Whoever asks first begins with the two refused pages that waited longest. No shop is asked more often for it, and a refusal still ends that part of the pass.
 
 - Around a verified official sale or release, from two days before to two days after, Bandai's pages and the shops' pages of that edition are read as often as a good offer's. An unconfirmed date changes nothing.
 

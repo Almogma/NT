@@ -154,8 +154,8 @@ def test_each_game_comes_first_in_its_turn(tmp_path, monkeypatch):
     games = [SimpleNamespace(id=i, live=v) for i, v in (("naruto", ""), ("one-piece", "o/"))]
     monkeypatch.setattr(cloud, "read_games", lambda: games)
     state = State(quick_at=START)
-    assert [take_turn(state, True, START) for _ in range(6)].count("one-piece") == 2
-    assert [take_turn(state, False, START) for _ in range(4)].count("one-piece") == 2
+    assert [take_turn(state, True, START) for _ in range(12)].count("one-piece") == 2
+    assert [take_turn(state, False, START) for _ in range(8)].count("one-piece") == 2
     (tmp_path / "state.json").write_text(state.model_dump_json())
     assert turn_at(tmp_path) == state.turn
     monkeypatch.setattr(cloud, "read_games", lambda: games[:1])
