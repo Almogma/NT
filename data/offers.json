@@ -4634,5 +4634,21 @@
     "checked_at": "2027-01-01T04:28:00Z",
     "status": "unverified",
     "language_stated": false
+  },
+  {
+    "supplier": "zeno-cards-de",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 129.99,
+      "currency": "EUR"
+    },
+    "state": "announced",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://zenocards.com/products/naruto-card-game-nt-01-booster-display",
+    "checked_at": "2027-01-01T18:04:00Z",
+    "status": "unverified"
   }
 ]
