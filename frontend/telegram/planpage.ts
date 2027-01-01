@@ -1,5 +1,5 @@
 /** /plan: what the owner planned, what was bought, and what fits now. Only the owner sees any of it. */
-import { BOUGHT, NO_PLAN, PLAN, SHORTS, UNITS, countOf, judge, leftOf, planLine, planOf, readPlan, spent, type Bought, type Plan, type Planned, type Short, type Verdict } from "./plan";
+import { BANDS, BOUGHT, NO_PLAN, PLAN, SHORTS, UNITS, countOf, judge, leftOf, planLine, planOf, readPlan, restOf, spent, type Bought, type Plan, type Planned, type Short, type Verdict } from "./plan";
 import { assemble, bold, chunk, hash, line, type Button, type Message } from "./render";
 import { say, type World } from "./screens";
 import type { Store } from "./store";
@@ -7,31 +7,33 @@ import { best, reliable } from "./trust";
 import type { Card } from "./types";
 import { Voice } from "./words";
 
-const ORDER: Verdict["is"][] = ["fits", "maybe"];
+/** The sure ones of a band before the others. */
+const ORDER = BANDS.flatMap((band) => [`fits ${band}`, `maybe ${band}`]);
 const ils = (v: Voice, amount: number): string => v.money({ minor: Math.round(amount) * 100, currency: "ILS" });
 
 export function planPage(w: World, note: "plan.bad" | "plan.saved" | null = null, asked = false): Message {
   const v = new Voice(w.settings, w.data.rates, w.now);
   const plan: Planned = w.plan ?? { ...NO_PLAN, bought: [] };
   const left = leftOf(plan);
+  const rest = restOf(plan);
   const unset = v.t("plan.unset");
   const row = (unit: Short): string => {
     const limit = plan[unit];
     const [name, done] = [bold(v.unit(UNITS[unit])!), countOf(plan, unit)];
-    return `• ${name}: ${limit ? v.t(limit.count === null ? "plan.limit.any" : "plan.limit", { price: ils(v, limit.max), n: limit.count ?? 0 }) : unset}${done ? ` · ${v.t("plan.have", { n: done })}` : ""}`;
+    return `• ${name}: ${!limit ? unset : limit.great ? `${v.t("plan.range", { great: ils(v, limit.great), price: ils(v, limit.max) })}, ${v.t(limit.count === null ? "plan.range.end.any" : "plan.range.end", { n: limit.count ?? 0 })}` : v.t(limit.count === null ? "plan.limit.any" : "plan.limit", { price: ils(v, limit.max), n: limit.count ?? 0 })}${done ? ` · ${v.t("plan.have", { n: done })}` : ""}`;
   };
   const found = w.data.cards.flatMap((card) => {
     const verdict = reliable(card.supplier) && !w.marks.muted.has(card.supplier?.id ?? "") ? judge(card, plan, w.data.rates, w.now) : null;
     return verdict ? [{ card, verdict }] : [];
   });
-  const rank = (x: { verdict: Verdict }): number => ORDER.indexOf(x.verdict.is);
+  const rank = (x: { verdict: Verdict }): number => ORDER.indexOf("band" in x.verdict ? `${x.verdict.is} ${x.verdict.band}` : "");
   const shown = found.filter((x) => rank(x) >= 0).toSorted((a, b) => rank(a) - rank(b) || best(a.card, b.card)).slice(0, 5);
   const last = plan.bought.at(-1);
   const set = SHORTS.some((s) => plan[s]);
   const text = assemble(v, [
     note ? [`${note === "plan.bad" ? "✋" : "✅"} ${v.t(note)}`] : [],
     [`📐 ${bold(say(w.settings, "plan").replace(/^\S+ /, ""))}`],
-    [...SHORTS.map(row), `• ${bold(v.t("plan.budget.name"))}: ${plan.budget === null ? unset : `${ils(v, plan.budget)} · ${v.t("plan.spent", { price: ils(v, spent(plan)), left: ils(v, Math.max(0, left!)) })}`}`, `• ${v.t(plan.every_language ? "plan.languages.all" : "plan.languages.en")}`],
+    [...SHORTS.map(row), `• ${bold(v.t("plan.budget.name"))}: ${plan.budget === null ? unset : `${ils(v, plan.budget)} · ${v.t("plan.spent", { price: ils(v, spent(plan)), left: ils(v, Math.max(0, left!)) })}`}`, rest ? `• ${v.t("plan.rest", { price: ils(v, rest) })}${left !== null && rest > left ? `. ${v.t("plan.rest.over", { price: ils(v, rest - left) })}` : ""}` : null, `• ${v.t(plan.every_language ? "plan.languages.all" : "plan.languages.en")}`],
     plan.bought.length ? [bold(v.t("plan.bought")), ...plan.bought.slice(-5).map((b) => `• ${v.day(new Date(b.at).toISOString())}: ${b.count} × ${v.unit(UNITS[b.unit])}, ${ils(v, b.ils)}`)] : [],
     ...(set ? [[bold(v.t("plan.now"))], ...(shown.length ? shown.map(({ card, verdict }, i) => [`${i + 1}. ${line(v, card)}`, planLine(v, verdict)]) : [[v.t(found.length ? "plan.now.none" : "plan.now.empty")]])] : []),
     [bold(v.t("plan.how")), ...(["plan.how.box", "plan.how.case", "plan.how.budget", "plan.how.bought"] as const).map((k) => `<code>${v.t(k)}</code>`), v.t("plan.how.more")],

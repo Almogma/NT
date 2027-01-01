@@ -1745,7 +1745,7 @@
     "max_per_customer": null,
     "note": "Marked sold out online, with stock at zero, although the page keeps pre-orders open until 3 January 2027 with a deposit of MXN 100 a unit. It does not say how to reserve without online stock, so ask the shop. The page does not state the language; the pictures show English cards.",
     "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
-    "checked_at": "2027-01-01T10:25:00Z",
+    "checked_at": "2027-01-01T16:28:40Z",
     "status": "unverified",
     "language_stated": false
   },
@@ -1937,7 +1937,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.pokebox.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
-    "checked_at": "2026-12-31T10:32:00Z",
+    "checked_at": "2026-12-31T21:32:00Z",
     "status": "unverified",
     "title": "Naruto Card Game: Enter Naruto Uzumaki [NT-01] Booster Box"
   },
@@ -1986,7 +1986,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://www.cartemagic.com/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-24-bustine-eng/",
-    "checked_at": "2026-12-25T14:41:00Z",
+    "checked_at": "2026-12-31T17:41:00Z",
     "status": "unverified"
   },
   {
@@ -2422,7 +2422,7 @@
     "max_per_customer": null,
     "note": null,
     "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
-    "checked_at": "2026-12-25T14:04:00Z",
+    "checked_at": "2026-12-31T20:41:00Z",
     "status": "unverified"
   },
   {
@@ -2438,7 +2438,7 @@
     "max_per_customer": null,
     "note": "Waiting list only. Pre-orders open one to two weeks before release.",
     "url": "https://tcg-zielona.pl/product/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-eng/",
-    "checked_at": "2026-12-30T12:24:00Z",
+    "checked_at": "2026-12-31T19:23:00Z",
     "status": "unverified"
   },
   {
@@ -4392,7 +4392,7 @@
     "max_per_customer": 12,
     "note": "Listed as out of stock until release, with a reserve button and a stock notice, so it is not clear whether it can be ordered. The shop warns that orders may be cut or cancelled.",
     "url": "https://comicstores.es/producto/naruto-card-game-naruto-uzumaki-nt01-booster-ingles_614472",
-    "checked_at": "2026-12-31T10:32:00Z",
+    "checked_at": "2027-01-01T16:28:40Z",
     "status": "unverified",
     "title": "NARUTO CARD GAME: NARUTO UZUMAKI NT01 BOOSTER - INGLÉS"
   },
@@ -4409,7 +4409,7 @@
     "max_per_customer": 1,
     "note": "Listed as out of stock until release, with a reserve button and a stock notice, so it is not clear whether it can be ordered. The shop warns that orders may be cut or cancelled.",
     "url": "https://comicstores.es/producto/naruto-card-game-beginners-deck-naruto-uzumaki-st01-ingles_614474",
-    "checked_at": "2026-12-31T10:32:00Z",
+    "checked_at": "2027-01-01T16:28:40Z",
     "status": "unverified",
     "title": "NARUTO CARD GAME: BEGINNERS DECK NARUTO UZUMAKI ST01 - INGLÉS"
   },
@@ -4477,7 +4477,7 @@
     "max_per_customer": null,
     "note": "Only a notice when it can be ordered. There is no order button yet.",
     "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-gaara-st-03-beginner-deck-englisch",
-    "checked_at": "2026-12-31T10:32:00Z",
+    "checked_at": "2027-01-01T16:28:40Z",
     "status": "unverified",
     "title": "Naruto Card Game: Gaara ST-03 Beginner Deck englisch"
   },
@@ -4511,7 +4511,7 @@
     "max_per_customer": null,
     "note": "The amount is what the shop asks now. Its terms treat a pre-order payment as a deposit, and the page does not state the full price. It is marked as a pre-sale of 3 January 2027 and does not explain the date. Orders may be cut, with a full refund.",
     "url": "https://tpkhobbygames.com/cartas/5544-booster-box-display-naruto-24-sobres-ingles-810233920491.html",
-    "checked_at": "2026-12-31T10:32:00Z",
+    "checked_at": "2027-01-01T16:28:40Z",
     "status": "unverified",
     "title": "Booster Box Display Naruto (24 Sobres) Inglés",
     "price_kind": "deposit"
@@ -4529,7 +4529,7 @@
     "max_per_customer": null,
     "note": "The amount is what the shop asks now. Its terms treat a pre-order payment as a deposit, and the page does not state the full price. It is marked as a pre-sale of 3 January 2027 and does not explain the date. Orders may be cut, with a full refund.",
     "url": "https://tpkhobbygames.com/cartas/5541-beginners-deck-naruto-uzumaki-ingles-naruto-810233920392.html",
-    "checked_at": "2026-12-31T10:32:00Z",
+    "checked_at": "2027-01-01T16:28:40Z",
     "status": "unverified",
     "title": "Beginners Deck Naruto Uzumaki Inglés - Naruto",
     "price_kind": "deposit"

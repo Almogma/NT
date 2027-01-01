@@ -7485,16 +7485,16 @@
    {
     "platform": "google",
     "url": "https://www.top100.pl/company/4872467/rgfk-gry-fabularne-planszowe-karciane-zabawki",
-    "rating": 4.8,
     "scale": 5,
-    "count": 324,
     "themes": [],
-    "checked_at": "2026-12-26T18:23:45Z",
-    "as_of": "2026-12-26T18:23:45Z",
     "caution": {
      "en": "Google rating as quoted by a Polish business ranking of 2026, which gives no date for it. It lists the shop at another address in Wrocław. No review text could be read, so nothing is known about paid pre-orders.",
      "he": "דירוג Google כפי שמצוטט בדירוג עסקים פולני מ-2026, בלי תאריך. החנות מופיעה שם בכתובת אחרת בוורוצלב. לא ניתן היה לקרוא את הביקורות עצמן, ולכן לא ידוע איך היו הזמנות מוקדמות ששולמו."
-    }
+    },
+    "as_of": "2026-12-26T18:23:45Z",
+    "checked_at": "2027-01-01T16:28:41Z",
+    "rating": 4.8,
+    "count": 324
    }
   ],
   "findings": [
@@ -17014,16 +17014,16 @@
    {
     "platform": "google",
     "url": "https://www.top100.pl/company/17237245/tcg-zielona-karty-kolekcjonerskie",
-    "rating": 5.0,
     "scale": 5,
-    "count": 26,
     "themes": [],
-    "checked_at": "2026-12-26T22:48:36Z",
-    "as_of": "2026-12-26T22:48:36Z",
     "caution": {
      "en": "Google rating as quoted by a Polish business ranking of 2026, which gives no date for it. No review text could be read, and we do not know how many are about online orders.",
      "he": "דירוג Google כפי שמצוטט בדירוג עסקים פולני מ-2026, בלי תאריך. לא ניתן היה לקרוא את הביקורות עצמן, ולא ידוע כמה מהן על הזמנות באתר."
-    }
+    },
+    "as_of": "2026-12-26T22:48:36Z",
+    "checked_at": "2027-01-01T16:28:41Z",
+    "rating": 5.0,
+    "count": 26
    }
   ],
   "findings": [
@@ -17082,11 +17082,7 @@
    {
     "platform": "trustpilot",
     "url": "https://ca.trustpilot.com/review/gameroom.lt",
-    "rating": 2.6,
     "scale": 5,
-    "count": 4,
-    "recent_count": 0,
-    "one_star_percent": 100,
     "replies_percent": 0,
     "themes": [
      {
@@ -17106,12 +17102,16 @@
       "latest": "2025-05"
      }
     ],
-    "checked_at": "2026-12-26T22:48:36Z",
-    "as_of": "2026-12-26T22:48:36Z",
     "caution": {
      "en": "Very few reviews, so the rating says little.",
      "he": "מעט מאוד ביקורות, ולכן הדירוג אומר מעט."
-    }
+    },
+    "as_of": "2027-01-01T16:28:40Z",
+    "checked_at": "2027-01-01T16:28:40Z",
+    "rating": 2.6,
+    "count": 4,
+    "recent_count": 0,
+    "one_star_percent": 100
    },
    {
     "platform": "other",

@@ -1732,10 +1732,10 @@
     "name": "Samarpan",
     "country": "GR",
     "website": "https://www.samarpan.gr/",
-    "reason": "A game shop in Volos, in the same Riftbound league as Mythic Vault, rated 4.9 from only 7 reviews on Google.",
-    "reason_he": "חנות משחקים בוולוס, באותה ליגת Riftbound כמו Mythic Vault, עם 4.9 מ-7 ביקורות בלבד בגוגל.",
-    "next_step": "Read its terms and look for Bandai cards.",
-    "next_step_he": "לקרוא את התנאים שלה ולחפש קלפים של Bandai."
+    "reason": "A game shop in Volos, in the same Riftbound league as Mythic Vault, rated 4.9 from only 7 reviews on Google. Its site names One Piece, Dragon Ball and Digimon but not Naruto, and sells online only through Cardmarket.",
+    "reason_he": "חנות משחקים בוולוס, באותה ליגת Riftbound כמו Mythic Vault, עם 4.9 מ-7 ביקורות בלבד בגוגל. באתר מופיעים One Piece, Dragon Ball ו-Digimon אבל לא נארוטו, והמכירה המקוונת היא רק דרך Cardmarket.",
+    "next_step": "Look again only if it lists Naruto.",
+    "next_step_he": "לבדוק שוב רק אם תציג נארוטו."
   },
   {
     "found_at": "2026-12-28T18:44:00Z",
