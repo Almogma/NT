@@ -332,5 +332,7 @@
   "The amount is what the shop asks now. Its terms treat a pre-order payment as a deposit, and the page does not state the full price. It is marked as a pre-sale of 3 January 2027 and does not explain the date. Orders may be cut, with a full refund.": "זה הסכום שהחנות מבקשת עכשיו. לפי התנאים שלה תשלום בהזמנה מוקדמת הוא מקדמה, והעמוד לא מציין את המחיר המלא. כתוב בו מכירה מוקדמת של 3 בינואר 2027, בלי הסבר לתאריך. ייתכן שהזמנות יקוצצו, עם החזר מלא.",
   "Listed as out of stock until release, with a reserve button and a stock notice, so it is not clear whether it can be ordered. The shop warns that orders may be cut or cancelled.": "רשום כאזל עד ההשקה, עם כפתור שריון ועם הודעה על מלאי, ולכן לא ברור אם אפשר להזמין. החנות מזהירה שהזמנות עלולות להתקצר או להתבטל.",
   "The pre-order is sold out. The page gives no quantity any more.": "ההזמנה המוקדמת אזלה. העמוד כבר לא מציג כמות.",
-  "Available on order as a pre-order, shipping in August 2027.": "זמין לפי הזמנה, כהזמנה מוקדמת, למשלוח באוגוסט 2027."
+  "Available on order as a pre-order, shipping in August 2027.": "זמין לפי הזמנה, כהזמנה מוקדמת, למשלוח באוגוסט 2027.",
+  "Pre-orders closed on 27 December 2026. Only a stock notice is offered. The page does not state the language.": "ההזמנה המוקדמת נסגרה ב-27 בדצמבר 2026. אפשר רק לבקש הודעה כשיחזור. השפה לא כתובה בעמוד.",
+  "Marked sold out on the shop's Naruto page. The product's own page was not opened.": "מסומן כאזל בעמוד הנארוטו של החנות. עמוד המוצר עצמו לא נפתח."
 }

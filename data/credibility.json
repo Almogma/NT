@@ -5380,28 +5380,46 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/theonepiecevault.com",
-    "rating": 3.7,
     "scale": 5,
-    "count": 1,
-    "recent_count": 1,
-    "one_star_percent": 0,
     "invited": false,
-    "as_of": "2026-10-03T01:44:00Z",
-    "checked_at": "2026-12-23T20:59:00Z",
     "themes": [
      {
       "topic": "delivery",
       "direction": "positive",
+      "reports": "several",
+      "text": "Fast delivery and careful packing.",
+      "text_he": "משלוח מהיר ואריזה קפדנית.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "negative",
       "reports": "one",
-      "latest": "2026-07",
-      "text": "One buyer says the order arrived within a week, well packed.",
-      "text_he": "קונה אחד מספר שההזמנה הגיעה תוך שבוע, ארוזה היטב."
+      "text": "An order was partly cancelled, one item came bent and shipping was dear. The shop says its allocation was cut and that it replaced the damaged item.",
+      "text_he": "הזמנה בוטלה בחלקה, פריט אחד הגיע מכופף והמשלוח היה יקר. החנות עונה שההקצאה שלה קוצצה ושהיא החליפה את הפריט הפגום.",
+      "latest": null
      }
     ],
     "caution": {
-     "en": "A single review. It cannot show a pattern.",
-     "he": "ביקורת אחת בלבד. היא לא יכולה להראות דפוס."
-    }
+     "en": "Only 11 reviews, all from the last year.",
+     "he": "רק 11 ביקורות, כולן מהשנה האחרונה."
+    },
+    "as_of": "2026-12-15T00:00:00Z",
+    "checked_at": "2027-01-01T04:29:04Z",
+    "rating": 4.2,
+    "count": 11,
+    "recent_count": 11,
+    "one_star_percent": 0,
+    "history": [
+     {
+      "as_of": "2026-10-03T01:44:00Z",
+      "checked_at": "2026-12-23T20:59:00Z",
+      "rating": 3.7,
+      "count": 1,
+      "recent_count": 1,
+      "one_star_percent": 0
+     }
+    ]
    }
   ],
   "findings": [
@@ -22603,6 +22621,40 @@
     "place": "trustpilot",
     "result": "nothing",
     "checked_at": "2026-12-31T18:28:48Z"
+   }
+  ]
+ },
+ {
+  "supplier": "yasuee",
+  "checked_at": "2027-01-01T04:28:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.bizprofile.net/fl/wellington/yasuee-llc",
+    "checked_at": "2027-01-01T04:28:00Z",
+    "kind": "third_party_report",
+    "text": "A site that copies Florida's company register shows Yasuee LLC as active, filed on 19 April 2023. Its address there is in Wellington, Florida, not the one in California that the shop gives.",
+    "text_he": "אתר שמעתיק את מרשם החברות של פלורידה מציג את Yasuee LLC כפעילה, מ-19 באפריל 2023. הכתובת שם בוולינגטון, פלורידה, ולא זו שבקליפורניה שהחנות מציינת.",
+    "topic": "registration",
+    "direction": "neutral"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/yasuee.com",
+    "checked_at": "2027-01-01T04:28:00Z",
+    "kind": "third_party_report",
+    "text": "The address yasuee.com was registered on 2017-02-01.",
+    "text_he": "הכתובת yasuee.com נרשמה בתאריך 2017-02-01.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2017-02-01"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2027-01-01T04:28:00Z"
    }
   ]
  }
