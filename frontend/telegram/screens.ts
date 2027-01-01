@@ -182,6 +182,7 @@ const texts = {
   "tracking": ["📋 My radar filters", "📋 מסנני המלאי שלי"],
   "untrack": ["➖ Remove a radar filter", "➖ הסרת מסנן מלאי"],
   "plan": ["📐 My buying plan", "📐 תוכנית הקנייה שלי"],
+  "orders": ["📦 My orders and reminders", "📦 ההזמנות שלי ותזכורות"],
   "check": ["🔎 Check a shop by its link", "🔎 בדיקת חנות לפי קישור"],
   "mail": ["📬 Shops' mails", "📬 מיילים מחנויות"],
   "mail.none": ["Not connected yet. The script in your Google account needs this address, and gives a /mail command to send here.", "עוד לא מחובר. התוכנית שבחשבון Google שלך צריכה את הכתובת הזאת, והיא נותנת פקודת /mail לשלוח לכאן."],
@@ -212,12 +213,12 @@ const plain = (text: string, buttons: Button[][]): Message => ({ text, photo: nu
 export const COMMANDS = ["hot", "latest", "english", "japanese", "israel", "usa", "shipmycards", "cases", "onepiece", "prices", "drops", "restocks", "suppliers", "releases", "watchlist", "status", "daily", "settings", "help"] as const satisfies readonly Text[];
 export type Command = (typeof COMMANDS)[number];
 /** With the one that is no page: it makes a key. */
-export const ALL_COMMANDS = [...COMMANDS, "plan", "check", "mail", "invite", "friends", "stock", "urgent", "monitorhealth", "radar", "reminders", "ack", "track", "tracking", "untrack"] as const satisfies readonly Text[];
+export const ALL_COMMANDS = [...COMMANDS, "plan", "orders", "check", "mail", "invite", "friends", "stock", "urgent", "monitorhealth", "radar", "reminders", "ack", "track", "tracking", "untrack"] as const satisfies readonly Text[];
 
 export function menu(w: World): Message {
   const v = voice(w);
   const rows: Command[][] = [["hot", "latest"], ["english", "japanese", "cases"], ["prices", "drops", "restocks"], ["israel", "usa", "shipmycards"], ["onepiece"], ["suppliers", "releases"], ["watchlist", "daily"], ["status", "settings"]];
-  const people: Button[][] = w.friend ? [] : [[{ text: say(w.settings, "plan"), callback_data: "pl" }, { text: say(w.settings, "friends"), callback_data: "fr" }]];
+  const people: Button[][] = w.friend ? [] : [[{ text: say(w.settings, "plan"), callback_data: "pl" }, { text: say(w.settings, "friends"), callback_data: "fr" }], [{ text: say(w.settings, "orders"), callback_data: "or" }]];
   return plain(
     assemble(v, [[`🍥 ${bold(say(w.settings, "menu.title"))}`], [say(w.settings, "menu.lead")], w.data.generated_at ? [`🕐 ${say(w.settings, "menu.updated", { when: v.moment(w.data.generated_at) })}`] : []]),
     [...rows.map((r) => r.map((c) => go(w, c, `l:${c}:0`))), ...people, [{ text: v.t("button.app"), web_app: { url: links.app(w.settings, "cases") }, style: "primary" }], [{ text: say(w.settings, "site"), url: SITE }]],
@@ -225,7 +226,7 @@ export function menu(w: World): Message {
 }
 
 /** What only the owner may do. */
-export const OWNER_ONLY = new Set<string>(["plan", "mail", "invite", "friends"]);
+export const OWNER_ONLY = new Set<string>(["plan", "orders", "mail", "invite", "friends"]);
 export const FRIEND_COMMANDS = ALL_COMMANDS.filter((c) => !OWNER_ONLY.has(c));
 
 export function invitePage(settings: Settings, link: string): Message {

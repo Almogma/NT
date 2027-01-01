@@ -11,6 +11,8 @@ The page `#/orders` shows the owner's orders inside the app, and where things st
 | The orders shown in the app | The D1 database `tcg-ma-orders` in the same account |
 | Where orders are added and changed | The private page on claude.ai, see [PRIVATE.md](PRIVATE.md) |
 
+The Telegram bot reads the same copy once a day for its reminders ([TELEGRAM.md](TELEGRAM.md#reminders-on-orders)), and only its owner gets them.
+
 The app shows a copy. Whoever records an order on the private page has to bring the copy up to date too, as described below. A contact, private reminders and what was known about the store are left out of the copy.
 
 ## How it is locked
