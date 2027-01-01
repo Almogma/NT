@@ -53883,7 +53883,17 @@
     "accepts_paypal": true,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "kontakt@zenocards.com",
+        "source": {
+          "url": "https://zenocards.com/pages/allgemeine-geschaftsbedingungen",
+          "checked_at": "2027-01-01T18:20:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://zenocards.com/products/naruto-card-game-nt-01-booster-display",
@@ -53980,9 +53990,79 @@
           "text_he": "מקבלת Klarna.",
           "quote": null
         }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://zenocards.com/pages/zahlungsmoglichkeiten",
+          "checked_at": "2027-01-01T18:20:00Z",
+          "kind": "retailer_page",
+          "text": "Cards are among the payment methods the shop lists.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://zenocards.com/pages/zahlungsmoglichkeiten",
+          "checked_at": "2027-01-01T18:20:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods the shop lists.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://zenocards.com/pages/zahlungsmoglichkeiten",
+          "checked_at": "2027-01-01T18:20:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among the payment methods the shop lists.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
       }
     ],
-    "terms": [],
+    "terms": [
+      {
+        "url": "https://zenocards.com/pages/allgemeine-geschaftsbedingungen",
+        "checked_at": "2027-01-01T18:20:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order ships once the goods arrive. The pages read do not say when it is charged or what happens when it is late.",
+        "text_he": "הזמנה מוקדמת נשלחת כשהסחורה מגיעה. בעמודים שנקראו לא כתוב מתי מחייבים ומה קורה באיחור.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://zenocards.com/pages/allgemeine-geschaftsbedingungen",
+        "checked_at": "2027-01-01T18:20:00Z",
+        "kind": "retailer_page",
+        "text": "If the maker or wholesaler does not deliver as planned, it may cancel orders in whole or in part, and payments already made are refunded in full.",
+        "text_he": "אם היצרן או הסיטונאי לא מספק כמתוכנן, היא רשאית לבטל הזמנות כולן או חלקן, והתשלום ששולם מוחזר במלואו.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://zenocards.com/policies/refund-policy",
+        "checked_at": "2027-01-01T18:20:00Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days of receiving the goods. The right ends once a sealed product is opened.",
+        "text_he": "אפשר לבטל תוך 14 ימים מקבלת הסחורה. הזכות פוקעת כשפותחים מוצר סגור.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://zenocards.com/policies/refund-policy",
+        "checked_at": "2027-01-01T18:20:00Z",
+        "kind": "retailer_page",
+        "text": "Refunds within 14 days to the same payment method, standard delivery included. The buyer pays the return.",
+        "text_he": "החזר תוך 14 ימים לאותו אמצעי תשלום, כולל המשלוח הרגיל. הקונה משלם על ההחזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
     "discovered_at": "2027-01-01T18:04:00Z",
     "verified_at": "2027-01-01T18:04:00Z"
   }

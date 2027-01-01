@@ -22657,5 +22657,84 @@
     "checked_at": "2027-01-01T04:28:00Z"
    }
   ]
+ },
+ {
+  "supplier": "zeno-cards-de",
+  "checked_at": "2027-01-01T18:25:38Z",
+  "reviews": [
+   {
+    "platform": "trustpilot",
+    "url": "https://nz.trustpilot.com/review/zenocards.com",
+    "rating": 4.3,
+    "scale": 5,
+    "count": 9,
+    "one_star_percent": 0,
+    "themes": [
+     {
+      "topic": "delivery",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe fast delivery.",
+      "text_he": "קונים מתארים משלוח מהיר.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers describe good packing.",
+      "text_he": "קונים מתארים אריזה טובה.",
+      "latest": "2026-10"
+     },
+     {
+      "topic": "cancellation",
+      "direction": "positive",
+      "reports": "one",
+      "text": "One buyer says an order was cancelled free of charge.",
+      "text_he": "קונה אחד מספר שהזמנה בוטלה בלי עלות.",
+      "latest": "2026-06"
+     }
+    ],
+    "checked_at": "2027-01-01T18:25:38Z",
+    "as_of": "2027-01-01T18:25:38Z",
+    "caution": {
+     "en": "Only 9 reviews, all from May to October 2026. None speaks of a pre-order.",
+     "he": "רק 9 ביקורות, כולן ממאי עד אוקטובר 2026. אף אחת לא עוסקת בהזמנה מוקדמת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://zenocards.com/policies/terms-of-service",
+    "checked_at": "2027-01-01T18:04:00Z",
+    "kind": "retailer_page",
+    "text": "Its terms name the owner of a small business without VAT and give an address in Weiterstadt, Germany.",
+    "text_he": "בתנאים שלה מופיעים שם הבעלים של עסק קטן בלי מע\"מ וכתובת בווייטרשטאדט שבגרמניה.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/zenocards.com",
+    "checked_at": "2027-01-01T18:25:38Z",
+    "kind": "third_party_report",
+    "text": "The address zenocards.com was registered on 2026-04-06.",
+    "text_he": "הכתובת zenocards.com נרשמה בתאריך 2026-04-06.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-04-06"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/zenocards.com",
+    "checked_at": "2027-01-01T18:25:38Z",
+    "kind": "third_party_report",
+    "text": "Its site address is less than a year old, from April 2026.",
+    "text_he": "כתובת האתר שלה בת פחות משנה, מאפריל 2026.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
+  "searched": []
  }
 ]
