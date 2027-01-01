@@ -4,6 +4,7 @@ import { SITE, assemble, bold, chunk, hash, headline, joined, line, links, pictu
 import { MISSING, VERDICTS, WARNINGS, measured, readPost } from "./post";
 import { CURRENCIES, DESTINATIONS, DETAILS, FREQUENCIES, dayIn, encode, modeOf, silenced, type Marks, type Settings } from "./settings";
 import { EXTRA } from "./radar";
+import type { Planned } from "./plan";
 import { ships } from "./shipping";
 import { HOT, OPEN, best, englishFirst, isBlister, isCase, isNaruto, orderable, reliable, trusted, usable, vouched, wasOpen } from "./trust";
 import type { Card, Cards, Event, Health, ListedShop } from "./types";
@@ -19,6 +20,8 @@ export interface World {
   recent: Event[];
   /** Asked by a friend and not by the owner. */
   friend?: boolean;
+  /** The owner's buying plan. Never set for a friend. */
+  plan?: Planned | null;
   /** The reader turned on /radar. */
   radar?: boolean;
   delivery: { sent: number; waiting: number; failed: number };
@@ -178,6 +181,7 @@ const texts = {
   "track": ["🎯 Add a radar filter", "🎯 הוספת מסנן מלאי"],
   "tracking": ["📋 My radar filters", "📋 מסנני המלאי שלי"],
   "untrack": ["➖ Remove a radar filter", "➖ הסרת מסנן מלאי"],
+  "plan": ["📐 My buying plan", "📐 תוכנית הקנייה שלי"],
   "check": ["🔎 Check a shop by its link", "🔎 בדיקת חנות לפי קישור"],
   "mail": ["📬 Shops' mails", "📬 מיילים מחנויות"],
   "mail.none": ["Not connected yet. The script in your Google account needs this address, and gives a /mail command to send here.", "עוד לא מחובר. התוכנית שבחשבון Google שלך צריכה את הכתובת הזאת, והיא נותנת פקודת /mail לשלוח לכאן."],
@@ -208,12 +212,12 @@ const plain = (text: string, buttons: Button[][]): Message => ({ text, photo: nu
 export const COMMANDS = ["hot", "latest", "english", "japanese", "israel", "usa", "shipmycards", "cases", "onepiece", "prices", "drops", "restocks", "suppliers", "releases", "watchlist", "status", "daily", "settings", "help"] as const satisfies readonly Text[];
 export type Command = (typeof COMMANDS)[number];
 /** With the one that is no page: it makes a key. */
-export const ALL_COMMANDS = [...COMMANDS, "check", "mail", "invite", "friends", "stock", "urgent", "monitorhealth", "radar", "reminders", "ack", "track", "tracking", "untrack"] as const satisfies readonly Text[];
+export const ALL_COMMANDS = [...COMMANDS, "plan", "check", "mail", "invite", "friends", "stock", "urgent", "monitorhealth", "radar", "reminders", "ack", "track", "tracking", "untrack"] as const satisfies readonly Text[];
 
 export function menu(w: World): Message {
   const v = voice(w);
   const rows: Command[][] = [["hot", "latest"], ["english", "japanese", "cases"], ["prices", "drops", "restocks"], ["israel", "usa", "shipmycards"], ["onepiece"], ["suppliers", "releases"], ["watchlist", "daily"], ["status", "settings"]];
-  const people: Button[][] = w.friend ? [] : [[{ text: say(w.settings, "friends"), callback_data: "fr" }]];
+  const people: Button[][] = w.friend ? [] : [[{ text: say(w.settings, "plan"), callback_data: "pl" }, { text: say(w.settings, "friends"), callback_data: "fr" }]];
   return plain(
     assemble(v, [[`🍥 ${bold(say(w.settings, "menu.title"))}`], [say(w.settings, "menu.lead")], w.data.generated_at ? [`🕐 ${say(w.settings, "menu.updated", { when: v.moment(w.data.generated_at) })}`] : []]),
     [...rows.map((r) => r.map((c) => go(w, c, `l:${c}:0`))), ...people, [{ text: v.t("button.app"), web_app: { url: links.app(w.settings, "cases") }, style: "primary" }], [{ text: say(w.settings, "site"), url: SITE }]],
@@ -221,7 +225,7 @@ export function menu(w: World): Message {
 }
 
 /** What only the owner may do. */
-export const OWNER_ONLY = new Set<string>(["mail", "invite", "friends"]);
+export const OWNER_ONLY = new Set<string>(["plan", "mail", "invite", "friends"]);
 export const FRIEND_COMMANDS = ALL_COMMANDS.filter((c) => !OWNER_ONLY.has(c));
 
 export function invitePage(settings: Settings, link: string): Message {
@@ -313,7 +317,7 @@ export function offerList(w: World, list: Command, asked: number): Message {
     [{ text: v.t("button.app"), web_app: { url: links.app(w.settings, APP_LISTS.has(list) ? list : "all", hash(card.id)) } }],
     menuRow(w),
   ];
-  const message = renderPage(card, w.settings, { rates: w.data.rates, now: w.now, under }, v.lines(lead));
+  const message = renderPage(card, w.settings, { rates: w.data.rates, now: w.now, plan: w.plan, under }, v.lines(lead));
   const extra = list === "watchlist" ? marked(w) : [];
   return extra.some((x) => x.length) ? { ...message, text: `${message.text}\n\n${assemble(v, extra)}` } : message;
 }
@@ -332,7 +336,7 @@ export function card(w: World, id: string, list?: string, page?: string): Messag
   const found = w.data.cards.find((c) => hash(c.id) === id);
   const back: Button[] = [...(list ? [{ text: voice(w).t("button.back"), callback_data: `l:${list}:${page ?? 0}` }] : []), ...menuRow(w)];
   if (!found) return plain(say(w.settings, "gone"), [back]);
-  return renderCard(found, w.settings, { rates: w.data.rates, now: w.now, marks: w.marks, under: [back] });
+  return renderCard(found, w.settings, { rates: w.data.rates, now: w.now, marks: w.marks, plan: w.plan, under: [back] });
 }
 
 export function prices(w: World, product: string | null): Message {

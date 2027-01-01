@@ -2,6 +2,7 @@
 import { PICTURES } from "./pictures";
 import type { Marks, Settings } from "./settings";
 import { about } from "./categories";
+import { judge, planLine, planMark, shortOf, type Planned, type Verdict } from "./plan";
 import { doorLine, doorSum, doorText, type DoorText } from "./door";
 import { ships } from "./shipping";
 import { ONE_PIECE, OPEN, TRUSTED, englishFirst, readLately, trusted } from "./trust";
@@ -33,6 +34,8 @@ export interface Context {
   now?: number;
   /** Made up, for the preview and the test message. */
   example?: boolean;
+  /** The owner's own plan. A friend never has one here. */
+  plan?: Planned | null;
   /** Rows added under the message's own buttons. */
   under?: Button[][];
 }
@@ -251,6 +254,9 @@ export function cardButtons(v: Voice, card: Card, context: Context, category = "
   ];
 }
 
+/** What the plan says of an offer, by the moment that the message speaks at. */
+const verdictOf = (v: Voice, card: Card, { plan, rates = {}, example }: Context): Verdict | null => (example ? null : judge(card, plan, rates, v.now));
+
 const finish = (rows: Button[][], context: Context): Button[][] => [...rows, ...(context.under ?? [])].filter((r) => r.length);
 
 /** One offer as a command shows it. */
@@ -258,7 +264,7 @@ export function renderCard(card: Card, settings: Settings, context: Context = {}
   const v = new Voice(settings, context.rates, context.now);
   const icon = { super_hot: "🔥", hot: "⚡", hot_forwarding: "📮", needs_verification: "🔎" }[card.tier] ?? "🃏";
   const head = `${icon} ${bold(v.site(`opp.tier.${card.tier}`) ?? escape(String(card.tier)))}`;
-  return { text: assemble(v, [[head, card.game === ONE_PIECE ? "🏴‍☠️ One Piece" : null], [card.held ? `⚠️ ${v.site(`opp.gate.${card.held}`) ?? ""}` : null], warning(v, card), ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
+  return { text: assemble(v, [[head, card.game === ONE_PIECE ? "🏴‍☠️ One Piece" : null], [card.held ? `⚠️ ${v.site(`opp.gate.${card.held}`) ?? ""}` : null], warning(v, card), [planLine(v, verdictOf(v, card, context))], ...cardBody(v, card, settings)]), photo: settings.images ? picture(card.product.id, card.product.unit) : null, buttons: finish(cardButtons(v, card, context), context) };
 }
 
 const NOW: Record<string, Word> = {
@@ -321,6 +327,10 @@ function alertButtons(v: Voice, card: Card, context: Context, event: Event): But
   if (event.tags?.includes("radar-only")) return cardButtons(v, card, context, category).slice(0, 2);
   return [[...(buy ? [{ text: v.t("button.to_shop"), url: buy, style: COLOUR[category] ?? ("primary" as const) }] : []), { text: v.t("button.more"), callback_data: `c:${hash(card.id)}` }]];
 }
+/** Under an offer that fits the plan: a way to note that it was bought, so that the next messages know what is left. */
+function boughtRow(v: Voice, card: Card, verdict: Verdict | null): Button[] {
+  return verdict?.is === "fits" || verdict?.is === "maybe" ? [{ text: v.t("plan.button.bought"), callback_data: `pb:${shortOf(card)}:${verdict.count}:${Math.round(verdict.way.total / verdict.count)}` }] : [];
+}
 const MOST_ALSO = 8;
 const MOST_LISTED = 15;
 /** Telegram takes 4,096 signs, and the addresses count until the message is cut. */
@@ -356,14 +366,15 @@ export function renderEvent(event: Event, settings: Settings, context: Context =
   const also = alsoLines(v, event);
   const changes = event.changes?.length ? [bold(v.t("changed")), ...changeLines(v, event.changes, card?.price.currency ?? null)] : [];
   if (card) {
+    const verdict = ended ? null : verdictOf(v, card, context);
     const more = settings.detail === "full" ? cardBody(v, card, settings, true).slice(1).flat().filter((r): r is string => Boolean(r) && r !== FOLD) : [];
-    const text = assemble(v, [marks, ended || context.example ? [] : warning(v, card), alertLines(v, event, card, settings, ended), more.length ? [FOLD, ...more] : [], also]);
+    const text = assemble(v, [marks, ended || context.example ? [] : warning(v, card), [planLine(v, verdict)], alertLines(v, event, card, settings, ended), more.length ? [FOLD, ...more] : [], also]);
     const photo = settings.images ? picture(card.product.id, card.product.unit) : null;
     return {
       text,
       photo,
       large: photo !== null && length(text) <= CAPTION,
-      buttons: finish(alertButtons(v, card, context, event), context),
+      buttons: finish([...alertButtons(v, card, context, event), boughtRow(v, card, verdict)], context),
     };
   }
   const shop = supplier ? [...shopLines(v, supplier), shippingLine(v, supplier)] : [];
@@ -399,7 +410,7 @@ export function renderPage(card: Card, settings: Settings, context: Context, hea
       [head],
       warning(v, card),
       [`${bold(joined([product.code && v.keep(escape(product.code)), v.unit(product.unit), v.language(product)]) || v.keep(escape(product.name)))}`],
-      [amount ? `💰 ${v.price(amount, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && against(v, card), doorLine(v, card)],
+      [amount ? `💰 ${v.price(amount, price.ils)}${price.kind === "deposit" ? ` · ${v.t("price.deposit")}` : ""}` : `💰 ${v.t("price.none")}`, amount && against(v, card), doorLine(v, card), planLine(v, verdictOf(v, card, context))],
       shop ? [`🏪 ${bold(shopName(v, shop.name))}${shop.country ? ` · ${v.country(shop.country) ?? ""}` : ""}`, score === null ? null : `🛡 ${meter(score)} ${v.keep(`${score}/100`)}`] : [],
       [shippingLine(v, card.shipping), `📦 ${v.stateOf(card)}`, purchase.deadline ? `⏰ ${v.t("deadline", { date: v.day(purchase.deadline) })}` : null],
       [`🕐 ${v.t("checked", { when: v.moment(card.verification.verified_at) })}`],
@@ -416,7 +427,7 @@ export function renderBundle(events: Event[], settings: Settings, context: Conte
   const rows = shown.map((e, i) => {
     const { icon } = v.category(e.category);
     if (!e.card) return `${i + 1}. ${icon} ${headline(v, e)}`;
-    return `${i + 1}. ${icon} ${line(v, e.card)}${doorSum(v, e.card) ? ` · ${doorSum(v, e.card)}` : ""}`;
+    return `${i + 1}. ${icon} ${line(v, e.card)}${[doorSum(v, e.card), planMark(v, verdictOf(v, e.card, context))].filter(Boolean).map((x) => ` · ${x}`).join("")}`;
   });
   const open = shown.flatMap((e, i): Button[] => {
     if (e.card && e.tags?.includes("radar-only") && web(e.card.url)) return [{ text: `${i + 1}`, url: e.card.url }];

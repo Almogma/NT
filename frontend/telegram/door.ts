@@ -6,7 +6,7 @@ import { taxedTogether } from "../src/ways";
 import type { Card } from "./types";
 import type { Voice } from "./words";
 
-export function doorOf(card: Card, ilsPer: Record<string, number>): Door | null {
+export function doorOf(card: Card, ilsPer: Record<string, number>, units = 1): Door | null {
   const { price, product, supplier, shipping } = card;
   if (price.minor === null || !price.currency) return null;
   const whole = price.currency === "JPY" || price.currency === "KRW";
@@ -15,7 +15,7 @@ export function doorOf(card: Card, ilsPer: Record<string, number>): Door | null 
   // The bot's file has rates for the reader's currencies only. For any other, such as zloty, the card brings its own price in shekels.
   const own = price.ils && amount ? { [price.currency]: price.ils / amount } : {};
   return toDoor({
-    price: { amount, currency: price.currency }, deposit: price.kind === "deposit", unit: product.unit,
+    price: { amount, currency: price.currency }, deposit: price.kind === "deposit", unit: product.unit, units,
     product: { language: product.language as Language, units: product.holds ?? [] },
     shop: {
       country, israel: { true: "confirmed", false: "no", null: null }[`${ships(shipping.israel)}`] as "confirmed" | "no" | null, rates: shipping.rates ?? [],
@@ -25,7 +25,7 @@ export function doorOf(card: Card, ilsPer: Record<string, number>): Door | null 
 }
 
 /** In the reader's currency, or in shekels when it has no rate. */
-const cash = (v: Voice, ils: number | null): string => v.about(ils) ?? v.money({ minor: Math.round(ils ?? 0) * 100, currency: "ILS" });
+export const cash = (v: Voice, ils: number | null): string => v.about(ils) ?? v.money({ minor: Math.round(ils ?? 0) * 100, currency: "ILS" });
 const part = (v: Voice, key: string): string => v.site(`door.part.${key}`)!;
 export const wayName = (v: Voice, { way }: DoorWay): string => v.site(`door.way.${way}`)!;
 export const without = (v: Voice, { missing }: DoorWay): string => v.list(missing.map((k) => part(v, k)));
