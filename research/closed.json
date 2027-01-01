@@ -806,5 +806,13 @@
   {
     "host": "hobbyradar.es",
     "reason": "Its legal notice bars robots, crawlers and data mining without written permission."
+  },
+  {
+    "host": "sleevedupcardshop.com",
+    "reason": "Its terms bar robots, scraping and AI tools."
+  },
+  {
+    "host": "klakie.com",
+    "reason": "Its terms ask not to use bots to buy items or copy the site."
   }
 ]
