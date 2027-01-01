@@ -22,6 +22,7 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 | `trust.ts` | Which shops count as reliable (score 70 or more), which One Piece offers belong here, and the order of every list. |
 | `app/`, `../tg/` | The designed page that opens inside Telegram: `https://almogma.github.io/NT/tg/`. It reads `cards.json` and holds nothing private. |
 | `plan.ts`, `planpage.ts` | The owner's buying plan: whether an offer fits it and how many to buy, and the page `/plan`. |
+| `orders.ts`, `orderspage.ts` | Reminders on the owner's orders, and the page `/orders`. |
 | `door.ts` | The price to the owner's door in every push, by the same sums as the site (`src/door.ts`, see [PURCHASING.md](PURCHASING.md)). |
 | `mail.ts` | Turns the headings of shops' "back in stock" mails into a push. |
 | `check.ts` | Answers "may I pay at this shop?" for a link, and follows up on shops without a score. |
@@ -59,6 +60,22 @@ The bot `tcg_ma_bot` is the site on a phone: the same offers, shops, prices and 
 - **What was bought** is noted with "I bought it" under the message, or `/plan bought box <count> <sum>`, and is taken off the count and the budget. Nothing else tells the bot of an order: not the private page, and not the shop. The plan counts only what is noted here.
 - **Private:** the plan and the purchases are in the bot's database, in the table `meta` (`plan`, `plan_bought:…`), and nowhere else. Friends have no such command, and their messages never mention it.
 
+## Reminders on orders
+
+Once a day, from 10:00 in Israel and never in quiet hours, the Worker reads the orders and sends what is due. Nothing has to be turned on: an order that is recorded for the first time is announced with the days of its reminders.
+
+| Reminder | When | Until |
+| --- | --- | --- |
+| The allocation is not confirmed | 60, 30, 14 and 7 days before the release | The order says it is confirmed |
+| Shipping is not paid | Every 3 days once its price is known, or every 7 days from the confirmed allocation while it is not | It is paid, or the goods were sent |
+| The last day to dispute the payment (`disputeBy`) | 30, 14, 7, 3 and 1 days before, and on the day | The goods arrived or the money came back |
+
+- **The source is the copy of the orders** in the database `tcg-ma-orders` ([ORDERS.md](ORDERS.md)), which the Worker has as `ORDERS` and only reads. So a change on the private page counts here once the copy was brought up to date.
+- **A press settles a reminder**, under the message or on `/orders`, and can be taken back. Such a mark stays in the bot's own table `meta` (`order:<hash>:<kind>`) and does not change the order. A confirmed allocation starts the reminder about shipping.
+- **A day that was missed is made up for once.** When the orders cannot be read for a day, the bot says so once.
+- **Private:** friends have no such command, button or message, and a press from a friend is refused.
+- What was noted with "I bought it" gives no reminder until the order itself is recorded, because it has no number and no day of payment.
+
 ## A shop by its link
 
 Send the bot a link to a shop, or `/check example.com`. The answer has the score, the warning signs with their sources, and an advice: fine to pay by card or PayPal, only with care, do not pay, or not enough is known. The advice follows fixed rules (`advise` in `backend/ntintel/asked.py`) and is made with every pass, in `shops.json` on `live-data`. Here a low score is told, unlike in every list. The shop is found by its registered domain, so an address that only contains a shop's name is not that shop.
@@ -73,7 +90,7 @@ Send the bot a link to a shop, or `/check example.com`. The answer has the score
 
 - **Who may use it:** the owner's chat, and friends whom the owner let in. The chat becomes the owner's with a link that works once and for a short time. The database holds only the hash of that link.
 - **English first:** in every list, round-up and bundle, offers in English stand before the rest (`englishFirst` in `trust.ts`), by the owner's wish of 30 December 2026. French and Japanese offers are not hidden, and none of the two stands before the other. Only a sort by price that the reader chose, dates and urgency go before it.
-- **Friends:** `/invite` makes a link that lets in one friend, once, within 24 hours; the database holds only its hash. The owner is told who came, and `/friends` lists and removes them, with all that is kept of them. A friend gets the same news, lists and commands, with settings, marks, queue and stock alerts of their own (`FriendStore` in `store.ts`). `/plan`, `/mail`, `/invite` and `/friends` stay with the owner (`OWNER_ONLY` in `screens.ts`), and news with the tag `owner-only` is never passed on. At most ten friends (`MOST_FRIENDS`). The owner is served first in every run. Who blocks the bot gets nothing until they write to it again. While an invite is open, somebody who writes to the bot without its link is not turned away: the owner is asked once, with buttons to approve or refuse (`knock` in `worker.ts`, at most five waiting at a time). Approving uses up one invite. A new friend's first screens are a welcome, the menu and a round-up of what can be ordered now.
+- **Friends:** `/invite` makes a link that lets in one friend, once, within 24 hours; the database holds only its hash. The owner is told who came, and `/friends` lists and removes them, with all that is kept of them. A friend gets the same news, lists and commands, with settings, marks, queue and stock alerts of their own (`FriendStore` in `store.ts`). `/plan`, `/orders`, `/mail`, `/invite` and `/friends` stay with the owner (`OWNER_ONLY` in `screens.ts`), and news with the tag `owner-only` is never passed on. At most ten friends (`MOST_FRIENDS`). The owner is served first in every run. Who blocks the bot gets nothing until they write to it again. While an invite is open, somebody who writes to the bot without its link is not turned away: the owner is asked once, with buttons to approve or refuse (`knock` in `worker.ts`, at most five waiting at a time). Approving uses up one invite. A new friend's first screens are a welcome, the menu and a round-up of what can be ordered now.
 - **Who may call it:** Telegram, apart from the two signed ways below. Each of its calls carries a secret that follows from the token.
 - **Secrets:** `TELEGRAM_BOT_TOKEN`, `ADDRESS` (where Telegram finds the Worker; it names its owner's Cloudflare account), and `GITHUB_TOKEN` if wanted, are secrets of the Worker. They are never in this repository, in a log or in an error.
 - **Shops' mails:** `POST /mail` takes them from a script in the owner's own Google account ([MAIL.md](MAIL.md)), with a key that the script makes and nobody sees; `/mail` takes its fingerprint. The database holds that fingerprint, of each mail its id and time, and of the last one that was not passed on the sender's domain. In quiet hours it also holds the sender and the subject, until the mail is told in the morning; at most twenty. Only a shop scored 70 or more is told of. The sender and the subject are strangers' text: escaped, cut to 200 signs, and never a link. The button leads to the product or the shop at the address in our own data.
