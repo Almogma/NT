@@ -3036,7 +3036,7 @@
       "evidence": [
         {
           "url": "https://www.jumanjigames.it/page/shipping-policy",
-          "checked_at": "2026-12-23T22:26:00Z",
+          "checked_at": "2027-01-01T04:28:00Z",
           "kind": "retailer_page",
           "text": "The shipping policy describes only delivery within Italy and does not mention Israel.",
           "text_he": "מדיניות המשלוחים מתארת רק משלוח בתוך איטליה ולא מזכירה את ישראל.",
@@ -3046,18 +3046,32 @@
       "carriers": [],
       "cost": {
         "url": "https://www.jumanjigames.it/page/shipping-policy",
-        "checked_at": "2026-12-23T22:26:00Z",
+        "checked_at": "2027-01-01T04:28:00Z",
         "kind": "retailer_page",
         "text": "€5 within Italy, free from €30.",
         "text_he": "5 אירו בתוך איטליה, חינם מ-30 אירו.",
         "quote": null
       },
       "israel_rate": null,
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://www.jumanjigames.it/page/shipping-policy",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "Usually 1 to 2 working days inside Italy after dispatch. An order with a pre-order item leaves only when everything is in.",
+        "text_he": "בדרך כלל 1 עד 2 ימי עבודה בתוך איטליה מרגע השליחה. הזמנה שיש בה מוצר בהזמנה מוקדמת יוצאת רק כשהכול הגיע.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": {
+        "url": "https://www.jumanjigames.it/page/shipping-policy",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "A tracking number is sent by email.",
+        "text_he": "מספר מעקב נשלח במייל.",
+        "quote": null
+      }
     },
     "payments": [
       {
@@ -3080,6 +3094,17 @@
           "text": "Accepts credit cards.",
           "text_he": "מקבלים כרטיס אשראי.",
           "quote": "Acquista con Carta di Credito o Paypal."
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://www.jumanjigames.it/page/payment-policy",
+          "checked_at": "2027-01-01T04:28:00Z",
+          "kind": "retailer_page",
+          "text": "Cash on delivery, without a fee.",
+          "text_he": "תשלום במזומן בעת המסירה, בלי תוספת.",
+          "quote": null
         }
       }
     ],
@@ -5080,11 +5105,11 @@
       "status": "international_unconfirmed",
       "evidence": [
         {
-          "url": "https://jctstore.jp/en",
-          "checked_at": "2026-12-23T03:07:00Z",
+          "url": "https://jctstore.jp/en/shipping-payment",
+          "checked_at": "2026-12-30T14:44:00Z",
           "kind": "retailer_page",
-          "text": "Israel is not in the list of destinations, but the shop says it ships beyond that list.",
-          "text_he": "ישראל לא ברשימת היעדים, אבל בחנות כתוב שהם שולחים גם מעבר לרשימה.",
+          "text": "Israel is not in the list of destinations, but the shop says it also ships beyond that list and shows the cost in the cart.",
+          "text_he": "ישראל לא ברשימת היעדים, אבל כתוב שהחנות שולחת גם מעבר לרשימה ומציגה את המחיר בעגלה.",
           "quote": null
         }
       ],
@@ -5093,17 +5118,31 @@
         "Air Packet"
       ],
       "cost": {
-        "url": "https://jctstore.jp/en",
-        "checked_at": "2026-12-24T04:30:02Z",
+        "url": "https://jctstore.jp/en/shipping-payment",
+        "checked_at": "2026-12-30T14:44:00Z",
         "kind": "retailer_page",
         "text": "Free tracked shipping on orders over ¥10,000. Israel is not named.",
         "text_he": "משלוח חינם עם מעקב בהזמנה מעל 10,000 ין. ישראל לא מוזכרת.",
         "quote": null
       },
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://jctstore.jp/en/shipping-payment",
+        "checked_at": "2026-12-30T14:44:00Z",
+        "kind": "retailer_page",
+        "text": "Leaves 3 to 7 business days after payment. Air Packet takes about 1 to 2 weeks to Europe and North America.",
+        "text_he": "יוצא 3 עד 7 ימי עסקים אחרי התשלום. Air Packet לוקח בערך שבוע עד שבועיים לאירופה ולצפון אמריקה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
-      "insurance": null,
+      "insurance": {
+        "url": "https://jctstore.jp/en/shipping-payment",
+        "checked_at": "2026-12-30T14:44:00Z",
+        "kind": "retailer_page",
+        "text": "Only EMS covers loss and damage, up to ¥2,000,000. The standard Air Packet has no cover.",
+        "text_he": "רק EMS מכסה אובדן ונזק, עד 2,000,000 ין. ב-Air Packet הרגיל אין כיסוי.",
+        "quote": null
+      },
       "tracking": {
         "url": "https://jctstore.jp/wholesale",
         "checked_at": "2026-12-23T20:01:29Z",
@@ -5171,6 +5210,28 @@
           "text": "The wholesale page accepts bank transfer.",
           "text_he": "בעמוד הסיטונאות אפשר לשלם ב: העברה בנקאית.",
           "quote": "Card, Wise or bank transfer."
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://jctstore.jp/en/shipping-payment",
+          "checked_at": "2026-12-30T14:44:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is accepted.",
+          "text_he": "מקבלת Apple Pay.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://jctstore.jp/en/shipping-payment",
+          "checked_at": "2026-12-30T14:44:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is accepted.",
+          "text_he": "מקבלת Google Pay.",
+          "quote": null
         }
       }
     ],
@@ -29404,41 +29465,74 @@
       "status": "no",
       "evidence": [
         {
-          "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
-          "checked_at": "2026-12-24T15:19:25Z",
+          "url": "https://www.ilcovodelnerd.com/politiche-spese-e-tempi-di-spedizione/",
+          "checked_at": "2027-01-01T04:28:00Z",
           "kind": "retailer_page",
-          "text": "It ships to Italy and Europe. Israel is not among its destinations.",
-          "text_he": "היא שולחת לאיטליה ולאירופה. ישראל לא בין היעדים.",
+          "text": "Ships to Italy and to 21 named European countries. Israel is not among them.",
+          "text_he": "שולחת לאיטליה ול-21 מדינות באירופה שמופיעות בשמן. ישראל לא ביניהן.",
           "quote": null
         }
       ],
-      "carriers": [],
+      "carriers": [
+        "DHL Express",
+        "GLS",
+        "InPost"
+      ],
       "cost": {
-        "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
-        "checked_at": "2026-12-24T15:19:25Z",
+        "url": "https://www.ilcovodelnerd.com/politiche-spese-e-tempi-di-spedizione/",
+        "checked_at": "2027-01-01T04:28:00Z",
         "kind": "retailer_page",
-        "text": "EUR 24.90 to Europe with DHL Express.",
-        "text_he": "24.90 אירו לאירופה עם DHL Express.",
+        "text": "EUR 24.90 to Europe with DHL Express, for any weight. Inside mainland Italy EUR 5.90, free from EUR 79.",
+        "text_he": "24.90 אירו לאירופה עם DHL Express, בכל משקל. בתוך איטליה היבשתית 5.90 אירו, חינם מ-79 אירו.",
         "quote": null
       },
-      "delivery_time": null,
+      "delivery_time": {
+        "url": "https://www.ilcovodelnerd.com/politiche-spese-e-tempi-di-spedizione/",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders leave within 48 to 72 working days of the release, in the page's own words.",
+        "text_he": "לפי העמוד, הזמנות מוקדמות יוצאות תוך 48 עד 72 ימי עבודה מההשקה.",
+        "quote": null
+      },
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null,
+      "tracking": {
+        "url": "https://www.ilcovodelnerd.com/politiche-spese-e-tempi-di-spedizione/",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "A tracking message is sent for parcels with GLS.",
+        "text_he": "נשלחת הודעת מעקב על חבילות עם GLS.",
+        "quote": null
+      },
       "europe": {
         "answer": "yes",
-        "netherlands": null,
+        "netherlands": "yes",
         "evidence": [
           {
-            "url": "https://www.ilcovodelnerd.com/shop/prodotti-sigillati/naruto-card-game/box-naruto-card-game-nt-01-enter-naruto-uzumaki-eng/",
-            "checked_at": "2026-12-24T15:19:25Z",
+            "url": "https://www.ilcovodelnerd.com/politiche-spese-e-tempi-di-spedizione/",
+            "checked_at": "2027-01-01T04:28:00Z",
             "kind": "retailer_page",
-            "text": "Ships to Italy and Europe, for EUR 24.90 with DHL Express. The page does not say which countries.",
-            "text_he": "שולחת לאיטליה ולאירופה, ב-24.90 אירו עם DHL Express. העמוד לא מפרט לאילו מדינות."
+            "text": "Lists 21 European countries, the Netherlands among them, for EUR 24.90 with DHL Express.",
+            "text_he": "מפרטת 21 מדינות באירופה, וביניהן הולנד, ב-24.90 אירו עם DHL Express."
           }
         ]
-      }
+      },
+      "rates": [
+        {
+          "to": "NL",
+          "price": {
+            "amount": 24.9,
+            "currency": "EUR"
+          },
+          "from": null,
+          "up_to": null,
+          "up_to_kg": null,
+          "url": "https://www.ilcovodelnerd.com/politiche-spese-e-tempi-di-spedizione/",
+          "checked_at": "2027-01-01T04:28:00Z",
+          "kind": "retailer_page"
+        }
+      ]
     },
     "payments": [
       {
@@ -29471,6 +29565,28 @@
           "kind": "retailer_page",
           "text": "Bank transfer is among the payment methods the shop lists.",
           "text_he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.ilcovodelnerd.com/politiche-spese-e-tempi-di-spedizione/",
+          "checked_at": "2027-01-01T04:28:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods shown on the shipping page.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום בעמוד המשלוחים.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.ilcovodelnerd.com/politiche-spese-e-tempi-di-spedizione/",
+          "checked_at": "2027-01-01T04:28:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among the payment methods shown on the shipping page.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום בעמוד המשלוחים.",
           "quote": null
         }
       }
@@ -33628,6 +33744,14 @@
         "kind": "retailer_page",
         "text": "The box page shows 163 pre-orders available. The shop shows prices in francs, euros and dollars, by the visitor's choice.",
         "text_he": "בעמוד הבוקס כתוב שיש 163 להזמנה מוקדמת. החנות מציגה מחירים בפרנקים, באירו ובדולר, לפי בחירת המבקר.",
+        "quote": null
+      },
+      {
+        "url": "https://www.kantgame21.com/refund-policy/",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "The refund page now gives an address in Chiasso, while the address on file is in Vacallo.",
+        "text_he": "בעמוד ההחזרות מופיעה עכשיו כתובת בקיאסו, בעוד שהכתובת הרשומה כאן היא בוואקאלו.",
         "quote": null
       }
     ],
@@ -53476,5 +53600,168 @@
     ],
     "discovered_at": "2026-12-31T18:08:00Z",
     "verified_at": "2026-12-31T18:08:00Z"
+  },
+  {
+    "id": "yasuee",
+    "name": "Yasuee",
+    "country": "US",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://yasuee.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "sell@yasuee.com",
+        "source": {
+          "url": "https://yasuee.com/ReturnPolicy",
+          "checked_at": "2027-01-01T04:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://yasuee.com/ip/naruto",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "Lists Bandai's three Naruto starter decks at $16.98 each, all sold out. No booster box is listed.",
+        "text_he": "מציגה את שלוש חפיסות ההתחלה של נארוטו של Bandai ב-16.98 דולר כל אחת, כולן אזלו. אין שם בוקס.",
+        "quote": null
+      },
+      {
+        "url": "https://yasuee.com/",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "Sells anime figures, trading cards and building sets. It names Yasuee LLC, City of Industry, California, and links to a sister site in Hong Kong.",
+        "text_he": "מוכרת פיגורות אנימה, קלפים וערכות בנייה. מציינת את Yasuee LLC, City of Industry, קליפורניה, ומקשרת לאתר אחות בהונג קונג.",
+        "quote": null
+      },
+      {
+        "url": "https://yasuee.com/CustomerReview",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "Shows 4.9 of 5 from 148 reviews that it collects itself. Members get credit for writing one, and those read are about figures, not cards.",
+        "text_he": "מציגה 4.9 מתוך 5 לפי 148 ביקורות שהיא אוספת בעצמה. חברים מקבלים זיכוי על כתיבה, ואלה שנקראו הן על פיגורות ולא על קלפים.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "City of Industry",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://yasuee.com/ip/naruto"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://yasuee.com/shipping"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://yasuee.com/ReturnPolicy"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://yasuee.com/shipping",
+          "checked_at": "2027-01-01T04:28:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page covers only the 50 US states and Washington DC, and does not mention Israel.",
+          "text_he": "עמוד המשלוחים מתאר רק את 50 המדינות בארה\"ב ואת וושינגטון DC, ולא מזכיר את ישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [
+        "USPS"
+      ],
+      "cost": {
+        "url": "https://yasuee.com/shipping",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "Inside the US from $2.99, free from $100.",
+        "text_he": "בתוך ארה\"ב החל מ-2.99 דולר, חינם מ-100 דולר.",
+        "quote": null
+      },
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://yasuee.com/shipping",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "US territories and military addresses are excluded.",
+        "text_he": "לא נשלח לטריטוריות של ארה\"ב ולכתובות צבאיות.",
+        "quote": null
+      },
+      "insurance": null,
+      "tracking": {
+        "url": "https://yasuee.com/shipping",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "Every order is sent with tracking.",
+        "text_he": "כל הזמנה נשלחת עם מעקב.",
+        "quote": null
+      },
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://yasuee.com/shipping",
+            "checked_at": "2027-01-01T04:28:00Z",
+            "kind": "retailer_page",
+            "text": "Ships to the 50 US states and Washington DC.",
+            "text_he": "שולחת ל-50 המדינות בארה\"ב ולוושינגטון DC.",
+            "quote": null
+          }
+        ]
+      },
+      "origins": [
+        {
+          "country": "US",
+          "city": null,
+          "scope": null,
+          "url": "https://yasuee.com/shipping",
+          "checked_at": "2027-01-01T04:28:00Z",
+          "kind": "retailer_page",
+          "text": "Orders leave from the United States.",
+          "text_he": "ההזמנות יוצאות מארה\"ב.",
+          "quote": null
+        }
+      ]
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://yasuee.com/TermsConditions",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled for free within 3 days. After that, before shipping, a refund to the card costs 5%.",
+        "text_he": "הזמנה מוקדמת אפשר לבטל בחינם תוך 3 ימים. אחר כך, לפני המשלוח, החזר לכרטיס עולה 5%.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://yasuee.com/ReturnPolicy",
+        "checked_at": "2027-01-01T04:28:00Z",
+        "kind": "retailer_page",
+        "text": "Returns within 14 days of delivery for sealed, unused items. A refund to the card costs 15% and return shipping.",
+        "text_he": "החזרה תוך 14 יום מהמסירה למוצר סגור ולא משומש. החזר לכרטיס עולה 15% ודמי משלוח חזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-01T04:28:00Z",
+    "verified_at": "2027-01-01T04:28:00Z"
   }
 ]
