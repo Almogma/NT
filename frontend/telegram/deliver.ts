@@ -1,6 +1,6 @@
 /** Every minute: read the news, send what the owner asked for, and notice when the monitoring stops. */
 import { TelegramError, body, outgoing, type Call } from "./api";
-import { judge as measure } from "./plan";
+import { great, judge as measure } from "./plan";
 import { matchesTracking } from "./tracking";
 import { EXTRA, opening } from "./radar";
 import { renderBundle, renderEvent, type Message } from "./render";
@@ -195,8 +195,8 @@ export async function deliver(to: Sender, world: World, radarSince = NaN, meta: 
   if (to.resting?.()) return void (await store.settle(due.map((d) => failed(d, WAITS, now, false)), now));
 
   due.sort((a, b) => a.event.priority - b.event.priority || englishFirst(a.event.card, b.event.card) || a.event.at.localeCompare(b.event.at));
-  /** What fits the plan is what the owner waits for, so it never hides inside a long message. */
-  const fitting = ({ card, at }: Event): boolean => Boolean(card) && measure(card!, world.plan, world.data.rates, Date.parse(at))?.is === "fits";
+  /** A great price by the plan is what the owner waits for, so it never hides inside a long message. */
+  const fitting = ({ card, at }: Event): boolean => Boolean(card) && great(measure(card!, world.plan, world.data.rates, Date.parse(at)));
   const single = due.length > ONE_BY_ONE ? due.filter((d) => d.event.critical || fitting(d.event)) : due;
   const together = due.filter((d) => !single.includes(d));
   /** What Telegram has is written down, or it would come again. */

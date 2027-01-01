@@ -31,21 +31,77 @@ const toDoor = (card: Card, n: number): number => doorOf(card, RATES, n)!.ways[0
 test("an offer fits up to the number, the budget and the shop's own limit", () => {
   const card = offer();
   const b = { max: 1000, count: 3 };
-  expect(look(card, planned({ b }))).toMatchObject({ is: "fits", count: 3, bounded: true });
+  expect(look(card, planned({ b }))).toMatchObject({ is: "fits", count: 3, counted: true, ceiling: null });
   expect(look(offer({ purchase: { max_per_customer: 1 } }), planned({ b }))).toMatchObject({ is: "fits", count: 1 });
   expect(look(offer({ purchase: { quantity: 2 } }), planned({ b }))).toMatchObject({ is: "fits", count: 2 });
   // To the cent: two fit a budget of exactly what two cost.
   const two = Math.ceil(toDoor(card, 2) * 100) / 100;
   expect(look(card, planned({ b, budget: two }))).toMatchObject({ is: "fits", count: 2 });
   expect(look(card, planned({ b, budget: two - 1 }))).toMatchObject({ is: "fits", count: 1 });
-  expect(look(card, planned({ b: { max: 1000, count: null } }))).toMatchObject({ is: "fits", bounded: false });
+  expect(look(card, planned({ b: { max: 1000, count: null } }))).toMatchObject({ is: "fits", count: 1, counted: false, ceiling: null });
+});
+
+test("two prices make a great band, one to consider, and one around the highest", () => {
+  const card = offer();
+  const one = toDoor(card, 1);
+  const at = (great: number, max: number, count: number | null = null) => look(card, planned({ b: { great, max, count } }));
+  expect(at(one + 1, one * 2)).toMatchObject({ is: "fits", band: "great", counted: false, ceiling: null });
+  expect(at(one - 1, one * 2)).toMatchObject({ is: "fits", band: "consider" });
+  expect(at(one / 2, one * 1.02)).toMatchObject({ is: "fits", band: "edge" });
+  expect(at(one / 2, one * 0.98)).toMatchObject({ is: "fits", band: "edge" });
+  expect(at(one / 2, one * 0.9)).toMatchObject({ is: "dear" });
+  // One limit has no such edge.
+  expect(look(card, planned({ b: { max: one * 0.98, count: null } }))).toMatchObject({ is: "dear" });
+  const event: Event = { ...exampleEvent("new_preorder", new Date(NOW)), card };
+  const said = (great: number, max: number) => renderEvent(event, DEFAULTS, { rates: RATES, plan: planned({ b: { great, max, count: null } }) }).text.split("\n")[0]!;
+  expect(said(one + 1, one * 2)).toContain("מחיר מצוין לפי התוכנית</b>");
+  expect(said(one - 1, one * 2)).toContain("שווה לשקול לפי התוכנית</b>");
+  expect(said(one / 2, one)).toContain("כנראה יקר מדי לתוכנית</b>");
+  for (const text of [said(one + 1, one * 2), said(one - 1, one * 2), said(one / 2, one)]) expect(text).not.toMatch(/לקנות|undefined|NaN|\{/);
+});
+
+test("an offer that leaves too little for the rest of the plan says so", () => {
+  const card = offer();
+  const [one, two] = [toDoor(card, 1), toDoor(card, 2)];
+  const c = { great: 6000, max: 9000, count: 1 };
+  const b = { great: one / 2, max: one * 2, count: 2 };
+  // Two leave enough for the case.
+  expect(look(card, planned({ b, c, budget: 6000 + two }))).toMatchObject({ band: "consider", count: 2, short: 0 });
+  // One leaves enough for the case and the other box at a great price, and two do not.
+  const between = planned({ b, c, budget: 6000 + Math.max(one + one / 2, two - 1) });
+  expect(look(card, between)).toMatchObject({ band: "consider", short: 0 });
+  const short = planned({ b, c, budget: 6000 + one });
+  expect(look(card, short)).toMatchObject({ band: "consider", count: 1 });
+  expect((look(card, short) as { short: number }).short).toBeCloseTo(one / 2, 1);
+  const said = (plan: Planned) => renderEvent({ ...exampleEvent("new_preorder", new Date(NOW)), card }, DEFAULTS, { rates: RATES, plan }).text;
+  expect(said(short)).toMatch(/אחרי הקנייה יחסרו .*להשלמת שאר התוכנית/);
+  expect(said(planned({ b, c, budget: 60000 }))).not.toContain("יחסרו");
+  expect(said(planned({ b, c }))).not.toContain("יחסרו");
+});
+
+test("with a budget and no number, the offer says how many the budget can pay for", () => {
+  const b = { max: 1000, count: null };
+  const ceiling = (budget: number, card = offer(), bought: Planned["bought"] = []) => (look(card, planned({ b, budget }, bought)) as { ceiling: number }).ceiling;
+  const n = ceiling(50000);
+  expect(look(offer(), planned({ b, budget: 50000 }))).toMatchObject({ is: "fits", count: 1, counted: false });
+  expect(n).toBeGreaterThan(12);
+  expect(toDoor(offer(), n)).toBeLessThanOrEqual(50000);
+  expect(Math.min(...doorOf(offer(), RATES, n + 1)!.ways.map((w) => w.total))).toBeGreaterThan(50000);
+  expect(ceiling(50000, offer({ purchase: { max_per_customer: 4 } }))).toBe(4);
+  expect(ceiling(50000, offer(), [{ id: "1", unit: "c", count: 2, ils: 49000, at: 1 }])).toBeLessThan(3);
+  const text = renderEvent({ ...exampleEvent("new_preorder", new Date(NOW)), card: offer() }, DEFAULTS, { rates: RATES, plan: planned({ b, budget: 50000 }) }).text;
+  expect(text).toContain(`התקציב שנשאר מספיק לכל היותר ל-${n}`);
+  expect(text).not.toContain("לקנות");
+  // A shop that takes no order of one is measured at its smallest.
+  expect(look(offer({ shipping: { minimum: { amount: null, boxes: 3 } } }), planned({ b, budget: 50000 }))).toMatchObject({ count: 3 });
 });
 
 test("what was bought is taken off the number and the budget", () => {
   const b = { max: 1000, count: 3 };
   const bought = [{ id: "1", unit: "b" as const, count: 2, ils: 900, at: 1 }];
   expect(look(offer(), planned({ b }, bought))).toMatchObject({ is: "fits", count: 1 });
-  expect(look(offer(), planned({ b: { max: 1000, count: 2 } }, bought))).toEqual({ is: "done" });
+  // At least two were wanted. They are there, and a further one is still measured.
+  expect(look(offer(), planned({ b: { max: 1000, count: 2 } }, bought))).toMatchObject({ is: "fits", count: 1, counted: false, wanted: true });
   expect(look(offer(), planned({ b, budget: 1000 }, bought))).toEqual({ is: "budget", left: 100 });
   expect(look(offer(), planned({ b, budget: 900 }, bought))).toEqual({ is: "budget", left: 0 });
 });
@@ -97,7 +153,9 @@ test("the plan is read in Hebrew and English, and anything unclear changes nothi
   expect(readPlan("בוקס 800 ללא", { ...NO_PLAN, b })?.plan).toEqual({ b: { max: 800, count: null } });
   expect(readPlan("קייס ללא תקציב ללא", NO_PLAN)?.plan).toEqual({ c: null, budget: null });
   expect(readPlan("קניתי בוקס 2 1,800", NO_PLAN)).toEqual({ plan: {}, bought: [{ unit: "b", count: 2, ils: 1800 }] });
-  for (const bad of ["", "בוקס", "900", "בוקס אלף", "בוקס 900 1.5", "בוקס 900 4 5", "בוקס -5", "בוקס 0", "תקציב", "קניתי בוקס 2", "קניתי 2 בוקס 100", "בוקס 900 שלום", "תקציב 1e9", "constructor 5"]) expect(readPlan(bad, NO_PLAN), bad).toBeNull();
+  expect(readPlan("קייס 2,000-3,000 בוקס 100", NO_PLAN)?.plan).toEqual({ c: { great: 2000, max: 3000, count: null }, b: { max: 100, count: null } });
+  expect(readPlan("קייס 2000 - 3000 2", NO_PLAN)?.plan).toEqual({ c: { great: 2000, max: 3000, count: 2 } });
+  for (const bad of ["", "קייס 3000-2000", "קייס 0-100", "קייס 5-6-7", "בוקס", "900", "בוקס אלף", "בוקס 900 1.5", "בוקס 900 4 5", "בוקס -5", "בוקס 0", "תקציב", "קניתי בוקס 2", "קניתי 2 בוקס 100", "בוקס 900 שלום", "תקציב 1e9", "constructor 5"]) expect(readPlan(bad, NO_PLAN), bad).toBeNull();
 });
 
 test("a push says what to do, with the product's own page behind it", () => {
@@ -105,17 +163,17 @@ test("a push says what to do, with the product's own page behind it", () => {
   const plan = planned({ b: { max: 1000, count: 2 } });
   const said = (p: Planned | null, card = offer()) => renderEvent({ ...event, card }, DEFAULTS, { rates: RATES, plan: p });
   const fits = said(plan);
-  expect(fits.text).toContain("מתאים לתוכנית, לקנות 2");
-  expect(fits.text.indexOf("מתאים לתוכנית")).toBeLessThan(fits.text.indexOf("Example Shop"));
+  expect(fits.text).toContain("מחיר מצוין לפי התוכנית, לקנות 2");
+  expect(fits.text.indexOf("מחיר מצוין")).toBeLessThan(fits.text.indexOf("Example Shop"));
   expect(fits.buttons.flat().map((b) => b.url)).toContain("https://shop.example/products/nt-01");
   expect(fits.buttons.flat().some((b) => b.callback_data?.startsWith("pb:b:2:"))).toBe(true);
   const dear = said(planned({ b: { max: 300, count: 2 } }));
-  expect(dear.text).toContain("יקר מדי לתוכנית, לדלג");
+  expect(dear.text).toContain("יקר לפי התוכנית");
   expect(dear.buttons.flat().some((b) => b.callback_data?.startsWith("pb:"))).toBe(false);
-  expect(said(plan, offer({ shipping: { rates: [] } })).text).toMatch(/אולי מתאים.*לפחות.*מתאים רק אם משלוח עד הבית/s);
+  expect(said(plan, offer({ shipping: { rates: [] } })).text).toMatch(/אולי מחיר מצוין.*לפחות.*נשאר מצוין רק אם משלוח עד הבית/s);
   expect(said(null).text).not.toContain("תוכנית");
   expect(renderEvent(event, DEFAULTS, { rates: RATES, plan }, true).text).not.toContain("תוכנית");
-  expect(renderBundle([event, event], DEFAULTS, { rates: RATES, plan, now: NOW }).text).toContain("✅ לקנות 2");
+  expect(renderBundle([event, event], DEFAULTS, { rates: RATES, plan, now: NOW }).text).toContain("✅ מחיר מצוין לפי התוכנית, לקנות 2");
   for (const text of [fits.text, dear.text]) expect(text).not.toMatch(/\{|undefined|NaN/);
 });
 
@@ -213,9 +271,9 @@ test("a friend never sees the plan, and cannot touch it", async () => {
   await write("/english", DANA);
   files.outbox = { events: [event("one")] };
   await tick(env, env.ADDRESS, NOW + 60_000, call);
-  expect(textOf(sent(OWNER).at(-1))).toContain("מתאים לתוכנית, לקנות 3");
+  expect(textOf(sent(OWNER).at(-1))).toContain("מחיר מצוין לפי התוכנית, לקנות 3");
   expect(sent(DANA).length).toBeGreaterThan(4);
-  expect(JSON.stringify(calls.filter((c) => c.body.chat_id === DANA))).not.toMatch(/לתוכנית|"p[lbnd]:/);
+  expect(JSON.stringify(calls.filter((c) => c.body.chat_id === DANA))).not.toMatch(/תוכנית|"p[lbnd]:/);
   expect(await plan()).toMatchObject({ b: { max: 1000, count: 3 }, every_language: false, bought: [] });
 });
 
@@ -227,5 +285,5 @@ test("among many updates, what fits comes on its own", async () => {
   const texts = sent(OWNER).map(textOf);
   expect(texts).toHaveLength(2);
   expect(texts[0]).toContain("לקנות 3");
-  expect(texts[1]).toContain("יקר מדי");
+  expect(texts[1]).toContain("יקר");
 });
