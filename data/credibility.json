@@ -22736,5 +22736,98 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "joyboy-comics-it",
+  "checked_at": "2027-01-01T21:25:23Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/JoyBoy+Comics/@45.047036,9.676907,17z",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 22,
+    "one_star_percent": 0,
+    "as_of": "2027-01-01T21:18:00Z",
+    "checked_at": "2027-01-01T21:18:00Z",
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise careful packing and fast sending.",
+      "text_he": "קונים משבחים אריזה קפדנית ושליחה מהירה.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Most reviews call the staff kind and knowledgeable.",
+      "text_he": "רוב הביקורות מתארות צוות אדיב ומקצועי.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "preorder",
+      "direction": "positive",
+      "reports": "one",
+      "text": "One buyer's pre-order of two action figures arrived in perfect condition.",
+      "text_he": "הזמנה מוקדמת של שתי דמויות אקשן הגיעה לקונה אחד במצב מושלם."
+     }
+    ],
+    "caution": {
+     "en": "Only 22 reviews, 14 of them with text that could be read. A few are about parcel pickup for a delivery company. None speaks of cards or of a card pre-order.",
+     "he": "רק 22 ביקורות, וב-14 מהן היה טקסט שאפשר לקרוא. כמה מהן על איסוף חבילות של חברת שליחויות. אף אחת לא עוסקת בקלפים או בהזמנה מוקדמת של קלפים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.google.com/maps/place/JoyBoy+Comics/@45.047036,9.676907,17z",
+    "checked_at": "2027-01-01T21:05:00Z",
+    "kind": "third_party_report",
+    "text": "Google Maps shows its comic shop at Via Paolo Bozzini 25, Piacenza.",
+    "text_he": "ב-Google Maps מופיעה חנות הקומיקס שלה ב-Via Paolo Bozzini 25 בפיאצ'נצה.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://local.fedex.com/en-it/piacenza/miljc",
+    "checked_at": "2027-01-01T21:25:23Z",
+    "kind": "third_party_report",
+    "text": "FedEx lists a shipping point named Joyboy ProntoPacco at the same address.",
+    "text_he": "FedEx מציגה נקודת משלוחים בשם Joyboy ProntoPacco באותה כתובת.",
+    "topic": "address",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.google.com/maps/place/JoyBoy+Comics/@45.047036,9.676907,17z",
+    "checked_at": "2027-01-01T21:18:00Z",
+    "kind": "third_party_report",
+    "text": "Its oldest Google reviews are marked as two years old, so it has been open since the start of 2025 at the latest.",
+    "text_he": "הביקורות הישנות ביותר שלה בגוגל מסומנות כבנות שנתיים, כלומר היא פתוחה לכל המאוחר מתחילת 2025.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-01-01"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://joyboycomics.it/pages/contact",
+    "checked_at": "2027-01-01T21:25:23Z",
+    "kind": "retailer_page",
+    "text": "Its site shows an address, phone and mail, but no company name or VAT number was found on the pages read or in a search.",
+    "text_he": "באתר מופיעים כתובת, טלפון ומייל, אבל לא נמצאו שם חברה או מספר מע\"מ בעמודים שנקראו או בחיפוש.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2027-01-01T21:25:23Z"
+   }
+  ]
  }
 ]
