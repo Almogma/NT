@@ -7462,10 +7462,7 @@
    {
     "platform": "google",
     "url": "https://reviews.ratingcaptain.com/pl/96327/rgfk",
-    "rating": 4.67,
     "scale": 5,
-    "count": 12,
-    "as_of": "2022-06-11T00:00:00Z",
     "themes": [
      {
       "topic": "service",
@@ -7476,11 +7473,14 @@
       "latest": "2021-12"
      }
     ],
-    "checked_at": "2026-12-24T10:25:00Z",
     "caution": {
      "en": "Google's rating as quoted by a review site in June 2022. Very few reviews, and all are old.",
      "he": "הדירוג של Google כפי שצוטט באתר ביקורות ביוני 2022. מעט מאוד ביקורות, וכולן ישנות."
-    }
+    },
+    "as_of": "2022-06-11T00:00:00Z",
+    "checked_at": "2027-01-01T10:28:12Z",
+    "rating": 4.67,
+    "count": 12
    },
    {
     "platform": "google",
@@ -7538,9 +7538,7 @@
    {
     "platform": "google",
     "url": "https://spinach.guide/venues/a-jogar-e-que-a-gente-se-entende-cafe-de-jogos-de-tabuleiro-41937/",
-    "rating": 4.8,
     "scale": 5,
-    "count": 465,
     "themes": [
      {
       "topic": "service",
@@ -7550,12 +7548,14 @@
       "text_he": "שירות ידידותי וקשוב."
      }
     ],
-    "checked_at": "2026-12-24T14:03:00Z",
-    "as_of": "2026-12-24T14:03:00Z",
     "caution": {
      "en": "A Google rating as shown by a restaurant guide. Most of it is about the board game café in Vila do Conde, not online orders.",
      "he": "דירוג Google כפי שמופיע במדריך מסעדות. רובו על בית הקפה למשחקי לוח ב-Vila do Conde, לא על הזמנות באינטרנט."
-    }
+    },
+    "as_of": "2026-12-24T14:03:00Z",
+    "checked_at": "2027-01-01T10:28:12Z",
+    "rating": 4.8,
+    "count": 465
    }
   ],
   "findings": [
@@ -8223,17 +8223,17 @@
    {
     "platform": "other",
     "url": "https://gopapelerias.es/barcelona/vic/libreria",
-    "rating": 4.7,
     "scale": 5,
-    "count": 149,
-    "as_of": "2026-12-26T00:00:00Z",
     "themes": [],
-    "checked_at": "2026-12-26T07:50:38Z",
     "caution": {
      "en": "Rating as quoted by a business directory, which names no source and no date. It is about the physical store, not online orders.",
      "he": "דירוג כפי שמדריך עסקים מציג אותו, בלי מקור ובלי תאריך. הוא על החנות הפיזית, לא על הזמנות באתר."
     },
-    "basis": "unsourced"
+    "basis": "unsourced",
+    "as_of": "2026-12-26T00:00:00Z",
+    "checked_at": "2027-01-01T10:28:12Z",
+    "rating": 4.7,
+    "count": 149
    }
   ],
   "findings": [
@@ -9914,16 +9914,16 @@
    {
     "platform": "other",
     "url": "https://www.cylex-italia.it/ancona/prime-game-15808819.html",
-    "rating": 3.0,
     "scale": 5,
-    "count": 1,
     "themes": [],
-    "checked_at": "2026-12-24T15:16:00Z",
-    "as_of": "2026-12-24T15:16:00Z",
     "caution": {
      "en": "One rating without text, from the portal Yably as shown by Cylex. It says very little.",
      "he": "דירוג אחד בלי טקסט, מהאתר Yably כפי שמופיע ב-Cylex. הוא אומר מעט מאוד."
-    }
+    },
+    "as_of": "2026-12-24T15:16:00Z",
+    "checked_at": "2027-01-01T10:28:12Z",
+    "rating": 3.0,
+    "count": 1
    }
   ],
   "findings": [

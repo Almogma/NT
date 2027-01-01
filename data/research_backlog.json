@@ -655,8 +655,8 @@
     "website": "https://www.tcgkorea.kr/",
     "reason": "Korean shop selling One Piece with business registration on the page; no overseas shipping statement seen and the shipping guide was not read.",
     "reason_he": "חנות קוריאנית שמוכרת One Piece ומציגה פרטי רישום עסק; לא נמצאה הצהרה על משלוח לחו\"ל ומדריך המשלוחים לא נקרא.",
-    "next_step": "Open the shop's product and shipping pages.",
-    "next_step_he": "לפתוח את עמודי המוצרים והמשלוחים של החנות.",
+    "next_step": "Read its guide page on payment and shipping, which did not open on 1 January 2027. No Naruto was on its home page that day.",
+    "next_step_he": "לקרוא את עמוד ההסבר על תשלום ומשלוח, שלא נפתח ב-1 בינואר 2027. באותו יום לא היה נארוטו בדף הבית.",
     "found_at": "2026-12-23T19:07:30Z"
   },
   {
@@ -677,8 +677,8 @@
     "website": "https://toymate.com.au/",
     "reason": "Found by search. Its pages were not read yet, so nothing about it is confirmed.",
     "reason_he": "נמצאה בחיפוש. הדפים שלה עוד לא נקראו, ולכן שום פרט לא מאומת.",
-    "next_step": "Read its shipping policy, payment methods and Bandai products.",
-    "next_step_he": "לקרוא את מדיניות המשלוחים, אמצעי התשלום ומוצרי Bandai.",
+    "next_step": "Read its help pages on shipping and payment. Its home page names no Bandai card game and no Naruto.",
+    "next_step_he": "לקרוא את עמודי העזרה על משלוח ותשלום. בדף הבית לא מוזכרים נארוטו או משחק קלפים של Bandai.",
     "found_at": "2026-12-23T19:10:00Z"
   },
   {
@@ -2055,6 +2055,17 @@
     "next_step": "Look for reviews, and ask which countries it delivers to.",
     "next_step_he": "לחפש ביקורות, ולשאול לאילו מדינות היא שולחת.",
     "found_at": "2026-12-31T18:08:00Z"
+  },
+  {
+    "id": "candy-cards-ie",
+    "name": "Candy Cards",
+    "country": "IE",
+    "website": "https://candycards.eu/",
+    "reason": "An online card shop in Dublin. Trustpilot showed 4.7 of 5 from 74 reviews in October 2026, and its profile there names One Piece, Pokémon and Dragon Ball. Its own site was not read, and Naruto was not seen.",
+    "reason_he": "חנות קלפים מקוונת מדבלין. ב-Trustpilot היה לה דירוג 4.7 מ-5 לפי 74 ביקורות באוקטובר 2026, והפרופיל שם מזכיר One Piece, פוקימון ו-Dragon Ball. האתר שלה לא נקרא, ולא ראינו בה נארוטו.",
+    "next_step": "Read its terms first, then look for Naruto and its shipping countries.",
+    "next_step_he": "לקרוא קודם את התנאים שלה, ואז לחפש נארוטו ולאילו מדינות היא שולחת.",
+    "found_at": "2027-01-01T10:25:00Z"
   },
   {
     "id": "paradise-cards-collectibles-ca",

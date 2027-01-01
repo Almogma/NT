@@ -5604,5 +5604,42 @@
         "checked_at": "2026-12-24T12:00:00Z"
       }
     ]
+  },
+  {
+    "id": "mp-allegro-pl",
+    "platform": "marketplace",
+    "name": "Allegro Poland, Naruto Card Game",
+    "url": "https://allegro.pl/listing?string=naruto+card+game",
+    "country": "PL",
+    "languages": [
+      "pl"
+    ],
+    "owner": "marketplace",
+    "supplier": null,
+    "topics": [
+      "naruto"
+    ],
+    "uses": [
+      "preorders",
+      "buy_sell"
+    ],
+    "monitoring": "manual",
+    "monitoring_source": null,
+    "access": "public",
+    "audience": null,
+    "status": "found",
+    "note": {
+      "en": "Many sellers, each to be judged alone. Seen in search results only, the page was not opened.",
+      "he": "מוכרים רבים, וצריך לבדוק כל אחד בנפרד. נראה רק בתוצאות חיפוש, העמוד לא נפתח."
+    },
+    "discovered_at": "2027-01-01T10:27:00Z",
+    "evidence": [
+      {
+        "text": "A search result shows a product page for the English NT-01 box",
+        "text_he": "בתוצאת חיפוש מופיע עמוד מוצר לבוקס NT-01 באנגלית",
+        "url": "https://allegro.pl/produkt/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24-6721db26-87b1-4182-8384-13dff1e66e22?offerId=19207677309",
+        "checked_at": "2027-01-01T10:27:00Z"
+      }
+    ]
   }
 ]

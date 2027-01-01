@@ -665,5 +665,30 @@
     "deposit": null,
     "deadline": null,
     "status": "unverified"
+  },
+  {
+    "id": "allegro-nt01-box",
+    "channel": "mp-allegro-pl",
+    "url": "https://allegro.pl/produkt/naruto-card-game-bandai-enter-naruto-uzumaki-nt-01-booster-display-24-6721db26-87b1-4182-8384-13dff1e66e22?offerId=19207677309",
+    "also_at": [],
+    "published_on": null,
+    "discovered_at": "2027-01-01T10:27:00Z",
+    "checked_at": "2027-01-01T10:27:00Z",
+    "language": "pl",
+    "original": "NARUTO CARD GAME BANDAI - ENTER: NARUTO UZUMAKI NT-01 BOOSTER DISPLAY (24), 810233920491",
+    "summary": {
+      "en": "The Polish marketplace Allegro has a product page for a box of 24 packs with the barcode of the English NT-01. The listing was not opened, so the seller, the price and whether it can be ordered are not known.",
+      "he": "באתר המסחר הפולני Allegro יש עמוד מוצר לבוקס של 24 חבילות, עם הברקוד של NT-01 באנגלית. המודעה לא נפתחה, ולכן המוכר, המחיר והאפשרות להזמין לא ידועים."
+    },
+    "products": [
+      "nt-01-en"
+    ],
+    "kind": "preorder",
+    "price": null,
+    "unit": "booster_box",
+    "quantity": null,
+    "deposit": null,
+    "deadline": null,
+    "status": "unverified"
   }
 ]
