@@ -4650,5 +4650,21 @@
     "url": "https://zenocards.com/products/naruto-card-game-nt-01-booster-display",
     "checked_at": "2027-01-01T18:04:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "joyboy-comics-it",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 140.0,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": 2,
+    "note": null,
+    "url": "https://joyboycomics.it/products/naruto-card-game-booster-box-naruto-uzumaki-nt-01-eng",
+    "checked_at": "2027-01-01T21:05:00Z",
+    "status": "unverified"
   }
 ]

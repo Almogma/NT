@@ -54065,5 +54065,162 @@
     ],
     "discovered_at": "2027-01-01T18:04:00Z",
     "verified_at": "2027-01-01T18:04:00Z"
+  },
+  {
+    "id": "joyboy-comics-it",
+    "name": "JoyBoy Comics",
+    "country": "IT",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://joyboycomics.it/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "joyboysas11@gmail.com",
+        "source": {
+          "url": "https://joyboycomics.it/policies/terms-of-service",
+          "checked_at": "2027-01-01T21:05:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://joyboycomics.it/products/naruto-card-game-booster-box-naruto-uzumaki-nt-01-eng",
+        "checked_at": "2027-01-01T21:05:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at EUR 140, at most 2 per order, sold out. Pre-orders opened on 18 December 2026.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-140 אירו, עד 2 בהזמנה, אזל. ההזמנות המוקדמות נפתחו ב-18 בדצמבר 2026.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/JoyBoy+Comics/@45.047036,9.676907,17z",
+        "checked_at": "2027-01-01T21:05:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 5.0 from 22 reviews on Google Maps.",
+        "text_he": "דירוג 5.0 מ-22 ביקורות ב-Google Maps.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Piacenza",
+    "premises": [
+      {
+        "url": "https://www.google.com/maps/place/JoyBoy+Comics/@45.047036,9.676907,17z",
+        "checked_at": "2027-01-01T21:05:00Z",
+        "kind": "third_party_report",
+        "text": "Google Maps shows its comic shop at Via Paolo Bozzini 25, Piacenza.",
+        "text_he": "ב-Google Maps מופיעה חנות הקומיקס שלה ב-Via Paolo Bozzini 25 בפיאצ'נצה.",
+        "quote": null,
+        "use": "store",
+        "country": "IT",
+        "city": "Piacenza"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "gundam"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://joyboycomics.it/policies/refund-policy",
+          "checked_at": "2027-01-01T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal: among the payment methods shown in the site footer.",
+          "text_he": "PayPal: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://joyboycomics.it/policies/refund-policy",
+          "checked_at": "2027-01-01T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "Cards: among the payment methods shown in the site footer.",
+          "text_he": "כרטיס אשראי: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://joyboycomics.it/policies/refund-policy",
+          "checked_at": "2027-01-01T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "Klarna: among the payment methods shown in the site footer.",
+          "text_he": "Klarna: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://joyboycomics.it/policies/refund-policy",
+          "checked_at": "2027-01-01T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay: among the payment methods shown in the site footer.",
+          "text_he": "Apple Pay: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://joyboycomics.it/policies/refund-policy",
+          "checked_at": "2027-01-01T21:05:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay: among the payment methods shown in the site footer.",
+          "text_he": "Google Pay: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://joyboycomics.it/products/naruto-card-game-booster-box-naruto-uzumaki-nt-01-eng",
+        "checked_at": "2027-01-01T21:05:00Z",
+        "kind": "retailer_page",
+        "text": "Quantities of the NT-01 pre-order are not guaranteed and may be shared out by what the shop receives. The page does not say what happens to the money then.",
+        "text_he": "הכמויות בהזמנה המוקדמת של NT-01 לא מובטחות, וייתכן שיחולקו לפי מה שהחנות תקבל. בעמוד לא כתוב מה קורה אז עם הכסף.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://joyboycomics.it/policies/refund-policy",
+        "checked_at": "2027-01-01T21:05:00Z",
+        "kind": "retailer_page",
+        "text": "Returns within 14 days of delivery, at the buyer's cost. A sealed product whose seal was broken may be refused.",
+        "text_he": "החזרה בתוך 14 יום מהקבלה, על חשבון הקונה. מוצר סגור שהאריזה שלו נפתחה עלול להידחות.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-01T21:05:00Z",
+    "verified_at": "2027-01-01T21:05:00Z"
   }
 ]
