@@ -11521,7 +11521,7 @@
       "evidence": [
         {
           "url": "https://theuncommonshop.ch/versandinformationen/",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "checked_at": "2027-01-01T10:25:00Z",
           "kind": "retailer_page",
           "text": "The shipping page says deliveries are within Switzerland and Liechtenstein.",
           "text_he": "בדף המשלוחים נכתב שהמשלוחים הם בתוך שווייץ וליכטנשטיין.",
@@ -11529,7 +11529,7 @@
         },
         {
           "url": "https://theuncommonshop.ch/versandinformationen/",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "checked_at": "2027-01-01T10:25:00Z",
           "kind": "retailer_page",
           "text": "The same page also says parcels to European countries go by UPS; Israel is not mentioned.",
           "text_he": "באותו דף נכתב גם שמשלוחים למדינות אירופה נשלחים ב-UPS; Israel לא מוזכרת.",
@@ -11562,7 +11562,7 @@
         "method": "paypal",
         "evidence": {
           "url": "https://theuncommonshop.ch/versandinformationen/",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "checked_at": "2027-01-01T10:25:00Z",
           "kind": "retailer_page",
           "text": "The shipping page lists PayPal.",
           "text_he": "PayPal מופיע בדף המשלוחים.",
@@ -11573,10 +11573,21 @@
         "method": "card",
         "evidence": {
           "url": "https://theuncommonshop.ch/versandinformationen/",
-          "checked_at": "2026-12-23T19:00:00Z",
+          "checked_at": "2027-01-01T10:25:00Z",
           "kind": "retailer_page",
           "text": "The shipping page lists credit cards.",
           "text_he": "כרטיס אשראי מופיע בדף המשלוחים.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://theuncommonshop.ch/versandinformationen/",
+          "checked_at": "2027-01-01T10:25:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page lists TWINT. Orders are paid in advance.",
+          "text_he": "TWINT מופיע בדף המשלוחים. ההזמנות משולמות מראש.",
           "quote": null
         }
       }
@@ -12880,7 +12891,12 @@
     ],
     "naruto_languages": [],
     "sells_cases": null,
-    "links": [],
+    "links": [
+      {
+        "kind": "refund_policy",
+        "url": "https://toywiz.com/returns-cancellations"
+      }
+    ],
     "shipping": {
       "status": "international_unconfirmed",
       "evidence": [
@@ -12940,7 +12956,30 @@
         }
       }
     },
-    "payments": [],
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://toywiz.com/shipping-info",
+          "checked_at": "2026-10-19T15:51:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page speaks of orders paid by credit card, which must go to the billing address when sent abroad.",
+          "text_he": "עמוד המשלוחים מדבר על הזמנות בכרטיס אשראי, שבמשלוח לחו\"ל חייבות להישלח לכתובת החיוב.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://toywiz.com/",
+          "checked_at": "2026-10-27T05:09:00Z",
+          "kind": "retailer_page",
+          "text": "Takes Amazon Payments and money orders in US dollars.",
+          "text_he": "מקבלת תשלום דרך Amazon Payments והמחאות כסף (money order) בדולרים.",
+          "quote": null
+        }
+      }
+    ],
     "terms": [
       {
         "url": "https://toywiz.com/enter-naruto-uzumaki-booster-box-nt-01-24-packs/",
@@ -12948,6 +12987,24 @@
         "kind": "retailer_page",
         "text": "The page says unopened products can be returned within 30 days for a full refund.",
         "text_he": "לפי הדף, אפשר להחזיר מוצרים שלא נפתחו תוך 30 יום ולקבל החזר מלא.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://toywiz.com/returns-cancellations",
+        "checked_at": "2027-01-01T10:25:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled until the goods arrive and the order is processed.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת עד שהסחורה מגיעה וההזמנה עוברת לטיפול.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://toywiz.com/returns-cancellations",
+        "checked_at": "2027-01-01T10:25:00Z",
+        "kind": "retailer_page",
+        "text": "Returns are taken within 30 days, factory sealed only, and the shop must be told within 14 days. Some categories carry a 10% restocking fee, and sealed cases of random assortments cannot be returned.",
+        "text_he": "החזרה תוך 30 יום, רק באריזת היצרן הסגורה, ויש להודיע לחנות תוך 14 יום. בחלק מהקטגוריות יש דמי החזרה של 10%, ואי אפשר להחזיר קייסים אטומים של מוצרים אקראיים.",
         "quote": null,
         "topic": "refund"
       }
@@ -39875,6 +39932,15 @@
         "text_he": "אי אפשר לבטל הזמנה מוקדמת, גם כשההשקה מתעכבת.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://dyskeu.cl/reembolso_devoluciones/",
+        "checked_at": "2027-01-01T10:25:00Z",
+        "kind": "retailer_page",
+        "text": "If a pre-order cannot be supplied, the buyer gets store credit for the full amount or a refund. A cut by the wholesaler gives no compensation.",
+        "text_he": "אם אי אפשר לספק הזמנה מוקדמת, הקונה מקבל זיכוי בחנות על מלוא הסכום או החזר. קיצוץ מצד הסיטונאי לא מזכה בפיצוי.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-26T07:50:30Z",
