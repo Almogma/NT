@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The bot reminds its owner of the orders that were placed: an allocation that is not confirmed as the release comes near, shipping that is not paid, and the last day to dispute the payment. `/orders` shows what is settled and when each reminder comes. Only the owner sees any of it ([how](TELEGRAM.md))
+- The bot keeps a buying plan for its owner: the highest price to the door for a box and a case, how many, and a budget. Each message about a Naruto box or case then opens with whether it fits and how many to buy, or by how much it is too dear. Purchases noted under a message are taken off. The plan is private, and friends never see it ([how](TELEGRAM.md))
 - Every grade that is given and every change of price or stock is kept for good, in a database of its own on Cloudflare's free plan. Two weeks after a grade it can be compared with what the shop's page showed since ([how](HISTORY.md)). The health tab counts what was kept, and the guard says so when it stops
 - TCG MA 2.0 ([map of the platform](PLATFORM.md)). The home screen opens with a command center: whether everything works, what the last day brought and what waits for a person, each event with its source, time and next step. The menu has ten views
 - Every open offer has one of seven classes. A low price never makes up for a risk sign, unprotected payment or an unchecked seller ([how](INTELLIGENCE.md)). A price that fell by 40% or more waits for a person, or for other shops or two weeks to confirm it. Every supplier has seven separate scores, and its warning signs are told apart by how sure they are

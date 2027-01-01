@@ -5,6 +5,9 @@
 import { TelegramError, caller, type Call } from "./api";
 import { CATEGORY_IDS, isCategory } from "./categories";
 import { FOLLOWS, briefingDue, daily, deliver, edit, newsSince, patient, refused, round, roundDue, send, type Sender } from "./deliver";
+import { planOf } from "./plan";
+import { planPage, pressBought, pressPlan, readMark, writePlan } from "./planpage";
+import { ordersPage, pressOrder, readOrders, remindOrders } from "./orderspage";
 import { remind, reminderCommand, REMINDERS } from "./reminders";
 import { trackingCommand } from "./tracking";
 import { stockCommand, isStockCommand } from "./stock";
@@ -24,6 +27,8 @@ import { Voice, escape, type Word } from "./words";
 
 export interface Env {
   DB: D1Database;
+  /** The owner's orders, which are only read here. See ORDERS.md. */
+  ORDERS?: D1Database;
   /** The live-data branch. */
   DATA: string;
   /** Where Telegram finds this Worker. */
@@ -61,7 +66,7 @@ async function worldOf(env: Env, store: Store, memory: Memory, now: number, need
     needs.news ? store.since(new Date(now - 86_400_000).toISOString()) : [],
     needs.health ? store.delivery(now) : { sent: 0, waiting: 0, failed: 0 },
   ]);
-  return { data: data ?? NO_DATA, found: data !== null, health, recent, delivery, settings: memory.settings, marks: memory.marks, now, friend: store instanceof FriendStore, radar: memory.meta.has(RADAR) };
+  return { data: data ?? NO_DATA, found: data !== null, health, recent, delivery, settings: memory.settings, marks: memory.marks, now, friend: store instanceof FriendStore, plan: store instanceof FriendStore ? null : planOf(memory.meta), radar: memory.meta.has(RADAR) };
 }
 const NEWS = new Set(["restocks", "daily"]);
 const HEALTH = new Set(["status", "daily"]);
@@ -148,7 +153,7 @@ async function serve(env: Env, call: Call, owner: Store, friends: Friend[], now:
       if (waiting.has(chat) || slot || digest) {
         common ??= worldOf(env, owner, memory, now, { news: clock, health: clock });
         const base = await common;
-        const world: World = { ...base, recent: base.recent.filter(shared), settings, marks, friend: true, radar: meta.has(RADAR) };
+        const world: World = { ...base, recent: base.recent.filter(shared), settings, marks, friend: true, plan: null, radar: meta.has(RADAR) };
         if (waiting.has(chat)) await deliver(to, world, Number(meta.get(RADAR)), meta);
         if (digest) await daily(to, world, meta.get("digest_day"));
         if (slot && world.data.generated_at) await round(to, world, slot, meta.get("round"));
@@ -176,6 +181,9 @@ interface Update {
   message?: { message_id: number; reply_to_message?: { message_id: number }; text?: string; caption?: string; entities?: Entity[]; caption_entities?: Entity[]; chat: { id: number; type: string }; from?: { id: number; first_name?: string; last_name?: string; username?: string } };
   callback_query?: { id: string; data?: string; from: { id: number }; message?: { message_id: number; photo?: unknown[]; chat: { id: number; type: string }; reply_markup?: { inline_keyboard: Button[][] } } };
 }
+
+/** Null when they cannot be read. */
+const ordersOf = async (env: Env): Promise<Awaited<ReturnType<typeof readOrders>> | null> => (env.ORDERS ? readOrders(env.ORDERS).catch((error: unknown) => (console.error(error instanceof Error ? error.message : "error"), null)) : null);
 
 async function page(env: Env, store: Store, memory: Memory, name: string, at: number, now: number): Promise<Message | null> {
   const world = await worldOf(env, store, memory, now, { news: NEWS.has(name), health: HEALTH.has(name) });
@@ -248,6 +256,11 @@ export async function onMessage(env: Env, to: Omit<Sender, "chat">, message: Non
   if (name === "radar" || (command === "start" && argument === "radar")) {
     return void (await reply(await radarCommand(store, memory.meta.has(RADAR), argument.toLowerCase(), now, memory.settings.language, memory.settings.categories.includes("one_piece"))));
   }
+  if (name === "plan") {
+    const note = await writePlan(store, memory.meta, message.text ?? "", message.message_id, now);
+    return void (await reply(planPage(await worldOf(env, store, note === "plan.saved" ? await store.memory() : memory, now, {}), note)));
+  }
+  if (name === "orders") return void (await reply(ordersPage(memory.settings, await ordersOf(env), memory.meta, now)));
   if (name === "invite") return void (await reply(await invite(store, memory.settings, now)));
   if (name === "friends") return void (await reply(friendsPage(memory.settings, await store.friends())));
   if (name === "mail") {
@@ -324,6 +337,27 @@ export async function onPress(env: Env, to: Omit<Sender, "chat">, query: NonNull
     if (id === "del") await store.dismiss(Number(list));
     const shown = friendsPage(memory.settings, await store.friends(), id === "ask" ? Number(list) : undefined);
     return void (await (id === "del" ? Promise.all([answer(say(memory.settings, "friends.removed")), edit(here, message.message_id, shown)]) : show(shown)));
+  }
+  if (/^p[lbnd]$/.test(what)) {
+    if (!isOwner) return void (await answer());
+    if (what === "pl") {
+      await pressPlan(store, memory.meta, id, list);
+      return void (await show(planPage(await worldOf(env, store, await store.memory(), now, {}), null, id === "ask")));
+    }
+    const bought = readMark([id, list, at]);
+    if (!bought) return void (await answer());
+    const { rows, toast } = await pressBought(store, memory.meta, new Voice(memory.settings), what, bought, message.message_id, message.reply_markup?.inline_keyboard ?? [], now);
+    return void (await Promise.all([answer(toast ?? undefined), call("editMessageReplyMarkup", { chat_id: message.chat.id, message_id: message.message_id, reply_markup: { inline_keyboard: rows } })]));
+  }
+  if (what === "or") {
+    if (!isOwner) return void (await answer());
+    const rows = await ordersOf(env);
+    if (!id) return void (await show(ordersPage(memory.settings, rows, memory.meta, now)));
+    const pressed = rows && (await pressOrder(store, memory.meta, new Voice(memory.settings), rows, id, list ?? ""));
+    if (!pressed) return void (await answer(new Voice(memory.settings).t("orders.unread")));
+    if (at === "p") return void (await Promise.all([answer(pressed.toast), edit(here, message.message_id, ordersPage(memory.settings, rows, (await store.memory()).meta, now))]));
+    const keyboard = (message.reply_markup?.inline_keyboard ?? []).map((row) => row.map((b) => (b.callback_data === query.data ? pressed.button : b)));
+    return void (await Promise.all([answer(pressed.toast), call("editMessageReplyMarkup", { chat_id: message.chat.id, message_id: message.message_id, reply_markup: { inline_keyboard: keyboard } })]));
   }
   const mark = MARKS[what];
   if (mark) {
@@ -539,6 +573,8 @@ export async function tick(env: Env, address: string, now: number, call: Call): 
     () => deliver(to, world, radarSince, memory.meta),
     () => remind(to, memory, now, (path) => published(env, path)),
     () => tellHeld(env, to, memory, now),
+    // Not beside a long message, so that a run stays short.
+    async () => { if (!digest && !(slot && world.data.generated_at)) await remindOrders(to, env.ORDERS, memory, now); },
     async () => { if (digest) await daily(to, world, memory.meta.get("digest_day")); },
     // Without the data it waits for the next run.
     async () => { if (slot && world.data.generated_at) await round(to, world, slot, memory.meta.get("round")); },
