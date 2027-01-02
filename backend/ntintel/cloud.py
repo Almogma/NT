@@ -33,7 +33,9 @@ from ntintel.connectors import (
     OPEN,
     ZERO_DECIMAL,
     Listing,
+    NothingStated,
     Unreadable,
+    cart_is_closed,
     is_blocked,
     is_other_page,
     last_stated,
@@ -989,9 +991,11 @@ class Pass:
                 address=getattr(page, "url", None) or str(watch.url),
                 now=self.now,
             )
-        except Unreadable:
-            # Before orders open some pages have no data, only the words.
-            if not closed:
+        except Unreadable as error:
+            # Before orders open some pages have no data, only the words. A page that was sold out
+            # and lost its data is still sold out while its own button says so.
+            still = isinstance(error, NothingStated) and before.state == "sold_out"
+            if not closed and not (still and cart_is_closed(page)):
                 raise
             now = None
         now = now or before
