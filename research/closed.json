@@ -826,5 +826,9 @@
   {
     "host": "bestbuy.com",
     "reason": "Its terms bar robots, intelligent agents and scraping."
+  },
+  {
+    "host": "sealdar.cz",
+    "reason": "Its terms bar automated downloading of its data."
   }
 ]

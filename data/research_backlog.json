@@ -2198,5 +2198,27 @@
     "next_step": "Find its Naruto page and its terms, and whether it ships outside Norway.",
     "next_step_he": "למצוא את עמוד נארוטו ואת התקנון שלה, ואם היא שולחת מחוץ לנורווגיה.",
     "found_at": "2027-01-02T16:29:13Z"
+  },
+  {
+    "id": "boardgamezone-hu",
+    "name": "BoardGameZone.hu",
+    "country": "HU",
+    "website": "https://www.boardgamezone.hu/",
+    "reason": "Lists the English NT-01 box at HUF 48,590, marked as not for sale now. Its terms say it keeps no stock of its own and sells from foreign suppliers. It gives the same address as SAS és KOS. No reviews read.",
+    "reason_he": "מציגה את בוקס NT-01 באנגלית ב-48,590 פורינט, וכתוב שאי אפשר לקנות אותו כרגע. בתנאים כתוב שאין לה מלאי משלה והיא מוכרת מספקים בחו\"ל. הכתובת שלה זהה לזו של SAS és KOS. לא נקראו ביקורות.",
+    "next_step": "Read its delivery countries and find reviews.",
+    "next_step_he": "לקרוא לאילו מדינות היא שולחת ולמצוא ביקורות.",
+    "found_at": "2027-01-02T16:57:00Z"
+  },
+  {
+    "id": "atlas-gamers-my",
+    "name": "Atlas Gamers",
+    "country": "MY",
+    "website": "https://atlasgamers.com/",
+    "reason": "A store in Petaling Jaya that announced the English Naruto Card Game on its blog. No product page found. Its terms say pickup only, no delivery.",
+    "reason_he": "חנות בפטלינג ג'איה שהודיעה בבלוג על משחק הקלפים של נארוטו באנגלית. לא נמצא דף מוצר. בתנאים כתוב שיש רק איסוף עצמי, בלי משלוחים.",
+    "next_step": "Look again when it lists products.",
+    "next_step_he": "לבדוק שוב כשיופיעו בה מוצרים.",
+    "found_at": "2027-01-02T16:57:00Z"
   }
 ]

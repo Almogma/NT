@@ -29,6 +29,7 @@ RESULTS = 20
 PAUSE = 3.0  # seconds between two searches
 QUERIES = (
     "810233920491",
+    "naruto 2927611",  # Bandai's own number of the English NT-01 box
     "Naruto Card Game NT-01 booster box in stock",
     "Naruto Card Game NT-01 booster box pre-order",
     "Naruto Card Game NT-01 sealed case 12 boxes",
