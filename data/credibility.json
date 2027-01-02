@@ -22927,5 +22927,171 @@
     "checked_at": "2027-01-02T00:11:39Z"
    }
   ]
+ },
+ {
+  "supplier": "funny-pop-box-pt",
+  "checked_at": "2027-01-02T04:48:07Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.scamadviser.com/check-website/funnypopbox.com",
+    "checked_at": "2027-01-02T04:30:40Z",
+    "kind": "third_party_report",
+    "text": "A site checker gives 31 October 2024 as the date the address was registered. It found no reviews on the known review sites.",
+    "text_he": "אתר לבדיקת אתרים מציין שהכתובת נרשמה ב-31 באוקטובר 2024. הוא לא מצא ביקורות באתרי הביקורות המוכרים.",
+    "quote": null,
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-10-31"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://funnypopbox.com/privacy-policy",
+    "checked_at": "2027-01-02T04:30:40Z",
+    "kind": "retailer_page",
+    "text": "The product, about, returns and privacy pages name no company, tax number or street address.",
+    "text_he": "בעמודי המוצר, האודות, ההחזרות והפרטיות אין שם חברה, מספר מס או כתובת.",
+    "quote": null,
+    "rule": "no_legal_identity",
+    "severity": 3
+   },
+   {
+    "url": "https://funnypopbox.com/shipping-returns",
+    "checked_at": "2027-01-01T10:42:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are paid in full, and the shop may refuse to cancel them.",
+    "text_he": "הזמנה מוקדמת משולמת במלואה, והחנות רשאית לסרב לבטל אותה.",
+    "quote": null,
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2027-01-02T04:48:07Z"
+   },
+   {
+    "place": "google",
+    "result": "nothing",
+    "checked_at": "2027-01-02T04:37:00Z"
+   }
+  ]
+ },
+ {
+  "supplier": "amazingames-ch",
+  "checked_at": "2027-01-02T04:48:07Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/AmazinGames/@46.0117696,8.9571793,17z",
+    "rating": 4.5,
+    "scale": 5,
+    "count": 130,
+    "one_star_percent": 8,
+    "as_of": "2027-01-02T04:37:00Z",
+    "checked_at": "2027-01-02T04:37:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "positive",
+      "reports": "several",
+      "text": "Buyers praise the staff and the card selection.",
+      "text_he": "קונים משבחים את הצוות ואת מבחר הקלפים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Two buyers, two years apart, say a game they ordered had not arrived after weeks or months.",
+      "text_he": "שני קונים, בהפרש של שנתיים, מספרים שמשחק שהזמינו לא הגיע אחרי שבועות או חודשים.",
+      "latest": "2026-12"
+     },
+     {
+      "topic": "refund",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One of them says a mail asking for the money back got no answer.",
+      "text_he": "אחד מהם מספר שמייל עם בקשה להחזר הכסף לא נענה.",
+      "latest": "2026-12"
+     }
+    ],
+    "caution": {
+     "en": "The rating was worked out from the split of the stars. Seven of the ten one star reviews were read. The reviews are about the shop, and none speaks of a card pre-order. One tells of a console deposit lost at an older shop of the same name, and adds that the management today is different.",
+     "he": "הדירוג חושב לפי חלוקת הכוכבים. נקראו שבע מתוך עשר הביקורות של כוכב אחד. הביקורות הן על החנות, ואף אחת לא עוסקת בהזמנה מוקדמת של קלפים. אחת מספרת על מקדמה לקונסולה שאבדה בחנות קודמת באותו שם, ומוסיפה שההנהלה היום אחרת."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://onlineinfo.ch/company/amazingroup-scl---che-295-615-023/pdf",
+    "checked_at": "2027-01-02T04:30:40Z",
+    "kind": "third_party_report",
+    "text": "A Swiss company directory lists Amazingroup SCL, CHE-295.615.023, as active at the address the store gives. It trades in games and electronics.",
+    "text_he": "מדריך חברות שווייצרי מציג את Amazingroup SCL, ‏CHE-295.615.023, כפעילה בכתובת שהחנות מציינת. היא סוחרת במשחקים ובאלקטרוניקה.",
+    "quote": null,
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://amazingames.ch/policies/terms-of-service",
+    "checked_at": "2027-01-02T04:30:40Z",
+    "kind": "retailer_page",
+    "text": "The terms name the company, its number and its address in Lugano.",
+    "text_he": "התקנון מציין את החברה, את המספר שלה ואת כתובתה בלוגאנו.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.google.com/maps/place/AmazinGames/@46.0117696,8.9571793,17z",
+    "checked_at": "2027-01-02T04:37:00Z",
+    "kind": "third_party_report",
+    "text": "Google Maps shows its shop in Lugano.",
+    "text_he": "ב-Google Maps מופיעה חנות שלה בלוגאנו.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.nic.ch/domain/amazingames.ch",
+    "checked_at": "2027-01-02T04:48:07Z",
+    "kind": "third_party_report",
+    "text": "The address amazingames.ch was registered on 2019-03-21.",
+    "text_he": "הכתובת amazingames.ch נרשמה בתאריך 2019-03-21.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2019-03-21"
+   },
+   {
+    "url": "https://magic.unityleague.gg/events/25107/",
+    "checked_at": "2027-01-02T04:48:07Z",
+    "kind": "third_party_report",
+    "text": "A Magic league lists an event at its shop on 15 January 2026, with 21 players, at the same address.",
+    "text_he": "ליגת Magic מציגה אירוע בחנות שלה ב-15 בינואר 2026, עם 21 שחקנים, באותה כתובת.",
+    "topic": "community",
+    "direction": "supports"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.google.com/maps/place/AmazinGames/@46.0117696,8.9571793,17z",
+    "checked_at": "2027-01-02T04:37:00Z",
+    "kind": "third_party_report",
+    "text": "Two Google reviews, two years apart, say that an ordered game had not arrived after weeks or months. The claims are unconfirmed.",
+    "text_he": "שתי ביקורות בגוגל, בהפרש של שנתיים, מספרות שמשחק שהוזמן לא הגיע אחרי שבועות או חודשים. הטענות לא אומתו.",
+    "rule": "undelivered_orders",
+    "severity": 3
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2027-01-02T04:48:07Z"
+   }
+  ]
  }
 ]
