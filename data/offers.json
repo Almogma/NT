@@ -4936,5 +4936,21 @@
     "status": "unverified",
     "title": "Naruto Card Game: Booster Display",
     "language_stated": false
+  },
+  {
+    "supplier": "tbhstore-nl",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 209.95,
+      "currency": "EUR"
+    },
+    "state": "preorder",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.tbhstore.nl/a-150722974/overige-tcg/pre-order-naruto-tcg-enter-naruto-uzumaki-nt-01-booster-box/",
+    "checked_at": "2027-01-02T16:21:00Z",
+    "status": "unverified"
   }
 ]
