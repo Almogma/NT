@@ -2088,5 +2088,60 @@
     "next_step": "Look for reviews, and ask for the card language.",
     "next_step_he": "לחפש ביקורות, ולשאול על שפת הקלפים.",
     "found_at": "2027-01-01T03:04:00Z"
+  },
+  {
+    "id": "toysbar-my",
+    "name": "Toysbar",
+    "country": "MY",
+    "website": "https://www.toysbar1999.com/",
+    "reason": "A fan site that copies Bandai's Asia list (hiddenleafarchive.com/store-locator) names it for a Naruto demo event in January 2027. Toysbar Sdn Bhd sells English One Piece cards online and ships to selected countries by DHL Express, without naming them. Google Maps 4.0 from 267 reviews. Pre-orders are paid in full and cannot be cancelled. No Naruto product or sleeved booster was found on its site.",
+    "reason_he": "אתר מעריצים שמעתיק את הרשימה של Bandai לאסיה (hiddenleafarchive.com/store-locator) מציין אותה כמארחת אירוע הדגמה של נארוטו בינואר 2027. החברה Toysbar Sdn Bhd מוכרת באתר קלפי One Piece באנגלית ושולחת למדינות נבחרות ב-DHL Express, בלי לפרט אילו. דירוג 4.0 מ-267 ביקורות ב-Google Maps. הזמנה מוקדמת משולמת במלואה ואי אפשר לבטל אותה. מוצר נארוטו או בוסטר מוסלב לא נמצאו באתר.",
+    "next_step": "Ask if it will take NT-01 orders in English, the price, and whether it ships to Israel.",
+    "next_step_he": "לשאול אם תיקח הזמנות ל-NT-01 באנגלית, באיזה מחיר, ואם היא שולחת לישראל.",
+    "found_at": "2027-01-02T00:07:00Z"
+  },
+  {
+    "id": "happyland-collectibles-sg",
+    "name": "Happyland Collectibles",
+    "country": "SG",
+    "website": "https://happylandcollectibles.com/",
+    "reason": "A fan site that copies Bandai's Asia list (hiddenleafarchive.com/store-locator) names it for a Naruto demo event in January 2027. A shop at Excelsior Shopping Centre in Singapore. Google Maps 4.4 from 52 reviews. Its site is under maintenance and sends questions to social media; no delivery details and no Naruto product were found.",
+    "reason_he": "אתר מעריצים שמעתיק את הרשימה של Bandai לאסיה (hiddenleafarchive.com/store-locator) מציין אותה כמארחת אירוע הדגמה של נארוטו בינואר 2027. חנות ב-Excelsior Shopping Centre בסינגפור. דירוג 4.4 מ-52 ביקורות ב-Google Maps. האתר שלה בתחזוקה ומפנה שאלות לרשתות החברתיות; פרטי משלוח ומוצר נארוטו לא נמצאו.",
+    "next_step": "Ask if it will take NT-01 orders in English, the price, and whether it ships to Israel.",
+    "next_step_he": "לשאול אם תיקח הזמנות ל-NT-01 באנגלית, באיזה מחיר, ואם היא שולחת לישראל.",
+    "found_at": "2027-01-02T00:07:00Z"
+  },
+  {
+    "id": "kouritensg",
+    "name": "KouritenSG",
+    "country": "SG",
+    "website": "https://www.facebook.com/KouritenSG",
+    "reason": "A fan site that copies Bandai's Asia list (hiddenleafarchive.com/store-locator) names it for a Naruto demo event in February 2027. Google Maps 4.8 from 277 reviews. It sells through Facebook and Shopee; no web shop of its own was found.",
+    "reason_he": "אתר מעריצים שמעתיק את הרשימה של Bandai לאסיה (hiddenleafarchive.com/store-locator) מציין אותה כמארחת אירוע הדגמה של נארוטו בפברואר 2027. דירוג 4.8 מ-277 ביקורות ב-Google Maps. מוכרת דרך פייסבוק ו-Shopee; חנות מקוונת משלה לא נמצאה.",
+    "next_step": "Ask if it will take NT-01 orders in English, the price, and whether it ships to Israel.",
+    "next_step_he": "לשאול אם תיקח הזמנות ל-NT-01 באנגלית, באיזה מחיר, ואם היא שולחת לישראל.",
+    "found_at": "2027-01-02T00:07:00Z"
+  },
+  {
+    "id": "pixbros-my",
+    "name": "Pixbros",
+    "country": "MY",
+    "website": "https://www.facebook.com/pichubros",
+    "reason": "A fan site that copies Bandai's Asia list (hiddenleafarchive.com/store-locator) names it for a Naruto demo event in January 2027. A card shop in Penang, Malaysia. Google Maps 4.8 from 75 reviews. No web shop of its own was found.",
+    "reason_he": "אתר מעריצים שמעתיק את הרשימה של Bandai לאסיה (hiddenleafarchive.com/store-locator) מציין אותה כמארחת אירוע הדגמה של נארוטו בינואר 2027. חנות קלפים בפנאנג, מלזיה. דירוג 4.8 מ-75 ביקורות ב-Google Maps. חנות מקוונת משלה לא נמצאה.",
+    "next_step": "Ask if it will take NT-01 orders in English, the price, and whether it ships to Israel.",
+    "next_step_he": "לשאול אם תיקח הזמנות ל-NT-01 באנגלית, באיזה מחיר, ואם היא שולחת לישראל.",
+    "found_at": "2027-01-02T00:07:00Z"
+  },
+  {
+    "id": "gattchaa-id",
+    "name": "Gattchaa Hobby Store",
+    "country": "ID",
+    "website": "https://gattchaa.com/",
+    "reason": "A fan site that copies Bandai's Asia list (hiddenleafarchive.com/store-locator) names it for a Naruto demo event in February 2027. Two stores in Batam, Indonesia, and a page in Indonesian. Google Maps 5.0 from 110 reviews. Its shop site, gattchaamarket.com, was not read; no delivery abroad was seen.",
+    "reason_he": "אתר מעריצים שמעתיק את הרשימה של Bandai לאסיה (hiddenleafarchive.com/store-locator) מציין אותה כמארחת אירוע הדגמה של נארוטו בפברואר 2027. שתי חנויות בבאטאם, אינדונזיה, ועמוד באינדונזית. דירוג 5.0 מ-110 ביקורות ב-Google Maps. אתר המכירות שלה, gattchaamarket.com, לא נקרא; משלוח לחו\"ל לא נראה.",
+    "next_step": "Ask if it will take NT-01 orders in English, the price, and whether it ships to Israel.",
+    "next_step_he": "לשאול אם תיקח הזמנות ל-NT-01 באנגלית, באיזה מחיר, ואם היא שולחת לישראל.",
+    "found_at": "2027-01-02T00:07:00Z"
   }
 ]
