@@ -55507,7 +55507,7 @@
     "kind": "retailer",
     "website": "https://www.phoenix-feather.eu/",
     "status": "needs_verification",
-    "naruto_listed": true,
+    "naruto_listed": false,
     "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
