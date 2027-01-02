@@ -144,6 +144,27 @@ def test_the_words_alone_are_a_reading_before_orders_open(site):
     assert kind == "preorder_open"
 
 
+def test_a_sold_out_page_without_data_is_read_by_its_own_button(site):
+    name = "shop-punkouter-games"
+    [offer] = [o for o in site.data.offers if o.supplier == "punkouter-games"]
+    at = site.data.offers.index(offer)
+    site.data.offers[at] = offer.model_copy(update={"state": "sold_out"})
+    button = '<form action="/cart/add"><button name="add" {}>{}</button></form>'
+    page = "<main><p>NT-01 box</p><span hidden>Sold out</span>" + button + "</main>"
+    for off, says in (("", "Add to cart"), ("", "Sold out"), ("disabled", "Add to cart")):
+        site.check({name: page.format(off, says)})
+        assert site.state.sources[name].last_checked_at is None
+    run = site.check({name: page.format("disabled", "Sold out")})
+    assert news(run) == [] and site.state.sources[name].last_checked_at
+    site.check({name: shop_page("179.99", "InStock")})  # Another currency is read twice.
+    run = site.check({name: shop_page("179.99", "InStock")})
+    assert "preorder_open" in [kind for kind, _ in news(run)]
+
+    # It is open now, which takes the page's data to end. A button alone does not.
+    site.check({name: page.format("disabled", "Sold out")})
+    assert site.state.sources[name].last_error
+
+
 def test_a_first_reading_does_not_reopen_what_a_reader_saw_closed(site):
     page = {"shop-punkouter-games": shop_page("179.99", "InStock")}
     [offer] = [o for o in site.data.offers if o.supplier == "punkouter-games"]

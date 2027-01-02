@@ -93,6 +93,10 @@ class Goods(Protocol):
         ...
 
 
+class NothingStated(Unreadable):
+    """The page's data holds neither a price nor the stock."""
+
+
 CASE_FROM = 6  # times the cheapest price on the page. A case holds at least that many boxes
 
 
@@ -130,7 +134,7 @@ def read_listing(
     stated = [[f for f in place if f.listing.state != "unknown"] for place in places]
     found = next(filter(None, stated), None) or next(filter(None, places), [])
     if not found:
-        raise Unreadable("no price or availability in the page's structured data")
+        raise NothingStated("no price or availability in the page's structured data")
     if goods:
         said = [goods.fits("", name, len(found) == 1) for name in names] or [0]
         place, first = (product_slug(urlsplit(a or "").path) for a in (address, asked))
@@ -435,6 +439,17 @@ OTHER_PRODUCTS = re.compile(
 )
 TITLE = 60  # letters. What is longer is text
 AFTER_WORD = r"\s*($|[-–—|!.,(/•])"  # "Sold out - notify me", but not "Sold out items"
+
+
+def cart_is_closed(html: str) -> bool:
+    """Whether the product's own cart button is switched off and says "Sold out". A hidden mark for
+    a sold out product is on many pages of Shopify's shops, also on those that sell."""
+    buttons = HTMLParser(html).css('form[action*="/cart/add"] button')
+    told = [b for b in buttons if b.attributes.get("name") == "add"]
+    return bool(told) and all(
+        "disabled" in b.attributes and _flat(b.text(separator=" ")).startswith("sold out")
+        for b in told
+    )
 
 
 def says_sold_out(html: str, words: list[str]) -> bool:

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A page that draws itself again for new data no longer wipes what someone starts to type at that very moment
 - The bot reminds its owner of the orders that were placed: an allocation that is not confirmed as the release comes near, shipping that is not paid, and the last day to dispute the payment. `/orders` shows what is settled and when each reminder comes. Only the owner sees any of it ([how](TELEGRAM.md))
 - The bot keeps a buying plan for its owner: the highest price to the door for a box and a case, how many, and a budget. Each message about a Naruto box or case then opens with whether it fits and how many to buy, or by how much it is too dear. A price can have two limits, one for a great price and one for a price worth a thought, and a message says when an order would leave too little of the budget for the rest of the plan. Purchases noted under a message are taken off. The plan is private, and friends never see it ([how](TELEGRAM.md))
 - Every grade that is given and every change of price or stock is kept for good, in a database of its own on Cloudflare's free plan. Two weeks after a grade it can be compared with what the shop's page showed since ([how](HISTORY.md)). The health tab counts what was kept, and the guard says so when it stops

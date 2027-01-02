@@ -822,5 +822,9 @@
   {
     "host": "openshop.com.hk",
     "reason": "Its user agreement (section 8.4) bars copying, linking to or scraping its content without written permission."
+  },
+  {
+    "host": "bestbuy.com",
+    "reason": "Its terms bar robots, intelligent agents and scraping."
   }
 ]
