@@ -23260,5 +23260,218 @@
     "checked_at": "2027-01-02T16:26:24Z"
    }
   ]
+ },
+ {
+  "supplier": "laiska-pelikaani-fi",
+  "checked_at": "2027-01-02T17:10:58Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/Laiska+Pelikaani/@61.5014251,23.767385,17z",
+    "rating": 5.0,
+    "scale": 5,
+    "count": 35,
+    "one_star_percent": 0,
+    "as_of": "2027-01-02T16:57:00Z",
+    "checked_at": "2027-01-02T16:57:00Z",
+    "themes": [],
+    "caution": {
+     "en": "The rating is about the physical store, not online orders.",
+     "he": "הדירוג הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/FI/vat/18130188",
+    "checked_at": "2027-01-02T17:10:58Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names Supersounds Music Oy in Tampere for the number in the shop's terms.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מציג את Supersounds Music Oy בטמפרה עבור המספר שבתנאי החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://search.vainu.com/company/supersounds-music-oy-taloustiedot-ja-liikevaihto/FI18130188/yritystiedot",
+    "checked_at": "2027-01-02T17:10:58Z",
+    "kind": "third_party_report",
+    "text": "A Finnish company directory gives 3 March 2003 as the founding date and lists Laiska Pelikaani among the company's names.",
+    "text_he": "מדריך חברות פיני מציין שהחברה נוסדה ב-3 במרץ 2003, ומציג את Laiska Pelikaani בין השמות שלה.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2003-03-03"
+   },
+   {
+    "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+    "checked_at": "2027-01-02T17:10:58Z",
+    "kind": "retailer_page",
+    "text": "Its terms give the business number and the store's address.",
+    "text_he": "בתנאים מופיעים מספר העסק וכתובת החנות.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.google.com/maps/place/Laiska+Pelikaani/@61.5014251,23.767385,17z",
+    "checked_at": "2027-01-02T16:57:00Z",
+    "kind": "third_party_report",
+    "text": "Google Maps shows its store in Tampere.",
+    "text_he": "ב-Google Maps מופיעה החנות שלה בטמפרה.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2027-01-02T17:10:58Z"
+   }
+  ]
+ },
+ {
+  "supplier": "sas-es-kos-hu",
+  "checked_at": "2027-01-02T17:10:58Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/SAS+%C3%A9s+KOS+t%C3%A1rsasj%C3%A1t%C3%A9k+szak%C3%BCzlet/@47.6852592,17.638406,17z",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 180,
+    "one_star_percent": 2,
+    "as_of": "2027-01-02T16:57:00Z",
+    "checked_at": "2027-01-02T16:57:00Z",
+    "themes": [
+     {
+      "topic": "packaging",
+      "direction": "negative",
+      "reports": "one",
+      "text": "An old one star review complains of poor packing.",
+      "text_he": "ביקורת ישנה של כוכב אחד מתלוננת על אריזה גרועה.",
+      "latest": "2024-12"
+     },
+     {
+      "topic": "delivery",
+      "direction": "negative",
+      "reports": "one",
+      "text": "An old one star review complains of slow delivery.",
+      "text_he": "ביקורת ישנה של כוכב אחד מתלוננת על משלוח איטי.",
+      "latest": "2024-12"
+     }
+    ],
+    "caution": {
+     "en": "The rating is about the physical store, not online orders.",
+     "he": "הדירוג הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/HU/vat/24975603",
+    "checked_at": "2027-01-02T17:10:58Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names KATAMI Kft. at the store's address in Győr.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מציג את KATAMI Kft. בכתובת של החנות בגיור.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.nemzeticegtar.hu/katami-kft-c0809026480.html",
+    "checked_at": "2027-01-02T17:10:58Z",
+    "kind": "third_party_report",
+    "text": "A Hungarian company directory says the company was founded in 2014, sells toys and has no negative events in the last two years.",
+    "text_he": "מדריך חברות הונגרי מציין שהחברה נוסדה ב-2014, מוכרת צעצועים ואין לה אירועים שליליים בשנתיים האחרונות.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2014-12-31"
+   },
+   {
+    "url": "https://www.google.com/maps/place/SAS+%C3%A9s+KOS+t%C3%A1rsasj%C3%A1t%C3%A9k+szak%C3%BCzlet/@47.6852592,17.638406,17z",
+    "checked_at": "2027-01-02T16:57:00Z",
+    "kind": "third_party_report",
+    "text": "Google Maps shows its store in Győr.",
+    "text_he": "ב-Google Maps מופיעה החנות שלה בגיור.",
+    "topic": "premises",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2027-01-02T17:10:58Z"
+   }
+  ]
+ },
+ {
+  "supplier": "templo-hobby-store-es",
+  "checked_at": "2027-01-02T17:10:58Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/Templo+-+Hobby+Store/@41.5532191,2.4412252,17z",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 39,
+    "one_star_percent": 0,
+    "as_of": "2027-01-02T16:57:00Z",
+    "checked_at": "2027-01-02T16:57:00Z",
+    "themes": [],
+    "caution": {
+     "en": "The rating is about the physical store, not online orders. The reviews that were read are only about three months old.",
+     "he": "הדירוג הוא על החנות הפיזית, לא על הזמנות באתר. הביקורות שנקראו הן רק מלפני כשלושה חודשים."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://www.google.com/maps/place/Templo+-+Hobby+Store/@41.5532191,2.4412252,17z",
+    "checked_at": "2027-01-02T16:57:00Z",
+    "kind": "third_party_report",
+    "text": "Google Maps shows its store in Mataró.",
+    "text_he": "ב-Google Maps מופיעה החנות שלה במטארו.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/eltemplotcg.com",
+    "checked_at": "2027-01-02T17:10:58Z",
+    "kind": "third_party_report",
+    "text": "The address eltemplotcg.com was registered on 2026-03-18.",
+    "text_he": "הכתובת eltemplotcg.com נרשמה בתאריך 2026-03-18.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2026-03-18"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://eltemplotcg.com/legal/terminos",
+    "checked_at": "2027-01-02T17:10:58Z",
+    "kind": "retailer_page",
+    "text": "Its terms give no legal name or tax number, and say they are sent by email on request.",
+    "text_he": "בתנאים אין שם משפטי או מספר מס, וכתוב שהם נשלחים במייל לפי בקשה.",
+    "rule": "no_legal_identity",
+    "severity": 2
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/eltemplotcg.com",
+    "checked_at": "2027-01-02T17:10:58Z",
+    "kind": "third_party_report",
+    "text": "Its site address is less than a year old, from March 2026.",
+    "text_he": "כתובת האתר שלה בת פחות משנה, ממרץ 2026.",
+    "rule": "new_domain",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2027-01-02T17:10:58Z"
+   }
+  ]
  }
 ]

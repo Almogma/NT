@@ -55954,7 +55954,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+358 10 322 7065",
+        "source": {
+          "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+          "checked_at": "2027-01-02T17:10:58Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.laiskapelikaani.fi/en/shop/2927611-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-89322",
@@ -56239,6 +56249,15 @@
         "source": {
           "url": "https://eltemplotcg.com/legal/terminos",
           "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+34 633 56 47 60",
+        "source": {
+          "url": "https://eltemplotcg.com/contacto",
+          "checked_at": "2027-01-02T17:10:58Z",
           "kind": "retailer_page"
         }
       }
