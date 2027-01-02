@@ -16867,10 +16867,7 @@
    {
     "platform": "trustpilot",
     "url": "https://www.trustpilot.com/review/kawaiisenpaiboutique.com",
-    "rating": 4.0,
     "scale": 5,
-    "count": 8,
-    "one_star_percent": 13,
     "themes": [
      {
       "topic": "delivery",
@@ -16895,8 +16892,21 @@
       "latest": "2026-11"
      }
     ],
-    "checked_at": "2026-12-26T16:27:00Z",
-    "as_of": "2026-12-26T16:27:00Z"
+    "as_of": "2027-01-02T16:29:14Z",
+    "checked_at": "2027-01-02T16:29:14Z",
+    "rating": 4.0,
+    "count": 8,
+    "recent_count": 8,
+    "one_star_percent": 13,
+    "history": [
+     {
+      "as_of": "2026-12-26T16:27:00Z",
+      "checked_at": "2026-12-26T16:27:00Z",
+      "rating": 4.0,
+      "count": 8,
+      "one_star_percent": 13
+     }
+    ]
    }
   ],
   "findings": [
@@ -23132,6 +23142,47 @@
    }
   ],
   "risks": [],
+  "searched": []
+ },
+ {
+  "supplier": "monarka-es",
+  "checked_at": "2027-01-02T16:29:13Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.scamadviser.com/check-website/monarkatcg.store",
+    "checked_at": "2027-01-02T16:29:13Z",
+    "kind": "third_party_report",
+    "text": "A site checker gives 25 June 2025 as the date the address was registered. It shows no reviews.",
+    "text_he": "אתר לבדיקת אתרים מציין שהכתובת נרשמה ב-25 ביוני 2025. הוא לא מציג ביקורות.",
+    "quote": null,
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2025-06-25"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://monarkatcg.store/terminos-y-privacidad/",
+    "checked_at": "2027-01-02T16:29:13Z",
+    "kind": "retailer_page",
+    "text": "The terms and contact pages name no company or tax number.",
+    "text_he": "בעמודי התקנון ויצירת הקשר אין שם חברה או מספר מס.",
+    "quote": null,
+    "rule": "no_legal_identity",
+    "severity": 2
+   },
+   {
+    "url": "https://monarkatcg.store/politica-de-envios/",
+    "checked_at": "2026-12-20T08:32:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders cannot be cancelled or returned.",
+    "text_he": "אי אפשר לבטל או להחזיר הזמנות מוקדמות.",
+    "quote": null,
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
   "searched": []
  }
 ]

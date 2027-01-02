@@ -3948,55 +3948,55 @@
       {
         "method": "paypal",
         "evidence": {
-          "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
-          "checked_at": "2026-12-23T08:56:00Z",
+          "url": "https://fantasiacards.de/",
+          "checked_at": "2027-01-02T02:23:00Z",
           "kind": "retailer_page",
-          "text": "PayPal is in the product page's payment list.",
-          "text_he": "PayPal מופיע ברשימת אמצעי התשלום בעמוד המוצר.",
-          "quote": "PayPal"
+          "text": "PayPal appears among the payment methods.",
+          "text_he": "PayPal מופיע בין אמצעי התשלום.",
+          "quote": null
         }
       },
       {
         "method": "card",
         "evidence": {
-          "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
-          "checked_at": "2026-12-23T08:56:00Z",
+          "url": "https://fantasiacards.de/",
+          "checked_at": "2027-01-02T02:23:00Z",
           "kind": "retailer_page",
-          "text": "The product page lists Visa and Mastercard.",
-          "text_he": "בעמוד המוצר מופיע כרטיס אשראי.",
+          "text": "Card payment appears among the payment methods.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום.",
           "quote": null
         }
       },
       {
         "method": "klarna",
         "evidence": {
-          "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
-          "checked_at": "2026-12-23T08:56:00Z",
+          "url": "https://fantasiacards.de/",
+          "checked_at": "2027-01-02T02:23:00Z",
           "kind": "retailer_page",
-          "text": "The product page lists Klarna.",
-          "text_he": "בעמוד המוצר מופיע Klarna.",
+          "text": "Klarna appears among the payment methods.",
+          "text_he": "Klarna מופיע בין אמצעי התשלום.",
           "quote": null
         }
       },
       {
         "method": "apple_pay",
         "evidence": {
-          "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
-          "checked_at": "2026-12-23T08:56:00Z",
+          "url": "https://fantasiacards.de/",
+          "checked_at": "2027-01-02T02:23:00Z",
           "kind": "retailer_page",
-          "text": "The product page lists Apple Pay.",
-          "text_he": "בעמוד המוצר מופיע Apple Pay.",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
           "quote": null
         }
       },
       {
         "method": "google_pay",
         "evidence": {
-          "url": "https://fantasiacards.de/en/products/naruto-card-game-display-01-eng-release-2027",
-          "checked_at": "2026-12-23T08:56:00Z",
+          "url": "https://fantasiacards.de/",
+          "checked_at": "2027-01-02T02:23:00Z",
           "kind": "retailer_page",
-          "text": "The product page lists Google Pay.",
-          "text_he": "בעמוד המוצר מופיע Google Pay.",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
           "quote": null
         }
       }
@@ -16122,10 +16122,10 @@
       },
       {
         "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
-        "checked_at": "2026-12-31T04:28:27Z",
+        "checked_at": "2027-01-02T16:29:13Z",
         "kind": "retailer_page",
-        "text": "Takes pre-orders for a sealed case of 12 English NT-01 boxes at $3,037, paid in full.",
-        "text_he": "מקבלת הזמנות מוקדמות לקייס אטום של 12 בוקסים NT-01 באנגלית ב-3,037 דולר, בתשלום מלא.",
+        "text": "Takes pre-orders for a sealed case of 12 English NT-01 boxes at $3,025, paid in full.",
+        "text_he": "מקבלת הזמנות מוקדמות לקייס אטום של 12 בוקסים NT-01 באנגלית ב-3,025 דולר, בתשלום מלא.",
         "quote": null
       },
       {
@@ -35468,7 +35468,7 @@
         "method": "card",
         "evidence": {
           "url": "https://darkwingboardgames.com/terminos-y-condiciones/",
-          "checked_at": "2026-12-25T14:25:14Z",
+          "checked_at": "2027-01-02T16:29:13Z",
           "kind": "retailer_page",
           "text": "Cards are among the payment methods the shop lists.",
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
@@ -35497,10 +35497,10 @@
       },
       {
         "url": "https://darkwingboardgames.com/terminos-y-condiciones/",
-        "checked_at": "2026-12-25T14:25:14Z",
+        "checked_at": "2027-01-02T16:29:13Z",
         "kind": "retailer_page",
-        "text": "Pre-orders are not meant to be cancelled. The terms still allow a refund of 95% on the same day, up to 90% later, and 75% once the pre-order has closed and was paid in full.",
-        "text_he": "הזמנה מוקדמת לא אמורה להתבטל. ובכל זאת לפי התנאים אפשר לקבל 95% באותו יום, עד 90% אחר כך, ו-75% אחרי שההזמנות נסגרו והמחיר שולם במלואו.",
+        "text": "Pre-orders are not meant to be cancelled. The terms still allow a refund of 95% on the same day, up to 90% later, and 75% once the pre-order has closed and was paid in full. A deposit is lost after the pre-order closes.",
+        "text_he": "הזמנות מוקדמות לא אמורות להתבטל. התקנון בכל זאת מאפשר החזר של 95% באותו יום, עד 90% אחר כך, ו-75% אחרי סגירת ההזמנה המוקדמת אם שולם המחיר המלא. מקדמה אובדת אחרי סגירת ההזמנה המוקדמת.",
         "quote": null,
         "topic": "cancellation"
       },
@@ -39012,8 +39012,8 @@
       {
         "method": "paypal",
         "evidence": {
-          "url": "https://gamersphere.nz/products/naruto-card-game-booster-display-enter-naruto-uzumaki-nt-01",
-          "checked_at": "2026-12-26T07:50:30Z",
+          "url": "https://gamersphere.nz/",
+          "checked_at": "2027-01-02T16:29:13Z",
           "kind": "retailer_page",
           "text": "PayPal appears among the payment methods.",
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
@@ -39023,11 +39023,44 @@
       {
         "method": "card",
         "evidence": {
-          "url": "https://gamersphere.nz/policies/refund-policy",
-          "checked_at": "2026-12-26T08:54:50Z",
+          "url": "https://gamersphere.nz/",
+          "checked_at": "2027-01-02T16:29:13Z",
           "kind": "retailer_page",
-          "text": "Cards are among the payment methods the shop lists.",
-          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "text": "Card payment appears among the payment methods.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://gamersphere.nz/",
+          "checked_at": "2027-01-02T16:29:13Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay appears among the payment methods.",
+          "text_he": "Apple Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://gamersphere.nz/",
+          "checked_at": "2027-01-02T16:29:13Z",
+          "kind": "retailer_page",
+          "text": "Google Pay appears among the payment methods.",
+          "text_he": "Google Pay מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://gamersphere.nz/",
+          "checked_at": "2027-01-02T16:29:13Z",
+          "kind": "retailer_page",
+          "text": "Klarna appears among the payment methods.",
+          "text_he": "Klarna מופיע בין אמצעי התשלום.",
           "quote": null
         }
       }
@@ -39035,7 +39068,7 @@
     "terms": [
       {
         "url": "https://gamersphere.nz/policies/refund-policy",
-        "checked_at": "2026-12-26T08:54:50Z",
+        "checked_at": "2027-01-02T16:29:13Z",
         "kind": "retailer_page",
         "text": "An order can be cancelled within one hour.",
         "text_he": "אפשר לבטל הזמנה בתוך שעה.",
@@ -39904,8 +39937,8 @@
       {
         "method": "paypal",
         "evidence": {
-          "url": "https://www.goldsliver.cl/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-nt-01-24-packs",
-          "checked_at": "2026-12-26T07:50:30Z",
+          "url": "https://www.goldsliver.cl/",
+          "checked_at": "2027-01-02T16:29:13Z",
           "kind": "retailer_page",
           "text": "PayPal appears among the payment methods.",
           "text_he": "PayPal מופיע בין אמצעי התשלום.",
@@ -39916,10 +39949,21 @@
         "method": "card",
         "evidence": {
           "url": "https://www.goldsliver.cl/",
-          "checked_at": "2026-12-26T09:44:07Z",
+          "checked_at": "2027-01-02T16:29:13Z",
           "kind": "retailer_page",
-          "text": "Cards are among the payment methods the shop lists.",
-          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+          "text": "Card payment appears among the payment methods.",
+          "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.goldsliver.cl/",
+          "checked_at": "2027-01-02T16:29:13Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer, through Mercado Pago, appears among the payment methods.",
+          "text_he": "העברה בנקאית, דרך Mercado Pago, מופיע בין אמצעי התשלום.",
           "quote": null
         }
       }
@@ -55465,5 +55509,227 @@
     ],
     "discovered_at": "2027-01-02T10:28:00Z",
     "verified_at": "2027-01-02T10:28:00Z"
+  },
+  {
+    "region": null,
+    "kind": "retailer",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "risks": [],
+    "city": "Vitoria-Gasteiz",
+    "premises": [
+      {
+        "url": "https://monarkatcg.store/contacto/",
+        "checked_at": "2027-01-02T16:29:13Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Vitoria-Gasteiz, open Monday to Saturday.",
+        "text_he": "יש לה חנות בוויטוריה-גסטייס, פתוחה משני עד שבת.",
+        "quote": null,
+        "use": "store",
+        "country": "ES",
+        "city": "Vitoria-Gasteiz"
+      }
+    ],
+    "bandai_games": [
+      "one_piece",
+      "digimon",
+      "gundam"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "id": "monarka-es",
+    "name": "Monarka Store",
+    "country": "ES",
+    "website": "https://monarkatcg.store/",
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "contacto@monarkatcg.store",
+        "source": {
+          "url": "https://monarkatcg.store/contacto/",
+          "checked_at": "2027-01-02T16:29:13Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+34 634 60 75 39",
+        "source": {
+          "url": "https://monarkatcg.store/contacto/",
+          "checked_at": "2027-01-02T16:29:13Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://monarkatcg.store/c/naruto/",
+        "checked_at": "2027-01-02T16:29:13Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the three English starter decks at EUR 24.95 each. No booster box is listed.",
+        "text_he": "מקבלת הזמנות מוקדמות לשלוש חפיסות הפתיחה באנגלית, ב-24.95 אירו כל אחת. בוקס לא מופיע.",
+        "quote": null
+      },
+      {
+        "url": "https://dorothysredshoes.es/alava/vitoria-gasteiz/monarka-tcg-store/",
+        "checked_at": "2027-01-02T16:29:13Z",
+        "kind": "third_party_report",
+        "text": "A local directory shows 5 out of 5 from more than 24 ratings, without saying where they come from.",
+        "text_he": "מדריך מקומי מציג 5 מתוך 5 מיותר מ-24 דירוגים, בלי לציין מאיפה הם.",
+        "quote": null
+      }
+    ],
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://monarkatcg.store/c/naruto/"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://monarkatcg.store/politica-de-envios/"
+      }
+    ],
+    "shipping": {
+      "status": "international_unconfirmed",
+      "evidence": [
+        {
+          "url": "https://monarkatcg.store/",
+          "checked_at": "2027-01-02T16:29:13Z",
+          "kind": "retailer_page",
+          "text": "The home page lists delivery to Spain and, at EUR 12, to the rest of Europe. Israel is not named.",
+          "text_he": "בדף הבית מצוינים משלוחים לספרד, וב-12 אירו לשאר אירופה. ישראל לא מוזכרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": {
+        "url": "https://monarkatcg.store/",
+        "checked_at": "2027-01-02T16:29:13Z",
+        "kind": "retailer_page",
+        "text": "Mainland Spain EUR 4.95 and free from EUR 150, the Balearics EUR 5.95, the Canaries EUR 9.99, the rest of Europe EUR 12.",
+        "text_he": "ספרד היבשתית 4.95 אירו וחינם מ-150 אירו, האיים הבלאריים 5.95, האיים הקנריים 9.99, שאר אירופה 12 אירו.",
+        "quote": null
+      },
+      "delivery_time": {
+        "url": "https://monarkatcg.store/p/st01-naruto-uzumaki-starter-deck-naruto-card-game/",
+        "checked_at": "2027-01-02T16:29:13Z",
+        "kind": "retailer_page",
+        "text": "Two to seven days to other European countries.",
+        "text_he": "יומיים עד שבעה ימים למדינות אחרות באירופה.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": null,
+        "evidence": [
+          {
+            "url": "https://monarkatcg.store/",
+            "checked_at": "2027-01-02T16:29:13Z",
+            "kind": "retailer_page",
+            "text": "Delivers to the rest of Europe for EUR 12. No country is named.",
+            "text_he": "שולחת לשאר אירופה ב-12 אירו. לא מצוינת אף מדינה בשם.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://monarkatcg.store/politica-de-envios/",
+        "checked_at": "2026-12-20T08:32:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders cannot be cancelled or returned.",
+        "text_he": "אי אפשר לבטל או להחזיר הזמנות מוקדמות.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://monarkatcg.store/politica-de-envios/",
+        "checked_at": "2026-12-20T08:32:00Z",
+        "kind": "retailer_page",
+        "text": "Returns are accepted within 14 days, unopened. EUR 7.90 is taken off when a parcel is returned, refused or not collected.",
+        "text_he": "אפשר להחזיר תוך 14 יום, סגור. מנוכים 7.90 אירו כשחבילה מוחזרת, מסורבת או לא נאספת.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-02T16:29:13Z",
+    "verified_at": "2027-01-02T16:29:13Z"
+  },
+  {
+    "region": null,
+    "kind": "retailer",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "risks": [],
+    "city": null,
+    "premises": [],
+    "bandai_games": [
+      "one_piece",
+      "gundam"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "id": "solosealed-it",
+    "name": "SoloSealed",
+    "country": "IT",
+    "website": "https://solosealed.it/",
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://solosealed.it/",
+        "checked_at": "2027-01-02T16:29:13Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box, the Double Pack and the three starter decks as coming, without prices.",
+        "text_he": "מציגה בוקס NT-01 באנגלית, את ה-Double Pack ואת שלוש חפיסות הפתיחה כמוצרים שבדרך, בלי מחירים.",
+        "quote": null
+      },
+      {
+        "url": "https://solosealed.it/",
+        "checked_at": "2027-01-02T16:29:13Z",
+        "kind": "retailer_page",
+        "text": "The site names a sole trader as its owner. No tax number was seen.",
+        "text_he": "האתר מציין שהבעלים הוא עוסק יחיד. מספר מס לא נראה.",
+        "quote": null
+      }
+    ],
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://solosealed.it/naruto/nt-01-enter-naruto-uzumaki-booster-box-eng"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [],
+    "discovered_at": "2027-01-02T16:29:13Z",
+    "verified_at": "2027-01-02T16:29:13Z"
   }
 ]
