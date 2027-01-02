@@ -22840,5 +22840,92 @@
     "checked_at": "2027-01-01T21:25:23Z"
    }
   ]
+ },
+ {
+  "supplier": "toysbar-my",
+  "checked_at": "2027-01-02T00:11:39Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/Toysbar/@3.1260328,101.6154581,17z",
+    "rating": 4.0,
+    "scale": 5,
+    "count": 267,
+    "one_star_percent": 19,
+    "as_of": "2027-01-02T00:10:00Z",
+    "checked_at": "2027-01-02T00:10:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "several",
+      "text": "Most of the low reviews describe rude or unhelpful counter staff.",
+      "text_he": "רוב הביקורות הנמוכות מתארות צוות לא אדיב או לא מועיל בדלפק."
+     }
+    ],
+    "caution": {
+     "en": "It is about the physical shop, not online orders. The start of about 23 of the 40 lowest reviews was read, and long ones were cut.",
+     "he": "הדירוג הוא על החנות הפיזית, לא על הזמנות באתר. נקראה תחילתן של כ-23 מתוך 40 הביקורות הנמוכות, והארוכות היו קטועות."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://businessreport.ctoscredit.com.my/oneoffreport_api/single-report/malaysia-company/1148859K/TOYSBAR-SDN-BHD-",
+    "checked_at": "2027-01-02T00:11:39Z",
+    "kind": "third_party_report",
+    "text": "A Malaysian credit bureau lists Toysbar Sdn Bhd, number 201501023530, founded on 18 June 2015, trading in toys and games.",
+    "text_he": "לשכת אשראי מלזית מציגה את החברה Toysbar Sdn Bhd, מספר 201501023530, שנוסדה ב-18 ביוני 2015 וסוחרת בצעצועים ובמשחקים.",
+    "topic": "registration",
+    "direction": "supports",
+    "since": "2015-06-18"
+   },
+   {
+    "url": "https://asia-en.onepiece-cardgame.com/events/cs2627-season1-final.html",
+    "checked_at": "2027-01-02T00:11:39Z",
+    "kind": "official_statement",
+    "text": "Bandai's One Piece site names it as the venue of the Malaysian regional final on 9 August 2026, at the same address.",
+    "text_he": "אתר One Piece של Bandai מציין אותה כמקום של הגמר האזורי במלזיה ב-9 באוגוסט 2026, באותה כתובת.",
+    "topic": "bandai_history",
+    "direction": "supports"
+   },
+   {
+    "url": "https://asia.pokemon-card.com/my/event-search/2020",
+    "checked_at": "2027-01-02T00:11:39Z",
+    "kind": "third_party_report",
+    "text": "Pokémon's official site for Malaysia lists it as an organiser at the same address.",
+    "text_he": "האתר הרשמי של פוקימון במלזיה מציג אותה כמארגנת אירועים באותה כתובת.",
+    "topic": "address",
+    "direction": "supports"
+   },
+   {
+    "url": "https://rdap.verisign.com/com/v1/domain/toysbar1999.com",
+    "checked_at": "2027-01-02T00:11:39Z",
+    "kind": "third_party_report",
+    "text": "The address toysbar1999.com was registered on 2024-04-26.",
+    "text_he": "הכתובת toysbar1999.com נרשמה בתאריך 2024-04-26.",
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-04-26"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://www.toysbar1999.com/legal/terms-of-service",
+    "checked_at": "2027-01-02T00:10:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are paid in full and the buyer cannot cancel, and the terms do not promise a refund if the shop cannot supply.",
+    "text_he": "הזמנה מוקדמת משולמת במלואה והקונה לא יכול לבטל, והתנאים לא מבטיחים החזר אם החנות לא מצליחה לספק.",
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2027-01-02T00:11:39Z"
+   }
+  ]
  }
 ]

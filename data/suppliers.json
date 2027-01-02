@@ -54266,5 +54266,129 @@
     ],
     "discovered_at": "2027-01-01T21:05:00Z",
     "verified_at": "2027-01-01T21:05:00Z"
+  },
+  {
+    "id": "toysbar-my",
+    "name": "Toysbar",
+    "country": "MY",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.toysbar1999.com/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "toysbarretail@gmail.com",
+        "source": {
+          "url": "https://www.toysbar1999.com/store-locator",
+          "checked_at": "2027-01-02T00:11:39Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.toysbar1999.com/",
+        "checked_at": "2027-01-02T00:11:39Z",
+        "kind": "retailer_page",
+        "text": "Sells English One Piece cards. No Naruto product was found on its site.",
+        "text_he": "מוכרת קלפי One Piece באנגלית. לא נמצא באתר מוצר נארוטו.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/Toysbar/@3.1260328,101.6154581,17z",
+        "checked_at": "2027-01-02T00:10:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.0 from 267 reviews on Google Maps.",
+        "text_he": "דירוג 4.0 מ-267 ביקורות ב-Google Maps.",
+        "quote": null
+      },
+      {
+        "url": "https://www.toysbar1999.com/pages/frequently-asked-questions",
+        "checked_at": "2027-01-02T00:10:00Z",
+        "kind": "retailer_page",
+        "text": "Its questions page says it ships only inside Malaysia for now, while its shipping page speaks of selected countries by DHL Express.",
+        "text_he": "בעמוד השאלות כתוב שהיא שולחת כרגע רק בתוך מלזיה, ובעמוד המשלוחים כתוב שהיא שולחת למדינות נבחרות ב-DHL Express.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Petaling Jaya",
+    "premises": [
+      {
+        "url": "https://www.toysbar1999.com/store-locator",
+        "checked_at": "2027-01-02T00:11:39Z",
+        "kind": "retailer_page",
+        "text": "Its site lists one shop at Jalan SS 22/21, Damansara Jaya, Petaling Jaya.",
+        "text_he": "באתר מופיעה חנות אחת ב-Jalan SS 22/21, Damansara Jaya, פטאלינג ג'איה.",
+        "quote": null,
+        "use": "store",
+        "country": "MY",
+        "city": "Petaling Jaya"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.toysbar1999.com/pages/frequently-asked-questions",
+          "checked_at": "2027-01-02T00:10:00Z",
+          "kind": "retailer_page",
+          "text": "Its questions page says it ships only inside Malaysia for now, while its shipping page speaks of selected countries by DHL Express.",
+          "text_he": "בעמוד השאלות כתוב שהיא שולחת כרגע רק בתוך מלזיה, ובעמוד המשלוחים כתוב שהיא שולחת למדינות נבחרות ב-DHL Express.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://www.toysbar1999.com/legal/terms-of-service",
+        "checked_at": "2027-01-02T00:10:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are paid in full. The terms do not say what happens when the shop cannot supply.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה. בתנאים לא כתוב מה קורה אם החנות לא מצליחה לספק.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.toysbar1999.com/legal/terms-of-service",
+        "checked_at": "2027-01-02T00:10:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order cannot be cancelled once paid.",
+        "text_he": "אי אפשר לבטל הזמנה מוקדמת אחרי התשלום.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.toysbar1999.com/legal/refund-policy",
+        "checked_at": "2027-01-02T00:10:00Z",
+        "kind": "retailer_page",
+        "text": "Card products cannot be returned. Damage must be reported within 7 days with a video, and store credit may replace a refund.",
+        "text_he": "אי אפשר להחזיר מוצרי קלפים. על נזק יש לדווח תוך 7 ימים עם סרטון, וייתכן זיכוי בחנות במקום החזר כספי.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-02T00:11:39Z",
+    "verified_at": "2027-01-02T00:11:39Z"
   }
 ]
