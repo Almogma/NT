@@ -1,12 +1,19 @@
 import { expect, test } from "vitest";
 
-import { formatPrice, priceText, setOverride, showPrice } from "./money";
+import naruto from "../../data/offers.json";
+import onePiece from "../../games/one-piece/data/offers.json";
+import { formatPrice, priceText, RATED, setOverride, showPrice } from "./money";
 
 test("a price whose sign several currencies share names its currency", () => {
   const price = (amount: number, currency: string) => formatPrice({ amount, currency }).replaceAll(/[\u2068\u2069\u00a0]/g, " ");
   expect(price(4500, "MXN")).toContain("MXN");
   for (const shared of ["USD", "CAD", "HKD", "TWD", "SEK", "NOK", "CNY"]) expect(price(10, shared)).toContain(shared);
   for (const alone of ["EUR", "GBP", "JPY", "ILS", "PLN"]) expect(price(10, alone)).not.toContain(alone);
+});
+
+test("a rate is asked for every currency that a store asks in", () => {
+  const asked = [...naruto, ...onePiece].flatMap((o) => (o.price ? [o.price.currency] : []));
+  expect([...new Set(asked)].filter((c) => !RATED.includes(c))).toEqual([]);
 });
 
 const plainly = (text: unknown) => String(text).replaceAll(/[\u2068\u2069\u00a0]/g, " ").replaceAll(/<[^>]+>/g, "").replaceAll(/\s+/g, " ").trim();
