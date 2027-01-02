@@ -53027,7 +53027,7 @@
     "kind": "retailer",
     "website": "https://www.tbhstore.nl/",
     "status": "needs_verification",
-    "naruto_listed": false,
+    "naruto_listed": true,
     "ships_to_israel": null,
     "accepts_paypal": true,
     "wholesale": null,
@@ -53054,11 +53054,11 @@
     ],
     "claims": [
       {
-        "url": "https://www.tbhstore.nl/",
-        "checked_at": "2026-12-30T21:16:21Z",
+        "url": "https://www.tbhstore.nl/a-150722974/overige-tcg/pre-order-naruto-tcg-enter-naruto-uzumaki-nt-01-booster-box/",
+        "checked_at": "2027-01-02T16:21:00Z",
         "kind": "retailer_page",
-        "text": "A toy and card shop with a One Piece section. No Bandai Naruto product was seen there.",
-        "text_he": "חנות צעצועים וקלפים עם מדור One Piece. לא נראה בה מוצר נארוטו של Bandai.",
+        "text": "Takes pre-orders for the English NT-01 box at EUR 209.95 with tax, for release in June 2027.",
+        "text_he": "פתוחה להזמנה מוקדמת של בוקס NT-01 באנגלית ב-209.95 אירו כולל מס, להשקה ביוני 2027.",
         "quote": null
       }
     ],
@@ -53068,7 +53068,9 @@
     "bandai_games": [
       "one_piece"
     ],
-    "naruto_languages": [],
+    "naruto_languages": [
+      "en"
+    ],
     "sells_cases": null,
     "links": [],
     "payments": [
@@ -53122,10 +53124,19 @@
         "text_he": "אם היצרן לא מספק, החנות מחזירה את הכסף לחשבון שממנו שולם.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://www.tbhstore.nl/a-150722974/overige-tcg/pre-order-naruto-tcg-enter-naruto-uzumaki-nt-01-booster-box/",
+        "checked_at": "2027-01-02T16:21:00Z",
+        "kind": "retailer_page",
+        "text": "The supplier may allocate the NT-01 box, and the buyer must accept that this can cancel the order.",
+        "text_he": "הספק עשוי להקצות כמויות של בוקס NT-01, והקונה צריך לאשר שההזמנה עלולה להתבטל בגלל זה.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-30T21:16:21Z",
-    "verified_at": "2026-12-30T21:16:21Z",
+    "verified_at": "2027-01-02T16:21:00Z",
     "shipping": {
       "status": "international_unconfirmed",
       "evidence": [
@@ -55369,7 +55380,7 @@
     "kind": "retailer",
     "status": "needs_verification",
     "naruto_listed": true,
-    "ships_to_israel": null,
+    "ships_to_israel": false,
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
@@ -55442,15 +55453,37 @@
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+          "checked_at": "2027-01-02T15:03:00Z",
+          "kind": "retailer_page",
+          "text": "Delivers only inside Croatia and says it sends nothing abroad, so not to Israel.",
+          "text_he": "שולחת רק בתוך קרואטיה וכותבת שאינה שולחת לחו\"ל, כלומר לא לישראל.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
       "minimum_order": null,
       "restrictions": null,
       "insurance": null,
-      "tracking": null
+      "tracking": null,
+      "europe": {
+        "answer": "no",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+            "checked_at": "2027-01-02T15:03:00Z",
+            "kind": "retailer_page",
+            "text": "Delivers only inside Croatia, so not to the Netherlands or any other EU country.",
+            "text_he": "שולחת רק בתוך קרואטיה, כלומר לא להולנד או למדינה אחרת באיחוד האירופי."
+          }
+        ]
+      }
     },
     "payments": [
       {
@@ -55731,5 +55764,181 @@
     "terms": [],
     "discovered_at": "2027-01-02T16:29:13Z",
     "verified_at": "2027-01-02T16:29:13Z"
+  },
+  {
+    "id": "phoenix-feather-hr",
+    "name": "Phoenix Feather",
+    "country": "HR",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.phoenix-feather.eu/",
+    "status": "needs_verification",
+    "naruto_listed": false,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+385 99 222 9146",
+        "source": {
+          "url": "https://www.phoenix-feather.eu/store/",
+          "checked_at": "2027-01-02T16:26:24Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.phoenix-feather.eu/naruto-card-game-osijek/",
+        "checked_at": "2027-01-02T16:21:00Z",
+        "kind": "retailer_page",
+        "text": "Takes no pre-orders for Naruto. Its first wave is sold only in the store in Osijek from release day, 25 June 2027; it is not in the web shop and is not shipped.",
+        "text_he": "לא לוקחת הזמנות מוקדמות לנארוטו. הגל הראשון יימכר רק בחנות באוסייק מיום ההשקה, 25 ביוני 2027. הוא לא יהיה בחנות המקוונת ולא יישלח.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/Phoenix+Feather/@45.5603617,18.677169,17z",
+        "checked_at": "2027-01-02T16:21:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.9 from 51 reviews on Google Maps: 50 with five stars, one with one star.",
+        "text_he": "דירוג 4.9 מ-51 ביקורות ב-Google Maps: 50 עם חמישה כוכבים ואחת עם כוכב אחד.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Osijek",
+    "premises": [
+      {
+        "url": "https://www.phoenix-feather.eu/terms-of-use/",
+        "checked_at": "2027-01-02T16:21:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms give the store address as Trg Lava Mirskog 3, Osijek. The seller is Acomplix d.o.o., registered in Vukovar.",
+        "text_he": "בתנאים שלה כתובת החנות היא Trg Lava Mirskog 3, אוסייק. המוכרת היא החברה Acomplix d.o.o.‎, הרשומה בווקובר.",
+        "quote": null,
+        "use": "store",
+        "country": "HR",
+        "city": "Osijek"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.phoenix-feather.eu/terms-of-use/",
+          "checked_at": "2027-01-02T16:21:00Z",
+          "kind": "retailer_page",
+          "text": "The terms say it delivers only to Croatia, Germany, the Netherlands and Ireland, so not to Israel.",
+          "text_he": "בתנאים כתוב שהיא שולחת רק לקרואטיה, לגרמניה, להולנד ולאירלנד, כלומר לא לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.phoenix-feather.eu/terms-of-use/",
+            "checked_at": "2027-01-02T16:21:00Z",
+            "kind": "retailer_page",
+            "text": "The terms say it delivers to Croatia, Germany, the Netherlands and Ireland only.",
+            "text_he": "בתנאים כתוב שהיא שולחת רק לקרואטיה, לגרמניה, להולנד ולאירלנד."
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.phoenix-feather.eu/terms-of-use/",
+          "checked_at": "2027-01-02T16:21:00Z",
+          "kind": "retailer_page",
+          "text": "Cards: accepted, by the shop's terms.",
+          "text_he": "כרטיס אשראי: מתקבל, לפי תנאי החנות.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://www.phoenix-feather.eu/terms-of-use/",
+          "checked_at": "2027-01-02T16:21:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay: accepted, by the shop's terms.",
+          "text_he": "Apple Pay: מתקבל, לפי תנאי החנות.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://www.phoenix-feather.eu/terms-of-use/",
+          "checked_at": "2027-01-02T16:21:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay: accepted, by the shop's terms.",
+          "text_he": "Google Pay: מתקבל, לפי תנאי החנות.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://www.phoenix-feather.eu/terms-of-use/",
+          "checked_at": "2027-01-02T16:21:00Z",
+          "kind": "retailer_page",
+          "text": "Klarna: accepted, by the shop's terms.",
+          "text_he": "Klarna: מתקבל, לפי תנאי החנות.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.phoenix-feather.eu/terms-of-use/",
+          "checked_at": "2027-01-02T16:21:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer: accepted, by the shop's terms.",
+          "text_he": "העברה בנקאית: מתקבל, לפי תנאי החנות.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.phoenix-feather.eu/terms-of-use/",
+        "checked_at": "2027-01-02T16:21:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order does not guarantee supply, as it depends on the supplier's allocation. If the shop cancels it, payments are refunded in full.",
+        "text_he": "הזמנה מוקדמת לא מבטיחה אספקה, כי היא תלויה בהקצאה מהספק. אם החנות מבטלת אותה, הכסף מוחזר במלואו.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.phoenix-feather.eu/terms-of-use/",
+        "checked_at": "2027-01-02T16:21:00Z",
+        "kind": "retailer_page",
+        "text": "A buyer can withdraw within 14 days of delivery and is refunded within 14 days; the buyer pays for the return.",
+        "text_he": "קונה יכול לבטל בתוך 14 יום מהקבלה ולקבל החזר בתוך 14 יום. הקונה משלם על ההחזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-02T16:21:00Z",
+    "verified_at": "2027-01-02T16:21:00Z"
   }
 ]

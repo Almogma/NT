@@ -23184,5 +23184,81 @@
    }
   ],
   "searched": []
+ },
+ {
+  "supplier": "phoenix-feather-hr",
+  "checked_at": "2027-01-02T16:26:24Z",
+  "reviews": [
+   {
+    "platform": "google",
+    "url": "https://www.google.com/maps/place/Phoenix+Feather/@45.5603617,18.677169,17z",
+    "rating": 4.9,
+    "scale": 5,
+    "count": 51,
+    "one_star_percent": 2,
+    "as_of": "2027-01-02T16:21:00Z",
+    "checked_at": "2027-01-02T16:21:00Z",
+    "themes": [
+     {
+      "topic": "service",
+      "direction": "negative",
+      "reports": "one",
+      "text": "One buyer says the shop refused to exchange an unopened gift.",
+      "text_he": "קונה אחד מספר שהחנות סירבה להחליף מתנה שלא נפתחה."
+     }
+    ],
+    "caution": {
+     "en": "The rating is about the physical store, not online orders.",
+     "he": "הדירוג הוא על החנות הפיזית, לא על הזמנות באתר."
+    }
+   }
+  ],
+  "findings": [
+   {
+    "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/HR/vat/79275819026",
+    "checked_at": "2027-01-02T16:26:24Z",
+    "kind": "official_statement",
+    "text": "The EU VAT register names Acomplix d.o.o. in Vukovar, the company in the shop's terms.",
+    "text_he": "מרשם המע\"מ של האיחוד האירופי מציג את Acomplix d.o.o. בווקובר, החברה שמופיעה בתנאי החנות.",
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.phoenix-feather.eu/terms-of-use/",
+    "checked_at": "2027-01-02T16:21:00Z",
+    "kind": "retailer_page",
+    "text": "Its terms name the seller, its number and the store's address.",
+    "text_he": "בתנאים מופיעים שם המוכרת, המספר שלה וכתובת החנות.",
+    "topic": "legal_notice",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.google.com/maps/place/Phoenix+Feather/@45.5603617,18.677169,17z",
+    "checked_at": "2027-01-02T16:21:00Z",
+    "kind": "third_party_report",
+    "text": "Google Maps shows its store in Osijek.",
+    "text_he": "ב-Google Maps מופיעה החנות שלה באוסייק.",
+    "topic": "premises",
+    "direction": "supports"
+   },
+   {
+    "url": "https://www.phoenix-feather.eu/store/",
+    "checked_at": "2027-01-02T16:26:24Z",
+    "kind": "retailer_page",
+    "text": "Its site says the store has been open since 5 April 2025.",
+    "text_he": "באתר כתוב שהחנות פתוחה מ-5 באפריל 2025.",
+    "topic": "trading",
+    "direction": "supports",
+    "since": "2025-04-05"
+   }
+  ],
+  "risks": [],
+  "searched": [
+   {
+    "place": "trustpilot",
+    "result": "nothing",
+    "checked_at": "2027-01-02T16:26:24Z"
+   }
+  ]
  }
 ]
