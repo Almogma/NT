@@ -2176,5 +2176,27 @@
     "next_step": "Ask if it will take NT-01 orders in English, the price, and whether it ships to Israel.",
     "next_step_he": "לשאול אם תיקח הזמנות ל-NT-01 באנגלית, באיזה מחיר, ואם היא שולחת לישראל.",
     "found_at": "2027-01-02T00:07:00Z"
+  },
+  {
+    "id": "team-card-game-sg",
+    "name": "Team Card Game",
+    "country": null,
+    "website": "https://www.teamcardgame.com/",
+    "reason": "Its home page has a menu entry for English Naruto cards. It sells Magic, Pokémon, One Piece and Gundam. Its terms page did not open, so the products were not read. A link on the page hints at Singapore.",
+    "reason_he": "בדף הבית שלה יש קטגוריה לקלפי נארוטו באנגלית. היא מוכרת Magic, פוקימון, One Piece ו-Gundam. עמוד התקנון לא נפתח, ולכן המוצרים לא נקראו. קישור בעמוד רומז לסינגפור.",
+    "next_step": "Read its terms, then the Naruto category, and find its company and where it ships.",
+    "next_step_he": "לקרוא את התקנון, אחר כך את קטגוריית נארוטו, ולמצוא את החברה ולאן היא שולחת.",
+    "found_at": "2027-01-02T16:29:13Z"
+  },
+  {
+    "id": "gamezone-no",
+    "name": "Gamezone.no",
+    "country": "NO",
+    "website": "https://gamezone.no/",
+    "reason": "A shop list (hokagetcg.com/shop) names it for Naruto. Its home page shows no Naruto product, company name or terms to a program.",
+    "reason_he": "רשימת חנויות (hokagetcg.com/shop) מציינת אותה בהקשר של נארוטו. בדף הבית שלה תוכנה לא רואה מוצר נארוטו, שם חברה או תקנון.",
+    "next_step": "Find its Naruto page and its terms, and whether it ships outside Norway.",
+    "next_step_he": "למצוא את עמוד נארוטו ואת התקנון שלה, ואם היא שולחת מחוץ לנורווגיה.",
+    "found_at": "2027-01-02T16:29:13Z"
   }
 ]
