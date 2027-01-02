@@ -37153,10 +37153,10 @@
     "claims": [
       {
         "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-eng",
-        "checked_at": "2026-12-26T07:50:30Z",
+        "checked_at": "2027-01-02T10:28:00Z",
         "kind": "retailer_page",
-        "text": "Lists the English NT-01 box at EUR 160.00, sold out.",
-        "text_he": "מציגה בוקס NT-01 באנגלית ב-160.00 אירו, אזל.",
+        "text": "Takes pre-orders for the English NT-01 box at EUR 160. Twelve boxes come as a sealed case.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית ב-160 אירו. 12 בוקסים מגיעים כקייס אטום.",
         "quote": null
       },
       {
@@ -37166,16 +37166,41 @@
         "text": "Names VAT number IT08794411218.",
         "text_he": "מציינת מספר מע\"מ IT08794411218.",
         "quote": null
+      },
+      {
+        "url": "https://kawaiisenpaiboutique.com/products/naruto-card-game-bandai-beginners-starter-deck",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the three English starter decks, one by one or as a set. The page shows one price, EUR 35, without saying which choice it is for.",
+        "text_he": "מקבלת הזמנות מוקדמות לשלוש חפיסות הפתיחה באנגלית, כל אחת לבד או יחד. בעמוד מופיע מחיר אחד, 35 אירו, בלי לציין לאיזו אפשרות הוא שייך.",
+        "quote": null
+      },
+      {
+        "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc02-booster-box-eng",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Already takes pre-orders at EUR 160 for an English NT-02 box. This research found no Bandai announcement of that set, and the page itself says its date is not confirmed.",
+        "text_he": "כבר מקבלת הזמנות מוקדמות ב-160 אירו לבוקס NT-02 באנגלית. במחקר הזה לא נמצאה הודעה של Bandai על הסדרה הזאת, ובעמוד עצמו כתוב שהתאריך לא מאושר.",
+        "quote": null
+      },
+      {
+        "url": "https://kawaiisenpaiboutique.com/collections/naruto",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Its Naruto page also offers NT-03 and NT-04 boxes for 2028. This research found no Bandai announcement of them.",
+        "text_he": "בעמוד הנארוטו שלה מוצעים גם בוקסים של NT-03 ו-NT-04 לשנת 2028. במחקר הזה לא נמצאה הודעה של Bandai עליהם.",
+        "quote": null
       }
     ],
     "risks": [],
-    "city": null,
+    "city": "San Gennaro Vesuviano",
     "premises": [],
     "bandai_games": [],
     "naruto_languages": [
-      "en"
+      "en",
+      "ja"
     ],
-    "sells_cases": null,
+    "sells_cases": true,
     "links": [
       {
         "kind": "products",
@@ -37200,6 +37225,14 @@
           "text": "Lists 14 European countries with prices. Israel and the US are not among them.",
           "text_he": "מפרטת 14 מדינות באירופה עם מחירים. ישראל וארה\"ב לא ביניהן.",
           "quote": null
+        },
+        {
+          "url": "https://kawaiisenpaiboutique.com/meta.json",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "The shop's checkout list has 14 European countries. Israel is not on it.",
+          "text_he": "ברשימת המדינות בקופה של החנות יש 14 מדינות באירופה. ישראל לא ביניהן.",
+          "quote": null
         }
       ],
       "carriers": [],
@@ -37219,6 +37252,28 @@
             "text": "Lists 14 European countries with prices. Israel and the US are not among them.",
             "text_he": "מפרטת 14 מדינות באירופה עם מחירים. ישראל וארה\"ב לא ביניהן.",
             "quote": null
+          },
+          {
+            "url": "https://kawaiisenpaiboutique.com/meta.json",
+            "checked_at": "2027-01-02T10:28:00Z",
+            "kind": "retailer_page",
+            "text": "The shop's checkout list has 14 European countries. The US is not on it.",
+            "text_he": "ברשימת המדינות בקופה של החנות יש 14 מדינות באירופה. ארה\"ב לא ביניהן.",
+            "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://kawaiisenpaiboutique.com/meta.json",
+            "checked_at": "2027-01-02T10:28:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands and 13 other European countries are on the shop's checkout list.",
+            "text_he": "הולנד ועוד 13 מדינות באירופה נמצאות ברשימת המדינות בקופה של החנות.",
+            "quote": null
           }
         ]
       }
@@ -37227,7 +37282,7 @@
     "terms": [
       {
         "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-eng",
-        "checked_at": "2026-12-26T07:50:30Z",
+        "checked_at": "2027-01-02T10:28:00Z",
         "kind": "retailer_page",
         "text": "A pre-order can be cancelled only within 24 hours of the confirmation email.",
         "text_he": "אפשר לבטל הזמנה מוקדמת רק תוך 24 שעות ממייל האישור.",
@@ -37245,7 +37300,7 @@
       }
     ],
     "discovered_at": "2026-12-26T07:50:30Z",
-    "verified_at": "2026-12-26T07:50:30Z"
+    "verified_at": "2027-01-02T10:28:00Z"
   },
   {
     "id": "pull-house-it",
@@ -38084,6 +38139,17 @@
           "text_he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
           "quote": null
         }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://kabenzots.com/producto/preorder-naruto-card-game-enter-naruto-uzumaki-nt-01-ingles/",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Bizum is among the payment methods.",
+          "text_he": "Bizum מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
       }
     ],
     "terms": [
@@ -38104,6 +38170,15 @@
         "text_he": "על ביטול הזמנה מוקדמת מוצע קודם שובר לשנה, והחנות יכולה לסרב לביטול.",
         "quote": null,
         "topic": "cancellation"
+      },
+      {
+        "url": "https://kabenzots.com/producto/preorder-naruto-card-game-enter-naruto-uzumaki-nt-01-ingles/",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "If the distributor cancels a pre-order, the buyer gets the full amount back.",
+        "text_he": "אם המפיץ מבטל הזמנה מוקדמת, הקונה מקבל את כל הכסף בחזרה.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-26T07:50:30Z",
@@ -39373,6 +39448,15 @@
         "text_he": "החזר רק על מוצר פגום, מוצר שאבד או איחור במשלוח. על פגם צריך להודיע בתוך 14 יום.",
         "quote": null,
         "topic": "refund"
+      },
+      {
+        "url": "https://www.deskmonxter.com/products/pre-order-naruto-card-game-nt-01-booster-box",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "If stock falls short, the buyer may choose a full refund, keep the place in the queue or move the payment to another pre-order.",
+        "text_he": "אם אין מספיק מלאי, הקונה יכול לבחור בהחזר מלא, לשמור על המקום בתור או להעביר את התשלום להזמנה מוקדמת אחרת.",
+        "quote": null,
+        "topic": "allocation"
       }
     ],
     "discovered_at": "2026-12-26T07:50:30Z",
@@ -54797,5 +54881,589 @@
     ],
     "discovered_at": "2027-01-02T04:30:40Z",
     "verified_at": "2027-01-02T04:30:40Z"
+  },
+  {
+    "region": null,
+    "kind": "retailer",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "risks": [],
+    "city": "Phuket",
+    "premises": [
+      {
+        "url": "https://baancharm.com/",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in Phuket, open from Tuesday to Sunday.",
+        "text_he": "יש לה חנות בפוקט, פתוחה משלישי עד ראשון.",
+        "quote": null,
+        "use": "store",
+        "country": "TH",
+        "city": "Phuket"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "id": "baan-charm-hobby-th",
+    "name": "Baan Charm Hobby",
+    "country": "TH",
+    "website": "https://baancharm.com/",
+    "contacts": [
+      {
+        "channel": "line",
+        "value": "@bchb",
+        "source": {
+          "url": "https://baancharm.com/",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://baancharm.com/naruto/nt-01",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the English NT-01 box at THB 4,950, one per person, with 23 left. Reserving needs a login.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית ב-4,950 באט, אחד לאדם, עם 23 שנותרו. כדי להזמין צריך להתחבר לחשבון.",
+        "quote": null
+      },
+      {
+        "url": "https://baancharm.com/naruto",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the three English starter decks at THB 650 each, one of each per person, with 4 of each left.",
+        "text_he": "מקבלת הזמנות מוקדמות לשלוש חפיסות הפתיחה באנגלית ב-650 באט כל אחת, אחת מכל סוג לאדם, עם 4 שנותרו מכל אחת.",
+        "quote": null
+      }
+    ],
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://baancharm.com/naruto"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://baancharm.com/returns"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://baancharm.com/naruto/nt-01",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Speaks only of pickup in the shop and parcels inside Thailand. No other country is named.",
+          "text_he": "מדברת רק על איסוף מהחנות ועל משלוח בתוך תאילנד. לא מוזכרת אף מדינה אחרת.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://baancharm.com/naruto/nt-01",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "The pre-order deposit is paid by bank transfer.",
+          "text_he": "המקדמה על הזמנה מוקדמת משולמת בהעברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://baancharm.com/naruto/nt-01",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "The deposit is 20 percent, and the rest is due by 15 June 2027. A buyer who misses that date loses the deposit.",
+        "text_he": "המקדמה היא 20 אחוז, ואת היתרה משלמים עד 15 ביוני 2027. מי שלא משלם עד אז מאבד את המקדמה.",
+        "quote": null,
+        "topic": "deposit"
+      },
+      {
+        "url": "https://baancharm.com/naruto/nt-01",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order can be cancelled with a full refund of the deposit until 31 May 2027.",
+        "text_he": "אפשר לבטל הזמנה מוקדמת ולקבל את כל המקדמה בחזרה עד 31 במאי 2027.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://baancharm.com/naruto/nt-01",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "If the distributor changes the price or the quantity, the shop tells the buyer, who may cancel for a full refund.",
+        "text_he": "אם המפיץ משנה מחיר או כמות, החנות מודיעה לקונה, והוא יכול לבטל ולקבל החזר מלא.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://baancharm.com/returns",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Returns only for goods damaged on the way or sent by mistake, reported within 7 days. The shop then pays the return and refunds in full.",
+        "text_he": "אפשר להחזיר רק מוצר שנפגע בדרך או נשלח בטעות, אם מודיעים תוך 7 ימים. החנות משלמת על ההחזרה ומחזירה את כל הכסף.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-02T10:28:00Z",
+    "verified_at": "2027-01-02T10:28:00Z"
+  },
+  {
+    "region": null,
+    "kind": "retailer",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "risks": [],
+    "city": "San Bernardo",
+    "premises": [
+      {
+        "url": "https://www.tiendalacomarca.cl/policies/terms-of-service",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in San Bernardo, near Santiago.",
+        "text_he": "יש לה חנות בסן ברנרדו, ליד סנטיאגו.",
+        "quote": null,
+        "use": "store",
+        "country": "CL",
+        "city": "San Bernardo"
+      },
+      {
+        "url": "https://www.tiendalacomarca.cl/policies/terms-of-service",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Has a second shop in Providencia, Santiago.",
+        "text_he": "יש לה חנות נוספת בפרובידנסיה, סנטיאגו.",
+        "quote": null,
+        "use": "store",
+        "country": "CL",
+        "city": "Santiago"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "id": "tienda-la-comarca-cl",
+    "name": "Tienda La Comarca",
+    "country": "CL",
+    "website": "https://www.tiendalacomarca.cl/",
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.tiendalacomarca.cl/products/naruto-tcg-enter-naruto-uzumaki-nt-01-booster-box",
+        "checked_at": "2027-01-01T21:45:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the NT-01 box at CLP 199,990, with 9 in stock.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 ב-199,990 פזו צ'יליאני, עם 9 במלאי.",
+        "quote": null
+      }
+    ],
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://www.tiendalacomarca.cl/products/naruto-tcg-enter-naruto-uzumaki-nt-01-booster-box"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://www.tiendalacomarca.cl/policies/shipping-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.tiendalacomarca.cl/meta.json",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Chile is the only country on the shop's checkout list. Israel is not on it.",
+          "text_he": "צ'ילה היא המדינה היחידה ברשימת המדינות בקופה של החנות. ישראל לא מופיעה בה.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://www.tiendalacomarca.cl/meta.json",
+            "checked_at": "2027-01-02T10:28:00Z",
+            "kind": "retailer_page",
+            "text": "Chile is the only country on the shop's checkout list. The US is not on it.",
+            "text_he": "צ'ילה היא המדינה היחידה ברשימת המדינות בקופה של החנות. ארה\"ב לא מופיעה בה.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.tiendalacomarca.cl/policies/terms-of-service",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Credit, debit and prepaid cards are accepted.",
+          "text_he": "מתקבלים כרטיסי אשראי, כרטיסי חיוב וכרטיסים נטענים.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.tiendalacomarca.cl/policies/terms-of-service",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is accepted.",
+          "text_he": "מתקבלת העברה בנקאית.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.tiendalacomarca.cl/policies/terms-of-service",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "When an item turns out to be out of stock, the money is returned within 3 working days.",
+        "text_he": "אם מתברר שמוצר אזל, הכסף מוחזר תוך 3 ימי עסקים.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-02T10:28:00Z",
+    "verified_at": "2027-01-02T10:28:00Z"
+  },
+  {
+    "region": null,
+    "kind": "retailer",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": true,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "risks": [],
+    "city": "Magdeburg",
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "id": "popa-tcg-de",
+    "name": "PoPa TCG",
+    "country": "DE",
+    "website": "https://popatcg.de/",
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+        "checked_at": "2027-01-01T21:51:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at EUR 250, sold out.",
+        "text_he": "מציגה בוקס NT-01 באנגלית ב-250 אירו, אזל.",
+        "quote": null
+      }
+    ],
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027"
+      }
+    ],
+    "shipping": {
+      "status": "confirmed",
+      "evidence": [
+        {
+          "url": "https://popatcg.de/meta.json",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Israel is in the shop's checkout country list.",
+          "text_he": "ישראל נמצאת ברשימת המדינות בקופה של החנות.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "yes",
+        "evidence": [
+          {
+            "url": "https://popatcg.de/meta.json",
+            "checked_at": "2027-01-02T10:28:00Z",
+            "kind": "retailer_page",
+            "text": "The US is in the shop's checkout country list.",
+            "text_he": "ארה\"ב נמצאת ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://popatcg.de/meta.json",
+            "checked_at": "2027-01-02T10:28:00Z",
+            "kind": "retailer_page",
+            "text": "The Netherlands is in the shop's checkout country list.",
+            "text_he": "הולנד נמצאת ברשימת המדינות בקופה של החנות.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+          "checked_at": "2027-01-01T21:51:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods.",
+          "text_he": "PayPal בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+          "checked_at": "2027-01-01T21:51:00Z",
+          "kind": "retailer_page",
+          "text": "Card payment is among the payment methods.",
+          "text_he": "תשלום בכרטיס אשראי בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+          "checked_at": "2027-01-01T21:51:00Z",
+          "kind": "retailer_page",
+          "text": "Klarna is among the payment methods.",
+          "text_he": "Klarna בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+          "checked_at": "2027-01-01T21:51:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods.",
+          "text_he": "Apple Pay בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+          "checked_at": "2027-01-01T21:51:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among the payment methods.",
+          "text_he": "Google Pay בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+        "checked_at": "2027-01-01T21:51:00Z",
+        "kind": "retailer_page",
+        "text": "An order with a pre-order item is sent together with the item that comes out last.",
+        "text_he": "הזמנה עם מוצר בהזמנה מוקדמת נשלחת יחד עם המוצר שיוצא אחרון.",
+        "quote": null,
+        "topic": "preorder"
+      }
+    ],
+    "discovered_at": "2027-01-02T10:28:00Z",
+    "verified_at": "2027-01-02T10:28:00Z"
+  },
+  {
+    "region": null,
+    "kind": "retailer",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "risks": [],
+    "city": "Rijeka",
+    "premises": [
+      {
+        "url": "https://sophoslab.hr/",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Has a shop in the Tower Centar mall in Rijeka.",
+        "text_he": "יש לה חנות בקניון Tower Centar ברייקה.",
+        "quote": null,
+        "use": "store",
+        "country": "HR",
+        "city": "Rijeka"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "id": "sophos-lab-hr",
+    "name": "Sophos Lab",
+    "country": "HR",
+    "website": "https://sophoslab.hr/",
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@sophoslab.hr",
+        "source": {
+          "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+385 51 403-991",
+        "source": {
+          "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://sophoslab.hr/ostali-tcg/naruto-bandai/booster-box/862/naruto-bandai-nt-01-booster-box/100902",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 box at EUR 144, not available, with a notice form.",
+        "text_he": "מציגה בוקס NT-01 ב-144 אירו, לא זמין, עם טופס לקבלת הודעה.",
+        "quote": null
+      },
+      {
+        "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "The terms name the company Sophos Lab Rijeka d.o.o., tax number 60657567188.",
+        "text_he": "התקנון מציין את החברה Sophos Lab Rijeka d.o.o., מספר מס 60657567188.",
+        "quote": null
+      }
+    ],
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://sophoslab.hr/ostali-tcg/naruto-bandai/booster-box/862/naruto-bandai-nt-01-booster-box/100902"
+      }
+    ],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Cards are accepted in the web shop.",
+          "text_he": "מתקבלים כרטיסי אשראי בחנות המקוונת.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Bank transfer is accepted in the web shop.",
+          "text_he": "מתקבלת העברה בנקאית בחנות המקוונת.",
+          "quote": null
+        }
+      },
+      {
+        "method": "cash_on_delivery",
+        "evidence": {
+          "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+          "checked_at": "2027-01-02T10:28:00Z",
+          "kind": "retailer_page",
+          "text": "Cash on delivery is accepted in the web shop.",
+          "text_he": "אפשר לשלם במזומן לשליח בהזמנה מהחנות המקוונת.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order counts once the shop confirms it by email, and the shop may reject it, mostly because the item sold out.",
+        "text_he": "הזמנה מוקדמת תקפה רק אחרי אישור במייל, והחנות יכולה לדחות אותה, בדרך כלל כי המוצר אזל.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+        "checked_at": "2027-01-02T10:28:00Z",
+        "kind": "retailer_page",
+        "text": "A buyer may withdraw within 14 days without giving a reason.",
+        "text_he": "הקונה יכול לבטל תוך 14 יום בלי לתת סיבה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-02T10:28:00Z",
+    "verified_at": "2027-01-02T10:28:00Z"
   }
 ]

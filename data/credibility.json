@@ -16862,7 +16862,7 @@
  },
  {
   "supplier": "kawaiisenpai-boutique",
-  "checked_at": "2026-12-26T16:27:00Z",
+  "checked_at": "2027-01-02T10:28:00Z",
   "reviews": [
    {
     "platform": "trustpilot",
@@ -16920,7 +16920,28 @@
     "direction": "neutral"
    }
   ],
-  "risks": [],
+  "risks": [
+   {
+    "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-eng",
+    "checked_at": "2027-01-02T10:28:00Z",
+    "kind": "retailer_page",
+    "text": "A pre-order can be cancelled only within 24 hours of the confirmation email, and a change of price gives no right to cancel.",
+    "text_he": "אפשר לבטל הזמנה מוקדמת רק תוך 24 שעות ממייל האישור, ושינוי מחיר לא נותן זכות לבטל.",
+    "quote": null,
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   },
+   {
+    "url": "https://www.trustpilot.com/review/kawaiisenpaiboutique.com",
+    "checked_at": "2027-01-02T10:28:00Z",
+    "kind": "third_party_report",
+    "text": "One review of November 2026 says that a Pokémon pre-order was cancelled without an explanation, and that messages went unanswered. The claim is unconfirmed.",
+    "text_he": "ביקורת אחת מנובמבר 2026 מספרת שהזמנה מוקדמת של Pokémon בוטלה בלי הסבר, ושלא ענו להודעות. הטענה לא אומתה.",
+    "quote": null,
+    "rule": "preorders_cancelled",
+    "severity": 2
+   }
+  ],
   "searched": []
  },
  {
@@ -23093,5 +23114,24 @@
     "checked_at": "2027-01-02T04:48:07Z"
    }
   ]
+ },
+ {
+  "supplier": "sophos-lab-hr",
+  "checked_at": "2027-01-02T10:28:00Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+    "checked_at": "2027-01-02T10:28:00Z",
+    "kind": "retailer_page",
+    "text": "The terms name the company, its tax number and its address in Rijeka.",
+    "text_he": "התקנון מציין את החברה, את מספר המס שלה ואת כתובתה ברייקה.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
