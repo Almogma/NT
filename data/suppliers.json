@@ -55930,5 +55930,417 @@
     ],
     "discovered_at": "2027-01-02T16:21:00Z",
     "verified_at": "2027-01-02T16:21:00Z"
+  },
+  {
+    "id": "laiska-pelikaani-fi",
+    "name": "Laiska Pelikaani",
+    "country": "FI",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.laiskapelikaani.fi/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [],
+    "claims": [
+      {
+        "url": "https://www.laiskapelikaani.fi/en/shop/2927611-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-89322",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the NT-01 box of 24 packs at EUR 124.99, out of stock, with a stock notice by email. The language of the cards is not stated; the product number is that of the English box.",
+        "text_he": "מציגה את בוקס NT-01 עם 24 חבילות ב-124.99 אירו, אזל, עם הודעה במייל כשיחזור למלאי. שפת הקלפים לא כתובה. מספר המוצר הוא של הבוקס באנגלית.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/Laiska+Pelikaani/@61.5014251,23.767385,17z",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 5.0 from 35 reviews on Google Maps.",
+        "text_he": "דירוג 5.0 מ-35 ביקורות ב-Google Maps.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Tampere",
+    "premises": [
+      {
+        "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms give the shop address as Satakunnankatu 12, Tampere, with business ID 1813018-8.",
+        "text_he": "בתנאים שלה כתובת החנות היא Satakunnankatu 12, טמפרה, ומספר העסק 1813018-8.",
+        "quote": null,
+        "use": "store",
+        "country": "FI",
+        "city": "Tampere"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page",
+          "text": "The terms say it does not ship outside the countries of the European Union, so not to Israel.",
+          "text_he": "בתנאים כתוב שהיא לא שולחת אל מחוץ למדינות האיחוד האירופי, כלומר לא לישראל.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+            "checked_at": "2027-01-02T16:57:00Z",
+            "kind": "retailer_page",
+            "text": "The terms say it delivers to all countries of the European Union, which includes the Netherlands. Costs abroad are quoted by hand, and a parcel may cost EUR 25 to 30.",
+            "text_he": "בתנאים כתוב שהיא שולחת לכל מדינות האיחוד האירופי, כולל הולנד. מחיר המשלוח לחו\"ל נקבע ידנית, וחבילה עשויה לעלות 25 עד 30 אירו."
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page",
+          "text": "Cards: accepted, by the shop's pages.",
+          "text_he": "כרטיס אשראי: מתקבל, לפי דפי החנות.",
+          "quote": null
+        }
+      },
+      {
+        "method": "bank_transfer",
+        "evidence": {
+          "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page",
+          "text": "Bank payments: accepted, by the shop's pages.",
+          "text_he": "תשלום דרך הבנק: מתקבל, לפי דפי החנות.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order secures availability and price, the shop says. Release dates may slip, and all items of an order ship together.",
+        "text_he": "לדברי החנות, הזמנה מוקדמת מבטיחה זמינות ומחיר. תאריכי יציאה עלולים להידחות, וכל המוצרים בהזמנה נשלחים יחד.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "Unopened goods can be returned within 14 days; EUR 7 is deducted for the return.",
+        "text_he": "אפשר להחזיר מוצר סגור בתוך 14 יום, בניכוי 7 אירו על ההחזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-02T16:57:00Z",
+    "verified_at": "2027-01-02T16:57:00Z"
+  },
+  {
+    "id": "sas-es-kos-hu",
+    "name": "SAS és KOS",
+    "country": "HU",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://www.saseskos.hu/en/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@saseskos.hu",
+        "source": {
+          "url": "https://www.saseskos.hu/en/shop_help.php",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://www.saseskos.hu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en-BFR152092",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at HUF 49,390, out of stock, with a stock notice by email.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-49,390 פורינט, אזל, עם הודעה במייל כשיחזור למלאי.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/SAS+%C3%A9s+KOS+t%C3%A1rsasj%C3%A1t%C3%A9k+szak%C3%BCzlet/@47.6852592,17.638406,17z",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.9 from 180 reviews on Google Maps, four of them with one star, the newest of those about two years old.",
+        "text_he": "דירוג 4.9 מ-180 ביקורות ב-Google Maps. ארבע מהן עם כוכב אחד, והחדשה בהן מלפני כשנתיים.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Győr",
+    "premises": [
+      {
+        "url": "https://www.saseskos.hu/en/shop_help.php",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "Its terms name the seller as KATAMI Kft., Szent István út 41, Győr. Google Maps shows the store at the same address.",
+        "text_he": "בתנאים שלה המוכרת היא KATAMI Kft.‎, ברחוב Szent István út 41 בג'ור. ב-Google Maps החנות מופיעה באותה כתובת.",
+        "quote": null,
+        "use": "store",
+        "country": "HU",
+        "city": "Győr"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://www.saseskos.hu/en/shop_contact.php",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping page names Hungary and a list of European countries. Israel is not among them.",
+          "text_he": "בדף המשלוחים כתובות הונגריה ורשימה של מדינות באירופה. ישראל לא ביניהן.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null,
+      "europe": {
+        "answer": "yes",
+        "netherlands": "yes",
+        "evidence": [
+          {
+            "url": "https://www.saseskos.hu/en/shop_contact.php",
+            "checked_at": "2027-01-02T16:57:00Z",
+            "kind": "retailer_page",
+            "text": "The shipping page names the Netherlands, 3 working days by GLS. Delivery there is free from HUF 60,000 and HUF 3,800 for orders of HUF 30,000 to 59,999.",
+            "text_he": "בדף המשלוחים כתובה הולנד, 3 ימי עסקים ב-GLS. המשלוח לשם חינם מ-60,000 פורינט, ו-3,800 פורינט להזמנות של 30,000 עד 59,999."
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://www.saseskos.hu/en/shop_contact.php",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page",
+          "text": "Cards: accepted, by the shop's pages.",
+          "text_he": "כרטיס אשראי: מתקבל, לפי דפי החנות.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://www.saseskos.hu/en/shop_contact.php",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page",
+          "text": "Revolut and cash in the store are accepted too.",
+          "text_he": "אפשר לשלם גם ב-Revolut ובמזומן בחנות.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://www.saseskos.hu/en/shop_help.php",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "If it cannot supply an item, it refunds the payment for that part without undue delay.",
+        "text_he": "אם היא לא יכולה לספק מוצר, היא מחזירה את התשלום על החלק הזה בלי עיכוב.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.saseskos.hu/en/shop_help.php",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "To cancel before dispatch the buyer writes to the shop, which confirms whether it can be done. Consumers can withdraw within 14 days.",
+        "text_he": "כדי לבטל לפני המשלוח כותבים לחנות, והיא מאשרת אם אפשר. צרכנים יכולים לבטל בתוך 14 יום.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2027-01-02T16:57:00Z",
+    "verified_at": "2027-01-02T16:57:00Z"
+  },
+  {
+    "id": "templo-hobby-store-es",
+    "name": "Templo",
+    "country": "ES",
+    "region": null,
+    "kind": "retailer",
+    "website": "https://eltemplotcg.com/",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "eltemplotcg@gmail.com",
+        "source": {
+          "url": "https://eltemplotcg.com/legal/terminos",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://eltemplotcg.com/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-24-sobres-ingles",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "Lists the English NT-01 box at EUR 140 and the three starter decks at EUR 19.99 each, all sold out.",
+        "text_he": "מציגה את בוקס NT-01 באנגלית ב-140 אירו ואת שלוש חפיסות ההתחלה ב-19.99 אירו כל אחת, הכול אזל.",
+        "quote": null
+      },
+      {
+        "url": "https://www.google.com/maps/place/Templo+-+Hobby+Store/@41.5532191,2.4412252,17z",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "third_party_report",
+        "text": "Rated 4.9 from 39 reviews on Google Maps, none below four stars. Those read are about three months old.",
+        "text_he": "דירוג 4.9 מ-39 ביקורות ב-Google Maps, אף אחת לא מתחת לארבעה כוכבים. אלה שנקראו הן מלפני כשלושה חודשים.",
+        "quote": null
+      }
+    ],
+    "risks": [],
+    "city": "Mataró",
+    "premises": [
+      {
+        "url": "https://eltemplotcg.com/",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "Its site gives the store address as Riera de Figuera Major 37, Mataró. Company details are given by email on request.",
+        "text_he": "באתר שלה כתובת החנות היא Riera de Figuera Major 37, מטארו. פרטי החברה נמסרים במייל למי שמבקש.",
+        "quote": null,
+        "use": "store",
+        "country": "ES",
+        "city": "Mataró"
+      }
+    ],
+    "bandai_games": [
+      "one_piece"
+    ],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "links": [],
+    "shipping": {
+      "status": "not_investigated",
+      "evidence": [],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://eltemplotcg.com/legal/terminos",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page",
+          "text": "Cards: accepted, by the shop's pages.",
+          "text_he": "כרטיס אשראי: מתקבל, לפי דפי החנות.",
+          "quote": null
+        }
+      },
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://eltemplotcg.com/legal/terminos",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal: accepted, by the shop's pages.",
+          "text_he": "PayPal: מתקבל, לפי דפי החנות.",
+          "quote": null
+        }
+      },
+      {
+        "method": "other",
+        "evidence": {
+          "url": "https://eltemplotcg.com/legal/terminos",
+          "checked_at": "2027-01-02T16:57:00Z",
+          "kind": "retailer_page",
+          "text": "Bizum is accepted too.",
+          "text_he": "אפשר לשלם גם ב-Bizum.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://eltemplotcg.com/legal/terminos",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "If an item of a confirmed order becomes unavailable, the buyer can wait, take a substitute or get a full refund.",
+        "text_he": "אם מוצר בהזמנה מאושרת נגמר, הקונה יכול לחכות, לקבל תחליף או לקבל החזר מלא.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://eltemplotcg.com/legal/terminos",
+        "checked_at": "2027-01-02T16:57:00Z",
+        "kind": "retailer_page",
+        "text": "A buyer can withdraw within 14 days of delivery without giving a reason.",
+        "text_he": "קונה יכול לבטל בתוך 14 יום מהקבלה בלי לתת סיבה.",
+        "quote": null,
+        "topic": "cancellation"
+      }
+    ],
+    "discovered_at": "2027-01-02T16:57:00Z",
+    "verified_at": "2027-01-02T16:57:00Z"
   }
 ]

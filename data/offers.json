@@ -4952,5 +4952,53 @@
     "url": "https://www.tbhstore.nl/a-150722974/overige-tcg/pre-order-naruto-tcg-enter-naruto-uzumaki-nt-01-booster-box/",
     "checked_at": "2027-01-02T16:21:00Z",
     "status": "unverified"
+  },
+  {
+    "supplier": "laiska-pelikaani-fi",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 124.99,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.laiskapelikaani.fi/en/shop/2927611-naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-89322",
+    "checked_at": "2027-01-02T16:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "sas-es-kos-hu",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 49390.0,
+      "currency": "HUF"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://www.saseskos.hu/en/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-en-BFR152092",
+    "checked_at": "2027-01-02T16:57:00Z",
+    "status": "unverified"
+  },
+  {
+    "supplier": "templo-hobby-store-es",
+    "product": "nt-01-en",
+    "unit": "booster_box",
+    "price": {
+      "amount": 140.0,
+      "currency": "EUR"
+    },
+    "state": "sold_out",
+    "quantity": null,
+    "max_per_customer": null,
+    "note": null,
+    "url": "https://eltemplotcg.com/naruto-card-game/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-24-sobres-ingles",
+    "checked_at": "2027-01-02T16:57:00Z",
+    "status": "unverified"
   }
 ]
