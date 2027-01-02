@@ -91,6 +91,8 @@ list goes on.
    For Naruto, also run `uv run python -m ntintel.finder` once. It asks a search service in several languages and
    lists only sites that are not recorded yet. They are leads, some read weeks ago: open the shop's own page, where
    its terms allow it, before you record anything, and do not copy the list into a file. If it is refused, go on.
+   Search the web for the numbers of the English NT-01 box as well: `810233920491` and `naruto 2927611`. They find
+   shops that name the product in another way.
 
    Then search in **each place the list names for this run**: a keyword that fits its countries and language, with
    the search limited to its sites where it has any. Where the list says "search results only", do not open a page
