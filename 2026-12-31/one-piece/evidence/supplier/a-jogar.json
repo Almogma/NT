@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "a-jogar",
+ "title": {
+  "en": "A Jogar É Que A Gente Se Entende",
+  "he": "A Jogar É Que A Gente Se Entende"
+ },
+ "url": "https://ajogar.es/",
+ "supplier": "a-jogar",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T14:03:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Unopened goods can be returned within 30 days. The buyer pays for the return.",
+    "he": "אפשר להחזיר מוצרים סגורים תוך 30 יום. הקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://ajogar.es/en/pages/condicoes-gerais-de-venda",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "858227507336c641"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://ajogar.es/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T04:30:02Z",
+    "last_at": "2026-12-24T04:30:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://ajogar.es/en/policies/shipping-policy",
+    "excerpt": "Ajogar.com sells to mainland Portugal and mainland Spain.",
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5409093a4188e76a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is listed as a payment method.",
+    "he": "PayPal מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T06:55:00Z",
+    "last_at": "2026-12-23T06:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2388c55e295f9cc0"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Visa / Mastercard / American Express is listed as a payment method.",
+    "he": "Visa / Mastercard / American Express מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T06:55:00Z",
+    "last_at": "2026-12-23T06:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a18b9a4bc29e5f89"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is listed as a payment method.",
+    "he": "Apple Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T06:55:00Z",
+    "last_at": "2026-12-23T06:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f8d7ca86345eba54"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is listed as a payment method.",
+    "he": "Google Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T06:55:00Z",
+    "last_at": "2026-12-23T06:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3e1486bb57055cc3"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is listed as a payment method.",
+    "he": "Klarna מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://ajogar.es/en/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-display-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-23T06:55:00Z",
+    "last_at": "2026-12-23T06:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "77888ec612be2096"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.8 of 5, 465 reviews",
+    "he": "4.8 מתוך 5, 465 ביקורות",
+    "amount": null,
+    "url": "https://spinach.guide/venues/a-jogar-e-que-a-gente-se-entende-cafe-de-jogos-de-tabuleiro-41937/",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2b3a3556f4f1568f"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Friendly and attentive service.",
+    "he": "שירות ידידותי וקשוב.",
+    "amount": null,
+    "url": "https://spinach.guide/venues/a-jogar-e-que-a-gente-se-entende-cafe-de-jogos-de-tabuleiro-41937/",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "093b58fc02eb9c2d"
+   }
+  ]
+ }
+}

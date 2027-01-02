@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "prb-02-blister-fr",
+ "title": {
+  "en": "PRB-02 Blister One Piece Card The Best vol.2",
+  "he": "PRB-02 Blister One Piece Card The Best vol.2"
+ },
+ "url": "https://playshop.fr/collections/one-piece-blister",
+ "supplier": null,
+ "product": "prb-02-blister-fr",
+ "unit": null,
+ "updated_at": "2026-12-24T11:14:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "PRB-02",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "4cd5548894f5276d"
+   }
+  ],
+  "name": [
+   {
+    "value": "Blister One Piece Card The Best vol.2",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "ba9a7699338fcf4c"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-10-03",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c6ec42566803a8d6"
+   }
+  ],
+  "packaging/blister_case": [
+   {
+    "value": "20 × blister",
+    "he": "20 × בליסטר",
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-case-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "cb56d084d229c77f"
+   }
+  ],
+  "barcode/blister": [
+   {
+    "value": "4582769865558",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/10749-boosters-blisters-one-piece-the-best-2-prb-02-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "717afca36f647478"
+   }
+  ]
+ }
+}

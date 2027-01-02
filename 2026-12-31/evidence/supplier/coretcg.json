@@ -1,0 +1,164 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "coretcg",
+ "title": {
+  "en": "CoreTCG",
+  "he": "CoreTCG"
+ },
+ "url": "https://coretcg.com/",
+ "supplier": "coretcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T18:11:46Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://coretcg.com/",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:57:00Z",
+    "last_at": "2026-12-24T12:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Its policy names PayPal for orders from abroad.",
+    "he": "המדיניות שלה מציינת PayPal להזמנות מחו\"ל.",
+    "amount": null,
+    "url": "https://coretcg.com/",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:57:00Z",
+    "last_at": "2026-12-24T12:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d526d5dbbeeb8218"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.6 of 5, 219 reviews",
+    "he": "4.6 מתוך 5, 219 ביקורות",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/ca/pasadena/coretcg/",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:11:46Z",
+    "last_at": "2026-12-27T18:11:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1d4ea189e6e6ebbc"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "1 of 5, 3 reviews",
+    "he": "1 מתוך 5, 3 ביקורות",
+    "amount": null,
+    "url": "https://www.bbb.org/us/ca/pasadena/profile/pokemon-cards/coretcg-inc-1216-1005377/customer-reviews",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:11:46Z",
+    "last_at": "2026-12-27T18:11:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f6d0df4f5adf2dd9"
+   },
+   {
+    "value": "4 of 5, 323 reviews",
+    "he": "4 מתוך 5, 323 ביקורות",
+    "amount": null,
+    "url": "https://www.loc8nearme.com/california/pasadena/core-tcg/5081424/",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:11:46Z",
+    "last_at": "2026-12-27T18:11:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ea022a25c675be97"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "One buyer says cards ordered through TCGplayer never arrived, had no tracking, and were not refunded. One buyer complains that sales tax was added to some orders and not to others. The shop says it always charges it.",
+    "he": "קונה אחד כותב שקלפים שהזמין דרך TCGplayer לא הגיעו, בלי מעקב ובלי החזר. קונה אחד מתלונן שמס נוסף לחלק מההזמנות ולא לאחרות. החנות אומרת שהיא תמיד גובה אותו.",
+    "amount": null,
+    "url": "https://www.bbb.org/us/ca/pasadena/profile/pokemon-cards/coretcg-inc-1216-1005377/customer-reviews",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:11:46Z",
+    "last_at": "2026-12-27T18:11:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b9fc8dc5c4c137d9"
+   },
+   {
+    "value": "The directory's summary says orders are fast and well packed, and one buyer in September 2026 says no other shop is as quick. Buyers praise the service and the prices.",
+    "he": "הסיכום של המדריך אומר שההזמנות מהירות וארוזות היטב, וקונה אחד מספטמבר 2026 כותב שאין חנות מהירה ממנה. קונים משבחים את השירות ואת המחירים.",
+    "amount": null,
+    "url": "https://www.loc8nearme.com/california/pasadena/core-tcg/5081424/",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:11:46Z",
+    "last_at": "2026-12-27T18:11:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "ca93006a815ba417"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.2 of 5, 1 reviews",
+    "he": "3.2 מתוך 5, 1 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/coretcg.com",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:11:46Z",
+    "last_at": "2026-12-27T18:11:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1bdcf3b8f7dfbcc"
+   }
+  ]
+ }
+}

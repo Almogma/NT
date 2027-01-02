@@ -1,0 +1,301 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "wafuu-japan",
+ "title": {
+  "en": "WAFUU JAPAN",
+  "he": "WAFUU JAPAN"
+ },
+ "url": "https://wafuu.com/",
+ "supplier": "wafuu-japan",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T10:28:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Returns and cancellations for a change of mind are generally not accepted. EU buyers have 14 days.",
+    "he": "בדרך כלל אין החזרה או ביטול בגלל חרטה. לקונים באיחוד האירופי יש 14 יום.",
+    "amount": null,
+    "url": "https://wafuu.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "97bb637c9e16b345"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://wafuu.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, ECMS, FedEx, Japan Post EMS",
+    "he": null,
+    "amount": null,
+    "url": "https://wafuu.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84fd8a3f5ed3d726"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Usually sent within 5 business days of payment. Arrival times are estimates.",
+    "he": "נשלחת בדרך כלל תוך 5 ימי עסקים מהתשלום. זמני ההגעה הם הערכה.",
+    "amount": null,
+    "url": "https://wafuu.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bf45c8d8ec520006"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays import duties, taxes and clearance fees.",
+    "he": "הקונה משלם מכס, מסים ועמלות שחרור.",
+    "amount": null,
+    "url": "https://wafuu.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "885baabfeb1bc87d"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "A tracking number is given when available.",
+    "he": "ניתן מספר מעקב כשיש כזה.",
+    "amount": null,
+    "url": "https://wafuu.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "280ca327c5efc4ff"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://wafuu.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "origin": [
+   {
+    "value": "JP",
+    "he": null,
+    "amount": null,
+    "url": "https://wafuu.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e7b93c2e1441e829"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods.",
+    "he": "PayPal בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://wafuu.com/pages/payment",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "18485960e2520d58"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods.",
+    "he": "כרטיסי אשראי בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://wafuu.com/pages/payment",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "677a929e1fe2b69c"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods.",
+    "he": "Apple Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://wafuu.com/pages/payment",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f8306f8445696e56"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods.",
+    "he": "Google Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://wafuu.com/pages/payment",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a15471b95225042f"
+   }
+  ],
+  "payments/crypto": [
+   {
+    "value": "Cryptocurrency is among the payment methods.",
+    "he": "מטבעות קריפטו בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://wafuu.com/pages/payment",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f1e3ad447fc77a2d"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.4 of 5, 123 reviews",
+    "he": "2.4 מתוך 5, 123 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/www.wafuu.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1bb5db4c74a6b5ef"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Several buyers praise fast delivery. About twelve recent reviews report parcels that did not arrive or were held. About five say a refund was refused or took months. Import charges came as a surprise. Slow or generic answers.",
+    "he": "כמה קונים משבחים משלוח מהיר. כתריסר ביקורות מהחודשים האחרונים מדווחות על חבילות שלא הגיעו או נעצרו. כחמישה כותבים שההחזר סורב או התעכב חודשים. חיובי הייבוא הגיעו בהפתעה. תשובות איטיות או כלליות.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/www.wafuu.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "94baf91541902632"
+   }
+  ]
+ }
+}

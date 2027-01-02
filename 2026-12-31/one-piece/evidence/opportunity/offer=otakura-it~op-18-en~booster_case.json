@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:otakura-it/op-18-en/booster_case",
+ "title": {
+  "en": "OP-18 sealed case at Otakura",
+  "he": "OP-18 קייס סגור ב-Otakura"
+ },
+ "url": "https://otakura.com/en/products/op18-the-dominance-of-god-case-da-12-box-one-piece-card-game-eng",
+ "supplier": "otakura-it",
+ "product": "op-18-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-24T23:43:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://otakura.com/en/products/op18-the-dominance-of-god-case-da-12-box-one-piece-card-game-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 1,799.90",
+    "he": null,
+    "amount": {
+     "minor": 179990,
+     "currency": "EUR"
+    },
+    "url": "https://otakura.com/en/products/op18-the-dominance-of-god-case-da-12-box-one-piece-card-game-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8f688f2a851920bd"
+   }
+  ],
+  "title": [
+   {
+    "value": "OP18 The Dominance of God – Case da 12 Box – One Piece Card Game (ENG)",
+    "he": null,
+    "amount": null,
+    "url": "https://otakura.com/en/products/op18-the-dominance-of-god-case-da-12-box-one-piece-card-game-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "fba0e36d14504d15"
+   }
+  ]
+ }
+}

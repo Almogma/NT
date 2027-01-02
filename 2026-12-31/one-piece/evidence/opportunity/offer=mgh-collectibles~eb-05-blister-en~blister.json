@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:mgh-collectibles/eb-05-blister-en/blister",
+ "title": {
+  "en": "EB-05 blister at MGH Collectibles",
+  "he": "EB-05 בליסטר ב-MGH Collectibles"
+ },
+ "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+ "supplier": "mgh-collectibles",
+ "product": "eb-05-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-30T07:36:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 14.95",
+    "he": null,
+    "amount": {
+     "minor": 1495,
+     "currency": "USD"
+    },
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ccca70f6c8eba83e"
+   }
+  ]
+ }
+}

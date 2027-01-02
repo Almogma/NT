@@ -1,0 +1,135 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/op-16-en/booster_box",
+ "title": {
+  "en": "OP-16 booster box at Universe TCG",
+  "he": "OP-16 בוקס בוסטרים ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+ "supplier": "universe-tcg",
+ "product": "op-16-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-31T14:41:13.591414Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-31T14:41:13.591414Z",
+    "last_at": "2026-12-31T14:41:13.591414Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 240.0, availability in stock",
+    "run": "github:52983440355.1",
+    "last_run": "github:52983440355.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:11:24.935380Z",
+    "last_at": "2026-12-28T16:11:24.935380Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52332961257.1",
+    "last_run": "github:52332961257.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 240.00",
+    "he": null,
+    "amount": {
+     "minor": 24000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:11:24.935380Z",
+    "last_at": "2026-12-31T14:41:13.591414Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 240.0, availability in stock",
+    "run": "github:52332961257.1",
+    "last_run": "github:52983440355.1",
+    "confidence": "medium",
+    "fingerprint": "7df58ea1e86b3101"
+   },
+   {
+    "value": "EUR 240.00",
+    "he": null,
+    "amount": {
+     "minor": 24000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7df58ea1e86b3101"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game OP-16 Booster Box (24 Packs) – The Time of the Battle",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-op-16-booster-box-24-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5edb3559637de11d"
+   }
+  ]
+ }
+}

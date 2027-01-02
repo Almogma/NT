@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kingdultes",
+ "title": {
+  "en": "Kingdultes",
+  "he": "Kingdultes"
+ },
+ "url": "https://www.kingdultes.com/",
+ "supplier": "kingdultes",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T10:28:59Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "4.2 of 5, 761 reviews",
+    "he": "4.2 מתוך 5, 761 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/kingdultes.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9b9dcac52e50eb2d"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Praise for the shop and its service.",
+    "he": "שבחים לחנות ולשירות.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/kingdultes.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "bbdb11102b2e695c"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A purchase can be withdrawn within 14 days of delivery. Opened booster packs are not taken back.",
+    "he": "אפשר לבטל קנייה בתוך 14 יום מהמסירה. בוסטרים שנפתחו לא מתקבלים בחזרה.",
+    "amount": null,
+    "url": "https://www.kingdultes.com/policies/terms-of-sale",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0af5f55e219d85e3"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kingdultes.com/pages/faq",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Colissimo",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kingdultes.com/pages/faq",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a617fefcebffa339"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "In France: EUR 3.99 to 4.99, free from EUR 29. Express costs EUR 9.90.",
+    "he": "בתוך צרפת: 3.99 עד 4.99 אירו, חינם מ-29 אירו. משלוח מהיר עולה 9.90 אירו.",
+    "amount": null,
+    "url": "https://www.kingdultes.com/pages/faq",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb31ce1b6862e82c"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "2 to 3 working days in France, or 1 to 2 by express.",
+    "he": "2 עד 3 ימי עסקים בצרפת, או 1 עד 2 במשלוח מהיר.",
+    "amount": null,
+    "url": "https://www.kingdultes.com/pages/faq",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4e88681e981134d0"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kingdultes.com/pages/faq",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.kingdultes.com/pages/faq",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and American Express.",
+    "he": "מקבלת Visa, Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://www.kingdultes.com/pages/faq",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2f28300a3a19351"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.kingdultes.com/pages/faq",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna appears among the payment methods.",
+    "he": "Klarna מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.kingdultes.com/pages/faq",
+    "excerpt": null,
+    "first_at": "2026-12-25T10:28:59Z",
+    "last_at": "2026-12-25T10:28:59Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ccaf8e5f27102d36"
+   }
+  ]
+ }
+}

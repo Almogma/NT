@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-42-en",
+ "title": {
+  "en": "ST-42 Starter Deck ST-42",
+  "he": "ST-42 Starter Deck ST-42"
+ },
+ "url": "https://www.turolgames.com/en/one-piece-tcg/134387-one-piece-card-game-st-42-starter-deck-1-decks-english",
+ "supplier": null,
+ "product": "st-42-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:08:23Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-42",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134387-one-piece-card-game-st-42-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e31b8ea00b7cffaf"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck ST-42",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/one-piece-tcg/134387-one-piece-card-game-st-42-starter-deck-1-decks-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:08:23Z",
+    "last_at": "2026-12-24T09:08:23Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3a7e505718b4f8be"
+   }
+  ]
+ }
+}

@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcgshop-be",
+ "title": {
+  "en": "TCGshop",
+  "he": "TCGshop"
+ },
+ "url": "https://tcgshop.eu/",
+ "supplier": "tcgshop-be",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T10:30:16.743873Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order is paid at the checkout and cannot be cancelled, unless the goods become unavailable.",
+    "he": "הזמנה מוקדמת משולמת בקופה ואי אפשר לבטל אותה, אלא אם המוצר הופך ללא זמין.",
+    "amount": null,
+    "url": "https://www.tcgshop.eu/algemenevoorwaarden",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "high",
+    "fingerprint": "89a9501efa92f432"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Private buyers can withdraw within 14 days of receiving the goods, if the package is unopened.",
+    "he": "קונה פרטי יכול להתחרט בתוך 14 יום מקבלת המוצר, אם האריזה סגורה.",
+    "amount": null,
+    "url": "https://www.tcgshop.eu/algemenevoorwaarden",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "high",
+    "fingerprint": "36014551cf1ef7a3"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tcgshop.eu/verzending",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:30:08.184235Z",
+    "last_at": "2026-12-27T10:30:08.184235Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Goods in stock arrive in 1 to 5 working days. The page does not say where.",
+    "he": "מוצרים במלאי מגיעים בתוך 1 עד 5 ימי עבודה. העמוד לא מציין לאן.",
+    "amount": null,
+    "url": "https://www.tcgshop.eu/verzending",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:30:08.184235Z",
+    "last_at": "2026-12-27T10:30:08.184235Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "high",
+    "fingerprint": "236bdc0b651c5b30"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal only on request, and with an extra fee.",
+    "he": "PayPal רק לפי בקשה, ובתוספת תשלום.",
+    "amount": null,
+    "url": "https://www.tcgshop.eu/betalingen",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:30:10.150450Z",
+    "last_at": "2026-12-27T10:30:10.150450Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "high",
+    "fingerprint": "e60da96d72759913"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "A bank transfer only on request.",
+    "he": "העברה בנקאית רק לפי בקשה.",
+    "amount": null,
+    "url": "https://www.tcgshop.eu/betalingen",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:30:10.150450Z",
+    "last_at": "2026-12-27T10:30:10.150450Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "high",
+    "fingerprint": "740a25f750176c21"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Bancontact, Sofort, iDEAL and Giropay.",
+    "he": "Bancontact, Sofort, iDEAL ו-Giropay.",
+    "amount": null,
+    "url": "https://www.tcgshop.eu/betalingen",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:30:10.150450Z",
+    "last_at": "2026-12-27T10:30:10.150450Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "high",
+    "fingerprint": "a463de11a5e792e1"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.5 of 5, 127 reviews",
+    "he": "4.5 מתוך 5, 127 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/tcgshop.eu",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:30:16.743873Z",
+    "last_at": "2026-12-27T10:30:16.743873Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "high",
+    "fingerprint": "7f9ee5142681eee3"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast and reliable shipping. Friendly staff who know the games. Buyers praise how pre-orders were handled. A Bandai pre-order came about two months late, because the shop received fewer goods than it expected.",
+    "he": "משלוח מהיר ואמין. צוות נחמד שמכיר את המשחקים. קונים משבחים את הטיפול בהזמנות מוקדמות. הזמנה מוקדמת של מוצר Bandai הגיעה באיחור של כחודשיים, כי החנות קיבלה פחות סחורה מהצפוי.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/tcgshop.eu",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "medium",
+    "fingerprint": "7ab7d3a0a2c79d22"
+   }
+  ]
+ }
+}

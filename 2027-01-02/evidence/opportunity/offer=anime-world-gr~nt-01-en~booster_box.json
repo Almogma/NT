@@ -1,0 +1,151 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:anime-world-gr/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Anime World",
+  "he": "NT-01 בוקס בוסטרים ב-Anime World"
+ },
+ "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+ "supplier": "anime-world-gr",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2027-01-02T00:18:44.429550Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-29T20:22:56.465615Z",
+    "last_at": "2027-01-02T00:18:44.429550Z",
+    "times": 959,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 140.00, availability available for order",
+    "run": "github:52606141534.1",
+    "last_run": "github:53221890414.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-29T14:55:49.617256Z",
+    "last_at": "2026-12-29T20:01:53.590926Z",
+    "times": 50,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52546371952.1",
+    "last_run": "github:52602403211.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:40:12.069933Z",
+    "last_at": "2026-12-29T14:50:10.806631Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52532566363.1",
+    "last_run": "github:52545279440.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:24:00Z",
+    "last_at": "2026-12-28T09:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 140.00",
+    "he": null,
+    "amount": {
+     "minor": 14000,
+     "currency": "EUR"
+    },
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:40:12.069933Z",
+    "last_at": "2027-01-02T00:18:44.429550Z",
+    "times": 1013,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 140.00, availability available for order",
+    "run": "github:52532566363.1",
+    "last_run": "github:53221890414.1",
+    "confidence": "medium",
+    "fingerprint": "824e48257a028b97"
+   },
+   {
+    "value": "EUR 140.00",
+    "he": null,
+    "amount": {
+     "minor": 14000,
+     "currency": "EUR"
+    },
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:24:00Z",
+    "last_at": "2026-12-28T09:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "824e48257a028b97"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:24:00Z",
+    "last_at": "2026-12-31T04:27:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261231-0623",
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ]
+ }
+}

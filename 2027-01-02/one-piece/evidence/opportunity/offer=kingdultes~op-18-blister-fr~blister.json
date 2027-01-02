@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:kingdultes/op-18-blister-fr/blister",
+ "title": {
+  "en": "OP-18 blister at Kingdultes",
+  "he": "OP-18 בליסטר ב-Kingdultes"
+ },
+ "url": "https://www.kingdultes.com/products/op18-boost-blister-kd",
+ "supplier": "kingdultes",
+ "product": "op-18-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-30T09:01:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kingdultes.com/products/op18-boost-blister-kd",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:01:00Z",
+    "last_at": "2026-12-30T09:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 6.99",
+    "he": null,
+    "amount": {
+     "minor": 699,
+     "currency": "EUR"
+    },
+    "url": "https://www.kingdultes.com/products/op18-boost-blister-kd",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:01:00Z",
+    "last_at": "2026-12-30T09:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bc63c4ec9867a8f0"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "6",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kingdultes.com/products/op18-boost-blister-kd",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:01:00Z",
+    "last_at": "2026-12-30T09:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "06e9d52c1720fca4"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game OP-18 La Domination de Dieu - Booster sous blister",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kingdultes.com/products/op18-boost-blister-kd",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:01:00Z",
+    "last_at": "2026-12-30T09:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b67f94a4e9426087"
+   }
+  ]
+ }
+}

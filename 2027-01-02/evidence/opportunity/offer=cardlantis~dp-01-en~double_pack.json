@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:cardlantis/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Cardlantis",
+  "he": "DP-01 חבילה כפולה ב-Cardlantis"
+ },
+ "url": "https://cardlantis.de/products/bandai-naruto-card-game-double-pack-set-vol-1-dp-01-en-preorder-eta-20-08-2027",
+ "supplier": "cardlantis",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2027-01-01T22:28:28.732614Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://cardlantis.de/products/bandai-naruto-card-game-double-pack-set-vol-1-dp-01-en-preorder-eta-20-08-2027",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:27Z",
+    "last_at": "2027-01-01T22:28:28.732614Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-0623",
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 19.99",
+    "he": null,
+    "amount": {
+     "minor": 1999,
+     "currency": "EUR"
+    },
+    "url": "https://cardlantis.de/products/bandai-naruto-card-game-double-pack-set-vol-1-dp-01-en-preorder-eta-20-08-2027",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:27Z",
+    "last_at": "2027-01-01T22:28:28.732614Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-0623",
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "b3185c5a2d260b10"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Double Pack Vol.1 DP-01 (EN) - Preorder - ETA: 20.08.2027",
+    "he": null,
+    "amount": null,
+    "url": "https://cardlantis.de/products/bandai-naruto-card-game-double-pack-set-vol-1-dp-01-en-preorder-eta-20-08-2027",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:27Z",
+    "last_at": "2027-01-01T22:27:23Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-0623",
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "fe7cd5cc2c7b2de5"
+   }
+  ]
+ }
+}

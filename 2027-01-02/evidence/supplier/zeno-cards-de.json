@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "zeno-cards-de",
+ "title": {
+  "en": "Zeno Cards",
+  "he": "Zeno Cards"
+ },
+ "url": "https://zenocards.com/",
+ "supplier": "zeno-cards-de",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-01T18:25:38Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://zenocards.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:04:00Z",
+    "last_at": "2027-01-01T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Accepts PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://zenocards.com/products/naruto-card-game-nt-01-booster-display",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:04:00Z",
+    "last_at": "2027-01-01T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "09a75ecac7b85402"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Accepts Klarna.",
+    "he": "מקבלת Klarna.",
+    "amount": null,
+    "url": "https://zenocards.com/products/naruto-card-game-nt-01-booster-display",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:04:00Z",
+    "last_at": "2027-01-01T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4f9c6f9a6672e8bb"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "If the maker or wholesaler does not deliver as planned, it may cancel orders in whole or in part, and payments already made are refunded in full.",
+    "he": "אם היצרן או הסיטונאי לא מספק כמתוכנן, היא רשאית לבטל הזמנות כולן או חלקן, והתשלום ששולם מוחזר במלואו.",
+    "amount": null,
+    "url": "https://zenocards.com/pages/allgemeine-geschaftsbedingungen",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:20:00Z",
+    "last_at": "2027-01-01T18:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1625b1d1fe233586"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order ships once the goods arrive. The pages read do not say when it is charged or what happens when it is late.",
+    "he": "הזמנה מוקדמת נשלחת כשהסחורה מגיעה. בעמודים שנקראו לא כתוב מתי מחייבים ומה קורה באיחור.",
+    "amount": null,
+    "url": "https://zenocards.com/pages/allgemeine-geschaftsbedingungen",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:20:00Z",
+    "last_at": "2027-01-01T18:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2252b0d3ad45aa8b"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A buyer may withdraw within 14 days of receiving the goods. The right ends once a sealed product is opened.",
+    "he": "אפשר לבטל תוך 14 ימים מקבלת הסחורה. הזכות פוקעת כשפותחים מוצר סגור.",
+    "amount": null,
+    "url": "https://zenocards.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:20:00Z",
+    "last_at": "2027-01-01T18:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "13059bb30a0cc6e1"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds within 14 days to the same payment method, standard delivery included. The buyer pays the return.",
+    "he": "החזר תוך 14 ימים לאותו אמצעי תשלום, כולל המשלוח הרגיל. הקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://zenocards.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:20:00Z",
+    "last_at": "2027-01-01T18:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "beab04a092ea5dd6"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://zenocards.com/pages/zahlungsmoglichkeiten",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:20:00Z",
+    "last_at": "2027-01-01T18:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods the shop lists.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://zenocards.com/pages/zahlungsmoglichkeiten",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:20:00Z",
+    "last_at": "2027-01-01T18:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb82471c2ba370fd"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods the shop lists.",
+    "he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://zenocards.com/pages/zahlungsmoglichkeiten",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:20:00Z",
+    "last_at": "2027-01-01T18:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "05e17556473e23e9"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.3 of 5, 9 reviews",
+    "he": "4.3 מתוך 5, 9 ביקורות",
+    "amount": null,
+    "url": "https://nz.trustpilot.com/review/zenocards.com",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:25:38Z",
+    "last_at": "2027-01-01T18:25:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "108918ffdc8aae2f"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers describe fast delivery. Buyers describe good packing. One buyer says an order was cancelled free of charge.",
+    "he": "קונים מתארים משלוח מהיר. קונים מתארים אריזה טובה. קונה אחד מספר שהזמנה בוטלה בלי עלות.",
+    "amount": null,
+    "url": "https://nz.trustpilot.com/review/zenocards.com",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:25:38Z",
+    "last_at": "2027-01-01T18:25:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b1f1ac9315994f68"
+   }
+  ]
+ }
+}

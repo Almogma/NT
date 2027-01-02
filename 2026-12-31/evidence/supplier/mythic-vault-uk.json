@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mythic-vault-uk",
+ "title": {
+  "en": "Mythic Vault (UK)",
+  "he": "Mythic Vault (UK)"
+ },
+ "url": "https://mythicvault.co.uk/",
+ "supplier": "mythic-vault-uk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:23:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Returns can be requested within 14 days of delivery. Refunds are paid within 10 business days.",
+    "he": "אפשר לבקש החזרה תוך 14 יום מהמסירה. ההחזר משולם תוך 10 ימי עסקים.",
+    "amount": null,
+    "url": "https://mythicvault.co.uk/policies/refund-policy",
+    "excerpt": "We have a 14-day return policy",
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1ff0b65682ffab55"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://mythicvault.co.uk/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://mythicvault.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://mythicvault.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://mythicvault.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://mythicvault.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.1 of 5, 10 reviews",
+    "he": "4.1 מתוך 5, 10 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/mythicvault.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2ebd0b225cab8158"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Good packaging, and cards or packs in good condition. Fast delivery. One buyer reports a bad experience. The store answered that it does not know the buyer and may have been mistaken for a store of the same name in Greece.",
+    "he": "אריזה טובה, וקלפים או חבילות במצב טוב. משלוח מהיר. קונה אחד מדווח על חוויה רעה. החנות ענתה שהיא לא מכירה את הקונה, ושאולי התבלבלו עם חנות באותו שם ביוון.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/mythicvault.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "4205d54b252f23d3"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://mythicvault.co.uk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

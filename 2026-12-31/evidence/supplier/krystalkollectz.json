@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "krystalkollectz",
+ "title": {
+  "en": "KrystalKollectz",
+  "he": "KrystalKollectz"
+ },
+ "url": "https://krystalkollectz.com/",
+ "supplier": "krystalkollectz",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://krystalkollectz.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Calculated at checkout.",
+    "he": "מחושב בקופה.",
+    "amount": null,
+    "url": "https://krystalkollectz.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9ef82a3e4e71b3e0"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://krystalkollectz.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://krystalkollectz.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://krystalkollectz.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://krystalkollectz.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 529 reviews",
+    "he": "4.9 מתוך 5, 529 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/krystalkollectz.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7a8756379087bc44"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping. Secure packaging. A pre-order was sent as soon as it was available. Boxes with small marks, or items missing from a collection.",
+    "he": "משלוח מהיר. אריזה בטוחה. הזמנה מוקדמת נשלחה מיד כשהמוצר היה זמין. בוקסים עם פגמים קטנים, או פריטים חסרים ממארז.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/krystalkollectz.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "dcb75e20c79c90a3"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://krystalkollectz.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

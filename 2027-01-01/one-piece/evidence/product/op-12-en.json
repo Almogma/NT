@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-12-en",
+ "title": {
+  "en": "OP-12 Booster Pack Legacy of the Master",
+  "he": "OP-12 Booster Pack Legacy of the Master"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/boosters/op12.php",
+ "supplier": null,
+ "product": "op-12-en",
+ "unit": null,
+ "updated_at": "2026-12-23T12:17:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-12",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op12.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e274184105c3e0c7"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Legacy of the Master",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op12.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9f883a4565753947"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-08-22",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op12.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0e21505651ec51c5"
+   }
+  ]
+ }
+}

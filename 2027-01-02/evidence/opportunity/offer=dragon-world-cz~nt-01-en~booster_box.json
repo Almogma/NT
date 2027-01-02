@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:dragon-world-cz/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Dragon World Store",
+  "he": "NT-01 בוקס בוסטרים ב-Dragon World Store"
+ },
+ "url": "https://dragon-world.store/produkt/naruto-uzumaki-nt-01-booster-display/",
+ "supplier": "dragon-world-cz",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-31T22:39:47.993255Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://dragon-world.store/produkt/naruto-uzumaki-nt-01-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:40:12.069933Z",
+    "last_at": "2026-12-31T22:39:47.993255Z",
+    "times": 602,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52532566363.1",
+    "last_run": "github:53049842224.1",
+    "confidence": "medium",
+    "fingerprint": "bc0262a1f933d1af"
+   },
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://dragon-world.store/produkt/naruto-uzumaki-nt-01-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO UZUMAKI NT-01 Booster Display",
+    "he": null,
+    "amount": null,
+    "url": "https://dragon-world.store/produkt/naruto-uzumaki-nt-01-booster-display/",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "low",
+    "fingerprint": "92facf93d271f117"
+   }
+  ]
+ }
+}

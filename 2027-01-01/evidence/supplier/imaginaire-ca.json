@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "imaginaire-ca",
+ "title": {
+  "en": "Imaginaire",
+  "he": "Imaginaire"
+ },
+ "url": "https://imaginaire.com/en/",
+ "supplier": "imaginaire-ca",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T22:09:18Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Charges the customer only when the order ships.",
+    "he": "מחייבת את הלקוח רק כשההזמנה נשלחת.",
+    "amount": null,
+    "url": "https://imaginaire.com/en/faq",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:01:00Z",
+    "last_at": "2026-12-29T22:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ab2e4ba867848d5d"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://imaginaire.com/en/faq",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:01:00Z",
+    "last_at": "2026-12-29T22:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Outside Canada it takes PayPal, only from a confirmed account.",
+    "he": "מחוץ לקנדה היא מקבלת PayPal, רק מחשבון מאומת.",
+    "amount": null,
+    "url": "https://imaginaire.com/en/faq",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:01:00Z",
+    "last_at": "2026-12-29T22:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a18ed1514fe33a31"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If a parcel comes back because of a wrong address or because nobody collected it, only the value of the items is refunded, not the shipping.",
+    "he": "אם חבילה חוזרת בגלל כתובת שגויה או כי לא נאספה, מוחזר רק ערך המוצרים ולא המשלוח.",
+    "amount": null,
+    "url": "https://imaginaire.com/en/faq",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:09:18Z",
+    "last_at": "2026-12-29T22:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b764a2c0eee82452"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes cards inside Canada. From other countries, only PayPal is accepted.",
+    "he": "מקבלת כרטיס אשראי בתוך קנדה. ממדינות אחרות מתקבל רק PayPal.",
+    "amount": null,
+    "url": "https://imaginaire.com/en/faq",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:09:18Z",
+    "last_at": "2026-12-29T22:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4d7b1dfe538530b0"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 2,489 reviews",
+    "he": "4.7 מתוך 5, 2,489 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/Imaginaire+Place+Laurier+Quebec",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:01:00Z",
+    "last_at": "2026-12-29T22:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "467df09c4c3f8074"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.6 of 5, 4 reviews",
+    "he": "2.6 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/imaginaire.com",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:09:18Z",
+    "last_at": "2026-12-29T22:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "126db182e25add7e"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A buyer says that orders were cancelled after the price of silver rose. Two coins arrived with flaws. The refund was quick, but phone support was poor.",
+    "he": "קונה כותב שהזמנות בוטלו אחרי שמחיר הכסף עלה. שני מטבעות הגיעו פגומים. ההחזר היה מהיר, אבל השירות בטלפון היה חלש.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/imaginaire.com",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:09:18Z",
+    "last_at": "2026-12-29T22:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "4ce7bc2403f02090"
+   }
+  ]
+ }
+}

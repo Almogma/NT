@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "ozzie-collectables",
+ "title": {
+  "en": "Ozzie Collectables",
+  "he": "Ozzie Collectables"
+ },
+ "url": "https://www.ozziecollectables.com/",
+ "supplier": "ozzie-collectables",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:23:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ozziecollectables.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.ozziecollectables.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.ozziecollectables.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.7 of 5, 541 reviews",
+    "he": "4.7 מתוך 5, 541 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/ozziecollectables.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:30:00Z",
+    "last_at": "2026-12-23T22:30:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55cd0a38b7a0ec78"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Reached buyers in the UK in good time, once in eight days. Very well packed. Friendly staff in the store.",
+    "he": "הגיע לקונים בבריטניה בזמן סביר, פעם אחת תוך שמונה ימים. ארוז היטב. צוות אדיב בחנות.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/ozziecollectables.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:30:00Z",
+    "last_at": "2026-12-23T22:30:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "de80b111001954a5"
+   }
+  ],
+  "reviews/productreview": [
+   {
+    "value": "3.4 of 5, 161 reviews",
+    "he": "3.4 מתוך 5, 161 ביקורות",
+    "amount": null,
+    "url": "https://www.productreview.com.au/listings/ozzie-collectables",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:30:00Z",
+    "last_at": "2026-12-23T22:30:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b630f1e04b555af5"
+   }
+  ],
+  "review_summary/productreview": [
+   {
+    "value": "Fast shipping. Careful packing. Slow or delayed orders and pre-orders. Items shown as in stock were not, and orders were cancelled. A 10% fee on refunds or cancellations. Emails left without an answer.",
+    "he": "משלוח מהיר. אריזה מוקפדת. הזמנות והזמנות מוקדמות איטיות או מאוחרות. פריטים שהוצגו במלאי לא היו בו, והזמנות בוטלו. עמלה של 10% על החזר או ביטול. מיילים שנותרו בלי מענה.",
+    "amount": null,
+    "url": "https://www.productreview.com.au/listings/ozzie-collectables",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:30:00Z",
+    "last_at": "2026-12-23T22:30:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "14c4de3484aeae1c"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ozziecollectables.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

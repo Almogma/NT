@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "shinkuro-club",
+ "title": {
+  "en": "Shinkuro Club",
+  "he": "Shinkuro Club"
+ },
+ "url": "https://shinkuroclub.com/",
+ "supplier": "shinkuro-club",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T04:28:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://shinkuroclub.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-0423",
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://shinkuroclub.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-0423",
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-0423",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-0423",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-0423",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Payment methods shown on the page.",
+    "he": "אמצעי התשלום שמופיעים בדף.",
+    "amount": null,
+    "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-0423",
+    "confidence": "high",
+    "fingerprint": "f600e6381c40689a"
+   }
+  ]
+ }
+}

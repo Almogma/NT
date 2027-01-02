@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "zenpan-japan",
+ "title": {
+  "en": "Zenpan Japan",
+  "he": "Zenpan Japan"
+ },
+ "url": "https://zenpan-japan.com/",
+ "supplier": "zenpan-japan",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:23:00Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Wholesale accounts are offered through a separate B2B portal; no minimum is stated on this page.",
+    "he": "חשבונות סיטונאיים דרך פורטל B2B נפרד; בעמוד זה לא צוין מינימום.",
+    "amount": null,
+    "url": "https://zenpan-japan.com/pages/wholesale-trading-cardsb2b",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:38:20Z",
+    "last_at": "2026-12-23T19:38:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ee0dc9b803b74746"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://zenpan-japan.com/pages/wholesale-trading-cardsb2b",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:38:20Z",
+    "last_at": "2026-12-23T19:38:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://zenpan-japan.com/pages/wholesale-trading-cardsb2b",
+    "excerpt": "Available for all countries.",
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6e4a18cbb1cdbfc2"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The page lists PayPal as a payment provider.",
+    "he": "העמוד מציין את PayPal כספק תשלום.",
+    "amount": null,
+    "url": "https://zenpan-japan.com/pages/wholesale-trading-cardsb2b",
+    "excerpt": "Trusted providers: PayPal, Visa, Mastercard & more",
+    "first_at": "2026-12-23T19:38:20Z",
+    "last_at": "2026-12-23T19:38:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebb5291e9488284c"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The page lists Visa and Mastercard.",
+    "he": "העמוד מציין Visa ו-Mastercard.",
+    "amount": null,
+    "url": "https://zenpan-japan.com/pages/wholesale-trading-cardsb2b",
+    "excerpt": "Trusted providers: PayPal, Visa, Mastercard & more",
+    "first_at": "2026-12-23T19:38:20Z",
+    "last_at": "2026-12-23T19:38:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "382d0f8e2b5c49e1"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.2 of 5, 1 reviews",
+    "he": "3.2 מתוך 5, 1 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/zenpan-japan.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1bdcf3b8f7dfbcc"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A buyer of two boxes, €204 in all, says one held cards that were not official. Support asked for a video from sealed to open before a refund.",
+    "he": "קונה של שני בוקסים, 204 אירו בסך הכול, טוען שבאחד היו קלפים לא רשמיים. התמיכה דרשה סרטון מבוקס סגור ועד הפתיחה לפני החזר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/zenpan-japan.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "fc76f1e2411767df"
+   }
+  ]
+ }
+}

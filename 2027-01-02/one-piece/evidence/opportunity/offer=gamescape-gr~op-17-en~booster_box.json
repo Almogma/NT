@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamescape-gr/op-17-en/booster_box",
+ "title": {
+  "en": "OP-17 booster box at Gamescape",
+  "he": "OP-17 בוקס בוסטרים ב-Gamescape"
+ },
+ "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op17-the-worlds-strongest-warriors-booster-box-24-packs-en/",
+ "supplier": "gamescape-gr",
+ "product": "op-17-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:59:10Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op17-the-worlds-strongest-warriors-booster-box-24-packs-en/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:10Z",
+    "last_at": "2026-12-24T13:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 350.00",
+    "he": null,
+    "amount": {
+     "minor": 35000,
+     "currency": "EUR"
+    },
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op17-the-worlds-strongest-warriors-booster-box-24-packs-en/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:10Z",
+    "last_at": "2026-12-24T13:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c292df7729da13f0"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - OP17 The World's Strongest Warriors Booster Box (24 packs) - EN",
+    "he": null,
+    "amount": null,
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op17-the-worlds-strongest-warriors-booster-box-24-packs-en/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:59:10Z",
+    "last_at": "2026-12-24T13:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a9dfb9d0506c373f"
+   }
+  ]
+ }
+}

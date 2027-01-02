@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "anime-house-gr",
+ "title": {
+  "en": "Anime House",
+  "he": "Anime House"
+ },
+ "url": "https://www.animehouse.gr/",
+ "supplier": "anime-house-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T19:12:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled for free until it ships.",
+    "he": "אפשר לבטל הזמנה בחינם עד שהיא נשלחת.",
+    "amount": null,
+    "url": "https://www.animehouse.gr/apostoli-epistrofi-kai-akyrosi-paraggelias",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "16827237fc752d50"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.animehouse.gr/apostoli-epistrofi-kai-akyrosi-paraggelias",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A damaged item can be returned within 14 days, with free return postage, for a refund or a replacement.",
+    "he": "אפשר להחזיר מוצר פגום תוך 14 יום, עם משלוח חינם, ולקבל החזר או מוצר חלופי.",
+    "amount": null,
+    "url": "https://www.animehouse.gr/oroi-chrisis",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2a71e40e8c142219"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.animehouse.gr/oroi-chrisis",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.animehouse.gr/oroi-chrisis",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.animehouse.gr/oroi-chrisis",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 302 reviews",
+    "he": "4.7 מתוך 5, 302 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/?api=1&query=AnimeHouse+Kallidopoulou+26+Thessaloniki",
+    "excerpt": null,
+    "first_at": "2026-12-28T19:12:00Z",
+    "last_at": "2026-12-28T19:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "70867bca8cb097ce"
+   }
+  ]
+ }
+}

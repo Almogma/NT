@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:kebabjabs-card-cave/op-16-blister-en/blister",
+ "title": {
+  "en": "OP-16 blister at KebabJab's Card Cave",
+  "he": "OP-16 בליסטר ב-KebabJab's Card Cave"
+ },
+ "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+ "supplier": "kebabjabs-card-cave",
+ "product": "op-16-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-24T19:41:25Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "AUD 18.00",
+    "he": null,
+    "amount": {
+     "minor": 1800,
+     "currency": "AUD"
+    },
+    "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b23eb581811808af"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece OP-16 Blister Pack",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b29c4c8312ebc5fd"
+   }
+  ]
+ }
+}

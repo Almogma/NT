@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "battle-city-tw",
+ "title": {
+  "en": "Battle City",
+  "he": "Battle City"
+ },
+ "url": "https://www.battlecity.com.tw/",
+ "supplier": "battle-city-tw",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T22:26:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.battlecity.com.tw/ShoppingGuide/2",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.battlecity.com.tw/ShoppingGuide/2",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery is offered within Taiwan.",
+    "he": "אפשר לשלם במזומן בעת המסירה בתוך טאיוואן.",
+    "amount": null,
+    "url": "https://www.battlecity.com.tw/ShoppingGuide/2",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d7e4a2112cd8afdf"
+   }
+  ]
+ }
+}

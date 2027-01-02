@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-16-blister-en",
+ "title": {
+  "en": "OP-16 Sleeved Booster Pack The Time of Battle",
+  "he": "OP-16 Sleeved Booster Pack The Time of Battle"
+ },
+ "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+ "supplier": null,
+ "product": "op-16-blister-en",
+ "unit": null,
+ "updated_at": "2026-12-24T19:41:25Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-16",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8b6325b0c7e0e10c"
+   }
+  ],
+  "name": [
+   {
+    "value": "Sleeved Booster Pack The Time of Battle",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5663ea5b7e2469f2"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-06-12",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kebabjabscardcave.com/products/one-piece-op-16-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:25Z",
+    "last_at": "2026-12-24T19:41:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c35bace000851a98"
+   }
+  ]
+ }
+}

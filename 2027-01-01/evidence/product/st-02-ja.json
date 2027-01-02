@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-02-ja",
+ "title": {
+  "en": "ST-02 Starter Deck Sasuke Uchiha",
+  "he": "ST-02 Starter Deck Sasuke Uchiha"
+ },
+ "url": "https://www.naruto-cardgame.com/jp/products/decks/st02.php",
+ "supplier": null,
+ "product": "st-02-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T06:43:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-02",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st02.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a574803ddefc0616"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Sasuke Uchiha",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st02.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4d29d1e485b26210"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-06-26",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st02.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "52e879ac2a919d08"
+   }
+  ],
+  "barcode/starter_deck": [
+   {
+    "value": "4582770182491",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-02-hcd-18249",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5e5d0221183c8533"
+   }
+  ],
+  "sold_in/japan": [
+   {
+    "value": "JP",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e7b93c2e1441e829"
+   }
+  ],
+  "sold_in/asia": [
+   {
+    "value": "HK, KR, TW",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T01:12:00Z",
+    "last_at": "2026-12-24T01:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bcb3f5bd4de1ef66"
+   }
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-09-en",
+ "title": {
+  "en": "OP-09 Booster Pack Emperors in the New World",
+  "he": "OP-09 Booster Pack Emperors in the New World"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/boosters/op09/",
+ "supplier": null,
+ "product": "op-09-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:07:38Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-09",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op09/",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9d3c0d34f4dd64e5"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Emperors in the New World",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op09/",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "89352e3af532389f"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2024-12-13",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op09/",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "045eec99958c0c9b"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op09-emperors-in-the-new-world-display-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T09:07:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ]
+ }
+}

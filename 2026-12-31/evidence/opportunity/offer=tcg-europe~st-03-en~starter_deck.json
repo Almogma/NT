@@ -1,0 +1,134 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcg-europe/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at TCG Europe",
+  "he": "ST-03 חפיסת התחלה ב-TCG Europe"
+ },
+ "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
+ "supplier": "tcg-europe",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T09:48:31.517529Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
+    "excerpt": null,
+    "first_at": "2026-12-29T19:34:38.020069Z",
+    "last_at": "2026-12-31T09:48:31.517529Z",
+    "times": 7,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52597293769.1",
+    "last_run": "github:52942312110.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
+    "excerpt": null,
+    "first_at": "2026-12-28T04:28:30Z",
+    "last_at": "2026-12-29T10:30:55.482117Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0423",
+    "last_run": "research-20261229-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 24.90",
+    "he": null,
+    "amount": {
+     "minor": 2490,
+     "currency": "EUR"
+    },
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
+    "excerpt": null,
+    "first_at": "2026-12-29T19:34:38.020069Z",
+    "last_at": "2026-12-31T09:48:31.517529Z",
+    "times": 7,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52597293769.1",
+    "last_run": "github:52942312110.1",
+    "confidence": "medium",
+    "fingerprint": "a111bf003be0a1d1"
+   },
+   {
+    "value": "EUR 24.90",
+    "he": null,
+    "amount": {
+     "minor": 2490,
+     "currency": "EUR"
+    },
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
+    "excerpt": null,
+    "first_at": "2026-12-28T04:28:30Z",
+    "last_at": "2026-12-29T10:30:55.482117Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0423",
+    "last_run": "research-20261229-1023",
+    "confidence": "low",
+    "fingerprint": "a111bf003be0a1d1"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game ST-03 Gaara Starter Deck (EN)",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
+    "excerpt": null,
+    "first_at": "2026-12-28T04:28:30Z",
+    "last_at": "2026-12-29T10:26:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0423",
+    "last_run": "research-20261229-1023",
+    "confidence": "low",
+    "fingerprint": "b4bc134f1cfc1ec4"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "6",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:30:55.482117Z",
+    "last_at": "2026-12-29T10:30:55.482117Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1023",
+    "last_run": "research-20261229-1023",
+    "confidence": "low",
+    "fingerprint": "06e9d52c1720fca4"
+   }
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasy-sphere/anniversary-4-en/premium",
+ "title": {
+  "en": "4th Anniversary Set premium at Fantasy Sphere",
+  "he": "4th Anniversary Set premium ב-Fantasy Sphere"
+ },
+ "url": "https://www.fantasysphere.net/product/coffret-japanese-4th-anniversary-set-one-piece-cg-anglais-10045952",
+ "supplier": "fantasy-sphere",
+ "product": "anniversary-4-en",
+ "unit": "premium",
+ "updated_at": "2026-12-31T08:54:53.522594Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fantasysphere.net/product/coffret-japanese-4th-anniversary-set-one-piece-cg-anglais-10045952",
+    "excerpt": null,
+    "first_at": "2026-12-29T05:50:37.119345Z",
+    "last_at": "2026-12-31T08:54:53.522594Z",
+    "times": 7,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52458955667.1",
+    "last_run": "github:52934309466.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fantasysphere.net/product/coffret-japanese-4th-anniversary-set-one-piece-cg-anglais-10045952",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 239.90",
+    "he": null,
+    "amount": {
+     "minor": 23990,
+     "currency": "EUR"
+    },
+    "url": "https://www.fantasysphere.net/product/coffret-japanese-4th-anniversary-set-one-piece-cg-anglais-10045952",
+    "excerpt": null,
+    "first_at": "2026-12-29T05:50:37.119345Z",
+    "last_at": "2026-12-31T08:54:53.522594Z",
+    "times": 7,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52458955667.1",
+    "last_run": "github:52934309466.1",
+    "confidence": "medium",
+    "fingerprint": "9ddb465f6db1b7fb"
+   },
+   {
+    "value": "EUR 239.90",
+    "he": null,
+    "amount": {
+     "minor": 23990,
+     "currency": "EUR"
+    },
+    "url": "https://www.fantasysphere.net/product/coffret-japanese-4th-anniversary-set-one-piece-cg-anglais-10045952",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9ddb465f6db1b7fb"
+   }
+  ],
+  "title": [
+   {
+    "value": "Coffret Japanese 4th Anniversary Set EN - One Piece CG",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fantasysphere.net/product/coffret-japanese-4th-anniversary-set-one-piece-cg-anglais-10045952",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "146e556b2a2355b8"
+   }
+  ]
+ }
+}

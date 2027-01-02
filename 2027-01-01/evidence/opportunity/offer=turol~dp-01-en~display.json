@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:turol/dp-01-en/display",
+ "title": {
+  "en": "DP-01 double pack display at Turol Games",
+  "he": "DP-01 מארז חבילות כפולות ב-Turol Games"
+ },
+ "url": "https://www.turolgames.com/en/naruto-tcg/136132-naruto-card-game-double-pack-set-vol1-dp-01-display-8-packs-english",
+ "supplier": "turol",
+ "product": "dp-01-en",
+ "unit": "display",
+ "updated_at": "2026-12-31T22:50:56.592466Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136132-naruto-card-game-double-pack-set-vol1-dp-01-display-8-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T18:03:37.963106Z",
+    "last_at": "2026-12-31T22:50:56.592466Z",
+    "times": 10,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 120",
+    "run": "github:52808699810.1",
+    "last_run": "github:53051080746.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136132-naruto-card-game-double-pack-set-vol1-dp-01-display-8-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 120.00",
+    "he": null,
+    "amount": {
+     "minor": 12000,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/naruto-tcg/136132-naruto-card-game-double-pack-set-vol1-dp-01-display-8-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T18:03:37.963106Z",
+    "last_at": "2026-12-31T22:50:56.592466Z",
+    "times": 10,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 120",
+    "run": "github:52808699810.1",
+    "last_run": "github:53051080746.1",
+    "confidence": "medium",
+    "fingerprint": "6e2ff4cf97bc877b"
+   },
+   {
+    "value": "EUR 120.00",
+    "he": null,
+    "amount": {
+     "minor": 12000,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/naruto-tcg/136132-naruto-card-game-double-pack-set-vol1-dp-01-display-8-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "6e2ff4cf97bc877b"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game Double Pack Set vol.1 DP-01 Display (8 Packs) (English)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136132-naruto-card-game-double-pack-set-vol1-dp-01-display-8-packs-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "da9e3bfb3255982b"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:a-jogar/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at A Jogar É Que A Gente Se Entende",
+  "he": "DP-01 חבילה כפולה ב-A Jogar É Que A Gente Se Entende"
+ },
+ "url": "https://ajogar.com/en/products/naruto-card-game-double-pack-set-vol-1-dp-01-english",
+ "supplier": "a-jogar",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-31T22:26:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://ajogar.com/en/products/naruto-card-game-double-pack-set-vol-1-dp-01-english",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:26:00Z",
+    "last_at": "2026-12-31T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-2223",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 15.99",
+    "he": null,
+    "amount": {
+     "minor": 1599,
+     "currency": "EUR"
+    },
+    "url": "https://ajogar.com/en/products/naruto-card-game-double-pack-set-vol-1-dp-01-english",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:26:00Z",
+    "last_at": "2026-12-31T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-2223",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "939e53ff934e4b4a"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto TCG by Bandai Double Pack Set Vol.1 DP-01, English",
+    "he": null,
+    "amount": null,
+    "url": "https://ajogar.com/en/products/naruto-card-game-double-pack-set-vol-1-dp-01-english",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:26:00Z",
+    "last_at": "2026-12-31T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-2223",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "b22745aa29666aad"
+   }
+  ]
+ }
+}

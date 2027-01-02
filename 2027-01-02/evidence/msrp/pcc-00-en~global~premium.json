@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "pcc-00-en/global/premium",
+ "title": {
+  "en": "Official price of Premium Card Collection vol.00 -CHAKRA set- premium (global)",
+  "he": "המחיר הרשמי של Premium Card Collection vol.00 -CHAKRA set- premium (global)"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/accessories/premium-card-collection.php",
+ "supplier": null,
+ "product": "pcc-00-en",
+ "unit": "premium",
+ "updated_at": "2027-01-02T00:21:55.856510Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/accessories/premium-card-collection.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:39:48.857426Z",
+    "last_at": "2027-01-02T00:21:55.856510Z",
+    "times": 497,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "official_page",
+    "reader": "official_page/2",
+    "run": "github:51537860717.1",
+    "last_run": "github:53222254843.1",
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 20.00",
+    "he": null,
+    "amount": {
+     "minor": 2000,
+     "currency": "USD"
+    },
+    "url": "https://www.naruto-cardgame.com/en/products/accessories/premium-card-collection.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:39:48.857426Z",
+    "last_at": "2027-01-02T00:21:55.856510Z",
+    "times": 497,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "official_page",
+    "reader": "official_page/2",
+    "run": "github:51537860717.1",
+    "last_run": "github:53222254843.1",
+    "confidence": "high",
+    "fingerprint": "07bc99199cda956b"
+   }
+  ]
+ }
+}

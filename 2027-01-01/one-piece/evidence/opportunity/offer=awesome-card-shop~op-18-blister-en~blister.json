@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:awesome-card-shop/op-18-blister-en/blister",
+ "title": {
+  "en": "OP-18 blister at The Awesome Card Shop",
+  "he": "OP-18 בליסטר ב-The Awesome Card Shop"
+ },
+ "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+ "supplier": "awesome-card-shop",
+ "product": "op-18-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-31T22:11:22.686902Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:04:43.744376Z",
+    "last_at": "2026-12-31T22:11:22.686902Z",
+    "times": 224,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "availability OutOfStock",
+    "run": "github:51666507146.1",
+    "last_run": "github:53046209837.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:39:40Z",
+    "last_at": "2026-12-24T19:39:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece The Dominance of God (OP-18) Sleeved Booster Pack",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:39:40Z",
+    "last_at": "2026-12-24T19:39:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7361d02e0952aac2"
+   }
+  ]
+ }
+}

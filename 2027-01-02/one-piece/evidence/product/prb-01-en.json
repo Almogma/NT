@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "prb-01-en",
+ "title": {
+  "en": "PRB-01 Premium Booster One Piece Card The Best",
+  "he": "PRB-01 Premium Booster One Piece Card The Best"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/boosters/prb01.php",
+ "supplier": null,
+ "product": "prb-01-en",
+ "unit": null,
+ "updated_at": "2026-12-23T12:17:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "PRB-01",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/prb01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "938e8898e86da03c"
+   }
+  ],
+  "name": [
+   {
+    "value": "Premium Booster One Piece Card The Best",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/prb01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "67457bac6b318118"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2024-11-08",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/prb01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "517c86b8d92e01e3"
+   }
+  ]
+ }
+}

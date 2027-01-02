@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "worker": {
+  "status": "ok",
+  "last_ok_at": "2026-12-31T12:26:16.646547Z",
+  "next_at": "2026-12-31T12:56:16.646547Z",
+  "down_since": null
+ },
+ "stopped_after_minutes": 75,
+ "due_at": "2026-12-31T06:37:43.455842Z",
+ "queue": {
+  "waiting": 0,
+  "retrying": 0,
+  "dead": 0,
+  "oldest_at": null
+ },
+ "delivery": [
+  {
+   "channel": "discord",
+   "sent_24h": 2,
+   "failed_24h": 0,
+   "last_error": null
+  }
+ ],
+ "latency_minutes": {
+  "median": 543,
+  "p90": 9938
+ },
+ "usage": [
+  {
+   "name": "passes",
+   "used": 52,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "pages_read",
+   "used": 483,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "monitor_minutes",
+   "used": 38,
+   "limit": null,
+   "period": "day"
+  }
+ ],
+ "counts": {
+  "stores": 32,
+  "products": 65,
+  "sources_ok": 95,
+  "sources_failing": 109,
+  "sources_waiting": 0,
+  "pending_verification": 82
+ },
+ "incidents": [
+  {
+   "part": "old",
+   "at": "2026-12-31T12:02:22.635183Z",
+   "ended_at": null,
+   "what": {
+    "en": "Many pages were not read for over a day, so stock and prices there may be old",
+    "he": "הרבה דפים לא נקראו כבר יותר מיום, והמלאי והמחירים שם עלולים להיות ישנים"
+   }
+  }
+ ],
+ "quick_ok_at": "2026-12-31T12:23:10.308812Z",
+ "unread": []
+}

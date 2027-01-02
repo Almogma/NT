@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "saga-concepts",
+ "title": {
+  "en": "Saga Concepts",
+  "he": "Saga Concepts"
+ },
+ "url": "https://sagaconcepts.com/",
+ "supplier": "saga-concepts",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T12:13:53Z",
+ "facts": {
+  "reviews/google": [
+   {
+    "value": "4.4 of 5, 283 reviews",
+    "he": "4.4 מתוך 5, 283 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/Saga+Concepts+Englewood+NJ",
+    "excerpt": null,
+    "first_at": "2026-12-29T12:06:00Z",
+    "last_at": "2026-12-29T12:06:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fd1379d011f4a874"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.9 of 5, 3 reviews",
+    "he": "2.9 מתוך 5, 3 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/sagaconcepts.com",
+    "excerpt": null,
+    "first_at": "2026-12-29T12:13:53Z",
+    "last_at": "2026-12-29T12:13:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1f6fbd0924e49538"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "An order had not shipped after weeks, with little explanation. One of two starter decks was missing, and messages about a refund went unanswered. Items are called overpriced.",
+    "he": "הזמנה לא נשלחה גם אחרי שבועות, כמעט בלי הסבר. אחת משתי חפיסות התחלה הייתה חסרה, והפניות על החזר לא נענו. מוצרים מתוארים כיקרים מדי.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/sagaconcepts.com",
+    "excerpt": null,
+    "first_at": "2026-12-29T12:13:53Z",
+    "last_at": "2026-12-29T12:13:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "2d054ea0efe68c5c"
+   }
+  ]
+ }
+}

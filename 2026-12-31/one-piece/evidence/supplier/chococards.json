@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "chococards",
+ "title": {
+  "en": "ChocoCards",
+  "he": "ChocoCards"
+ },
+ "url": "https://chococards.be/",
+ "supplier": "chococards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T14:03:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://chococards.be/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://chococards.be/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The shop's page lists card as a payment method.",
+    "he": "בדף החנות card מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://chococards.be/products/naruto-card-game-booster-box-nt-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "075a1738adb31209"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "The shop's page lists Klarna as a payment method.",
+    "he": "בדף החנות Klarna מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://chococards.be/products/naruto-card-game-booster-box-nt-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2fc01cc8b77d9c6f"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "The shop's page lists Apple Pay as a payment method.",
+    "he": "בדף החנות Apple Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://chococards.be/products/naruto-card-game-booster-box-nt-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b557326b11a4b8e1"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "The shop's page lists Google Pay as a payment method.",
+    "he": "בדף החנות Google Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://chococards.be/products/naruto-card-game-booster-box-nt-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db8e57c35501fc34"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "The buyer can withdraw within 14 days of receiving the order. Opened sealed products cannot be returned.",
+    "he": "הקונה יכול לבטל תוך 14 יום מקבלת ההזמנה. אי אפשר להחזיר מוצר אטום שנפתח.",
+    "amount": null,
+    "url": "https://chococards.be/policies/refund-policy",
+    "excerpt": "vous disposez d'un délai de 14 jours à compter de la réception de votre commande.",
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1f8bf4a5377c4611"
+   }
+  ],
+  "refund": [
+   {
+    "value": "An approved return is refunded within 14 days to the original payment method. The buyer pays for the return unless the shop erred.",
+    "he": "החזרה שאושרה מזוכה תוך 14 יום לאמצעי התשלום המקורי. הקונה משלם על ההחזרה, אלא אם החנות טעתה.",
+    "amount": null,
+    "url": "https://chococards.be/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c8f1ed2c2edd0746"
+   }
+  ]
+ }
+}

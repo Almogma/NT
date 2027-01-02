@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "knightly-gaming-za",
+ "title": {
+  "en": "Knightly Gaming",
+  "he": "Knightly Gaming"
+ },
+ "url": "https://www.knightlygaming.co.za/",
+ "supplier": "knightly-gaming-za",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T04:28:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.knightlygaming.co.za/blogs/news/christmas-orders-delivery-collection-plan-ahead",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Visa and Mastercard logos appear on the site.",
+    "he": "באתר מופיעים הסמלים של Visa ו-Mastercard.",
+    "amount": null,
+    "url": "https://www.knightlygaming.co.za/",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "efb2fe3facb4a783"
+   }
+  ]
+ }
+}

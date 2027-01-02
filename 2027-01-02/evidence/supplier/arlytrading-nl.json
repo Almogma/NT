@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "arlytrading-nl",
+ "title": {
+  "en": "ArlyToys (Arly Trading)",
+  "he": "ArlyToys (Arly Trading)"
+ },
+ "url": "https://arlytrading.nl/",
+ "supplier": "arlytrading-nl",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T12:10:02Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order ships only when everything in the order is in stock. A late date gives no right to cancel or to claim damages.",
+    "he": "הזמנה מוקדמת נשלחת רק כשכל המוצרים בהזמנה במלאי. איחור לא נותן זכות לבטל או לדרוש פיצוי.",
+    "amount": null,
+    "url": "https://arlytrading.nl/algemene-voorwaarden/",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:02:00Z",
+    "last_at": "2026-12-26T12:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3f5cf143edd6f873"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled only before it is processed or shipped, and the shop calls this a courtesy, not a right.",
+    "he": "אפשר לבטל הזמנה רק לפני שהיא מטופלת או נשלחת, והחנות מגדירה זאת כמחווה ולא כזכות.",
+    "amount": null,
+    "url": "https://arlytrading.nl/algemene-voorwaarden/",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:10:02Z",
+    "last_at": "2026-12-26T12:10:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5417ab42dff612a0"
+   }
+  ],
+  "refund": [
+   {
+    "value": "An online order can be returned within 14 days of getting it.",
+    "he": "אפשר להחזיר הזמנה מהאתר תוך 14 יום מקבלתה.",
+    "amount": null,
+    "url": "https://arlytrading.nl/algemene-voorwaarden/",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:02:00Z",
+    "last_at": "2026-12-26T12:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e8aaab4c2b98bde7"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://arlytrading.nl/levertijd-en-verzendkosten/",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:02:00Z",
+    "last_at": "2026-12-26T12:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:04:00Z",
+    "last_at": "2026-12-25T14:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:04:00Z",
+    "last_at": "2026-12-25T14:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Takes Klarna.",
+    "he": "מקבלת Klarna.",
+    "amount": null,
+    "url": "https://arlytrading.nl/winkel/tcg/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-boosterbox/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:04:00Z",
+    "last_at": "2026-12-25T14:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2c16792e922cf573"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 606 reviews",
+    "he": "4.9 מתוך 5, 606 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/arlytrading.nl",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:10:02Z",
+    "last_at": "2026-12-26T12:10:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7c97d94e6dea61b9"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast delivery. Buyers call the prices fair. Buyers say boxes arrive well packed and in good shape. Buyers describe friendly staff and a well kept store.",
+    "he": "קונים משבחים משלוח מהיר. קונים מתארים את המחירים כהוגנים. קונים כותבים שהבוקסים מגיעים ארוזים היטב ובמצב טוב. קונים מתארים צוות אדיב וחנות מטופחת.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/arlytrading.nl",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:10:02Z",
+    "last_at": "2026-12-26T12:10:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8c53a5d099ad1d87"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "9.8 of 10, 629 reviews",
+    "he": "9.8 מתוך 10, 629 ביקורות",
+    "amount": null,
+    "url": "https://www.webwinkelkeur.nl/webshop/ArlyToys-Trading-Card-Games-Winkel_1214601",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:10:02Z",
+    "last_at": "2026-12-26T12:10:02Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ec95fe06d7e578ba"
+   }
+  ]
+ }
+}

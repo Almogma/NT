@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:comic-stores-es/nt-01-en/booster_pack",
+ "title": {
+  "en": "NT-01 booster pack at Comic Stores",
+  "he": "NT-01 חבילת בוסטר ב-Comic Stores"
+ },
+ "url": "https://comicstores.es/producto/naruto-card-game-naruto-uzumaki-nt01-booster-ingles_614472",
+ "supplier": "comic-stores-es",
+ "product": "nt-01-en",
+ "unit": "booster_pack",
+ "updated_at": "2026-12-31T10:32:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://comicstores.es/producto/naruto-card-game-naruto-uzumaki-nt01-booster-ingles_614472",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 5.69",
+    "he": null,
+    "amount": {
+     "minor": 569,
+     "currency": "EUR"
+    },
+    "url": "https://comicstores.es/producto/naruto-card-game-naruto-uzumaki-nt01-booster-ingles_614472",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "7a959b934f35ef45"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "12",
+    "he": null,
+    "amount": null,
+    "url": "https://comicstores.es/producto/naruto-card-game-naruto-uzumaki-nt01-booster-ingles_614472",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "a1fb50e6c86fae16"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO CARD GAME: NARUTO UZUMAKI NT01 BOOSTER - INGLÉS",
+    "he": null,
+    "amount": null,
+    "url": "https://comicstores.es/producto/naruto-card-game-naruto-uzumaki-nt01-booster-ingles_614472",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "8f7e26229e60e5ac"
+   }
+  ]
+ }
+}

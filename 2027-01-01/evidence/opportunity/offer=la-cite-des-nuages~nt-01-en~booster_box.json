@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:la-cite-des-nuages/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at La Cité des Nuages",
+  "he": "NT-01 בוקס בוסטרים ב-La Cité des Nuages"
+ },
+ "url": "https://www.lacitedesnuages.be/en/75413-naruto-card-game-enter-naruto-uzumaki-boosters-display-nt-01-24-booster-en.html",
+ "supplier": "la-cite-des-nuages",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2027-01-01T00:24:10.140275Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/en/75413-naruto-card-game-enter-naruto-uzumaki-boosters-display-nt-01-24-booster-en.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T07:33:20.603416Z",
+    "last_at": "2027-01-01T00:24:10.140275Z",
+    "times": 1913,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 149.9",
+    "run": "github:52075637499.1",
+    "last_run": "github:53061535993.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/en/75413-naruto-card-game-enter-naruto-uzumaki-boosters-display-nt-01-24-booster-en.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 149.90",
+    "he": null,
+    "amount": {
+     "minor": 14990,
+     "currency": "EUR"
+    },
+    "url": "https://www.lacitedesnuages.be/en/75413-naruto-card-game-enter-naruto-uzumaki-boosters-display-nt-01-24-booster-en.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T07:33:20.603416Z",
+    "last_at": "2027-01-01T00:24:10.140275Z",
+    "times": 1913,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 149.9",
+    "run": "github:52075637499.1",
+    "last_run": "github:53061535993.1",
+    "confidence": "medium",
+    "fingerprint": "d77ea43038655971"
+   },
+   {
+    "value": "EUR 149.90",
+    "he": null,
+    "amount": {
+     "minor": 14990,
+     "currency": "EUR"
+    },
+    "url": "https://www.lacitedesnuages.be/en/75413-naruto-card-game-enter-naruto-uzumaki-boosters-display-nt-01-24-booster-en.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d77ea43038655971"
+   }
+  ]
+ }
+}

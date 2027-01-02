@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-21-en",
+ "title": {
+  "en": "OP-21 Booster Pack OP-21",
+  "he": "OP-21 Booster Pack OP-21"
+ },
+ "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+ "supplier": null,
+ "product": "op-21-en",
+ "unit": null,
+ "updated_at": "2026-12-24T10:27:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-21",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "cc4b08ffdb1621e7"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack OP-21",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c632ef5f12dd4da2"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://oupi.eu/en/booster-box-one-piece/8500-op-21-sealed-booster-box-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:27:00Z",
+    "last_at": "2026-12-24T10:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ],
+  "packaging/booster_case": [
+   {
+    "value": "12 × booster box",
+    "he": "12 × בוקס בוסטרים",
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "407f927ea389a6b6"
+   }
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:banana-games/anniversary-4-en/premium",
+ "title": {
+  "en": "4th Anniversary Set premium at Banana Games & Hobby",
+  "he": "4th Anniversary Set premium ב-Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/products/preorder-one-piece-card-game-4th-anniversary-set-japanese-2027-07-02",
+ "supplier": "banana-games",
+ "product": "anniversary-4-en",
+ "unit": "premium",
+ "updated_at": "2026-12-31T09:53:33.773185Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-4th-anniversary-set-japanese-2027-07-02",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:03:28.045352Z",
+    "last_at": "2026-12-31T09:53:33.773185Z",
+    "times": 136,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52384736462.1",
+    "last_run": "github:52942312110.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-4th-anniversary-set-japanese-2027-07-02",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 699.95",
+    "he": null,
+    "amount": {
+     "minor": 69995,
+     "currency": "CAD"
+    },
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-4th-anniversary-set-japanese-2027-07-02",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:03:28.045352Z",
+    "last_at": "2026-12-31T09:53:33.773185Z",
+    "times": 136,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52384736462.1",
+    "last_run": "github:52942312110.1",
+    "confidence": "medium",
+    "fingerprint": "f691dce470c8907c"
+   },
+   {
+    "value": "CAD 699.95",
+    "he": null,
+    "amount": {
+     "minor": 69995,
+     "currency": "CAD"
+    },
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-4th-anniversary-set-japanese-2027-07-02",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f691dce470c8907c"
+   }
+  ],
+  "title": [
+   {
+    "value": "[PREORDER] One Piece Card Game - 4th Anniversary Set (English) - 2027-07-02",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/preorder-one-piece-card-game-4th-anniversary-set-japanese-2027-07-02",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "2c0672fb25d21621"
+   }
+  ]
+ }
+}

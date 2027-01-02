@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "release-anniversary-4-en",
+ "title": {
+  "en": "4th Anniversary Set release, English",
+  "he": "יציאת סט יום השנה הרביעי, אנגלית"
+ },
+ "url": "https://tcgfactory.com/en/distribucion/japanese-4th-anniversary-set-ingles-one-piece-card-game.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T20:22:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-07-02",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/en/distribucion/japanese-4th-anniversary-set-ingles-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "58b6fca4cc453d55"
+   }
+  ]
+ }
+}

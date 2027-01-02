@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "pcc-00-en/asia/premium",
+ "title": {
+  "en": "Official price of Premium Card Collection vol.00 -CHAKRA set- premium (asia)",
+  "he": "המחיר הרשמי של Premium Card Collection vol.00 -CHAKRA set- premium (asia)"
+ },
+ "url": "https://www.naruto-cardgame.com/asia-en/products/accessories/premium-card-collection.php",
+ "supplier": null,
+ "product": "pcc-00-en",
+ "unit": "premium",
+ "updated_at": "2026-12-23T19:15:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "not_shown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/products/accessories/premium-card-collection.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-23T19:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "adb30c33c3fb9f91"
+   }
+  ]
+ }
+}

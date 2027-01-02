@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "ptc-collectibles",
+ "title": {
+  "en": "PTC Collectibles",
+  "he": "PTC Collectibles"
+ },
+ "url": "https://ptccollectibles.com/",
+ "supplier": "ptc-collectibles",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T15:13:56Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://ptccollectibles.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:00Z",
+    "last_at": "2026-12-24T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.5 of 5, 493 reviews",
+    "he": "4.5 מתוך 5, 493 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/ptccollectibles.com",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:13:56Z",
+    "last_at": "2026-12-27T15:13:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5888c3981267cccf"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Many buyers say their orders arrived well protected. Several buyers praise the customer service. Several one star reviews from July to December 2026 speak of orders that were weeks late or had not arrived, some with no tracking. Some buyers say it was hard to get a refund, or that they got store credit instead. Some buyers of mystery packs say they got other cards than expected, or cards worth much less.",
+    "he": "קונים רבים כותבים שההזמנות הגיעו ארוזות היטב. כמה קונים משבחים את שירות הלקוחות. כמה ביקורות של כוכב אחד מיולי עד דצמבר 2026 מספרות על הזמנות שאיחרו בשבועות או עוד לא הגיעו, חלקן בלי מעקב. חלק מהקונים כותבים שהיה קשה לקבל החזר, או שקיבלו זיכוי לחנות במקומו. חלק מהקונים של חבילות הפתעה כותבים שקיבלו קלפים אחרים מהצפוי, או בשווי נמוך בהרבה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/ptccollectibles.com",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:13:56Z",
+    "last_at": "2026-12-27T15:13:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "cb525bb173227f9d"
+   }
+  ]
+ }
+}

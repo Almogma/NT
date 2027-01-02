@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "knight-and-day-games",
+ "title": {
+  "en": "Knight & Day Games",
+  "he": "Knight & Day Games"
+ },
+ "url": "https://knightanddaygames.com/",
+ "supplier": "knight-and-day-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T00:12:36Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled within 90 days for a refund less a 5% fee. After that the refund is store credit or a check.",
+    "he": "אפשר לבטל הזמנה מוקדמת תוך 90 יום ולקבל החזר בניכוי עמלה של 5%. אחרי זה ההחזר הוא בזיכוי לחנות או בצ'ק.",
+    "amount": null,
+    "url": "https://knightanddaygames.com/pages/backorders-and-pre-orders",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:02:00Z",
+    "last_at": "2026-12-28T00:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "361d4f5d353a6011"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Trading card products cannot be returned.",
+    "he": "אי אפשר להחזיר מוצרי קלפים.",
+    "amount": null,
+    "url": "https://knightanddaygames.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:02:00Z",
+    "last_at": "2026-12-28T00:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e7f77d1612e3bed7"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://knightanddaygames.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:02:00Z",
+    "last_at": "2026-12-28T00:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://knightanddaygames.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:02:00Z",
+    "last_at": "2026-12-28T00:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and American Express.",
+    "he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://knightanddaygames.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-27T06:52:00Z",
+    "last_at": "2026-12-27T06:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2f28300a3a19351"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.5 of 5, 506 reviews",
+    "he": "4.5 מתוך 5, 506 ביקורות",
+    "amount": null,
+    "url": "https://www.cardsnearby.com/card-shops/nevada/las-vegas/knight-day-games",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:12:36Z",
+    "last_at": "2026-12-28T00:12:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f1a3a066df3e9ca9"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Buyers in the store praise the staff and the selection.",
+    "he": "קונים בחנות משבחים את הצוות ואת המבחר.",
+    "amount": null,
+    "url": "https://www.cardsnearby.com/card-shops/nevada/las-vegas/knight-day-games",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:12:36Z",
+    "last_at": "2026-12-28T00:12:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f49b670d66376eb7"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.3 of 5, 9 reviews",
+    "he": "2.3 מתוך 5, 9 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/knightanddaygames.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:12:36Z",
+    "last_at": "2026-12-28T00:12:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b069f6a0aa7606e5"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "One buyer in July 2026 and one in October 2023 say a paid order never arrived. Two buyers, in October 2023 and December 2024, say they did not get their money back. One buyer says a pre-order held up the whole order for months and was then out of stock. One buyer praises prompt delivery and good communication.",
+    "he": "קונה אחד מיולי 2026 ואחד מאוקטובר 2023 כותבים שהזמנה ששולמה לא הגיעה. שני קונים, מאוקטובר 2023 ומדצמבר 2024, כותבים שלא קיבלו את הכסף בחזרה. קונה אחד כותב שהזמנה מוקדמת עיכבה את כל ההזמנה במשך חודשים, ואז התברר שהמוצר אזל. קונה אחד משבח משלוח מהיר ותקשורת טובה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/knightanddaygames.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:12:36Z",
+    "last_at": "2026-12-28T00:12:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "1719bc7a4b728e72"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "1 of 5, 2 reviews",
+    "he": "1 מתוך 5, 2 ביקורות",
+    "amount": null,
+    "url": "https://www.bbb.org/us/nv/las-vegas/profile/games/knight-day-games-1086-90091229/customer-reviews",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:12:36Z",
+    "last_at": "2026-12-28T00:12:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6c7ef40458390858"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "One buyer got the wrong product for a December order, and a refund only after threatening to dispute the card charge. One buyer says several pre-orders made under the shop's earlier name were never supplied.",
+    "he": "קונה אחד קיבל מוצר לא נכון בהזמנה מדצמבר, והחזר רק אחרי שאיים לבטל את החיוב בכרטיס. קונה אחד כותב שכמה הזמנות מוקדמות שביצע כשלחנות היה שם קודם לא סופקו.",
+    "amount": null,
+    "url": "https://www.bbb.org/us/nv/las-vegas/profile/games/knight-day-games-1086-90091229/customer-reviews",
+    "excerpt": null,
+    "first_at": "2026-12-28T00:12:36Z",
+    "last_at": "2026-12-28T00:12:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "fe97c538a9b1dad1"
+   }
+  ]
+ }
+}

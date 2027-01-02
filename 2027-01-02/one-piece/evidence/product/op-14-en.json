@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-14-en",
+ "title": {
+  "en": "OP-14 Booster Pack The Azure Sea's Seven (OP14-EB04)",
+  "he": "OP-14 Booster Pack The Azure Sea's Seven (OP14-EB04)"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/boosters/op14-eb04.php",
+ "supplier": null,
+ "product": "op-14-en",
+ "unit": null,
+ "updated_at": "2026-12-24T10:22:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-14",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op14-eb04.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e229cae0cc0eb69a"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack The Azure Sea's Seven (OP14-EB04)",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op14-eb04.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "35051a9dc6576f0e"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-01-16",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op14-eb04.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c120f517d08a7ef9"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-the-azure-seas-seven-op-14-booster-display-24-pack-eng",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ]
+ }
+}

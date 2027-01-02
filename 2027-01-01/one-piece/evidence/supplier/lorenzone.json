@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "lorenzone",
+ "title": {
+  "en": "LorenZone",
+  "he": "LorenZone"
+ },
+ "url": "https://lorenzone.fr/",
+ "supplier": "lorenzone",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:55:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T18:59:56Z",
+    "last_at": "2026-12-23T18:59:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods shown on the shop's page.",
+    "he": "PayPal מופיע בין אמצעי התשלום בעמוד החנות.",
+    "amount": null,
+    "url": "https://lorenzone.fr/collections/naruto-card-game-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:19:00Z",
+    "last_at": "2026-12-23T19:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fa0eea4f3bdb8b20"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Visa / Mastercard is among the payment methods shown on the shop's page.",
+    "he": "Visa / Mastercard מופיע בין אמצעי התשלום בעמוד החנות.",
+    "amount": null,
+    "url": "https://lorenzone.fr/collections/naruto-card-game-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:19:00Z",
+    "last_at": "2026-12-23T19:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dd5ebcfbadca88e2"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods shown on the shop's page.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום בעמוד החנות.",
+    "amount": null,
+    "url": "https://lorenzone.fr/collections/naruto-card-game-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:19:00Z",
+    "last_at": "2026-12-23T19:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a22413514df472cc"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods shown on the shop's page.",
+    "he": "Google Pay מופיע בין אמצעי התשלום בעמוד החנות.",
+    "amount": null,
+    "url": "https://lorenzone.fr/collections/naruto-card-game-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:19:00Z",
+    "last_at": "2026-12-23T19:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a63c68cfa8efb223"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is among the payment methods shown on the shop's page.",
+    "he": "Klarna מופיע בין אמצעי התשלום בעמוד החנות.",
+    "amount": null,
+    "url": "https://lorenzone.fr/collections/naruto-card-game-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:19:00Z",
+    "last_at": "2026-12-23T19:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f46cab6592a35d1f"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.4 of 5, 5 reviews",
+    "he": "3.4 מתוך 5, 5 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/lorenzone.fr",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4186dfc238a25711"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A buyer says a Naruto pre-order from February was later declared unavailable. The review does not say which Naruto game. Fast, well protected parcels. A defective product was replaced quickly. A paid priority tier gives little when stock is limited.",
+    "he": "קונה מספר שהזמנה מוקדמת של נארוטו מפברואר הוכרזה מאוחר יותר כלא זמינה. הביקורת לא מציינת איזה משחק נארוטו. חבילות מהירות ומוגנות היטב. מוצר פגום הוחלף מהר. מסלול עדיפות בתשלום נותן מעט כשהמלאי מוגבל.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/lorenzone.fr",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "0103d889d3378fe7"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled until it ships, with a full refund within 14 days.",
+    "he": "אפשר לבטל הזמנה מוקדמת עד שהיא נשלחת, עם החזר מלא תוך 14 יום.",
+    "amount": null,
+    "url": "https://lorenzone.fr/policies/refund-policy",
+    "excerpt": "Une précommande peut être annulée tant qu'elle n'a pas été expédiée",
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9a8c2ef3a93e12b6"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Items can be returned within 14 days of delivery. The buyer pays the return postage.",
+    "he": "אפשר להחזיר מוצרים תוך 14 יום מהמסירה. הקונה משלם על משלוח ההחזרה.",
+    "amount": null,
+    "url": "https://lorenzone.fr/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d01a985dd5bc7b3b"
+   }
+  ]
+ }
+}

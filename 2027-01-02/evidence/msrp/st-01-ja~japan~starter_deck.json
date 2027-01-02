@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "st-01-ja/japan/starter_deck",
+ "title": {
+  "en": "Official price of ST-01 starter deck (japan)",
+  "he": "המחיר הרשמי של ST-01 חפיסת התחלה (japan)"
+ },
+ "url": "https://www.naruto-cardgame.com/jp/products/decks/st01.php",
+ "supplier": null,
+ "product": "st-01-ja",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-23T19:15:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "coming_soon",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-23T19:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d112f005d4659e0f"
+   }
+  ]
+ }
+}

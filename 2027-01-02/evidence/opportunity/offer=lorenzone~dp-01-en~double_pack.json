@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:lorenzone/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at LorenZone",
+  "he": "DP-01 חבילה כפולה ב-LorenZone"
+ },
+ "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
+ "supplier": "lorenzone",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2027-01-01T20:56:45.914948Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2027-01-01T20:56:45.914948Z",
+    "times": 13,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 11.89",
+    "run": "github:51564782017.1",
+    "last_run": "github:53198362947.1",
+    "confidence": "medium",
+    "fingerprint": "d3cac3a337f0a73b"
+   },
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-23T18:25:00Z",
+    "last_at": "2026-12-23T18:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 11.89",
+    "he": null,
+    "amount": {
+     "minor": 1189,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/double-pack-naruto-card-game-dp-01-anglais",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:23:01.510542Z",
+    "last_at": "2027-01-01T20:56:45.914948Z",
+    "times": 13,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 11.89",
+    "run": "github:51564782017.1",
+    "last_run": "github:53198362947.1",
+    "confidence": "medium",
+    "fingerprint": "7f1359f204f9fc31"
+   }
+  ]
+ }
+}

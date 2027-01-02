@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-01-ja",
+ "title": {
+  "en": "ST-01 Starter Deck Naruto Uzumaki",
+  "he": "ST-01 Starter Deck Naruto Uzumaki"
+ },
+ "url": "https://www.naruto-cardgame.com/jp/products/decks/st01.php",
+ "supplier": null,
+ "product": "st-01-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T06:43:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-01",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st01.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d5d455ca0278f30"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Naruto Uzumaki",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st01.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ff277fabfec8804b"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-06-26",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/decks/st01.php",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "52e879ac2a919d08"
+   }
+  ],
+  "packaging/starter_display": [
+   {
+    "value": "6 × starter deck",
+    "he": "6 × חפיסת התחלה",
+    "amount": null,
+    "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f66c39b8f3b378ed"
+   }
+  ],
+  "packaging/starter_case": [
+   {
+    "value": "8 × starter deck display",
+    "he": "8 × מארז חפיסות התחלה",
+    "amount": null,
+    "url": "https://www.acardtcg.com/products/naruto-card-game-naruto-uzumaki-starter-deck-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d08d86e6ad820b20"
+   }
+  ],
+  "barcode/starter_deck": [
+   {
+    "value": "4582770182484",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-starter-st-01-hcd-18248",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:43:00Z",
+    "last_at": "2026-12-24T06:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "320f92d2ef561040"
+   }
+  ],
+  "sold_in/japan": [
+   {
+    "value": "JP",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/jp/products/",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:09:00Z",
+    "last_at": "2026-12-22T21:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e7b93c2e1441e829"
+   }
+  ],
+  "sold_in/asia": [
+   {
+    "value": "HK, KR, TW",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/news/regarding-languages.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T01:12:00Z",
+    "last_at": "2026-12-24T01:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bcb3f5bd4de1ef66"
+   }
+  ]
+ }
+}

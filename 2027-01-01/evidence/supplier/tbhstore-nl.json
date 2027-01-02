@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tbhstore-nl",
+ "title": {
+  "en": "TBHstore",
+  "he": "TBHstore"
+ },
+ "url": "https://www.tbhstore.nl/",
+ "supplier": "tbhstore-nl",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T21:16:21Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A card game pre-order is paid in full when it is placed.",
+    "he": "הזמנה מוקדמת של משחק קלפים משולמת במלואה בזמן ההזמנה.",
+    "amount": null,
+    "url": "https://www.tbhstore.nl/c-6932006/alles-over-pre-orders/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4d6edb4a2c513c31"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A buyer cannot cancel a card game pre-order before delivery. Legal consumer rights still apply.",
+    "he": "קונה לא יכול לבטל הזמנה מוקדמת של משחק קלפים לפני המסירה. הזכויות של צרכנים לפי החוק עדיין חלות.",
+    "amount": null,
+    "url": "https://www.tbhstore.nl/c-6932006/alles-over-pre-orders/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c4da9b4e6808c577"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If the maker does not deliver, the shop returns the money to the account it was paid from.",
+    "he": "אם היצרן לא מספק, החנות מחזירה את הכסף לחשבון שממנו שולם.",
+    "amount": null,
+    "url": "https://www.tbhstore.nl/c-6932006/alles-over-pre-orders/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3998ae07ee0e1dc2"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tbhstore.nl/c-4530928/algemene-voorwaarden/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.tbhstore.nl/c-4530928/algemene-voorwaarden/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is among the payment methods the shop lists.",
+    "he": "Klarna מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.tbhstore.nl/c-4530928/algemene-voorwaarden/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "051fd12df1f444e7"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "9.8 of 10, 379 reviews",
+    "he": "9.8 מתוך 10, 379 ביקורות",
+    "amount": null,
+    "url": "https://www.webwinkelkeur.nl/webshop/TBHstore_1211593/reviews",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "368e1e1c5a85e7fe"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Buyers praise quick delivery and careful packing. One buyer says they heard nothing after ordering.",
+    "he": "קונים משבחים משלוח מהיר ואריזה קפדנית. קונה אחד כותב שלא קיבל שום עדכון אחרי ההזמנה.",
+    "amount": null,
+    "url": "https://www.webwinkelkeur.nl/webshop/TBHstore_1211593/reviews",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "84ad6a3c9c6e3820"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.8 of 5, 77 reviews",
+    "he": "3.8 מתוך 5, 77 ביקורות",
+    "amount": null,
+    "url": "https://nl.trustpilot.com/review/tbhstore.nl",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d130c4b237a8ad97"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers say the shop cancelled their card pre-orders, two of them in February 2026 and one in September. Others got theirs weeks or months late. Many others describe friendly service and good updates. Buyers say orders come well packed.",
+    "he": "קונים כותבים שהחנות ביטלה להם הזמנות מוקדמות של קלפים, שניים מהם בפברואר 2026 ואחד בספטמבר. אחרים קיבלו באיחור של שבועות או חודשים. רבים אחרים מתארים שירות אדיב ועדכונים טובים. קונים כותבים שההזמנות מגיעות ארוזות היטב.",
+    "amount": null,
+    "url": "https://nl.trustpilot.com/review/tbhstore.nl",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f8c63276959c5ed4"
+   }
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:baruzcard/op-13-blister-en/blister",
+ "title": {
+  "en": "OP-13 blister at BaruZcard Tcg & Accessori",
+  "he": "OP-13 בליסטר ב-BaruZcard Tcg & Accessori"
+ },
+ "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will",
+ "supplier": "baruzcard",
+ "product": "op-13-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-31T05:22:20.270651Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will",
+    "excerpt": null,
+    "first_at": "2026-12-31T05:22:20.270651Z",
+    "last_at": "2026-12-31T05:22:20.270651Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52907231912.1",
+    "last_run": "github:52907231912.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will",
+    "excerpt": null,
+    "first_at": "2026-12-30T18:04:00Z",
+    "last_at": "2026-12-30T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 10.90",
+    "he": null,
+    "amount": {
+     "minor": 1090,
+     "currency": "EUR"
+    },
+    "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will",
+    "excerpt": null,
+    "first_at": "2026-12-31T05:22:20.270651Z",
+    "last_at": "2026-12-31T05:22:20.270651Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52907231912.1",
+    "last_run": "github:52907231912.1",
+    "confidence": "medium",
+    "fingerprint": "3f9adec7f0a077bd"
+   },
+   {
+    "value": "EUR 10.90",
+    "he": null,
+    "amount": {
+     "minor": 1090,
+     "currency": "EUR"
+    },
+    "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will",
+    "excerpt": null,
+    "first_at": "2026-12-30T18:04:00Z",
+    "last_at": "2026-12-30T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3f9adec7f0a077bd"
+   }
+  ]
+ }
+}

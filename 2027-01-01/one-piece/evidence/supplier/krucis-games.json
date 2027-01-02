@@ -1,0 +1,202 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "krucis-games",
+ "title": {
+  "en": "Krucis Games",
+  "he": "Krucis Games"
+ },
+ "url": "https://krucisgames.es/",
+ "supplier": "krucis-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T22:28:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:28:00Z",
+    "last_at": "2026-12-31T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   },
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://krucisgames.es/producto/naruto-card-game-enter-naruto-uzumaki-nt-01-caja-de-24-sobres-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-25T13:17:00Z",
+    "last_at": "2026-12-25T13:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders are paid when ordering. If the product cannot be supplied, the refund is full.",
+    "he": "הזמנה מוקדמת משולמת בזמן ההזמנה. אם אי אפשר לספק את המוצר, ההחזר מלא.",
+    "amount": null,
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-26T09:44:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3e66d741d1917d3f"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery.",
+    "he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+    "amount": null,
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-26T09:44:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fb30ce2d10b244ad"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-31T22:28:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   },
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-26T09:44:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-31T22:28:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free to mainland Spain on orders over €200. Otherwise shown in the cart.",
+    "he": "חינם לספרד היבשתית בהזמנה מעל 200 אירו. אחרת המחיר מוצג בסל.",
+    "amount": null,
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:28:00Z",
+    "last_at": "2026-12-31T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ff80d71d101c5850"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Up to 30 days from the order's confirmation, unless another time is stated.",
+    "he": "עד 30 יום מאישור ההזמנה, אם לא צוין זמן אחר.",
+    "amount": null,
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:28:00Z",
+    "last_at": "2026-12-31T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fc4d06b0f3739fb5"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:28:00Z",
+    "last_at": "2026-12-31T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ]
+ }
+}

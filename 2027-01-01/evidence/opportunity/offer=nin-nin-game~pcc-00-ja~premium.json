@@ -1,0 +1,658 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:nin-nin-game/pcc-00-ja/premium",
+ "title": {
+  "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game",
+  "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game"
+ },
+ "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+ "supplier": "nin-nin-game",
+ "product": "pcc-00-ja",
+ "unit": "premium",
+ "updated_at": "2027-01-01T00:21:47.605217Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T09:46:53.424020Z",
+    "last_at": "2027-01-01T00:21:47.605217Z",
+    "times": 1081,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 22.51",
+    "run": "github:52090176944.1",
+    "last_run": "github:53061470372.1",
+    "confidence": "medium",
+    "fingerprint": "bc0262a1f933d1af"
+   },
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:07:30Z",
+    "last_at": "2026-12-26T16:27:50.027971Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:00:52.498009Z",
+    "last_at": "2027-01-01T00:21:47.605217Z",
+    "times": 119,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 22.51",
+    "run": "github:52775767386.1",
+    "last_run": "github:53061470372.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-30T14:43:01.086285Z",
+    "last_at": "2026-12-30T14:43:01.086285Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52772595140.1",
+    "last_run": "github:52772595140.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-29T12:25:48.441331Z",
+    "last_at": "2026-12-30T14:24:56.896790Z",
+    "times": 115,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52520119074.1",
+    "last_run": "github:52769405040.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-29T12:22:54.990157Z",
+    "last_at": "2026-12-29T12:22:54.990157Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52519619476.1",
+    "last_run": "github:52519619476.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-29T08:13:49.568705Z",
+    "last_at": "2026-12-29T12:20:02.711028Z",
+    "times": 73,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52479528719.1",
+    "last_run": "github:52519113766.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-29T08:11:19.581687Z",
+    "last_at": "2026-12-29T08:11:19.581687Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52479080373.1",
+    "last_run": "github:52479080373.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:32:04.725294Z",
+    "last_at": "2026-12-29T08:09:07.273800Z",
+    "times": 30,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52465027800.1",
+    "last_run": "github:52478630094.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:28:49.773073Z",
+    "last_at": "2026-12-29T06:28:49.773073Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52464607941.1",
+    "last_run": "github:52464607941.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T14:22:50.817265Z",
+    "last_at": "2026-12-29T06:26:07.940039Z",
+    "times": 272,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52314273869.1",
+    "last_run": "github:52464207458.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T14:20:06.327486Z",
+    "last_at": "2026-12-28T14:20:06.327486Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52313730439.1",
+    "last_run": "github:52313730439.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T13:31:51.637953Z",
+    "last_at": "2026-12-28T14:16:52.259830Z",
+    "times": 14,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52305435100.1",
+    "last_run": "github:52313190707.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T13:28:52.538175Z",
+    "last_at": "2026-12-28T13:28:52.538175Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52304929771.1",
+    "last_run": "github:52304929771.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:16:50.868076Z",
+    "last_at": "2026-12-28T13:25:56.354747Z",
+    "times": 69,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52264264012.1",
+    "last_run": "github:52304418393.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:13:47.952841Z",
+    "last_at": "2026-12-28T09:13:47.952841Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52263768049.1",
+    "last_run": "github:52263768049.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T06:16:56.912963Z",
+    "last_at": "2026-12-28T09:10:50.764066Z",
+    "times": 48,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52238031830.1",
+    "last_run": "github:52263294344.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T06:13:59.696223Z",
+    "last_at": "2026-12-28T06:13:59.696223Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52237633414.1",
+    "last_run": "github:52237633414.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T23:46:47.299135Z",
+    "last_at": "2026-12-28T06:11:19.537403Z",
+    "times": 108,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52190194424.1",
+    "last_run": "github:52237228067.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T23:43:47.768946Z",
+    "last_at": "2026-12-27T23:43:47.768946Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52189861162.1",
+    "last_run": "github:52189861162.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T22:49:46.362320Z",
+    "last_at": "2026-12-27T23:37:50.361689Z",
+    "times": 15,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52183673461.1",
+    "last_run": "github:52189198055.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T22:46:51.256369Z",
+    "last_at": "2026-12-27T22:46:51.256369Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52183334768.1",
+    "last_run": "github:52183334768.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T22:13:53.573542Z",
+    "last_at": "2026-12-27T22:40:49.603152Z",
+    "times": 9,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52179481066.1",
+    "last_run": "github:52182640149.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T22:11:02.500781Z",
+    "last_at": "2026-12-27T22:11:02.500781Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52179112970.1",
+    "last_run": "github:52179112970.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T21:46:52.721622Z",
+    "last_at": "2026-12-27T22:04:49.646081Z",
+    "times": 6,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52176269108.1",
+    "last_run": "github:52178367696.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T21:43:58.411318Z",
+    "last_at": "2026-12-27T21:43:58.411318Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52175919159.1",
+    "last_run": "github:52175919159.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T20:22:47.660491Z",
+    "last_at": "2026-12-27T21:40:49.359911Z",
+    "times": 22,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52166249812.1",
+    "last_run": "github:52175565966.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T20:19:46.015631Z",
+    "last_at": "2026-12-27T20:19:46.015631Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52165879499.1",
+    "last_run": "github:52165879499.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:40:47.157230Z",
+    "last_at": "2026-12-27T20:16:48.921919Z",
+    "times": 28,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52153957434.1",
+    "last_run": "github:52165525696.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "CAD 32.46",
+    "he": null,
+    "amount": {
+     "minor": 3246,
+     "currency": "CAD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:38:06.232874Z",
+    "last_at": "2026-12-27T18:38:06.232874Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52153605062.1",
+    "last_run": "github:52153605062.1",
+    "confidence": "medium",
+    "fingerprint": "182262cc1f12f66a"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T09:46:53.424020Z",
+    "last_at": "2026-12-27T18:35:36.989545Z",
+    "times": 139,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52090176944.1",
+    "last_run": "github:52153237320.1",
+    "confidence": "medium",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   },
+   {
+    "value": "USD 22.51",
+    "he": null,
+    "amount": {
+     "minor": 2251,
+     "currency": "USD"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:07:30Z",
+    "last_at": "2026-12-26T16:27:50.027971Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "9b99ad5a15ef0ff3"
+   }
+  ]
+ }
+}

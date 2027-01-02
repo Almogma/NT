@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:lorenzone/op-15-blister-fr/blister",
+ "title": {
+  "en": "OP-15 blister at LorenZone",
+  "he": "OP-15 בליסטר ב-LorenZone"
+ },
+ "url": "https://lorenzone.fr/products/blister-aventure-sur-lile-de-dieu-op15-eb04",
+ "supplier": "lorenzone",
+ "product": "op-15-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-24T11:13:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 9.90",
+    "he": null,
+    "amount": {
+     "minor": 990,
+     "currency": "EUR"
+    },
+    "url": "https://lorenzone.fr/products/blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "845a37f43704bf0a"
+   }
+  ],
+  "title": [
+   {
+    "value": "Blister - Aventure Sur L'Île De Dieu - OP15-EB04",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ac97014389bb7902"
+   }
+  ]
+ }
+}

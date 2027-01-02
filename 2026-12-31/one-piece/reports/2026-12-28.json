@@ -1,0 +1,991 @@
+{
+ "version": 1,
+ "date": "2026-12-28",
+ "since": "2026-12-27T06:00:50.503404Z",
+ "generated_at": "2026-12-28T06:03:12.522852Z",
+ "runs": {
+  "monitor": 53,
+  "research": 0,
+  "failed": 0
+ },
+ "sections": {
+  "top": [
+   {
+    "title": {
+     "en": "OP-16 sealed case at Oupi, EUR 2,495.00",
+     "he": "OP-16 קייס סגור ב-Oupi, EUR 2,495.00"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7211-op-16-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-16-en",
+    "opportunity": "offer:oupi/op-16-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-17 sealed case at Oupi, EUR 2,599.00",
+     "he": "OP-17 קייס סגור ב-Oupi, EUR 2,599.00"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-17-en",
+    "opportunity": "offer:oupi/op-17-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-18 sealed case at Oupi, EUR 2,495.95",
+     "he": "OP-18 קייס סגור ב-Oupi, EUR 2,495.95"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-18-en",
+    "opportunity": "offer:oupi/op-18-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "EB-05 sealed case at Otakura, EUR 2,199.90",
+     "he": "EB-05 קייס סגור ב-Otakura, EUR 2,199.90"
+    },
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-case-da-12-box-one-piece-card-game-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "otakura-it",
+    "product": "eb-05-en",
+    "opportunity": "offer:otakura-it/eb-05-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-18 sealed case at Otakura, EUR 1,799.90",
+     "he": "OP-18 קייס סגור ב-Otakura, EUR 1,799.90"
+    },
+    "url": "https://otakura.com/en/products/op18-the-dominance-of-god-case-da-12-box-one-piece-card-game-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "otakura-it",
+    "product": "op-18-en",
+    "opportunity": "offer:otakura-it/op-18-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-09 blister at The Awesome Card Shop, USD 39.75",
+     "he": "OP-09 בליסטר ב-The Awesome Card Shop, USD 39.75"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "awesome-card-shop",
+    "product": "op-09-blister-en",
+    "opportunity": "offer:awesome-card-shop/op-09-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "EB-03 blister at Steel City Collectibles, USD 24.95",
+     "he": "EB-03 בליסטר ב-Steel City Collectibles, USD 24.95"
+    },
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "steel-city-collectibles",
+    "product": "eb-03-blister-en",
+    "opportunity": "offer:steel-city-collectibles/eb-03-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "OP-17 blister at Steel City Collectibles, USD 17.95",
+     "he": "OP-17 בליסטר ב-Steel City Collectibles, USD 17.95"
+    },
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "steel-city-collectibles",
+    "product": "op-17-blister-en",
+    "opportunity": "offer:steel-city-collectibles/op-17-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "EB-03 booster box at Kaboom Collectible, ILS 550.00",
+     "he": "EB-03 בוקס בוסטרים ב-Kaboom Collectible, ILS 550.00"
+    },
+    "url": "https://www.kaboom.co.il/product-page/one-piece-extra-booster-heroines-edition-eb-03-japanese-%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99",
+    "change": null,
+    "importance": null,
+    "supplier": "kaboom-il",
+    "product": "eb-03-ja",
+    "opportunity": "offer:kaboom-il/eb-03-ja/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-15 booster box at Gamescape, EUR 280.00",
+     "he": "OP-15 בוקס בוסטרים ב-Gamescape, EUR 280.00"
+    },
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op15-booster-box-24-boosters-en/",
+    "change": null,
+    "importance": null,
+    "supplier": "gamescape-gr",
+    "product": "op-15-en",
+    "opportunity": "offer:gamescape-gr/op-15-en/booster_box"
+   }
+  ],
+  "new_suppliers": [
+   {
+    "title": {
+     "en": "Rumble Store",
+     "he": "Rumble Store"
+    },
+    "url": "https://www.rumble-store.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "rumble-store-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rumble Store",
+     "he": "Rumble Store"
+    },
+    "url": "https://www.rumble-store.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "rumble-store-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Hobby Addicts",
+     "he": "Hobby Addicts"
+    },
+    "url": "https://www.hobby-addicts.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "hobby-addicts",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Knight & Day Games",
+     "he": "Knight & Day Games"
+    },
+    "url": "https://knightanddaygames.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "knight-and-day-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "GeTheMall",
+     "he": "GeTheMall"
+    },
+    "url": "https://www.gtm.hk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "gethemall-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CoreTCG",
+     "he": "CoreTCG"
+    },
+    "url": "https://coretcg.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "coretcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Top Cut Comics",
+     "he": "Top Cut Comics"
+    },
+    "url": "https://topcutcomics.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "top-cut-comics",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Logic Dream",
+     "he": "Logic Dream"
+    },
+    "url": "https://www.logicdreamhk.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "logic-dream-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PTC Collectibles",
+     "he": "PTC Collectibles"
+    },
+    "url": "https://ptccollectibles.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "ptc-collectibles",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dx Games & More",
+     "he": "Dx Games & More"
+    },
+    "url": "https://dxgamesllc.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "dx-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Big Orbit Cards",
+     "he": "Big Orbit Cards"
+    },
+    "url": "https://www.bigorbitcards.co.uk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "big-orbit-cards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Board Game Bliss",
+     "he": "Board Game Bliss"
+    },
+    "url": "https://www.boardgamebliss.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "board-game-bliss",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Otakumart",
+     "he": "Otakumart"
+    },
+    "url": "https://otakumart.co.nz/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "otakumart-nz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCGshop",
+     "he": "TCGshop"
+    },
+    "url": "https://tcgshop.eu/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "tcgshop-be",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Titan Cards",
+     "he": "Titan Cards"
+    },
+    "url": "https://titancards.co.uk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "titan-cards-uk",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "verified_suppliers": [
+   {
+    "title": {
+     "en": "MyPops",
+     "he": "MyPops"
+    },
+    "url": "https://www.mypops.ca/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "81",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "mypops-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dx Games & More",
+     "he": "Dx Games & More"
+    },
+    "url": "https://dxgamesllc.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "dx-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Big Orbit Cards",
+     "he": "Big Orbit Cards"
+    },
+    "url": "https://www.bigorbitcards.co.uk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "95",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "big-orbit-cards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Board Game Bliss",
+     "he": "Board Game Bliss"
+    },
+    "url": "https://www.boardgamebliss.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "83",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "board-game-bliss",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "preorders": [],
+  "cases": [],
+  "products": [],
+  "price_drops": [],
+  "price_rises": [],
+  "restocks": [],
+  "expired": [],
+  "updated": [
+   {
+    "title": {
+     "en": "GeTheMall",
+     "he": "GeTheMall"
+    },
+    "url": "https://www.gtm.hk/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: order@gtm.hk, phone: +852 3571 9437",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gethemall-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dx Games & More",
+     "he": "Dx Games & More"
+    },
+    "url": "https://dxgamesllc.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "phone: +1 248-896-2015",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "dx-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Desk Monxter",
+     "he": "Desk Monxter"
+    },
+    "url": "https://www.deskmonxter.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: deskmonxter@gmail.com",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "desk-monxter",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "recheck": [],
+  "credibility": [
+   {
+    "title": {
+     "en": "MyPops",
+     "he": "MyPops"
+    },
+    "url": "https://www.mypops.ca/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "81",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "mypops-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JapandCo",
+     "he": "JapandCo"
+    },
+    "url": "https://japandco.net/",
+    "change": {
+     "field": "credibility",
+     "before": "75",
+     "after": "73",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "japandco",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JCT Store",
+     "he": "JCT Store"
+    },
+    "url": "https://www.trustpilot.com/review/jctstore.jp",
+    "change": {
+     "field": "flag",
+     "before": null,
+     "after": "reviews_removed",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "jct",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PTC Collectibles",
+     "he": "PTC Collectibles"
+    },
+    "url": "https://www.trustpilot.com/review/ptccollectibles.com",
+    "change": {
+     "field": "flag",
+     "before": null,
+     "after": "complaints",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "ptc-collectibles",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dx Games & More",
+     "he": "Dx Games & More"
+    },
+    "url": "https://dxgamesllc.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "dx-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Big Orbit Cards",
+     "he": "Big Orbit Cards"
+    },
+    "url": "https://www.bigorbitcards.co.uk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "95",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "big-orbit-cards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Board Game Bliss",
+     "he": "Board Game Bliss"
+    },
+    "url": "https://www.boardgamebliss.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "83",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "board-game-bliss",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "La Cité des Nuages",
+     "he": "La Cité des Nuages"
+    },
+    "url": "https://www.lacitedesnuages.be/",
+    "change": {
+     "field": "credibility",
+     "before": "91",
+     "after": "92",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "la-cite-des-nuages",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamers Guild",
+     "he": "Gamers Guild"
+    },
+    "url": "https://www.gamersguildusa.com/",
+    "change": {
+     "field": "credibility",
+     "before": "80",
+     "after": "83",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "gamers-guild-az",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "israel": [
+   {
+    "title": {
+     "en": "Game Room",
+     "he": "Game Room"
+    },
+    "url": "https://gameroom.lt/en/content/1-delivery",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "game-room-lt",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Desk Monxter",
+     "he": "Desk Monxter"
+    },
+    "url": "https://www.deskmonxter.com/policies/refund-policy",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "desk-monxter",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "policies": [
+   {
+    "title": {
+     "en": "Comic Stores",
+     "he": "Comic Stores"
+    },
+    "url": "https://comicstores.es/especial/condiciones-de-venta",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "comic-stores-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Game Room",
+     "he": "Game Room"
+    },
+    "url": "https://gameroom.lt/en/content/1-delivery",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "DPD, LP Express, Omniva, Venipak",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "game-room-lt",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Game Room",
+     "he": "Game Room"
+    },
+    "url": "https://gameroom.lt/en/content/1-delivery",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "From EUR 2 to a parcel locker and from EUR 5 by courier. No price for sending abroad.",
+     "before_he": null,
+     "after_he": "מ-2 אירו ללוקר ומ-5 אירו עם שליח. אין מחיר למשלוח לחו\"ל.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "game-room-lt",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "GeTheMall",
+     "he": "GeTheMall"
+    },
+    "url": "https://www.gtm.hk/about/terms",
+    "change": {
+     "field": "refund",
+     "before": "If the shop cannot supply an item, it refunds it. Prices may change.",
+     "after": "When the shop cancels an order it refunds within 7 days. Buyers without a Hong Kong bank account pay the transfer fees.",
+     "before_he": "אם החנות לא יכולה לספק מוצר, היא מחזירה את הכסף. המחירים עשויים להשתנות.",
+     "after_he": "כשהחנות מבטלת הזמנה היא מחזירה את הכסף תוך 7 ימים. קונה בלי חשבון בנק בהונג קונג משלם את עמלות ההעברה.",
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "gethemall-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "House of Cards and Figures",
+     "he": "House of Cards and Figures"
+    },
+    "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "ELTA",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "house-of-cards-and-figures",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "House of Cards and Figures",
+     "he": "House of Cards and Figures"
+    },
+    "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "EUR 4 within Greece, free above EUR 84.99. Abroad there may be an extra charge.",
+     "before_he": null,
+     "after_he": "4 אירו בתוך יוון, חינם מעל 84.99 אירו. לחו\"ל ייתכן חיוב נוסף.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "house-of-cards-and-figures",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "House of Cards and Figures",
+     "he": "House of Cards and Figures"
+    },
+    "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "house-of-cards-and-figures",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "House of Cards and Figures",
+     "he": "House of Cards and Figures"
+    },
+    "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer, card, cash_on_delivery, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "house-of-cards-and-figures",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Big Orbit Cards",
+     "he": "Big Orbit Cards"
+    },
+    "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Goods can be returned within 14 days of delivery. The buyer pays the return postage unless the item is faulty.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר תוך 14 יום מהמסירה. הקונה משלם על משלוח ההחזרה, אלא אם המוצר פגום.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "big-orbit-cards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Blink Gift Station",
+     "he": "Blink Gift Station"
+    },
+    "url": "https://blinkgiftstation.com/collections/trading-cards-1",
+    "change": {
+     "field": "payments",
+     "before": "card",
+     "after": "apple_pay, card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "blink-gift-station",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Desk Monxter",
+     "he": "Desk Monxter"
+    },
+    "url": "https://www.deskmonxter.com/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Refunds only for damaged, faulty or lost goods or late delivery. A fault has to be reported within 14 days.",
+     "before_he": null,
+     "after_he": "החזר רק על מוצר פגום, מוצר שאבד או איחור במשלוח. על פגם צריך להודיע בתוך 14 יום.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "desk-monxter",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamers Guild",
+     "he": "Gamers Guild"
+    },
+    "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
+    "change": {
+     "field": "cancellation",
+     "before": "It may cancel general pre-orders when a product is in short supply.",
+     "after": "General pre-orders of a heavily allocated product may be paused or cancelled.",
+     "before_he": "היא רשאית לבטל הזמנות מוקדמות רגילות כשמוצר נמצא בחוסר.",
+     "after_he": "הזמנות מוקדמות רגילות של מוצר בהקצאה קטנה עשויות להיעצר או להתבטל.",
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "gamers-guild-az",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "official": [],
+  "deadlines": [],
+  "issues": []
+ },
+ "coverage": {
+  "listing": {
+   "total": 210,
+   "checked": 26,
+   "verified": 26,
+   "failed": 0,
+   "pending": 147,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "shipping": {
+   "total": 292,
+   "checked": 20,
+   "verified": 20,
+   "failed": 0,
+   "pending": 43,
+   "manual": 63,
+   "unauthorized": 63
+  },
+  "payments": {
+   "total": 292,
+   "checked": 15,
+   "verified": 15,
+   "failed": 0,
+   "pending": 65,
+   "manual": 63,
+   "unauthorized": 63
+  },
+  "reviews": {
+   "total": 292,
+   "checked": 22,
+   "verified": 22,
+   "failed": 0,
+   "pending": 7,
+   "manual": 63,
+   "unauthorized": 63
+  },
+  "contact": {
+   "total": 292,
+   "checked": 18,
+   "verified": 18,
+   "failed": 0,
+   "pending": 31,
+   "manual": 63,
+   "unauthorized": 63
+  },
+  "product": {
+   "total": 110,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 110,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "msrp": {
+   "total": 78,
+   "checked": 9,
+   "verified": 9,
+   "failed": 0,
+   "pending": 69,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "event": {
+   "total": 8,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 8,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "channel": {
+   "total": 29,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 0,
+   "manual": 19,
+   "unauthorized": 17
+  }
+ }
+}

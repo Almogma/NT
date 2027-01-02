@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tako-games",
+ "title": {
+  "en": "Tako Games & Collectibles",
+  "he": "Tako Games & Collectibles"
+ },
+ "url": "https://takognc.com/",
+ "supplier": "tako-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T23:49:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled within 48 hours if it has not been sent.",
+    "he": "אפשר לבטל הזמנה בתוך 48 שעות אם היא עוד לא נשלחה.",
+    "amount": null,
+    "url": "https://takognc.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:49:00Z",
+    "last_at": "2026-12-24T23:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0185225820a3f41c"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened goods may be returned if customer service approves. Postage is not refunded.",
+    "he": "מוצרים שלא נפתחו אפשר להחזיר באישור שירות הלקוחות. דמי המשלוח לא מוחזרים.",
+    "amount": null,
+    "url": "https://takognc.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:49:00Z",
+    "last_at": "2026-12-24T23:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f3ff4d934b3f9d1f"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://takognc.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://takognc.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:43:00Z",
+    "last_at": "2026-12-24T23:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a7482670024da054"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://takognc.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:42:00Z",
+    "last_at": "2026-12-24T23:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://takognc.com/products/dragon-ball-fusion-world-rivals-clash-booster-box-sealed-case",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:42:00Z",
+    "last_at": "2026-12-24T23:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://takognc.com/products/dragon-ball-fusion-world-rivals-clash-booster-box-sealed-case",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:42:00Z",
+    "last_at": "2026-12-24T23:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.6 of 5, 63 reviews",
+    "he": "4.6 מתוך 5, 63 ביקורות",
+    "amount": null,
+    "url": "https://closo.co/tools/registry/places/p/trading-card-shops-tx-kyle-tako-games-and-collectibles",
+    "excerpt": null,
+    "first_at": "2026-12-24T23:49:00Z",
+    "last_at": "2026-12-24T23:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a74d451970b8bec5"
+   }
+  ]
+ }
+}

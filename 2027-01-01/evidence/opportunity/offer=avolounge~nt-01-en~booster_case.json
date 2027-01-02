@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:avolounge/nt-01-en/booster_case",
+ "title": {
+  "en": "NT-01 sealed case at Avolounge",
+  "he": "NT-01 קייס סגור ב-Avolounge"
+ },
+ "url": "https://avol.sg/products/naruto-trading-card-game",
+ "supplier": "avolounge",
+ "product": "nt-01-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-29T16:29:16.679281Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://avol.sg/products/naruto-trading-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:16.679281Z",
+    "last_at": "2026-12-29T16:29:16.679281Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1623",
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://avol.sg/products/naruto-trading-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:54:00Z",
+    "last_at": "2026-12-28T08:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "SGD 2,160.00",
+    "he": null,
+    "amount": {
+     "minor": 216000,
+     "currency": "SGD"
+    },
+    "url": "https://avol.sg/products/naruto-trading-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:54:00Z",
+    "last_at": "2026-12-29T16:29:16.679281Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "824f1308a28b7729"
+   }
+  ]
+ }
+}

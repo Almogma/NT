@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:pizzacards-il/op-13-ja/booster_box",
+ "title": {
+  "en": "OP-13 booster box at PizzaCards",
+  "he": "OP-13 קופסת בוסטרים ב-PizzaCards"
+ },
+ "url": "https://pizzacards.co.il/product/one-piece-tcg-op13-jp/",
+ "supplier": "pizzacards-il",
+ "product": "op-13-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T11:35:32Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://pizzacards.co.il/product/one-piece-tcg-op13-jp/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:32Z",
+    "last_at": "2026-12-24T11:35:32Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 750.00",
+    "he": null,
+    "amount": {
+     "minor": 75000,
+     "currency": "ILS"
+    },
+    "url": "https://pizzacards.co.il/product/one-piece-tcg-op13-jp/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:32Z",
+    "last_at": "2026-12-24T11:35:32Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "aa5bda501d366e57"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece TCG: OP13 JP",
+    "he": null,
+    "amount": null,
+    "url": "https://pizzacards.co.il/product/one-piece-tcg-op13-jp/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:32Z",
+    "last_at": "2026-12-24T11:35:32Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b884627156146c3a"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:hobbydigi/st-01-ja/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at HobbyDigi",
+  "he": "ST-01 חפיסת התחלה ב-HobbyDigi"
+ },
+ "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-starter-deck-st01-uzumaki-naruto-stock-guaranteed",
+ "supplier": "hobbydigi",
+ "product": "st-01-ja",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-29T16:29:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-starter-deck-st01-uzumaki-naruto-stock-guaranteed",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1623",
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 129.90",
+    "he": null,
+    "amount": {
+     "minor": 12990,
+     "currency": "HKD"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-starter-deck-st01-uzumaki-naruto-stock-guaranteed",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1623",
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "49842feaa231028a"
+   }
+  ],
+  "title": [
+   {
+    "value": "[日文版] Bandai NARUTO火影忍者卡牌遊戲 卡牌遊戲 起始牌組 - ST01-渦卷鳴門 (保証有貨)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-starter-deck-st01-uzumaki-naruto-stock-guaranteed",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1623",
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "27c365973537b728"
+   }
+  ]
+ }
+}

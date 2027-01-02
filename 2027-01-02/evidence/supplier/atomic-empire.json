@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "atomic-empire",
+ "title": {
+  "en": "Atomic Empire",
+  "he": "Atomic Empire"
+ },
+ "url": "https://www.atomicempire.com/",
+ "supplier": "atomic-empire",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T14:40:31Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "When supply is cut, it fills pre-orders in the order they were placed, and may limit a product to one per customer.",
+    "he": "כשהאספקה מקוצצת היא ממלאת הזמנות מוקדמות לפי סדר ההזמנה, ועשויה להגביל מוצר ליחידה אחת ללקוח.",
+    "amount": null,
+    "url": "https://www.atomicempire.com/Main/Help/PreOrders",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a625cb7abf5e7f28"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Sealed products can be returned within 30 days of shipping. Returning ten or more of one product costs 20%.",
+    "he": "מוצרים אטומים אפשר להחזיר בתוך 30 יום מהמשלוח. החזרה של עשר יחידות או יותר מאותו מוצר עולה 20%.",
+    "amount": null,
+    "url": "https://www.atomicempire.com/Main/Help/Returns",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "427320639b760f91"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.atomicempire.com/Main/Help/?topic=ShippingInternational",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.atomicempire.com/Main/Help/?topic=ShippingInternational",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://www.atomicempire.com/Main/Help/PaymentOptions",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, MasterCard and American Express.",
+    "he": "מקבלת Visa, ‏MasterCard ו-American Express.",
+    "amount": null,
+    "url": "https://www.atomicempire.com/Main/Help/PaymentOptions",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "73223f261c7a4b08"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.6 of 5, 1,661 reviews",
+    "he": "4.6 מתוך 5, 1,661 ביקורות",
+    "amount": null,
+    "url": "https://cardshophub.com/states/nc/durham/atomic-empire/",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2b77ce321d0d0ed3"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "The directory counts 257 reviews that mention friendly staff.",
+    "he": "המדריך סופר 257 ביקורות שמזכירות צוות אדיב.",
+    "amount": null,
+    "url": "https://cardshophub.com/states/nc/durham/atomic-empire/",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c02376ae6793e5ef"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.2 of 5, 14 reviews",
+    "he": "2.2 מתוך 5, 14 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/atomicempire.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81ff82b62a11428c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers complain of orders that shipped one to two weeks late. Buyers say questions about late orders were not answered or did not help. One buyer says an order of five boxes was cancelled over a limit, and the boxes were then listed at a higher price.",
+    "he": "קונים מתלוננים על הזמנות שנשלחו באיחור של שבוע עד שבועיים. קונים כותבים שפניות על הזמנות מאוחרות לא נענו או לא עזרו. קונה אחד כותב שהזמנה של חמישה בוקסים בוטלה בגלל מגבלת כמות, ואז הבוקסים הוצגו במחיר גבוה יותר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/atomicempire.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "62d869adcba9afdb"
+   }
+  ]
+ }
+}

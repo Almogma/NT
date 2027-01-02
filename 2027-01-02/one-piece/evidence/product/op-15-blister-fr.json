@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-15-blister-fr",
+ "title": {
+  "en": "OP-15 Blister Aventure sur l'Île de Dieu",
+  "he": "OP-15 Blister Aventure sur l'Île de Dieu"
+ },
+ "url": "https://playshop.fr/collections/one-piece-blister",
+ "supplier": null,
+ "product": "op-15-blister-fr",
+ "unit": null,
+ "updated_at": "2026-12-24T11:14:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-15",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "95e5672434ff2b88"
+   }
+  ],
+  "name": [
+   {
+    "value": "Blister Aventure sur l'Île de Dieu",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "96c8da70572ba21d"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-04-03",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "df8dc701db3fb7ae"
+   }
+  ],
+  "packaging/blister_case": [
+   {
+    "value": "24 × blister",
+    "he": "24 × בליסטר",
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-case-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "159f93da9617f6bb"
+   }
+  ],
+  "barcode/blister": [
+   {
+    "value": "4582769965722",
+    "he": null,
+    "amount": null,
+    "url": "https://lorenzone.fr/products/blister-aventure-sur-lile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "89cf01c12744bc47"
+   }
+  ]
+ }
+}

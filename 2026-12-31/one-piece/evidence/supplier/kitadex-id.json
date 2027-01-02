@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kitadex-id",
+ "title": {
+  "en": "Kitadex",
+  "he": "Kitadex"
+ },
+ "url": "https://kitadex.com/",
+ "supplier": "kitadex-id",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T04:27:50Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "No returns for a change of mind. Wrong, faulty or missing items must be claimed within 3 to 7 days, with a video of the opening. Fake cards are refunded in full.",
+    "he": "אין החזרה בגלל חרטה. על פריט שגוי, פגום או חסר צריך לפנות תוך 3 עד 7 ימים, עם סרטון פתיחה. על קלף מזויף מקבלים החזר מלא.",
+    "amount": null,
+    "url": "https://kitadex.com/account/terms",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ce84b1de1b9150f8"
+   }
+  ]
+ }
+}

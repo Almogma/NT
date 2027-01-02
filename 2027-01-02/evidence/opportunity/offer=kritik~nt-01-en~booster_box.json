@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:kritik/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Llibreria Kritik",
+  "he": "NT-01 בוקס בוסטרים ב-Llibreria Kritik"
+ },
+ "url": "https://www.llibreriakritik.com/botiga/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-reserva/",
+ "supplier": "kritik",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:34:28Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.llibreriakritik.com/botiga/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-reserva/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:34:28Z",
+    "last_at": "2026-12-24T13:34:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.llibreriakritik.com/botiga/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-reserva/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-24T00:42:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 130.00",
+    "he": null,
+    "amount": {
+     "minor": 13000,
+     "currency": "EUR"
+    },
+    "url": "https://www.llibreriakritik.com/botiga/naruto-tcg/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box-reserva/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:34:28Z",
+    "last_at": "2026-12-24T13:34:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bad7e3b015750419"
+   }
+  ]
+ }
+}

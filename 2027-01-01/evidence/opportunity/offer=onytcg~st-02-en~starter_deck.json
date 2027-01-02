@@ -1,0 +1,136 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:onytcg/st-02-en/starter_deck",
+ "title": {
+  "en": "ST-02 starter deck at ONYTCG",
+  "he": "ST-02 חפיסת התחלה ב-ONYTCG"
+ },
+ "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-02-starter-deck-sasuke-uchiha-eng",
+ "supplier": "onytcg",
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-01T00:19:00.629742Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-02-starter-deck-sasuke-uchiha-eng",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:46:47.133572Z",
+    "last_at": "2027-01-01T00:19:00.629742Z",
+    "times": 330,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 19.90, words Out of stock",
+    "run": "github:52533909289.1",
+    "last_run": "github:53061112229.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-02-starter-deck-sasuke-uchiha-eng",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:26:00Z",
+    "last_at": "2026-12-29T10:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1023",
+    "last_run": "research-20261229-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 19.90",
+    "he": null,
+    "amount": {
+     "minor": 1990,
+     "currency": "EUR"
+    },
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-02-starter-deck-sasuke-uchiha-eng",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:46:47.133572Z",
+    "last_at": "2027-01-01T00:19:00.629742Z",
+    "times": 330,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 19.90, words Out of stock",
+    "run": "github:52533909289.1",
+    "last_run": "github:53061112229.1",
+    "confidence": "medium",
+    "fingerprint": "2a2eead1d448436e"
+   },
+   {
+    "value": "EUR 19.90",
+    "he": null,
+    "amount": {
+     "minor": 1990,
+     "currency": "EUR"
+    },
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-02-starter-deck-sasuke-uchiha-eng",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:26:00Z",
+    "last_at": "2026-12-29T10:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1023",
+    "last_run": "research-20261229-1023",
+    "confidence": "low",
+    "fingerprint": "2a2eead1d448436e"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "2",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-02-starter-deck-sasuke-uchiha-eng",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:26:00Z",
+    "last_at": "2026-12-31T16:27:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1023",
+    "last_run": "research-20261231-1623",
+    "confidence": "low",
+    "fingerprint": "53c234e5e8472b6a"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game ST-02 Starter Deck Sasuke Uchiha EN",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onytcg.it/en/prodotto/naruto-card-game-st-02-starter-deck-sasuke-uchiha-eng",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:26:00Z",
+    "last_at": "2026-12-31T16:27:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1023",
+    "last_run": "research-20261231-1623",
+    "confidence": "low",
+    "fingerprint": "5c981299b6f15f41"
+   }
+  ]
+ }
+}

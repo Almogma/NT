@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "cherry-collectables",
+ "title": {
+  "en": "Cherry Collectables",
+  "he": "Cherry Collectables"
+ },
+ "url": "https://www.cherrycollectables.com.au/",
+ "supplier": "cherry-collectables",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:55:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cherrycollectables.com.au/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.cherrycollectables.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.cherrycollectables.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.cherrycollectables.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.cherrycollectables.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.3 of 5, 9 reviews",
+    "he": "2.3 מתוך 5, 9 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/cherrycollectables.com.au",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:30:00Z",
+    "last_at": "2026-12-23T22:30:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b069f6a0aa7606e5"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Orders were cancelled, one because too many were sold, and one buyer disputes the refund. Cards were missing from sealed boxes, and little was replaced. A booster box arrived with a damaged wrap. Orders not sent, or a cancellation request ignored. Single cards arrived in good condition.",
+    "he": "הזמנות בוטלו, אחת מהן כי נמכר יותר מהמלאי, וקונה אחד חולק על ההחזר. קלפים היו חסרים בבוקסים סגורים, ורק מעט הוחלף. בוקס בוסטרים הגיע באריזה פגומה. הזמנות שלא נשלחו, או בקשת ביטול שנותרה בלי מענה. קלפים בודדים הגיעו במצב טוב.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/cherrycollectables.com.au",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:30:00Z",
+    "last_at": "2026-12-23T22:30:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "be175a9f2d1abe18"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cherrycollectables.com.au/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:23:00Z",
+    "last_at": "2026-12-24T07:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "No cancellation for a change of mind. If the shop agrees, it keeps a 5% fee or gives full store credit.",
+    "he": "אין ביטול בגלל שינוי דעה. אם החנות מסכימה, היא גובה 5% או נותנת זיכוי מלא בחנות.",
+    "amount": null,
+    "url": "https://www.cherrycollectables.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d14597663611e818"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unused items can be returned within 30 days. Sale items cannot be refunded.",
+    "he": "אפשר להחזיר מוצר שלא נעשה בו שימוש תוך 30 יום. אין החזר על מוצרים במבצע.",
+    "amount": null,
+    "url": "https://www.cherrycollectables.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3e4115951088e0d5"
+   }
+  ]
+ }
+}

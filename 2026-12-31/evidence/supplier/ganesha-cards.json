@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "ganesha-cards",
+ "title": {
+  "en": "Ganesha Cards",
+  "he": "Ganesha Cards"
+ },
+ "url": "https://www.ganeshacards.com/",
+ "supplier": "ganesha-cards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T23:23:00Z",
+ "facts": {
+  "minimum_quantity": [
+   {
+    "value": "Orders start from a single box and are quoted per request.",
+    "he": "אפשר להזמין החל מתיבה אחת; המחיר ניתן בהצעה לפי בקשה.",
+    "amount": null,
+    "url": "https://www.ganeshacards.com/",
+    "excerpt": "Orders start from a single box — or even a single card.",
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "98971b61e39566a9"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ganeshacards.com/",
+    "excerpt": "over 20 countries",
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "aef015b5af05f35b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ganeshacards.com/",
+    "excerpt": "over 20 countries",
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "68b595b6fdbb2c24"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Every shipment has a tracking number.",
+    "he": "לכל משלוח יש מספר מעקב.",
+    "amount": null,
+    "url": "https://www.ganeshacards.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3844b017fc37051c"
+   }
+  ],
+  "payments/wise": [
+   {
+    "value": "The page says payment is by Wise only.",
+    "he": "לפי העמוד התשלום ב-Wise בלבד.",
+    "amount": null,
+    "url": "https://www.ganeshacards.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:38:30Z",
+    "last_at": "2026-12-23T19:38:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b6e5060d2807bfd8"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ganeshacards.com/",
+    "excerpt": "including the United States, United Kingdom, across Europe, and throughout Asia.",
+    "first_at": "2026-12-23T23:23:00Z",
+    "last_at": "2026-12-23T23:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a1d6b46af1888455"
+   }
+  ],
+  "origin": [
+   {
+    "value": "JP",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ganeshacards.com/",
+    "excerpt": "We export authentic sealed Japanese trading card products from Japan.",
+    "first_at": "2026-12-23T23:23:00Z",
+    "last_at": "2026-12-23T23:23:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8e1331cb9aa3e686"
+   }
+  ]
+ }
+}

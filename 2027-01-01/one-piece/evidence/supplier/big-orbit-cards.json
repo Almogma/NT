@@ -1,0 +1,242 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "big-orbit-cards",
+ "title": {
+  "en": "Big Orbit Cards",
+  "he": "Big Orbit Cards"
+ },
+ "url": "https://www.bigorbitcards.co.uk/",
+ "supplier": "big-orbit-cards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T10:29:39Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Release dates of pre-orders are not guaranteed.",
+    "he": "תאריכי היציאה בהזמנה מוקדמת לא מובטחים.",
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/terms-and-conditions.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:04:00Z",
+    "last_at": "2026-12-27T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f8d9b7cebccb1309"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "The buyer can cancel within 7 days of delivery. The price of the item is refunded, but not the delivery.",
+    "he": "הקונה יכול לבטל תוך 7 ימים מהמסירה. מחיר המוצר מוחזר, אבל לא דמי המשלוח.",
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/terms-and-conditions.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:04:00Z",
+    "last_at": "2026-12-27T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7753d1baafff5409"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+    "excerpt": "We ship worldwide!",
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1d75b0343ece245d"
+   },
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/terms-and-conditions.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:04:00Z",
+    "last_at": "2026-12-27T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa and Mastercard.",
+    "he": "מקבלת Visa ו-Mastercard.",
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/terms-and-conditions.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:04:00Z",
+    "last_at": "2026-12-27T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cdcd698aef5e2568"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Goods can be returned within 14 days of delivery. The buyer pays the return postage unless the item is faulty.",
+    "he": "אפשר להחזיר מוצר תוך 14 יום מהמסירה. הקונה משלם על משלוח ההחזרה, אלא אם המוצר פגום.",
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:13:56Z",
+    "last_at": "2026-12-27T15:13:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e16414fdb0d256bd"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 2,869 reviews",
+    "he": "4.9 מתוך 5, 2,869 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/bigorbitcards.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:13:56Z",
+    "last_at": "2026-12-27T15:13:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6f4293ebffd4b7bf"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Many buyers describe fast delivery. Buyers say cards arrive well packed and as described. One order sent without tracking never arrived. The shop says it refunded it in full, postage included.",
+    "he": "קונים רבים מתארים משלוח מהיר. קונים כותבים שהקלפים מגיעים ארוזים היטב ובמצב שתואר. הזמנה אחת שנשלחה בלי מעקב לא הגיעה. החנות אומרת שהחזירה את כל הכסף, כולל המשלוח.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/bigorbitcards.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:13:56Z",
+    "last_at": "2026-12-27T15:13:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d9819b5c61e08d33"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Outside Europe from GBP 6.95 without tracking and from GBP 10.95 with it.",
+    "he": "מחוץ לאירופה מ-6.95 ליש\"ט בלי מעקב ומ-10.95 ליש\"ט עם מעקב.",
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2e3b2ac928580671"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "10 to 15 working days outside Europe.",
+    "he": "10 עד 15 ימי עסקים מחוץ לאירופה.",
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c4bf9c6dda6ed0f7"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays import tax and duty.",
+    "he": "הקונה משלם את מיסי היבוא והמכס.",
+    "amount": null,
+    "url": "https://www.bigorbitcards.co.uk/delivery-and-returns.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ee80f3d51cb806f1"
+   }
+  ]
+ }
+}

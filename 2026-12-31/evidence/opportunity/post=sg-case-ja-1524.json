@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "post:sg-case-ja-1524",
+ "title": {
+  "en": "NT-01 sealed case at Carousell Singapore, Naruto TCG",
+  "he": "NT-01 קרטון סגור ב-Carousell Singapore, Naruto TCG"
+ },
+ "url": "https://www.carousell.sg/p/uen-seller-pre-order-now-naruto-japanese-tcg-nt-01-nt-01-nt01-bandai-30th-anniversary-pokemon-one-piece-riftbound-digimon-union-arena-dragon-ball-sakura-sasuke-itachi-boruto-chakra-gaara-jiraiya-hinata-kakashi-obito-shippuden-delta-reign-aura-seeker-1468139629/",
+ "supplier": null,
+ "product": "nt-01-ja",
+ "unit": "booster_case",
+ "updated_at": "2026-12-23T19:11:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.carousell.sg/p/uen-seller-pre-order-now-naruto-japanese-tcg-nt-01-nt-01-nt01-bandai-30th-anniversary-pokemon-one-piece-riftbound-digimon-union-arena-dragon-ball-sakura-sasuke-itachi-boruto-chakra-gaara-jiraiya-hinata-kakashi-obito-shippuden-delta-reign-aura-seeker-1468139629/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-23T19:11:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "SGD 1,524.00",
+    "he": null,
+    "amount": {
+     "minor": 152400,
+     "currency": "SGD"
+    },
+    "url": "https://www.carousell.sg/p/uen-seller-pre-order-now-naruto-japanese-tcg-nt-01-nt-01-nt01-bandai-30th-anniversary-pokemon-one-piece-riftbound-digimon-union-arena-dragon-ball-sakura-sasuke-itachi-boruto-chakra-gaara-jiraiya-hinata-kakashi-obito-shippuden-delta-reign-aura-seeker-1468139629/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-23T19:11:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f26dd0d31820e27c"
+   }
+  ]
+ }
+}

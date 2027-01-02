@@ -1,0 +1,151 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:anime-world-gr/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Anime World",
+  "he": "DP-01 חבילה כפולה ב-Anime World"
+ },
+ "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+ "supplier": "anime-world-gr",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2027-01-02T00:15:42.790101Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-29T20:05:18.949650Z",
+    "last_at": "2027-01-02T00:15:42.790101Z",
+    "times": 361,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 20.71, availability available for order",
+    "run": "github:52602919442.1",
+    "last_run": "github:53221558807.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-29T15:02:19.903798Z",
+    "last_at": "2026-12-29T19:50:07.129706Z",
+    "times": 16,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52547471938.1",
+    "last_run": "github:52600312077.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:50:03.531590Z",
+    "last_at": "2026-12-29T14:39:57.416391Z",
+    "times": 6,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52534419617.1",
+    "last_run": "github:52543400473.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:24:00Z",
+    "last_at": "2026-12-28T09:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 20.71",
+    "he": null,
+    "amount": {
+     "minor": 2071,
+     "currency": "EUR"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:50:03.531590Z",
+    "last_at": "2027-01-02T00:15:42.790101Z",
+    "times": 383,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 20.71, availability available for order",
+    "run": "github:52534419617.1",
+    "last_run": "github:53221558807.1",
+    "confidence": "medium",
+    "fingerprint": "0d87be1366da4c1c"
+   },
+   {
+    "value": "EUR 20.71",
+    "he": null,
+    "amount": {
+     "minor": 2071,
+     "currency": "EUR"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:24:00Z",
+    "last_at": "2026-12-28T09:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0d87be1366da4c1c"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:24:00Z",
+    "last_at": "2026-12-28T09:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ]
+ }
+}

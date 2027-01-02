@@ -1,0 +1,1408 @@
+{
+ "version": 1,
+ "date": "2026-12-30",
+ "since": "2026-12-29T06:03:42.004424Z",
+ "generated_at": "2026-12-30T06:00:15.836880Z",
+ "runs": {
+  "monitor": 54,
+  "research": 0,
+  "failed": 0
+ },
+ "sections": {
+  "top": [
+   {
+    "title": {
+     "en": "OP-16 sealed case at Oupi, EUR 2,495.00",
+     "he": "OP-16 קייס סגור ב-Oupi, EUR 2,495.00"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7211-op-16-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-16-en",
+    "opportunity": "offer:oupi/op-16-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-17 sealed case at Oupi, EUR 2,599.00",
+     "he": "OP-17 קייס סגור ב-Oupi, EUR 2,599.00"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-17-en",
+    "opportunity": "offer:oupi/op-17-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-18 sealed case at Oupi, EUR 2,495.95",
+     "he": "OP-18 קייס סגור ב-Oupi, EUR 2,495.95"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-18-en",
+    "opportunity": "offer:oupi/op-18-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "EB-05 sealed case at Otakura, EUR 2,199.90",
+     "he": "EB-05 קייס סגור ב-Otakura, EUR 2,199.90"
+    },
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-case-da-12-box-one-piece-card-game-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "otakura-it",
+    "product": "eb-05-en",
+    "opportunity": "offer:otakura-it/eb-05-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-18 sealed case at Otakura, EUR 1,799.90",
+     "he": "OP-18 קייס סגור ב-Otakura, EUR 1,799.90"
+    },
+    "url": "https://otakura.com/en/products/op18-the-dominance-of-god-case-da-12-box-one-piece-card-game-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "otakura-it",
+    "product": "op-18-en",
+    "opportunity": "offer:otakura-it/op-18-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-09 blister at The Awesome Card Shop, USD 39.75",
+     "he": "OP-09 בליסטר ב-The Awesome Card Shop, USD 39.75"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "awesome-card-shop",
+    "product": "op-09-blister-en",
+    "opportunity": "offer:awesome-card-shop/op-09-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "EB-03 blister at Steel City Collectibles, USD 24.95",
+     "he": "EB-03 בליסטר ב-Steel City Collectibles, USD 24.95"
+    },
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "steel-city-collectibles",
+    "product": "eb-03-blister-en",
+    "opportunity": "offer:steel-city-collectibles/eb-03-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "OP-17 blister at Steel City Collectibles, USD 17.95",
+     "he": "OP-17 בליסטר ב-Steel City Collectibles, USD 17.95"
+    },
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "steel-city-collectibles",
+    "product": "op-17-blister-en",
+    "opportunity": "offer:steel-city-collectibles/op-17-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "EB-03 booster box at Kaboom Collectible, ILS 550.00",
+     "he": "EB-03 בוקס בוסטרים ב-Kaboom Collectible, ILS 550.00"
+    },
+    "url": "https://www.kaboom.co.il/product-page/one-piece-extra-booster-heroines-edition-eb-03-japanese-%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99",
+    "change": null,
+    "importance": null,
+    "supplier": "kaboom-il",
+    "product": "eb-03-ja",
+    "opportunity": "offer:kaboom-il/eb-03-ja/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-15 booster box at Gamescape, EUR 280.00",
+     "he": "OP-15 בוקס בוסטרים ב-Gamescape, EUR 280.00"
+    },
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op15-booster-box-24-boosters-en/",
+    "change": null,
+    "importance": null,
+    "supplier": "gamescape-gr",
+    "product": "op-15-en",
+    "opportunity": "offer:gamescape-gr/op-15-en/booster_box"
+   }
+  ],
+  "new_suppliers": [
+   {
+    "title": {
+     "en": "Shinkuro Club",
+     "he": "Shinkuro Club"
+    },
+    "url": "https://shinkuroclub.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "shinkuro-club",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "G Point",
+     "he": "G Point"
+    },
+    "url": "https://gpointhobby.store/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "g-point-hobby-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rogerz",
+     "he": "Rogerz"
+    },
+    "url": "https://rogerz.dk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "rogerz-dk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Knightly Gaming",
+     "he": "Knightly Gaming"
+    },
+    "url": "https://www.knightlygaming.co.za/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "knightly-gaming-za",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Pelikrypta",
+     "he": "Pelikrypta"
+    },
+    "url": "https://pelikrypta.fi/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "pelikrypta-fi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Endo Collects",
+     "he": "Endo Collects"
+    },
+    "url": "https://endocollects.co.uk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "endo-collects-uk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Saga Concepts",
+     "he": "Saga Concepts"
+    },
+    "url": "https://sagaconcepts.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "saga-concepts",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BeyondVerse",
+     "he": "BeyondVerse"
+    },
+    "url": "https://beyondverse.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "beyondverse-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mystic Card Vault",
+     "he": "Mystic Card Vault"
+    },
+    "url": "https://mysticcardvault.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "mystic-card-vault",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Varma Cards",
+     "he": "Varma Cards"
+    },
+    "url": "https://www.varmacards.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "varma-cards-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Chao Hub",
+     "he": "Chao Hub"
+    },
+    "url": "https://chaohubrosebery.com.au/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "chao-hub-au",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "El Duelista",
+     "he": "El Duelista"
+    },
+    "url": "https://www.elduelista.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "el-duelista-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "verified_suppliers": [
+   {
+    "title": {
+     "en": "G Point",
+     "he": "G Point"
+    },
+    "url": "https://gpointhobby.store/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "64",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "g-point-hobby-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Endo Collects",
+     "he": "Endo Collects"
+    },
+    "url": "https://endocollects.co.uk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "endo-collects-uk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "60",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Saga Concepts",
+     "he": "Saga Concepts"
+    },
+    "url": "https://sagaconcepts.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "81",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "saga-concepts",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "El Duelista",
+     "he": "El Duelista"
+    },
+    "url": "https://www.elduelista.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "93",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "el-duelista-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "preorders": [
+   {
+    "title": {
+     "en": "PEB-01 booster box at MasterPacks, EUR 179.90",
+     "he": "PEB-01 בוקס בוסטרים ב-MasterPacks, EUR 179.90"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310",
+    "change": {
+     "field": "state",
+     "before": "sold_out",
+     "after": "preorder",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "masterpacks",
+    "product": "peb-01-en",
+    "opportunity": "offer:masterpacks/peb-01-en/booster_box"
+   }
+  ],
+  "cases": [],
+  "products": [],
+  "price_drops": [
+   {
+    "title": {
+     "en": "OP-19 booster box at The One Piece Vault, USD 202.00",
+     "he": "OP-19 בוקס בוסטרים ב-The One Piece Vault, USD 202.00"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-19-booster-box-display-english-pre-order",
+    "change": {
+     "field": "price",
+     "before": "USD 203.00",
+     "after": "USD 202.00",
+     "before_he": null,
+     "after_he": null,
+     "price": {
+      "before_minor": 20300,
+      "after_minor": 20200,
+      "currency": "USD",
+      "percent": -0.5,
+      "premium_before": 69.5,
+      "premium_after": 68.7
+     }
+    },
+    "importance": "low",
+    "supplier": "the-one-piece-vault",
+    "product": "op-19-en",
+    "opportunity": "offer:the-one-piece-vault/op-19-en/booster_box"
+   }
+  ],
+  "price_rises": [],
+  "restocks": [],
+  "expired": [
+   {
+    "title": {
+     "en": "PEB-01 booster box at MasterPacks, EUR 179.90",
+     "he": "PEB-01 בוקס בוסטרים ב-MasterPacks, EUR 179.90"
+    },
+    "url": "https://masterpacks.pt/en/product/trading-card-games/one-piece-tcg/english/booster-display/one-piece-card-game-premium-booster-the-best-peb-01-box-bandai-12-boosters-2310",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "masterpacks",
+    "product": "peb-01-en",
+    "opportunity": "offer:masterpacks/peb-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-18 case of blisters at Figurines-Goodies, EUR 169.90",
+     "he": "OP-18 קייס בליסטרים ב-Figurines-Goodies, EUR 169.90"
+    },
+    "url": "https://www.figurines-goodies.com/12413-case-de-24-blisters-one-piece-op-18-la-domination-de-dieu-carte-vf.html",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "figurines-goodies",
+    "product": "op-18-blister-fr",
+    "opportunity": "offer:figurines-goodies/op-18-blister-fr/blister_case"
+   },
+   {
+    "title": {
+     "en": "OP-17 blister at Fantasy Sphere, EUR 6.50",
+     "he": "OP-17 בליסטר ב-Fantasy Sphere, EUR 6.50"
+    },
+    "url": "https://en.fantasysphere.net/product/booster-blister-op17-one-piece-cg-op-17-fr-10042442",
+    "change": {
+     "field": "tier",
+     "before": "needs_verification",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "fantasy-sphere",
+    "product": "op-17-blister-fr",
+    "opportunity": "offer:fantasy-sphere/op-17-blister-fr/blister"
+   },
+   {
+    "title": {
+     "en": "OP-18 blister at Fantasy Sphere, EUR 6.50",
+     "he": "OP-18 בליסטר ב-Fantasy Sphere, EUR 6.50"
+    },
+    "url": "https://en.fantasysphere.net/product/booster-blister-op18-one-piece-cg-op-18-fr-10045253",
+    "change": {
+     "field": "tier",
+     "before": "needs_verification",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "fantasy-sphere",
+    "product": "op-18-blister-fr",
+    "opportunity": "offer:fantasy-sphere/op-18-blister-fr/blister"
+   },
+   {
+    "title": {
+     "en": "OP-16 blister at Fantasy Sphere, EUR 6.50",
+     "he": "OP-16 בליסטר ב-Fantasy Sphere, EUR 6.50"
+    },
+    "url": "https://en.fantasysphere.net/product/booster-blister-op16-one-piece-cg-op-16-fr-10040808",
+    "change": {
+     "field": "tier",
+     "before": "needs_verification",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "fantasy-sphere",
+    "product": "op-16-blister-fr",
+    "opportunity": "offer:fantasy-sphere/op-16-blister-fr/blister"
+   },
+   {
+    "title": {
+     "en": "EB-07 booster box at NoSoloMerch, EUR 110.00",
+     "he": "EB-07 בוקס בוסטרים ב-NoSoloMerch, EUR 110.00"
+    },
+    "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+    "change": {
+     "field": "tier",
+     "before": "needs_verification",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "nosolomerch",
+    "product": "eb-07-en",
+    "opportunity": "offer:nosolomerch/eb-07-en/booster_box"
+   }
+  ],
+  "updated": [
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: cs@hobbydigi.com",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Collector Center",
+     "he": "Collector Center"
+    },
+    "url": "https://collectorcenter.gr/",
+    "change": {
+     "field": "contact",
+     "before": "phone: +30 21 0671 1811",
+     "after": "email: team@collectorcenter.gr, phone: +30 21 0671 1811",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "collector-center-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Questville",
+     "he": "Questville"
+    },
+    "url": "https://questville.gr/",
+    "change": {
+     "field": "contact",
+     "before": "phone: +30 231 046 4018",
+     "after": "email: info@questville.gr, phone: +30 231 046 4018",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "questville-gr",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "recheck": [],
+  "credibility": [
+   {
+    "title": {
+     "en": "G Point",
+     "he": "G Point"
+    },
+    "url": "https://gpointhobby.store/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "64",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "g-point-hobby-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Lab GameStore",
+     "he": "The Lab GameStore"
+    },
+    "url": "https://www.thelabgamestore.com/",
+    "change": {
+     "field": "credibility",
+     "before": "76",
+     "after": "77",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "the-lab-gamestore-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Endo Collects",
+     "he": "Endo Collects"
+    },
+    "url": "https://endocollects.co.uk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "endo-collects-uk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "60",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Collector Center",
+     "he": "Collector Center"
+    },
+    "url": "https://collectorcenter.gr/",
+    "change": {
+     "field": "credibility",
+     "before": "77",
+     "after": "79",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "collector-center-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zatu Games",
+     "he": "Zatu Games"
+    },
+    "url": "https://www.trustpilot.com/review/www.board-game.co.uk",
+    "change": {
+     "field": "flag",
+     "before": null,
+     "after": "complaints",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "zatu-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zatu Games",
+     "he": "Zatu Games"
+    },
+    "url": "https://zatu.com/",
+    "change": {
+     "field": "credibility",
+     "before": "89",
+     "after": "90",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "zatu-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Lab GameStore",
+     "he": "The Lab GameStore"
+    },
+    "url": "https://www.thelabgamestore.com/",
+    "change": {
+     "field": "credibility",
+     "before": "77",
+     "after": "76",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "the-lab-gamestore-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Saga Concepts",
+     "he": "Saga Concepts"
+    },
+    "url": "https://sagaconcepts.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "81",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "saga-concepts",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "El Duelista",
+     "he": "El Duelista"
+    },
+    "url": "https://www.elduelista.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "93",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "el-duelista-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "israel": [
+   {
+    "title": {
+     "en": "Let's Play Games Distribution",
+     "he": "Let's Play Games Distribution"
+    },
+    "url": "https://letsplaygames.com.au/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "lets-play",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Knightly Gaming",
+     "he": "Knightly Gaming"
+    },
+    "url": "https://www.knightlygaming.co.za/blogs/news/christmas-orders-delivery-collection-plan-ahead",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "knightly-gaming-za",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/shipping-and-delivery",
+    "change": {
+     "field": "israel",
+     "before": "inquiry",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Padis",
+     "he": "Padis"
+    },
+    "url": "https://www.padis-store.com/en/content/3-terms-of-use",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "padis-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.se/sidor/vanliga-fragor",
+    "change": {
+     "field": "israel",
+     "before": "inquiry",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "policies": [
+   {
+    "title": {
+     "en": "G Point",
+     "he": "G Point"
+    },
+    "url": "https://www.gpointhobby.store/returnpolicy",
+    "change": {
+     "field": "refund",
+     "before": "If the supplier cannot fill the whole order, deposits are returned.",
+     "after": "Returns and refunds are accepted only for damaged or incomplete goods, reported within 7 days.",
+     "before_he": "אם הספק לא יכול לספק את כל ההזמנה, המקדמות מוחזרות.",
+     "after_he": "החזרה וזיכוי רק על מוצר פגום או חסר, בפנייה תוך 7 ימים.",
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "g-point-hobby-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Knightly Gaming",
+     "he": "Knightly Gaming"
+    },
+    "url": "https://www.knightlygaming.co.za/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "knightly-gaming-za",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/faq",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/faq",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "If a parcel comes back because of a wrong address or because nobody collected it, only the value of the items is refunded, not the shipping.",
+     "before_he": null,
+     "after_he": "אם חבילה חוזרת בגלל כתובת שגויה או כי לא נאספה, מוחזר רק ערך המוצרים ולא המשלוח.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/shipping-and-delivery",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/shipping-and-delivery",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "SF Express",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/return-and-exchange-policy",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-extra-3-cashback-when-fully-refunded",
+    "change": {
+     "field": "allocation",
+     "before": null,
+     "after": "If supply falls short, orders are filled in the order they came, one per person, and the rest are refunded in full.",
+     "before_he": null,
+     "after_he": "אם המלאי לא מספיק, ההזמנות מסופקות לפי הסדר, אחת לאדם, והשאר מקבלים החזר מלא.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-extra-3-cashback-when-fully-refunded",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "A buyer who cancels a pre-order pays 30% of the price plus HK$5. A full refund is possible if the release is delayed by more than 12 months.",
+     "before_he": null,
+     "after_he": "קונה שמבטל הזמנה מוקדמת משלם 30% מהמחיר ועוד 5 דולר הונג קונגי. אפשר לקבל החזר מלא אם ההשקה נדחית ביותר מ-12 חודשים.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/return-and-exchange-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Problems must be reported within 7 days. Japanese editions cannot be returned.",
+     "before_he": null,
+     "after_he": "על בעיה צריך לדווח תוך 7 ימים. מוצרים במהדורה יפנית אי אפשר להחזיר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Cards Hive",
+     "he": "Cards Hive"
+    },
+    "url": "https://www.cardshive.gr/shipping-methods",
+    "change": {
+     "field": "carriers",
+     "before": "ELTA Courier",
+     "after": "ELTA Courier, FedEx",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "cards-hive-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Cards Hive",
+     "he": "Cards Hive"
+    },
+    "url": "https://www.cardshive.gr/shipping-methods",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "cash_on_delivery",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "cards-hive-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.se/sidor/vanliga-fragor",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.com/sidor/terms-and-conditions",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "If an item is delayed or sold out, the buyer can wait or cancel for a full refund.",
+     "before_he": null,
+     "after_he": "אם מוצר מתעכב או אוזל, הקונה יכול להמתין או לבטל ולקבל החזר מלא.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "El Duelista",
+     "he": "El Duelista"
+    },
+    "url": "https://www.elduelista.com/pages/politica-de-reservas",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "If fewer units arrive than were ordered, pre-orders that cannot be filled are refunded.",
+     "before_he": null,
+     "after_he": "אם מגיעות פחות יחידות משהוזמנו, הזמנות מוקדמות שאי אפשר לספק מקבלות החזר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "el-duelista-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "official": [],
+  "deadlines": [],
+  "issues": [
+   {
+    "title": {
+     "en": "The Awesome Card Shop, OP-17 sleeved booster",
+     "he": "The Awesome Card Shop, OP-17 sleeved booster"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Awesome Card Shop, OP-17 sleeved booster",
+     "he": "The Awesome Card Shop, OP-17 sleeved booster"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   }
+  ]
+ },
+ "coverage": {
+  "listing": {
+   "total": 213,
+   "checked": 114,
+   "verified": 82,
+   "failed": 34,
+   "pending": 95,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "shipping": {
+   "total": 328,
+   "checked": 13,
+   "verified": 13,
+   "failed": 0,
+   "pending": 136,
+   "manual": 82,
+   "unauthorized": 82
+  },
+  "payments": {
+   "total": 328,
+   "checked": 11,
+   "verified": 11,
+   "failed": 0,
+   "pending": 136,
+   "manual": 82,
+   "unauthorized": 82
+  },
+  "reviews": {
+   "total": 328,
+   "checked": 16,
+   "verified": 16,
+   "failed": 0,
+   "pending": 107,
+   "manual": 82,
+   "unauthorized": 82
+  },
+  "contact": {
+   "total": 328,
+   "checked": 13,
+   "verified": 13,
+   "failed": 0,
+   "pending": 25,
+   "manual": 82,
+   "unauthorized": 82
+  },
+  "product": {
+   "total": 112,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 112,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "msrp": {
+   "total": 78,
+   "checked": 9,
+   "verified": 9,
+   "failed": 0,
+   "pending": 69,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "event": {
+   "total": 9,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 8,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "channel": {
+   "total": 29,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 0,
+   "manual": 19,
+   "unauthorized": 17
+  }
+ }
+}

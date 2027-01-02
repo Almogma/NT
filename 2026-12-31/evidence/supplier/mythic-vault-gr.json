@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mythic-vault-gr",
+ "title": {
+  "en": "Mythic Vault (Greece)",
+  "he": "Mythic Vault (Greece)"
+ },
+ "url": "https://mythicvault.com/",
+ "supplier": "mythic-vault-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T06:33:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://maxmag.gr/city-guide/volos/mythic-vault-your-one-stop-for-epic-adventures-and-collectibles-treasures/",
+    "excerpt": null,
+    "first_at": "2026-12-24T06:33:00Z",
+    "last_at": "2026-12-24T06:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "A Greek price comparison site says the store takes PayPal.",
+    "he": "אתר השוואת מחירים יווני מציין שהחנות מקבלת PayPal.",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/15345/mythic-vault.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "22bfaa141ddf28d3"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "A Greek price comparison site says the store takes credit cards.",
+    "he": "אתר השוואת מחירים יווני מציין שהחנות מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/15345/mythic-vault.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "fa36348260189b81"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "A Greek price comparison site says the store takes cash on delivery.",
+    "he": "אתר השוואת מחירים יווני מציין שהחנות מקבלת תשלום במסירה.",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/15345/mythic-vault.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4edbff1c933670bc"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "A Greek price comparison site says the store takes bank deposit.",
+    "he": "אתר השוואת מחירים יווני מציין שהחנות מקבלת הפקדה בנקאית.",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/15345/mythic-vault.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "71a5404bc7b3d91c"
+   }
+  ],
+  "risks/cancelled_preorder": [
+   {
+    "value": "One reviewer says the shop cancelled a booster case pre-order, placed six months early, a week before release. No reply is shown.",
+    "he": "מבקר אחד כתב שהחנות ביטלה הזמנה מוקדמת של קייס, שנעשתה חצי שנה מראש, שבוע לפני ההשקה. לא מוצגת תגובה של החנות.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/mythicvault.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:25:00Z",
+    "last_at": "2026-12-23T23:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8dde80363f41e1cc"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 13 reviews",
+    "he": "4 מתוך 5, 13 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/mythicvault.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e0abf3986489ebd3"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Helpful and friendly staff. Secure packaging and fast shipping. A pre-order was cancelled about a week before release.",
+    "he": "צוות עוזר וידידותי. אריזה בטוחה ומשלוח מהיר. הזמנה מוקדמת בוטלה כשבוע לפני היציאה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/mythicvault.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "dfc43d8861cbf78a"
+   }
+  ]
+ }
+}

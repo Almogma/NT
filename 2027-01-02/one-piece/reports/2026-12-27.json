@@ -1,0 +1,4196 @@
+{
+ "version": 1,
+ "date": "2026-12-27",
+ "since": "2026-12-26T06:01:20.671192Z",
+ "generated_at": "2026-12-27T06:00:50.503404Z",
+ "runs": {
+  "monitor": 52,
+  "research": 0,
+  "failed": 0
+ },
+ "sections": {
+  "top": [
+   {
+    "title": {
+     "en": "OP-16 sealed case at Oupi, EUR 2,495.00",
+     "he": "OP-16 קייס סגור ב-Oupi, EUR 2,495.00"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7211-op-16-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-16-en",
+    "opportunity": "offer:oupi/op-16-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-17 sealed case at Oupi, EUR 2,599.00",
+     "he": "OP-17 קייס סגור ב-Oupi, EUR 2,599.00"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-17-en",
+    "opportunity": "offer:oupi/op-17-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-18 sealed case at Oupi, EUR 2,495.95",
+     "he": "OP-18 קייס סגור ב-Oupi, EUR 2,495.95"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-18-en",
+    "opportunity": "offer:oupi/op-18-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "EB-05 sealed case at Otakura, EUR 2,199.90",
+     "he": "EB-05 קייס סגור ב-Otakura, EUR 2,199.90"
+    },
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-case-da-12-box-one-piece-card-game-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "otakura-it",
+    "product": "eb-05-en",
+    "opportunity": "offer:otakura-it/eb-05-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-18 sealed case at Otakura, EUR 1,799.90",
+     "he": "OP-18 קייס סגור ב-Otakura, EUR 1,799.90"
+    },
+    "url": "https://otakura.com/en/products/op18-the-dominance-of-god-case-da-12-box-one-piece-card-game-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "otakura-it",
+    "product": "op-18-en",
+    "opportunity": "offer:otakura-it/op-18-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-09 blister at The Awesome Card Shop, USD 39.75",
+     "he": "OP-09 בליסטר ב-The Awesome Card Shop, USD 39.75"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "awesome-card-shop",
+    "product": "op-09-blister-en",
+    "opportunity": "offer:awesome-card-shop/op-09-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "EB-03 blister at Steel City Collectibles, USD 24.95",
+     "he": "EB-03 בליסטר ב-Steel City Collectibles, USD 24.95"
+    },
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "steel-city-collectibles",
+    "product": "eb-03-blister-en",
+    "opportunity": "offer:steel-city-collectibles/eb-03-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "OP-17 blister at Steel City Collectibles, USD 17.95",
+     "he": "OP-17 בליסטר ב-Steel City Collectibles, USD 17.95"
+    },
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "steel-city-collectibles",
+    "product": "op-17-blister-en",
+    "opportunity": "offer:steel-city-collectibles/op-17-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "EB-03 booster box at Kaboom Collectible, ILS 550.00",
+     "he": "EB-03 בוקס בוסטרים ב-Kaboom Collectible, ILS 550.00"
+    },
+    "url": "https://www.kaboom.co.il/product-page/one-piece-extra-booster-heroines-edition-eb-03-japanese-%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99",
+    "change": null,
+    "importance": null,
+    "supplier": "kaboom-il",
+    "product": "eb-03-ja",
+    "opportunity": "offer:kaboom-il/eb-03-ja/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-15 booster box at Gamescape, EUR 280.00",
+     "he": "OP-15 בוקס בוסטרים ב-Gamescape, EUR 280.00"
+    },
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op15-booster-box-24-boosters-en/",
+    "change": null,
+    "importance": null,
+    "supplier": "gamescape-gr",
+    "product": "op-15-en",
+    "opportunity": "offer:gamescape-gr/op-15-en/booster_box"
+   }
+  ],
+  "new_suppliers": [
+   {
+    "title": {
+     "en": "Gamers Guild",
+     "he": "Gamers Guild"
+    },
+    "url": "https://www.gamersguildusa.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "gamers-guild-az",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Yumei Nihon",
+     "he": "Yumei Nihon"
+    },
+    "url": "https://yumeinihon.de/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "yumeinihon-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "La Cité des Nuages",
+     "he": "La Cité des Nuages"
+    },
+    "url": "https://www.lacitedesnuages.be/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "la-cite-des-nuages",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Zielona",
+     "he": "TCG Zielona"
+    },
+    "url": "https://tcg-zielona.pl/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "tcg-zielona",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Game Room",
+     "he": "Game Room"
+    },
+    "url": "https://gameroom.lt/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "game-room-lt",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Fridam Store",
+     "he": "Fridam Store"
+    },
+    "url": "https://fridamstore.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "fridam-store",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Unicorn Cards",
+     "he": "Unicorn Cards"
+    },
+    "url": "https://unicorncards.co.uk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "unicorn-cards-uk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "AdventureCardz",
+     "he": "AdventureCardz"
+    },
+    "url": "https://adventurecardz.de/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "adventurecardz-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Atomic Empire",
+     "he": "Atomic Empire"
+    },
+    "url": "https://www.atomicempire.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "atomic-empire",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "GuuBuu Hobby",
+     "he": "GuuBuu Hobby"
+    },
+    "url": "https://guubuu.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "guubuu-hobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kryptonite Kollectibles",
+     "he": "Kryptonite Kollectibles"
+    },
+    "url": "https://kryptonitekollectibles.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "kryptonite-kollectibles",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ZCGames",
+     "he": "ZCGames"
+    },
+    "url": "https://zcgamestcg.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "zcgames",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Cardboard Colosseum",
+     "he": "Cardboard Colosseum"
+    },
+    "url": "https://www.cardboardcolosseumnj.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "cardboard-colosseum",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ArlyToys (Arly Trading)",
+     "he": "ArlyToys (Arly Trading)"
+    },
+    "url": "https://arlytrading.nl/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "arlytrading-nl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamer's Empyrean",
+     "he": "Gamer's Empyrean"
+    },
+    "url": "https://gamersempyrean.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "gamers-empyrean",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BesCards",
+     "he": "BesCards"
+    },
+    "url": "https://www.bescards.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "bescards-nl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Trader-Online",
+     "he": "Trader-Online"
+    },
+    "url": "https://trader-online.de/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "trader-online-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Magic Madhouse",
+     "he": "Magic Madhouse"
+    },
+    "url": "https://magicmadhouse.co.uk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "magic-madhouse",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Najáda",
+     "he": "Najáda"
+    },
+    "url": "https://www.najada.games/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "najada-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "House of Cards and Figures",
+     "he": "House of Cards and Figures"
+    },
+    "url": "https://cardsandfigures.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "house-of-cards-and-figures",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gaming Galaxy",
+     "he": "Gaming Galaxy"
+    },
+    "url": "https://ggalaxy.gr/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "gaming-galaxy-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Crystal Lotus",
+     "he": "Crystal Lotus"
+    },
+    "url": "https://crystallotus.eu/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "crystal-lotus-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Padis",
+     "he": "Padis"
+    },
+    "url": "https://www.padis-store.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "padis-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kelz0r",
+     "he": "Kelz0r"
+    },
+    "url": "https://www.kelz0r.dk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "kelz0r-dk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Metagame",
+     "he": "Metagame"
+    },
+    "url": "https://www.metagames.hu/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "metagame-hu",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Red Goblin",
+     "he": "Red Goblin"
+    },
+    "url": "https://redgoblin.ro/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "red-goblin-ro",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Altair TCG",
+     "he": "Altair TCG"
+    },
+    "url": "https://altairtcg.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "altair-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mega Comics",
+     "he": "Mega Comics"
+    },
+    "url": "https://megacomics.eu/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "mega-comics-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CarteMagic",
+     "he": "CarteMagic"
+    },
+    "url": "https://www.cartemagic.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "carte-magic-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Supermarket del Fumetto",
+     "he": "Supermarket del Fumetto"
+    },
+    "url": "https://www.supermarketdelfumetto.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "supermarket-del-fumetto",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mazeek",
+     "he": "Mazeek"
+    },
+    "url": "https://mazeek.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "mazeek",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Market",
+     "he": "TCG Market"
+    },
+    "url": "https://www.tcg-market.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "tcg-market-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "KawaiiSenpaiBoutique",
+     "he": "KawaiiSenpaiBoutique"
+    },
+    "url": "https://kawaiisenpaiboutique.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "kawaiisenpai-boutique",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Pull House",
+     "he": "Pull House"
+    },
+    "url": "https://www.pullhouse.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "pull-house-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rainbow Collectibles",
+     "he": "Rainbow Collectibles"
+    },
+    "url": "https://www.rainbowcollectibles.eu/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "rainbow-collectibles-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Krucis Games",
+     "he": "Krucis Games"
+    },
+    "url": "https://krucisgames.es/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "krucis-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TradingTCG",
+     "he": "TradingTCG"
+    },
+    "url": "https://tradingtcg.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "tradingtcg-pt",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Team Samuringer",
+     "he": "Team Samuringer"
+    },
+    "url": "https://www.team-samuringer.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "team-samuringer",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kabenzots",
+     "he": "Kabenzots"
+    },
+    "url": "https://kabenzots.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "kabenzots-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mayener Fantasyland",
+     "he": "Mayener Fantasyland"
+    },
+    "url": "https://mayener-fantasyland.de/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "mayener-fantasyland",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "GameShop360",
+     "he": "GameShop360"
+    },
+    "url": "https://www.gameshop360.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "gameshop360-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Arcanum Fumetteria",
+     "he": "Arcanum Fumetteria"
+    },
+    "url": "https://www.arcanumfumetteria.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "arcanum-fumetteria",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Lootable",
+     "he": "Lootable"
+    },
+    "url": "https://lootable.com.au/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "lootable-au",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamers Room",
+     "he": "Gamers Room"
+    },
+    "url": "https://www.gamersroom.com.au/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "gamers-room-au",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "FpvFaster",
+     "he": "FpvFaster"
+    },
+    "url": "https://www.fpvfaster.com.au/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "fpvfaster",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Everson Emporium",
+     "he": "Everson Emporium"
+    },
+    "url": "https://eetcg.com.au/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "everson-emporium",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gametraders Modbury Heights",
+     "he": "Gametraders Modbury Heights"
+    },
+    "url": "https://www.gametradersinglefarm.com.au/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "gametraders-modbury",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamersphere",
+     "he": "Gamersphere"
+    },
+    "url": "https://gamersphere.nz/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "gamersphere-nz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Blink Gift Station",
+     "he": "Blink Gift Station"
+    },
+    "url": "https://blinkgiftstation.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "blink-gift-station",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "MY HOBBY",
+     "he": "MY HOBBY"
+    },
+    "url": "https://www.myhobby.com.my/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "my-hobby-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Desk Monxter",
+     "he": "Desk Monxter"
+    },
+    "url": "https://www.deskmonxter.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "desk-monxter",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Green Gate Hobbies",
+     "he": "Green Gate Hobbies"
+    },
+    "url": "https://shop.greengatehobbies.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "green-gate-hobbies",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Victory Road Collections",
+     "he": "Victory Road Collections"
+    },
+    "url": "https://victoryroadcollections.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "victory-road-collections",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Isle of Games",
+     "he": "Isle of Games"
+    },
+    "url": "https://isleofgamesaz.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "isle-of-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gold Sliver",
+     "he": "Gold Sliver"
+    },
+    "url": "https://www.goldsliver.cl/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "gold-sliver-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dyskeu",
+     "he": "Dyskeu"
+    },
+    "url": "https://dyskeu.cl/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "dyskeu-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oasis Games",
+     "he": "Oasis Games"
+    },
+    "url": "https://www.oasisgames.cl/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "oasis-games-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mi Dulce Japón",
+     "he": "Mi Dulce Japón"
+    },
+    "url": "https://www.midulcejapon.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "mi-dulce-japon",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ROCKETS Cardshop & Coffee",
+     "he": "ROCKETS Cardshop & Coffee"
+    },
+    "url": "https://rocketstcg.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "rockets-tcg-mx",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Card Noya",
+     "he": "Card Noya"
+    },
+    "url": "https://cardnoya.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "card-noya-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PokeBox Australia",
+     "he": "PokeBox Australia"
+    },
+    "url": "https://www.pokebox.com.au/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "pokebox-au",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kaissa",
+     "he": "Kaissa"
+    },
+    "url": "https://kaissagames.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "kaissa",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "verified_suppliers": [
+   {
+    "title": {
+     "en": "Kelz0r",
+     "he": "Kelz0r"
+    },
+    "url": "https://www.kelz0r.dk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "66",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "kelz0r-dk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "2 Degree Studio",
+     "he": "2 Degree Studio"
+    },
+    "url": "https://www.2degreestudio.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "2-degree-studio",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Llibreria Kritik",
+     "he": "Llibreria Kritik"
+    },
+    "url": "https://www.llibreriakritik.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "79",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "kritik",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gametraders Modbury Heights",
+     "he": "Gametraders Modbury Heights"
+    },
+    "url": "https://www.gametradersinglefarm.com.au/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "79",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "gametraders-modbury",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "House of Cards and Figures",
+     "he": "House of Cards and Figures"
+    },
+    "url": "https://cardsandfigures.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "house-of-cards-and-figures",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gaming Galaxy",
+     "he": "Gaming Galaxy"
+    },
+    "url": "https://ggalaxy.gr/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "98",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "gaming-galaxy-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Crystal Lotus",
+     "he": "Crystal Lotus"
+    },
+    "url": "https://crystallotus.eu/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "crystal-lotus-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Metagame",
+     "he": "Metagame"
+    },
+    "url": "https://www.metagames.hu/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "metagame-hu",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BesCards",
+     "he": "BesCards"
+    },
+    "url": "https://www.bescards.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "79",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "bescards-nl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Trader-Online",
+     "he": "Trader-Online"
+    },
+    "url": "https://trader-online.de/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "trader-online-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Magic Madhouse",
+     "he": "Magic Madhouse"
+    },
+    "url": "https://magicmadhouse.co.uk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "magic-madhouse",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Najáda",
+     "he": "Najáda"
+    },
+    "url": "https://www.najada.games/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "98",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "najada-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mazeek",
+     "he": "Mazeek"
+    },
+    "url": "https://mazeek.it/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "mazeek",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kabenzots",
+     "he": "Kabenzots"
+    },
+    "url": "https://kabenzots.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "78",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "kabenzots-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Victory Road Collections",
+     "he": "Victory Road Collections"
+    },
+    "url": "https://victoryroadcollections.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "72",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "victory-road-collections",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Isle of Games",
+     "he": "Isle of Games"
+    },
+    "url": "https://isleofgamesaz.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "85",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "isle-of-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Southern Hobby Distribution",
+     "he": "Southern Hobby Distribution"
+    },
+    "url": "https://www.southernhobby.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "78",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "southern-hobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CarteMagic",
+     "he": "CarteMagic"
+    },
+    "url": "https://www.cartemagic.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "83",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "carte-magic-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dragon Eye Gaming",
+     "he": "Dragon Eye Gaming"
+    },
+    "url": "https://dragoneyegaming.net/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "77",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "dragon-eye-gaming",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Many Realms",
+     "he": "Many Realms"
+    },
+    "url": "https://manyrealms.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "84",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "many-realms",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Master of Games",
+     "he": "Master of Games"
+    },
+    "url": "https://masterofgames.es/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "73",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "master-of-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Comic Stores",
+     "he": "Comic Stores"
+    },
+    "url": "https://comicstores.es/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "81",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "comic-stores-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "preorders": [],
+  "cases": [],
+  "products": [],
+  "price_drops": [],
+  "price_rises": [],
+  "restocks": [],
+  "expired": [],
+  "updated": [
+   {
+    "title": {
+     "en": "Supermarket del Fumetto",
+     "he": "Supermarket del Fumetto"
+    },
+    "url": "https://www.supermarketdelfumetto.it/",
+    "change": {
+     "field": "contact",
+     "before": "email: supermarketdelfumettoavellino@hotmail.com",
+     "after": "email: supermarketdelfumettoavellino@hotmail.com, phone: +39 0825 147 0889",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "supermarket-del-fumetto",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Pull House",
+     "he": "Pull House"
+    },
+    "url": "https://www.pullhouse.it/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: info@pullhouse.it, phone: +39 351 546 8722",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "pull-house-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Team Samuringer",
+     "he": "Team Samuringer"
+    },
+    "url": "https://www.team-samuringer.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: TeamSamuringer@web.de",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "team-samuringer",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "MY HOBBY",
+     "he": "MY HOBBY"
+    },
+    "url": "https://www.myhobby.com.my/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "whatsapp: +60 14-975 4341",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "my-hobby-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oasis Games",
+     "he": "Oasis Games"
+    },
+    "url": "https://www.oasisgames.cl/",
+    "change": {
+     "field": "contact",
+     "before": "email: ventas@oasisgames.cl",
+     "after": "email: ventas@oasisgames.cl, phone: +56 9 9965 9694",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oasis-games-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CarteMagic",
+     "he": "CarteMagic"
+    },
+    "url": "https://www.cartemagic.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "phone: 0350482925",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "carte-magic-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "KawaiiSenpaiBoutique",
+     "he": "KawaiiSenpaiBoutique"
+    },
+    "url": "https://kawaiisenpaiboutique.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: info@kawaiisenpaiboutique.com",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kawaiisenpai-boutique",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dyskeu",
+     "he": "Dyskeu"
+    },
+    "url": "https://dyskeu.cl/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "whatsapp: +56981700970",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "dyskeu-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gold Sliver",
+     "he": "Gold Sliver"
+    },
+    "url": "https://www.goldsliver.cl/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: goldsliveriqq@gmail.com",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gold-sliver-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gametraders Modbury Heights",
+     "he": "Gametraders Modbury Heights"
+    },
+    "url": "https://www.gametradersinglefarm.com.au/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: website@gametradersinglefarm.com.au, phone: 08 8265 7283",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gametraders-modbury",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Victory Road Collections",
+     "he": "Victory Road Collections"
+    },
+    "url": "https://victoryroadcollections.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: customerservice@victoryroadcollections.com",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "victory-road-collections",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ADC Blackfire Entertainment",
+     "he": "ADC Blackfire Entertainment"
+    },
+    "url": "https://www.blackfire.eu/en-gb/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: info@blackfire.eu, phone: +49 2102 30592 0",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "blackfire",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "recheck": [],
+  "credibility": [
+   {
+    "title": {
+     "en": "Southern Hobby Distribution",
+     "he": "Southern Hobby Distribution"
+    },
+    "url": "https://www.southernhobby.com/",
+    "change": {
+     "field": "credibility",
+     "before": "78",
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "southern-hobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kelz0r",
+     "he": "Kelz0r"
+    },
+    "url": "https://www.kelz0r.dk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "66",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "kelz0r-dk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamer's Empyrean",
+     "he": "Gamer's Empyrean"
+    },
+    "url": "https://gamersempyrean.com/",
+    "change": {
+     "field": "credibility",
+     "before": "87",
+     "after": "88",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "gamers-empyrean",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "2 Degree Studio",
+     "he": "2 Degree Studio"
+    },
+    "url": "https://www.2degreestudio.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "2-degree-studio",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CarteMagic",
+     "he": "CarteMagic"
+    },
+    "url": "https://www.cartemagic.com/",
+    "change": {
+     "field": "credibility",
+     "before": "83",
+     "after": "82",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "carte-magic-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Market",
+     "he": "TCG Market"
+    },
+    "url": "https://www.tcg-market.it/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "59",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcg-market-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "RGFK",
+     "he": "RGFK"
+    },
+    "url": "https://rgfk.pl/",
+    "change": {
+     "field": "credibility",
+     "before": "89",
+     "after": "96",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "rgfk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brints Collectibles",
+     "he": "Brints Collectibles"
+    },
+    "url": "https://brintsco.com/",
+    "change": {
+     "field": "credibility",
+     "before": "89",
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "brints",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Master of Games",
+     "he": "Master of Games"
+    },
+    "url": "https://masterofgames.es/",
+    "change": {
+     "field": "credibility",
+     "before": "73",
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "master-of-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Llibreria Kritik",
+     "he": "Llibreria Kritik"
+    },
+    "url": "https://www.llibreriakritik.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "79",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "kritik",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gametraders Modbury Heights",
+     "he": "Gametraders Modbury Heights"
+    },
+    "url": "https://www.gametradersinglefarm.com.au/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "79",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "gametraders-modbury",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "House of Cards and Figures",
+     "he": "House of Cards and Figures"
+    },
+    "url": "https://cardsandfigures.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "house-of-cards-and-figures",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gaming Galaxy",
+     "he": "Gaming Galaxy"
+    },
+    "url": "https://ggalaxy.gr/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "98",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "gaming-galaxy-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Crystal Lotus",
+     "he": "Crystal Lotus"
+    },
+    "url": "https://crystallotus.eu/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "crystal-lotus-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Metagame",
+     "he": "Metagame"
+    },
+    "url": "https://www.metagames.hu/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "metagame-hu",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BesCards",
+     "he": "BesCards"
+    },
+    "url": "https://www.bescards.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "79",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "bescards-nl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Trader-Online",
+     "he": "Trader-Online"
+    },
+    "url": "https://trader-online.de/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "trader-online-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Magic Madhouse",
+     "he": "Magic Madhouse"
+    },
+    "url": "https://magicmadhouse.co.uk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "magic-madhouse",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kelz0r",
+     "he": "Kelz0r"
+    },
+    "url": "https://ie.trustpilot.com/review/www.kelz0r.dk",
+    "change": {
+     "field": "flag",
+     "before": null,
+     "after": "complaints",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "kelz0r-dk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zenpan Japan",
+     "he": "Zenpan Japan"
+    },
+    "url": "https://zenpan-japan.com/",
+    "change": {
+     "field": "credibility",
+     "before": "74",
+     "after": "69",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "zenpan-japan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyLink Japan",
+     "he": "HobbyLink Japan"
+    },
+    "url": "https://www.hlj.com/",
+    "change": {
+     "field": "credibility",
+     "before": "73",
+     "after": "69",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbylink-japan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "LorenZone",
+     "he": "LorenZone"
+    },
+    "url": "https://lorenzone.fr/",
+    "change": {
+     "field": "credibility",
+     "before": "82",
+     "after": "69",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "lorenzone",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Funside",
+     "he": "Funside"
+    },
+    "url": "https://funside.it/",
+    "change": {
+     "field": "credibility",
+     "before": "81",
+     "after": "69",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "funside-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kabenzots",
+     "he": "Kabenzots"
+    },
+    "url": "https://kabenzots.com/",
+    "change": {
+     "field": "credibility",
+     "before": "78",
+     "after": "69",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kabenzots-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Najáda",
+     "he": "Najáda"
+    },
+    "url": "https://www.najada.games/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "98",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "najada-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mazeek",
+     "he": "Mazeek"
+    },
+    "url": "https://mazeek.it/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "mazeek",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kabenzots",
+     "he": "Kabenzots"
+    },
+    "url": "https://kabenzots.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "78",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "kabenzots-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Victory Road Collections",
+     "he": "Victory Road Collections"
+    },
+    "url": "https://victoryroadcollections.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "72",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "victory-road-collections",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Isle of Games",
+     "he": "Isle of Games"
+    },
+    "url": "https://isleofgamesaz.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "85",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "isle-of-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Southern Hobby Distribution",
+     "he": "Southern Hobby Distribution"
+    },
+    "url": "https://www.southernhobby.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "78",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "southern-hobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ADC Blackfire Entertainment",
+     "he": "ADC Blackfire Entertainment"
+    },
+    "url": "https://www.blackfire.eu/en-gb/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "37",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "blackfire",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CarteMagic",
+     "he": "CarteMagic"
+    },
+    "url": "https://www.cartemagic.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "83",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "carte-magic-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dragon Eye Gaming",
+     "he": "Dragon Eye Gaming"
+    },
+    "url": "https://dragoneyegaming.net/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "77",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "dragon-eye-gaming",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Many Realms",
+     "he": "Many Realms"
+    },
+    "url": "https://manyrealms.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "84",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "many-realms",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Master of Games",
+     "he": "Master of Games"
+    },
+    "url": "https://masterofgames.es/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "73",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "master-of-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Comic Stores",
+     "he": "Comic Stores"
+    },
+    "url": "https://comicstores.es/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "81",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "comic-stores-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "israel": [
+   {
+    "title": {
+     "en": "Supermarket del Fumetto",
+     "he": "Supermarket del Fumetto"
+    },
+    "url": "https://www.supermarketdelfumetto.it/termini-di-servizio",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "supermarket-del-fumetto",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Pull House",
+     "he": "Pull House"
+    },
+    "url": "https://www.pullhouse.it/meta.json",
+    "change": {
+     "field": "israel",
+     "before": "inquiry",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "pull-house-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rainbow Collectibles",
+     "he": "Rainbow Collectibles"
+    },
+    "url": "https://www.rainbowcollectibles.eu/meta.json",
+    "change": {
+     "field": "israel",
+     "before": "inquiry",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "rainbow-collectibles-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oasis Games",
+     "he": "Oasis Games"
+    },
+    "url": "https://www.oasisgames.cl/meta.json",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "oasis-games-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gametraders Modbury Heights",
+     "he": "Gametraders Modbury Heights"
+    },
+    "url": "https://www.gametradersinglefarm.com.au/meta.json",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "gametraders-modbury",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamersphere",
+     "he": "Gamersphere"
+    },
+    "url": "https://gamersphere.nz/meta.json",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "gamersphere-nz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Blink Gift Station",
+     "he": "Blink Gift Station"
+    },
+    "url": "https://blinkgiftstation.com/meta.json",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "blink-gift-station",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gold Sliver",
+     "he": "Gold Sliver"
+    },
+    "url": "https://www.goldsliver.cl/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "gold-sliver-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dyskeu",
+     "he": "Dyskeu"
+    },
+    "url": "https://dyskeu.cl/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "dyskeu-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ROCKETS Cardshop & Coffee",
+     "he": "ROCKETS Cardshop & Coffee"
+    },
+    "url": "https://rocketstcg.com/politicas/pago-y-envio",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "rockets-tcg-mx",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "FpvFaster",
+     "he": "FpvFaster"
+    },
+    "url": "https://www.fpvfaster.com.au/meta.json",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "confirmed",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "fpvfaster",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Green Gate Hobbies",
+     "he": "Green Gate Hobbies"
+    },
+    "url": "https://shop.greengatehobbies.com/meta.json",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "green-gate-hobbies",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "policies": [
+   {
+    "title": {
+     "en": "Southern Hobby Distribution",
+     "he": "Southern Hobby Distribution"
+    },
+    "url": "https://www.southernhobby.com/cpg8/customer-care/pg45/shipping-delivery/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "cash_on_delivery",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "southern-hobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Shumiya",
+     "he": "Shumiya"
+    },
+    "url": "https://shumiya.com.hk/pages/shopping-notice",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "shumiya",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Shumiya",
+     "he": "Shumiya"
+    },
+    "url": "https://shumiya.com.hk/pages/shopping-notice",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer, card, other, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "shumiya",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Shumiya",
+     "he": "Shumiya"
+    },
+    "url": "https://shumiya.com.hk/pages/shopping-notice",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "A confirmed order cannot be changed or returned.",
+     "before_he": null,
+     "after_he": "אי אפשר לשנות או להחזיר הזמנה שאושרה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "shumiya",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Supermarket del Fumetto",
+     "he": "Supermarket del Fumetto"
+    },
+    "url": "https://www.supermarketdelfumetto.it/termini-di-servizio",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "supermarket-del-fumetto",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Supermarket del Fumetto",
+     "he": "Supermarket del Fumetto"
+    },
+    "url": "https://www.supermarketdelfumetto.it/termini-di-servizio",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "Delivery inside Italy costs EUR 6, and is free from EUR 35.",
+     "before_he": null,
+     "after_he": "משלוח בתוך איטליה עולה 6 אירו, וחינם החל מ-35 אירו.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "supermarket-del-fumetto",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Pull House",
+     "he": "Pull House"
+    },
+    "url": "https://www.pullhouse.it/meta.json",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "pull-house-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rainbow Collectibles",
+     "he": "Rainbow Collectibles"
+    },
+    "url": "https://www.rainbowcollectibles.eu/meta.json",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "rainbow-collectibles-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rainbow Collectibles",
+     "he": "Rainbow Collectibles"
+    },
+    "url": "https://www.rainbowcollectibles.eu/pages/spedizioni",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "Delivery inside Italy costs EUR 7, and is free above EUR 69. This page speaks only of Italy.",
+     "before_he": null,
+     "after_he": "משלוח בתוך איטליה עולה 7 אירו, וחינם מעל 69 אירו. הדף הזה מדבר רק על איטליה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "rainbow-collectibles-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "MY HOBBY",
+     "he": "MY HOBBY"
+    },
+    "url": "https://www.myhobby.com.my/pages/payment-and-shipping-policy",
+    "change": {
+     "field": "payments",
+     "before": "bank_transfer",
+     "after": "bank_transfer, card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "my-hobby-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "MY HOBBY",
+     "he": "MY HOBBY"
+    },
+    "url": "https://www.myhobby.com.my/pages/payment-and-shipping-policy",
+    "change": {
+     "field": "deposit",
+     "before": "The deposit is MYR 100 for a box and MYR 1,000 for a case.",
+     "after": "The deposit is lost if the balance is not paid within 7 business days of the notice that the goods arrived.",
+     "before_he": "המקדמה היא 100 רינגיט לבוקס ו-1,000 רינגיט לקייס.",
+     "after_he": "המקדמה אובדת אם היתרה לא משולמת בתוך 7 ימי עסקים מההודעה שהסחורה הגיעה.",
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "my-hobby-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oasis Games",
+     "he": "Oasis Games"
+    },
+    "url": "https://www.oasisgames.cl/meta.json",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oasis-games-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oasis Games",
+     "he": "Oasis Games"
+    },
+    "url": "https://www.oasisgames.cl/meta.json",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "Chilexpress, Correos de Chile, Starken",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oasis-games-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Stalozaidimai.EU",
+     "he": "Stalozaidimai.EU"
+    },
+    "url": "https://www.stalozaidimai.eu/en/terms",
+    "change": {
+     "field": "payments",
+     "before": "card",
+     "after": "bank_transfer, card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "stalozaidimai",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "2 Degree Studio",
+     "he": "2 Degree Studio"
+    },
+    "url": "https://www.2degreestudio.com/about/terms",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "A pre-order gets an approximate arrival date and ships after the goods reach its Hong Kong office.",
+     "before_he": null,
+     "after_he": "להזמנה מוקדמת ניתן תאריך הגעה משוער, והיא נשלחת אחרי שהסחורה מגיעה למשרד שלה בהונג קונג.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "2-degree-studio",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "2 Degree Studio",
+     "he": "2 Degree Studio"
+    },
+    "url": "https://www.2degreestudio.com/about/terms",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "If the full order does not arrive by the expected date, the buyer can ask to cancel it and get back everything paid.",
+     "before_he": null,
+     "after_he": "אם ההזמנה לא מגיעה במלואה עד המועד הצפוי, הקונה יכול לבקש לבטל אותה ולקבל בחזרה את כל מה ששילם.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "2-degree-studio",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Market",
+     "he": "TCG Market"
+    },
+    "url": "https://www.tcg-market.it/",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcg-market-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Market",
+     "he": "TCG Market"
+    },
+    "url": "https://www.tcg-market.it/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "apple_pay, bank_transfer, card, google_pay, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcg-market-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Market",
+     "he": "TCG Market"
+    },
+    "url": "https://www.tcg-market.it/terms-and-conditions/",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "A pre-order binds the buyer at checkout, while its date and quantity may change or the item may not be produced. These changes do not count as defects.",
+     "before_he": null,
+     "after_he": "הזמנה מוקדמת מחייבת את הקונה כבר בקופה, אבל התאריך והכמות יכולים להשתנות, וייתכן שהמוצר לא ייוצר. שינויים כאלה לא נחשבים פגם.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcg-market-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TCG Market",
+     "he": "TCG Market"
+    },
+    "url": "https://www.tcg-market.it/terms-and-conditions/",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A consumer can withdraw within 14 days of getting the goods. The refund includes standard delivery and is paid within 14 days of the notice; the buyer pays for the return.",
+     "before_he": null,
+     "after_he": "לקוח פרטי יכול להתחרט בתוך 14 יום מקבלת המוצר. ההחזר כולל את המשלוח הרגיל ומשולם בתוך 14 יום מההודעה, והקונה משלם על ההחזרה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcg-market-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gametraders Modbury Heights",
+     "he": "Gametraders Modbury Heights"
+    },
+    "url": "https://www.gametradersinglefarm.com.au/meta.json",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "verified",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gametraders-modbury",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamersphere",
+     "he": "Gamersphere"
+    },
+    "url": "https://gamersphere.nz/meta.json",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gamersphere-nz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Blink Gift Station",
+     "he": "Blink Gift Station"
+    },
+    "url": "https://blinkgiftstation.com/meta.json",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "blink-gift-station",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "KawaiiSenpaiBoutique",
+     "he": "KawaiiSenpaiBoutique"
+    },
+    "url": "https://kawaiisenpaiboutique.com/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Goods can be returned within 14 days if they are as new; the buyer pays the return. A pre-order can be cancelled only when the shop cannot supply it.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר סחורה תוך 14 יום אם היא במצב חדש, והקונה משלם על ההחזרה. הזמנה מוקדמת אפשר לבטל רק אם החנות לא יכולה לספק אותה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kawaiisenpai-boutique",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dyskeu",
+     "he": "Dyskeu"
+    },
+    "url": "https://dyskeu.cl/terminos-y-condiciones-de-uso/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer, other",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "dyskeu-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dyskeu",
+     "he": "Dyskeu"
+    },
+    "url": "https://dyskeu.cl/reembolso_devoluciones/",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "A pre-order cannot be cancelled, also when the release is late.",
+     "before_he": null,
+     "after_he": "אי אפשר לבטל הזמנה מוקדמת, גם כשההשקה מתעכבת.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "dyskeu-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dyskeu",
+     "he": "Dyskeu"
+    },
+    "url": "https://dyskeu.cl/reembolso_devoluciones/",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "New or sealed goods can be returned within ten days. The shop pays the return only when the mistake is its own.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר חדש או אטום תוך עשרה ימים. החנות משלמת על ההחזרה רק כשהטעות שלה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "dyskeu-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ROCKETS Cardshop & Coffee",
+     "he": "ROCKETS Cardshop & Coffee"
+    },
+    "url": "https://rocketstcg.com/politicas/pago-y-envio",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "MXN 250 an order inside Mexico.",
+     "before_he": null,
+     "after_he": "250 פזו מקסיקני להזמנה בתוך מקסיקו.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "rockets-tcg-mx",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ROCKETS Cardshop & Coffee",
+     "he": "ROCKETS Cardshop & Coffee"
+    },
+    "url": "https://rocketstcg.com/politicas/pago-y-envio",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "rockets-tcg-mx",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ROCKETS Cardshop & Coffee",
+     "he": "ROCKETS Cardshop & Coffee"
+    },
+    "url": "https://rocketstcg.com/politicas/pago-y-envio",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A refund of a paid order is decided case by case, by the stock and the state of the delivery.",
+     "before_he": null,
+     "after_he": "החזר על הזמנה ששולמה נשקל בכל מקרה לגופו, לפי המלאי ומצב המשלוח.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "rockets-tcg-mx",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brints Collectibles",
+     "he": "Brints Collectibles"
+    },
+    "url": "https://brintsco.com/policies/subscription-policy",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "A pre-order can be cancelled for a full refund until the shop confirms its allocation. After that it may refuse.",
+     "before_he": null,
+     "after_he": "אפשר לבטל הזמנה מוקדמת בהחזר מלא עד שהחנות מאשרת את ההקצאה. אחרי זה היא רשאית לסרב.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "brints",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brints Collectibles",
+     "he": "Brints Collectibles"
+    },
+    "url": "https://brintsco.com/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Approved refunds are normally sent within ten business days, to the original payment method.",
+     "before_he": null,
+     "after_he": "החזרים שאושרו נשלחים בדרך כלל בתוך עשרה ימי עסקים, לאמצעי התשלום המקורי.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "brints",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "FpvFaster",
+     "he": "FpvFaster"
+    },
+    "url": "https://www.fpvfaster.com.au/meta.json",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "verified",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "fpvfaster",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Green Gate Hobbies",
+     "he": "Green Gate Hobbies"
+    },
+    "url": "https://shop.greengatehobbies.com/meta.json",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "green-gate-hobbies",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Krucis Games",
+     "he": "Krucis Games"
+    },
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer, card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "krucis-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Krucis Games",
+     "he": "Krucis Games"
+    },
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "Pre-orders are paid when ordering. If the product cannot be supplied, the refund is full.",
+     "before_he": null,
+     "after_he": "הזמנה מוקדמת משולמת בזמן ההזמנה. אם אי אפשר לספק את המוצר, ההחזר מלא.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "krucis-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Krucis Games",
+     "he": "Krucis Games"
+    },
+    "url": "https://krucisgames.es/terminos-y-condiciones",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A buyer may withdraw within 14 days of delivery.",
+     "before_he": null,
+     "after_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "krucis-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Blink Gift Station",
+     "he": "Blink Gift Station"
+    },
+    "url": "https://blinkgiftstation.com/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "blink-gift-station",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "MY HOBBY",
+     "he": "MY HOBBY"
+    },
+    "url": "https://www.myhobby.com.my/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "my-hobby-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gold Sliver",
+     "he": "Gold Sliver"
+    },
+    "url": "https://www.goldsliver.cl/",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "gold-sliver-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mi Dulce Japón",
+     "he": "Mi Dulce Japón"
+    },
+    "url": "https://www.midulcejapon.com/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "mi-dulce-japon",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gaming Galaxy",
+     "he": "Gaming Galaxy"
+    },
+    "url": "https://ggalaxy.gr/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gaming-galaxy-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gaming Galaxy",
+     "he": "Gaming Galaxy"
+    },
+    "url": "https://ggalaxy.gr/epistrofes",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "An order can be cancelled by phone before it ships.",
+     "before_he": null,
+     "after_he": "אפשר לבטל הזמנה בטלפון לפני שהיא נשלחת.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gaming-galaxy-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gaming Galaxy",
+     "he": "Gaming Galaxy"
+    },
+    "url": "https://ggalaxy.gr/epistrofes",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Returns are accepted within 14 days of delivery, unopened and unused.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר סגור שלא נעשה בו שימוש בתוך 14 יום מהמסירה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gaming-galaxy-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Metagame",
+     "he": "Metagame"
+    },
+    "url": "https://www.metagames.hu/szallitas",
+    "change": {
+     "field": "payments",
+     "before": "card",
+     "after": "bank_transfer, card, cash_on_delivery",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "metagame-hu",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Metagame",
+     "he": "Metagame"
+    },
+    "url": "https://www.metagames.hu/aszf",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "An order can be cancelled for free before it ships.",
+     "before_he": null,
+     "after_he": "אפשר לבטל הזמנה בחינם לפני שהיא נשלחת.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "metagame-hu",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Metagame",
+     "he": "Metagame"
+    },
+    "url": "https://www.metagames.hu/aszf",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A buyer may withdraw within 14 days of delivery.",
+     "before_he": null,
+     "after_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "metagame-hu",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Red Goblin",
+     "he": "Red Goblin"
+    },
+    "url": "https://redgoblin.ro/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Unopened items bought online can be returned within 14 days. For opened, unused items 70% is refunded.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר סגור שנקנה באתר בתוך 14 יום. על מוצר שנפתח ולא נעשה בו שימוש מוחזרים 70%.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "red-goblin-ro",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Trader-Online",
+     "he": "Trader-Online"
+    },
+    "url": "https://trader-online.de/en/right-of-withdrawal/",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A buyer may withdraw within 14 days of delivery.",
+     "before_he": null,
+     "after_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "trader-online-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Najáda",
+     "he": "Najáda"
+    },
+    "url": "https://www.najada.games/",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "najada-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Najáda",
+     "he": "Najáda"
+    },
+    "url": "https://www.najada.games/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "najada-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mega Comics",
+     "he": "Mega Comics"
+    },
+    "url": "https://megacomics.eu/termini-e-condizioni-di-vendita-del-servizio-di-vendita-on-line/",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "mega-comics-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mega Comics",
+     "he": "Mega Comics"
+    },
+    "url": "https://megacomics.eu/termini-e-condizioni-di-vendita-del-servizio-di-vendita-on-line/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "mega-comics-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mega Comics",
+     "he": "Mega Comics"
+    },
+    "url": "https://megacomics.eu/termini-e-condizioni-di-vendita-del-servizio-di-vendita-on-line/",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A buyer may withdraw within 30 days of receiving the last item. Shipping is not refunded.",
+     "before_he": null,
+     "after_he": "אפשר להתחרט בתוך 30 יום מקבלת המוצר האחרון. דמי המשלוח לא מוחזרים.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "mega-comics-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Supermarket del Fumetto",
+     "he": "Supermarket del Fumetto"
+    },
+    "url": "https://www.supermarketdelfumetto.it/termini-di-servizio",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A buyer may withdraw within 14 days of delivery, and also before delivery. The refund includes standard shipping.",
+     "before_he": null,
+     "after_he": "אפשר להתחרט בתוך 14 יום מהמסירה, וגם לפניה. ההחזר כולל משלוח רגיל.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "supermarket-del-fumetto",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mazeek",
+     "he": "Mazeek"
+    },
+    "url": "https://mazeek.it/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "mazeek",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mazeek",
+     "he": "Mazeek"
+    },
+    "url": "https://mazeek.it/pages/spedizioni",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Returns are accepted within 14 days of delivery, after the shop approves them. Shipping costs are deducted.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר בתוך 14 יום מהמסירה, אחרי אישור של החנות. דמי המשלוח מנוכים מההחזר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "mazeek",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Pull House",
+     "he": "Pull House"
+    },
+    "url": "https://www.pullhouse.it/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "pull-house-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Pull House",
+     "he": "Pull House"
+    },
+    "url": "https://www.pullhouse.it/policies/refund-policy",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "A paid pre-order cannot be changed or cancelled before it ships.",
+     "before_he": null,
+     "after_he": "אי אפשר לשנות או לבטל הזמנה מוקדמת ששולמה לפני שהיא נשלחת.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "pull-house-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Pull House",
+     "he": "Pull House"
+    },
+    "url": "https://www.pullhouse.it/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A buyer may withdraw within 14 days of delivery.",
+     "before_he": null,
+     "after_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "pull-house-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rainbow Collectibles",
+     "he": "Rainbow Collectibles"
+    },
+    "url": "https://www.rainbowcollectibles.eu/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "rainbow-collectibles-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rainbow Collectibles",
+     "he": "Rainbow Collectibles"
+    },
+    "url": "https://www.rainbowcollectibles.eu/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Unused, unopened items can be returned within 14 days of purchase. The refund is paid within 5 working days.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר סגור שלא נעשה בו שימוש בתוך 14 יום מהקנייה. ההחזר משולם בתוך 5 ימי עבודה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "rainbow-collectibles-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TradingTCG",
+     "he": "TradingTCG"
+    },
+    "url": "https://tradingtcg.com/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tradingtcg-pt",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TradingTCG",
+     "he": "TradingTCG"
+    },
+    "url": "https://tradingtcg.com/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "An unaltered item can be returned within 14 days. Shipping is deducted.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר שלא נפתח ולא השתנה בתוך 14 יום. דמי המשלוח מנוכים.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tradingtcg-pt",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Team Samuringer",
+     "he": "Team Samuringer"
+    },
+    "url": "https://www.team-samuringer.com/policies/legal-notice",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "team-samuringer",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Team Samuringer",
+     "he": "Team Samuringer"
+    },
+    "url": "https://www.team-samuringer.com/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A buyer may withdraw within 14 days of delivery.",
+     "before_he": null,
+     "after_he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "team-samuringer",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kabenzots",
+     "he": "Kabenzots"
+    },
+    "url": "https://kabenzots.com/sobre-nosotros/metodos-de-pago/",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "kabenzots-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kabenzots",
+     "he": "Kabenzots"
+    },
+    "url": "https://kabenzots.com/condiciones-de-reserva-y-compra/",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "Pre-orders are paid in full when ordering.",
+     "before_he": null,
+     "after_he": "הזמנה מוקדמת משולמת במלואה בזמן ההזמנה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kabenzots-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kabenzots",
+     "he": "Kabenzots"
+    },
+    "url": "https://kabenzots.com/condiciones-de-reserva-y-compra/",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "A cancelled pre-order is first offered a voucher valid for one year, and the shop may refuse the cancellation.",
+     "before_he": null,
+     "after_he": "על ביטול הזמנה מוקדמת מוצע קודם שובר לשנה, והחנות יכולה לסרב לביטול.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kabenzots-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "FpvFaster",
+     "he": "FpvFaster"
+    },
+    "url": "https://www.fpvfaster.com.au/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "fpvfaster",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "FpvFaster",
+     "he": "FpvFaster"
+    },
+    "url": "https://www.fpvfaster.com.au/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "An unopened item can be returned if the shop is told within 7 days. A refund to the card has 3% deducted; store credit is in full.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר סגור אם מודיעים בתוך 7 ימים. מהחזר לכרטיס מנוכים 3%, וזיכוי בחנות הוא מלא.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "fpvfaster",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Everson Emporium",
+     "he": "Everson Emporium"
+    },
+    "url": "https://eetcg.com.au/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "everson-emporium",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Everson Emporium",
+     "he": "Everson Emporium"
+    },
+    "url": "https://eetcg.com.au/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A refund for a change of mind may be offered within 15 days, with proof of purchase.",
+     "before_he": null,
+     "after_he": "החזר על חרטה אפשרי בתוך 15 יום, עם הוכחת קנייה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "everson-emporium",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gametraders Modbury Heights",
+     "he": "Gametraders Modbury Heights"
+    },
+    "url": "https://www.gametradersinglefarm.com.au/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "gametraders-modbury",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gametraders Modbury Heights",
+     "he": "Gametraders Modbury Heights"
+    },
+    "url": "https://www.gametradersinglefarm.com.au/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A sealed, new item can be sent back within 14 days of purchase. Faults should be reported within 30 days.",
+     "before_he": null,
+     "after_he": "מוצר חדש וסגור אפשר להחזיר בתוך 14 יום מהקנייה. על תקלה צריך לדווח בתוך 30 יום.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gametraders-modbury",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamersphere",
+     "he": "Gamersphere"
+    },
+    "url": "https://gamersphere.nz/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "gamersphere-nz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamersphere",
+     "he": "Gamersphere"
+    },
+    "url": "https://gamersphere.nz/policies/refund-policy",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "An order can be cancelled within one hour.",
+     "before_he": null,
+     "after_he": "אפשר לבטל הזמנה בתוך שעה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gamersphere-nz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Victory Road Collections",
+     "he": "Victory Road Collections"
+    },
+    "url": "https://victoryroadcollections.com/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Trading cards and sealed card products cannot be returned. Damaged or wrong items must be reported at once.",
+     "before_he": null,
+     "after_he": "אי אפשר להחזיר קלפים ומוצרי קלפים סגורים. על מוצר פגום או שגוי צריך לדווח מיד.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "victory-road-collections",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Isle of Games",
+     "he": "Isle of Games"
+    },
+    "url": "https://isleofgamesaz.com/pages/return-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Returns within 30 days with a receipt, if the item can still be sold. A 10% fee applies when the packaging was opened but the contents were not.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר בתוך 30 יום עם קבלה, אם עדיין אפשר למכור את המוצר. אם האריזה נפתחה והתכולה לא, מנוכים 10%.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "isle-of-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oasis Games",
+     "he": "Oasis Games"
+    },
+    "url": "https://www.oasisgames.cl/policies/terms-of-service",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oasis-games-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oasis Games",
+     "he": "Oasis Games"
+    },
+    "url": "https://www.oasisgames.cl/policies/terms-of-service",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "Pre-orders cannot be cancelled, and a delay by the maker is not a reason for a refund.",
+     "before_he": null,
+     "after_he": "אי אפשר לבטל הזמנה מוקדמת, ועיכוב אצל היצרן לא מזכה בהחזר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oasis-games-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Oasis Games",
+     "he": "Oasis Games"
+    },
+    "url": "https://www.oasisgames.cl/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Sealed items bought online can be returned within 10 days. Pre-orders, single cards and booster packs cannot.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר סגור שנקנה באתר בתוך 10 ימים, אבל לא הזמנות מוקדמות, קלפים בודדים וחבילות בוסטר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "oasis-games-cl",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ADC Blackfire Entertainment",
+     "he": "ADC Blackfire Entertainment"
+    },
+    "url": "https://www.blackfire.eu/de-de/faq",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "blackfire",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ADC Blackfire Entertainment",
+     "he": "ADC Blackfire Entertainment"
+    },
+    "url": "https://www.blackfire.eu/de-de/faq",
+    "change": {
+     "field": "wholesale_account",
+     "before": "Retailers are asked to register with Blackfire.",
+     "after": "Sells to businesses only. A new customer must buy for at least EUR 5,000 within 6 months.",
+     "before_he": "קמעונאים מתבקשים להירשם ל-Blackfire.",
+     "after_he": "מוכרת לעסקים בלבד. לקוח חדש צריך לקנות ב-5,000 אירו לפחות בתוך 6 חודשים.",
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "blackfire",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CarteMagic",
+     "he": "CarteMagic"
+    },
+    "url": "https://www.cartemagic.com/ordini-resi-e-garanzia-legale/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer, cash_on_delivery",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "carte-magic-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CarteMagic",
+     "he": "CarteMagic"
+    },
+    "url": "https://www.cartemagic.com/ordini-resi-e-garanzia-legale/",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A buyer may withdraw within 14 days of delivery and send the goods back within another 14.",
+     "before_he": null,
+     "after_he": "אפשר להתחרט בתוך 14 יום מהמסירה, ולהחזיר את המוצר בתוך 14 יום נוספים.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "carte-magic-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Victory Road Collections",
+     "he": "Victory Road Collections"
+    },
+    "url": "https://victoryroadcollections.com/",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "victory-road-collections",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "official": [],
+  "deadlines": [],
+  "issues": []
+ },
+ "coverage": {
+  "listing": {
+   "total": 210,
+   "checked": 26,
+   "verified": 26,
+   "failed": 2,
+   "pending": 147,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "shipping": {
+   "total": 275,
+   "checked": 29,
+   "verified": 29,
+   "failed": 0,
+   "pending": 48,
+   "manual": 59,
+   "unauthorized": 59
+  },
+  "payments": {
+   "total": 275,
+   "checked": 38,
+   "verified": 38,
+   "failed": 0,
+   "pending": 66,
+   "manual": 59,
+   "unauthorized": 59
+  },
+  "reviews": {
+   "total": 275,
+   "checked": 67,
+   "verified": 67,
+   "failed": 0,
+   "pending": 6,
+   "manual": 59,
+   "unauthorized": 59
+  },
+  "contact": {
+   "total": 275,
+   "checked": 42,
+   "verified": 42,
+   "failed": 0,
+   "pending": 33,
+   "manual": 59,
+   "unauthorized": 59
+  },
+  "product": {
+   "total": 110,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 110,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "msrp": {
+   "total": 78,
+   "checked": 9,
+   "verified": 9,
+   "failed": 0,
+   "pending": 69,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "event": {
+   "total": 8,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 8,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "channel": {
+   "total": 29,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 0,
+   "manual": 19,
+   "unauthorized": 17
+  }
+ }
+}

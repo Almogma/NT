@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:hobby-genki/playmat-arriving-ja/accessory",
+ "title": {
+  "en": "Official Playmat -Arriving in 2027- accessory at Hobby-Genki",
+  "he": "Official Playmat -Arriving in 2027- accessory ב-Hobby-Genki"
+ },
+ "url": "https://hobby-genki.com/en/naruto-series/107738-naruto-card-game-official-playmat-arriving-2027-.html",
+ "supplier": "hobby-genki",
+ "product": "playmat-arriving-ja",
+ "unit": "accessory",
+ "updated_at": "2026-12-30T10:28:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://hobby-genki.com/en/naruto-series/107738-naruto-card-game-official-playmat-arriving-2027-.html",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "JPY 4,550",
+    "he": null,
+    "amount": {
+     "minor": 4550,
+     "currency": "JPY"
+    },
+    "url": "https://hobby-genki.com/en/naruto-series/107738-naruto-card-game-official-playmat-arriving-2027-.html",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "f4838fcbfff02477"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO Card Game Official Playmat -Arriving 2027-",
+    "he": null,
+    "amount": null,
+    "url": "https://hobby-genki.com/en/naruto-series/107738-naruto-card-game-official-playmat-arriving-2027-.html",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "82059a320fc5a191"
+   }
+  ]
+ }
+}

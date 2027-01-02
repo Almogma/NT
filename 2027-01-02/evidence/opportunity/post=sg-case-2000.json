@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "post:sg-case-2000",
+ "title": {
+  "en": "NT-01 sealed case at Carousell Singapore, Naruto TCG",
+  "he": "NT-01 קרטון סגור ב-Carousell Singapore, Naruto TCG"
+ },
+ "url": "https://www.carousell.sg/p/uen-seller-pre-order-naruto-english-bandai-card-game-enter-naruto-uzumaki-nt-01-boruto-sasuke-gaara-tcg-sakura-kakashi-pokemon-itachi-madara-obito-minato-hinata-kurama-akatsuki-jiraiya-30th-anniversary-one-piece-shikamaru-st-01-st-02-st-03-nt01-1480415911/",
+ "supplier": null,
+ "product": "nt-01-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-23T19:11:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.carousell.sg/p/uen-seller-pre-order-naruto-english-bandai-card-game-enter-naruto-uzumaki-nt-01-boruto-sasuke-gaara-tcg-sakura-kakashi-pokemon-itachi-madara-obito-minato-hinata-kurama-akatsuki-jiraiya-30th-anniversary-one-piece-shikamaru-st-01-st-02-st-03-nt01-1480415911/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-23T19:11:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "SGD 2,000.00",
+    "he": null,
+    "amount": {
+     "minor": 200000,
+     "currency": "SGD"
+    },
+    "url": "https://www.carousell.sg/p/uen-seller-pre-order-naruto-english-bandai-card-game-enter-naruto-uzumaki-nt-01-boruto-sasuke-gaara-tcg-sakura-kakashi-pokemon-itachi-madara-obito-minato-hinata-kurama-akatsuki-jiraiya-30th-anniversary-one-piece-shikamaru-st-01-st-02-st-03-nt01-1480415911/",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-23T19:11:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b99cfd75332e0501"
+   }
+  ]
+ }
+}

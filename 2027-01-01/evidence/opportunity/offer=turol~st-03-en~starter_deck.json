@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:turol/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Turol Games",
+  "he": "ST-03 חפיסת התחלה ב-Turol Games"
+ },
+ "url": "https://www.turolgames.com/en/naruto-tcg/136131-naruto-card-game-gaara-st-03-beginners-deck-english",
+ "supplier": "turol",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T22:30:09.300686Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136131-naruto-card-game-gaara-st-03-beginners-deck-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T18:03:37.963106Z",
+    "last_at": "2026-12-31T22:30:09.300686Z",
+    "times": 10,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 25",
+    "run": "github:52808699810.1",
+    "last_run": "github:53048521586.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136131-naruto-card-game-gaara-st-03-beginners-deck-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 25.00",
+    "he": null,
+    "amount": {
+     "minor": 2500,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/naruto-tcg/136131-naruto-card-game-gaara-st-03-beginners-deck-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T18:03:37.963106Z",
+    "last_at": "2026-12-31T22:30:09.300686Z",
+    "times": 10,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 25",
+    "run": "github:52808699810.1",
+    "last_run": "github:53048521586.1",
+    "confidence": "medium",
+    "fingerprint": "a0c3a4d98fdfce80"
+   },
+   {
+    "value": "EUR 25.00",
+    "he": null,
+    "amount": {
+     "minor": 2500,
+     "currency": "EUR"
+    },
+    "url": "https://www.turolgames.com/en/naruto-tcg/136131-naruto-card-game-gaara-st-03-beginners-deck-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "a0c3a4d98fdfce80"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game Gaara ST-03 Beginners Deck (English)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.turolgames.com/en/naruto-tcg/136131-naruto-card-game-gaara-st-03-beginners-deck-english",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "47c7a5d75df4af32"
+   }
+  ]
+ }
+}

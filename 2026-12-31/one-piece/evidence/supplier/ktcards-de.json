@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "ktcards-de",
+ "title": {
+  "en": "KTCards",
+  "he": "KTCards"
+ },
+ "url": "https://ktcards.de/",
+ "supplier": "ktcards-de",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:26:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "The right to cancel does not cover buyers who live outside the EU.",
+    "he": "זכות הביטול לא חלה על קונים שגרים מחוץ לאיחוד האירופי.",
+    "amount": null,
+    "url": "https://ktcards.de/AGB",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:10Z",
+    "last_at": "2026-12-24T15:19:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "10ecf6a047dac22a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://ktcards.de/Versandinformationen",
+    "excerpt": "Länder: Israel, Japan, Kanada, Saudi-Arabien, Vereinigte Arabische Emirate",
+    "first_at": "2026-12-24T15:19:10Z",
+    "last_at": "2026-12-24T15:19:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4c3d627a454d2af2"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 25.90 up to EUR 300, EUR 39.90 up to EUR 500 and EUR 70.90 up to EUR 1,000.",
+    "he": "25.90 אירו עד 300 אירו, 39.90 אירו עד 500 אירו ו-70.90 אירו עד 1,000 אירו.",
+    "amount": null,
+    "url": "https://ktcards.de/Versandinformationen",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:10Z",
+    "last_at": "2026-12-24T15:19:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f11a85c01313b0fd"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "2 to 9 working days.",
+    "he": "2 עד 9 ימי עבודה.",
+    "amount": null,
+    "url": "https://ktcards.de/Versandinformationen",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:10Z",
+    "last_at": "2026-12-24T15:19:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6527766c2b272763"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer pays customs duty and import tax.",
+    "he": "הקונה משלם מכס ומיסי ייבוא.",
+    "amount": null,
+    "url": "https://ktcards.de/Versandinformationen",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:10Z",
+    "last_at": "2026-12-24T15:19:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "19ca019d0ecebdd7"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://ktcards.de/AGB",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:10Z",
+    "last_at": "2026-12-24T15:19:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes payment in advance by bank transfer.",
+    "he": "מקבלת תשלום מראש בהעברה בנקאית.",
+    "amount": null,
+    "url": "https://ktcards.de/AGB",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:10Z",
+    "last_at": "2026-12-24T15:19:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d6df79e69d89eab5"
+   }
+  ],
+  "refund": [
+   {
+    "value": "For buyers in the EU, a cancelled order is refunded within 14 days, standard shipping included. The buyer pays for the return.",
+    "he": "לקונים מהאיחוד האירופי, הזמנה שבוטלה מזוכה תוך 14 יום, כולל משלוח רגיל. הקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://ktcards.de/Widerrufsrecht",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81d10ffa7b1f6419"
+   }
+  ]
+ }
+}

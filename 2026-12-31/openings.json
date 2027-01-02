@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "needed": 5,
+ "shops": {
+  "gamers-guild-az": {
+   "zone": "America/New_York",
+   "days": 1,
+   "opened": 0,
+   "window": null,
+   "openings": [
+    {
+     "product": "nt-01-en",
+     "unit": "booster_case",
+     "after": null,
+     "at": "2026-12-23T20:02:21Z",
+     "source": "page"
+    },
+    {
+     "product": "nt-01-en",
+     "unit": "booster_box",
+     "after": null,
+     "at": "2026-12-23T19:51:40Z",
+     "source": "page"
+    },
+    {
+     "product": "dp-01-en",
+     "unit": "double_pack",
+     "after": null,
+     "at": "2026-12-23T19:48:32Z",
+     "source": "page"
+    },
+    {
+     "product": "st-01-en",
+     "unit": "starter_deck",
+     "after": null,
+     "at": "2026-12-23T19:42:39Z",
+     "source": "page"
+    },
+    {
+     "product": "st-02-en",
+     "unit": "starter_deck",
+     "after": null,
+     "at": "2026-12-23T19:41:23Z",
+     "source": "page"
+    },
+    {
+     "product": "st-03-en",
+     "unit": "starter_deck",
+     "after": null,
+     "at": "2026-12-23T19:40:14Z",
+     "source": "page"
+    }
+   ]
+  },
+  "punkouter-games": {
+   "zone": "America/New_York",
+   "days": 1,
+   "opened": 0,
+   "window": null,
+   "openings": [
+    {
+     "product": "nt-01-en",
+     "unit": "booster_box",
+     "after": null,
+     "at": "2026-12-13T14:50:14Z",
+     "source": "page"
+    }
+   ]
+  },
+  "s-games": {
+   "zone": "Europe/Vienna",
+   "days": 1,
+   "opened": 0,
+   "window": null,
+   "openings": [
+    {
+     "product": "nt-01-en",
+     "unit": "booster_box",
+     "after": null,
+     "at": "2026-12-13T16:22:50Z",
+     "source": "page"
+    }
+   ]
+  },
+  "the-one-piece-vault": {
+   "zone": "Europe/Bucharest",
+   "days": 2,
+   "opened": 0,
+   "window": null,
+   "openings": [
+    {
+     "product": "nt-01-en",
+     "unit": "booster_case",
+     "after": null,
+     "at": "2026-12-29T12:02:47Z",
+     "source": "page"
+    },
+    {
+     "product": "nt-01-en",
+     "unit": "booster_box",
+     "after": null,
+     "at": "2026-12-02T19:05:19Z",
+     "source": "page"
+    }
+   ]
+  },
+  "fantasiacards": {
+   "zone": "Europe/Berlin",
+   "days": 2,
+   "opened": 0,
+   "window": null,
+   "openings": [
+    {
+     "product": "op-09-en",
+     "unit": "booster_box",
+     "after": null,
+     "at": "2026-11-28T03:54:43Z",
+     "source": "page"
+    },
+    {
+     "product": "eb-05-en",
+     "unit": "booster_box",
+     "after": null,
+     "at": "2026-11-28T03:08:58Z",
+     "source": "page"
+    },
+    {
+     "product": "eb-03-ja",
+     "unit": "booster_box",
+     "after": null,
+     "at": "2026-10-16T16:59:47Z",
+     "source": "page"
+    }
+   ]
+  },
+  "decks-y-mazos": {
+   "zone": "America/Mexico_City",
+   "days": 1,
+   "opened": 0,
+   "window": null,
+   "openings": [
+    {
+     "product": "nt-01-en",
+     "unit": "booster_box",
+     "after": null,
+     "at": "2026-12-09T06:04:30Z",
+     "source": "page"
+    }
+   ]
+  },
+  "lorenzone": {
+   "zone": "Europe/Paris",
+   "days": 1,
+   "opened": 0,
+   "window": null,
+   "openings": [
+    {
+     "product": "st-01-en",
+     "unit": "starter_deck",
+     "after": null,
+     "at": "2026-12-16T11:32:10Z",
+     "source": "page"
+    },
+    {
+     "product": "st-02-en",
+     "unit": "starter_deck",
+     "after": null,
+     "at": "2026-12-16T11:32:10Z",
+     "source": "page"
+    },
+    {
+     "product": "nt-01-en",
+     "unit": "booster_box",
+     "after": null,
+     "at": "2026-12-16T11:32:09Z",
+     "source": "page"
+    }
+   ]
+  }
+ }
+}

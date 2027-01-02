@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "yasuee",
+ "title": {
+  "en": "Yasuee",
+  "he": "Yasuee"
+ },
+ "url": "https://yasuee.com/",
+ "supplier": "yasuee",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-01T22:28:30.691239Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled for free within 3 days. After that, before shipping, a refund to the card costs 5%.",
+    "he": "הזמנה מוקדמת אפשר לבטל בחינם תוך 3 ימים. אחר כך, לפני המשלוח, החזר לכרטיס עולה 5%.",
+    "amount": null,
+    "url": "https://yasuee.com/TermsConditions",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "high",
+    "fingerprint": "f768e12068f20190"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns within 14 days of delivery for sealed, unused items. A refund to the card costs 15% and return shipping.",
+    "he": "החזרה תוך 14 יום מהמסירה למוצר סגור ולא משומש. החזר לכרטיס עולה 15% ודמי משלוח חזרה.",
+    "amount": null,
+    "url": "https://yasuee.com/ReturnPolicy",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "high",
+    "fingerprint": "ce8ad57dd110b464"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://yasuee.com/shipping",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:30:11.226437Z",
+    "last_at": "2027-01-01T04:30:11.226437Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://yasuee.com/shipping",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:30:11.226437Z",
+    "last_at": "2027-01-01T04:30:11.226437Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "high",
+    "fingerprint": "a7482670024da054"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Inside the US from $2.99, free from $100.",
+    "he": "בתוך ארה\"ב החל מ-2.99 דולר, חינם מ-100 דולר.",
+    "amount": null,
+    "url": "https://yasuee.com/shipping",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:30:11.226437Z",
+    "last_at": "2027-01-01T04:30:11.226437Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "high",
+    "fingerprint": "7265a305357d3bd6"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "US territories and military addresses are excluded.",
+    "he": "לא נשלח לטריטוריות של ארה\"ב ולכתובות צבאיות.",
+    "amount": null,
+    "url": "https://yasuee.com/shipping",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:30:11.226437Z",
+    "last_at": "2027-01-01T04:30:11.226437Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "high",
+    "fingerprint": "07c1eb7c4f1156b4"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Every order is sent with tracking.",
+    "he": "כל הזמנה נשלחת עם מעקב.",
+    "amount": null,
+    "url": "https://yasuee.com/shipping",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:30:11.226437Z",
+    "last_at": "2027-01-01T04:30:11.226437Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "high",
+    "fingerprint": "5d98745803a94886"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://yasuee.com/shipping",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "origin": [
+   {
+    "value": "US",
+    "he": null,
+    "amount": null,
+    "url": "https://yasuee.com/shipping",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "high",
+    "fingerprint": "f85238153cb86e18"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are the only payment method its help page speaks of. A pre-order takes a deposit now and the rest when the goods arrive.",
+    "he": "כרטיס אשראי הוא אמצעי התשלום היחיד שעמוד העזרה מדבר עליו. בהזמנה מוקדמת משלמים מקדמה עכשיו ואת השאר כשהסחורה מגיעה.",
+    "amount": null,
+    "url": "https://yasuee.com/QnA",
+    "excerpt": null,
+    "first_at": "2027-01-01T22:28:30.691239Z",
+    "last_at": "2027-01-01T22:28:30.691239Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-0023",
+    "last_run": "research-20270102-0023",
+    "confidence": "high",
+    "fingerprint": "52909c7d6210f6dc"
+   }
+  ]
+ }
+}

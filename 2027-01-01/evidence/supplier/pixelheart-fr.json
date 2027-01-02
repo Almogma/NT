@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "pixelheart-fr",
+ "title": {
+  "en": "PixelHeart",
+  "he": "PixelHeart"
+ },
+ "url": "https://www.pixelheart.eu/",
+ "supplier": "pixelheart-fr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T21:12:24Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "The terms do not say when a pre-order is charged. If a product becomes unavailable, the buyer may take an equivalent or a refund within 30 days.",
+    "he": "התנאים לא אומרים מתי מחייבים על הזמנה מוקדמת. אם מוצר לא זמין, הקונה יכול לקבל מוצר דומה או החזר תוך 30 יום.",
+    "amount": null,
+    "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:12:24Z",
+    "last_at": "2026-12-28T21:12:24Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "62bbcca549c100d4"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order that is more than seven working days late can be cancelled.",
+    "he": "אפשר לבטל הזמנה שמאחרת ביותר משבעה ימי עסקים.",
+    "amount": null,
+    "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:05:00Z",
+    "last_at": "2026-12-28T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "92415f54f246ab7a"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A withdrawal is refunded within 30 days of the request, once the goods are back and checked.",
+    "he": "החזר על ביטול ניתן בתוך 30 יום מהבקשה, אחרי שהמוצר חזר ונבדק.",
+    "amount": null,
+    "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:05:00Z",
+    "last_at": "2026-12-28T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e7afe30e79c4fbd3"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pixelheart.eu/en/suspension-of-shipment-usa/",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:05:00Z",
+    "last_at": "2026-12-28T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes bank cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:05:00Z",
+    "last_at": "2026-12-28T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "265941ee0a49bc0e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:05:00Z",
+    "last_at": "2026-12-28T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank transfer.",
+    "he": "מקבלת העברה בנקאית.",
+    "amount": null,
+    "url": "https://www.pixelheart.eu/en/terms-of-sales/",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:05:00Z",
+    "last_at": "2026-12-28T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f0745a8ab2853d02"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.5 of 5, 85 reviews",
+    "he": "4.5 מתוך 5, 85 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/pixelheart.eu",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:12:24Z",
+    "last_at": "2026-12-28T21:12:24Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "530fd4754c05e5eb"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Many buyers praise fast delivery, on the promised day. Orders are packed well. Several buyers write that card pre-orders came on time or early, and one that the shop does not oversell them. One buyer says three emails asking to cancel a pre-order from August went unanswered. Buyers call its card prices far too high. The shop answers that it is not an official distributor for one publisher and buys some products above the recommended price. One buyer suspects that opened cases are resold after boxes without good cards. The shop found no matching order and denies it. A few buyers waited long for an answer or an update.",
+    "he": "קונים רבים משבחים משלוח מהיר, ביום שהובטח. ההזמנות ארוזות היטב. כמה קונים כותבים שהזמנות מוקדמות של קלפים הגיעו בזמן או לפני, ואחד כותב שהחנות לא מוכרת יותר ממה שיש לה. קונה אחד אומר ששלושה מיילים עם בקשה לבטל הזמנה מוקדמת מאוגוסט נשארו בלי מענה. קונים כותבים שמחירי הקלפים שלה גבוהים בהרבה. החנות עונה שהיא לא מפיצה רשמית של אחת החברות, ושהיא קונה חלק מהמוצרים מעל המחיר המומלץ. קונה אחד חושד שמוכרים מחדש בוקסים מקייסים שנפתחו. החנות לא מצאה הזמנה מתאימה ומכחישה. קונים בודדים חיכו הרבה זמן לתשובה או לעדכון.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/pixelheart.eu",
+    "excerpt": null,
+    "first_at": "2026-12-28T21:12:24Z",
+    "last_at": "2026-12-28T21:12:24Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8bf5eb4fb2678298"
+   }
+  ]
+ }
+}

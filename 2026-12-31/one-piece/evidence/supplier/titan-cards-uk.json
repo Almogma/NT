@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "titan-cards-uk",
+ "title": {
+  "en": "Titan Cards",
+  "he": "Titan Cards"
+ },
+ "url": "https://titancards.co.uk/",
+ "supplier": "titan-cards-uk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T10:29:39Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "The buyer can cancel an order up to one month after placing it.",
+    "he": "הקונה יכול לבטל הזמנה עד חודש אחרי שביצע אותה.",
+    "amount": null,
+    "url": "https://titancards.co.uk/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-27T06:03:00Z",
+    "last_at": "2026-12-27T06:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "531f15bcd084c6f4"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://titancards.co.uk/pages/delivery-information",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   },
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://titancards.co.uk/pages/delivery-information",
+    "excerpt": null,
+    "first_at": "2026-12-20T09:52:00Z",
+    "last_at": "2026-12-20T09:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.5 of 5, 576 reviews",
+    "he": "4.5 מתוך 5, 576 ביקורות",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/www.titancards.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-27T06:12:07Z",
+    "last_at": "2026-12-27T06:12:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b4c165f324faef4c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Most recent reviews describe fast delivery. Buyers praise the packing. Several buyers say support solved a delivery problem, in one case with a replacement. Four one star reviews from April to October 2026 are about parcels that were late or did not arrive. In two of them the shop says it refunded in full. A reviewer whose profile says Israel writes of slow delivery, missing address details and a long wait for a refund. The shop says it refunded in full. The same reviewer had to wait long for the refund.",
+    "he": "רוב הביקורות האחרונות מתארות משלוח מהיר. קונים משבחים את האריזה. כמה קונים כותבים שהשירות פתר בעיית משלוח, במקרה אחד עם מוצר חלופי. ארבע ביקורות של כוכב אחד מאפריל עד אוקטובר 2026 הן על חבילות שהתעכבו או לא הגיעו. בשתיים מהן החנות אומרת שהחזירה את כל הכסף. כותב ביקורת שבפרופיל שלו מופיעה ישראל מספר על משלוח איטי, פרטי כתובת חסרים והמתנה ארוכה להחזר. החנות אומרת שהחזירה את כל הכסף. אותו כותב המתין זמן רב להחזר.",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/www.titancards.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-27T06:12:07Z",
+    "last_at": "2026-12-27T06:12:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b8ece1a5c37cc8f1"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Shown at checkout.",
+    "he": "מוצג בקופה.",
+    "amount": null,
+    "url": "https://titancards.co.uk/pages/delivery-information",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "168108902cc1ab6e"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Usually 10 to 14 working days outside Europe. A parcel counts as late only after 28 working days.",
+    "he": "בדרך כלל 10 עד 14 ימי עסקים מחוץ לאירופה. חבילה נחשבת מאחרת רק אחרי 28 ימי עסקים.",
+    "amount": null,
+    "url": "https://titancards.co.uk/pages/delivery-information",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e75adf1cbb709654"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://titancards.co.uk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Its store data lists Visa, Mastercard, Maestro and American Express.",
+    "he": "בנתוני החנות מופיעים Visa, ‏Mastercard, ‏Maestro ו-American Express.",
+    "amount": null,
+    "url": "https://titancards.co.uk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4cf762f583bb155b"
+   }
+  ]
+ }
+}

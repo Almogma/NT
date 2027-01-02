@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:carte-magic-it/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at CarteMagic",
+  "he": "NT-01 בוקס בוסטרים ב-CarteMagic"
+ },
+ "url": "https://www.cartemagic.com/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-24-bustine-eng/",
+ "supplier": "carte-magic-it",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-25T14:41:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.cartemagic.com/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-24-bustine-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:41:00Z",
+    "last_at": "2026-12-25T14:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 149.95",
+    "he": null,
+    "amount": {
+     "minor": 14995,
+     "currency": "EUR"
+    },
+    "url": "https://www.cartemagic.com/prodotto/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-24-bustine-eng/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:41:00Z",
+    "last_at": "2026-12-25T14:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "84e82a0a8889b3c3"
+   }
+  ]
+ }
+}

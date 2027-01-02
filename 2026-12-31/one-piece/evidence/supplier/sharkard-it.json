@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "sharkard-it",
+ "title": {
+  "en": "Sharkard",
+  "he": "Sharkard"
+ },
+ "url": "https://sharkard.com/",
+ "supplier": "sharkard-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T12:03:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "If a pre-order is delayed, the buyer can wait, change it or cancel it at no cost.",
+    "he": "אם הזמנה מוקדמת מתעכבת, הקונה יכול להמתין, לשנות או לבטל בלי עלות.",
+    "amount": null,
+    "url": "https://sharkard.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:03:00Z",
+    "last_at": "2026-12-28T12:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb5fcb57ecfd0f21"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled before it is prepared or shipped, with a refund within 14 days.",
+    "he": "אפשר לבטל הזמנה לפני שהיא נארזת או נשלחת, עם החזר בתוך 14 יום.",
+    "amount": null,
+    "url": "https://sharkard.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:03:00Z",
+    "last_at": "2026-12-28T12:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0b0999b13ce9f28f"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://sharkard.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:03:00Z",
+    "last_at": "2026-12-28T12:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://sharkard.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:03:00Z",
+    "last_at": "2026-12-28T12:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is shown on the product page.",
+    "he": "PayPal מופיע בעמוד המוצר.",
+    "amount": null,
+    "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:03:00Z",
+    "last_at": "2026-12-28T12:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "59f00e51ec5191ff"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are shown on the product page.",
+    "he": "כרטיסי אשראי מופיעים בעמוד המוצר.",
+    "amount": null,
+    "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:03:00Z",
+    "last_at": "2026-12-28T12:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "336cb166b249e16b"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is shown on the product page.",
+    "he": "Klarna מופיע בעמוד המוצר.",
+    "amount": null,
+    "url": "https://sharkard.com/products/box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:03:00Z",
+    "last_at": "2026-12-28T12:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ead1120d8f4cde3c"
+   }
+  ]
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "fridam-store",
+ "title": {
+  "en": "Fridam Store",
+  "he": "Fridam Store"
+ },
+ "url": "https://fridamstore.com/",
+ "supplier": "fridam-store",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:48:36Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "It may cancel or change any pre-order because of changes by the distributor.",
+    "he": "היא רשאית לבטל או לשנות כל הזמנה מוקדמת בגלל שינויים אצל המפיץ.",
+    "amount": null,
+    "url": "https://fridamstore.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "044fa5a7dc1cf87e"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled for free within 48 hours. After that it refunds 85%.",
+    "he": "אפשר לבטל הזמנה מוקדמת בחינם תוך 48 שעות. אחרי זה היא מחזירה 85%.",
+    "amount": null,
+    "url": "https://fridamstore.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "432087916833c8ae"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Approved refunds go to the original payment method within 10 business days.",
+    "he": "החזר שאושר ניתן לאמצעי התשלום המקורי תוך 10 ימי עסקים.",
+    "amount": null,
+    "url": "https://fridamstore.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8de905503713f1e2"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://fridamstore.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://fridamstore.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.1 of 5, 28 reviews",
+    "he": "3.1 מתוך 5, 28 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/fridamstore.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "da5e2a66250271d1"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "At least nine buyers, most of them in November and December 2026, say pre-orders were cancelled or not supplied. Several buyers say the refund was slow. Several buyers, mostly from the summer of 2026, praise the packing. Several buyers praise the service.",
+    "he": "לפחות תשעה קונים, רובם מנובמבר ומדצמבר 2026, כותבים שהזמנות מוקדמות בוטלו או לא סופקו. כמה קונים כותבים שההחזר התעכב. כמה קונים, רובם מקיץ 2026, משבחים את האריזה. כמה קונים משבחים את השירות.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/fridamstore.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:48:36Z",
+    "last_at": "2026-12-26T22:48:36Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "a15645d7710c2aa8"
+   }
+  ]
+ }
+}

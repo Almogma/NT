@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:mago-nerd/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Mago Nerd",
+  "he": "NT-01 בוקס בוסטרים ב-Mago Nerd"
+ },
+ "url": "https://magonerd.com/",
+ "supplier": "mago-nerd",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-28T07:57:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://magonerd.com/",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ]
+ }
+}

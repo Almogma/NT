@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "the-lab-gamestore-gr",
+ "title": {
+  "en": "The Lab GameStore",
+  "he": "The Lab GameStore"
+ },
+ "url": "https://www.thelabgamestore.com/",
+ "supplier": "the-lab-gamestore-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T13:23:19Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled by phone within 24 hours if it has not shipped.",
+    "he": "אפשר לבטל הזמנה בטלפון בתוך 24 שעות אם עוד לא נשלחה.",
+    "amount": null,
+    "url": "https://www.thelabgamestore.com/oroi-chrisis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T19:05:00Z",
+    "last_at": "2026-12-28T19:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e7fbe41e10aed60d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "The buyer pays the postage of a return, unless the shop sent the wrong item.",
+    "he": "הקונה משלם על משלוח ההחזרה, אלא אם החנות שלחה מוצר לא נכון.",
+    "amount": null,
+    "url": "https://www.thelabgamestore.com/oroi-chrisis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T19:14:27Z",
+    "last_at": "2026-12-28T19:14:27Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2ad677d11b96ff8c"
+   },
+   {
+    "value": "Goods can be returned within 14 days of delivery, and the refund goes back the way it was paid.",
+    "he": "אפשר להחזיר מוצר בתוך 14 יום מהמסירה, וההחזר ניתן באותו אמצעי תשלום.",
+    "amount": null,
+    "url": "https://www.thelabgamestore.com/oroi-chrisis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T19:05:00Z",
+    "last_at": "2026-12-28T19:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "447c591a918c6a18"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.thelabgamestore.com/tropoi-apostolis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T19:05:00Z",
+    "last_at": "2026-12-28T19:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit and debit cards.",
+    "he": "מקבלת כרטיסי אשראי וחיוב.",
+    "amount": null,
+    "url": "https://www.thelabgamestore.com/tropoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T19:05:00Z",
+    "last_at": "2026-12-28T19:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "175a422cd2fc01f7"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes a bank deposit within 2 days of the order.",
+    "he": "מקבלת הפקדה בנקאית בתוך יומיים מההזמנה.",
+    "amount": null,
+    "url": "https://www.thelabgamestore.com/tropoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T19:05:00Z",
+    "last_at": "2026-12-28T19:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "30a4e0834fb1e034"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "5 of 5, 31 reviews",
+    "he": "5 מתוך 5, 31 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/?api=1&query=The+Lab+GameStore+Skydra",
+    "excerpt": null,
+    "first_at": "2026-12-28T19:12:00Z",
+    "last_at": "2026-12-28T19:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ef50ee9d4acc8767"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.5 of 5, 2 reviews",
+    "he": "4.5 מתוך 5, 2 ביקורות",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/14971/thelabgamestore.html",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:23:19Z",
+    "last_at": "2026-12-29T13:23:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "927def678e26c01d"
+   },
+   {
+    "value": "4.7 of 5, 3 reviews",
+    "he": "4.7 מתוך 5, 3 ביקורות",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/14971/thelabgamestore.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T19:14:27Z",
+    "last_at": "2026-12-28T19:14:27Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dfa4371448041263"
+   }
+  ]
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcghaven/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at TCG Haven",
+  "he": "ST-03 חפיסת התחלה ב-TCG Haven"
+ },
+ "url": "https://tcghaven.nl/products/naruto-card-game-gaara-st-03-beginners-deck-eng-pre-order",
+ "supplier": "tcghaven",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-30T16:29:45.828255Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-gaara-st-03-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-28T04:28:30Z",
+    "last_at": "2026-12-30T16:29:45.828255Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0423",
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 28.95",
+    "he": null,
+    "amount": {
+     "minor": 2895,
+     "currency": "EUR"
+    },
+    "url": "https://tcghaven.nl/products/naruto-card-game-gaara-st-03-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-28T04:28:30Z",
+    "last_at": "2026-12-30T16:29:45.828255Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0423",
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "a040dd16c1b7f147"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Gaara ST-03 Beginners Deck (ENG) – Pre-Order",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-gaara-st-03-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-28T04:28:30Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0423",
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "7c8ac1b80ba90f58"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "32",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-gaara-st-03-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:29:45.828255Z",
+    "last_at": "2026-12-30T16:29:45.828255Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "2115cdb6bfcfb008"
+   },
+   {
+    "value": "33",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-gaara-st-03-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:30:55.952576Z",
+    "last_at": "2026-12-29T10:30:55.952576Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1023",
+    "last_run": "research-20261229-1023",
+    "confidence": "low",
+    "fingerprint": "19b8d5c59e421f03"
+   }
+  ]
+ }
+}

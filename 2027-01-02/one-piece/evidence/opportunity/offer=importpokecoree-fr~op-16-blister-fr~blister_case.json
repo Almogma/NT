@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:importpokecoree-fr/op-16-blister-fr/blister_case",
+ "title": {
+  "en": "OP-16 case of blisters at Importpokecorée",
+  "he": "OP-16 קייס בליסטרים ב-Importpokecorée"
+ },
+ "url": "https://importpokecoree.com/produit/case-blister-one-piece-op16/",
+ "supplier": "importpokecoree-fr",
+ "product": "op-16-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-30T09:12:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://importpokecoree.com/produit/case-blister-one-piece-op16/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 167.90",
+    "he": null,
+    "amount": {
+     "minor": 16790,
+     "currency": "EUR"
+    },
+    "url": "https://importpokecoree.com/produit/case-blister-one-piece-op16/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "67a0eeba8218c7db"
+   }
+  ]
+ }
+}

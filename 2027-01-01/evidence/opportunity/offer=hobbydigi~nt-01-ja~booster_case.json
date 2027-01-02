@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:hobbydigi/nt-01-ja/booster_case",
+ "title": {
+  "en": "NT-01 sealed case at HobbyDigi",
+  "he": "NT-01 קייס סגור ב-HobbyDigi"
+ },
+ "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-stock-guaranteed",
+ "supplier": "hobbydigi",
+ "product": "nt-01-ja",
+ "unit": "booster_case",
+ "updated_at": "2026-12-29T16:29:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-stock-guaranteed",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1623",
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 6,599.90",
+    "he": null,
+    "amount": {
+     "minor": 659990,
+     "currency": "HKD"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-stock-guaranteed",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1623",
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "336db7ed35efbf68"
+   }
+  ],
+  "title": [
+   {
+    "value": "[日文版] Bandai NARUTO火影忍者卡牌遊戲 卡牌遊戲 擴充包 - NT01-漩渦鳴人登場 (原箱12盒) (保証有貨)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-stock-guaranteed",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1623",
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "953fe689bb3059c8"
+   }
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tpk-hobby-games",
+ "title": {
+  "en": "TPK Hobby & Games",
+  "he": "TPK Hobby & Games"
+ },
+ "url": "https://tpkhobbygames.com/",
+ "supplier": "tpk-hobby-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T10:32:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order payment counts as a reservation and deposit. If the supply is cut, orders are filled by date and the rest are refunded in full.",
+    "he": "תשלום על הזמנה מוקדמת נחשב שריון ומקדמה. אם האספקה מקוצצת, ההזמנות מסופקות לפי תאריך והשאר מקבלים החזר מלא.",
+    "amount": null,
+    "url": "https://tpkhobbygames.com/content/3-terminos-y-condiciones-de-uso",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "7e15569315d4cd46"
+   }
+  ],
+  "refund": [
+   {
+    "value": "14 days to return unused goods in their packaging. Refunds usually take up to 10 working days after approval.",
+    "he": "14 יום להחזרת מוצר שלא נעשה בו שימוש, באריזה שלו. ההחזר מגיע בדרך כלל עד 10 ימי עבודה אחרי האישור.",
+    "amount": null,
+    "url": "https://tpkhobbygames.com/content/31-devoluciones",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "c369b91513ee29c6"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://tpkhobbygames.com/content/1-entrega",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Correos",
+    "he": null,
+    "amount": null,
+    "url": "https://tpkhobbygames.com/content/1-entrega",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "fbbd9c0d6d95c39a"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "By weight, plus a handling fee. Free in mainland Spain from EUR 100.",
+    "he": "לפי משקל, ועוד דמי טיפול. חינם בספרד היבשתית מ-100 אירו.",
+    "amount": null,
+    "url": "https://tpkhobbygames.com/content/1-entrega",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "6da0cb0224405dc2"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Sent with a tracking number.",
+    "he": "נשלח עם מספר מעקב.",
+    "amount": null,
+    "url": "https://tpkhobbygames.com/content/1-entrega",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "036f90fef512aeca"
+   }
+  ]
+ }
+}

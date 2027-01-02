@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gameshop360-it",
+ "title": {
+  "en": "GameShop360",
+  "he": "GameShop360"
+ },
+ "url": "https://www.gameshop360.it/",
+ "supplier": "gameshop360-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:03:53Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 91 reviews",
+    "he": "4.6 מתוך 5, 91 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/gameshop360.it",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "998ce30e997e5ed9"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast, well packed shipping. The main complaints are about pre-orders: delays and cut quantities.",
+    "he": "קונים משבחים משלוח מהיר וארוז היטב. התלונות העיקריות הן על הזמנות מוקדמות: עיכובים וקיצוץ בכמויות.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/gameshop360.it",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:03:53Z",
+    "last_at": "2026-12-26T08:03:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "39317746817dec6b"
+   }
+  ]
+ }
+}

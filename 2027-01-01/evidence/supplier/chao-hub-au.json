@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "chao-hub-au",
+ "title": {
+  "en": "Chao Hub",
+  "he": "Chao Hub"
+ },
+ "url": "https://chaohubrosebery.com.au/",
+ "supplier": "chao-hub-au",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T09:07:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "If an item becomes unavailable after the order, the full amount is refunded.",
+    "he": "אם מוצר כבר לא זמין אחרי ההזמנה, מוחזר כל הסכום.",
+    "amount": null,
+    "url": "https://chaohubrosebery.com.au/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e0b17fbf22084178"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://chaohubrosebery.com.au/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://chaohubrosebery.com.au/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa and Mastercard.",
+    "he": "מקבלת Visa ו-Mastercard.",
+    "amount": null,
+    "url": "https://chaohubrosebery.com.au/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cdcd698aef5e2568"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://chaohubrosebery.com.au/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "3.8 of 5, 6 reviews",
+    "he": "3.8 מתוך 5, 6 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/Chao+Hub+Rosebery",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ea156f004605f888"
+   }
+  ]
+ }
+}

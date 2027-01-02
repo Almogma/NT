@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "playmat-001-en",
+ "title": {
+  "en": "Official Playmat -NARUTO vs. SASUKE-",
+  "he": "Official Playmat -NARUTO vs. SASUKE-"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/accessories/playmat001.php",
+ "supplier": null,
+ "product": "playmat-001-en",
+ "unit": null,
+ "updated_at": "2026-12-23T11:00:00Z",
+ "facts": {
+  "name": [
+   {
+    "value": "Official Playmat -NARUTO vs. SASUKE-",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/accessories/playmat001.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8140fe571f331898"
+   }
+  ],
+  "sold_in/global": [
+   {
+    "value": "global",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:00:00Z",
+    "last_at": "2026-12-23T11:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bde69edbbd1e37f2"
+   }
+  ]
+ }
+}

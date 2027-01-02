@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:popimon-il/prb-02-en/booster_box",
+ "title": {
+  "en": "PRB-02 booster box at Popimon (פופימון)",
+  "he": "PRB-02 קופסת בוסטרים ב-Popimon (פופימון)"
+ },
+ "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%90%D7%A1%D7%A4%D7%A0%D7%95%D7%AA-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-english-one-piece-tcg-the-best-booster-box-prb02-%D7%9E%D7%90%D7%A8%D7%96-20-%D7%97%D7%A4%D7%99%D7%A1%D7%95%D7%AA-10-%D7%A7%D7%9C%D7%A4%D7%99%D7%9D-%D7%91%D7%97%D7%A4%D7%99%D7%A1%D7%94",
+ "supplier": "popimon-il",
+ "product": "prb-02-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T11:34:40Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%90%D7%A1%D7%A4%D7%A0%D7%95%D7%AA-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-english-one-piece-tcg-the-best-booster-box-prb02-%D7%9E%D7%90%D7%A8%D7%96-20-%D7%97%D7%A4%D7%99%D7%A1%D7%95%D7%AA-10-%D7%A7%D7%9C%D7%A4%D7%99%D7%9D-%D7%91%D7%97%D7%A4%D7%99%D7%A1%D7%94",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 1,099.00",
+    "he": null,
+    "amount": {
+     "minor": 109900,
+     "currency": "ILS"
+    },
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%90%D7%A1%D7%A4%D7%A0%D7%95%D7%AA-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-english-one-piece-tcg-the-best-booster-box-prb02-%D7%9E%D7%90%D7%A8%D7%96-20-%D7%97%D7%A4%D7%99%D7%A1%D7%95%D7%AA-10-%D7%A7%D7%9C%D7%A4%D7%99%D7%9D-%D7%91%D7%97%D7%A4%D7%99%D7%A1%D7%94",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4b4d25ac6db06e45"
+   }
+  ],
+  "title": [
+   {
+    "value": "קלפי אספנות וואן פיס (English) One Piece TCG: The Best Booster Box PRB02 - מארז 20 חפיסות (10 קלפים בחפיסה)",
+    "he": null,
+    "amount": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/%D7%A7%D7%9C%D7%A4%D7%99-%D7%90%D7%A1%D7%A4%D7%A0%D7%95%D7%AA-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-english-one-piece-tcg-the-best-booster-box-prb02-%D7%9E%D7%90%D7%A8%D7%96-20-%D7%97%D7%A4%D7%99%D7%A1%D7%95%D7%AA-10-%D7%A7%D7%9C%D7%A4%D7%99%D7%9D-%D7%91%D7%97%D7%A4%D7%99%D7%A1%D7%94",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "57c009c58b8b23a3"
+   }
+  ]
+ }
+}

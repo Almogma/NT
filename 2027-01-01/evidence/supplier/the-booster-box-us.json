@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "the-booster-box-us",
+ "title": {
+  "en": "The Booster Box",
+  "he": "The Booster Box"
+ },
+ "url": "https://theboosterbox.com/",
+ "supplier": "the-booster-box-us",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:03:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://theboosterbox.com/policies/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:59:20Z",
+    "last_at": "2026-12-24T12:59:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://theboosterbox.com/policies/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:59:20Z",
+    "last_at": "2026-12-24T12:59:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Sealed products can be returned unopened within 30 days for a full refund.",
+    "he": "אפשר להחזיר מוצר סגור תוך 30 יום ולקבל החזר מלא.",
+    "amount": null,
+    "url": "https://theboosterbox.com/policies/refund",
+    "excerpt": "Sealed product may be returned unopened within 30 days for a full refund.",
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cda1ffcfcd55fa23"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4 of 5, 30 reviews",
+    "he": "4 מתוך 5, 30 ביקורות",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/va/virginia-beach/the-booster-box/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:03:00Z",
+    "last_at": "2026-12-24T13:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7a6b11e07d464ebc"
+   }
+  ]
+ }
+}

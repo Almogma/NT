@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:otakumart-nz/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Otakumart",
+  "he": "DP-01 חבילה כפולה ב-Otakumart"
+ },
+ "url": "https://otakumart.co.nz/products/dp-01-double-pack-vol-1-naruto-card-game",
+ "supplier": "otakumart-nz",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-27T10:29:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://otakumart.co.nz/products/dp-01-double-pack-vol-1-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "title": [
+   {
+    "value": "DP-01 Double Pack Vol.1 | Naruto Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://otakumart.co.nz/products/dp-01-double-pack-vol-1-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "low",
+    "fingerprint": "88af0dc0973fefdd"
+   }
+  ]
+ }
+}

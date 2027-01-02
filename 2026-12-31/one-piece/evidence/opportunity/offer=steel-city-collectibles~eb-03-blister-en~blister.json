@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:steel-city-collectibles/eb-03-blister-en/blister",
+ "title": {
+  "en": "EB-03 blister at Steel City Collectibles",
+  "he": "EB-03 בליסטר ב-Steel City Collectibles"
+ },
+ "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+ "supplier": "steel-city-collectibles",
+ "product": "eb-03-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-24T19:59:10Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:59:10Z",
+    "last_at": "2026-12-24T19:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 24.95",
+    "he": null,
+    "amount": {
+     "minor": 2495,
+     "currency": "USD"
+    },
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:59:10Z",
+    "last_at": "2026-12-24T19:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "1616ece32da24473"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Heroines Sleeved Booster Pack",
+    "he": null,
+    "amount": null,
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:59:10Z",
+    "last_at": "2026-12-24T19:59:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "78a7ae156313d20d"
+   }
+  ]
+ }
+}

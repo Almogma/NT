@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcg-corner",
+ "title": {
+  "en": "TCG Corner",
+  "he": "TCG Corner"
+ },
+ "url": "https://tcg-corner.com/",
+ "supplier": "tcg-corner",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Returns can be requested within 30 days of delivery. Refunds are paid within 10 business days.",
+    "he": "אפשר לבקש החזרה תוך 30 יום מהמסירה. ההחזר משולם תוך 10 ימי עסקים.",
+    "amount": null,
+    "url": "https://tcg-corner.com/policies/refund-policy",
+    "excerpt": "We have a 30-day return policy",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5234389114c0a7ec"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://tcg-corner.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The site lists PayPal among its payment methods.",
+    "he": "האתר מציג את PayPal בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://tcg-corner.com/zh/pages/preorder",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "486cd5392d4c595e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The site lists Visa and Mastercard among its payment methods.",
+    "he": "האתר מציג את Visa ו-Mastercard בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://tcg-corner.com/zh/pages/preorder",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "72ebdd0e788007fb"
+   }
+  ],
+  "risks/unfinished_policy": [
+   {
+    "value": "The return policy still has an unfilled template line in place of a return address.",
+    "he": "במדיניות ההחזרות נשארה שורת תבנית ריקה במקום כתובת להחזרה.",
+    "amount": null,
+    "url": "https://tcg-corner.com/policies/refund-policy",
+    "excerpt": "[INSERT RETURN ADDRESS]",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "672c1ef51cff01bb"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3 of 5, 4 reviews",
+    "he": "3 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/tcg-corner.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "27825e2d8ce8c4b7"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Three buyers in Austria, Italy and the US received their orders in good condition, customs papers included. One buyer received a full case of another card game.",
+    "he": "שלושה קונים, באוסטריה, באיטליה ובארה״ב, קיבלו את ההזמנה במצב טוב, כולל מסמכי מכס. קונה אחד קיבל קייס שלם של משחק קלפים אחר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/tcg-corner.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "4496bbbe3519689f"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://tcg-corner.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

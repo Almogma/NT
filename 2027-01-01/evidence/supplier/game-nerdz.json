@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "game-nerdz",
+ "title": {
+  "en": "Game Nerdz",
+  "he": "Game Nerdz"
+ },
+ "url": "https://www.gamenerdz.com/",
+ "supplier": "game-nerdz",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:40:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "An order waits until everything in it is available, so a pre-order is better placed separately.",
+    "he": "הזמנה מחכה עד שכל מה שבה זמין, ולכן כדאי להזמין הזמנה מוקדמת בנפרד.",
+    "amount": null,
+    "url": "https://www.gamenerdz.com/shipping-returns",
+    "excerpt": null,
+    "first_at": "2026-10-26T17:07:00Z",
+    "last_at": "2026-10-26T17:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "033df70046100ce4"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled for a full refund within 120 days of the purchase.",
+    "he": "אפשר לבטל הזמנה מוקדמת ולקבל החזר מלא תוך 120 יום מהקנייה.",
+    "amount": null,
+    "url": "https://www.gamenerdz.com/shipping-returns",
+    "excerpt": null,
+    "first_at": "2026-10-26T17:07:00Z",
+    "last_at": "2026-10-26T17:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e2a431d0fcac2f3f"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Trading card games cannot be returned.",
+    "he": "אי אפשר להחזיר משחקי קלפים.",
+    "amount": null,
+    "url": "https://www.gamenerdz.com/shipping-returns",
+    "excerpt": null,
+    "first_at": "2026-10-26T17:07:00Z",
+    "last_at": "2026-10-26T17:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "aab019f0bbe603f1"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamenerdz.com/shipping-returns",
+    "excerpt": "We do not ship internationally at this time.",
+    "first_at": "2026-10-26T17:07:00Z",
+    "last_at": "2026-10-26T17:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fff14465f27ece6f"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamenerdz.com/shipping-returns",
+    "excerpt": "We do not ship internationally at this time.",
+    "first_at": "2026-10-26T17:07:00Z",
+    "last_at": "2026-10-26T17:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c6f117fae90fa4f2"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Most orders of $75 or more ship free inside the US. Smaller orders pay $6.",
+    "he": "רוב ההזמנות של 75 דולר ומעלה נשלחות בתוך ארה״ב בחינם. על הזמנות קטנות יותר משלמים 6 דולר.",
+    "amount": null,
+    "url": "https://www.gamenerdz.com/shipping-returns",
+    "excerpt": null,
+    "first_at": "2026-10-26T17:07:00Z",
+    "last_at": "2026-10-26T17:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb3fda3a146997e2"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Does not ship to Alaska, Hawaii, Puerto Rico, Guam, P.O. boxes or APO addresses.",
+    "he": "לא שולחת לאלסקה, הוואי, פוארטו ריקו, גואם, תיבות דואר וכתובות APO.",
+    "amount": null,
+    "url": "https://www.gamenerdz.com/shipping-returns",
+    "excerpt": null,
+    "first_at": "2026-10-26T17:07:00Z",
+    "last_at": "2026-10-26T17:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0ad5af0b851e8713"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamenerdz.com/terms-and-conditions",
+    "excerpt": "If you are using a freight forwarding company (or similar service), we are not responsible for any damages",
+    "first_at": "2026-10-21T03:17:00Z",
+    "last_at": "2026-10-21T03:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a9726e7b336c03d6"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 16,071 reviews",
+    "he": "4.8 מתוך 5, 16,071 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/gamenerdz.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:40:00Z",
+    "last_at": "2026-12-24T12:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "544c7b9807396326"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Slow dispatch, or a parcel without a tracking number. An order made through TCGplayer never arrived and messages went unanswered.",
+    "he": "משלוח איטי, או חבילה בלי מספר מעקב. הזמנה דרך TCGplayer לא הגיעה, ולא ענו להודעות.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/gamenerdz.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:40:00Z",
+    "last_at": "2026-12-24T12:40:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f4f9bdf6e4f2f664"
+   }
+  ]
+ }
+}

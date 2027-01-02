@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kofuku-de",
+ "title": {
+  "en": "Kofuku",
+  "he": "Kofuku"
+ },
+ "url": "https://kofuku.de/",
+ "supplier": "kofuku-de",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T22:30:33.425310Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "14 days to withdraw. The buyer pays for the return. A buyer who lives outside the EU has no such right.",
+    "he": "14 יום לביטול. הקונה משלם על ההחזרה. לקונה שגר מחוץ לאיחוד האירופי אין זכות כזו.",
+    "amount": null,
+    "url": "https://kofuku.de/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "high",
+    "fingerprint": "28b0fcaa810f115a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://kofuku.de/pages/lieferung-versandkosten",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:30:31.722462Z",
+    "last_at": "2026-12-30T22:30:31.722462Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, Deutsche Post",
+    "he": null,
+    "amount": null,
+    "url": "https://kofuku.de/pages/lieferung-versandkosten",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:30:31.722462Z",
+    "last_at": "2026-12-30T22:30:31.722462Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "high",
+    "fingerprint": "f83274f301234a96"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Within Germany: EUR 5.49 up to 1 kg, EUR 6.49 up to 3 kg and EUR 8.49 up to 31.5 kg.",
+    "he": "בתוך גרמניה: 5.49 אירו עד 1 ק\"ג, 6.49 עד 3 ק\"ג ו-8.49 עד 31.5 ק\"ג.",
+    "amount": null,
+    "url": "https://kofuku.de/pages/lieferung-versandkosten",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:30:31.722462Z",
+    "last_at": "2026-12-30T22:30:31.722462Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "high",
+    "fingerprint": "406c5ed9b97c4b8a"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "2 to 4 working days within Germany.",
+    "he": "2 עד 4 ימי עבודה בתוך גרמניה.",
+    "amount": null,
+    "url": "https://kofuku.de/pages/lieferung-versandkosten",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:30:31.722462Z",
+    "last_at": "2026-12-30T22:30:31.722462Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "high",
+    "fingerprint": "c94a1b96183196f2"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods in the terms.",
+    "he": "PayPal מופיע בין אמצעי התשלום בתקנון.",
+    "amount": null,
+    "url": "https://kofuku.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:30:32.611636Z",
+    "last_at": "2026-12-30T22:30:32.611636Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "high",
+    "fingerprint": "851afa8584320d8d"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer in advance is among the payment methods in the terms.",
+    "he": "העברה בנקאית מראש מופיעה בין אמצעי התשלום בתקנון.",
+    "amount": null,
+    "url": "https://kofuku.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:30:32.611636Z",
+    "last_at": "2026-12-30T22:30:32.611636Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "high",
+    "fingerprint": "c544e39debb7f048"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 92 reviews",
+    "he": "4.8 מתוך 5, 92 ביקורות",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/kofuku.de",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:30:33.425310Z",
+    "last_at": "2026-12-30T22:30:33.425310Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "high",
+    "fingerprint": "c08583ddf6810831"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping and good packing. Friendly staff and fair prices.",
+    "he": "משלוח מהיר ואריזה טובה. צוות אדיב ומחירים הוגנים.",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/kofuku.de",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "medium",
+    "fingerprint": "cfa26ef23ea75ef3"
+   }
+  ]
+ }
+}

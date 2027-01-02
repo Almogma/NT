@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hobby-addicts",
+ "title": {
+  "en": "Hobby Addicts",
+  "he": "Hobby Addicts"
+ },
+ "url": "https://www.hobby-addicts.com/",
+ "supplier": "hobby-addicts",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T03:13:37Z",
+ "facts": {
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hobby-addicts.com",
+    "excerpt": null,
+    "first_at": "2026-10-12T23:10:00Z",
+    "last_at": "2026-10-12T23:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 318 reviews",
+    "he": "4.8 מתוך 5, 318 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hobby-addicts.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T03:13:37Z",
+    "last_at": "2026-12-28T03:13:37Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b963a0ea78f8ae08"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Many buyers describe fast delivery. Buyers say orders arrive well packed. One buyer says a shipping label was made but the order was never sent, and that nobody answered.",
+    "he": "קונים רבים מתארים משלוח מהיר. קונים כותבים שההזמנות מגיעות ארוזות היטב. קונה אחד כותב שנוצרה תווית משלוח אבל ההזמנה לא נשלחה, ושאף אחד לא ענה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hobby-addicts.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T03:13:37Z",
+    "last_at": "2026-12-28T03:13:37Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "26447eee2aa4b3ad"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.9 of 5, 14 reviews",
+    "he": "4.9 מתוך 5, 14 ביקורות",
+    "amount": null,
+    "url": "https://realreviews.io/reviews/hobby-addicts.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T03:13:37Z",
+    "last_at": "2026-12-28T03:13:37Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e0ed20421e056f85"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Two buyers say a pre-order was kept or sent as soon as it arrived, one of them in 2024. One buyer had an item missing and was refunded right away. One buyer says a One Piece box was thinly packed.",
+    "he": "שני קונים כותבים שהזמנה מוקדמת נשמרה להם או נשלחה מיד כשהגיעה, אחד מהם ב-2024. לקונה אחד חסר פריט, והוא קיבל החזר מיד. קונה אחד כותב שבוקס של One Piece היה ארוז בדלילות.",
+    "amount": null,
+    "url": "https://realreviews.io/reviews/hobby-addicts.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T03:13:37Z",
+    "last_at": "2026-12-28T03:13:37Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8079dc21be985e89"
+   }
+  ]
+ }
+}

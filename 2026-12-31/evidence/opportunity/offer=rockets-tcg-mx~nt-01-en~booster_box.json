@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:rockets-tcg-mx/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at ROCKETS Cardshop & Coffee",
+  "he": "NT-01 בוקס בוסטרים ב-ROCKETS Cardshop & Coffee"
+ },
+ "url": "https://rocketstcg.com/catalogo/naruto-uzumaki-booster-display",
+ "supplier": "rockets-tcg-mx",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://rocketstcg.com/catalogo/naruto-uzumaki-booster-display",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ]
+ }
+}

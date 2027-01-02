@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hobby-genki",
+ "title": {
+  "en": "Hobby-Genki",
+  "he": "Hobby-Genki"
+ },
+ "url": "https://hobby-genki.com/en/",
+ "supplier": "hobby-genki",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T22:27:49Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "If a maker or distributor cuts the quantity, the affected orders are cancelled with a full refund, in order of date.",
+    "he": "אם היצרן או המפיץ מקצץ בכמות, ההזמנות שנפגעו מבוטלות עם החזר מלא, לפי סדר התאריכים.",
+    "amount": null,
+    "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:16:15Z",
+    "last_at": "2026-12-25T09:16:15Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4c257811741fa1d7"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Orders for goods in stock cannot be cancelled. An approved pre-order cancellation costs 5%. A product the maker cancels is refunded in full.",
+    "he": "הזמנות של מוצרים במלאי אי אפשר לבטל. ביטול מאושר של הזמנה מוקדמת עולה 5%. על מוצר שהיצרן ביטל מקבלים החזר מלא.",
+    "amount": null,
+    "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "735126d50be6a99d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "An unopened item can be returned if asked within 7 days of delivery. The buyer pays the postage.",
+    "he": "אפשר להחזיר מוצר סגור אם מבקשים בתוך 7 ימים מהמסירה. הקונה משלם את המשלוח.",
+    "amount": null,
+    "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:16:15Z",
+    "last_at": "2026-12-25T09:16:15Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "99cfc66b09ee695c"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, FedEx, Japan Post, UPS",
+    "he": null,
+    "amount": null,
+    "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "bf036c104465b1db"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://hobby-genki.com/en/content/1-shipping-delivery-returns",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T22:27:49Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-2223",
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://hobby-genki.com/en/content/2-terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 1,727 reviews",
+    "he": "4.6 מתוך 5, 1,727 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hobby-genki.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:16:15Z",
+    "last_at": "2026-12-25T09:16:15Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "607a6954158c514d"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery and good packing, to the UK and Latin America among others. Pre-orders that shipped on time. Some parcels took more than a month, with slow answers. One buyer got a refund after 12 days without news.",
+    "he": "משלוח מהיר ואריזה טובה, בין השאר לבריטניה ולאמריקה הלטינית. הזמנות מוקדמות שנשלחו בזמן. חלק מהחבילות הגיעו אחרי יותר מחודש, והתשובות היו איטיות. קונה אחד קיבל החזר אחרי 12 ימים בלי עדכון.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/hobby-genki.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:16:15Z",
+    "last_at": "2026-12-25T09:16:15Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "dafc3fbae9e8f13f"
+   }
+  ]
+ }
+}

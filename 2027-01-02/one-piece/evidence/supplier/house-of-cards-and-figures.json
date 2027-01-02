@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "house-of-cards-and-figures",
+ "title": {
+  "en": "House of Cards and Figures",
+  "he": "House of Cards and Figures"
+ },
+ "url": "https://cardsandfigures.com/",
+ "supplier": "house-of-cards-and-figures",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T16:29:03Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+    "excerpt": null,
+    "first_at": "2026-11-06T10:36:00Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 113 reviews",
+    "he": "4.9 מתוך 5, 113 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/cardsandfigures.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ccf1fef80a08e7cc"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers mention fast shipping and same-day dispatch. Buyers praise careful packing. Buyers call the shop friendly and quick to answer.",
+    "he": "קונים מזכירים משלוח מהיר ושליחה באותו יום. קונים משבחים אריזה קפדנית. קונים כותבים שהחנות אדיבה ועונה מהר.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/cardsandfigures.com",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f5bec526678c85ec"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "ELTA",
+    "he": null,
+    "amount": null,
+    "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+    "excerpt": null,
+    "first_at": "2026-12-27T16:29:03Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8a8bd0b45e30f7d2"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 4 within Greece, free above EUR 84.99. Abroad there may be an extra charge.",
+    "he": "4 אירו בתוך יוון, חינם מעל 84.99 אירו. לחו\"ל ייתכן חיוב נוסף.",
+    "amount": null,
+    "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+    "excerpt": null,
+    "first_at": "2026-12-27T16:29:03Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bf4b5aa05b468142"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal. The buyer pays any extra charge.",
+    "he": "מקבלת PayPal. הקונה משלם כל עמלה נוספת.",
+    "amount": null,
+    "url": "https://cardsandfigures.com/customer-support/tropoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-27T16:29:03Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "95ce9300ca1b1337"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes debit and credit cards on the website.",
+    "he": "מקבלת כרטיסי אשראי וחיוב באתר.",
+    "amount": null,
+    "url": "https://cardsandfigures.com/customer-support/tropoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-27T16:29:03Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a42c6dea4254eca4"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank deposits. The buyer pays the fees between banks.",
+    "he": "מקבלת הפקדה לחשבון בנק. הקונה משלם את העמלות בין הבנקים.",
+    "amount": null,
+    "url": "https://cardsandfigures.com/customer-support/tropoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-27T16:29:03Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "37d068ce3c4b1d6b"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery costs EUR 2 more.",
+    "he": "תשלום במסירה עולה 2 אירו נוספים.",
+    "amount": null,
+    "url": "https://cardsandfigures.com/customer-support/tropoi-apostolis-paralavis/",
+    "excerpt": null,
+    "first_at": "2026-12-27T16:29:03Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "54784e2e0ba58395"
+   }
+  ]
+ }
+}

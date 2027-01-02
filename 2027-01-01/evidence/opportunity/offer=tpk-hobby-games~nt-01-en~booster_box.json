@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tpk-hobby-games/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at TPK Hobby & Games",
+  "he": "NT-01 בוקס בוסטרים ב-TPK Hobby & Games"
+ },
+ "url": "https://tpkhobbygames.com/cartas/5544-booster-box-display-naruto-24-sobres-ingles-810233920491.html",
+ "supplier": "tpk-hobby-games",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-31T10:32:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://tpkhobbygames.com/cartas/5544-booster-box-display-naruto-24-sobres-ingles-810233920491.html",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 20.00",
+    "he": null,
+    "amount": {
+     "minor": 2000,
+     "currency": "EUR"
+    },
+    "url": "https://tpkhobbygames.com/cartas/5544-booster-box-display-naruto-24-sobres-ingles-810233920491.html",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "d7dc660d02ab58af"
+   }
+  ],
+  "title": [
+   {
+    "value": "Booster Box Display Naruto (24 Sobres) Inglés",
+    "he": null,
+    "amount": null,
+    "url": "https://tpkhobbygames.com/cartas/5544-booster-box-display-naruto-24-sobres-ingles-810233920491.html",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "4eb8787e714c3bec"
+   }
+  ],
+  "price_kind": [
+   {
+    "value": "deposit",
+    "he": null,
+    "amount": null,
+    "url": "https://tpkhobbygames.com/cartas/5544-booster-box-display-naruto-24-sobres-ingles-810233920491.html",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "ea363c0e1df23eea"
+   }
+  ]
+ }
+}

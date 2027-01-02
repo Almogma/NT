@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-36-ja",
+ "title": {
+  "en": "ST-36 Starter Deck Yellow Eustass \"Captain\" Kid",
+  "he": "ST-36 Starter Deck Yellow Eustass \"Captain\" Kid"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/st36.html",
+ "supplier": null,
+ "product": "st-36-ja",
+ "unit": null,
+ "updated_at": "2026-12-23T12:15:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-36",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/st36.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a874214b64b87752"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Yellow Eustass \"Captain\" Kid",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/st36.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ce4aec3c6e5dd709"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-07-11",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/st36.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4b23f98805d632ec"
+   }
+  ]
+ }
+}

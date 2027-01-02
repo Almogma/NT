@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "darkwing-deadline",
+ "title": {
+  "en": "Darkwing Boardgames pre-order deadline for NT-01",
+  "he": "מועד אחרון להזמנה מוקדמת של NT-01 ב-Darkwing Boardgames"
+ },
+ "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T04:25:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-01-03",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:25:00Z",
+    "last_at": "2026-12-29T04:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "low",
+    "fingerprint": "e31aab3604b4c4b4"
+   }
+  ]
+ }
+}

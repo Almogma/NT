@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "thesix-tcgs-markham",
+ "title": {
+  "en": "TheSix TCGs Markham",
+  "he": "TheSix TCGs Markham"
+ },
+ "url": "https://thesixtcgsmarkham.ca/",
+ "supplier": "thesix-tcgs-markham",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://thesixtcgsmarkham.ca/policies/shipping-policy",
+    "excerpt": "We currently offer shipping to Canada and the United States for eligible products",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "252de54f461a3dfe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, FedEx, UPS, USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://thesixtcgsmarkham.ca/policies/shipping-policy",
+    "excerpt": "We currently offer shipping to Canada and the United States for eligible products",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2e1a12143d0439c3"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://thesixtcgsmarkham.ca/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://thesixtcgsmarkham.ca/policies/shipping-policy",
+    "excerpt": "shipping across Canada and the United States for eligible products.",
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b83de184ed299015"
+   }
+  ]
+ }
+}

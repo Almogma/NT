@@ -1,0 +1,342 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "oupi",
+ "title": {
+  "en": "Oupi",
+  "he": "Oupi"
+ },
+ "url": "https://oupi.eu/",
+ "supplier": "oupi",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T10:27:00Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "These terms cover private buyers only, not businesses.",
+    "he": "התנאים האלה חלים רק על קונים פרטיים, לא על עסקים.",
+    "amount": null,
+    "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "936356862290ca83"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "Lists a sealed case of 12 boxes. Says allocations are not confirmed by the distributor.",
+    "he": "מוצע קייס אטום של 12 בוקסים. בחנות מציינים שהמפיץ עדיין לא אישר הקצאות.",
+    "amount": null,
+    "url": "https://oupi.eu/en/566-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "19b7d215c5e5bb1c"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order is held only after full payment, in order of purchase. An item that cannot be supplied is refunded.",
+    "he": "הזמנה מוקדמת נשמרת רק אחרי תשלום מלא, לפי סדר הרכישה. פריט שלא ניתן לספק מוחזר.",
+    "amount": null,
+    "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b665d3933e24c4d1"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are accepted within 30 days, and refunds are paid within 14 days.",
+    "he": "החזרות מתקבלות תוך 30 יום, וההחזר משולם תוך 14 יום.",
+    "amount": null,
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0162124488387a47"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "To Israel: €35 for orders under €90, €42 up to €150, €54 up to €250, and up to €742 above €7,000.",
+    "he": "לישראל: 35 אירו להזמנה עד 90 אירו, 42 עד 150, 54 עד 250, ועד 742 אירו בהזמנה מעל 7,000.",
+    "amount": null,
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "03b8f6df210de14e"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Delivery to Israel is tracked.",
+    "he": "המשלוח לישראל כולל מעקב.",
+    "amount": null,
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c70db992561f8968"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+    "excerpt": "Shipping Costs to the United States",
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c8d6aad5b10db916"
+   }
+  ],
+  "israel_rate": [
+   {
+    "value": "EUR 42.00",
+    "he": null,
+    "amount": {
+     "minor": 4200,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/content/1-shipping-and-returns",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eaf5be08d593d9bc"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://oupi.eu/en/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://oupi.eu/en/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 411 reviews",
+    "he": "4.9 מתוך 5, 411 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/oupi.eu",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "30fc3686b71a808e"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast, well packed orders, from buyers in several European countries. Booster displays arrived quickly and undamaged. Three of four One Piece decks were missing. They were refunded after the buyer wrote.",
+    "he": "הזמנות מהירות וארוזות היטב, מקונים בכמה מדינות באירופה. דיספליי בוסטרים הגיעו מהר ובלי נזק. שלושה מתוך ארבעה דקים של One Piece היו חסרים. הם הוחזרו כספית אחרי שהקונה פנה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/oupi.eu",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "7f68a5a396d80bda"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "The distributor has not set allocations yet, so the shop may change how many each customer receives.",
+    "he": "המפיץ עוד לא קבע הקצאות, ולכן החנות רשאית לשנות את הכמות שכל לקוח יקבל.",
+    "amount": null,
+    "url": "https://oupi.eu/en/booster-box-one-piece/8500-op-21-sealed-booster-box-english-one-piece-card-game.html",
+    "excerpt": "allocation quantities have not yet been set by the One Piece distributor",
+    "first_at": "2026-12-24T10:27:00Z",
+    "last_at": "2026-12-24T10:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e084a2cb4896e56d"
+   }
+  ],
+  "allocation_terms/guaranteed": [
+   {
+    "value": "The terms say that the quantity received may not be enough for every order.",
+    "he": "בתנאים כתוב שהכמות שתתקבל עלולה לא להספיק לכל ההזמנות.",
+    "amount": null,
+    "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "excerpt": "may not allow Oupi.eu to fulfill all orders placed by customers",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "67a42c667e463ad5"
+   }
+  ],
+  "allocation_terms/reducible": [
+   {
+    "value": "The distributor has not set allocations yet, so the shop may change how many each customer receives.",
+    "he": "המפיץ עוד לא קבע הקצאות, ולכן החנות רשאית לשנות את הכמות שכל לקוח יקבל.",
+    "amount": null,
+    "url": "https://oupi.eu/en/booster-box-one-piece/8500-op-21-sealed-booster-box-english-one-piece-card-game.html",
+    "excerpt": "allocation quantities have not yet been set by the One Piece distributor",
+    "first_at": "2026-12-24T10:27:00Z",
+    "last_at": "2026-12-24T10:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e084a2cb4896e56d"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "The customer is told of a missing product and refunded for it.",
+    "he": "הלקוח מקבל הודעה על מוצר חסר והחזר עליו.",
+    "amount": null,
+    "url": "https://oupi.eu/en/content/3-terms-and-conditions-of-sale",
+    "excerpt": "refund the customer for the products concerned",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "729731cafb43bbf6"
+   }
+  ]
+ }
+}

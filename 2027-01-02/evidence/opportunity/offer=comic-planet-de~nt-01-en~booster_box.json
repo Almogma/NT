@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:comic-planet-de/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Comic Planet",
+  "he": "NT-01 בוקס בוסטרים ב-Comic Planet"
+ },
+ "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-naruto-uzumaki-nt-01-booster-display-englisch",
+ "supplier": "comic-planet-de",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2027-01-01T10:28:27.188449Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-naruto-uzumaki-nt-01-booster-display-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:42:00Z",
+    "last_at": "2027-01-01T10:28:27.188449Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270101-1223",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 129.99",
+    "he": null,
+    "amount": {
+     "minor": 12999,
+     "currency": "EUR"
+    },
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-naruto-uzumaki-nt-01-booster-display-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:42:00Z",
+    "last_at": "2027-01-01T10:28:27.188449Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270101-1223",
+    "confidence": "low",
+    "fingerprint": "097ed862c93d8156"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Naruto Uzumaki NT-01 Booster Display englisch",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-naruto-uzumaki-nt-01-booster-display-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:42:00Z",
+    "last_at": "2026-12-31T23:32:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0ebfb49494783bf2"
+   }
+  ]
+ }
+}

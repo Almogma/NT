@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gt-games",
+ "title": {
+  "en": "GT Games",
+  "he": "GT Games"
+ },
+ "url": "https://gtgames.ca/",
+ "supplier": "gt-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:25:00Z",
+ "facts": {
+  "reviews/other": [
+   {
+    "value": "4.7 of 5, 139 reviews",
+    "he": "4.7 מתוך 5, 139 ביקורות",
+    "amount": null,
+    "url": "https://www.loc8nearme.com/ontario/almonte/gt-games/7221671/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9422e7f7d496f1d5"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Friendly and honest staff, good prices and selection. Online purchases that were delivered.",
+    "he": "צוות אדיב וישר, מחירים ומבחר טובים. רכישות באתר שהגיעו.",
+    "amount": null,
+    "url": "https://www.loc8nearme.com/ontario/almonte/gt-games/7221671/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d750d82baf6accfd"
+   }
+  ]
+ }
+}

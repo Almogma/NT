@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:so-geht-tcg/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at So Geht TCG",
+  "he": "ST-01 חפיסת התחלה ב-So Geht TCG"
+ },
+ "url": "https://sogehttcg.de/tcg-spiele/naruto-tcg/naruto-tcg-beginners-deck-naruto-uzumaki-st-01-englisch",
+ "supplier": "so-geht-tcg",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-30T22:29:53Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://sogehttcg.de/tcg-spiele/naruto-tcg/naruto-tcg-beginners-deck-naruto-uzumaki-st-01-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 18.99",
+    "he": null,
+    "amount": {
+     "minor": 1899,
+     "currency": "EUR"
+    },
+    "url": "https://sogehttcg.de/tcg-spiele/naruto-tcg/naruto-tcg-beginners-deck-naruto-uzumaki-st-01-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "low",
+    "fingerprint": "99fb0345a12e6244"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto TCG Beginners Deck Naruto Uzumaki ST-01 Englisch",
+    "he": null,
+    "amount": null,
+    "url": "https://sogehttcg.de/tcg-spiele/naruto-tcg/naruto-tcg-beginners-deck-naruto-uzumaki-st-01-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "low",
+    "fingerprint": "38b9ee7eb65c3363"
+   }
+  ]
+ }
+}

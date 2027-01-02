@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "games-time-aversa",
+ "title": {
+  "en": "Games Time Aversa",
+  "he": "Games Time Aversa"
+ },
+ "url": "https://gamestimeaversa.com/",
+ "supplier": "games-time-aversa",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:16:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "For high-demand items it does not sell full boxes or cases.",
+    "he": "במוצרים מבוקשים היא לא מוכרת בוקסים או קייסים שלמים.",
+    "amount": null,
+    "url": "https://gamestimeaversa.com/policies/subscription-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5b0d0c2ecd6b2e31"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "High-demand items may need a deposit that is not refunded if you cancel.",
+    "he": "במוצרים מבוקשים ייתכן שתידרש מקדמה, והיא לא מוחזרת אם מבטלים.",
+    "amount": null,
+    "url": "https://gamestimeaversa.com/policies/subscription-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "41beb96a6e8e7dda"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A paid pre-order cannot be cancelled. A pre-order does not guarantee delivery until its supplier confirms the goods.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת ששולמה. הזמנה מוקדמת לא מבטיחה אספקה עד שהספק מאשר את הסחורה.",
+    "amount": null,
+    "url": "https://gamestimeaversa.com/pages/prevendite",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "60ddccdc298fd799"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://gamestimeaversa.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Calculated at checkout by destination and weight.",
+    "he": "מחושב בקופה לפי היעד והמשקל.",
+    "amount": null,
+    "url": "https://gamestimeaversa.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "02ca2dbafe1aebdb"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Usually prepared within 1 business day. Transit time is shown at checkout.",
+    "he": "ההכנה אורכת בדרך כלל יום עסקים אחד. זמן המשלוח מוצג בקופה.",
+    "amount": null,
+    "url": "https://gamestimeaversa.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1214e244f5c76ebf"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The buyer may owe customs duty and import tax on delivery.",
+    "he": "ייתכן שהקונה ישלם מכס ומיסי ייבוא במסירה.",
+    "amount": null,
+    "url": "https://gamestimeaversa.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d9a4d06970728c25"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://gamestimeaversa.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://gamestimeaversa.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://gamestimeaversa.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:00:35Z",
+    "last_at": "2026-12-24T14:00:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.5 of 5, 73 reviews",
+    "he": "4.5 מתוך 5, 73 ביקורות",
+    "amount": null,
+    "url": "https://judge.me/reviews/stores/gamestimeaversa.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:16:00Z",
+    "last_at": "2026-12-24T15:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a9a49e0f1d0c0a42"
+   }
+  ]
+ }
+}

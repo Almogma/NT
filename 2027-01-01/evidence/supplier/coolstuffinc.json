@@ -1,0 +1,221 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "coolstuffinc",
+ "title": {
+  "en": "CoolStuffInc",
+  "he": "CoolStuffInc"
+ },
+ "url": "https://www.coolstuffinc.com/",
+ "supplier": "coolstuffinc",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T08:00:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order is paid in full when ordered, and the earliest orders are filled first.",
+    "he": "הזמנה מוקדמת משולמת במלואה בזמן ההזמנה, וההזמנות הראשונות מקבלות קודם.",
+    "amount": null,
+    "url": "https://www.coolstuffinc.com/preorder-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:33:00Z",
+    "last_at": "2026-12-28T12:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f0da9402e434a1d8"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be changed or cancelled until it ships, with a refund.",
+    "he": "אפשר לשנות או לבטל הזמנה עד שהיא נשלחת, עם החזר.",
+    "amount": null,
+    "url": "https://www.coolstuffinc.com/preorder-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:33:00Z",
+    "last_at": "2026-12-28T12:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b5a26cc70a416113"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.coolstuffinc.com/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:33:00Z",
+    "last_at": "2026-12-28T12:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.coolstuffinc.com/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:33:00Z",
+    "last_at": "2026-12-28T12:33:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "1.8 of 5, 83 reviews",
+    "he": "1.8 מתוך 5, 83 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.coolstuffinc.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:42:46Z",
+    "last_at": "2026-12-28T12:42:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b22a9b0c5b542c81"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Several buyers say single cards sold as near mint came worn or damaged. Two buyers got card orders of USD 200 and more without protection. Several buyers describe late, lost or misdelivered parcels. A buyer says two orders were cancelled without notice. A few buyers praise fast shipping, packing and prices.",
+    "he": "כמה קונים כותבים שקלפים בודדים שנמכרו כמעט חדשים הגיעו שחוקים או פגומים. שני קונים קיבלו הזמנות קלפים של 200 דולר ומעלה בלי הגנה. כמה קונים מתארים חבילות שאיחרו, אבדו או נמסרו לכתובת שגויה. קונה אחד כותב ששתי הזמנות בוטלו בלי הודעה. קונים מעטים משבחים משלוח מהיר, אריזה ומחירים.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.coolstuffinc.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:42:46Z",
+    "last_at": "2026-12-28T12:42:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "163069ae9319a01c"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "2.5 of 5, 10 reviews",
+    "he": "2.5 מתוך 5, 10 ביקורות",
+    "amount": null,
+    "url": "https://www.smartcustomer.com/reviews/coolstuffinc.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:42:46Z",
+    "last_at": "2026-12-28T12:42:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "44de535792617577"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "A buyer of 15 years says an order of more than USD 1,000 was cancelled without notice, and refunded only after asking.",
+    "he": "קונה של 15 שנה כותב שהזמנה של יותר מ-1,000 דולר בוטלה בלי הודעה, והכסף הוחזר רק אחרי פנייה.",
+    "amount": null,
+    "url": "https://www.smartcustomer.com/reviews/coolstuffinc.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:42:46Z",
+    "last_at": "2026-12-28T12:42:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c96f3bbee67b39d7"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.3 of 5, 506 reviews",
+    "he": "4.3 מתוך 5, 506 ביקורות",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/cool-stuff-games-tampa-tampa-fl",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:42:46Z",
+    "last_at": "2026-12-31T08:00:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "04ba1fa85f97adc3"
+   },
+   {
+    "value": "4.4 of 5, 388 reviews",
+    "he": "4.4 מתוך 5, 388 ביקורות",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/cool-stuff-games-hollywood-hollywood-fl",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:42:46Z",
+    "last_at": "2026-12-28T12:42:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ea84c2cc4b05a4dc"
+   },
+   {
+    "value": "4.4 of 5, 915 reviews",
+    "he": "4.4 מתוך 5, 915 ביקורות",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/cool-stuff-games-maitland-maitland-fl",
+    "excerpt": null,
+    "first_at": "2026-12-28T12:42:46Z",
+    "last_at": "2026-12-28T12:42:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "85d701172b524d0c"
+   }
+  ]
+ }
+}

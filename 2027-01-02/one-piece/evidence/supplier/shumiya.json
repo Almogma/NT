@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "shumiya",
+ "title": {
+  "en": "Shumiya",
+  "he": "Shumiya"
+ },
+ "url": "https://shumiya.com.hk/",
+ "supplier": "shumiya",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T04:28:27Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "A full refund if the supplier does not deliver the item. A delay is not refunded.",
+    "he": "החזר מלא אם הספק לא מספק את המוצר. על עיכוב אין החזר.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/products/naruto-card-game-booster-nt-01-hcd-18251",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "60d342a75d8b3d84"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "SF Express",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e79999f757635348"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://shumiya.com.hk/pages/shipping",
+    "excerpt": "Shumiya 趣味家網上商店只提供本地送貨服務，不設海外運送。",
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-31T04:28:27Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "98d249992a0f2712"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A confirmed order cannot be changed or returned.",
+    "he": "אי אפשר לשנות או להחזיר הזמנה שאושרה.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/pages/shopping-notice",
+    "excerpt": null,
+    "first_at": "2026-12-27T04:29:12Z",
+    "last_at": "2026-12-27T04:29:12Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6ffac204a610db1e"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods that the shop lists. The checkout shows which are open.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה. הקופה מראה מה זמין בפועל.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/pages/shopping-notice",
+    "excerpt": null,
+    "first_at": "2026-12-27T04:29:12Z",
+    "last_at": "2026-12-27T04:29:12Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0cf364b5a09731df"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit card is among the payment methods that the shop lists. The checkout shows which are open.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה. הקופה מראה מה זמין בפועל.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/pages/shopping-notice",
+    "excerpt": null,
+    "first_at": "2026-12-27T04:29:12Z",
+    "last_at": "2026-12-27T04:29:12Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "829312eef16fd6ee"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods that the shop lists. The checkout shows which are open.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה. הקופה מראה מה זמין בפועל.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/pages/shopping-notice",
+    "excerpt": null,
+    "first_at": "2026-12-27T04:29:12Z",
+    "last_at": "2026-12-27T04:29:12Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "efd02f4d92003f21"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "PayMe and FPS, two local payment services, are accepted. FPS gives 3% off.",
+    "he": "מתקבלים גם PayMe ו-FPS, שני שירותי תשלום מקומיים. בתשלום ב-FPS יש 3% הנחה.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/pages/shopping-notice",
+    "excerpt": null,
+    "first_at": "2026-12-27T04:29:12Z",
+    "last_at": "2026-12-27T04:29:12Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "811b497d27a8b20c"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free inside Hong Kong from HK$500. Below that the buyer pays SF Express on delivery.",
+    "he": "חינם בתוך הונג קונג מ-500 דולר הונג קונגי. מתחת לזה הקונה משלם ל-SF Express במסירה.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/pages/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:27Z",
+    "last_at": "2026-12-31T04:28:27Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "73cfdd26635da15d"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "About 7 to 14 working days inside Hong Kong.",
+    "he": "כ-7 עד 14 ימי עסקים בתוך הונג קונג.",
+    "amount": null,
+    "url": "https://shumiya.com.hk/pages/shipping",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:27Z",
+    "last_at": "2026-12-31T04:28:27Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9e2fda79d16d02b5"
+   }
+  ]
+ }
+}

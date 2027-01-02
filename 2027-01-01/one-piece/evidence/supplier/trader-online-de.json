@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "trader-online-de",
+ "title": {
+  "en": "Trader-Online",
+  "he": "Trader-Online"
+ },
+ "url": "https://trader-online.de/",
+ "supplier": "trader-online-de",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T09:31:19Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://trader-online.de/en/shipping-and-charges/",
+    "excerpt": null,
+    "first_at": "2026-12-25T17:04:00Z",
+    "last_at": "2026-12-25T17:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://trader-online.de/en/shipping-and-charges/",
+    "excerpt": null,
+    "first_at": "2026-12-25T17:04:00Z",
+    "last_at": "2026-12-25T17:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal from buyers outside Germany.",
+    "he": "מקבלת PayPal מקונים מחוץ לגרמניה.",
+    "amount": null,
+    "url": "https://trader-online.de/en/shipping-and-charges/",
+    "excerpt": null,
+    "first_at": "2026-12-25T17:04:00Z",
+    "last_at": "2026-12-25T17:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3adfba6c8fa30d8c"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Also takes prepayment by bank transfer.",
+    "he": "מקבלת גם תשלום מראש בהעברה בנקאית.",
+    "amount": null,
+    "url": "https://trader-online.de/en/shipping-and-charges/",
+    "excerpt": null,
+    "first_at": "2026-12-25T17:04:00Z",
+    "last_at": "2026-12-25T17:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8f6f827f091833d2"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery.",
+    "he": "אפשר להתחרט בתוך 14 יום מהמסירה.",
+    "amount": null,
+    "url": "https://trader-online.de/en/right-of-withdrawal/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fb30ce2d10b244ad"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 263 reviews",
+    "he": "4.8 מתוך 5, 263 ביקורות",
+    "amount": null,
+    "url": "https://ie.trustpilot.com/review/trader-online.de",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "be7b8abfa15a2e73"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise the prices.",
+    "he": "קונים משבחים את המחירים.",
+    "amount": null,
+    "url": "https://ie.trustpilot.com/review/trader-online.de",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "447433727ada3538"
+   }
+  ],
+  "reviews/trusted_shops": [
+   {
+    "value": "4.88 of 5, 32,887 reviews",
+    "he": "4.88 מתוך 5, 32,887 ביקורות",
+    "amount": null,
+    "url": "https://www.trustedshops.de/bewertung/info_XF90D5266AE3F1FB2B43D157B2433D468.html",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a4dc3cd83234951a"
+   }
+  ],
+  "review_summary/trusted_shops": [
+   {
+    "value": "Buyers praise fast delivery. Buyers praise careful packing. Some buyers find prices or shipping of small orders high.",
+    "he": "קונים משבחים משלוח מהיר. קונים משבחים אריזה קפדנית. חלק מהקונים חושבים שהמחירים או דמי המשלוח על הזמנות קטנות גבוהים.",
+    "amount": null,
+    "url": "https://www.trustedshops.de/bewertung/info_XF90D5266AE3F1FB2B43D157B2433D468.html",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "e013f1535e0b2a90"
+   }
+  ]
+ }
+}

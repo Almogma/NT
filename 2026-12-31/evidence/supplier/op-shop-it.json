@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "op-shop-it",
+ "title": {
+  "en": "OP SHOP",
+  "he": "OP SHOP"
+ },
+ "url": "https://opshop.it/",
+ "supplier": "op-shop-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:26:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order is paid in full and does not guarantee the goods. What cannot be supplied is refunded.",
+    "he": "הזמנה מוקדמת משולמת מראש ולא מבטיחה את הסחורה. מה שלא יסופק יוחזר.",
+    "amount": null,
+    "url": "https://opshop.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "faf7de9721aea643"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://opshop.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:25Z",
+    "last_at": "2026-12-24T15:19:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Shown at checkout by destination.",
+    "he": "מוצג בקופה לפי היעד.",
+    "amount": null,
+    "url": "https://opshop.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "01850ffea9f1fe47"
+   }
+  ],
+  "insurance": [
+   {
+    "value": "Insured shipping is offered for an extra charge.",
+    "he": "אפשר להוסיף ביטוח למשלוח בתשלום.",
+    "amount": null,
+    "url": "https://opshop.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "31340d8ea4a53bd2"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://opshop.it/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:25Z",
+    "last_at": "2026-12-24T15:19:25Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://opshop.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://opshop.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.4 of 5, 12 reviews",
+    "he": "4.4 מתוך 5, 12 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/opshop.it",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ff5c7ac143e3efb2"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A pre-order from November 2025 arrived on time. Fast shipping and good packaging. Kind and responsive staff. Prices described as good.",
+    "he": "הזמנה מוקדמת מנובמבר 2025 הגיעה בזמן. משלוח מהיר ואריזה טובה. צוות אדיב שעונה. המחירים מתוארים כטובים.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/opshop.it",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "a676282de1ccadd7"
+   }
+  ]
+ }
+}

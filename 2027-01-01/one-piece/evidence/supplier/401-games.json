@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "401-games",
+ "title": {
+  "en": "401 Games",
+  "he": "401 Games"
+ },
+ "url": "https://store.401games.ca/",
+ "supplier": "401-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:20:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://store.401games.ca/meta.json",
+    "excerpt": "[\"CA\",\"US\"]",
+    "first_at": "2026-12-16T12:56:00Z",
+    "last_at": "2026-12-16T12:56:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b71eb4ac97eeb421"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://store.401games.ca/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.6 of 5, 30 reviews",
+    "he": "2.6 מתוך 5, 30 ביקורות",
+    "amount": null,
+    "url": "https://nz.trustpilot.com/review/401games.ca",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9af9f0605796a2ed"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A 10% fee for cancelling pre-orders, with slow or partial refunds. Pre-orders arrived months late or without updates. Slow packing and dispatch. A damaged item was not exchanged. A quick refund and helpful support. Smooth orders with good packing and prices.",
+    "he": "עמלה של 10% על ביטול הזמנות מוקדמות, עם החזרים איטיים או חלקיים. הזמנות מוקדמות הגיעו באיחור של חודשים או בלי עדכונים. אריזה ומשלוח איטיים. פריט פגום לא הוחלף. החזר מהיר ותמיכה עוזרת. הזמנות חלקות עם אריזה ומחירים טובים.",
+    "amount": null,
+    "url": "https://nz.trustpilot.com/review/401games.ca",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "79433c00a9eea277"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.5 of 5, 3,998 reviews",
+    "he": "4.5 מתוך 5, 3,998 ביקורות",
+    "amount": null,
+    "url": "https://sportscardsnearme.ca/ontario/toronto/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T13:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6712d296f8355d0c"
+   }
+  ]
+ }
+}

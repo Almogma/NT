@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:banana-games/eb-06-en/booster_case",
+ "title": {
+  "en": "EB-06 sealed case at Banana Games & Hobby",
+  "he": "EB-06 קייס סגור ב-Banana Games & Hobby"
+ },
+ "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+ "supplier": "banana-games",
+ "product": "eb-06-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-24T00:06:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T00:06:00Z",
+    "last_at": "2026-12-24T00:06:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "CAD 4,199.95",
+    "he": null,
+    "amount": {
+     "minor": 419995,
+     "currency": "CAD"
+    },
+    "url": "https://bananagames.ca/products/one-piece-cg-english-booster-box-eb-06-pre-order-jan-29-2027",
+    "excerpt": null,
+    "first_at": "2026-12-24T00:06:00Z",
+    "last_at": "2026-12-24T00:06:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0f3cdc357d2f4fab"
+   }
+  ]
+ }
+}

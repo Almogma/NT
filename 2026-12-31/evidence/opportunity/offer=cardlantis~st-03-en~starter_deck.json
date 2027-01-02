@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:cardlantis/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Cardlantis",
+  "he": "ST-03 חפיסת התחלה ב-Cardlantis"
+ },
+ "url": "https://cardlantis.de/products/bandai-naruto-card-game-enter-gaara-st-03-beginners-deck-en-preorder-eta-25-06-2027",
+ "supplier": "cardlantis",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-30T21:50:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://cardlantis.de/products/bandai-naruto-card-game-enter-gaara-st-03-beginners-deck-en-preorder-eta-25-06-2027",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:50:00Z",
+    "last_at": "2026-12-30T21:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 19.99",
+    "he": null,
+    "amount": {
+     "minor": 1999,
+     "currency": "EUR"
+    },
+    "url": "https://cardlantis.de/products/bandai-naruto-card-game-enter-gaara-st-03-beginners-deck-en-preorder-eta-25-06-2027",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:50:00Z",
+    "last_at": "2026-12-30T21:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b3185c5a2d260b10"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Gaara ST-03 Beginners Deck (EN) - Preorder - ETA: 25.06.2027",
+    "he": null,
+    "amount": null,
+    "url": "https://cardlantis.de/products/bandai-naruto-card-game-enter-gaara-st-03-beginners-deck-en-preorder-eta-25-06-2027",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:50:00Z",
+    "last_at": "2026-12-30T21:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4e4eced936f2e290"
+   }
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "asmodee-uk",
+ "title": {
+  "en": "Asmodee UK",
+  "he": "Asmodee UK"
+ },
+ "url": "https://www.asmodee.co.uk/",
+ "supplier": "asmodee-uk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T10:28:37.601739Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Sells only to businesses with an active account. Payment is in advance unless credit was agreed.",
+    "he": "מוכרת רק לעסקים עם חשבון פעיל. התשלום מראש, אלא אם סוכם על אשראי.",
+    "amount": null,
+    "url": "https://www.asmodee.co.uk/pages/terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:47:00Z",
+    "last_at": "2026-12-23T11:47:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "589b66d16d6e0f60"
+   },
+   {
+    "value": "Retailers log in to a trade account or file a new account application.",
+    "he": "קמעונאים מתחברים לחשבון סוחר או מגישים בקשה לחשבון חדש.",
+    "amount": null,
+    "url": "https://www.asmodee.co.uk/pages/bandai",
+    "excerpt": "New Account Application",
+    "first_at": "2026-12-23T10:19:00Z",
+    "last_at": "2026-12-23T10:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "75ecf57ec3e1ef65"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "It may refuse an order or accept part of it, also when stock must be divided among customers.",
+    "he": "היא רשאית לסרב להזמנה או לקבל רק חלק ממנה, גם כשצריך לחלק מלאי בין לקוחות.",
+    "amount": null,
+    "url": "https://www.asmodee.co.uk/pages/terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-23T11:47:00Z",
+    "last_at": "2026-12-23T11:47:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "76e83446d3f9a440"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.asmodee.co.uk/pages/terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:37.601739Z",
+    "last_at": "2026-12-24T10:28:37.601739Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1023",
+    "last_run": "research-20261224-1023",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Buyers may resell only within the UK and the EEA.",
+    "he": "לקונים מותר למכור הלאה רק בבריטניה ובאזור הכלכלי האירופי.",
+    "amount": null,
+    "url": "https://www.asmodee.co.uk/pages/terms-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:37.601739Z",
+    "last_at": "2026-12-24T10:28:37.601739Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1023",
+    "last_run": "research-20261224-1023",
+    "confidence": "high",
+    "fingerprint": "4eb0c940e942087a"
+   }
+  ]
+ }
+}

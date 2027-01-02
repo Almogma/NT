@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:ilan-tcg-belgium/op-18-blister-fr/blister_case",
+ "title": {
+  "en": "OP-18 case of blisters at Ilan TCG Belgium",
+  "he": "OP-18 קייס בליסטרים ב-Ilan TCG Belgium"
+ },
+ "url": "https://ilantcgbelgium.com/produit/casebox-blisters-op-18-la-domination-de-dieu/",
+ "supplier": "ilan-tcg-belgium",
+ "product": "op-18-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-31T07:23:57.166256Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/produit/casebox-blisters-op-18-la-domination-de-dieu/",
+    "excerpt": null,
+    "first_at": "2026-12-30T12:54:01.068201Z",
+    "last_at": "2026-12-31T07:23:57.166256Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52753550345.1",
+    "last_run": "github:52922477502.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/produit/casebox-blisters-op-18-la-domination-de-dieu/",
+    "excerpt": null,
+    "first_at": "2026-12-30T12:08:00Z",
+    "last_at": "2026-12-30T12:08:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 199.95",
+    "he": null,
+    "amount": {
+     "minor": 19995,
+     "currency": "EUR"
+    },
+    "url": "https://ilantcgbelgium.com/produit/casebox-blisters-op-18-la-domination-de-dieu/",
+    "excerpt": null,
+    "first_at": "2026-12-30T12:54:01.068201Z",
+    "last_at": "2026-12-31T07:23:57.166256Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52753550345.1",
+    "last_run": "github:52922477502.1",
+    "confidence": "medium",
+    "fingerprint": "1058bf199b66664f"
+   },
+   {
+    "value": "EUR 199.95",
+    "he": null,
+    "amount": {
+     "minor": 19995,
+     "currency": "EUR"
+    },
+    "url": "https://ilantcgbelgium.com/produit/casebox-blisters-op-18-la-domination-de-dieu/",
+    "excerpt": null,
+    "first_at": "2026-12-30T12:08:00Z",
+    "last_at": "2026-12-30T12:08:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "1058bf199b66664f"
+   }
+  ],
+  "title": [
+   {
+    "value": "CaseBox Blisters OP-18",
+    "he": null,
+    "amount": null,
+    "url": "https://ilantcgbelgium.com/produit/casebox-blisters-op-18-la-domination-de-dieu/",
+    "excerpt": null,
+    "first_at": "2026-12-30T12:08:00Z",
+    "last_at": "2026-12-30T12:08:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4451a93ceaad5f7c"
+   }
+  ]
+ }
+}

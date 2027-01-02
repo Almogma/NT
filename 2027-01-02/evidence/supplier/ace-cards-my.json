@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "ace-cards-my",
+ "title": {
+  "en": "Ace Cards Sdn Bhd",
+  "he": "Ace Cards Sdn Bhd"
+ },
+ "url": "https://acecards.com/",
+ "supplier": "ace-cards-my",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T22:31:19.608158Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://acecards.com/meta.json",
+    "excerpt": "\"ships_to_countries\":[\"MY\"]",
+    "first_at": "2026-12-23T19:28:20Z",
+    "last_at": "2026-12-23T19:28:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "531757cd3cdda017"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://acecards.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:28:20Z",
+    "last_at": "2026-12-23T19:28:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The home page shows the Visa and Mastercard logos.",
+    "he": "בעמוד הבית מופיעים הסמלים של Visa ו-Mastercard.",
+    "amount": null,
+    "url": "https://acecards.com/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:31:19.608158Z",
+    "last_at": "2026-12-24T22:31:19.608158Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "4c74e239aea29339"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "The home page shows the logos of FPX and TNG, two Malaysian payment services.",
+    "he": "בעמוד הבית מופיעים הסמלים של FPX ו-TNG, שני שירותי תשלום מלזיים.",
+    "amount": null,
+    "url": "https://acecards.com/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:31:19.608158Z",
+    "last_at": "2026-12-24T22:31:19.608158Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "0a2f6b936c1ea67a"
+   }
+  ]
+ }
+}

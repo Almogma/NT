@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:otakumart-nz/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Otakumart",
+  "he": "ST-01 חפיסת התחלה ב-Otakumart"
+ },
+ "url": "https://otakumart.co.nz/products/st-01-naruto-uzumaki-starter-deck-naruto-card-game",
+ "supplier": "otakumart-nz",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-27T10:29:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://otakumart.co.nz/products/st-01-naruto-uzumaki-starter-deck-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "title": [
+   {
+    "value": "ST-01 Naruto Uzumaki Starter Deck | Naruto Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://otakumart.co.nz/products/st-01-naruto-uzumaki-starter-deck-naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1023",
+    "last_run": "research-20261227-1023",
+    "confidence": "low",
+    "fingerprint": "3ecebc099c7c01b4"
+   }
+  ]
+ }
+}

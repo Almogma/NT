@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "top-cut-comics",
+ "title": {
+  "en": "Top Cut Comics",
+  "he": "Top Cut Comics"
+ },
+ "url": "https://topcutcomics.com/",
+ "supplier": "top-cut-comics",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T18:11:46Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://topcutcomics.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:57:00Z",
+    "last_at": "2026-12-24T12:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://topcutcomics.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:57:00Z",
+    "last_at": "2026-12-24T12:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 150 reviews",
+    "he": "4.7 מתוך 5, 150 ביקורות",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/il/rockford/top-cut-comics/",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:11:46Z",
+    "last_at": "2026-12-27T18:11:46Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6ec8d8a30beb47ed"
+   }
+  ]
+ }
+}

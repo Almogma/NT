@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-14-blister-en",
+ "title": {
+  "en": "OP-14 Sleeved Booster Pack The Azure Sea's Seven",
+  "he": "OP-14 Sleeved Booster Pack The Azure Sea's Seven"
+ },
+ "url": "https://www.mghcollectibles.com/product-page/one-piece-the-azure-sea-s-seven-op-14-sleeved-booster-pack",
+ "supplier": null,
+ "product": "op-14-blister-en",
+ "unit": null,
+ "updated_at": "2026-12-30T18:04:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-14",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-the-azure-sea-s-seven-op-14-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e229cae0cc0eb69a"
+   }
+  ],
+  "name": [
+   {
+    "value": "Sleeved Booster Pack The Azure Sea's Seven",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-the-azure-sea-s-seven-op-14-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a37544c2469c9121"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-01-16",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-the-azure-sea-s-seven-op-14-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c120f517d08a7ef9"
+   }
+  ],
+  "packaging/blister_case": [
+   {
+    "value": "144 × blister",
+    "he": "144 × בליסטר",
+    "amount": null,
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "excerpt": null,
+    "first_at": "2026-12-30T18:04:00Z",
+    "last_at": "2026-12-30T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d30f36c4b0a07d6c"
+   }
+  ]
+ }
+}

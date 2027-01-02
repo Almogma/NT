@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "beyondverse-it",
+ "title": {
+  "en": "BeyondVerse",
+  "he": "BeyondVerse"
+ },
+ "url": "https://beyondverse.it/",
+ "supplier": "beyondverse-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T10:27:50Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled until it is handed to the courier.",
+    "he": "אפשר לבטל הזמנה עד שהיא נמסרת לשליח.",
+    "amount": null,
+    "url": "https://beyondverse.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:27:50Z",
+    "last_at": "2026-12-29T10:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d112ac1b4d4cf05"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer can withdraw within 14 days of delivery and gets everything back within 14 days, with no restocking fee.",
+    "he": "הקונה יכול לבטל תוך 14 יום מהמסירה ומקבל את כל הכסף תוך 14 יום, בלי דמי טיפול.",
+    "amount": null,
+    "url": "https://beyondverse.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:27:50Z",
+    "last_at": "2026-12-29T10:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "20987b2e46412498"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://beyondverse.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:19:00Z",
+    "last_at": "2026-12-29T10:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://beyondverse.it/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:19:00Z",
+    "last_at": "2026-12-29T10:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://beyondverse.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:27:50Z",
+    "last_at": "2026-12-29T10:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://beyondverse.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:27:50Z",
+    "last_at": "2026-12-29T10:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ]
+ }
+}

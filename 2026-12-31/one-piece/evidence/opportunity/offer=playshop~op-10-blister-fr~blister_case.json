@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-10-blister-fr/blister_case",
+ "title": {
+  "en": "OP-10 case of blisters at PlayShop",
+  "he": "OP-10 קייס בליסטרים ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-case-blister-sang-royal-op-10",
+ "supplier": "playshop",
+ "product": "op-10-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-30T08:14:50.859626Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-sang-royal-op-10",
+    "excerpt": null,
+    "first_at": "2026-12-30T08:14:50.859626Z",
+    "last_at": "2026-12-30T08:14:50.859626Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52708955118.1",
+    "last_run": "github:52708955118.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-sang-royal-op-10",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 179.90",
+    "he": null,
+    "amount": {
+     "minor": 17990,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-sang-royal-op-10",
+    "excerpt": null,
+    "first_at": "2026-12-30T08:14:50.859626Z",
+    "last_at": "2026-12-30T08:14:50.859626Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52708955118.1",
+    "last_run": "github:52708955118.1",
+    "confidence": "medium",
+    "fingerprint": "7b5dd443195a2c11"
+   },
+   {
+    "value": "EUR 179.90",
+    "he": null,
+    "amount": {
+     "minor": 17990,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-sang-royal-op-10",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7b5dd443195a2c11"
+   }
+  ]
+ }
+}

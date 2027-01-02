@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:mi-dulce-japon/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Mi Dulce Japón",
+  "he": "NT-01 בוקס בוסטרים ב-Mi Dulce Japón"
+ },
+ "url": "https://www.midulcejapon.com/productos/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-preventa-lanzamiento-25-jun-2027-precio-final-2600-mxn-y30i2/",
+ "supplier": "mi-dulce-japon",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.midulcejapon.com/productos/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-preventa-lanzamiento-25-jun-2027-precio-final-2600-mxn-y30i2/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "MXN 2,600.00",
+    "he": null,
+    "amount": {
+     "minor": 260000,
+     "currency": "MXN"
+    },
+    "url": "https://www.midulcejapon.com/productos/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-preventa-lanzamiento-25-jun-2027-precio-final-2600-mxn-y30i2/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ee579ddccf6b306a"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://www.midulcejapon.com/productos/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-preventa-lanzamiento-25-jun-2027-precio-final-2600-mxn-y30i2/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ]
+ }
+}

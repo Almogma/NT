@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "red-goblin-ro",
+ "title": {
+  "en": "Red Goblin",
+  "he": "Red Goblin"
+ },
+ "url": "https://redgoblin.ro/",
+ "supplier": "red-goblin-ro",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T09:31:19Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://redgoblin.ro/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-11-05T08:06:00Z",
+    "last_at": "2026-11-05T08:06:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit and debit cards online.",
+    "he": "מקבלת כרטיסי אשראי וחיוב באתר.",
+    "amount": null,
+    "url": "https://redgoblin.ro/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:01:00Z",
+    "last_at": "2026-12-26T09:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db644b18d5cc91bb"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened items bought online can be returned within 14 days. For opened, unused items 70% is refunded.",
+    "he": "אפשר להחזיר מוצר סגור שנקנה באתר בתוך 14 יום. על מוצר שנפתח ולא נעשה בו שימוש מוחזרים 70%.",
+    "amount": null,
+    "url": "https://redgoblin.ro/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "710e2a015bf8c5ea"
+   }
+  ]
+ }
+}

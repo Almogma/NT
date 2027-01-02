@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-14-blister-fr",
+ "title": {
+  "en": "OP-14 Blister Les Sept de la Mer d'Azur",
+  "he": "OP-14 Blister Les Sept de la Mer d'Azur"
+ },
+ "url": "https://playshop.fr/collections/one-piece-blister",
+ "supplier": null,
+ "product": "op-14-blister-fr",
+ "unit": null,
+ "updated_at": "2026-12-24T11:14:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-14",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "e229cae0cc0eb69a"
+   }
+  ],
+  "name": [
+   {
+    "value": "Blister Les Sept de la Mer d'Azur",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "daa35a24ebb017ec"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-01-30",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "261e30503becb8e6"
+   }
+  ],
+  "packaging/blister_case": [
+   {
+    "value": "24 × blister",
+    "he": "24 × בליסטר",
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-case-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "159f93da9617f6bb"
+   }
+  ],
+  "barcode/blister_case": [
+   {
+    "value": "4582769923166",
+    "he": null,
+    "amount": null,
+    "url": "https://www.figurines-goodies.com/11203-carton-de-24-boosters-sous-blisters-one-piece-op-14-les-sept-de-la-mer-d-azur-carte-vf.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a4bc7ad72aef41a7"
+   }
+  ]
+ }
+}

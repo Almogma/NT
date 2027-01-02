@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "yumeinihon-de",
+ "title": {
+  "en": "Yumei Nihon",
+  "he": "Yumei Nihon"
+ },
+ "url": "https://yumeinihon.de/",
+ "supplier": "yumeinihon-de",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:45:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Payment is due at once when ordering.",
+    "he": "התשלום מתבצע מיד בהזמנה.",
+    "amount": null,
+    "url": "https://yumeinihon.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:45:00Z",
+    "last_at": "2026-12-26T22:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "352d2396074b745c"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://yumeinihon.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:45:00Z",
+    "last_at": "2026-12-26T22:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://yumeinihon.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:45:00Z",
+    "last_at": "2026-12-26T22:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and American Express.",
+    "he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://yumeinihon.de/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:45:00Z",
+    "last_at": "2026-12-26T22:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2f28300a3a19351"
+   }
+  ]
+ }
+}

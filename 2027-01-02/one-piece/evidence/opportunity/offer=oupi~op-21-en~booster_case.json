@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:oupi/op-21-en/booster_case",
+ "title": {
+  "en": "OP-21 sealed case at Oupi",
+  "he": "OP-21 קייס סגור ב-Oupi"
+ },
+ "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+ "supplier": "oupi",
+ "product": "op-21-en",
+ "unit": "booster_case",
+ "updated_at": "2027-01-02T00:19:57.683207Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2027-01-02T00:19:57.683207Z",
+    "times": 895,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 1428.9, availability OutOfStock",
+    "run": "github:51596957924.1",
+    "last_run": "github:53221890414.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 1,428.90",
+    "he": null,
+    "amount": {
+     "minor": 142890,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:43:13.100485Z",
+    "last_at": "2027-01-02T00:19:57.683207Z",
+    "times": 895,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 1428.9, availability OutOfStock",
+    "run": "github:51596957924.1",
+    "last_run": "github:53221890414.1",
+    "confidence": "medium",
+    "fingerprint": "5aca445990a3e948"
+   },
+   {
+    "value": "EUR 1,428.90",
+    "he": null,
+    "amount": {
+     "minor": 142890,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T10:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5aca445990a3e948"
+   }
+  ],
+  "title": [
+   {
+    "value": "OP-21 Sealed Booster Box Case of 12 Display (English) - One Piece Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/8501-op-21-sealed-booster-box-case-of-12-display-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:06Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ef58288340ed1a82"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2938 @@
+{
+ "version": 1,
+ "date": "2026-12-30",
+ "since": "2026-12-29T06:02:34.172507Z",
+ "generated_at": "2026-12-30T06:01:52.357239Z",
+ "runs": {
+  "monitor": 54,
+  "research": 4,
+  "failed": 1
+ },
+ "sections": {
+  "top": [
+   {
+    "title": {
+     "en": "DP-01 double pack display at RGFK, PLN 552.00",
+     "he": "DP-01 מארז חבילות כפולות ב-RGFK, PLN 552.00"
+    },
+    "url": "https://rgfk.pl/naruto-card-game-bandai-double-pack-set-vol-1-dp-01-display-8/68950.html",
+    "change": null,
+    "importance": null,
+    "supplier": "rgfk",
+    "product": "dp-01-en",
+    "opportunity": "offer:rgfk/dp-01-en/display"
+   },
+   {
+    "title": {
+     "en": "DP-01 double pack at Anime World, EUR 20.71",
+     "he": "DP-01 חבילה כפולה ב-Anime World, EUR 20.71"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "change": null,
+    "importance": null,
+    "supplier": "anime-world-gr",
+    "product": "dp-01-en",
+    "opportunity": "offer:anime-world-gr/dp-01-en/double_pack"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at Gameology",
+     "he": "NT-01 בוקס בוסטרים ב-Gameology"
+    },
+    "url": "https://www.gameology.com.au/products/naruto-card-game-enter-naruto-uzumaki-nt-01-booster-box",
+    "change": null,
+    "importance": null,
+    "supplier": "gameology",
+    "product": "nt-01-en",
+    "opportunity": "offer:gameology/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at OP SHOP",
+     "he": "NT-01 בוקס בוסטרים ב-OP SHOP"
+    },
+    "url": "https://opshop.it/en/products/naruto-card-game-bandai-nt-01-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "op-shop-it",
+    "product": "nt-01-en",
+    "opportunity": "offer:op-shop-it/nt-01-en/booster_box"
+   }
+  ],
+  "new_suppliers": [
+   {
+    "title": {
+     "en": "Shinkuro Club",
+     "he": "Shinkuro Club"
+    },
+    "url": "https://shinkuroclub.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "shinkuro-club",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "G Point",
+     "he": "G Point"
+    },
+    "url": "https://gpointhobby.store/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "g-point-hobby-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rogerz",
+     "he": "Rogerz"
+    },
+    "url": "https://rogerz.dk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "rogerz-dk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Knightly Gaming",
+     "he": "Knightly Gaming"
+    },
+    "url": "https://www.knightlygaming.co.za/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "knightly-gaming-za",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Pelikrypta",
+     "he": "Pelikrypta"
+    },
+    "url": "https://pelikrypta.fi/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "pelikrypta-fi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Endo Collects",
+     "he": "Endo Collects"
+    },
+    "url": "https://endocollects.co.uk/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "endo-collects-uk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Saga Concepts",
+     "he": "Saga Concepts"
+    },
+    "url": "https://sagaconcepts.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "saga-concepts",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BeyondVerse",
+     "he": "BeyondVerse"
+    },
+    "url": "https://beyondverse.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "beyondverse-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mystic Card Vault",
+     "he": "Mystic Card Vault"
+    },
+    "url": "https://mysticcardvault.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "mystic-card-vault",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Varma Cards",
+     "he": "Varma Cards"
+    },
+    "url": "https://www.varmacards.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "varma-cards-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Chao Hub",
+     "he": "Chao Hub"
+    },
+    "url": "https://chaohubrosebery.com.au/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "chao-hub-au",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "El Duelista",
+     "he": "El Duelista"
+    },
+    "url": "https://www.elduelista.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "el-duelista-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "verified_suppliers": [
+   {
+    "title": {
+     "en": "G Point",
+     "he": "G Point"
+    },
+    "url": "https://gpointhobby.store/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "64",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "g-point-hobby-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Endo Collects",
+     "he": "Endo Collects"
+    },
+    "url": "https://endocollects.co.uk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "endo-collects-uk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "60",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Saga Concepts",
+     "he": "Saga Concepts"
+    },
+    "url": "https://sagaconcepts.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "81",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "saga-concepts",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "El Duelista",
+     "he": "El Duelista"
+    },
+    "url": "https://www.elduelista.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "93",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "el-duelista-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "preorders": [
+   {
+    "title": {
+     "en": "NT-01 booster box at Shinkuro Club, USD 350.00",
+     "he": "NT-01 בוקס בוסטרים ב-Shinkuro Club, USD 350.00"
+    },
+    "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+    "change": null,
+    "importance": "high",
+    "supplier": "shinkuro-club",
+    "product": "nt-01-en",
+    "opportunity": "offer:shinkuro-club/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck at G Point, HKD 99.00",
+     "he": "ST-01 חפיסת התחלה ב-G Point, HKD 99.00"
+    },
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/4755211077681152",
+    "change": null,
+    "importance": "high",
+    "supplier": "g-point-hobby-hk",
+    "product": "st-01-ja",
+    "opportunity": "offer:g-point-hobby-hk/st-01-ja/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-02 starter deck at G Point, HKD 99.00",
+     "he": "ST-02 חפיסת התחלה ב-G Point, HKD 99.00"
+    },
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/6723483255832576",
+    "change": null,
+    "importance": "high",
+    "supplier": "g-point-hobby-hk",
+    "product": "st-02-ja",
+    "opportunity": "offer:g-point-hobby-hk/st-02-ja/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-03 starter deck at G Point, HKD 99.00",
+     "he": "ST-03 חפיסת התחלה ב-G Point, HKD 99.00"
+    },
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/5883593811165184",
+    "change": null,
+    "importance": "high",
+    "supplier": "g-point-hobby-hk",
+    "product": "st-03-ja",
+    "opportunity": "offer:g-point-hobby-hk/st-03-ja/starter_deck"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at Anime World, EUR 140.00",
+     "he": "NT-01 בוקס בוסטרים ב-Anime World, EUR 140.00"
+    },
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "change": {
+     "field": "state",
+     "before": "unknown",
+     "after": "preorder",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "anime-world-gr",
+    "product": "nt-01-en",
+    "opportunity": "offer:anime-world-gr/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "ST-03 starter deck at Anime World, EUR 30.01",
+     "he": "ST-03 חפיסת התחלה ב-Anime World, EUR 30.01"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-gaara-st-03-eng/",
+    "change": {
+     "field": "state",
+     "before": "unknown",
+     "after": "preorder",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "anime-world-gr",
+    "product": "st-03-en",
+    "opportunity": "offer:anime-world-gr/st-03-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-02 starter deck at Anime World, EUR 30.01",
+     "he": "ST-02 חפיסת התחלה ב-Anime World, EUR 30.01"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-sasuke-uchiha-st-02-eng-one-deck/",
+    "change": {
+     "field": "state",
+     "before": "unknown",
+     "after": "preorder",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "anime-world-gr",
+    "product": "st-02-en",
+    "opportunity": "offer:anime-world-gr/st-02-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck at Anime World, EUR 30.01",
+     "he": "ST-01 חפיסת התחלה ב-Anime World, EUR 30.01"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+    "change": {
+     "field": "state",
+     "before": "unknown",
+     "after": "preorder",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "anime-world-gr",
+    "product": "st-01-en",
+    "opportunity": "offer:anime-world-gr/st-01-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "DP-01 double pack at Anime World, EUR 20.71",
+     "he": "DP-01 חבילה כפולה ב-Anime World, EUR 20.71"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "change": {
+     "field": "state",
+     "before": "unknown",
+     "after": "preorder",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "anime-world-gr",
+    "product": "dp-01-en",
+    "opportunity": "offer:anime-world-gr/dp-01-en/double_pack"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at Mystic Card Vault, USD 150.00",
+     "he": "NT-01 בוקס בוסטרים ב-Mystic Card Vault, USD 150.00"
+    },
+    "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
+    "change": null,
+    "importance": "high",
+    "supplier": "mystic-card-vault",
+    "product": "nt-01-en",
+    "opportunity": "offer:mystic-card-vault/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at Varma Cards, MYR 550.00",
+     "he": "NT-01 בוקס בוסטרים ב-Varma Cards, MYR 550.00"
+    },
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+    "change": null,
+    "importance": "high",
+    "supplier": "varma-cards-my",
+    "product": "nt-01-en",
+    "opportunity": "offer:varma-cards-my/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck at Varma Cards, MYR 80.00",
+     "he": "ST-01 חפיסת התחלה ב-Varma Cards, MYR 80.00"
+    },
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-st-01-english-starter-deck-pre-order-",
+    "change": null,
+    "importance": "high",
+    "supplier": "varma-cards-my",
+    "product": "st-01-en",
+    "opportunity": "offer:varma-cards-my/st-01-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-02 starter deck at Varma Cards, MYR 80.00",
+     "he": "ST-02 חפיסת התחלה ב-Varma Cards, MYR 80.00"
+    },
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-sasuke-uchiha-st-02-english-starter-deck-pre-order-",
+    "change": null,
+    "importance": "high",
+    "supplier": "varma-cards-my",
+    "product": "st-02-en",
+    "opportunity": "offer:varma-cards-my/st-02-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-03 starter deck at Varma Cards, MYR 80.00",
+     "he": "ST-03 חפיסת התחלה ב-Varma Cards, MYR 80.00"
+    },
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-gaara-st-03-english-starter-deck-pre-order-",
+    "change": null,
+    "importance": "high",
+    "supplier": "varma-cards-my",
+    "product": "st-03-en",
+    "opportunity": "offer:varma-cards-my/st-03-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck display at Chao Hub, AUD 500.00",
+     "he": "ST-01 מארז חפיסות התחלה ב-Chao Hub, AUD 500.00"
+    },
+    "url": "https://chaohubrosebery.com.au/product/naruto-card-game-starter-deck-display-naruto-uzumaki-st-01-preorder/",
+    "change": null,
+    "importance": "high",
+    "supplier": "chao-hub-au",
+    "product": "st-01-en",
+    "opportunity": "offer:chao-hub-au/st-01-en/starter_display"
+   }
+  ],
+  "cases": [
+   {
+    "title": {
+     "en": "NT-01 sealed case at G Point, HKD 4,860.00",
+     "he": "NT-01 קייס סגור ב-G Point, HKD 4,860.00"
+    },
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "change": null,
+    "importance": "medium",
+    "supplier": "g-point-hobby-hk",
+    "product": "nt-01-ja",
+    "opportunity": "offer:g-point-hobby-hk/nt-01-ja/booster_case"
+   },
+   {
+    "title": {
+     "en": "NT-01 sealed case at HobbyDigi, HKD 6,599.90",
+     "he": "NT-01 קייס סגור ב-HobbyDigi, HKD 6,599.90"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-stock-guaranteed",
+    "change": null,
+    "importance": "medium",
+    "supplier": "hobbydigi",
+    "product": "nt-01-ja",
+    "opportunity": "offer:hobbydigi/nt-01-ja/booster_case"
+   }
+  ],
+  "products": [],
+  "price_drops": [
+   {
+    "title": {
+     "en": "NT-01 booster box at Ità Casa, EUR 350.00",
+     "he": "NT-01 בוקס בוסטרים ב-Ità Casa, EUR 350.00"
+    },
+    "url": "https://agingros.com/products/nt01-enter-naruto-uzumaki-booster-box-naruto-card-game",
+    "change": {
+     "field": "price",
+     "before": "EUR 550.00",
+     "after": "EUR 350.00",
+     "before_he": null,
+     "after_he": null,
+     "price": {
+      "before_minor": 55000,
+      "after_minor": 35000,
+      "currency": "EUR",
+      "percent": -36.4,
+      "premium_before": null,
+      "premium_after": null
+     }
+    },
+    "importance": "high",
+    "supplier": "ita-casa",
+    "product": "nt-01-en",
+    "opportunity": "offer:ita-casa/nt-01-en/booster_box"
+   }
+  ],
+  "price_rises": [],
+  "restocks": [],
+  "expired": [
+   {
+    "title": {
+     "en": "NT-01 booster box at NoSoloMerch, EUR 140.00",
+     "he": "NT-01 בוקס בוסטרים ב-NoSoloMerch, EUR 140.00"
+    },
+    "url": "https://nosolomerch.com/booster-box/5383-naruto-card-game-booster-box-24-sobres-naruto-uzumaki-nt01-12-cartas-por-sobre-idioma-ingles-810233920491.html",
+    "change": {
+     "field": "tier",
+     "before": "needs_verification",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "nosolomerch",
+    "product": "nt-01-en",
+    "opportunity": "offer:nosolomerch/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "NT-01 sealed case at Avolounge, SGD 2,160.00",
+     "he": "NT-01 קייס סגור ב-Avolounge, SGD 2,160.00"
+    },
+    "url": "https://avol.sg/products/naruto-trading-card-game",
+    "change": {
+     "field": "tier",
+     "before": "needs_verification",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "avolounge",
+    "product": "nt-01-en",
+    "opportunity": "offer:avolounge/nt-01-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at Mystic Card Vault, USD 150.00",
+     "he": "NT-01 בוקס בוסטרים ב-Mystic Card Vault, USD 150.00"
+    },
+    "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
+    "change": {
+     "field": "tier",
+     "before": "needs_verification",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "mystic-card-vault",
+    "product": "nt-01-en",
+    "opportunity": "offer:mystic-card-vault/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck at TCG Europe, EUR 24.90",
+     "he": "ST-01 חפיסת התחלה ב-TCG Europe, EUR 24.90"
+    },
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-01-naruto-uzumaki-starter-deck-en",
+    "change": {
+     "field": "tier",
+     "before": "needs_verification",
+     "after": "expired",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tcg-europe",
+    "product": "st-01-en",
+    "opportunity": "offer:tcg-europe/st-01-en/starter_deck"
+   }
+  ],
+  "updated": [
+   {
+    "title": {
+     "en": "NT-01 booster box at Universe TCG, EUR 360.00",
+     "he": "NT-01 בוקס בוסטרים ב-Universe TCG, EUR 360.00"
+    },
+    "url": "https://www.universetcg.com/products/naruto-card-game-booster-box-pre-order-english",
+    "change": {
+     "field": "quantity",
+     "before": null,
+     "after": "19",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "universe-tcg",
+    "product": "nt-01-en",
+    "opportunity": "offer:universe-tcg/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "ST-03 starter deck at TCG Europe, EUR 24.90",
+     "he": "ST-03 חפיסת התחלה ב-TCG Europe, EUR 24.90"
+    },
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
+    "change": {
+     "field": "quantity",
+     "before": "6",
+     "after": null,
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcg-europe",
+    "product": "st-03-en",
+    "opportunity": "offer:tcg-europe/st-03-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: cs@hobbydigi.com",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Collector Center",
+     "he": "Collector Center"
+    },
+    "url": "https://collectorcenter.gr/",
+    "change": {
+     "field": "contact",
+     "before": "phone: +30 21 0671 1811",
+     "after": "email: team@collectorcenter.gr, phone: +30 21 0671 1811",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "collector-center-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Questville",
+     "he": "Questville"
+    },
+    "url": "https://questville.gr/",
+    "change": {
+     "field": "contact",
+     "before": "phone: +30 231 046 4018",
+     "after": "email: info@questville.gr, phone: +30 231 046 4018",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "questville-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at TCG Haven, EUR 157.95",
+     "he": "NT-01 בוקס בוסטרים ב-TCG Haven, EUR 157.95"
+    },
+    "url": "https://tcghaven.nl/en/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-display-24-packs-eng-pre-order",
+    "change": {
+     "field": "quantity",
+     "before": "50",
+     "after": "53",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcghaven",
+    "product": "nt-01-en",
+    "opportunity": "offer:tcghaven/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck at TCG Europe, EUR 24.90",
+     "he": "ST-01 חפיסת התחלה ב-TCG Europe, EUR 24.90"
+    },
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-01-naruto-uzumaki-starter-deck-en",
+    "change": {
+     "field": "quantity",
+     "before": "2",
+     "after": null,
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcg-europe",
+    "product": "st-01-en",
+    "opportunity": "offer:tcg-europe/st-01-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game, USD 22.51",
+     "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game, USD 22.51"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "change": {
+     "field": "price",
+     "before": "CAD 32.46",
+     "after": "USD 22.51",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "nin-nin-game",
+    "product": "pcc-00-ja",
+    "opportunity": "offer:nin-nin-game/pcc-00-ja/premium"
+   },
+   {
+    "title": {
+     "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game, USD 22.51",
+     "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game, USD 22.51"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "change": {
+     "field": "price",
+     "before": "USD 22.51",
+     "after": "CAD 32.46",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "nin-nin-game",
+    "product": "pcc-00-ja",
+    "opportunity": "offer:nin-nin-game/pcc-00-ja/premium"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck at TCG Europe, EUR 24.90",
+     "he": "ST-01 חפיסת התחלה ב-TCG Europe, EUR 24.90"
+    },
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-01-naruto-uzumaki-starter-deck-en",
+    "change": {
+     "field": "quantity",
+     "before": null,
+     "after": "2",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcg-europe",
+    "product": "st-01-en",
+    "opportunity": "offer:tcg-europe/st-01-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-02 starter deck at TCG Europe, EUR 24.90",
+     "he": "ST-02 חפיסת התחלה ב-TCG Europe, EUR 24.90"
+    },
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-02-sasuke-uchiha-starter-deck-en",
+    "change": {
+     "field": "quantity",
+     "before": null,
+     "after": "5",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcg-europe",
+    "product": "st-02-en",
+    "opportunity": "offer:tcg-europe/st-02-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-03 starter deck at TCG Europe, EUR 24.90",
+     "he": "ST-03 חפיסת התחלה ב-TCG Europe, EUR 24.90"
+    },
+    "url": "https://tcgeurope.it/products/naruto-card-game-st-03-gaara-starter-deck-en",
+    "change": {
+     "field": "quantity",
+     "before": null,
+     "after": "6",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcg-europe",
+    "product": "st-03-en",
+    "opportunity": "offer:tcg-europe/st-03-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "DP-01 double pack at TCG Haven, EUR 20.95",
+     "he": "DP-01 חבילה כפולה ב-TCG Haven, EUR 20.95"
+    },
+    "url": "https://tcghaven.nl/products/naruto-card-game-double-pack-set-vol-1-dp-01-eng-pre-order",
+    "change": {
+     "field": "quantity",
+     "before": null,
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcghaven",
+    "product": "dp-01-en",
+    "opportunity": "offer:tcghaven/dp-01-en/double_pack"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck at TCG Haven, EUR 28.95",
+     "he": "ST-01 חפיסת התחלה ב-TCG Haven, EUR 28.95"
+    },
+    "url": "https://tcghaven.nl/products/naruto-card-game-naruto-uzumaki-st-01-beginners-deck-eng-pre-order",
+    "change": {
+     "field": "quantity",
+     "before": null,
+     "after": "32",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcghaven",
+    "product": "st-01-en",
+    "opportunity": "offer:tcghaven/st-01-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-02 starter deck at TCG Haven, EUR 28.95",
+     "he": "ST-02 חפיסת התחלה ב-TCG Haven, EUR 28.95"
+    },
+    "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
+    "change": {
+     "field": "quantity",
+     "before": null,
+     "after": "33",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcghaven",
+    "product": "st-02-en",
+    "opportunity": "offer:tcghaven/st-02-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-03 starter deck at TCG Haven, EUR 28.95",
+     "he": "ST-03 חפיסת התחלה ב-TCG Haven, EUR 28.95"
+    },
+    "url": "https://tcghaven.nl/products/naruto-card-game-gaara-st-03-beginners-deck-eng-pre-order",
+    "change": {
+     "field": "quantity",
+     "before": null,
+     "after": "33",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "tcghaven",
+    "product": "st-03-en",
+    "opportunity": "offer:tcghaven/st-03-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game, USD 22.51",
+     "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game, USD 22.51"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "change": {
+     "field": "price",
+     "before": "CAD 32.46",
+     "after": "USD 22.51",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "nin-nin-game",
+    "product": "pcc-00-ja",
+    "opportunity": "offer:nin-nin-game/pcc-00-ja/premium"
+   },
+   {
+    "title": {
+     "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game, USD 22.51",
+     "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game, USD 22.51"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "change": {
+     "field": "price",
+     "before": "USD 22.51",
+     "after": "CAD 32.46",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "nin-nin-game",
+    "product": "pcc-00-ja",
+    "opportunity": "offer:nin-nin-game/pcc-00-ja/premium"
+   },
+   {
+    "title": {
+     "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game, USD 22.51",
+     "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game, USD 22.51"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "change": {
+     "field": "price",
+     "before": "CAD 32.46",
+     "after": "USD 22.51",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "nin-nin-game",
+    "product": "pcc-00-ja",
+    "opportunity": "offer:nin-nin-game/pcc-00-ja/premium"
+   },
+   {
+    "title": {
+     "en": "Premium Card Collection vol.00 -CHAKRA set- premium at Nin-Nin-Game, USD 22.51",
+     "he": "Premium Card Collection vol.00 -CHAKRA set- premium ב-Nin-Nin-Game, USD 22.51"
+    },
+    "url": "https://www.nin-nin-game.com/en/tcg-trading-cards/269465-naruto-card-game-premium-card-collection-chakra-set-vol00-bcgf-26-27-limited-edition-bandai-.html",
+    "change": {
+     "field": "price",
+     "before": "USD 22.51",
+     "after": "CAD 32.46",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "nin-nin-game",
+    "product": "pcc-00-ja",
+    "opportunity": "offer:nin-nin-game/pcc-00-ja/premium"
+   }
+  ],
+  "recheck": [
+   {
+    "title": {
+     "en": "NT-01 booster box at Skyfox Games, CAD 499.99",
+     "he": "NT-01 בוקס בוסטרים ב-Skyfox Games, CAD 499.99"
+    },
+    "url": "https://skyfoxgames.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "skyfox",
+    "product": "nt-01-en",
+    "opportunity": "offer:skyfox/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "DP-01 double pack at Anime World, EUR 20.71",
+     "he": "DP-01 חבילה כפולה ב-Anime World, EUR 20.71"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-double-pack-set-vol-1-dp-01-eng/",
+    "change": {
+     "field": "tier",
+     "before": "interesting",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "anime-world-gr",
+    "product": "dp-01-en",
+    "opportunity": "offer:anime-world-gr/dp-01-en/double_pack"
+   },
+   {
+    "title": {
+     "en": "ST-03 starter deck at Anime World, EUR 30.01",
+     "he": "ST-03 חפיסת התחלה ב-Anime World, EUR 30.01"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-gaara-st-03-eng/",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "anime-world-gr",
+    "product": "st-03-en",
+    "opportunity": "offer:anime-world-gr/st-03-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at Anime World, EUR 140.00",
+     "he": "NT-01 בוקס בוסטרים ב-Anime World, EUR 140.00"
+    },
+    "url": "https://animeworld.gr/product/box-naruto-card-game-enter%ef%bc%9anaruto-uzumaki-nt-01-eng/",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "anime-world-gr",
+    "product": "nt-01-en",
+    "opportunity": "offer:anime-world-gr/nt-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "ST-02 starter deck at Anime World, EUR 30.01",
+     "he": "ST-02 חפיסת התחלה ב-Anime World, EUR 30.01"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-sasuke-uchiha-st-02-eng-one-deck/",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "anime-world-gr",
+    "product": "st-02-en",
+    "opportunity": "offer:anime-world-gr/st-02-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-01 starter deck at Anime World, EUR 30.01",
+     "he": "ST-01 חפיסת התחלה ב-Anime World, EUR 30.01"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "anime-world-gr",
+    "product": "st-01-en",
+    "opportunity": "offer:anime-world-gr/st-01-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "NT-01 sealed case at Kingdom of the Titans, CAD 5,399.99",
+     "he": "NT-01 קייס סגור ב-Kingdom of the Titans, CAD 5,399.99"
+    },
+    "url": "https://www.kingdomtitans.ca/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-case",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kingdom-of-the-titans",
+    "product": "nt-01-en",
+    "opportunity": "offer:kingdom-of-the-titans/nt-01-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "NT-01 sealed case at Brints Collectibles, SGD 2,160.00",
+     "he": "NT-01 קייס סגור ב-Brints Collectibles, SGD 2,160.00"
+    },
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "change": {
+     "field": "tier",
+     "before": "interesting",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "brints",
+    "product": "nt-01-en",
+    "opportunity": "offer:brints/nt-01-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "NT-01 booster box at Brints Collectibles, SGD 180.00",
+     "he": "NT-01 בוקס בוסטרים ב-Brints Collectibles, SGD 180.00"
+    },
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "brints",
+    "product": "nt-01-en",
+    "opportunity": "offer:brints/nt-01-en/booster_box"
+   }
+  ],
+  "credibility": [
+   {
+    "title": {
+     "en": "G Point",
+     "he": "G Point"
+    },
+    "url": "https://gpointhobby.store/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "64",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "g-point-hobby-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Lab GameStore",
+     "he": "The Lab GameStore"
+    },
+    "url": "https://www.thelabgamestore.com/",
+    "change": {
+     "field": "credibility",
+     "before": "76",
+     "after": "77",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "the-lab-gamestore-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Endo Collects",
+     "he": "Endo Collects"
+    },
+    "url": "https://endocollects.co.uk/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "endo-collects-uk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "60",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Collector Center",
+     "he": "Collector Center"
+    },
+    "url": "https://collectorcenter.gr/",
+    "change": {
+     "field": "credibility",
+     "before": "77",
+     "after": "79",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "collector-center-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zatu Games",
+     "he": "Zatu Games"
+    },
+    "url": "https://www.trustpilot.com/review/www.board-game.co.uk",
+    "change": {
+     "field": "flag",
+     "before": null,
+     "after": "complaints",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "zatu-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zatu Games",
+     "he": "Zatu Games"
+    },
+    "url": "https://zatu.com/",
+    "change": {
+     "field": "credibility",
+     "before": "89",
+     "after": "90",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "zatu-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Lab GameStore",
+     "he": "The Lab GameStore"
+    },
+    "url": "https://www.thelabgamestore.com/",
+    "change": {
+     "field": "credibility",
+     "before": "77",
+     "after": "76",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "the-lab-gamestore-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Saga Concepts",
+     "he": "Saga Concepts"
+    },
+    "url": "https://sagaconcepts.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "81",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "saga-concepts",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "El Duelista",
+     "he": "El Duelista"
+    },
+    "url": "https://www.elduelista.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "93",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "el-duelista-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "israel": [
+   {
+    "title": {
+     "en": "Let's Play Games Distribution",
+     "he": "Let's Play Games Distribution"
+    },
+    "url": "https://letsplaygames.com.au/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "lets-play",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Knightly Gaming",
+     "he": "Knightly Gaming"
+    },
+    "url": "https://www.knightlygaming.co.za/blogs/news/christmas-orders-delivery-collection-plan-ahead",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "knightly-gaming-za",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/shipping-and-delivery",
+    "change": {
+     "field": "israel",
+     "before": "inquiry",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Padis",
+     "he": "Padis"
+    },
+    "url": "https://www.padis-store.com/en/content/3-terms-of-use",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "padis-es",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.se/sidor/vanliga-fragor",
+    "change": {
+     "field": "israel",
+     "before": "inquiry",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "policies": [
+   {
+    "title": {
+     "en": "G Point",
+     "he": "G Point"
+    },
+    "url": "https://www.gpointhobby.store/returnpolicy",
+    "change": {
+     "field": "refund",
+     "before": "If the supplier cannot fill the whole order, deposits are returned.",
+     "after": "Returns and refunds are accepted only for damaged or incomplete goods, reported within 7 days.",
+     "before_he": "אם הספק לא יכול לספק את כל ההזמנה, המקדמות מוחזרות.",
+     "after_he": "החזרה וזיכוי רק על מוצר פגום או חסר, בפנייה תוך 7 ימים.",
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "g-point-hobby-hk",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Knightly Gaming",
+     "he": "Knightly Gaming"
+    },
+    "url": "https://www.knightlygaming.co.za/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "knightly-gaming-za",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/faq",
+    "change": {
+     "field": "payments",
+     "before": "paypal",
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Imaginaire",
+     "he": "Imaginaire"
+    },
+    "url": "https://imaginaire.com/en/faq",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "If a parcel comes back because of a wrong address or because nobody collected it, only the value of the items is refunded, not the shipping.",
+     "before_he": null,
+     "after_he": "אם חבילה חוזרת בגלל כתובת שגויה או כי לא נאספה, מוחזר רק ערך המוצרים ולא המשלוח.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "imaginaire-ca",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/shipping-and-delivery",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/shipping-and-delivery",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "SF Express",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/return-and-exchange-policy",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "bank_transfer",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-extra-3-cashback-when-fully-refunded",
+    "change": {
+     "field": "allocation",
+     "before": null,
+     "after": "If supply falls short, orders are filled in the order they came, one per person, and the rest are refunded in full.",
+     "before_he": null,
+     "after_he": "אם המלאי לא מספיק, ההזמנות מסופקות לפי הסדר, אחת לאדם, והשאר מקבלים החזר מלא.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-extra-3-cashback-when-fully-refunded",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "A buyer who cancels a pre-order pays 30% of the price plus HK$5. A full refund is possible if the release is delayed by more than 12 months.",
+     "before_he": null,
+     "after_he": "קונה שמבטל הזמנה מוקדמת משלם 30% מהמחיר ועוד 5 דולר הונג קונגי. אפשר לקבל החזר מלא אם ההשקה נדחית ביותר מ-12 חודשים.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "HobbyDigi",
+     "he": "HobbyDigi"
+    },
+    "url": "https://www.hobbydigi.com/zh_hant_hk/return-and-exchange-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Problems must be reported within 7 days. Japanese editions cannot be returned.",
+     "before_he": null,
+     "after_he": "על בעיה צריך לדווח תוך 7 ימים. מוצרים במהדורה יפנית אי אפשר להחזיר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbydigi",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Cards Hive",
+     "he": "Cards Hive"
+    },
+    "url": "https://www.cardshive.gr/shipping-methods",
+    "change": {
+     "field": "carriers",
+     "before": "ELTA Courier",
+     "after": "ELTA Courier, FedEx",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "cards-hive-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Cards Hive",
+     "he": "Cards Hive"
+    },
+    "url": "https://www.cardshive.gr/shipping-methods",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "cash_on_delivery",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "cards-hive-gr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.se/sidor/vanliga-fragor",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Bangerpack",
+     "he": "Bangerpack"
+    },
+    "url": "https://bangerpack.com/sidor/terms-and-conditions",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "If an item is delayed or sold out, the buyer can wait or cancel for a full refund.",
+     "before_he": null,
+     "after_he": "אם מוצר מתעכב או אוזל, הקונה יכול להמתין או לבטל ולקבל החזר מלא.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "bangerpack-se",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "El Duelista",
+     "he": "El Duelista"
+    },
+    "url": "https://www.elduelista.com/pages/politica-de-reservas",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "If fewer units arrive than were ordered, pre-orders that cannot be filled are refunded.",
+     "before_he": null,
+     "after_he": "אם מגיעות פחות יחידות משהוזמנו, הזמנות מוקדמות שאי אפשר לספק מקבלות החזר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "el-duelista-es",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "official": [],
+  "deadlines": [],
+  "issues": [
+   {
+    "title": {
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
+    },
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby",
+     "he": "Banana Games & Hobby"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdom of the Titans",
+     "he": "Kingdom of the Titans"
+    },
+    "url": "https://www.kingdomtitans.ca/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-display-en",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mazeek",
+     "he": "Mazeek"
+    },
+    "url": "https://mazeek.it/products/naruto-card-game-nt-01-24-buste-eng",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby (ST-02 deck)",
+     "he": "Banana Games & Hobby (ST-02 deck)"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st02-sasuke-uchiha-starter-deck-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdom of the Titans",
+     "he": "Kingdom of the Titans"
+    },
+    "url": "https://www.kingdomtitans.ca/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-display-en",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
+    },
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamers Guild (NT-01 case)",
+     "he": "Gamers Guild (NT-01 case)"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-case-nt-01",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby",
+     "he": "Banana Games & Hobby"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamers Guild (NT-01 case)",
+     "he": "Gamers Guild (NT-01 case)"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-case-nt-01",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
+    },
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mazeek",
+     "he": "Mazeek"
+    },
+    "url": "https://mazeek.it/products/naruto-card-game-nt-01-24-buste-eng",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdom of the Titans",
+     "he": "Kingdom of the Titans"
+    },
+    "url": "https://www.kingdomtitans.ca/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-display-en",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby (ST-02 deck)",
+     "he": "Banana Games & Hobby (ST-02 deck)"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st02-sasuke-uchiha-starter-deck-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby",
+     "he": "Banana Games & Hobby"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brints Collectibles",
+     "he": "Brints Collectibles"
+    },
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
+    },
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Victory Road Collections",
+     "he": "Victory Road Collections"
+    },
+    "url": "https://victoryroadcollections.com/products/template-do-not-list-naruto-tcg-box-copy",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby",
+     "he": "Banana Games & Hobby"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdom of the Titans",
+     "he": "Kingdom of the Titans"
+    },
+    "url": "https://www.kingdomtitans.ca/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster-display-en",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
+    },
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby (ST-02 deck)",
+     "he": "Banana Games & Hobby (ST-02 deck)"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st02-sasuke-uchiha-starter-deck-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby (ST-01 deck)",
+     "he": "Banana Games & Hobby (ST-01 deck)"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st01-naruto-uzumaki-starter-deck-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Victory Road Collections",
+     "he": "Victory Road Collections"
+    },
+    "url": "https://victoryroadcollections.com/products/template-do-not-list-naruto-tcg-box-copy",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mazeek",
+     "he": "Mazeek"
+    },
+    "url": "https://mazeek.it/products/naruto-card-game-nt-01-24-buste-eng",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mazeek",
+     "he": "Mazeek"
+    },
+    "url": "https://mazeek.it/products/naruto-card-game-nt-01-24-buste-eng",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamers Guild",
+     "he": "Gamers Guild"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamers Guild (NT-01 case)",
+     "he": "Gamers Guild (NT-01 case)"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-case-nt-01",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
+    },
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby",
+     "he": "Banana Games & Hobby"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby (NT-01 case)",
+     "he": "Banana Games & Hobby (NT-01 case)"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
+    },
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamers Guild",
+     "he": "Gamers Guild"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby (NT-01 case)",
+     "he": "Banana Games & Hobby (NT-01 case)"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby",
+     "he": "Banana Games & Hobby"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby (ST-01 deck)",
+     "he": "Banana Games & Hobby (ST-01 deck)"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-st01-naruto-uzumaki-starter-deck-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "P-Rex Hobby",
+     "he": "P-Rex Hobby"
+    },
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gamers Guild (NT-01 case)",
+     "he": "Gamers Guild (NT-01 case)"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-case-nt-01",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brints Collectibles",
+     "he": "Brints Collectibles"
+    },
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brints Collectibles (NT-01 case)",
+     "he": "Brints Collectibles (NT-01 case)"
+    },
+    "url": "https://brintsco.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-eng",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby",
+     "he": "Banana Games & Hobby"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Banana Games & Hobby",
+     "he": "Banana Games & Hobby"
+    },
+    "url": "https://bananagames.ca/en-us/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-2027-06-25",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
+    },
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PunkOuter Games",
+     "he": "PunkOuter Games"
+    },
+    "url": "https://punkouter.com/products/preorder-nt-01-enter-naruto-uzumaki-booster-display",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "A research run failed",
+     "he": "הרצת מחקר נכשלה"
+    },
+    "url": "https://github.com/Almogma/NT/actions/runs/52630319206",
+    "change": null,
+    "importance": "medium",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   }
+  ]
+ },
+ "coverage": {
+  "listing": {
+   "total": 246,
+   "checked": 129,
+   "verified": 125,
+   "failed": 16,
+   "pending": 25,
+   "manual": 52,
+   "unauthorized": 52
+  },
+  "shipping": {
+   "total": 328,
+   "checked": 37,
+   "verified": 30,
+   "failed": 7,
+   "pending": 113,
+   "manual": 83,
+   "unauthorized": 83
+  },
+  "payments": {
+   "total": 328,
+   "checked": 25,
+   "verified": 11,
+   "failed": 14,
+   "pending": 120,
+   "manual": 83,
+   "unauthorized": 83
+  },
+  "reviews": {
+   "total": 328,
+   "checked": 24,
+   "verified": 20,
+   "failed": 7,
+   "pending": 97,
+   "manual": 82,
+   "unauthorized": 82
+  },
+  "contact": {
+   "total": 328,
+   "checked": 18,
+   "verified": 14,
+   "failed": 4,
+   "pending": 19,
+   "manual": 83,
+   "unauthorized": 83
+  },
+  "product": {
+   "total": 17,
+   "checked": 16,
+   "verified": 16,
+   "failed": 0,
+   "pending": 1,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "msrp": {
+   "total": 23,
+   "checked": 21,
+   "verified": 21,
+   "failed": 0,
+   "pending": 2,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "event": {
+   "total": 17,
+   "checked": 3,
+   "verified": 3,
+   "failed": 0,
+   "pending": 2,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "channel": {
+   "total": 146,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 0,
+   "manual": 89,
+   "unauthorized": 75
+  }
+ }
+}

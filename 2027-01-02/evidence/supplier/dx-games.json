@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "dx-games",
+ "title": {
+  "en": "Dx Games & More",
+  "he": "Dx Games & More"
+ },
+ "url": "https://dxgamesllc.com/",
+ "supplier": "dx-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T15:13:56Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://dxgamesllc.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:41:00Z",
+    "last_at": "2026-12-24T19:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "reviews/judge_me": [
+   {
+    "value": "4.8 of 5, 236 reviews",
+    "he": "4.8 מתוך 5, 236 ביקורות",
+    "amount": null,
+    "url": "https://judge.me/reviews/stores/dxgamesllc.com",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:13:56Z",
+    "last_at": "2026-12-27T15:13:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1eabaf8737110c9"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.4 of 5, 63 reviews",
+    "he": "4.4 מתוך 5, 63 ביקורות",
+    "amount": null,
+    "url": "https://cardshophub.com/states/mi/commerce-township/dx-games-more/",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:13:56Z",
+    "last_at": "2026-12-27T15:13:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "90c3d7fe8767ca19"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Fast shipping is among the subjects that buyers mention most. Buyers mention knowledgeable and kind staff.",
+    "he": "משלוח מהיר הוא אחד הנושאים שקונים מזכירים הכי הרבה. קונים מזכירים צוות אדיב שמבין בתחום.",
+    "amount": null,
+    "url": "https://cardshophub.com/states/mi/commerce-township/dx-games-more/",
+    "excerpt": null,
+    "first_at": "2026-12-27T15:13:56Z",
+    "last_at": "2026-12-27T15:13:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "aa4b53de769619af"
+   }
+  ]
+ }
+}

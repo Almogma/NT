@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hamacards-fr",
+ "title": {
+  "en": "HamaCards",
+  "he": "HamaCards"
+ },
+ "url": "https://www.hamacards.com/",
+ "supplier": "hamacards-fr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T15:14:54Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Cancelling before shipping needs the shop's consent. A consumer can still withdraw within 14 days, pre-orders included.",
+    "he": "ביטול לפני המשלוח דורש את הסכמת החנות. צרכן עדיין יכול לחזור בו תוך 14 יום, גם בהזמנה מוקדמת.",
+    "amount": null,
+    "url": "https://www.hamacards.com/conditions-generales-de-vente/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8a77b2f9ee4795a2"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If a pre-order cannot be supplied, the buyer is refunded in full to the original payment method, unless they agree to a voucher.",
+    "he": "אם אי אפשר לספק הזמנה מוקדמת, הקונה מקבל החזר מלא לאמצעי התשלום המקורי, אלא אם הסכים לשובר.",
+    "amount": null,
+    "url": "https://www.hamacards.com/conditions-generales-de-vente/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a4055d05529a2027"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Accepts bank cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.hamacards.com/conditions-generales-de-vente/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "af1ded5197ca52a9"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Accepts PayPal, which it may turn off for pre-orders.",
+    "he": "מקבלת PayPal, ויכולה לבטל אותו בהזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://www.hamacards.com/conditions-generales-de-vente/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e612cfb53b4a7298"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 261 reviews",
+    "he": "4.8 מתוך 5, 261 ביקורות",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/hamacards.com",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:14:54Z",
+    "last_at": "2026-12-30T15:14:54Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "33a6453013809956"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers describe fast, tracked parcels. One waited longer because of a supply shortage. Many praise careful packing. One buyer's parcel was lost by the carrier, and the buyer and the shop disagree on who is responsible. Buyers call the shop serious and quick to answer.",
+    "he": "קונים מתארים משלוח מהיר עם מעקב. אחד חיכה יותר בגלל מחסור אצל הספק. רבים משבחים אריזה קפדנית. חבילה של קונה אחד אבדה אצל חברת המשלוחים, והקונה והחנות חלוקים על האחריות. קונים כותבים שהחנות רצינית ועונה מהר.",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/hamacards.com",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:14:54Z",
+    "last_at": "2026-12-30T15:14:54Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "32931cd9658c17a7"
+   }
+  ]
+ }
+}

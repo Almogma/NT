@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:imaginaire-ca/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Imaginaire",
+  "he": "DP-01 חבילה כפולה ב-Imaginaire"
+ },
+ "url": "https://imaginaire.com/en/trading-card-games/naruto-card-game-enter-naruto-uzumaki-double-pack-pack-english-dp-01.html",
+ "supplier": "imaginaire-ca",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-29T22:01:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://imaginaire.com/en/trading-card-games/naruto-card-game-enter-naruto-uzumaki-double-pack-pack-english-dp-01.html",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:01:00Z",
+    "last_at": "2026-12-29T22:01:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "worker": {
+  "status": "ok",
+  "last_ok_at": "2026-12-31T12:24:34.752857Z",
+  "next_at": "2026-12-31T12:54:34.752857Z",
+  "down_since": null
+ },
+ "stopped_after_minutes": 75,
+ "due_at": "2026-12-31T12:27:34.752857Z",
+ "queue": {
+  "waiting": 0,
+  "retrying": 0,
+  "dead": 0,
+  "oldest_at": null
+ },
+ "delivery": [
+  {
+   "channel": "telegram",
+   "sent_24h": 3,
+   "failed_24h": 0,
+   "last_error": null
+  },
+  {
+   "channel": "discord",
+   "sent_24h": 3,
+   "failed_24h": 0,
+   "last_error": null
+  }
+ ],
+ "latency_minutes": {
+  "median": 123,
+  "p90": 1134
+ },
+ "usage": [
+  {
+   "name": "passes",
+   "used": 52,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "pages_read",
+   "used": 1118,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "monitor_minutes",
+   "used": 97,
+   "limit": null,
+   "period": "day"
+  }
+ ],
+ "counts": {
+  "stores": 79,
+  "products": 8,
+  "sources_ok": 130,
+  "sources_failing": 44,
+  "sources_waiting": 0,
+  "pending_verification": 121
+ },
+ "incidents": [],
+ "quick_ok_at": "2026-12-31T12:21:50.819272Z",
+ "unread": [
+  {
+   "shop": "brints",
+   "since": "2026-12-29T05:46:19.742099Z",
+   "told": true
+  }
+ ]
+}

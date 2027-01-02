@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "jp-attendees-toc",
+ "title": {
+  "en": "Premium Bandai sale for attendees of the TOC venue, Tokyo",
+  "he": "מכירה ב-Premium Bandai למי שהשתתף באירוע באולם TOC, טוקיו"
+ },
+ "url": "https://bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-01T00:06:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-02-20",
+    "he": null,
+    "amount": null,
+    "url": "https://bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2027-01-01T00:06:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-1623",
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "61e51b311666a2f1"
+   }
+  ],
+  "end": [
+   {
+    "value": "2027-02-24",
+    "he": null,
+    "amount": null,
+    "url": "https://bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2027-01-01T00:06:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-1623",
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "93eba9f4b29110ae"
+   }
+  ]
+ }
+}

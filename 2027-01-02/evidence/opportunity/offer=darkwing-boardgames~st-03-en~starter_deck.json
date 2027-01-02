@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:darkwing-boardgames/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Darkwing Boardgames",
+  "he": "ST-03 חפיסת התחלה ב-Darkwing Boardgames"
+ },
+ "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-gaara-st-03/",
+ "supplier": "darkwing-boardgames",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-01T22:28:28.596545Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-gaara-st-03/",
+    "excerpt": null,
+    "first_at": "2026-12-31T16:28:56.266194Z",
+    "last_at": "2027-01-01T22:28:28.596545Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1623",
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-gaara-st-03/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-30T10:29:22.449323Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "MXN 410.00",
+    "he": null,
+    "amount": {
+     "minor": 41000,
+     "currency": "MXN"
+    },
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-gaara-st-03/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2027-01-01T22:28:28.596545Z",
+    "times": 7,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "7bd23255b7ed3443"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:stalozaidimai/st-02-en/starter_deck",
+ "title": {
+  "en": "ST-02 starter deck at Stalozaidimai.EU",
+  "he": "ST-02 חפיסת התחלה ב-Stalozaidimai.EU"
+ },
+ "url": "https://www.stalozaidimai.eu/en/naruto-card-game-sasuke-uchiha-st-02-beginners-deck",
+ "supplier": "stalozaidimai",
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-30T10:29:16.180472Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-sasuke-uchiha-st-02-beginners-deck",
+    "excerpt": null,
+    "first_at": "2026-12-27T22:28:00Z",
+    "last_at": "2026-12-30T10:29:16.180472Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 20.00",
+    "he": null,
+    "amount": {
+     "minor": 2000,
+     "currency": "EUR"
+    },
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-sasuke-uchiha-st-02-beginners-deck",
+    "excerpt": null,
+    "first_at": "2026-12-27T22:28:00Z",
+    "last_at": "2026-12-30T10:29:16.180472Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "d7dc660d02ab58af"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game Sasuke Uchiha ST-02 Beginners Deck",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-sasuke-uchiha-st-02-beginners-deck",
+    "excerpt": null,
+    "first_at": "2026-12-27T22:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "06124283b4196d73"
+   }
+  ]
+ }
+}

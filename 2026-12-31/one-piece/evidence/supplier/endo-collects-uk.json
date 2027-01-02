@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "endo-collects-uk",
+ "title": {
+  "en": "Endo Collects",
+  "he": "Endo Collects"
+ },
+ "url": "https://endocollects.co.uk/",
+ "supplier": "endo-collects-uk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T22:09:18Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "5 of 5, 341 reviews",
+    "he": "5 מתוך 5, 341 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/endocollects.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:09:18Z",
+    "last_at": "2026-12-29T22:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "076102b3519966b4"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery, with careful packing. Good communication, and problems solved quickly. Fair prices. A pre-order arrived on release day. Products came with their original seals.",
+    "he": "משלוח מהיר ואריזה קפדנית. תקשורת טובה, ובעיות נפתרו מהר. מחירים הוגנים. הזמנה מוקדמת הגיעה ביום ההשקה. המוצרים הגיעו עם האטימה המקורית.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/endocollects.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:09:18Z",
+    "last_at": "2026-12-29T22:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "ca89e7b3bd55f94e"
+   }
+  ]
+ }
+}

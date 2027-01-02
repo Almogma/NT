@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:hobby-genki/op-18-ja/booster_box",
+ "title": {
+  "en": "OP-18 booster box at Hobby-Genki",
+  "he": "OP-18 בוקס בוסטרים ב-Hobby-Genki"
+ },
+ "url": "https://hobby-genki.com/en/one-piece-trading-card-game/101907-one-piece-card-game-booster-pack-god-s-dominion-op-18-24pack-box.html",
+ "supplier": "hobby-genki",
+ "product": "op-18-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-25T09:09:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://hobby-genki.com/en/one-piece-trading-card-game/101907-one-piece-card-game-booster-pack-god-s-dominion-op-18-24pack-box.html",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "JPY 8,490",
+    "he": null,
+    "amount": {
+     "minor": 8490,
+     "currency": "JPY"
+    },
+    "url": "https://hobby-genki.com/en/one-piece-trading-card-game/101907-one-piece-card-game-booster-pack-god-s-dominion-op-18-24pack-box.html",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "1f38b565a9145bb9"
+   }
+  ],
+  "title": [
+   {
+    "value": "ONE PIECE Card Game Booster Pack The Dominance of God OP-18 24Pack Box",
+    "he": null,
+    "amount": null,
+    "url": "https://hobby-genki.com/en/one-piece-trading-card-game/101907-one-piece-card-game-booster-pack-god-s-dominion-op-18-24pack-box.html",
+    "excerpt": null,
+    "first_at": "2026-12-25T09:09:00Z",
+    "last_at": "2026-12-25T09:09:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "dc2afde1c85764ff"
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mago-nerd",
+ "title": {
+  "en": "Mago Nerd",
+  "he": "Mago Nerd"
+ },
+ "url": "https://magonerd.com/",
+ "supplier": "mago-nerd",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T08:07:13Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "4.7 of 5, 27 reviews",
+    "he": "4.7 מתוך 5, 27 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/magonerd.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:07:13Z",
+    "last_at": "2026-12-28T08:07:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1b4055c1a7885172"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise the friendly staff and the choice in the store in Busalla. Several online buyers write of fast delivery and careful packing. Two of them bought single cards.",
+    "he": "קונים משבחים את הצוות החביב ואת המבחר בחנות בבוזאלה. כמה קונים באתר כותבים על משלוח מהיר ועל אריזה קפדנית. שניים מהם קנו קלפים בודדים.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/magonerd.com",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:07:13Z",
+    "last_at": "2026-12-28T08:07:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "06cfdbaf864d45f9"
+   }
+  ]
+ }
+}

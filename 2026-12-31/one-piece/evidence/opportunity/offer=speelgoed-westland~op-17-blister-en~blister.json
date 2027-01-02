@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:speelgoed-westland/op-17-blister-en/blister",
+ "title": {
+  "en": "OP-17 blister at Speelgoed Westland",
+  "he": "OP-17 בליסטר ב-Speelgoed Westland"
+ },
+ "url": "https://speelgoedwestland.nl/products/one-piece-the-worlds-strongest-warrior-op17-sleeved-booster",
+ "supplier": "speelgoed-westland",
+ "product": "op-17-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-30T09:12:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://speelgoedwestland.nl/products/one-piece-the-worlds-strongest-warrior-op17-sleeved-booster",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 11.99",
+    "he": null,
+    "amount": {
+     "minor": 1199,
+     "currency": "EUR"
+    },
+    "url": "https://speelgoedwestland.nl/products/one-piece-the-worlds-strongest-warrior-op17-sleeved-booster",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "3a068e7f488be53d"
+   }
+  ]
+ }
+}

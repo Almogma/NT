@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gethemall-hk/nt-01-ja/booster_box",
+ "title": {
+  "en": "NT-01 booster box at GeTheMall",
+  "he": "NT-01 בוקס בוסטרים ב-GeTheMall"
+ },
+ "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+ "supplier": "gethemall-hk",
+ "product": "nt-01-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-29T04:33:08.069645Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:12:00Z",
+    "last_at": "2026-12-29T04:33:08.069645Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261229-0423",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO 卡牌遊戲 NT-01 補充包・ST-01／ST-02／ST-03 起始卡組 日版",
+    "he": null,
+    "amount": null,
+    "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:25:00Z",
+    "last_at": "2026-12-29T04:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "low",
+    "fingerprint": "7418e6c3c1374eee"
+   }
+  ]
+ }
+}

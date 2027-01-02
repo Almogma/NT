@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:so-geht-tcg/st-02-en/starter_deck",
+ "title": {
+  "en": "ST-02 starter deck at So Geht TCG",
+  "he": "ST-02 חפיסת התחלה ב-So Geht TCG"
+ },
+ "url": "https://sogehttcg.de/tcg-spiele/naruto-tcg/naruto-tcg-beginners-deck-sasuke-uchiha-st-02-englisch",
+ "supplier": "so-geht-tcg",
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-30T22:29:53Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://sogehttcg.de/tcg-spiele/naruto-tcg/naruto-tcg-beginners-deck-sasuke-uchiha-st-02-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 18.99",
+    "he": null,
+    "amount": {
+     "minor": 1899,
+     "currency": "EUR"
+    },
+    "url": "https://sogehttcg.de/tcg-spiele/naruto-tcg/naruto-tcg-beginners-deck-sasuke-uchiha-st-02-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "low",
+    "fingerprint": "99fb0345a12e6244"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto TCG Beginners Deck Sasuke Uchiha ST-02 Englisch",
+    "he": null,
+    "amount": null,
+    "url": "https://sogehttcg.de/tcg-spiele/naruto-tcg/naruto-tcg-beginners-deck-sasuke-uchiha-st-02-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-2223",
+    "last_run": "research-20261230-2223",
+    "confidence": "low",
+    "fingerprint": "3be3a22c759db673"
+   }
+  ]
+ }
+}

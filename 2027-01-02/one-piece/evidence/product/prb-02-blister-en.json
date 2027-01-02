@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "prb-02-blister-en",
+ "title": {
+  "en": "PRB-02 Sleeved Premium Booster One Piece Card The Best vol.2",
+  "he": "PRB-02 Sleeved Premium Booster One Piece Card The Best vol.2"
+ },
+ "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+ "supplier": null,
+ "product": "prb-02-blister-en",
+ "unit": null,
+ "updated_at": "2026-12-24T19:43:10Z",
+ "facts": {
+  "code": [
+   {
+    "value": "PRB-02",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4cd5548894f5276d"
+   }
+  ],
+  "name": [
+   {
+    "value": "Sleeved Premium Booster One Piece Card The Best vol.2",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "ab28c3be914ae08d"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-10-03",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-the-best-vol-2-sleeved-booster-pack-prb-02-english-10-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "c6ec42566803a8d6"
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "coqui",
+ "title": {
+  "en": "Coqui Hobby Distribution",
+  "he": "Coqui Hobby Distribution"
+ },
+ "url": "https://www.coquihobby.com/",
+ "supplier": "coqui",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T16:27:22Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Accounts only for physical hobby shops operating over 6 months; online stores are not accepted now.",
+    "he": "חשבונות רק לחנויות תחביבים פיזיות שפועלות יותר מ-6 חודשים; חנויות אונליין אינן מתקבלות כרגע.",
+    "amount": null,
+    "url": "https://www.coquihobby.com/create-an-account-with-coqui/",
+    "excerpt": "tiendas físicas especializadas en el hobby que cuenten con más de 6 meses de operación",
+    "first_at": "2026-12-23T02:54:00Z",
+    "last_at": "2026-12-23T02:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cf68a85adffbf53b"
+   }
+  ],
+  "minimum_quantity": [
+   {
+    "value": "The minimum order is $550 in products, before shipping.",
+    "he": "ההזמנה המינימלית היא 550 דולר במוצרים, לפני משלוח.",
+    "amount": null,
+    "url": "https://www.coquihobby.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8c45b011a33dfb44"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.coquihobby.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "FedEx, UPS",
+    "he": null,
+    "amount": null,
+    "url": "https://www.coquihobby.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0f85091a6d14c238"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Varies by destination and is added to the order.",
+    "he": "משתנה לפי היעד ומתווסף להזמנה.",
+    "amount": null,
+    "url": "https://www.coquihobby.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "34c78114bd58732b"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Leaves 3 to 7 business days after payment is confirmed, and later around big releases.",
+    "he": "יוצאת 3 עד 7 ימי עסקים אחרי אישור התשלום, ומאוחר יותר סביב השקות גדולות.",
+    "amount": null,
+    "url": "https://www.coquihobby.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cdaf85fa3bdd7c37"
+   }
+  ],
+  "minimum_order": [
+   {
+    "value": "$550 in products, before shipping.",
+    "he": "550 דולר במוצרים, לפני משלוח.",
+    "amount": null,
+    "url": "https://www.coquihobby.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1d4ad030f941f458"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Does not ship to residential addresses in the US.",
+    "he": "לא שולחת לכתובות מגורים בארה״ב.",
+    "amount": null,
+    "url": "https://www.coquihobby.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "77e2b4d06541b3ee"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Accepts credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.coquihobby.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dc216fe36ae85721"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Accepts international transfers.",
+    "he": "מקבלת העברות בנקאיות בינלאומיות.",
+    "amount": null,
+    "url": "https://www.coquihobby.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "49d7f193b3f2c055"
+   }
+  ]
+ }
+}

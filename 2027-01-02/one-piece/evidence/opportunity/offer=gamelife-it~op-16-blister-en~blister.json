@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamelife-it/op-16-blister-en/blister",
+ "title": {
+  "en": "OP-16 blister at GameLife",
+  "he": "OP-16 בליסטר ב-GameLife"
+ },
+ "url": "https://www.gamelife.it/en/ccop0104-carte-one-piece-op-16-bustina-in-blister-eng",
+ "supplier": "gamelife-it",
+ "product": "op-16-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-30T09:12:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamelife.it/en/ccop0104-carte-one-piece-op-16-bustina-in-blister-eng",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 9.99",
+    "he": null,
+    "amount": {
+     "minor": 999,
+     "currency": "EUR"
+    },
+    "url": "https://www.gamelife.it/en/ccop0104-carte-one-piece-op-16-bustina-in-blister-eng",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e40944dc5ff4b9d4"
+   }
+  ]
+ }
+}

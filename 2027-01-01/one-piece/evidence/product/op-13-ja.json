@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-13-ja",
+ "title": {
+  "en": "OP-13 Booster Pack Carrying on His Will",
+  "he": "OP-13 Booster Pack Carrying on His Will"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/boosters/op13/",
+ "supplier": null,
+ "product": "op-13-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T11:36:05Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-13",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op13/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "82b9dc5744e91c23"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Carrying on His Will",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op13/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4e012d76201cdcde"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-08-23",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op13/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0e56361422108013"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/op-13-carrying-on-his-will-booster-box-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:36:05Z",
+    "last_at": "2026-12-24T11:36:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ]
+ }
+}

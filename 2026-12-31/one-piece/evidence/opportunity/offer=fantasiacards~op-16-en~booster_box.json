@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fantasiacards/op-16-en/booster_box",
+ "title": {
+  "en": "OP-16 booster box at FantasiaCards",
+  "he": "OP-16 בוקס בוסטרים ב-FantasiaCards"
+ },
+ "url": "https://fantasiacards.de/products/one-piece-card-game-op15-display-eng-vorbestellung-release-12-06-26",
+ "supplier": "fantasiacards",
+ "product": "op-16-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:09:14Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op15-display-eng-vorbestellung-release-12-06-26",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:09:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 239.99",
+    "he": null,
+    "amount": {
+     "minor": 23999,
+     "currency": "EUR"
+    },
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op15-display-eng-vorbestellung-release-12-06-26",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:09:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "dcca66100d759179"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game - OP16 - The Time of Battle - Display [ENG]",
+    "he": null,
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op15-display-eng-vorbestellung-release-12-06-26",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T13:09:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9475594d5d1eb052"
+   }
+  ]
+ }
+}

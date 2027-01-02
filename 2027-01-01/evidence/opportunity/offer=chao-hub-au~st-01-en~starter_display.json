@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:chao-hub-au/st-01-en/starter_display",
+ "title": {
+  "en": "ST-01 starter deck display at Chao Hub",
+  "he": "ST-01 מארז חפיסות התחלה ב-Chao Hub"
+ },
+ "url": "https://chaohubrosebery.com.au/product/naruto-card-game-starter-deck-display-naruto-uzumaki-st-01-preorder/",
+ "supplier": "chao-hub-au",
+ "product": "st-01-en",
+ "unit": "starter_display",
+ "updated_at": "2026-12-31T16:28:49.578824Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://chaohubrosebery.com.au/product/naruto-card-game-starter-deck-display-naruto-uzumaki-st-01-preorder/",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-31T16:28:49.578824Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261231-1623",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "AUD 500.00",
+    "he": null,
+    "amount": {
+     "minor": 50000,
+     "currency": "AUD"
+    },
+    "url": "https://chaohubrosebery.com.au/product/naruto-card-game-starter-deck-display-naruto-uzumaki-st-01-preorder/",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-31T16:28:49.578824Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261231-1623",
+    "confidence": "low",
+    "fingerprint": "5176575481bce09c"
+   }
+  ]
+ }
+}

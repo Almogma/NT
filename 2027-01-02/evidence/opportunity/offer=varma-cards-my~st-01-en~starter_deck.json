@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:varma-cards-my/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Varma Cards",
+  "he": "ST-01 חפיסת התחלה ב-Varma Cards"
+ },
+ "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-st-01-english-starter-deck-pre-order-",
+ "supplier": "varma-cards-my",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-01T22:28:27.898458Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-st-01-english-starter-deck-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2027-01-01T22:28:27.898458Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "MYR 80.00",
+    "he": null,
+    "amount": {
+     "minor": 8000,
+     "currency": "MYR"
+    },
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-st-01-english-starter-deck-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2027-01-01T22:28:27.898458Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "74431e5e2efd92f9"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "24",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-st-01-english-starter-deck-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:29:24.509237Z",
+    "last_at": "2027-01-01T22:28:27.898458Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "68ca3fba3b7e8647"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game Naruto Uzumaki ST-01 English Starter Deck [Pre Order]",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-st-01-english-starter-deck-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2027-01-01T22:27:23Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "5279fa7528eb1413"
+   }
+  ]
+ }
+}

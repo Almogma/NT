@@ -1,0 +1,146 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcghaven/st-02-en/starter_deck",
+ "title": {
+  "en": "ST-02 starter deck at TCG Haven",
+  "he": "ST-02 חפיסת התחלה ב-TCG Haven"
+ },
+ "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
+ "supplier": "tcghaven",
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T22:29:58.486864Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:29:58.486864Z",
+    "last_at": "2026-12-31T22:29:58.486864Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-2223",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-28T04:28:30Z",
+    "last_at": "2026-12-30T16:29:44.503909Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0423",
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 28.95",
+    "he": null,
+    "amount": {
+     "minor": 2895,
+     "currency": "EUR"
+    },
+    "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-28T04:28:30Z",
+    "last_at": "2026-12-31T22:29:58.486864Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0423",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "a040dd16c1b7f147"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Sasuke Uchiha ST-02 Beginners Deck (ENG) – Pre-Order",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-28T04:28:30Z",
+    "last_at": "2026-12-31T22:26:00Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0423",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "f81b1a36765fb0be"
+   }
+  ],
+  "quantity": [
+   {
+    "value": null,
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:29:58.486864Z",
+    "last_at": "2026-12-31T22:29:58.486864Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-2223",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "01ba4719c80b6fe9"
+   },
+   {
+    "value": "32",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:29:44.503909Z",
+    "last_at": "2026-12-30T16:29:44.503909Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "2115cdb6bfcfb008"
+   },
+   {
+    "value": "33",
+    "he": null,
+    "amount": null,
+    "url": "https://tcghaven.nl/products/naruto-card-game-sasuke-uchiha-st-02-beginners-deck-eng-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:30:55.846820Z",
+    "last_at": "2026-12-29T10:30:55.846820Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1023",
+    "last_run": "research-20261229-1023",
+    "confidence": "low",
+    "fingerprint": "19b8d5c59e421f03"
+   }
+  ]
+ }
+}

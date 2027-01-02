@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "roll-n-trade-gr",
+ "title": {
+  "en": "Roll 'n' Trade",
+  "he": "Roll 'n' Trade"
+ },
+ "url": "https://rollntrade.com/",
+ "supplier": "roll-n-trade-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T18:55:28Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order is paid in full when it is placed. If the supplier sends too few, the shop can cancel it and refund the buyer.",
+    "he": "הזמנה מוקדמת משולמת במלואה מראש. אם הספק שולח פחות מדי, החנות יכולה לבטל ולהחזיר את הכסף.",
+    "amount": null,
+    "url": "https://rollntrade.com/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "56e75eda3c8d15f7"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled only within 24 hours.",
+    "he": "אפשר לבטל הזמנה מוקדמת רק בתוך 24 שעות.",
+    "amount": null,
+    "url": "https://rollntrade.com/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7b9be7a31ed16f95"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://rollntrade.com/shipping-methods/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "The DHL price is worked out at checkout by destination, weight and size.",
+    "he": "מחיר ה-DHL מחושב בקופה לפי יעד, משקל וגודל.",
+    "amount": null,
+    "url": "https://rollntrade.com/shipping-methods/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "25195af69b9275fb"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "A price comparison site lists PayPal.",
+    "he": "אתר השוואת מחירים מציין PayPal.",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6a3c914b146771a7"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "A price comparison site lists credit cards.",
+    "he": "אתר השוואת מחירים מציין כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "41bbb3b53fd949b6"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "A price comparison site lists bank deposit.",
+    "he": "אתר השוואת מחירים מציין הפקדה בנקאית.",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/13834/roll-n-trade.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "466d881c63c2594b"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Buyers may withdraw within 14 days of delivery if the packaging is intact, and pay the return postage. The refund comes within 14 days of the return.",
+    "he": "אפשר לחזור בכם תוך 14 יום מהמסירה אם האריזה שלמה, ומשלמים על משלוח ההחזרה. ההחזר מגיע תוך 14 יום מקבלת המוצר.",
+    "amount": null,
+    "url": "https://rollntrade.com/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f7d73a7fc70f554c"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 86 reviews",
+    "he": "4.7 מתוך 5, 86 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Roll+%27n%27+Trade/@39.3633565,22.9506038,17z",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a6e53080aaa0159b"
+   }
+  ]
+ }
+}

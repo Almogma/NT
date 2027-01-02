@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-31-en",
+ "title": {
+  "en": "ST-31 Starter Deck Red Monkey.D.Luffy",
+  "he": "ST-31 Starter Deck Red Monkey.D.Luffy"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/st31.html",
+ "supplier": null,
+ "product": "st-31-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:10:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-31",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st31.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ee3d2c6e99bbdd8c"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Red Monkey.D.Luffy",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st31.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c9003611277fc1b6"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-07-31",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st31.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fc11dbb2f6df8914"
+   }
+  ]
+ }
+}

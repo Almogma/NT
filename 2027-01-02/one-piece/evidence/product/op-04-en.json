@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-04-en",
+ "title": {
+  "en": "OP-04 Booster Pack Kingdoms of Intrigue",
+  "he": "OP-04 Booster Pack Kingdoms of Intrigue"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/boosters/op04.php",
+ "supplier": null,
+ "product": "op-04-en",
+ "unit": null,
+ "updated_at": "2026-12-23T12:17:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-04",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op04.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "df04fb1310ac14b1"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Kingdoms of Intrigue",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op04.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d5774d5dfdfad3e2"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2023-09-22",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/boosters/op04.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:17:00Z",
+    "last_at": "2026-12-23T12:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9a043b39f554da6e"
+   }
+  ]
+ }
+}

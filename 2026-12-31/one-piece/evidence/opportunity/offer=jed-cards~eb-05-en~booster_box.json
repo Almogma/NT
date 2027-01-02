@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:jed-cards/eb-05-en/booster_box",
+ "title": {
+  "en": "EB-05 booster box at JED Cards",
+  "he": "EB-05 בוקס בוסטרים ב-JED Cards"
+ },
+ "url": "https://www.jedcards.com/product/one-piece-heroines-edition-vol2-booster-box-eb05/",
+ "supplier": "jed-cards",
+ "product": "eb-05-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:00:51Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/product/one-piece-heroines-edition-vol2-booster-box-eb05/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:32Z",
+    "last_at": "2026-12-24T13:00:51Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 1,199.90",
+    "he": null,
+    "amount": {
+     "minor": 119990,
+     "currency": "ILS"
+    },
+    "url": "https://www.jedcards.com/product/one-piece-heroines-edition-vol2-booster-box-eb05/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:32Z",
+    "last_at": "2026-12-24T13:00:51Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "966b09818ec66a0d"
+   }
+  ],
+  "title": [
+   {
+    "value": "Extra Booster: One Piece Heroines Edition Vol.2 Booster Box (EB05)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/product/one-piece-heroines-edition-vol2-booster-box-eb05/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:32Z",
+    "last_at": "2026-12-24T13:00:51Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0a1af4541db16103"
+   }
+  ]
+ }
+}

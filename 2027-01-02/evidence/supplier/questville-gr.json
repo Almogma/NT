@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "questville-gr",
+ "title": {
+  "en": "Questville",
+  "he": "Questville"
+ },
+ "url": "https://questville.gr/",
+ "supplier": "questville-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T18:44:00Z",
+ "facts": {
+  "reviews/google": [
+   {
+    "value": "4.8 of 5, 53 reviews",
+    "he": "4.8 מתוך 5, 53 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Questville+Local+Gaming+Store/@40.5484424,23.0224721,17z",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e11a43ede2796614"
+   }
+  ]
+ }
+}

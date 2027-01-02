@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:so-geht-tcg/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at So Geht TCG",
+  "he": "NT-01 בוקס בוסטרים ב-So Geht TCG"
+ },
+ "url": "https://sogehttcg.de/",
+ "supplier": "so-geht-tcg",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2027-01-01T04:30:08.054003Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://sogehttcg.de/",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2027-01-01T04:30:08.054003Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270101-0423",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 119.76",
+    "he": null,
+    "amount": {
+     "minor": 11976,
+     "currency": "EUR"
+    },
+    "url": "https://sogehttcg.de/",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2027-01-01T04:30:08.054003Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270101-0423",
+    "confidence": "low",
+    "fingerprint": "b65267e565c5b184"
+   }
+  ]
+ }
+}

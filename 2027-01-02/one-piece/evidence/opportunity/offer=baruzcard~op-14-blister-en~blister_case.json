@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:baruzcard/op-14-blister-en/blister_case",
+ "title": {
+  "en": "OP-14 case of blisters at BaruZcard Tcg & Accessori",
+  "he": "OP-14 קייס בליסטרים ב-BaruZcard Tcg & Accessori"
+ },
+ "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+ "supplier": "baruzcard",
+ "product": "op-14-blister-en",
+ "unit": "blister_case",
+ "updated_at": "2027-01-01T22:02:33.562944Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "excerpt": null,
+    "first_at": "2026-12-31T09:02:16.977020Z",
+    "last_at": "2027-01-01T22:02:33.562944Z",
+    "times": 8,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 1080.0, availability OutOfStock",
+    "run": "github:52935775116.1",
+    "last_run": "github:53205912153.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "excerpt": null,
+    "first_at": "2026-12-30T18:04:00Z",
+    "last_at": "2026-12-30T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 1,080.00",
+    "he": null,
+    "amount": {
+     "minor": 108000,
+     "currency": "EUR"
+    },
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "excerpt": null,
+    "first_at": "2026-12-31T09:02:16.977020Z",
+    "last_at": "2027-01-01T22:02:33.562944Z",
+    "times": 8,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 1080.0, availability OutOfStock",
+    "run": "github:52935775116.1",
+    "last_run": "github:53205912153.1",
+    "confidence": "medium",
+    "fingerprint": "08093db61b90abbd"
+   },
+   {
+    "value": "EUR 1,080.00",
+    "he": null,
+    "amount": {
+     "minor": 108000,
+     "currency": "EUR"
+    },
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "excerpt": null,
+    "first_at": "2026-12-30T18:04:00Z",
+    "last_at": "2026-12-30T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "08093db61b90abbd"
+   }
+  ]
+ }
+}

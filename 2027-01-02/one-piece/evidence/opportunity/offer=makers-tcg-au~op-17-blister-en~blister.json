@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:makers-tcg-au/op-17-blister-en/blister",
+ "title": {
+  "en": "OP-17 blister at Makers TCG",
+  "he": "OP-17 בליסטר ב-Makers TCG"
+ },
+ "url": "https://makerstcg.com.au/products/one-piece-op-17-the-worlds-strongest-warriors-blister-pack",
+ "supplier": "makers-tcg-au",
+ "product": "op-17-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-31T15:04:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://makerstcg.com.au/products/one-piece-op-17-the-worlds-strongest-warriors-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "AUD 27.50",
+    "he": null,
+    "amount": {
+     "minor": 2750,
+     "currency": "AUD"
+    },
+    "url": "https://makerstcg.com.au/products/one-piece-op-17-the-worlds-strongest-warriors-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "66116541992b381e"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:supermarket-del-fumetto/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Supermarket del Fumetto",
+  "he": "NT-01 בוקס בוסטרים ב-Supermarket del Fumetto"
+ },
+ "url": "https://www.supermarketdelfumetto.it/prodotto/1028a6bf-4ab9-468c-85ff-366f103a53b2",
+ "supplier": "supermarket-del-fumetto",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.supermarketdelfumetto.it/prodotto/1028a6bf-4ab9-468c-85ff-366f103a53b2",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 200.00",
+    "he": null,
+    "amount": {
+     "minor": 20000,
+     "currency": "EUR"
+    },
+    "url": "https://www.supermarketdelfumetto.it/prodotto/1028a6bf-4ab9-468c-85ff-366f103a53b2",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "03dca94625e6fa85"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "12",
+    "he": null,
+    "amount": null,
+    "url": "https://www.supermarketdelfumetto.it/prodotto/1028a6bf-4ab9-468c-85ff-366f103a53b2",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a1fb50e6c86fae16"
+   }
+  ]
+ }
+}

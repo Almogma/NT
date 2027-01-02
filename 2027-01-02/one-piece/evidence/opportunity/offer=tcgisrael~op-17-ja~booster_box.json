@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcgisrael/op-17-ja/booster_box",
+ "title": {
+  "en": "OP-17 booster box at TCGisrael",
+  "he": "OP-17 בוקס בוסטרים ב-TCGisrael"
+ },
+ "url": "https://tcgisrael.co.il/products/one-piece-op-17-the-worlds-strongest-warriors-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%94%D7%9C%D7%95%D7%97%D7%9E%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A7%D7%99%D7%9D-%D7%91%D7%A2%D7%95%D7%9C%D7%9D-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+ "supplier": "tcgisrael",
+ "product": "op-17-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:04:35Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-op-17-the-worlds-strongest-warriors-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%94%D7%9C%D7%95%D7%97%D7%9E%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A7%D7%99%D7%9D-%D7%91%D7%A2%D7%95%D7%9C%D7%9D-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T13:04:35Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 319.00",
+    "he": null,
+    "amount": {
+     "minor": 31900,
+     "currency": "ILS"
+    },
+    "url": "https://tcgisrael.co.il/products/one-piece-op-17-the-worlds-strongest-warriors-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%94%D7%9C%D7%95%D7%97%D7%9E%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A7%D7%99%D7%9D-%D7%91%D7%A2%D7%95%D7%9C%D7%9D-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T13:04:35Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9bc1e624be1a83cb"
+   }
+  ],
+  "title": [
+   {
+    "value": "The World's Strongest Warriors בוסטר בוקס",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-op-17-the-worlds-strongest-warriors-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%94%D7%9C%D7%95%D7%97%D7%9E%D7%99%D7%9D-%D7%94%D7%97%D7%96%D7%A7%D7%99%D7%9D-%D7%91%D7%A2%D7%95%D7%9C%D7%9D-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T13:04:35Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "de294384bb179c87"
+   }
+  ]
+ }
+}

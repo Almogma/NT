@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "acardtcg",
+ "title": {
+  "en": "ACardTCG",
+  "he": "ACardTCG"
+ },
+ "url": "https://www.acardtcg.com/",
+ "supplier": "acardtcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T22:26:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If an order cannot be filled, it is refunded less payment fees. Orders are filled in the order they were placed.",
+    "he": "הזמנה שלא ניתן לספק מוחזרת בניכוי עמלות התשלום. ההזמנות מסופקות לפי הסדר שבו התקבלו.",
+    "amount": null,
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "815466f1e09715d6"
+   }
+  ],
+  "refund": [
+   {
+    "value": "No returns or exchanges.",
+    "he": "אין החזרות או החלפות.",
+    "amount": null,
+    "url": "https://www.acardtcg.com/about/policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "771a03dd3b1947ed"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.acardtcg.com/about/delivery-policy",
+    "excerpt": "海外訂單均以本公司標準計算運費",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d93b084400e6f2c1"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.acardtcg.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.acardtcg.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "risks/long_lockup": [
+   {
+    "value": "Takes a deposit about six months before release, without a guarantee of supply.",
+    "he": "גובה מקדמה כחצי שנה לפני ההשקה, בלי להבטיח אספקה.",
+    "amount": null,
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+    "excerpt": "不保單",
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0bb57824613ac5f0"
+   }
+  ]
+ }
+}

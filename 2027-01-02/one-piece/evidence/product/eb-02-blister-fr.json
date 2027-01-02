@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "eb-02-blister-fr",
+ "title": {
+  "en": "EB-02 Blister Anime 25th Collection",
+  "he": "EB-02 Blister Anime 25th Collection"
+ },
+ "url": "https://playshop.fr/collections/one-piece-blister",
+ "supplier": null,
+ "product": "eb-02-blister-fr",
+ "unit": null,
+ "updated_at": "2026-12-24T11:14:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "EB-02",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "783f14c0091e65eb"
+   }
+  ],
+  "name": [
+   {
+    "value": "Blister Anime 25th Collection",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "5aa91aca1813e2ff"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-05-30",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:14:00Z",
+    "last_at": "2026-12-24T11:14:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "05a46f3a4058258c"
+   }
+  ],
+  "packaging/blister_case": [
+   {
+    "value": "24 × blister",
+    "he": "24 × בליסטר",
+    "amount": null,
+    "url": "https://playshop.fr/collections/one-piece-case-blister",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T11:13:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "159f93da9617f6bb"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "eb-05-blister-en",
+ "title": {
+  "en": "EB-05 Sleeved Booster Pack Heroines Edition Vol. 2",
+  "he": "EB-05 Sleeved Booster Pack Heroines Edition Vol. 2"
+ },
+ "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+ "supplier": null,
+ "product": "eb-05-blister-en",
+ "unit": null,
+ "updated_at": "2026-12-30T07:36:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "EB-05",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a97774cba43ce89b"
+   }
+  ],
+  "name": [
+   {
+    "value": "Sleeved Booster Pack Heroines Edition Vol. 2",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "76f85c0be9d38b05"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-10-30",
+    "he": null,
+    "amount": null,
+    "url": "https://www.mghcollectibles.com/product-page/one-piece-heroines-edition-vol-2-eb-05-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b9cfddc491afd4cf"
+   }
+  ]
+ }
+}

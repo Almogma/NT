@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "cardlantis",
+ "title": {
+  "en": "Cardlantis",
+  "he": "Cardlantis"
+ },
+ "url": "https://cardlantis.de/",
+ "supplier": "cardlantis",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T07:57:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "It may cut, delay or fully cancel a pre-order if its suppliers send less, and does not guarantee the quantity.",
+    "he": "היא רשאית לקצץ, לעכב או לבטל לגמרי הזמנה מוקדמת אם הספקים שולחים פחות, ולא מתחייבת לכמות.",
+    "amount": null,
+    "url": "https://cardlantis.de/pages/vorbestellungen",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "768a102cae389a94"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://cardlantis.de/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL",
+    "he": null,
+    "amount": null,
+    "url": "https://cardlantis.de/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "de3000939bef391a"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 6.54 inside Germany and EUR 19.65 abroad for a parcel of 0.5 to 1.3 kg.",
+    "he": "6.54 אירו בתוך גרמניה ו-19.65 אירו לחו״ל, לחבילה של 0.5 עד 1.3 ק״ג.",
+    "amount": null,
+    "url": "https://cardlantis.de/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b6f1c88155ab2f91"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://cardlantis.de/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://cardlantis.de/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is among its payment methods.",
+    "he": "Klarna מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://cardlantis.de/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "afca138d8fde68e7"
+   }
+  ]
+ }
+}

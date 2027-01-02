@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fsx-collectibles/op-18-blister-en/blister",
+ "title": {
+  "en": "OP-18 blister at FSX Collectibles",
+  "he": "OP-18 בליסטר ב-FSX Collectibles"
+ },
+ "url": "https://www.fsxcollectibles.com/product-page/the-dominance-of-god-op-18",
+ "supplier": "fsx-collectibles",
+ "product": "op-18-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-30T07:36:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.fsxcollectibles.com/product-page/the-dominance-of-god-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 7.77",
+    "he": null,
+    "amount": {
+     "minor": 777,
+     "currency": "USD"
+    },
+    "url": "https://www.fsxcollectibles.com/product-page/the-dominance-of-god-op-18",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d274dbc77953542f"
+   }
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:pochacards/st-01-ja/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at PochaCards",
+  "he": "ST-01 חפיסת התחלה ב-PochaCards"
+ },
+ "url": "https://www.pochacards.com/shop/deck-st-01",
+ "supplier": "pochacards",
+ "product": "st-01-ja",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T16:27:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-26T16:27:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-1623",
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-25T16:28:23.824895Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261225-1623",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 85.00",
+    "he": null,
+    "amount": {
+     "minor": 8500,
+     "currency": "HKD"
+    },
+    "url": "https://www.pochacards.com/shop/deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "62b948e55d16c2a1"
+   }
+  ],
+  "title": [
+   {
+    "value": "ST-01 火影忍者咭牌遊戲 起始卡組－漩渦鳴人（日版）",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pochacards.com/shop/deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-26T16:27:00Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261226-1623",
+    "confidence": "low",
+    "fingerprint": "4ebd30c332650845"
+   }
+  ]
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "spielwarenparadies24-de",
+ "title": {
+  "en": "Spielwarenparadies24",
+  "he": "Spielwarenparadies24"
+ },
+ "url": "https://www.spielwarenparadies24.de/",
+ "supplier": "spielwarenparadies24-de",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T16:27:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "If a pre-order can no longer be delivered, the shop tells the buyer and refunds the payment without delay.",
+    "he": "אם כבר אי אפשר לספק הזמנה מוקדמת, החנות מודיעה לקונה ומחזירה את התשלום בלי עיכוב.",
+    "amount": null,
+    "url": "https://www.spielwarenparadies24.de/rechtliches/agb",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "high",
+    "fingerprint": "8e4aa0b922eff77f"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days of receiving the goods and is refunded within 14 days. The buyer pays the return postage.",
+    "he": "אפשר להתחרט בתוך 14 יום מקבלת המוצר, וההחזר מגיע בתוך 14 יום. הקונה משלם על משלוח ההחזרה.",
+    "amount": null,
+    "url": "https://www.spielwarenparadies24.de/rechtliches/widerruf",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "high",
+    "fingerprint": "cc01ed80bf443f34"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.spielwarenparadies24.de/rechtliches/versand",
+    "excerpt": null,
+    "first_at": "2026-12-30T08:04:00Z",
+    "last_at": "2026-12-30T08:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, Deutsche Post",
+    "he": null,
+    "amount": null,
+    "url": "https://www.spielwarenparadies24.de/rechtliches/versand",
+    "excerpt": null,
+    "first_at": "2026-12-30T08:04:00Z",
+    "last_at": "2026-12-30T08:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f83274f301234a96"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 1.10 to 7.99 inside Germany, by weight.",
+    "he": "1.10 עד 7.99 אירו בתוך גרמניה, לפי משקל.",
+    "amount": null,
+    "url": "https://www.spielwarenparadies24.de/rechtliches/versand",
+    "excerpt": null,
+    "first_at": "2026-12-30T08:04:00Z",
+    "last_at": "2026-12-30T08:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ab00c2e7c72b98d7"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards, through Stripe.",
+    "he": "מקבלת כרטיסי אשראי, דרך Stripe.",
+    "amount": null,
+    "url": "https://www.spielwarenparadies24.de/rechtliches/zahlung",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "high",
+    "fingerprint": "3f8778e14d431645"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://www.spielwarenparadies24.de/rechtliches/zahlung",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among its payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://www.spielwarenparadies24.de/rechtliches/zahlung",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "high",
+    "fingerprint": "812be738bf0f1cb7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among its payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://www.spielwarenparadies24.de/rechtliches/zahlung",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "high",
+    "fingerprint": "9eb648520c26b9d2"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.4 of 5, 28 reviews",
+    "he": "3.4 מתוך 5, 28 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/spielwarenparadies24.de",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:27:00Z",
+    "last_at": "2026-12-30T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "high",
+    "fingerprint": "0f56381381df29a8"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers describe fast delivery and sealed, well packed goods. One buyer claims that the shop raised a price after the product came out. The claim is not confirmed.",
+    "he": "קונים מתארים משלוח מהיר ומוצרים אטומים וארוזים היטב. קונה אחד טוען שהחנות העלתה מחיר אחרי שהמוצר יצא. הטענה לא אומתה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/spielwarenparadies24.de",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:27:00Z",
+    "last_at": "2026-12-30T16:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "medium",
+    "fingerprint": "66488896c6d20913"
+   }
+  ]
+ }
+}

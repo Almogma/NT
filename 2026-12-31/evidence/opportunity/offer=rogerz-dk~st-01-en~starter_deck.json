@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:rogerz-dk/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Rogerz",
+  "he": "ST-01 חפיסת התחלה ב-Rogerz"
+ },
+ "url": "https://rogerz.dk/en/products/naruto-card-game-st01-naruto-uzumaki-starter-deck",
+ "supplier": "rogerz-dk",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T04:28:44.515731Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://rogerz.dk/en/products/naruto-card-game-st01-naruto-uzumaki-starter-deck",
+    "excerpt": null,
+    "first_at": "2026-12-30T03:04:00Z",
+    "last_at": "2026-12-31T04:28:44.515731Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261231-0623",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ]
+ }
+}

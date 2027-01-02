@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "pokeninjapan",
+ "title": {
+  "en": "PokeNinJapan",
+  "he": "PokeNinJapan"
+ },
+ "url": "https://www.pokeninjapan.store/",
+ "supplier": "pokeninjapan",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T20:28:07Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "If the price falls, the shop does not refund the difference.",
+    "he": "אם המחיר יורד, החנות לא מחזירה את ההפרש.",
+    "amount": null,
+    "url": "https://www.pokeninjapan.store/products/pre-order-one-piece-card-game-4th-anniversary-set",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:27:00Z",
+    "last_at": "2026-12-28T20:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a80508e9be8b5967"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A buyer who cancels a pre-order pays 20%, at least 1,000 yen.",
+    "he": "קונה שמבטל הזמנה מוקדמת משלם 20%, ולפחות 1,000 ין.",
+    "amount": null,
+    "url": "https://www.pokeninjapan.store/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:27:00Z",
+    "last_at": "2026-12-28T20:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b63a069b21c44ff5"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returning a pre-order costs 25%, plus return postage and customs, unless the shop is at fault.",
+    "he": "החזרה של הזמנה מוקדמת עולה 25%, ועוד משלוח חזרה ומכס, אלא אם החנות אשמה.",
+    "amount": null,
+    "url": "https://www.pokeninjapan.store/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:27:00Z",
+    "last_at": "2026-12-28T20:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8bbe5bf65dae5de7"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.pokeninjapan.store/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:27:00Z",
+    "last_at": "2026-12-28T20:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.pokeninjapan.store/products/pre-order-one-piece-card-game-4th-anniversary-set",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:27:00Z",
+    "last_at": "2026-12-28T20:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.pokeninjapan.store/products/pre-order-one-piece-card-game-4th-anniversary-set",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:27:00Z",
+    "last_at": "2026-12-28T20:27:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.4 of 5, 562 reviews",
+    "he": "4.4 מתוך 5, 562 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/pokeninjapan.store",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:28:07Z",
+    "last_at": "2026-12-28T20:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "85a7477aac30bd26"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Many buyers praise fast delivery abroad. Buyers say the boxes were genuine and sealed. Buyers complain about the 20% fee when they cancel a pre-order. Buyers complain about high pre-order prices and about import taxes they did not expect. A few boxes came crushed or with a broken seal. Without the paid insurance, compensation is limited. One buyer says an order of about 700 euros was never delivered. The shop asked for details. One buyer says a replacement box looked taped and opened. This is a claim, not proven, and the shop asked for proof of purchase.",
+    "he": "קונים רבים משבחים משלוח מהיר לחו\"ל. קונים כותבים שהבוקסים היו מקוריים וסגורים. קונים מתלוננים על עמלה של 20% כשהם מבטלים הזמנה מוקדמת. קונים מתלוננים על מחירים גבוהים בהזמנה מוקדמת ועל מיסי יבוא שלא ציפו להם. כמה בוקסים הגיעו מעוכים או עם אטימה קרועה. בלי הביטוח בתשלום הפיצוי מוגבל. קונה אחד אומר שהזמנה בכ-700 אירו לא הגיעה. החנות ביקשה פרטים. קונה אחד אומר שבוקס חלופי נראה פתוח ומודבק. זו טענה שלא הוכחה, והחנות ביקשה הוכחת קנייה.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/pokeninjapan.store",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:28:07Z",
+    "last_at": "2026-12-28T20:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f86446dc9bd0149f"
+   }
+  ]
+ }
+}

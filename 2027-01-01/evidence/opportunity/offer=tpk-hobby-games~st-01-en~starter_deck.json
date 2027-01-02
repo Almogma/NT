@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tpk-hobby-games/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at TPK Hobby & Games",
+  "he": "ST-01 חפיסת התחלה ב-TPK Hobby & Games"
+ },
+ "url": "https://tpkhobbygames.com/cartas/5541-beginners-deck-naruto-uzumaki-ingles-naruto-810233920392.html",
+ "supplier": "tpk-hobby-games",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T10:32:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://tpkhobbygames.com/cartas/5541-beginners-deck-naruto-uzumaki-ingles-naruto-810233920392.html",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 10.01",
+    "he": null,
+    "amount": {
+     "minor": 1001,
+     "currency": "EUR"
+    },
+    "url": "https://tpkhobbygames.com/cartas/5541-beginners-deck-naruto-uzumaki-ingles-naruto-810233920392.html",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "1d27e504f339ab5f"
+   }
+  ],
+  "title": [
+   {
+    "value": "Beginners Deck Naruto Uzumaki Inglés - Naruto",
+    "he": null,
+    "amount": null,
+    "url": "https://tpkhobbygames.com/cartas/5541-beginners-deck-naruto-uzumaki-ingles-naruto-810233920392.html",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "bd6424566ce0a7ac"
+   }
+  ],
+  "price_kind": [
+   {
+    "value": "deposit",
+    "he": null,
+    "amount": null,
+    "url": "https://tpkhobbygames.com/cartas/5541-beginners-deck-naruto-uzumaki-ingles-naruto-810233920392.html",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "ea363c0e1df23eea"
+   }
+  ]
+ }
+}

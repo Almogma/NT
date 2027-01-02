@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamers-guild-az/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Gamers Guild",
+  "he": "ST-03 חפיסת התחלה ב-Gamers Guild"
+ },
+ "url": "https://www.gamersguildusa.com/products/naruto-card-game-gaara-starter-deck-st-03",
+ "supplier": "gamers-guild-az",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-01T20:56:45.914948Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-gaara-starter-deck-st-03",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:21:50.057388Z",
+    "last_at": "2027-01-01T20:56:45.914948Z",
+    "times": 8,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 17.99, availability out of stock",
+    "run": "github:52779626616.1",
+    "last_run": "github:53198362947.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-gaara-starter-deck-st-03",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 17.99",
+    "he": null,
+    "amount": {
+     "minor": 1799,
+     "currency": "USD"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-gaara-starter-deck-st-03",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:21:50.057388Z",
+    "last_at": "2027-01-01T20:56:45.914948Z",
+    "times": 8,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 17.99, availability out of stock",
+    "run": "github:52779626616.1",
+    "last_run": "github:53198362947.1",
+    "confidence": "medium",
+    "fingerprint": "9d89d7823ae026e8"
+   },
+   {
+    "value": "USD 17.99",
+    "he": null,
+    "amount": {
+     "minor": 1799,
+     "currency": "USD"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-gaara-starter-deck-st-03",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "9d89d7823ae026e8"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto: Card Game - Gaara Starter Deck [ST-03] (Pre-Order)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-gaara-starter-deck-st-03",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "cd45d59d8455800e"
+   }
+  ]
+ }
+}

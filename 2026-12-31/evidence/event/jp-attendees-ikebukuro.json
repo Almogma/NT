@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "jp-attendees-ikebukuro",
+ "title": {
+  "en": "Premium Bandai sale for attendees of the Ikebukuro venue, Tokyo",
+  "he": "מכירה ב-Premium Bandai למי שהשתתף באירוע באיקבוקורו, טוקיו"
+ },
+ "url": "https://bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T16:28:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-03-06",
+    "he": null,
+    "amount": null,
+    "url": "https://bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-1623",
+    "last_run": "research-20261228-1623",
+    "confidence": "high",
+    "fingerprint": "06cff8d0957e6263"
+   }
+  ],
+  "end": [
+   {
+    "value": "2027-03-10",
+    "he": null,
+    "amount": null,
+    "url": "https://bandaicardgames-fest.com/26-27/jp/tokyo/news/sales.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-1623",
+    "last_run": "research-20261228-1623",
+    "confidence": "high",
+    "fingerprint": "b8157b2a24352b56"
+   }
+  ]
+ }
+}

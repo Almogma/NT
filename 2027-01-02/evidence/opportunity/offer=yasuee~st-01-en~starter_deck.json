@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:yasuee/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Yasuee",
+  "he": "ST-01 חפיסת התחלה ב-Yasuee"
+ },
+ "url": "https://yasuee.com/ItemDetails/fcca5432-7ebc-41ad-afb3-f4520f4e138a/bandai-naruto-card-game-starter-deck-naruto-uzumaki-st-01-card-naruto",
+ "supplier": "yasuee",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-01T04:28:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://yasuee.com/ItemDetails/fcca5432-7ebc-41ad-afb3-f4520f4e138a/bandai-naruto-card-game-starter-deck-naruto-uzumaki-st-01-card-naruto",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 16.98",
+    "he": null,
+    "amount": {
+     "minor": 1698,
+     "currency": "USD"
+    },
+    "url": "https://yasuee.com/ItemDetails/fcca5432-7ebc-41ad-afb3-f4520f4e138a/bandai-naruto-card-game-starter-deck-naruto-uzumaki-st-01-card-naruto",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "low",
+    "fingerprint": "2fcee0c1eb301cd3"
+   }
+  ],
+  "title": [
+   {
+    "value": "BANDAI Naruto Card Game Starter Deck Naruto Uzumaki ST-01 Card (Naruto)",
+    "he": null,
+    "amount": null,
+    "url": "https://yasuee.com/ItemDetails/fcca5432-7ebc-41ad-afb3-f4520f4e138a/bandai-naruto-card-game-starter-deck-naruto-uzumaki-st-01-card-naruto",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "low",
+    "fingerprint": "776022716cef0e50"
+   }
+  ]
+ }
+}

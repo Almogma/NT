@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kworld-tcg",
+ "title": {
+  "en": "Kworld TCG",
+  "he": "Kworld TCG"
+ },
+ "url": "https://kworldtcg.com/",
+ "supplier": "kworld-tcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T19:00:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://kworldtcg.com/",
+    "excerpt": "Fast worldwide shipping from Seoul.",
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "936846683abc9103"
+   }
+  ]
+ }
+}

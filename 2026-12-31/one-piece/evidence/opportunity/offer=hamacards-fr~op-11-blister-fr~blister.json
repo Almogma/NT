@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:hamacards-fr/op-11-blister-fr/blister",
+ "title": {
+  "en": "OP-11 blister at HamaCards",
+  "he": "OP-11 בליסטר ב-HamaCards"
+ },
+ "url": "https://www.hamacards.com/produit/blister-one-piece-op11-des-poings-vifs-comme-leclair-francais/",
+ "supplier": "hamacards-fr",
+ "product": "op-11-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-30T15:04:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op11-des-poings-vifs-comme-leclair-francais/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 7.90",
+    "he": null,
+    "amount": {
+     "minor": 790,
+     "currency": "EUR"
+    },
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op11-des-poings-vifs-comme-leclair-francais/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5d339d7b69267708"
+   }
+  ]
+ }
+}

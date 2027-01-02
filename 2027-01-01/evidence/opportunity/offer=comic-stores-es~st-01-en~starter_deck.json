@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:comic-stores-es/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Comic Stores",
+  "he": "ST-01 חפיסת התחלה ב-Comic Stores"
+ },
+ "url": "https://comicstores.es/producto/naruto-card-game-beginners-deck-naruto-uzumaki-st01-ingles_614474",
+ "supplier": "comic-stores-es",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T10:32:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://comicstores.es/producto/naruto-card-game-beginners-deck-naruto-uzumaki-st01-ingles_614474",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 22.79",
+    "he": null,
+    "amount": {
+     "minor": 2279,
+     "currency": "EUR"
+    },
+    "url": "https://comicstores.es/producto/naruto-card-game-beginners-deck-naruto-uzumaki-st01-ingles_614474",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "4fced60238101b9e"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://comicstores.es/producto/naruto-card-game-beginners-deck-naruto-uzumaki-st01-ingles_614474",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ],
+  "title": [
+   {
+    "value": "NARUTO CARD GAME: BEGINNERS DECK NARUTO UZUMAKI ST01 - INGLÉS",
+    "he": null,
+    "amount": null,
+    "url": "https://comicstores.es/producto/naruto-card-game-beginners-deck-naruto-uzumaki-st01-ingles_614474",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "821f384a1c431fcd"
+   }
+  ]
+ }
+}

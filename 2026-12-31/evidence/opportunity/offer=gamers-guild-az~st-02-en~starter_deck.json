@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamers-guild-az/st-02-en/starter_deck",
+ "title": {
+  "en": "ST-02 starter deck at Gamers Guild",
+  "he": "ST-02 חפיסת התחלה ב-Gamers Guild"
+ },
+ "url": "https://www.gamersguildusa.com/products/naruto-card-game-sasuke-uchiha-starter-deck-st-02",
+ "supplier": "gamers-guild-az",
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T01:06:59.408344Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-sasuke-uchiha-starter-deck-st-02",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:19:09.318048Z",
+    "last_at": "2026-12-31T01:06:59.408344Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52779075615.1",
+    "last_run": "github:52875891110.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-sasuke-uchiha-starter-deck-st-02",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 17.99",
+    "he": null,
+    "amount": {
+     "minor": 1799,
+     "currency": "USD"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-sasuke-uchiha-starter-deck-st-02",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:19:09.318048Z",
+    "last_at": "2026-12-31T01:06:59.408344Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52779075615.1",
+    "last_run": "github:52875891110.1",
+    "confidence": "medium",
+    "fingerprint": "9d89d7823ae026e8"
+   },
+   {
+    "value": "USD 17.99",
+    "he": null,
+    "amount": {
+     "minor": 1799,
+     "currency": "USD"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-sasuke-uchiha-starter-deck-st-02",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "9d89d7823ae026e8"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto: Card Game - Sasuke Uchiha Starter Deck [ST-02] (Pre-Order)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-sasuke-uchiha-starter-deck-st-02",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "5fb806f5b367e8c5"
+   }
+  ]
+ }
+}

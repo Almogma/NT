@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "playmat-001-en/global/accessory",
+ "title": {
+  "en": "Official price of Official Playmat -NARUTO vs. SASUKE- accessory (global)",
+  "he": "המחיר הרשמי של Official Playmat -NARUTO vs. SASUKE- accessory (global)"
+ },
+ "url": "https://www.naruto-cardgame.com/en/products/accessories/playmat001.php",
+ "supplier": null,
+ "product": "playmat-001-en",
+ "unit": "accessory",
+ "updated_at": "2027-01-01T00:24:10.140275Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/en/products/accessories/playmat001.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:39:48.857426Z",
+    "last_at": "2027-01-01T00:24:10.140275Z",
+    "times": 449,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "official_page",
+    "reader": "official_page/2",
+    "run": "github:51537860717.1",
+    "last_run": "github:53061535993.1",
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 40.00",
+    "he": null,
+    "amount": {
+     "minor": 4000,
+     "currency": "USD"
+    },
+    "url": "https://www.naruto-cardgame.com/en/products/accessories/playmat001.php",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:39:48.857426Z",
+    "last_at": "2027-01-01T00:24:10.140275Z",
+    "times": 449,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "official_page",
+    "reader": "official_page/2",
+    "run": "github:51537860717.1",
+    "last_run": "github:53061535993.1",
+    "confidence": "high",
+    "fingerprint": "adf54c7e082db07e"
+   }
+  ]
+ }
+}

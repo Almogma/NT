@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "rogerz-dk",
+ "title": {
+  "en": "Rogerz",
+  "he": "Rogerz"
+ },
+ "url": "https://rogerz.dk/",
+ "supplier": "rogerz-dk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T03:11:51Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Charges the card only when the order ships.",
+    "he": "מחייבת את הכרטיס רק כשההזמנה נשלחת.",
+    "amount": null,
+    "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+    "excerpt": null,
+    "first_at": "2026-12-30T03:04:00Z",
+    "last_at": "2026-12-30T03:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2fe43c89842ef0f1"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Goods can be returned within 14 days of delivery. The buyer pays the return shipping.",
+    "he": "אפשר להחזיר מוצרים בתוך 14 יום מהמסירה. הקונה משלם על המשלוח חזרה.",
+    "amount": null,
+    "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+    "excerpt": null,
+    "first_at": "2026-12-30T03:04:00Z",
+    "last_at": "2026-12-30T03:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f09d4d45cf2b29c9"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+    "excerpt": null,
+    "first_at": "2026-12-30T03:04:00Z",
+    "last_at": "2026-12-30T03:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and MobilePay.",
+    "he": "מקבלת Visa, Mastercard ו-MobilePay.",
+    "amount": null,
+    "url": "https://rogerz.dk/en/pages/handelsbetingelser",
+    "excerpt": null,
+    "first_at": "2026-12-30T03:04:00Z",
+    "last_at": "2026-12-30T03:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0c90bee7b8c7b964"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.7 of 5, 374 reviews",
+    "he": "4.7 מתוך 5, 374 ביקורות",
+    "amount": null,
+    "url": "https://dk.trustpilot.com/review/rogerz.dk",
+    "excerpt": null,
+    "first_at": "2026-12-30T03:11:51Z",
+    "last_at": "2026-12-30T03:11:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9528be57baa700f5"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery. Friendly staff who know the cards. A buyer says that a pre-ordered box never came. The store denied holding back stock and said that its distributor had not delivered yet. Several buyers call its prices well above market value. The store says that it buys most of its products on the secondary market.",
+    "he": "משלוח מהיר. צוות ידידותי שמכיר את הקלפים. קונה כותב שבוקס שהוזמן מראש לא הגיע. החנות הכחישה שהחזיקה מלאי וכתבה שהספק עוד לא סיפק. כמה קונים כותבים שהמחירים גבוהים בהרבה ממחיר השוק. החנות כותבת שהיא קונה את רוב המוצרים בשוק המשני.",
+    "amount": null,
+    "url": "https://dk.trustpilot.com/review/rogerz.dk",
+    "excerpt": null,
+    "first_at": "2026-12-30T03:11:51Z",
+    "last_at": "2026-12-30T03:11:51Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "546b30bcf4c342b0"
+   }
+  ]
+ }
+}

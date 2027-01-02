@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-18-blister-en",
+ "title": {
+  "en": "OP-18 Sleeved Booster Pack The Dominance of God",
+  "he": "OP-18 Sleeved Booster Pack The Dominance of God"
+ },
+ "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+ "supplier": null,
+ "product": "op-18-blister-en",
+ "unit": null,
+ "updated_at": "2026-12-24T19:39:40Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-18",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:39:40Z",
+    "last_at": "2026-12-24T19:39:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "056dbfe9c5cfdf12"
+   }
+  ],
+  "name": [
+   {
+    "value": "Sleeved Booster Pack The Dominance of God",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:39:40Z",
+    "last_at": "2026-12-24T19:39:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a22e9149b2e2f184"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-11-20",
+    "he": null,
+    "amount": null,
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:39:40Z",
+    "last_at": "2026-12-24T19:39:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e14baceb738f3d78"
+   }
+  ]
+ }
+}

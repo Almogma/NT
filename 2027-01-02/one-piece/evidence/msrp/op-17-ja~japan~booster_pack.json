@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "op-17-ja/japan/booster_pack",
+ "title": {
+  "en": "Official price of OP-17 booster pack (japan)",
+  "he": "המחיר הרשמי של OP-17 חבילת בוסטר (japan)"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/boosters/op17/",
+ "supplier": null,
+ "product": "op-17-ja",
+ "unit": "booster_pack",
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op17/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "JPY 240",
+    "he": null,
+    "amount": {
+     "minor": 240,
+     "currency": "JPY"
+    },
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op17/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "615dfbac2df0431f"
+   }
+  ]
+ }
+}

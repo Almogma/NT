@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "east-coast-cards-and-nerds",
+ "title": {
+  "en": "East Coast Cards and Nerds",
+  "he": "East Coast Cards and Nerds"
+ },
+ "url": "https://www.ecanime.com/",
+ "supplier": "east-coast-cards-and-nerds",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-25T07:19:24Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ecanime.com/about",
+    "excerpt": null,
+    "first_at": "2026-12-25T07:12:00Z",
+    "last_at": "2026-12-25T07:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.6 of 5, 68 reviews",
+    "he": "4.6 מתוך 5, 68 ביקורות",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/fl/palm-bay/east-coast-cards-and-nerds/",
+    "excerpt": null,
+    "first_at": "2026-12-25T07:19:24Z",
+    "last_at": "2026-12-25T07:19:24Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dae3b02626e089dd"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Kind, patient and knowledgeable staff. Fair prices and a selection that changes often.",
+    "he": "צוות אדיב, סבלני ובעל ידע. מחירים הוגנים ומבחר שמתחלף לעיתים קרובות.",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/fl/palm-bay/east-coast-cards-and-nerds/",
+    "excerpt": null,
+    "first_at": "2026-12-25T07:19:24Z",
+    "last_at": "2026-12-25T07:19:24Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "72e24346bfdd4b7c"
+   }
+  ]
+ }
+}

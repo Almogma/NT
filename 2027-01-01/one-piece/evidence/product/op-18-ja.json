@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-18-ja",
+ "title": {
+  "en": "OP-18 Booster Pack The Dominance of God",
+  "he": "OP-18 Booster Pack The Dominance of God"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/op18.html",
+ "supplier": null,
+ "product": "op-18-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T09:10:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-18",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/op18.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "056dbfe9c5cfdf12"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack The Dominance of God",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/op18.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6a707fc99be417b7"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-11-21",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/op18.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9e179a4289d86783"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-24-packs-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ],
+  "packaging/booster_case": [
+   {
+    "value": "12 × booster box",
+    "he": "12 × בוקס בוסטרים",
+    "amount": null,
+    "url": "https://samuraiswordtokyo.com/products/op-18-the-dominance-of-god-japanese-one-piece-booster-box-carton",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "407f927ea389a6b6"
+   }
+  ]
+ }
+}

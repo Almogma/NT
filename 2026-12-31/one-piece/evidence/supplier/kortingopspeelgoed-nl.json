@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kortingopspeelgoed-nl",
+ "title": {
+  "en": "Kortingopspeelgoed.nl",
+  "he": "Kortingopspeelgoed.nl"
+ },
+ "url": "https://www.kortingopspeelgoed.nl/",
+ "supplier": "kortingopspeelgoed-nl",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T09:29:14Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders are sent the day before release.",
+    "he": "הזמנות מוקדמות נשלחות יום לפני היציאה.",
+    "amount": null,
+    "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8ac3a9d6a8bfc428"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "If delivery is late or impossible, the buyer can cancel for free.",
+    "he": "אם המשלוח מתעכב או לא אפשרי, הקונה יכול לבטל בלי עלות.",
+    "amount": null,
+    "url": "https://www.kortingopspeelgoed.nl/algemene-voorwaarden",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "87101b08282e81fb"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery and gets the money back within 14 days, by the same payment method.",
+    "he": "קונה יכול להתחרט בתוך 14 ימים מהמסירה, ומקבל את הכסף בתוך 14 ימים באותו אמצעי תשלום.",
+    "amount": null,
+    "url": "https://www.kortingopspeelgoed.nl/algemene-voorwaarden",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bc0334804bbb5f15"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods the shop lists.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb82471c2ba370fd"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is among the payment methods the shop lists.",
+    "he": "Klarna מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "051fd12df1f444e7"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.kortingopspeelgoed.nl/bestellen-en-leveren",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "9.6 of 10, 700 reviews",
+    "he": "9.6 מתוך 10, 700 ביקורות",
+    "amount": null,
+    "url": "https://www.webwinkelkeur.nl/webshop/Kortingopspeelgoed-nl_1206720/reviews",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cd79cd62855d7354"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Buyers describe fast delivery and orders without trouble. One buyer says the product's box arrived already opened. The shop answered and offered help.",
+    "he": "קונים מתארים משלוח מהיר והזמנות בלי בעיות. קונה אחד כותב שאריזת המוצר הגיעה פתוחה. החנות ענתה והציעה עזרה.",
+    "amount": null,
+    "url": "https://www.webwinkelkeur.nl/webshop/Kortingopspeelgoed-nl_1206720/reviews",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "635dda936055ab53"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 13 reviews",
+    "he": "4.7 מתוך 5, 13 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/Kortingopspeelgoed.nl+Kerk-Avezaath",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "96b68254d14c9e0b"
+   }
+  ]
+ }
+}

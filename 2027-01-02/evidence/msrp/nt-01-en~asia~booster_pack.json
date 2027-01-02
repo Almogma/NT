@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "nt-01-en/asia/booster_pack",
+ "title": {
+  "en": "Official price of NT-01 booster pack (asia)",
+  "he": "המחיר הרשמי של NT-01 חבילת בוסטר (asia)"
+ },
+ "url": "https://www.naruto-cardgame.com/asia-en/products/boosters/nt01.php",
+ "supplier": null,
+ "product": "nt-01-en",
+ "unit": "booster_pack",
+ "updated_at": "2026-12-23T19:15:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "not_shown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.naruto-cardgame.com/asia-en/products/boosters/nt01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:15:00Z",
+    "last_at": "2026-12-23T19:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "adb30c33c3fb9f91"
+   }
+  ]
+ }
+}

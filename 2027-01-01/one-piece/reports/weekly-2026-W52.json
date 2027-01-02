@@ -1,0 +1,4164 @@
+{
+ "version": 1,
+ "week": "2026-W52",
+ "since": "2026-12-20T06:00:50.503404Z",
+ "generated_at": "2026-12-27T06:00:50.503404Z",
+ "runs": {
+  "monitor": 156,
+  "research": 0,
+  "failed": 0
+ },
+ "markets": {
+  "en": {
+   "listings": 148,
+   "orderable": 103,
+   "average_premium": 74.7,
+   "measured": 63
+  },
+  "ja": {
+   "listings": 33,
+   "orderable": 30,
+   "average_premium": 183.5,
+   "measured": 10
+  }
+ },
+ "countries": [
+  [
+   "DE",
+   28
+  ],
+  [
+   "ES",
+   27
+  ],
+  [
+   "IL",
+   21
+  ],
+  [
+   "PT",
+   11
+  ],
+  [
+   "RO",
+   10
+  ],
+  [
+   "FR",
+   7
+  ],
+  [
+   "US",
+   7
+  ],
+  [
+   "AT",
+   5
+  ],
+  [
+   "IT",
+   5
+  ],
+  [
+   "CA",
+   3
+  ]
+ ],
+ "opened": 4,
+ "restocked": 0,
+ "closed": 4,
+ "price_moves": [
+  {
+   "title": {
+    "en": "OP-17 blister at PlayShop, EUR 9.50",
+    "he": "OP-17 בליסטר ב-PlayShop, EUR 9.50"
+   },
+   "url": "https://playshop.fr/products/blister-les-guerriers-les-plus-puissants-op-17",
+   "change": {
+    "field": "price",
+    "before": "EUR 6.90",
+    "after": "EUR 9.50",
+    "before_he": null,
+    "after_he": null,
+    "price": {
+     "before_minor": 690,
+     "after_minor": 950,
+     "currency": "EUR",
+     "percent": 37.7,
+     "premium_before": null,
+     "premium_after": null
+    }
+   },
+   "importance": "medium",
+   "supplier": "playshop",
+   "product": "op-17-blister-fr",
+   "opportunity": "offer:playshop/op-17-blister-fr/blister"
+  },
+  {
+   "title": {
+    "en": "OP-17 case of blisters at PlayShop, EUR 204.00",
+    "he": "OP-17 קייס בליסטרים ב-PlayShop, EUR 204.00"
+   },
+   "url": "https://playshop.fr/products/case-blister-les-guerriers-les-plus-puissants-op-17",
+   "change": {
+    "field": "price",
+    "before": "EUR 254.00",
+    "after": "EUR 204.00",
+    "before_he": null,
+    "after_he": null,
+    "price": {
+     "before_minor": 25400,
+     "after_minor": 20400,
+     "currency": "EUR",
+     "percent": -19.7,
+     "premium_before": null,
+     "premium_after": null
+    }
+   },
+   "importance": "high",
+   "supplier": "playshop",
+   "product": "op-17-blister-fr",
+   "opportunity": "offer:playshop/op-17-blister-fr/blister_case"
+  },
+  {
+   "title": {
+    "en": "OP-16 booster box at The One Piece Vault, USD 176.00",
+    "he": "OP-16 בוקס בוסטרים ב-The One Piece Vault, USD 176.00"
+   },
+   "url": "https://www.theonepiecevault.com/products/op-16-the-time-of-battle-booster-box-display-english",
+   "change": {
+    "field": "price",
+    "before": "USD 180.00",
+    "after": "USD 176.00",
+    "before_he": null,
+    "after_he": null,
+    "price": {
+     "before_minor": 18000,
+     "after_minor": 17600,
+     "currency": "USD",
+     "percent": -2.2,
+     "premium_before": 50.3,
+     "premium_after": 47.0
+    }
+   },
+   "importance": "low",
+   "supplier": "the-one-piece-vault",
+   "product": "op-16-en",
+   "opportunity": "offer:the-one-piece-vault/op-16-en/booster_box"
+  },
+  {
+   "title": {
+    "en": "OP-18 booster box at The One Piece Vault, USD 189.00",
+    "he": "OP-18 בוקס בוסטרים ב-The One Piece Vault, USD 189.00"
+   },
+   "url": "https://www.theonepiecevault.com/products/one-piece-card-game-op-18-booster-box-display-english",
+   "change": {
+    "field": "price",
+    "before": "USD 193.00",
+    "after": "USD 189.00",
+    "before_he": null,
+    "after_he": null,
+    "price": {
+     "before_minor": 19300,
+     "after_minor": 18900,
+     "currency": "USD",
+     "percent": -2.1,
+     "premium_before": 61.2,
+     "premium_after": 57.8
+    }
+   },
+   "importance": "low",
+   "supplier": "the-one-piece-vault",
+   "product": "op-18-en",
+   "opportunity": "offer:the-one-piece-vault/op-18-en/booster_box"
+  },
+  {
+   "title": {
+    "en": "EB-05 booster box at The One Piece Vault, USD 193.00",
+    "he": "EB-05 בוקס בוסטרים ב-The One Piece Vault, USD 193.00"
+   },
+   "url": "https://www.theonepiecevault.com/products/eb05-booster-box-display-english",
+   "change": {
+    "field": "price",
+    "before": "USD 197.00",
+    "after": "USD 193.00",
+    "before_he": null,
+    "after_he": null,
+    "price": {
+     "before_minor": 19700,
+     "after_minor": 19300,
+     "currency": "USD",
+     "percent": -2.0,
+     "premium_before": null,
+     "premium_after": null
+    }
+   },
+   "importance": "low",
+   "supplier": "the-one-piece-vault",
+   "product": "eb-05-en",
+   "opportunity": "offer:the-one-piece-vault/eb-05-en/booster_box"
+  },
+  {
+   "title": {
+    "en": "EB-06 sealed case at The One Piece Vault, USD 3,004.00",
+    "he": "EB-06 קייס סגור ב-The One Piece Vault, USD 3,004.00"
+   },
+   "url": "https://www.theonepiecevault.com/products/one-piece-card-game-eb06-sealed-case-12-booster-boxes-english-pre-order",
+   "change": {
+    "field": "price",
+    "before": "USD 3,062.00",
+    "after": "USD 3,004.00",
+    "before_he": null,
+    "after_he": null,
+    "price": {
+     "before_minor": 306200,
+     "after_minor": 300400,
+     "currency": "USD",
+     "percent": -1.9,
+     "premium_before": null,
+     "premium_after": null
+    }
+   },
+   "importance": "low",
+   "supplier": "the-one-piece-vault",
+   "product": "eb-06-en",
+   "opportunity": "offer:the-one-piece-vault/eb-06-en/booster_case"
+  },
+  {
+   "title": {
+    "en": "OP-07 booster box at The One Piece Vault, USD 304.00",
+    "he": "OP-07 בוקס בוסטרים ב-The One Piece Vault, USD 304.00"
+   },
+   "url": "https://www.theonepiecevault.com/products/op-07-500-years-into-the-future-booster-box-display-english",
+   "change": {
+    "field": "price",
+    "before": "USD 310.00",
+    "after": "USD 304.00",
+    "before_he": null,
+    "after_he": null,
+    "price": {
+     "before_minor": 31000,
+     "after_minor": 30400,
+     "currency": "USD",
+     "percent": -1.9,
+     "premium_before": null,
+     "premium_after": null
+    }
+   },
+   "importance": "low",
+   "supplier": "the-one-piece-vault",
+   "product": "op-07-en",
+   "opportunity": "offer:the-one-piece-vault/op-07-en/booster_box"
+  },
+  {
+   "title": {
+    "en": "OP-21 booster box at The One Piece Vault, USD 211.00",
+    "he": "OP-21 בוקס בוסטרים ב-The One Piece Vault, USD 211.00"
+   },
+   "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order",
+   "change": {
+    "field": "price",
+    "before": "USD 215.00",
+    "after": "USD 211.00",
+    "before_he": null,
+    "after_he": null,
+    "price": {
+     "before_minor": 21500,
+     "after_minor": 21100,
+     "currency": "USD",
+     "percent": -1.9,
+     "premium_before": null,
+     "premium_after": null
+    }
+   },
+   "importance": "low",
+   "supplier": "the-one-piece-vault",
+   "product": "op-21-en",
+   "opportunity": "offer:the-one-piece-vault/op-21-en/booster_box"
+  },
+  {
+   "title": {
+    "en": "OP-19 sealed case at The One Piece Vault, USD 2,442.00",
+    "he": "OP-19 קייס סגור ב-The One Piece Vault, USD 2,442.00"
+   },
+   "url": "https://www.theonepiecevault.com/products/op-19-sealed-case-12-booster-boxes-english-pre-order",
+   "change": {
+    "field": "price",
+    "before": "USD 2,487.00",
+    "after": "USD 2,442.00",
+    "before_he": null,
+    "after_he": null,
+    "price": {
+     "before_minor": 248700,
+     "after_minor": 244200,
+     "currency": "USD",
+     "percent": -1.8,
+     "premium_before": 73.1,
+     "premium_after": 69.9
+    }
+   },
+   "importance": "low",
+   "supplier": "the-one-piece-vault",
+   "product": "op-19-en",
+   "opportunity": "offer:the-one-piece-vault/op-19-en/booster_case"
+  }
+ ],
+ "new_suppliers": [
+  {
+   "title": {
+    "en": "Gamers Guild",
+    "he": "Gamers Guild"
+   },
+   "url": "https://www.gamersguildusa.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gamers-guild-az",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Yumei Nihon",
+    "he": "Yumei Nihon"
+   },
+   "url": "https://yumeinihon.de/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "yumeinihon-de",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "La Cité des Nuages",
+    "he": "La Cité des Nuages"
+   },
+   "url": "https://www.lacitedesnuages.be/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "la-cite-des-nuages",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TCG Zielona",
+    "he": "TCG Zielona"
+   },
+   "url": "https://tcg-zielona.pl/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "tcg-zielona",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Game Room",
+    "he": "Game Room"
+   },
+   "url": "https://gameroom.lt/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "game-room-lt",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Fridam Store",
+    "he": "Fridam Store"
+   },
+   "url": "https://fridamstore.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "fridam-store",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Unicorn Cards",
+    "he": "Unicorn Cards"
+   },
+   "url": "https://unicorncards.co.uk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "unicorn-cards-uk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "AdventureCardz",
+    "he": "AdventureCardz"
+   },
+   "url": "https://adventurecardz.de/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "adventurecardz-de",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Atomic Empire",
+    "he": "Atomic Empire"
+   },
+   "url": "https://www.atomicempire.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "atomic-empire",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "GuuBuu Hobby",
+    "he": "GuuBuu Hobby"
+   },
+   "url": "https://guubuu.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "guubuu-hobby",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kryptonite Kollectibles",
+    "he": "Kryptonite Kollectibles"
+   },
+   "url": "https://kryptonitekollectibles.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kryptonite-kollectibles",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ZCGames",
+    "he": "ZCGames"
+   },
+   "url": "https://zcgamestcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "zcgames",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Cardboard Colosseum",
+    "he": "Cardboard Colosseum"
+   },
+   "url": "https://www.cardboardcolosseumnj.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "cardboard-colosseum",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ArlyToys (Arly Trading)",
+    "he": "ArlyToys (Arly Trading)"
+   },
+   "url": "https://arlytrading.nl/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "arlytrading-nl",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gamer's Empyrean",
+    "he": "Gamer's Empyrean"
+   },
+   "url": "https://gamersempyrean.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gamers-empyrean",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "BesCards",
+    "he": "BesCards"
+   },
+   "url": "https://www.bescards.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "bescards-nl",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Trader-Online",
+    "he": "Trader-Online"
+   },
+   "url": "https://trader-online.de/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "trader-online-de",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Magic Madhouse",
+    "he": "Magic Madhouse"
+   },
+   "url": "https://magicmadhouse.co.uk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "magic-madhouse",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Najáda",
+    "he": "Najáda"
+   },
+   "url": "https://www.najada.games/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "najada-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "House of Cards and Figures",
+    "he": "House of Cards and Figures"
+   },
+   "url": "https://cardsandfigures.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "house-of-cards-and-figures",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gaming Galaxy",
+    "he": "Gaming Galaxy"
+   },
+   "url": "https://ggalaxy.gr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gaming-galaxy-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Crystal Lotus",
+    "he": "Crystal Lotus"
+   },
+   "url": "https://crystallotus.eu/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "crystal-lotus-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Padis",
+    "he": "Padis"
+   },
+   "url": "https://www.padis-store.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "padis-es",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kelz0r",
+    "he": "Kelz0r"
+   },
+   "url": "https://www.kelz0r.dk/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kelz0r-dk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Metagame",
+    "he": "Metagame"
+   },
+   "url": "https://www.metagames.hu/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "metagame-hu",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Red Goblin",
+    "he": "Red Goblin"
+   },
+   "url": "https://redgoblin.ro/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "red-goblin-ro",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Altair TCG",
+    "he": "Altair TCG"
+   },
+   "url": "https://altairtcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "altair-tcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Mega Comics",
+    "he": "Mega Comics"
+   },
+   "url": "https://megacomics.eu/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "mega-comics-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "CarteMagic",
+    "he": "CarteMagic"
+   },
+   "url": "https://www.cartemagic.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "carte-magic-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Supermarket del Fumetto",
+    "he": "Supermarket del Fumetto"
+   },
+   "url": "https://www.supermarketdelfumetto.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "supermarket-del-fumetto",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Mazeek",
+    "he": "Mazeek"
+   },
+   "url": "https://mazeek.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "mazeek",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TCG Market",
+    "he": "TCG Market"
+   },
+   "url": "https://www.tcg-market.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "tcg-market-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "KawaiiSenpaiBoutique",
+    "he": "KawaiiSenpaiBoutique"
+   },
+   "url": "https://kawaiisenpaiboutique.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kawaiisenpai-boutique",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Pull House",
+    "he": "Pull House"
+   },
+   "url": "https://www.pullhouse.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "pull-house-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Rainbow Collectibles",
+    "he": "Rainbow Collectibles"
+   },
+   "url": "https://www.rainbowcollectibles.eu/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "rainbow-collectibles-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Krucis Games",
+    "he": "Krucis Games"
+   },
+   "url": "https://krucisgames.es/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "krucis-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TradingTCG",
+    "he": "TradingTCG"
+   },
+   "url": "https://tradingtcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "tradingtcg-pt",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Team Samuringer",
+    "he": "Team Samuringer"
+   },
+   "url": "https://www.team-samuringer.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "team-samuringer",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kabenzots",
+    "he": "Kabenzots"
+   },
+   "url": "https://kabenzots.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kabenzots-es",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Mayener Fantasyland",
+    "he": "Mayener Fantasyland"
+   },
+   "url": "https://mayener-fantasyland.de/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "mayener-fantasyland",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "GameShop360",
+    "he": "GameShop360"
+   },
+   "url": "https://www.gameshop360.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gameshop360-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Arcanum Fumetteria",
+    "he": "Arcanum Fumetteria"
+   },
+   "url": "https://www.arcanumfumetteria.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "arcanum-fumetteria",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Lootable",
+    "he": "Lootable"
+   },
+   "url": "https://lootable.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "lootable-au",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gamers Room",
+    "he": "Gamers Room"
+   },
+   "url": "https://www.gamersroom.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gamers-room-au",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "FpvFaster",
+    "he": "FpvFaster"
+   },
+   "url": "https://www.fpvfaster.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "fpvfaster",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Everson Emporium",
+    "he": "Everson Emporium"
+   },
+   "url": "https://eetcg.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "everson-emporium",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gametraders Modbury Heights",
+    "he": "Gametraders Modbury Heights"
+   },
+   "url": "https://www.gametradersinglefarm.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gametraders-modbury",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gamersphere",
+    "he": "Gamersphere"
+   },
+   "url": "https://gamersphere.nz/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gamersphere-nz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Blink Gift Station",
+    "he": "Blink Gift Station"
+   },
+   "url": "https://blinkgiftstation.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "blink-gift-station",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "MY HOBBY",
+    "he": "MY HOBBY"
+   },
+   "url": "https://www.myhobby.com.my/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "my-hobby-my",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Desk Monxter",
+    "he": "Desk Monxter"
+   },
+   "url": "https://www.deskmonxter.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "desk-monxter",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Green Gate Hobbies",
+    "he": "Green Gate Hobbies"
+   },
+   "url": "https://shop.greengatehobbies.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "green-gate-hobbies",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Victory Road Collections",
+    "he": "Victory Road Collections"
+   },
+   "url": "https://victoryroadcollections.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "victory-road-collections",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Isle of Games",
+    "he": "Isle of Games"
+   },
+   "url": "https://isleofgamesaz.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "isle-of-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gold Sliver",
+    "he": "Gold Sliver"
+   },
+   "url": "https://www.goldsliver.cl/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gold-sliver-cl",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dyskeu",
+    "he": "Dyskeu"
+   },
+   "url": "https://dyskeu.cl/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "dyskeu-cl",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Oasis Games",
+    "he": "Oasis Games"
+   },
+   "url": "https://www.oasisgames.cl/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "oasis-games-cl",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Mi Dulce Japón",
+    "he": "Mi Dulce Japón"
+   },
+   "url": "https://www.midulcejapon.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "mi-dulce-japon",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ROCKETS Cardshop & Coffee",
+    "he": "ROCKETS Cardshop & Coffee"
+   },
+   "url": "https://rocketstcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "rockets-tcg-mx",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Card Noya",
+    "he": "Card Noya"
+   },
+   "url": "https://cardnoya.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "card-noya-hk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PokeBox Australia",
+    "he": "PokeBox Australia"
+   },
+   "url": "https://www.pokebox.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "pokebox-au",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kaissa",
+    "he": "Kaissa"
+   },
+   "url": "https://kaissagames.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kaissa",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "2 Degree Studio",
+    "he": "2 Degree Studio"
+   },
+   "url": "https://www.2degreestudio.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "2-degree-studio",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "AZ Card & Games",
+    "he": "AZ Card & Games"
+   },
+   "url": "https://www.azcardtrading.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "az-card-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Darkwing Boardgames",
+    "he": "Darkwing Boardgames"
+   },
+   "url": "https://darkwingboardgames.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "darkwing-boardgames",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Rising Sun FPV",
+    "he": "Rising Sun FPV"
+   },
+   "url": "https://risingsunfpv.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "rising-sun-fpv",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hobby-Genki",
+    "he": "Hobby-Genki"
+   },
+   "url": "https://hobby-genki.com/en/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "hobby-genki",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Plaza Japan",
+    "he": "Plaza Japan"
+   },
+   "url": "https://www.plazajapan.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "plaza-japan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "JapandCo",
+    "he": "JapandCo"
+   },
+   "url": "https://japandco.net/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "japandco",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Omotenashi TCG",
+    "he": "Omotenashi TCG"
+   },
+   "url": "https://omotenashitcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "omotenashi-tcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "CDJapan",
+    "he": "CDJapan"
+   },
+   "url": "https://www.cdjapan.co.jp/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "cdjapan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "East Coast Cards and Nerds",
+    "he": "East Coast Cards and Nerds"
+   },
+   "url": "https://www.ecanime.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "east-coast-cards-and-nerds",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "KantGame21",
+    "he": "KantGame21"
+   },
+   "url": "https://www.kantgame21.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kantgame21",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Otakura",
+    "he": "Otakura"
+   },
+   "url": "https://otakura.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "otakura-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Tako Games & Collectibles",
+    "he": "Tako Games & Collectibles"
+   },
+   "url": "https://takognc.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "tako-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Loser's Club",
+    "he": "Loser's Club"
+   },
+   "url": "https://www.losersclub.es/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "losers-club-es",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "DeckDynastie",
+    "he": "DeckDynastie"
+   },
+   "url": "https://deckdynastie.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "deckdynastie",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Comic Stores",
+    "he": "Comic Stores"
+   },
+   "url": "https://comicstores.es/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "comic-stores-es",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Potomac Distribution",
+    "he": "Potomac Distribution"
+   },
+   "url": "https://www.potomacdist.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "potomac-distribution",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Philibert",
+    "he": "Philibert"
+   },
+   "url": "https://www.philibertnet.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "philibert",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Total Cards",
+    "he": "Total Cards"
+   },
+   "url": "https://totalcards.net/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "total-cards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Oasis Trading",
+    "he": "Oasis Trading"
+   },
+   "url": "https://eeyan.jp/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "oasis-trading-jp",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Miniature Market",
+    "he": "Miniature Market"
+   },
+   "url": "https://www.miniaturemarket.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "miniature-market",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Noble Knight Games",
+    "he": "Noble Knight Games"
+   },
+   "url": "https://www.nobleknight.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "noble-knight-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Card Dynasty",
+    "he": "Card Dynasty"
+   },
+   "url": "https://carddynasty.ca/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "card-dynasty",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Titan Toyz",
+    "he": "Titan Toyz"
+   },
+   "url": "https://titantoyz.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "titan-toyz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Tefuda Games",
+    "he": "Tefuda Games"
+   },
+   "url": "https://tefudagames.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "tefuda-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Cardboard Collectible",
+    "he": "Cardboard Collectible"
+   },
+   "url": "https://cardboardcollectible.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "cardboard-collectible",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Master of Games",
+    "he": "Master of Games"
+   },
+   "url": "https://masterofgames.es/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "master-of-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Stomping Grounds",
+    "he": "Stomping Grounds"
+   },
+   "url": "https://stompinggroundstcg.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "stomping-grounds",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "GT Games",
+    "he": "GT Games"
+   },
+   "url": "https://gtgames.ca/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gt-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kingdultes",
+    "he": "Kingdultes"
+   },
+   "url": "https://www.kingdultes.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kingdultes",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dungeon Marvels",
+    "he": "Dungeon Marvels"
+   },
+   "url": "https://dungeonmarvels.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "dungeon-marvels",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Steel City Collectibles",
+    "he": "Steel City Collectibles"
+   },
+   "url": "https://www.steelcitycollectibles.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "steel-city-collectibles",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "The Awesome Card Shop",
+    "he": "The Awesome Card Shop"
+   },
+   "url": "https://theawesomecardshop.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "awesome-card-shop",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PullNBangrz",
+    "he": "PullNBangrz"
+   },
+   "url": "https://www.pullnbangrz.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "pullnbangrz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "God Pack Games",
+    "he": "God Pack Games"
+   },
+   "url": "https://godpackgames.ca/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "god-pack-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Chase Station",
+    "he": "Chase Station"
+   },
+   "url": "https://chasestation.ca/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "chase-station",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "KebabJab's Card Cave",
+    "he": "KebabJab's Card Cave"
+   },
+   "url": "https://www.kebabjabscardcave.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kebabjabs-card-cave",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Barto Store",
+    "he": "Barto Store"
+   },
+   "url": "https://bartostore.es/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "barto-store",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "KTCards",
+    "he": "KTCards"
+   },
+   "url": "https://ktcards.de/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "ktcards-de",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "OP SHOP",
+    "he": "OP SHOP"
+   },
+   "url": "https://opshop.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "op-shop-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Manga Comics Market",
+    "he": "Manga Comics Market"
+   },
+   "url": "https://www.mangacomicsmarket.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "manga-comics-market",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Actionfiguremania",
+    "he": "Actionfiguremania"
+   },
+   "url": "https://actionfiguremania.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "actionfiguremania-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Il Covo del Nerd",
+    "he": "Il Covo del Nerd"
+   },
+   "url": "https://www.ilcovodelnerd.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "il-covo-del-nerd",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Prime Game",
+    "he": "Prime Game"
+   },
+   "url": "https://www.primegame.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "prime-game-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Games Time Aversa",
+    "he": "Games Time Aversa"
+   },
+   "url": "https://gamestimeaversa.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "games-time-aversa",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Flipside Gaming",
+    "he": "Flipside Gaming"
+   },
+   "url": "https://flipsidegaming.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "flipside-gaming",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Funside",
+    "he": "Funside"
+   },
+   "url": "https://funside.it/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "funside-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gamescape",
+    "he": "Gamescape"
+   },
+   "url": "https://gamescape.gr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gamescape-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Isengard Fantasy Shop",
+    "he": "Isengard Fantasy Shop"
+   },
+   "url": "https://isengard.com.cy/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "isengard-cy",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TCGPRO Japan (トレカプロ)",
+    "he": "TCGPRO Japan (トレカプロ)"
+   },
+   "url": "https://shop.tcgprojapan.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "tcgpro-inc-japan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Game Nerdz",
+    "he": "Game Nerdz"
+   },
+   "url": "https://www.gamenerdz.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "game-nerdz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hobbiesville",
+    "he": "Hobbiesville"
+   },
+   "url": "https://www.hobbiesville.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "hobbiesville",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "HFX Games",
+    "he": "HFX Games"
+   },
+   "url": "https://hfxgames.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "hfx-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "GumGum Cards",
+    "he": "GumGum Cards"
+   },
+   "url": "https://gumgumcards.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "gumgum-cards-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "The Booster Box",
+    "he": "The Booster Box"
+   },
+   "url": "https://theboosterbox.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "the-booster-box-us",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TAK Games",
+    "he": "TAK Games"
+   },
+   "url": "https://store.tak-games.com.au/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "tak-games-au",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "One Piece Card Game Official Shop (USA)",
+    "he": "One Piece Card Game Official Shop (USA)"
+   },
+   "url": "https://shop.bandainamco-am.com/tag/one-piece-card-game-official-shop/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "op-official-shop-us",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "One Piece Card Game Official Shop (UK)",
+    "he": "One Piece Card Game Official Shop (UK)"
+   },
+   "url": "https://en.onepiece-cardgame.com/events/official-shop-europe-uk.html",
+   "change": null,
+   "importance": "medium",
+   "supplier": "op-official-shop-uk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "One Piece Card Game Official Shop (Paris)",
+    "he": "One Piece Card Game Official Shop (Paris)"
+   },
+   "url": "https://en.onepiece-cardgame.com/news/official-shop-europe-fr.html",
+   "change": null,
+   "importance": "medium",
+   "supplier": "op-official-shop-fr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "One Piece Card Game Official Shop (Malaysia)",
+    "he": "One Piece Card Game Official Shop (Malaysia)"
+   },
+   "url": "https://asia-en.onepiece-cardgame.com/events/information/official-shop.php",
+   "change": null,
+   "importance": "medium",
+   "supplier": "op-official-shop-my",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "One Piece Card Game Official Shop (Japan)",
+    "he": "One Piece Card Game Official Shop (Japan)"
+   },
+   "url": "https://www.onepiece-cardgame.com/pdf/storelist_official_cardcase_premiumedition.pdf",
+   "change": null,
+   "importance": "medium",
+   "supplier": "op-official-shop-jp",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Asmodee France",
+    "he": "Asmodee France"
+   },
+   "url": "https://www.asmodee.fr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "asmodee-fr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PizzaCards",
+    "he": "PizzaCards"
+   },
+   "url": "https://pizzacards.co.il/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "pizzacards-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "JED Cards",
+    "he": "JED Cards"
+   },
+   "url": "https://www.jedcards.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "jed-cards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Popimon (פופימון)",
+    "he": "Popimon (פופימון)"
+   },
+   "url": "https://popimon.co.il/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "popimon-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kaboom Collectible",
+    "he": "Kaboom Collectible"
+   },
+   "url": "https://www.kaboom.co.il/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "kaboom-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Nexus (נקסוס)",
+    "he": "Nexus (נקסוס)"
+   },
+   "url": "https://www.inexus.co.il/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "nexus-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Popiece (פופיס)",
+    "he": "Popiece (פופיס)"
+   },
+   "url": "https://popiece.co.il/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "popiece-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Zatu Games",
+    "he": "Zatu Games"
+   },
+   "url": "https://zatu.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "zatu-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "WAFUU JAPAN",
+    "he": "WAFUU JAPAN"
+   },
+   "url": "https://wafuu.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "wafuu-japan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PlayShop",
+    "he": "PlayShop"
+   },
+   "url": "https://playshop.fr/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "playshop",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Figurines-Goodies",
+    "he": "Figurines-Goodies"
+   },
+   "url": "https://www.figurines-goodies.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "figurines-goodies",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Fantasy Sphere",
+    "he": "Fantasy Sphere"
+   },
+   "url": "https://www.fantasysphere.net/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "fantasy-sphere",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Ilan TCG Belgium",
+    "he": "Ilan TCG Belgium"
+   },
+   "url": "https://ilantcgbelgium.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "ilan-tcg-belgium",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Smartoys",
+    "he": "Smartoys"
+   },
+   "url": "https://www.smartoys.be/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "smartoys",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Fnac",
+    "he": "Fnac"
+   },
+   "url": "https://www.fnac.com/",
+   "change": null,
+   "importance": "medium",
+   "supplier": "fnac",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "DeckOutDen",
+    "he": "DeckOutDen"
+   },
+   "url": "https://linktr.ee/deckoutden",
+   "change": null,
+   "importance": "medium",
+   "supplier": "deckoutden",
+   "product": null,
+   "opportunity": null
+  }
+ ],
+ "credibility": [
+  {
+   "title": {
+    "en": "Southern Hobby Distribution",
+    "he": "Southern Hobby Distribution"
+   },
+   "url": "https://www.southernhobby.com/",
+   "change": {
+    "field": "credibility",
+    "before": "78",
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "southern-hobby",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kelz0r",
+    "he": "Kelz0r"
+   },
+   "url": "https://www.kelz0r.dk/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "66",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "kelz0r-dk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gamer's Empyrean",
+    "he": "Gamer's Empyrean"
+   },
+   "url": "https://gamersempyrean.com/",
+   "change": {
+    "field": "credibility",
+    "before": "87",
+    "after": "88",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "gamers-empyrean",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "2 Degree Studio",
+    "he": "2 Degree Studio"
+   },
+   "url": "https://www.2degreestudio.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "2-degree-studio",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "CarteMagic",
+    "he": "CarteMagic"
+   },
+   "url": "https://www.cartemagic.com/",
+   "change": {
+    "field": "credibility",
+    "before": "83",
+    "after": "82",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "carte-magic-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TCG Market",
+    "he": "TCG Market"
+   },
+   "url": "https://www.tcg-market.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "59",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "tcg-market-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "RGFK",
+    "he": "RGFK"
+   },
+   "url": "https://rgfk.pl/",
+   "change": {
+    "field": "credibility",
+    "before": "89",
+    "after": "96",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "rgfk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Brints Collectibles",
+    "he": "Brints Collectibles"
+   },
+   "url": "https://brintsco.com/",
+   "change": {
+    "field": "credibility",
+    "before": "89",
+    "after": "87",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "brints",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Master of Games",
+    "he": "Master of Games"
+   },
+   "url": "https://masterofgames.es/",
+   "change": {
+    "field": "credibility",
+    "before": "73",
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "master-of-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Llibreria Kritik",
+    "he": "Llibreria Kritik"
+   },
+   "url": "https://www.llibreriakritik.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "79",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "kritik",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gametraders Modbury Heights",
+    "he": "Gametraders Modbury Heights"
+   },
+   "url": "https://www.gametradersinglefarm.com.au/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "79",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "gametraders-modbury",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "House of Cards and Figures",
+    "he": "House of Cards and Figures"
+   },
+   "url": "https://cardsandfigures.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "house-of-cards-and-figures",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gaming Galaxy",
+    "he": "Gaming Galaxy"
+   },
+   "url": "https://ggalaxy.gr/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "98",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "gaming-galaxy-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Crystal Lotus",
+    "he": "Crystal Lotus"
+   },
+   "url": "https://crystallotus.eu/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "crystal-lotus-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Metagame",
+    "he": "Metagame"
+   },
+   "url": "https://www.metagames.hu/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "metagame-hu",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "BesCards",
+    "he": "BesCards"
+   },
+   "url": "https://www.bescards.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "79",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "bescards-nl",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Trader-Online",
+    "he": "Trader-Online"
+   },
+   "url": "https://trader-online.de/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "trader-online-de",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Magic Madhouse",
+    "he": "Magic Madhouse"
+   },
+   "url": "https://magicmadhouse.co.uk/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "magic-madhouse",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Zenpan Japan",
+    "he": "Zenpan Japan"
+   },
+   "url": "https://zenpan-japan.com/",
+   "change": {
+    "field": "credibility",
+    "before": "74",
+    "after": "69",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "zenpan-japan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "HobbyLink Japan",
+    "he": "HobbyLink Japan"
+   },
+   "url": "https://www.hlj.com/",
+   "change": {
+    "field": "credibility",
+    "before": "73",
+    "after": "69",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "hobbylink-japan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "LorenZone",
+    "he": "LorenZone"
+   },
+   "url": "https://lorenzone.fr/",
+   "change": {
+    "field": "credibility",
+    "before": "82",
+    "after": "69",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "lorenzone",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Funside",
+    "he": "Funside"
+   },
+   "url": "https://funside.it/",
+   "change": {
+    "field": "credibility",
+    "before": "81",
+    "after": "69",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "funside-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kabenzots",
+    "he": "Kabenzots"
+   },
+   "url": "https://kabenzots.com/",
+   "change": {
+    "field": "credibility",
+    "before": "78",
+    "after": "69",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "kabenzots-es",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Najáda",
+    "he": "Najáda"
+   },
+   "url": "https://www.najada.games/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "98",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "najada-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Mazeek",
+    "he": "Mazeek"
+   },
+   "url": "https://mazeek.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "mazeek",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kabenzots",
+    "he": "Kabenzots"
+   },
+   "url": "https://kabenzots.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "78",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "kabenzots-es",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Victory Road Collections",
+    "he": "Victory Road Collections"
+   },
+   "url": "https://victoryroadcollections.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "72",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "victory-road-collections",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Isle of Games",
+    "he": "Isle of Games"
+   },
+   "url": "https://isleofgamesaz.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "85",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "isle-of-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Southern Hobby Distribution",
+    "he": "Southern Hobby Distribution"
+   },
+   "url": "https://www.southernhobby.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "78",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "southern-hobby",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ADC Blackfire Entertainment",
+    "he": "ADC Blackfire Entertainment"
+   },
+   "url": "https://www.blackfire.eu/en-gb/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "37",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "blackfire",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "CarteMagic",
+    "he": "CarteMagic"
+   },
+   "url": "https://www.cartemagic.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "83",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "carte-magic-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dragon Eye Gaming",
+    "he": "Dragon Eye Gaming"
+   },
+   "url": "https://dragoneyegaming.net/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "77",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "dragon-eye-gaming",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Many Realms",
+    "he": "Many Realms"
+   },
+   "url": "https://manyrealms.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "84",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "many-realms",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Master of Games",
+    "he": "Master of Games"
+   },
+   "url": "https://masterofgames.es/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "73",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "master-of-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Comic Stores",
+    "he": "Comic Stores"
+   },
+   "url": "https://comicstores.es/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "81",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "comic-stores-es",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Otakura",
+    "he": "Otakura"
+   },
+   "url": "https://otakura.com/",
+   "change": {
+    "field": "credibility",
+    "before": "89",
+    "after": "90",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "otakura-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Aquitaz",
+    "he": "Aquitaz"
+   },
+   "url": "https://aquitaz.se/",
+   "change": {
+    "field": "credibility",
+    "before": "69",
+    "after": "68",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "aquitaz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hobby-Genki",
+    "he": "Hobby-Genki"
+   },
+   "url": "https://hobby-genki.com/en/",
+   "change": {
+    "field": "credibility",
+    "before": "91",
+    "after": "88",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "hobby-genki",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "AZ Card & Games",
+    "he": "AZ Card & Games"
+   },
+   "url": "https://www.azcardtrading.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "87",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "az-card-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Rising Sun FPV",
+    "he": "Rising Sun FPV"
+   },
+   "url": "https://risingsunfpv.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "rising-sun-fpv",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kingdultes",
+    "he": "Kingdultes"
+   },
+   "url": "https://www.kingdultes.com/",
+   "change": {
+    "field": "credibility",
+    "before": "77",
+    "after": "83",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "kingdultes",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "JapandCo",
+    "he": "JapandCo"
+   },
+   "url": "https://japandco.net/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "75",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "japandco",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Omotenashi TCG",
+    "he": "Omotenashi TCG"
+   },
+   "url": "https://omotenashitcg.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "64",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "omotenashi-tcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "CDJapan",
+    "he": "CDJapan"
+   },
+   "url": "https://www.cdjapan.co.jp/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "78",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "cdjapan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "East Coast Cards and Nerds",
+    "he": "East Coast Cards and Nerds"
+   },
+   "url": "https://www.ecanime.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "87",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "east-coast-cards-and-nerds",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "HobbyLink Japan",
+    "he": "HobbyLink Japan"
+   },
+   "url": "https://www.hlj.com/",
+   "change": {
+    "field": "credibility",
+    "before": "63",
+    "after": "73",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "hobbylink-japan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Play-in",
+    "he": "Play-in"
+   },
+   "url": "https://www.play-in.com/",
+   "change": {
+    "field": "credibility",
+    "before": "52",
+    "after": "56",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "play-in",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "PunkOuter Games",
+    "he": "PunkOuter Games"
+   },
+   "url": "https://punkouter.com/",
+   "change": {
+    "field": "credibility",
+    "before": "85",
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "punkouter-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gametrade Distribuzione",
+    "he": "Gametrade Distribuzione"
+   },
+   "url": "https://www.gametrade.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "gametrade",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Smartoys",
+    "he": "Smartoys"
+   },
+   "url": "https://www.smartoys.be/",
+   "change": {
+    "field": "credibility",
+    "before": "61",
+    "after": "63",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "smartoys",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Ilan TCG Belgium",
+    "he": "Ilan TCG Belgium"
+   },
+   "url": "https://ilantcgbelgium.com/",
+   "change": {
+    "field": "credibility",
+    "before": "89",
+    "after": "88",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "ilan-tcg-belgium",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Potomac Distribution",
+    "he": "Potomac Distribution"
+   },
+   "url": "https://www.potomacdist.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "87",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "potomac-distribution",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Philibert",
+    "he": "Philibert"
+   },
+   "url": "https://www.philibertnet.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "77",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "philibert",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Total Cards",
+    "he": "Total Cards"
+   },
+   "url": "https://totalcards.net/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "59",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "total-cards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Banana Games & Hobby",
+    "he": "Banana Games & Hobby"
+   },
+   "url": "https://bananagames.ca/",
+   "change": {
+    "field": "credibility",
+    "before": "83",
+    "after": "81",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "banana-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Ilan TCG Belgium",
+    "he": "Ilan TCG Belgium"
+   },
+   "url": "https://ilantcgbelgium.com/",
+   "change": {
+    "field": "credibility",
+    "before": "88",
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "ilan-tcg-belgium",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Steel City Collectibles",
+    "he": "Steel City Collectibles"
+   },
+   "url": "https://www.steelcitycollectibles.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "82",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "steel-city-collectibles",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ToyWiz",
+    "he": "ToyWiz"
+   },
+   "url": "https://toywiz.com/",
+   "change": {
+    "field": "credibility",
+    "before": "56",
+    "after": "58",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "toywiz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Metamorph Center",
+    "he": "Metamorph Center"
+   },
+   "url": "https://metamorphcenter.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "metamorph-center",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Dave & Adam's Card World",
+    "he": "Dave & Adam's Card World"
+   },
+   "url": "https://www.dacardworld.com/",
+   "change": {
+    "field": "credibility",
+    "before": "52",
+    "after": "63",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "da-card-world",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Barto Store",
+    "he": "Barto Store"
+   },
+   "url": "https://bartostore.es/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "54",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "barto-store",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "General Card Shop",
+    "he": "General Card Shop"
+   },
+   "url": "https://www.generalcardshop.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "72",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "general-card-shop-hk",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "OP SHOP",
+    "he": "OP SHOP"
+   },
+   "url": "https://opshop.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "op-shop-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Manga Comics Market",
+    "he": "Manga Comics Market"
+   },
+   "url": "https://www.mangacomicsmarket.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "81",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "manga-comics-market",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Actionfiguremania",
+    "he": "Actionfiguremania"
+   },
+   "url": "https://actionfiguremania.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "81",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "actionfiguremania-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Il Covo del Nerd",
+    "he": "Il Covo del Nerd"
+   },
+   "url": "https://www.ilcovodelnerd.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "92",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "il-covo-del-nerd",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Japan TCG Direct",
+    "he": "Japan TCG Direct"
+   },
+   "url": "https://japantcgdirect.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "76",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "japan-tcg-direct",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Blue Mist Collectibles",
+    "he": "Blue Mist Collectibles"
+   },
+   "url": "https://bluemistcollectibles.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "79",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "blue-mist-collectibles",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Prime Game",
+    "he": "Prime Game"
+   },
+   "url": "https://www.primegame.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "prime-game-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Games Time Aversa",
+    "he": "Games Time Aversa"
+   },
+   "url": "https://gamestimeaversa.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "78",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "games-time-aversa",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Flipside Gaming",
+    "he": "Flipside Gaming"
+   },
+   "url": "https://flipsidegaming.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "85",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "flipside-gaming",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Funside",
+    "he": "Funside"
+   },
+   "url": "https://funside.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "81",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "funside-it",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Gamescape",
+    "he": "Gamescape"
+   },
+   "url": "https://gamescape.gr/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "gamescape-gr",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Isengard Fantasy Shop",
+    "he": "Isengard Fantasy Shop"
+   },
+   "url": "https://isengard.com.cy/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "isengard-cy",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "SC Collection",
+    "he": "SC Collection"
+   },
+   "url": "https://www.sc-collection.sg/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "79",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "sc-collection",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Brave Soul TCG",
+    "he": "Brave Soul TCG"
+   },
+   "url": "https://www.bravesoulcard.com/en/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "75",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "brave-soul",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "S-Games",
+    "he": "S-Games"
+   },
+   "url": "https://s-games.at/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "s-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ChocoCards",
+    "he": "ChocoCards"
+   },
+   "url": "https://chococards.be/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "chococards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "A Jogar É Que A Gente Se Entende",
+    "he": "A Jogar É Que A Gente Se Entende"
+   },
+   "url": "https://ajogar.es/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "a-jogar",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "TCGPRO Japan (トレカプロ)",
+    "he": "TCGPRO Japan (トレカプロ)"
+   },
+   "url": "https://shop.tcgprojapan.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "tcgpro-inc-japan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "401 Games",
+    "he": "401 Games"
+   },
+   "url": "https://store.401games.ca/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "65",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "401-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Banana Games & Hobby",
+    "he": "Banana Games & Hobby"
+   },
+   "url": "https://bananagames.ca/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "83",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "banana-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Zenpan Japan",
+    "he": "Zenpan Japan"
+   },
+   "url": "https://zenpan-japan.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "zenpan-japan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "SakuraPlay",
+    "he": "SakuraPlay"
+   },
+   "url": "https://www.sakuraplay.sg/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "sakuraplay-sg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "New Realm Games",
+    "he": "New Realm Games"
+   },
+   "url": "https://newrealmgames.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "84",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "new-realm-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Brints Collectibles",
+    "he": "Brints Collectibles"
+   },
+   "url": "https://brintsco.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "brints",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Trinity Hobby",
+    "he": "Trinity Hobby"
+   },
+   "url": "https://trinityhobby.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "84",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "trinity-hobby",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hope Club",
+    "he": "Hope Club"
+   },
+   "url": "https://hopeclubshop.ca/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "82",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "hope-club",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Athens Collectibles",
+    "he": "Athens Collectibles"
+   },
+   "url": "https://www.athenscollectibles.gr/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "athens-collectibles",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Kaboom Collectible",
+    "he": "Kaboom Collectible"
+   },
+   "url": "https://www.kaboom.co.il/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "kaboom-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Popiece (פופיס)",
+    "he": "Popiece (פופיס)"
+   },
+   "url": "https://popiece.co.il/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "popiece-il",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Game Nerdz",
+    "he": "Game Nerdz"
+   },
+   "url": "https://www.gamenerdz.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "game-nerdz",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Hobbiesville",
+    "he": "Hobbiesville"
+   },
+   "url": "https://www.hobbiesville.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "71",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "hobbiesville",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "HFX Games",
+    "he": "HFX Games"
+   },
+   "url": "https://hfxgames.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "hfx-games",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "The Booster Box",
+    "he": "The Booster Box"
+   },
+   "url": "https://theboosterbox.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "73",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "the-booster-box-us",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Solaris Japan",
+    "he": "Solaris Japan"
+   },
+   "url": "https://solarisjapan.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "86",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "solaris-japan",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "DataBlitz",
+    "he": "DataBlitz"
+   },
+   "url": "https://ecommerce.datablitz.com.ph/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "59",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "datablitz-ph",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "LorenZone",
+    "he": "LorenZone"
+   },
+   "url": "https://lorenzone.fr/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "82",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "lorenzone",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "ONYTCG",
+    "he": "ONYTCG"
+   },
+   "url": "https://www.onytcg.it/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "onytcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Chaos Cards",
+    "he": "Chaos Cards"
+   },
+   "url": "https://www.chaoscards.co.uk/",
+   "change": {
+    "field": "credibility",
+    "before": "82",
+    "after": "91",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "chaos-cards",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "MasterPacks",
+    "he": "MasterPacks"
+   },
+   "url": "https://masterpacks.pt/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "masterpacks",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Stalozaidimai.EU",
+    "he": "Stalozaidimai.EU"
+   },
+   "url": "https://www.stalozaidimai.eu/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "stalozaidimai",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Cherry Collectables",
+    "he": "Cherry Collectables"
+   },
+   "url": "https://www.cherrycollectables.com.au/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "69",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "cherry-collectables",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "DestockTCG",
+    "he": "DestockTCG"
+   },
+   "url": "https://www.destocktcg.fr/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "80",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "destocktcg",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Fantasy Sphere",
+    "he": "Fantasy Sphere"
+   },
+   "url": "https://www.fantasysphere.net/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "74",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "low",
+   "supplier": "fantasy-sphere",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Le Coin des Barons",
+    "he": "Le Coin des Barons"
+   },
+   "url": "https://www.lecoindesbarons.com/",
+   "change": {
+    "field": "credibility",
+    "before": "79",
+    "after": "81",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "le-coin-des-barons",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "NoSoloMerch",
+    "he": "NoSoloMerch"
+   },
+   "url": "https://nosolomerch.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "52",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "medium",
+   "supplier": "nosolomerch",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "Skyfox Games",
+    "he": "Skyfox Games"
+   },
+   "url": "https://skyfoxgames.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "84",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "skyfox",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "OPSS Market",
+    "he": "OPSS Market"
+   },
+   "url": "https://opssmarket.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "80",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "opss-market",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "P-Rex Hobby",
+    "he": "P-Rex Hobby"
+   },
+   "url": "https://www.prexhobby.com/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "75",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "p-rex-hobby",
+   "product": null,
+   "opportunity": null
+  },
+  {
+   "title": {
+    "en": "RGFK",
+    "he": "RGFK"
+   },
+   "url": "https://rgfk.pl/",
+   "change": {
+    "field": "credibility",
+    "before": null,
+    "after": "89",
+    "before_he": null,
+    "after_he": null,
+    "price": null
+   },
+   "importance": "high",
+   "supplier": "rgfk",
+   "product": null,
+   "opportunity": null
+  }
+ ],
+ "launches": [
+  {
+   "title": {
+    "en": "EB-06 Extra Booster East Blue",
+    "he": "EB-06 Extra Booster East Blue"
+   },
+   "url": "https://en.onepiece-cardgame.com/products/eb06.html",
+   "date": "2027-01-29",
+   "product": "eb-06-en"
+  },
+  {
+   "title": {
+    "en": "EB-06 Extra Booster East Blue",
+    "he": "EB-06 Extra Booster East Blue"
+   },
+   "url": "https://www.onepiece-cardgame.com/products/eb06.html",
+   "date": "2027-01-30",
+   "product": "eb-06-ja"
+  },
+  {
+   "title": {
+    "en": "OP-19 Booster Pack Come In, World",
+    "he": "OP-19 Booster Pack Come In, World"
+   },
+   "url": "https://www.onepiece-cardgame.com/products/op19.html",
+   "date": "2027-02-27",
+   "product": "op-19-ja"
+  },
+  {
+   "title": {
+    "en": "OP-19 Booster Pack Come In, World",
+    "he": "OP-19 Booster Pack Come In, World"
+   },
+   "url": "https://en.onepiece-cardgame.com/products/op19.html",
+   "date": "2027-03-05",
+   "product": "op-19-en"
+  },
+  {
+   "title": {
+    "en": "PEB-01 Premium Extra Booster The Drawing of Your Dreams",
+    "he": "PEB-01 Premium Extra Booster The Drawing of Your Dreams"
+   },
+   "url": "https://en.onepiece-cardgame.com/products/peb01.html",
+   "date": "2027-04-23",
+   "product": "peb-01-en"
+  },
+  {
+   "title": {
+    "en": "PEB-01 Premium Extra Booster The Drawing of Your Dreams",
+    "he": "PEB-01 Premium Extra Booster The Drawing of Your Dreams"
+   },
+   "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+   "date": "2027-04-24",
+   "product": "peb-01-ja"
+  },
+  {
+   "title": {
+    "en": "EB-07 Extra Booster EB-07",
+    "he": "EB-07 Extra Booster EB-07"
+   },
+   "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+   "date": "2027-07-23",
+   "product": "eb-07-en"
+  }
+ ],
+ "days_measured": 3,
+ "coverage": {
+  "listing": 47.4,
+  "shipping": 54.5,
+  "payments": 41.3,
+  "reviews": 92.5,
+  "contact": 60.5,
+  "product": 21.5,
+  "msrp": 26.5,
+  "event": 25.0,
+  "channel": 100.0
+ }
+}

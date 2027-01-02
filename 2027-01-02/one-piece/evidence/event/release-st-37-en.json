@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "release-st-37-en",
+ "title": {
+  "en": "ST-37 release, English",
+  "he": "השקת ST-37 באנגלית"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/st37.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T09:10:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2026-12-18",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/st37.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a14d4987f5cb7f81"
+   }
+  ]
+ }
+}

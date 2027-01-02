@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "release-eb-05-ja",
+ "title": {
+  "en": "EB-05 release, Japanese",
+  "he": "השקת EB-05 ביפנית"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2026-10-31",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "709dfff085599ddb"
+   }
+  ]
+ }
+}

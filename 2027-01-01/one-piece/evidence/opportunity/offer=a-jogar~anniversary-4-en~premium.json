@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:a-jogar/anniversary-4-en/premium",
+ "title": {
+  "en": "4th Anniversary Set premium at A Jogar É Que A Gente Se Entende",
+  "he": "4th Anniversary Set premium ב-A Jogar É Que A Gente Se Entende"
+ },
+ "url": "https://www.ajogar.com/products/one-piece-4th-anniversary-set-english-edition",
+ "supplier": "a-jogar",
+ "product": "anniversary-4-en",
+ "unit": "premium",
+ "updated_at": "2026-12-29T05:50:37.119345Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ajogar.com/products/one-piece-4th-anniversary-set-english-edition",
+    "excerpt": null,
+    "first_at": "2026-12-28T22:20:30.200749Z",
+    "last_at": "2026-12-29T05:50:37.119345Z",
+    "times": 5,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52397071584.1",
+    "last_run": "github:52458955667.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ajogar.com/products/one-piece-4th-anniversary-set-english-edition",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 214.99",
+    "he": null,
+    "amount": {
+     "minor": 21499,
+     "currency": "EUR"
+    },
+    "url": "https://www.ajogar.com/products/one-piece-4th-anniversary-set-english-edition",
+    "excerpt": null,
+    "first_at": "2026-12-28T22:20:30.200749Z",
+    "last_at": "2026-12-29T05:50:37.119345Z",
+    "times": 5,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52397071584.1",
+    "last_run": "github:52458955667.1",
+    "confidence": "medium",
+    "fingerprint": "9c57d7807d1e52c8"
+   },
+   {
+    "value": "EUR 214.99",
+    "he": null,
+    "amount": {
+     "minor": 21499,
+     "currency": "EUR"
+    },
+    "url": "https://www.ajogar.com/products/one-piece-4th-anniversary-set-english-edition",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9c57d7807d1e52c8"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece TCG 4th Anniversary Set, English Edition",
+    "he": null,
+    "amount": null,
+    "url": "https://www.ajogar.com/products/one-piece-4th-anniversary-set-english-edition",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d51ef2fd6eeacfc7"
+   }
+  ]
+ }
+}

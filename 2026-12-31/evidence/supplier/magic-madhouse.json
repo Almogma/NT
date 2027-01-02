@@ -1,0 +1,126 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "magic-madhouse",
+ "title": {
+  "en": "Magic Madhouse",
+  "he": "Magic Madhouse"
+ },
+ "url": "https://magicmadhouse.co.uk/",
+ "supplier": "magic-madhouse",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T11:23:20Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "4.7 of 5, 47,426 reviews",
+    "he": "4.7 מתוך 5, 47,426 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/www.magicmadhouse.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-31T11:23:20Z",
+    "last_at": "2026-12-31T11:23:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e527a86cf7dcd888"
+   },
+   {
+    "value": "4.7 of 5, 45,806 reviews",
+    "he": "4.7 מתוך 5, 45,806 ביקורות",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/www.magicmadhouse.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dfeb8d52c5fee8f4"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers praise fast delivery, also before Christmas. Buyers praise careful packing. Some buyers received bent cards or damaged boxes. A few parcels came late or not at all. One buyer wrote that emails about a missing parcel went unanswered. Buyers describe getting scarce releases through a draw, on time.",
+    "he": "קונים משבחים משלוח מהיר, גם לפני חג המולד. קונים משבחים אריזה קפדנית. חלק מהקונים קיבלו קלפים כפופים או אריזות פגומות. כמה חבילות הגיעו באיחור או לא הגיעו. קונה אחד כתב שפניות על חבילה חסרה נשארו בלי מענה. קונים מתארים שקיבלו מוצרים מבוקשים דרך הגרלה, בזמן.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/www.magicmadhouse.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-31T11:23:20Z",
+    "last_at": "2026-12-31T11:23:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3d44b9732acfc656"
+   },
+   {
+    "value": "Buyers praise fast delivery. Buyers praise careful packing. Some buyers received bent cards or damaged boxes.",
+    "he": "קונים משבחים משלוח מהיר. קונים משבחים אריזה קפדנית. חלק מהקונים קיבלו קלפים כפופים או אריזות פגומות.",
+    "amount": null,
+    "url": "https://uk.trustpilot.com/review/www.magicmadhouse.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:31:19Z",
+    "last_at": "2026-12-26T09:31:19Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "252e27296e51ca21"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "3.1 of 5, 54 reviews",
+    "he": "3.1 מתוך 5, 54 ביקורות",
+    "amount": null,
+    "url": "https://www.reviews.io/company-reviews/store/www.magicmadhouse.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-31T11:23:20Z",
+    "last_at": "2026-12-31T11:23:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d3637aa395fc9dec"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Some buyers over the years claim that Pokémon packs had been resealed. The claims are not confirmed. Buyers describe messages about late orders that went unanswered. One buyer says a game pre-ordered for December 2023 had not come by February 2024.",
+    "he": "כמה קונים לאורך השנים טוענים שחבילות Pokémon נסגרו מחדש. הטענות לא אומתו. קונים מתארים פניות על הזמנות באיחור שנשארו בלי מענה. קונה אחד כותב שמשחק שהוזמן מראש לדצמבר 2023 לא הגיע עד פברואר 2024.",
+    "amount": null,
+    "url": "https://www.reviews.io/company-reviews/store/www.magicmadhouse.co.uk",
+    "excerpt": null,
+    "first_at": "2026-12-31T11:23:20Z",
+    "last_at": "2026-12-31T11:23:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "6f0cb36b6171c15a"
+   }
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kaboom-il",
+ "title": {
+  "en": "Kaboom Collectible",
+  "he": "Kaboom Collectible"
+ },
+ "url": "https://www.kaboom.co.il/",
+ "supplier": "kaboom-il",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T11:34:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Can be cancelled within 14 days, less 5% or ILS 100, whichever is lower. No fee if the item is defective or late.",
+    "he": "אפשר לבטל תוך 14 יום, בניכוי 5% או 100 ש\"ח, הנמוך מביניהם. בלי דמי ביטול אם המוצר פגום או מאחר.",
+    "amount": null,
+    "url": "https://www.kaboom.co.il/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e714c2a2d66a23ec"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kaboom.co.il/shipping-and-returns",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "ILS 35, free over ILS 799.",
+    "he": "35 ש\"ח, חינם מעל 799 ש\"ח.",
+    "amount": null,
+    "url": "https://www.kaboom.co.il/shipping-and-returns",
+    "excerpt": "עלות משלוח 35 ש\"ח והמשלוח חינם בביצוע הזמנה מעל 799 ש\"ח",
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b312ebbb1b097755"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.kaboom.co.il/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ]
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "alphaspel",
+ "title": {
+  "en": "Alphaspel",
+  "he": "Alphaspel"
+ },
+ "url": "https://alphaspel.se/",
+ "supplier": "alphaspel",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T22:29:53Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://alphaspel.se/international-orders/",
+    "excerpt": null,
+    "first_at": "2026-12-23T00:33:00Z",
+    "last_at": "2026-12-30T07:43:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://alphaspel.se/international-orders/",
+    "excerpt": "We currently only ship within the EU with the exception of Norway.",
+    "first_at": "2026-12-24T01:45:00Z",
+    "last_at": "2026-12-30T07:43:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "31af130f22d7df7a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "International orders are paid by Visa or Mastercard.",
+    "he": "בהזמנות בינלאומיות משלמים ב-Visa או ב-Mastercard.",
+    "amount": null,
+    "url": "https://alphaspel.se/international-orders/",
+    "excerpt": null,
+    "first_at": "2026-12-23T00:33:00Z",
+    "last_at": "2026-12-30T07:43:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "37cc8fe21f390161"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.6 of 5, 63 reviews",
+    "he": "3.6 מתוך 5, 63 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/alphaspel.se",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a2e62db752ad9203"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Good updates and secure packing. Quick replies and helpful staff. Long processing and wrong stock levels. Orders for items out of stock were not compensated.",
+    "he": "עדכונים טובים ואריזה בטוחה. תשובות מהירות וצוות עוזר. טיפול ארוך ורמות מלאי שגויות. הזמנות של פריטים שאזלו לא זכו לפיצוי.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/alphaspel.se",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "19fe8ff6eef60673"
+   }
+  ],
+  "shipmycards": [
+   {
+    "value": "unsupported",
+    "he": null,
+    "amount": null,
+    "url": "https://alphaspel.se/international-orders/",
+    "excerpt": "We do not offer delivery to forwarding centers, parcel lockers requiring special routing, or third-party logistics addresses.",
+    "first_at": "2026-12-30T11:16:00Z",
+    "last_at": "2026-12-30T11:16:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d80880078aff5668"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Pre-orders are not binding. The price is often an estimate, and the shop does not guarantee that the goods will arrive.",
+    "he": "הזמנה מוקדמת לא מחייבת. המחיר הוא לעיתים קרובות הערכה, והחנות לא מבטיחה שהמוצר יגיע.",
+    "amount": null,
+    "url": "https://alphaspel.se/kopvillkor/",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c578521f16825543"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled until it is sent or collected.",
+    "he": "אפשר לבטל הזמנה מוקדמת עד שהיא נשלחת או נאספת.",
+    "amount": null,
+    "url": "https://alphaspel.se/kopvillkor/",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "86cfce32a6f6056e"
+   }
+  ],
+  "refund": [
+   {
+    "value": "14 days to withdraw from an online purchase. A return label costs SEK 100.",
+    "he": "14 יום לביטול רכישה מקוונת. תווית החזרה עולה 100 קרונות.",
+    "amount": null,
+    "url": "https://alphaspel.se/kopvillkor/",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "267758fc4c56059a"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "International orders take about 1 to 2 weeks and go to a service point.",
+    "he": "הזמנות לחו\"ל מגיעות תוך שבוע עד שבועיים, לנקודת מסירה.",
+    "amount": null,
+    "url": "https://alphaspel.se/international-orders/",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:43:00Z",
+    "last_at": "2026-12-30T07:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6cdd8afa703c6bda"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Payment in advance to a Swedish bankgiro account is accepted.",
+    "he": "אפשר לשלם מראש לחשבון bankgiro שוודי.",
+    "amount": null,
+    "url": "https://alphaspel.se/kopvillkor/",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "90c0cabe92c9d641"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Payment by invoice is offered to registered addresses, for a fee of SEK 20.",
+    "he": "אפשר לשלם בחשבונית לכתובת רשומה, בעמלה של 20 קרונות.",
+    "amount": null,
+    "url": "https://alphaspel.se/kopvillkor/",
+    "excerpt": null,
+    "first_at": "2026-12-30T22:29:53Z",
+    "last_at": "2026-12-30T22:29:53Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a08a7d033ce456b0"
+   }
+  ]
+ }
+}

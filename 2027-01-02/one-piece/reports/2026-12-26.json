@@ -1,0 +1,1534 @@
+{
+ "version": 1,
+ "date": "2026-12-26",
+ "since": "2026-12-25T06:04:21.448514Z",
+ "generated_at": "2026-12-26T06:01:20.671192Z",
+ "runs": {
+  "monitor": 53,
+  "research": 0,
+  "failed": 0
+ },
+ "sections": {
+  "top": [
+   {
+    "title": {
+     "en": "OP-16 sealed case at Oupi, EUR 2,495.00",
+     "he": "OP-16 קייס סגור ב-Oupi, EUR 2,495.00"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7211-op-16-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-16-en",
+    "opportunity": "offer:oupi/op-16-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-17 sealed case at Oupi, EUR 2,599.00",
+     "he": "OP-17 קייס סגור ב-Oupi, EUR 2,599.00"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-17-en",
+    "opportunity": "offer:oupi/op-17-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-18 sealed case at Oupi, EUR 2,495.95",
+     "he": "OP-18 קייס סגור ב-Oupi, EUR 2,495.95"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "op-18-en",
+    "opportunity": "offer:oupi/op-18-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "EB-05 sealed case at Otakura, EUR 2,199.90",
+     "he": "EB-05 קייס סגור ב-Otakura, EUR 2,199.90"
+    },
+    "url": "https://otakura.com/en/products/eb05-heroines-edition-vol-2-case-da-12-box-one-piece-card-game-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "otakura-it",
+    "product": "eb-05-en",
+    "opportunity": "offer:otakura-it/eb-05-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-18 sealed case at Otakura, EUR 1,799.90",
+     "he": "OP-18 קייס סגור ב-Otakura, EUR 1,799.90"
+    },
+    "url": "https://otakura.com/en/products/op18-the-dominance-of-god-case-da-12-box-one-piece-card-game-eng",
+    "change": null,
+    "importance": null,
+    "supplier": "otakura-it",
+    "product": "op-18-en",
+    "opportunity": "offer:otakura-it/op-18-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-09 blister at The Awesome Card Shop, USD 39.75",
+     "he": "OP-09 בליסטר ב-The Awesome Card Shop, USD 39.75"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-emperors-in-the-new-world-op-09-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "awesome-card-shop",
+    "product": "op-09-blister-en",
+    "opportunity": "offer:awesome-card-shop/op-09-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "EB-03 blister at Steel City Collectibles, USD 24.95",
+     "he": "EB-03 בליסטר ב-Steel City Collectibles, USD 24.95"
+    },
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-heroines-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "steel-city-collectibles",
+    "product": "eb-03-blister-en",
+    "opportunity": "offer:steel-city-collectibles/eb-03-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "OP-17 blister at Steel City Collectibles, USD 17.95",
+     "he": "OP-17 בליסטר ב-Steel City Collectibles, USD 17.95"
+    },
+    "url": "https://www.steelcitycollectibles.com/i/one-piece-the-world-s-strongest-warriors-sleeved-booster-pack",
+    "change": null,
+    "importance": null,
+    "supplier": "steel-city-collectibles",
+    "product": "op-17-blister-en",
+    "opportunity": "offer:steel-city-collectibles/op-17-blister-en/blister"
+   },
+   {
+    "title": {
+     "en": "EB-03 booster box at Kaboom Collectible, ILS 550.00",
+     "he": "EB-03 בוקס בוסטרים ב-Kaboom Collectible, ILS 550.00"
+    },
+    "url": "https://www.kaboom.co.il/product-page/one-piece-extra-booster-heroines-edition-eb-03-japanese-%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99",
+    "change": null,
+    "importance": null,
+    "supplier": "kaboom-il",
+    "product": "eb-03-ja",
+    "opportunity": "offer:kaboom-il/eb-03-ja/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-15 booster box at Gamescape, EUR 280.00",
+     "he": "OP-15 בוקס בוסטרים ב-Gamescape, EUR 280.00"
+    },
+    "url": "https://gamescape.gr/en/shop/trading-card-games/one-piece/booster-boxes-one-piece/one-piece-card-game-op15-booster-box-24-boosters-en/",
+    "change": null,
+    "importance": null,
+    "supplier": "gamescape-gr",
+    "product": "op-15-en",
+    "opportunity": "offer:gamescape-gr/op-15-en/booster_box"
+   }
+  ],
+  "new_suppliers": [
+   {
+    "title": {
+     "en": "2 Degree Studio",
+     "he": "2 Degree Studio"
+    },
+    "url": "https://www.2degreestudio.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "2-degree-studio",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "AZ Card & Games",
+     "he": "AZ Card & Games"
+    },
+    "url": "https://www.azcardtrading.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "az-card-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Darkwing Boardgames",
+     "he": "Darkwing Boardgames"
+    },
+    "url": "https://darkwingboardgames.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "darkwing-boardgames",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rising Sun FPV",
+     "he": "Rising Sun FPV"
+    },
+    "url": "https://risingsunfpv.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "rising-sun-fpv",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Hobby-Genki",
+     "he": "Hobby-Genki"
+    },
+    "url": "https://hobby-genki.com/en/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "hobby-genki",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Plaza Japan",
+     "he": "Plaza Japan"
+    },
+    "url": "https://www.plazajapan.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "plaza-japan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JapandCo",
+     "he": "JapandCo"
+    },
+    "url": "https://japandco.net/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "japandco",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Omotenashi TCG",
+     "he": "Omotenashi TCG"
+    },
+    "url": "https://omotenashitcg.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "omotenashi-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CDJapan",
+     "he": "CDJapan"
+    },
+    "url": "https://www.cdjapan.co.jp/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "cdjapan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "East Coast Cards and Nerds",
+     "he": "East Coast Cards and Nerds"
+    },
+    "url": "https://www.ecanime.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "east-coast-cards-and-nerds",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "verified_suppliers": [
+   {
+    "title": {
+     "en": "AZ Card & Games",
+     "he": "AZ Card & Games"
+    },
+    "url": "https://www.azcardtrading.it/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "az-card-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rising Sun FPV",
+     "he": "Rising Sun FPV"
+    },
+    "url": "https://risingsunfpv.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "rising-sun-fpv",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JapandCo",
+     "he": "JapandCo"
+    },
+    "url": "https://japandco.net/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "75",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "japandco",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Omotenashi TCG",
+     "he": "Omotenashi TCG"
+    },
+    "url": "https://omotenashitcg.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "64",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "omotenashi-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CDJapan",
+     "he": "CDJapan"
+    },
+    "url": "https://www.cdjapan.co.jp/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "78",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "cdjapan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "East Coast Cards and Nerds",
+     "he": "East Coast Cards and Nerds"
+    },
+    "url": "https://www.ecanime.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "east-coast-cards-and-nerds",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "preorders": [
+   {
+    "title": {
+     "en": "OP-18 booster box at Hobby-Genki, JPY 8,490",
+     "he": "OP-18 בוקס בוסטרים ב-Hobby-Genki, JPY 8,490"
+    },
+    "url": "https://hobby-genki.com/en/one-piece-trading-card-game/101907-one-piece-card-game-booster-pack-god-s-dominion-op-18-24pack-box.html",
+    "change": null,
+    "importance": "high",
+    "supplier": "hobby-genki",
+    "product": "op-18-ja",
+    "opportunity": "offer:hobby-genki/op-18-ja/booster_box"
+   }
+  ],
+  "cases": [],
+  "products": [],
+  "price_drops": [],
+  "price_rises": [],
+  "restocks": [],
+  "expired": [],
+  "updated": [
+   {
+    "title": {
+     "en": "PHD Games",
+     "he": "PHD Games"
+    },
+    "url": "https://www.phdgames.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "phone: +1 407-571-1250",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "phd",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brickznmore",
+     "he": "Brickznmore"
+    },
+    "url": "https://brickznmore.myshopify.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: info@brickznmore.de",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "brickznmore",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Hobby-Genki",
+     "he": "Hobby-Genki"
+    },
+    "url": "https://hobby-genki.com/en/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "form: https://hobby-genki.com/en/support/newticket",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobby-genki",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Asmodee France",
+     "he": "Asmodee France"
+    },
+    "url": "https://www.asmodee.fr/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "phone: +33 1 34 52 19 70",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "asmodee-fr",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdultes",
+     "he": "Kingdultes"
+    },
+    "url": "https://www.kingdultes.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: contact@kingdultes.com, phone: +33 4 56 80 23 00",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kingdultes",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Omotenashi TCG",
+     "he": "Omotenashi TCG"
+    },
+    "url": "https://omotenashitcg.com/",
+    "change": {
+     "field": "contact",
+     "before": "email: info@omotenashitcg.com",
+     "after": "email: info@omotenashitcg.com, phone: 050-5799-8544",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "omotenashi-tcg",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "recheck": [],
+  "credibility": [
+   {
+    "title": {
+     "en": "Otakura",
+     "he": "Otakura"
+    },
+    "url": "https://otakura.com/",
+    "change": {
+     "field": "credibility",
+     "before": "89",
+     "after": "90",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "otakura-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Aquitaz",
+     "he": "Aquitaz"
+    },
+    "url": "https://aquitaz.se/",
+    "change": {
+     "field": "credibility",
+     "before": "69",
+     "after": "68",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "aquitaz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Hobby-Genki",
+     "he": "Hobby-Genki"
+    },
+    "url": "https://hobby-genki.com/en/",
+    "change": {
+     "field": "credibility",
+     "before": "91",
+     "after": "88",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "hobby-genki",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "AZ Card & Games",
+     "he": "AZ Card & Games"
+    },
+    "url": "https://www.azcardtrading.it/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "az-card-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Rising Sun FPV",
+     "he": "Rising Sun FPV"
+    },
+    "url": "https://risingsunfpv.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "89",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "rising-sun-fpv",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdultes",
+     "he": "Kingdultes"
+    },
+    "url": "https://www.kingdultes.com/",
+    "change": {
+     "field": "credibility",
+     "before": "77",
+     "after": "83",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "kingdultes",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Omotenashi TCG",
+     "he": "Omotenashi TCG"
+    },
+    "url": "https://www.trustpilot.com/review/omotenashitcg.com",
+    "change": {
+     "field": "flag",
+     "before": null,
+     "after": "complaints",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "omotenashi-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CDJapan",
+     "he": "CDJapan"
+    },
+    "url": "https://www.trustpilot.com/review/www.cdjapan.co.jp",
+    "change": {
+     "field": "flag",
+     "before": null,
+     "after": "complaints",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "cdjapan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JapandCo",
+     "he": "JapandCo"
+    },
+    "url": "https://japandco.net/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "75",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "japandco",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Omotenashi TCG",
+     "he": "Omotenashi TCG"
+    },
+    "url": "https://omotenashitcg.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "64",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "omotenashi-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CDJapan",
+     "he": "CDJapan"
+    },
+    "url": "https://www.cdjapan.co.jp/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "78",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "cdjapan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "East Coast Cards and Nerds",
+     "he": "East Coast Cards and Nerds"
+    },
+    "url": "https://www.ecanime.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "87",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "east-coast-cards-and-nerds",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "israel": [
+   {
+    "title": {
+     "en": "PHD Games",
+     "he": "PHD Games"
+    },
+    "url": "https://www.phdgames.com/faqs/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "phd",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdultes",
+     "he": "Kingdultes"
+    },
+    "url": "https://www.kingdultes.com/pages/faq",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "no",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "kingdultes",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "policies": [
+   {
+    "title": {
+     "en": "PHD Games",
+     "he": "PHD Games"
+    },
+    "url": "https://www.phdgames.com/faqs/",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "Ground shipping is free from USD 750 out of one warehouse. Every order has a USD 7.50 handling fee.",
+     "before_he": null,
+     "after_he": "משלוח יבשתי חינם מ-750 דולר ממחסן אחד. לכל הזמנה נוספים דמי טיפול של 7.50 דולר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "phd",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PHD Games",
+     "he": "PHD Games"
+    },
+    "url": "https://www.phdgames.com/faqs/",
+    "change": {
+     "field": "minimum_order",
+     "before": null,
+     "after": "USD 400 for games.",
+     "before_he": null,
+     "after_he": "400 דולר למשחקים.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "phd",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PHD Games",
+     "he": "PHD Games"
+    },
+    "url": "https://www.phdgames.com/faqs/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "phd",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PHD Games",
+     "he": "PHD Games"
+    },
+    "url": "https://www.phdgames.com/faqs/",
+    "change": {
+     "field": "wholesale_account",
+     "before": "New gaming account applications are paused; when resumed, only brick-and-mortar retailers will be opened.",
+     "after": "Accounts are for retail stores with a sales tax certificate. An account expires after six months without an order.",
+     "before_he": "בקשות לחשבונות משחקים חדשים מושהות כרגע; כשיחודשו ייפתחו חשבונות רק לחנויות פיזיות.",
+     "after_he": "החשבונות מיועדים לחנויות עם אישור מס מכירה. חשבון נסגר אחרי שישה חודשים בלי הזמנה.",
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "phd",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Hobby Town Malaysia",
+     "he": "Hobby Town Malaysia"
+    },
+    "url": "https://hobbytown.com.my/",
+    "change": {
+     "field": "payments",
+     "before": "card",
+     "after": "apple_pay, card, google_pay",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "hobbytown-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Hobby Town Malaysia",
+     "he": "Hobby Town Malaysia"
+    },
+    "url": "https://hobbytown.com.my/policies/refund-policy",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "Cancelling within 24 hours costs MYR 5. Later, 30% of the product amount and MYR 5 are deducted. Pre-orders have their own rules, which the page does not give.",
+     "before_he": null,
+     "after_he": "ביטול תוך 24 שעות עולה 5 רינגיט. אחר כך מנוכים 30% ממחיר המוצר ועוד 5 רינגיט. להזמנות מוקדמות יש כללים אחרים, שהדף לא מפרט.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbytown-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Hobby Town Malaysia",
+     "he": "Hobby Town Malaysia"
+    },
+    "url": "https://hobbytown.com.my/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Unopened items can be returned within 7 days of delivery. Damaged goods are exchanged, not refunded.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר סגור תוך 7 ימים מהקבלה. מוצר פגום מוחלף, בלי החזר כספי.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobbytown-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kitadex",
+     "he": "Kitadex"
+    },
+    "url": "https://kitadex.com/account/terms",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "No returns for a change of mind. Wrong, faulty or missing items must be claimed within 3 to 7 days, with a video of the opening. Fake cards are refunded in full.",
+     "before_he": null,
+     "after_he": "אין החזרה בגלל חרטה. על פריט שגוי, פגום או חסר צריך לפנות תוך 3 עד 7 ימים, עם סרטון פתיחה. על קלף מזויף מקבלים החזר מלא.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kitadex-id",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Smartoys",
+     "he": "Smartoys"
+    },
+    "url": "https://www.smartoys.be/catalog/conditions-generales-n-2082.html",
+    "change": {
+     "field": "payments",
+     "before": "card",
+     "after": "bank_transfer, card, cash_on_delivery",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "smartoys",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gameology",
+     "he": "Gameology"
+    },
+    "url": "https://www.gameology.com.au/policies/refund-policy",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card, other",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gameology",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Gameology",
+     "he": "Gameology"
+    },
+    "url": "https://www.gameology.com.au/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Trading card games are excluded from its 30-day returns.",
+     "before_he": null,
+     "after_he": "משחקי קלפים לא נכללים באפשרות ההחזרה בתוך 30 יום.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "gameology",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brickznmore",
+     "he": "Brickznmore"
+    },
+    "url": "https://brickznmore.myshopify.com/meta.json",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "DPD",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "brickznmore",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Brickznmore",
+     "he": "Brickznmore"
+    },
+    "url": "https://brickznmore.myshopify.com/policies/shipping-policy",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "EUR 5.99 inside Germany, free over EUR 150.",
+     "before_he": null,
+     "after_he": "5.99 אירו בתוך גרמניה, חינם מעל 150 אירו.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "brickznmore",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "MasterPacks",
+     "he": "MasterPacks"
+    },
+    "url": "https://masterpacks.pt/pt/envios",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "Free to Portugal and Spain from EUR 200. Elsewhere the buyer always pays, and checkout shows the price.",
+     "before_he": null,
+     "after_he": "חינם לפורטוגל ולספרד מ-200 אירו. ליעדים אחרים הקונה תמיד משלם, והמחיר מופיע בקופה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "masterpacks",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PochaCards",
+     "he": "PochaCards"
+    },
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "SF Express",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "pochacards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PochaCards",
+     "he": "PochaCards"
+    },
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "change": {
+     "field": "allocation",
+     "before": null,
+     "after": "Pre-orders are not guaranteed. When supply is short, earlier orders are filled first.",
+     "before_he": null,
+     "after_he": "ההזמנות המוקדמות לא מובטחות. כשאין מספיק מלאי, הזמנות מוקדמות יותר מתמלאות קודם.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "pochacards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PochaCards",
+     "he": "PochaCards"
+    },
+    "url": "https://www.pochacards.com/shop/box-nt-01",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "If an item is cancelled for lack of stock, the deposit is returned in full.",
+     "before_he": null,
+     "after_he": "אם פריט מתבטל בגלל חוסר במלאי, המקדמה מוחזרת במלואה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "pochacards",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Southern Hobby Distribution",
+     "he": "Southern Hobby Distribution"
+    },
+    "url": "https://www.southernhobby.com/cpg8/customer-care/pg45/shipping-delivery/",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "Free freight over $500 from the main warehouse, with $7.50 handling per order. The page dates from May 2022 and covers only the continental US.",
+     "before_he": null,
+     "after_he": "משלוח חינם מעל $500 מהמחסן הראשי, ודמי טיפול של $7.50 להזמנה. העמוד ממאי 2022 ועוסק רק בארה\"ב היבשתית.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "southern-hobby",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Jazeel",
+     "he": "Jazeel"
+    },
+    "url": "https://jazeelme.com/pages/terms-conditions",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "jazeel",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "AZ Card & Games",
+     "he": "AZ Card & Games"
+    },
+    "url": "https://www.azcardtrading.it/pages/faqs",
+    "change": {
+     "field": "payments",
+     "before": "card, paypal",
+     "after": "bank_transfer, card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "az-card-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "AZ Card & Games",
+     "he": "AZ Card & Games"
+    },
+    "url": "https://www.azcardtrading.it/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Sealed goods can be returned within 14 days, at the buyer's cost. Single cards, sale items and pre-orders cannot.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצרים סגורים בתוך 14 יום, על חשבון הקונה. קלפים בודדים, מוצרים במבצע והזמנות מוקדמות לא ניתנים להחזרה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "az-card-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdultes",
+     "he": "Kingdultes"
+    },
+    "url": "https://www.kingdultes.com/pages/faq",
+    "change": {
+     "field": "usa",
+     "before": null,
+     "after": "unsupported",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kingdultes",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdultes",
+     "he": "Kingdultes"
+    },
+    "url": "https://www.kingdultes.com/pages/faq",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "Colissimo",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kingdultes",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdultes",
+     "he": "Kingdultes"
+    },
+    "url": "https://www.kingdultes.com/pages/faq",
+    "change": {
+     "field": "shipping_cost",
+     "before": null,
+     "after": "In France: EUR 3.99 to 4.99, free from EUR 29. Express costs EUR 9.90.",
+     "before_he": null,
+     "after_he": "בתוך צרפת: 3.99 עד 4.99 אירו, חינם מ-29 אירו. משלוח מהיר עולה 9.90 אירו.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kingdultes",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdultes",
+     "he": "Kingdultes"
+    },
+    "url": "https://www.kingdultes.com/pages/faq",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kingdultes",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdultes",
+     "he": "Kingdultes"
+    },
+    "url": "https://www.kingdultes.com/pages/faq",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "apple_pay, card, klarna, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kingdultes",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Kingdultes",
+     "he": "Kingdultes"
+    },
+    "url": "https://www.kingdultes.com/policies/terms-of-sale",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "A purchase can be withdrawn within 14 days of delivery. Opened booster packs are not taken back.",
+     "before_he": null,
+     "after_he": "אפשר לבטל קנייה בתוך 14 יום מהמסירה. בוסטרים שנפתחו לא מתקבלים בחזרה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "kingdultes",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JapandCo",
+     "he": "JapandCo"
+    },
+    "url": "https://japandco.net/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "An unopened item can be returned if asked within 14 days of delivery. The buyer pays the postage, and up to 20% may be kept on orders sent from outside the EU.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר סגור אם מבקשים בתוך 14 יום מהמסירה. הקונה משלם את המשלוח, ובהזמנה שנשלחה מחוץ לאיחוד האירופי אפשר שינוכו עד 20%.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "japandco",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Omotenashi TCG",
+     "he": "Omotenashi TCG"
+    },
+    "url": "https://omotenashitcg.com/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Returns are accepted only for faulty or wrong items, within 14 days of delivery.",
+     "before_he": null,
+     "after_he": "החזרה אפשרית רק במוצר פגום או שגוי, בתוך 14 יום מהמסירה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "omotenashi-tcg",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CDJapan",
+     "he": "CDJapan"
+    },
+    "url": "https://www.cdjapan.co.jp/guide/help/ordering/how_to_cancel_your_order",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "An order can be cancelled until it is being packed. PayPal orders are cancelled by email.",
+     "before_he": null,
+     "after_he": "אפשר לבטל הזמנה עד שלב האריזה. הזמנה ששולמה ב-PayPal מבטלים במייל.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "cdjapan",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "CDJapan",
+     "he": "CDJapan"
+    },
+    "url": "https://www.cdjapan.co.jp/guide/help/ordering/general_returns",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "An unopened item can be returned if asked within 30 days. A partial refund in money is possible only for PayPal payments. Others get shop points.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר סגור אם מבקשים בתוך 30 יום. החזר כספי חלקי אפשרי רק בתשלום ב-PayPal. באמצעי תשלום אחרים מקבלים נקודות לחנות.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "cdjapan",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "official": [],
+  "deadlines": [],
+  "issues": [
+   {
+    "title": {
+     "en": "The Awesome Card Shop, OP-17 sleeved booster",
+     "he": "The Awesome Card Shop, OP-17 sleeved booster"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Awesome Card Shop, OP-18 sleeved booster",
+     "he": "The Awesome Card Shop, OP-18 sleeved booster"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Awesome Card Shop, OP-17 sleeved booster",
+     "he": "The Awesome Card Shop, OP-17 sleeved booster"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-the-worlds-strongest-warriors-op-17-sleeved-booster-pack",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Awesome Card Shop, OP-18 sleeved booster",
+     "he": "The Awesome Card Shop, OP-18 sleeved booster"
+    },
+    "url": "https://theawesomecardshop.com/products/one-piece-the-dominance-of-god-op-18-sleeved-booster-pack",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   }
+  ]
+ },
+ "coverage": {
+  "listing": {
+   "total": 210,
+   "checked": 39,
+   "verified": 35,
+   "failed": 8,
+   "pending": 134,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "shipping": {
+   "total": 219,
+   "checked": 21,
+   "verified": 21,
+   "failed": 0,
+   "pending": 27,
+   "manual": 55,
+   "unauthorized": 55
+  },
+  "payments": {
+   "total": 219,
+   "checked": 23,
+   "verified": 23,
+   "failed": 0,
+   "pending": 53,
+   "manual": 55,
+   "unauthorized": 55
+  },
+  "reviews": {
+   "total": 219,
+   "checked": 26,
+   "verified": 26,
+   "failed": 0,
+   "pending": 6,
+   "manual": 55,
+   "unauthorized": 55
+  },
+  "contact": {
+   "total": 219,
+   "checked": 25,
+   "verified": 25,
+   "failed": 0,
+   "pending": 26,
+   "manual": 55,
+   "unauthorized": 55
+  },
+  "product": {
+   "total": 110,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 110,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "msrp": {
+   "total": 78,
+   "checked": 9,
+   "verified": 9,
+   "failed": 0,
+   "pending": 69,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "event": {
+   "total": 8,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 4,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "channel": {
+   "total": 29,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 0,
+   "manual": 19,
+   "unauthorized": 17
+  }
+ }
+}

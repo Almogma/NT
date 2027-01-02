@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:new-realm-games/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at New Realm Games",
+  "he": "NT-01 קופסת בוסטרים ב-New Realm Games"
+ },
+ "url": "https://newrealmgames.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+ "supplier": "new-realm-games",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T02:57:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://newrealmgames.com/products/naruto-card-game-nt-01-enter-naruto-uzumaki-booster-box-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ]
+ }
+}

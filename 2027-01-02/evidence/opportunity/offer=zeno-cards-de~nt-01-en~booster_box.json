@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:zeno-cards-de/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Zeno Cards",
+  "he": "NT-01 בוקס בוסטרים ב-Zeno Cards"
+ },
+ "url": "https://zenocards.com/products/naruto-card-game-nt-01-booster-display",
+ "supplier": "zeno-cards-de",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2027-01-01T18:04:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://zenocards.com/products/naruto-card-game-nt-01-booster-display",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:04:00Z",
+    "last_at": "2027-01-01T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 129.99",
+    "he": null,
+    "amount": {
+     "minor": 12999,
+     "currency": "EUR"
+    },
+    "url": "https://zenocards.com/products/naruto-card-game-nt-01-booster-display",
+    "excerpt": null,
+    "first_at": "2027-01-01T18:04:00Z",
+    "last_at": "2027-01-01T18:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "097ed862c93d8156"
+   }
+  ]
+ }
+}

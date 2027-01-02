@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "st-29-ja",
+ "title": {
+  "en": "ST-29 Starter Deck Egghead",
+  "he": "ST-29 Starter Deck Egghead"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/decks/st29.php",
+ "supplier": null,
+ "product": "st-29-ja",
+ "unit": null,
+ "updated_at": "2026-12-23T12:15:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "ST-29",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/decks/st29.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b18975a7fa09b15d"
+   }
+  ],
+  "name": [
+   {
+    "value": "Starter Deck Egghead",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/decks/st29.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4ab112f1c77a7615"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-12-20",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/decks/st29.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T12:15:00Z",
+    "last_at": "2026-12-23T12:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dfada8cca019045d"
+   }
+  ]
+ }
+}

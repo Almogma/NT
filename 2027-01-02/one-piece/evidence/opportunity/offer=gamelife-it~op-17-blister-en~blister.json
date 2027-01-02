@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamelife-it/op-17-blister-en/blister",
+ "title": {
+  "en": "OP-17 blister at GameLife",
+  "he": "OP-17 בליסטר ב-GameLife"
+ },
+ "url": "https://www.gamelife.it/ccop0107-carte-one-piece-op-17-blister-eng",
+ "supplier": "gamelife-it",
+ "product": "op-17-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-30T09:12:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamelife.it/ccop0107-carte-one-piece-op-17-blister-eng",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 19.99",
+    "he": null,
+    "amount": {
+     "minor": 1999,
+     "currency": "EUR"
+    },
+    "url": "https://www.gamelife.it/ccop0107-carte-one-piece-op-17-blister-eng",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b3185c5a2d260b10"
+   }
+  ]
+ }
+}

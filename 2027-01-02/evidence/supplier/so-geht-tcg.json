@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "so-geht-tcg",
+ "title": {
+  "en": "So Geht TCG",
+  "he": "So Geht TCG"
+ },
+ "url": "https://sogehttcg.de/",
+ "supplier": "so-geht-tcg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T04:28:59.968501Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "An order cancelled after paying with shop credit is refunded only as shop credit. Direct payments go back to the original method.",
+    "he": "הזמנה שבוטלה אחרי תשלום בקרדיט של החנות מוחזרת רק כקרדיט. תשלום ישיר חוזר לאמצעי התשלום המקורי.",
+    "amount": null,
+    "url": "https://sogehttcg.de/allgemeine-geschaefts-bedingungen",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "46dbf44dd96f3797"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://sogehttcg.de/allgemeine-geschaefts-bedingungen",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL",
+    "he": null,
+    "amount": null,
+    "url": "https://sogehttcg.de/allgemeine-geschaefts-bedingungen",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "de3000939bef391a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://sogehttcg.de/allgemeine-geschaefts-bedingungen",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is among its payment methods.",
+    "he": "Klarna מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://sogehttcg.de/allgemeine-geschaefts-bedingungen",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "afca138d8fde68e7"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank transfers.",
+    "he": "מקבלת העברות בנקאיות.",
+    "amount": null,
+    "url": "https://sogehttcg.de/allgemeine-geschaefts-bedingungen",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb54b65fadee9ea1"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.3 of 5, 7 reviews",
+    "he": "4.3 מתוך 5, 7 ביקורות",
+    "amount": null,
+    "url": "https://de.trustpilot.com/review/sogehttcg.de",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:07:13Z",
+    "last_at": "2026-12-31T04:28:59.968501Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261231-0623",
+    "confidence": "high",
+    "fingerprint": "75a307eafe464051"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers write of fast delivery and safe packing. Buyers praise fair prices, close to the recommended price.",
+    "he": "קונים כותבים על משלוח מהיר ועל אריזה בטוחה. קונים משבחים מחירים הוגנים, קרובים למחיר המומלץ.",
+    "amount": null,
+    "url": "https://de.trustpilot.com/review/sogehttcg.de",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:07:13Z",
+    "last_at": "2026-12-31T04:28:43Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261231-0623",
+    "confidence": "medium",
+    "fingerprint": "a83e8f4f37bf9b88"
+   }
+  ]
+ }
+}

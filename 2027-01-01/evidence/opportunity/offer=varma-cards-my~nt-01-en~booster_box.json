@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:varma-cards-my/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Varma Cards",
+  "he": "NT-01 בוקס בוסטרים ב-Varma Cards"
+ },
+ "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+ "supplier": "varma-cards-my",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-31T16:28:50.379925Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-31T16:28:50.379925Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261231-1623",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "MYR 550.00",
+    "he": null,
+    "amount": {
+     "minor": 55000,
+     "currency": "MYR"
+    },
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-31T16:28:50.379925Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261231-1623",
+    "confidence": "low",
+    "fingerprint": "8cd0f91ea5fb7314"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "11",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:29:23.827688Z",
+    "last_at": "2026-12-31T16:28:50.379925Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261231-1623",
+    "confidence": "low",
+    "fingerprint": "25d4f2a86deb5e25"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game Naruto Uzumaki NT-01 English Booster Box [Pre Order]",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-31T16:27:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261231-1623",
+    "confidence": "low",
+    "fingerprint": "e60e17201c17434f"
+   }
+  ]
+ }
+}

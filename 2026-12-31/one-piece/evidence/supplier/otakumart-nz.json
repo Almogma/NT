@@ -1,0 +1,244 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "otakumart-nz",
+ "title": {
+  "en": "Otakumart",
+  "he": "Otakumart"
+ },
+ "url": "https://otakumart.co.nz/",
+ "supplier": "otakumart-nz",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T10:29:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders are paid in full in most cases. If the maker sends less, orders are usually filled in the order they came, and stock may be rationed.",
+    "he": "הזמנה מוקדמת משולמת ברוב המקרים במלואה. אם היצרן שולח פחות, ההזמנות מסופקות בדרך כלל לפי הסדר, ולפעמים הכמות מחולקת.",
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/pre-order-information",
+    "excerpt": null,
+    "first_at": "2026-11-05T11:15:00Z",
+    "last_at": "2026-11-05T11:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "15962b42634a9b29"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A buyer who cancels before dispatch pays 15%, or 30% above NZD 1,000. Up to NZD 1,000 there is no fee for store credit.",
+    "he": "קונה שמבטל לפני המשלוח משלם 15%, או 30% מעל 1,000 דולר ניו זילנדי. עד 1,000 דולר אין עמלה אם מקבלים זיכוי בחנות.",
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/returns-refunds-remedies",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f7d2e6676dc04e5c"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If the maker cancels the product, the refund is full, shipping included.",
+    "he": "אם היצרן מבטל את המוצר, ההחזר מלא, כולל המשלוח.",
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/pre-order-information",
+    "excerpt": null,
+    "first_at": "2026-11-05T11:15:00Z",
+    "last_at": "2026-11-05T11:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "76c52e7e3f509fe4"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-25T06:00:00Z",
+    "last_at": "2026-12-25T06:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "NZ Post",
+    "he": null,
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-25T06:00:00Z",
+    "last_at": "2026-12-25T06:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f2901c565b50bf4d"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Shipping to the US is limited: the buyer has to see whether the checkout offers it.",
+    "he": "המשלוח לארה\"ב מוגבל: צריך לראות אם הקופה מציעה אותו.",
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-25T06:00:00Z",
+    "last_at": "2026-12-25T06:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81d0b61d0c84401b"
+   }
+  ],
+  "insurance": [
+   {
+    "value": "Parcels abroad are insured up to NZD 2,000.",
+    "he": "חבילות לחו\"ל מבוטחות עד 2,000 דולר ניו זילנדי.",
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-25T06:00:00Z",
+    "last_at": "2026-12-25T06:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "77d46f943b9b4c2f"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "Parcels abroad are tracked.",
+    "he": "לחבילות לחו\"ל יש מעקב.",
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-25T06:00:00Z",
+    "last_at": "2026-12-25T06:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8a52a70cc438fa8b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is accepted, with no extra fee.",
+    "he": "אפשר לשלם ב-PayPal, בלי תוספת.",
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/payment-options",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "06583f3780558a8b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are accepted at the checkout.",
+    "he": "אפשר לשלם בכרטיס אשראי בקופה.",
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/payment-options",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "03e9fc2c62864275"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "A bank transfer is accepted.",
+    "he": "אפשר לשלם בהעברה בנקאית.",
+    "amount": null,
+    "url": "https://otakumart.co.nz/pages/payment-options",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2c6e4b7a88934cf9"
+   }
+  ],
+  "reviews/judge_me": [
+   {
+    "value": "4.9 of 5, 2,109 reviews",
+    "he": "4.9 מתוך 5, 2,109 ביקורות",
+    "amount": null,
+    "url": "https://judge.me/reviews/stores/otakumart",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "969dce8057a170d7"
+   }
+  ]
+ }
+}

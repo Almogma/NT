@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "stomping-grounds",
+ "title": {
+  "en": "Stomping Grounds",
+  "he": "Stomping Grounds"
+ },
+ "url": "https://stompinggroundstcg.com/",
+ "supplier": "stomping-grounds",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:35:20Z",
+ "facts": {
+  "reviews/google": [
+   {
+    "value": "4.9 of 5, 504 reviews",
+    "he": "4.9 מתוך 5, 504 ביקורות",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/nv/las-vegas/stomping-grounds-game-store/",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a0e7c1a33503bcda"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 93 reviews",
+    "he": "4.8 מתוך 5, 93 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/stompinggroundstcg.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "587068e96b6c3691"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Orders arrived on time and well protected. Pre-orders were sent by release day. Sealed products in good condition. Some prices well above the recommended price. A first order was late, and was settled after a mail to the shop.",
+    "he": "הזמנות הגיעו בזמן וארוזות היטב. הזמנות מוקדמות נשלחו עד יום ההשקה. מוצרים אטומים במצב טוב. חלק מהמחירים גבוהים בהרבה מהמחיר המומלץ. הזמנה ראשונה התעכבה, והעניין נפתר אחרי מייל לחנות.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/stompinggroundstcg.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:25:00Z",
+    "last_at": "2026-12-24T21:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3b54d98e68c487e1"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://stompinggroundstcg.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:35:20Z",
+    "last_at": "2026-12-24T21:35:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://stompinggroundstcg.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:35:20Z",
+    "last_at": "2026-12-24T21:35:20Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

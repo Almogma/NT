@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:la-cite-des-nuages/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at La Cité des Nuages",
+  "he": "DP-01 חבילה כפולה ב-La Cité des Nuages"
+ },
+ "url": "https://www.lacitedesnuages.be/en/75414-naruto-card-game-double-pack-set-vol-1-dp-01-en.html",
+ "supplier": "la-cite-des-nuages",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2027-01-02T00:21:55.856510Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/en/75414-naruto-card-game-double-pack-set-vol-1-dp-01-en.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T07:33:20.603416Z",
+    "last_at": "2027-01-02T00:21:55.856510Z",
+    "times": 1412,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 14.9",
+    "run": "github:52075637499.1",
+    "last_run": "github:53222254843.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/en/75414-naruto-card-game-double-pack-set-vol-1-dp-01-en.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 14.90",
+    "he": null,
+    "amount": {
+     "minor": 1490,
+     "currency": "EUR"
+    },
+    "url": "https://www.lacitedesnuages.be/en/75414-naruto-card-game-double-pack-set-vol-1-dp-01-en.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T07:33:20.603416Z",
+    "last_at": "2027-01-02T00:21:55.856510Z",
+    "times": 1412,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 14.9",
+    "run": "github:52075637499.1",
+    "last_run": "github:53222254843.1",
+    "confidence": "medium",
+    "fingerprint": "1c57e09983ff5852"
+   },
+   {
+    "value": "EUR 14.90",
+    "he": null,
+    "amount": {
+     "minor": 1490,
+     "currency": "EUR"
+    },
+    "url": "https://www.lacitedesnuages.be/en/75414-naruto-card-game-double-pack-set-vol-1-dp-01-en.html",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "1c57e09983ff5852"
+   }
+  ]
+ }
+}

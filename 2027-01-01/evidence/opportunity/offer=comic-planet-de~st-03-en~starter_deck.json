@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:comic-planet-de/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Comic Planet",
+  "he": "ST-03 חפיסת התחלה ב-Comic Planet"
+ },
+ "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-gaara-st-03-beginner-deck-englisch",
+ "supplier": "comic-planet-de",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T10:32:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-gaara-st-03-beginner-deck-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 24.99",
+    "he": null,
+    "amount": {
+     "minor": 2499,
+     "currency": "EUR"
+    },
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-gaara-st-03-beginner-deck-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "5afd1f7875a21fce"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Gaara ST-03 Beginner Deck englisch",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-gaara-st-03-beginner-deck-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "c9e6419c26b6db36"
+   }
+  ]
+ }
+}

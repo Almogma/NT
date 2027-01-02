@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mgh-collectibles",
+ "title": {
+  "en": "MGH Collectibles",
+  "he": "MGH Collectibles"
+ },
+ "url": "https://www.mghcollectibles.com/",
+ "supplier": "mgh-collectibles",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T07:36:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order can be cancelled only before it ships, for a 5% fee. The fee is waived when the shop lacks the stock.",
+    "he": "אפשר לבטל הזמנה רק לפני המשלוח, בעמלה של 5%. העמלה לא נגבית כשחסר מלאי בחנות.",
+    "amount": null,
+    "url": "https://www.mghcollectibles.com/return-policy",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3622cc6138c85b65"
+   }
+  ],
+  "refund": [
+   {
+    "value": "All sales are final, with no returns.",
+    "he": "כל המכירות סופיות, בלי החזרות.",
+    "amount": null,
+    "url": "https://www.mghcollectibles.com/return-policy",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2bfd18fb9e7248f3"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.8 of 5, 37 reviews",
+    "he": "4.8 מתוך 5, 37 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/MGH+Collectibles+1865+State+Route+35+Wall+Township+NJ",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0ad66bd85f4c490a"
+   }
+  ]
+ }
+}

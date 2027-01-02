@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "2-degree-studio",
+ "title": {
+  "en": "2 Degree Studio",
+  "he": "2 Degree Studio"
+ },
+ "url": "https://www.2degreestudio.com/",
+ "supplier": "2-degree-studio",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T22:26:30Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Its site says it gives no refunds, except when goods do not arrive by the expected date or are not as described.",
+    "he": "באתר כתוב שאין החזרים, חוץ מסחורה שלא הגיעה עד המועד הצפוי או שאינה מתאימה לתיאור.",
+    "amount": null,
+    "url": "https://www.2degreestudio.com/about/terms",
+    "excerpt": "不設任何退款安排",
+    "first_at": "2026-12-25T16:28:07Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "965ebf12c4312942"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:07Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:07Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:07Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.2degreestudio.com/products/narutotcg-nt01",
+    "excerpt": null,
+    "first_at": "2026-12-25T16:28:07Z",
+    "last_at": "2026-12-25T16:28:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order gets an approximate arrival date and ships after the goods reach its Hong Kong office.",
+    "he": "להזמנה מוקדמת ניתן תאריך הגעה משוער, והיא נשלחת אחרי שהסחורה מגיעה למשרד שלה בהונג קונג.",
+    "amount": null,
+    "url": "https://www.2degreestudio.com/about/terms",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2a76ccc63e802897"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "If the full order does not arrive by the expected date, the buyer can ask to cancel it and get back everything paid.",
+    "he": "אם ההזמנה לא מגיעה במלואה עד המועד הצפוי, הקונה יכול לבקש לבטל אותה ולקבל בחזרה את כל מה ששילם.",
+    "amount": null,
+    "url": "https://www.2degreestudio.com/about/terms",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:26:30Z",
+    "last_at": "2026-12-26T22:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6ac684bb7262b452"
+   }
+  ]
+ }
+}

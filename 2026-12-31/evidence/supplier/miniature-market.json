@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "miniature-market",
+ "title": {
+  "en": "Miniature Market",
+  "he": "Miniature Market"
+ },
+ "url": "https://www.miniaturemarket.com/",
+ "supplier": "miniature-market",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T21:44:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order is paid in full when ordered, and holds back the rest of the order until release.",
+    "he": "הזמנה מוקדמת משולמת במלואה מראש, ומעכבת את שאר ההזמנה עד ההשקה.",
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T03:26:00Z",
+    "last_at": "2026-12-24T03:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "adb7023bcc6d4308"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Every cancellation carries a 15% fee, which may be waived when a pre-order is delayed. After 30 days the refund is store credit only.",
+    "he": "על כל ביטול יש עמלה של 15%, ואפשר לוותר עליה כשהזמנה מוקדמת מתעכבת. אחרי 30 יום ההחזר הוא רק בזיכוי לחנות.",
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "efbad6082cd399e8"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Sales of trading cards are final, except for wrong or damaged cards reported within 7 days.",
+    "he": "מכירות של קלפי משחק הן סופיות, חוץ מקלפים שגויים או פגומים שדווחו בתוך 7 ימים.",
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c4ce958e7a788e46"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T03:26:00Z",
+    "last_at": "2026-12-24T03:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "USPS",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T03:26:00Z",
+    "last_at": "2026-12-24T03:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a7482670024da054"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "The One Piece OP-18 box ships only to the US, Puerto Rico and the US Virgin Islands.",
+    "he": "בוקס One Piece OP-18 נשלח רק לארה\"ב, לפוארטו ריקו ולאיי הבתולה האמריקאיים.",
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/One-Piece-TCG-The-Dominance-of-God-OP-18-Booster-Box-24-New-Arrival/BAN2873812-BOX",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:44:00Z",
+    "last_at": "2026-12-24T16:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "17c782bbd79995aa"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T03:26:00Z",
+    "last_at": "2026-12-24T03:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T03:26:00Z",
+    "last_at": "2026-12-24T03:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "55e8168770782ecc"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.miniaturemarket.com/utility/customer-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T03:26:00Z",
+    "last_at": "2026-12-24T03:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.2 of 5, 89 reviews",
+    "he": "4.2 מתוך 5, 89 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/miniaturemarket.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f3ac1cfcc31143bd"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Quick delivery at a fair price. Orders that were not sent for more than a week, with calls and mails unanswered. A damaged game was sent back, and the replacement had not come weeks later.",
+    "he": "משלוח מהיר במחיר סביר. הזמנות שלא נשלחו במשך יותר משבוע, בלי מענה לטלפון ולמייל. משחק פגום הוחזר, והמוצר החלופי לא הגיע גם אחרי שבועות.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/miniaturemarket.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3c76fef79a4989a4"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.9 of 5, 38,104 reviews",
+    "he": "4.9 מתוך 5, 38,104 ביקורות",
+    "amount": null,
+    "url": "https://www.reviews.io/company-reviews/store/miniature-market/rj",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f37fa42d91ddeea5"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Fast delivery, and orders that arrive whole and well packed. A pre-order was sent on release day.",
+    "he": "משלוח מהיר, והזמנות שמגיעות שלמות וארוזות היטב. הזמנה מוקדמת נשלחה ביום ההשקה.",
+    "amount": null,
+    "url": "https://www.reviews.io/company-reviews/store/miniature-market/rj",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:44:00Z",
+    "last_at": "2026-12-24T21:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "22c5de006fafab5d"
+   }
+  ]
+ }
+}

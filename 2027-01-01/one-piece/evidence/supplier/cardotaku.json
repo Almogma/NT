@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "cardotaku",
+ "title": {
+  "en": "CARDOTAKU",
+  "he": "CARDOTAKU"
+ },
+ "url": "https://cardotaku.com/",
+ "supplier": "cardotaku",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Customers have no right of withdrawal on orders.",
+    "he": "אין ללקוח זכות ביטול על הזמנות.",
+    "amount": null,
+    "url": "https://cardotaku.com/en-us/pages/general-terms-and-conditions-of-sales",
+    "excerpt": "orders placed by the Customer do not benefit from the right of withdrawal.",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cc754187f212a415"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Proven defects are reimbursed or replaced; box condition is not covered.",
+    "he": "פגם מוכח מזכה בהחזר או החלפה; מצב הבוקס אינו מכוסה.",
+    "amount": null,
+    "url": "https://cardotaku.com/en-us/pages/general-terms-and-conditions-of-sales",
+    "excerpt": "the condition of the boxes will not be taken into account for this type of complaint.",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43d77bc6cb6ed2b1"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://cardotaku.com/en-us/pages/general-terms-and-conditions-of-sales",
+    "excerpt": "will be delivered all over the world.",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3c1e6b72fccd6700"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://cardotaku.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Accepts PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://cardotaku.com/pages/payment-methods",
+    "excerpt": "Accepted payment methods are:",
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1bb918f03874ccd3"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Accepts Visa, MasterCard and American Express.",
+    "he": "מקבלת Visa, MasterCard ו-American Express.",
+    "amount": null,
+    "url": "https://cardotaku.com/pages/payment-methods",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eb2405c88a144b27"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears in the payment list.",
+    "he": "Apple Pay מופיע ברשימת אמצעי התשלום.",
+    "amount": null,
+    "url": "https://cardotaku.com/pages/payment-methods",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "75627ea6f966bca6"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears in the payment list.",
+    "he": "Google Pay מופיע ברשימת אמצעי התשלום.",
+    "amount": null,
+    "url": "https://cardotaku.com/pages/payment-methods",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:17:30Z",
+    "last_at": "2026-12-23T19:17:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "797e016c6ccc7828"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 242 reviews",
+    "he": "4.6 מתוך 5, 242 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/cardotaku.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d1cefd275ed3f24f"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery from Japan, including to Europe, the US and Australia. Careful packing, cards arrived in good condition. Buyers describe the cards as genuine. One buyer of promo cards called the store a scam over off-centre cards. Import duty and shipping add a lot to the price outside Japan.",
+    "he": "משלוח מהיר מיפן, גם לאירופה, לארה״ב ולאוסטרליה. אריזה קפדנית, והקלפים הגיעו במצב טוב. קונים מתארים את הקלפים כמקוריים. קונה אחד של קלפי פרומו כינה את החנות הונאה בגלל קלפים לא ממורכזים. מכס ומשלוח מוסיפים הרבה למחיר מחוץ ליפן.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/cardotaku.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "43dae880f8974f0b"
+   }
+  ]
+ }
+}

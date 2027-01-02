@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "phoenix-tcg-ie",
+ "title": {
+  "en": "Phoenix TCG",
+  "he": "Phoenix TCG"
+ },
+ "url": "https://phoenixtcg.eu/",
+ "supplier": "phoenix-tcg-ie",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T08:07:13Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Payment is taken when the order is placed.",
+    "he": "התשלום נגבה בזמן ההזמנה.",
+    "amount": null,
+    "url": "https://phoenixtcg.eu/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:07:13Z",
+    "last_at": "2026-12-28T08:07:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f943b3ad4633d249"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Consumers may withdraw within 14 days of receiving the goods. If the store declines an order, it refunds the full payment.",
+    "he": "צרכנים יכולים לחזור בהם תוך 14 יום מקבלת המוצר. אם החנות דוחה הזמנה, היא מחזירה את מלוא התשלום.",
+    "amount": null,
+    "url": "https://phoenixtcg.eu/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:07:13Z",
+    "last_at": "2026-12-28T08:07:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "463b14795ac20e98"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://phoenixtcg.eu/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 20 to Germany, Belgium, Luxembourg and the Netherlands for up to 2 kg.",
+    "he": "20 אירו לגרמניה, בלגיה, לוקסמבורג והולנד עד 2 ק״ג.",
+    "amount": null,
+    "url": "https://phoenixtcg.eu/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a5e2a58a2e7c9a52"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes debit and credit cards.",
+    "he": "מקבלת כרטיסי חיוב ואשראי.",
+    "amount": null,
+    "url": "https://phoenixtcg.eu/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T07:57:00Z",
+    "last_at": "2026-12-28T07:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3e112ace6509a0b0"
+   }
+  ]
+ }
+}

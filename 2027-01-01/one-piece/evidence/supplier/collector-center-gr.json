@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "collector-center-gr",
+ "title": {
+  "en": "Collector Center",
+  "he": "Collector Center"
+ },
+ "url": "https://collectorcenter.gr/",
+ "supplier": "collector-center-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T18:44:00Z",
+ "facts": {
+  "reviews/google": [
+   {
+    "value": "5 of 5, 679 reviews",
+    "he": "5 מתוך 5, 679 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Collector+Center/@38.006122,23.7960775,17z",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "00d943e46191feb2"
+   }
+  ]
+ }
+}

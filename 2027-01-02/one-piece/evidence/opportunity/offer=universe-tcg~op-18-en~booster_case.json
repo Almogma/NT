@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/op-18-en/booster_case",
+ "title": {
+  "en": "OP-18 sealed case at Universe TCG",
+  "he": "OP-18 קייס סגור ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-english",
+ "supplier": "universe-tcg",
+ "product": "op-18-en",
+ "unit": "booster_case",
+ "updated_at": "2027-01-01T16:43:42.839845Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:11:24.935380Z",
+    "last_at": "2027-01-01T16:43:42.839845Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2304.0, availability in stock",
+    "run": "github:52332961257.1",
+    "last_run": "github:53167234033.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 2,304.00",
+    "he": null,
+    "amount": {
+     "minor": 230400,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:11:24.935380Z",
+    "last_at": "2027-01-01T16:43:42.839845Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2304.0, availability in stock",
+    "run": "github:52332961257.1",
+    "last_run": "github:53167234033.1",
+    "confidence": "medium",
+    "fingerprint": "166a811e2a448d04"
+   },
+   {
+    "value": "EUR 2,880.00",
+    "he": null,
+    "amount": {
+     "minor": 288000,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5ccfa6c7be295b46"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game OP-18 Booster Box Case (12 Boxes)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-op-18-booster-box-case-12-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b252b7d15064c569"
+   }
+  ]
+ }
+}

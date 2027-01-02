@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:g-point-hobby-hk/st-01-ja/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at G Point",
+  "he": "ST-01 חפיסת התחלה ב-G Point"
+ },
+ "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/4755211077681152",
+ "supplier": "g-point-hobby-hk",
+ "product": "st-01-ja",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T10:32:34.795549Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/4755211077681152",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-31T10:32:34.795549Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 99.00",
+    "he": null,
+    "amount": {
+     "minor": 9900,
+     "currency": "HKD"
+    },
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/4755211077681152",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-31T10:32:34.795549Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "e65618fd8fde5c61"
+   }
+  ],
+  "title": [
+   {
+    "value": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -漩渦鳴人- [ST-01] (行版) Naruto Uzumaki",
+    "he": null,
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/4755211077681152",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "03f29db4a2838eb4"
+   }
+  ]
+ }
+}

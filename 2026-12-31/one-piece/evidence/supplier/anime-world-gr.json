@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "anime-world-gr",
+ "title": {
+  "en": "Anime World",
+  "he": "Anime World"
+ },
+ "url": "https://animeworld.gr/",
+ "supplier": "anime-world-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T16:28:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "The full amount is paid at checkout, also for a pre-order.",
+    "he": "הסכום המלא משולם בקופה, גם בהזמנה מוקדמת.",
+    "amount": null,
+    "url": "https://animeworld.gr/oroi-kai-proypotheseis-chrisis-tou-animeworld-gr/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:15:00Z",
+    "last_at": "2026-12-28T09:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1b40a46e72c19c84"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled. The bank fees are then split between the shop and the buyer.",
+    "he": "אפשר לבטל הזמנה מוקדמת. עמלות הבנק מתחלקות אז בין החנות לקונה.",
+    "amount": null,
+    "url": "https://animeworld.gr/oroi-kai-proypotheseis-chrisis-tou-animeworld-gr/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:15:00Z",
+    "last_at": "2026-12-28T09:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1669e614bb506162"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened goods can be returned within 15 working days, at the buyer's cost for the return parcel.",
+    "he": "אפשר להחזיר מוצר סגור תוך 15 ימי עבודה, ודמי המשלוח חזרה על הקונה.",
+    "amount": null,
+    "url": "https://animeworld.gr/oroi-kai-proypotheseis-chrisis-tou-animeworld-gr/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:32:58Z",
+    "last_at": "2026-12-28T09:32:58Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c852e03195cdbd45"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/methodoi-apostolis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:15:00Z",
+    "last_at": "2026-12-28T09:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 45 by FedEx to the rest of the world.",
+    "he": "45 אירו ב-FedEx לשאר העולם.",
+    "amount": null,
+    "url": "https://animeworld.gr/methodoi-apostolis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:15:00Z",
+    "last_at": "2026-12-28T09:15:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0e2df211e5c9c959"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Accepts cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://animeworld.gr/methodoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-14T22:19:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2f05207861b9e54f"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Accepts cash on delivery, but not for pre-orders.",
+    "he": "מקבלת תשלום במזומן במסירה, אבל לא בהזמנה מוקדמת.",
+    "amount": null,
+    "url": "https://animeworld.gr/methodoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-14T22:19:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "13238fdd35dbfe0e"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.9 of 5, 76 reviews",
+    "he": "4.9 מתוך 5, 76 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Anime+World/@40.6493599,22.9408694,17z",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:17:00Z",
+    "last_at": "2026-12-28T09:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4ef499c00391de80"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "A buyer in Poland writes that parcels from Greece always arrive smoothly and that the shop keeps buyers informed about allocations.",
+    "he": "קונה מפולין כותב שהמשלוחים מיוון תמיד מגיעים חלק, ושהחנות מעדכנת את הקונים לגבי הקצאות.",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Anime+World/@40.6493599,22.9408694,17z",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:17:00Z",
+    "last_at": "2026-12-28T09:17:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "9e294b3bda39966c"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "IRIS, a Greek instant payment service, is accepted.",
+    "he": "מתקבל גם IRIS, שירות תשלום מיידי יווני.",
+    "amount": null,
+    "url": "https://animeworld.gr/methodoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e45afdb8e096ba7a"
+   }
+  ]
+ }
+}

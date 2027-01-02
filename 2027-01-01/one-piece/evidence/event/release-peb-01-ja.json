@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "event",
+ "ref": "release-peb-01-ja",
+ "title": {
+  "en": "PEB-01 release, Japanese",
+  "he": "השקת PEB-01 ביפנית"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+ "supplier": null,
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "start": [
+   {
+    "value": "2027-04-24",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/peb01.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "09e1d7f1e8f71595"
+   }
+  ]
+ }
+}

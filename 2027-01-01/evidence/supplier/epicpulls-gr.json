@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "epicpulls-gr",
+ "title": {
+  "en": "EpicPulls",
+  "he": "EpicPulls"
+ },
+ "url": "https://www.epicpulls.gr/",
+ "supplier": "epicpulls-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T18:55:28Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.epicpulls.gr/tropoi-apostolis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes bank cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://www.epicpulls.gr/tropoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "265941ee0a49bc0e"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes a bank deposit.",
+    "he": "מקבלת הפקדה בנקאית.",
+    "amount": null,
+    "url": "https://www.epicpulls.gr/tropoi-pliromis/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "54bbbb9fbe8a1697"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "The terms have no rules for pre-orders.",
+    "he": "בתקנון אין כללים להזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://www.epicpulls.gr/oroi-chrisis-politiki-aporritou/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "377c3875f5dcb61d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "An unopened item can be returned within 14 days. The buyer pays the postage, and the refund comes within 15 working days.",
+    "he": "אפשר להחזיר מוצר סגור תוך 14 יום. הקונה משלם על המשלוח, וההחזר מגיע תוך 15 ימי עסקים.",
+    "amount": null,
+    "url": "https://www.epicpulls.gr/returns/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9e9ef7f55d4a9c3e"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "5 of 5, 1 reviews",
+    "he": "5 מתוך 5, 1 ביקורות",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/16693/epicpulls.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0fef88f3c914f30e"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "One buyer got the item fast and well packed.",
+    "he": "קונה אחד קיבל את המוצר מהר וארוז היטב.",
+    "amount": null,
+    "url": "https://www.bestprice.gr/m/16693/epicpulls.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c0fdbbdf3a355dad"
+   }
+  ]
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "blackfire",
+ "title": {
+  "en": "ADC Blackfire Entertainment",
+  "he": "ADC Blackfire Entertainment"
+ },
+ "url": "https://www.blackfire.eu/en-gb/",
+ "supplier": "blackfire",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:58:42Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Sells to businesses only. A new customer must buy for at least EUR 5,000 within 6 months.",
+    "he": "מוכרת לעסקים בלבד. לקוח חדש צריך לקנות ב-5,000 אירו לפחות בתוך 6 חודשים.",
+    "amount": null,
+    "url": "https://www.blackfire.eu/de-de/faq",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:58:42Z",
+    "last_at": "2026-12-26T07:58:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6668795d746da51c"
+   },
+   {
+    "value": "Retailers are asked to register with Blackfire.",
+    "he": "קמעונאים מתבקשים להירשם ל-Blackfire.",
+    "amount": null,
+    "url": "https://www.blackfire.eu/en-gb/",
+    "excerpt": "Register with Blackfire now and benefit from many additional services!",
+    "first_at": "2026-12-23T18:59:55Z",
+    "last_at": "2026-12-23T18:59:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8a628807f53182b6"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.blackfire.eu/en-gb/",
+    "excerpt": "We are your B2B distributor for local hobby retail stores",
+    "first_at": "2026-12-23T18:59:55Z",
+    "last_at": "2026-12-23T18:59:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2fa22034ad2c4d21"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "1.2 of 5, 92 reviews",
+    "he": "1.2 מתוך 5, 92 ביקורות",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/blackfire.eu",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d54cfbf036286a62"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Delayed orders and orders cut short. Pre-orders were cancelled. Unanswered emails and closed accounts.",
+    "he": "הזמנות מאוחרות והזמנות שקוצצו. הזמנות מוקדמות בוטלו. אימיילים בלי מענה וחשבונות שנסגרו.",
+    "amount": null,
+    "url": "https://ca.trustpilot.com/review/blackfire.eu",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:32:00Z",
+    "last_at": "2026-12-23T20:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "66b236c847cf9c62"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.blackfire.eu/de-de/faq",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:58:42Z",
+    "last_at": "2026-12-26T07:58:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ]
+ }
+}

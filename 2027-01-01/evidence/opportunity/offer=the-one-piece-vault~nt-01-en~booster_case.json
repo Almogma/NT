@@ -1,0 +1,190 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:the-one-piece-vault/nt-01-en/booster_case",
+ "title": {
+  "en": "NT-01 sealed case at The One Piece Vault",
+  "he": "NT-01 קייס סגור ב-The One Piece Vault"
+ },
+ "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+ "supplier": "the-one-piece-vault",
+ "product": "nt-01-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-31T22:30:00.787298Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T22:30:00.787298Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T05:18:40.752409Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52907231912.1",
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:46.397585Z",
+    "last_at": "2026-12-31T04:28:46.397585Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-0623",
+    "last_run": "research-20261231-0623",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 3,023.00",
+    "he": null,
+    "amount": {
+     "minor": 302300,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:30:00.787298Z",
+    "last_at": "2026-12-31T22:30:00.787298Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-2223",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "e499b927d9b38928"
+   },
+   {
+    "value": "USD 3,041.00",
+    "he": null,
+    "amount": {
+     "minor": 304100,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "low",
+    "fingerprint": "af32a9ea3d892e83"
+   },
+   {
+    "value": "USD 3,041.00",
+    "he": null,
+    "amount": {
+     "minor": 304100,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "af32a9ea3d892e83"
+   },
+   {
+    "value": "USD 3,038.00",
+    "he": null,
+    "amount": {
+     "minor": 303800,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T05:18:40.752409Z",
+    "last_at": "2026-12-31T05:18:40.752409Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52907231912.1",
+    "last_run": "github:52907231912.1",
+    "confidence": "medium",
+    "fingerprint": "549e9a7584000238"
+   },
+   {
+    "value": "USD 3,037.00",
+    "he": null,
+    "amount": {
+     "minor": 303700,
+     "currency": "USD"
+    },
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:46.397585Z",
+    "last_at": "2026-12-31T04:28:46.397585Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-0623",
+    "last_run": "research-20261231-0623",
+    "confidence": "low",
+    "fingerprint": "ee90b16888cce08d"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game - Enter: Naruto Uzumaki! Sealed Case 12 Booster Boxes (ENGLISH) - PRE-ORDER",
+    "he": null,
+    "amount": null,
+    "url": "https://www.theonepiecevault.com/products/naruto-card-game-enter-naruto-uzumaki-sealed-case-12-booster-boxes-english-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:27Z",
+    "last_at": "2026-12-31T22:26:00Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-0623",
+    "last_run": "research-20261231-2223",
+    "confidence": "low",
+    "fingerprint": "9e62087579c733c1"
+   }
+  ]
+ }
+}

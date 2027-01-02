@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:jed-cards/op-17-en/booster_box",
+ "title": {
+  "en": "OP-17 booster box at JED Cards",
+  "he": "OP-17 בוקס בוסטרים ב-JED Cards"
+ },
+ "url": "https://www.jedcards.com/product/the-worlds-strongest-warriors-booster-box-op17/",
+ "supplier": "jed-cards",
+ "product": "op-17-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:00:45Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/product/the-worlds-strongest-warriors-booster-box-op17/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:08Z",
+    "last_at": "2026-12-24T13:00:45Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 1,399.90",
+    "he": null,
+    "amount": {
+     "minor": 139990,
+     "currency": "ILS"
+    },
+    "url": "https://www.jedcards.com/product/the-worlds-strongest-warriors-booster-box-op17/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:08Z",
+    "last_at": "2026-12-24T13:00:45Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "88fb8cbbd8bb9683"
+   }
+  ],
+  "title": [
+   {
+    "value": "The World's Strongest Warriors Booster Box OP17",
+    "he": null,
+    "amount": null,
+    "url": "https://www.jedcards.com/product/the-worlds-strongest-warriors-booster-box-op17/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:35:08Z",
+    "last_at": "2026-12-24T13:00:45Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6992ff54f32b01f3"
+   }
+  ]
+ }
+}

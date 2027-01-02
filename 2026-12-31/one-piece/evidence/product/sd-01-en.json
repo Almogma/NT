@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "sd-01-en",
+ "title": {
+  "en": "SD-01 Set Sail Deck Set",
+  "he": "SD-01 Set Sail Deck Set"
+ },
+ "url": "https://en.onepiece-cardgame.com/products/sd01.html",
+ "supplier": null,
+ "product": "sd-01-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:10:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "SD-01",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/sd01.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bcb386edc9b13cb8"
+   }
+  ],
+  "name": [
+   {
+    "value": "Set Sail Deck Set",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/sd01.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "826b8d1e69782e69"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-09-18",
+    "he": null,
+    "amount": null,
+    "url": "https://en.onepiece-cardgame.com/products/sd01.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:10:00Z",
+    "last_at": "2026-12-24T09:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1179cba46763b0d4"
+   }
+  ]
+ }
+}

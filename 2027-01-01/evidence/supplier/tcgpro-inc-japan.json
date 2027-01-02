@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcgpro-inc-japan",
+ "title": {
+  "en": "TCGPRO Japan (トレカプロ)",
+  "he": "TCGPRO Japan (トレカプロ)"
+ },
+ "url": "https://shop.tcgprojapan.com/",
+ "supplier": "tcgpro-inc-japan",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:26:50Z",
+ "facts": {
+  "minimum_quantity": [
+   {
+    "value": "Orders start at 5 boxes and allow up to 50 of one item.",
+    "he": "הזמנה מתחילה ב-5 בוקסים, ועד 50 ממוצר אחד.",
+    "amount": null,
+    "url": "https://shop.tcgprojapan.com/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:26:30Z",
+    "last_at": "2026-12-24T13:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0bdc59f8c66950ca"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "No cancellation after payment, except for faulty, wrong, damaged or lost goods.",
+    "he": "אין ביטול אחרי תשלום, חוץ ממוצר פגום, שגוי, שניזוק או שאבד.",
+    "amount": null,
+    "url": "https://shop.tcgprojapan.com/legal",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:26:50Z",
+    "last_at": "2026-12-24T13:26:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "247a653a82f8cf12"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgpro.co.jp/wholesale/",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:47:00Z",
+    "last_at": "2026-12-23T21:47:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Shown in the cart. The buyer pays import taxes and fees.",
+    "he": "מוצג בעגלה. הקונה משלם את מיסי הייבוא והעמלות.",
+    "amount": null,
+    "url": "https://shop.tcgprojapan.com/legal",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:26:50Z",
+    "last_at": "2026-12-24T13:26:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f2bb7da8167853b9"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Sent within 48 hours of confirmed payment, longer over weekends and holidays.",
+    "he": "נשלח תוך 48 שעות מאישור התשלום, ויותר בסופי שבוע ובחגים.",
+    "amount": null,
+    "url": "https://shop.tcgprojapan.com/legal",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:26:50Z",
+    "last_at": "2026-12-24T13:26:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dfe662d60e363cc1"
+   }
+  ],
+  "minimum_order": [
+   {
+    "value": "5 boxes.",
+    "he": "5 בוקסים.",
+    "amount": null,
+    "url": "https://shop.tcgprojapan.com/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:26:30Z",
+    "last_at": "2026-12-24T13:26:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a59f4e6e10ca774e"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://shop.tcgprojapan.com/legal",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:26:50Z",
+    "last_at": "2026-12-24T13:26:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Takes PayPal on the site. Prices include the fee.",
+    "he": "אפשר לשלם באתר ב-PayPal. המחירים כוללים את העמלה.",
+    "amount": null,
+    "url": "https://shop.tcgprojapan.com/legal",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:26:50Z",
+    "last_at": "2026-12-24T13:26:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "73e4281e6590b477"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer through Wise.",
+    "he": "העברה בנקאית דרך Wise.",
+    "amount": null,
+    "url": "https://shop.tcgprojapan.com/legal",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:26:50Z",
+    "last_at": "2026-12-24T13:26:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0d37ef5caf7ce105"
+   }
+  ]
+ }
+}

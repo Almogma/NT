@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "isle-of-games",
+ "title": {
+  "en": "Isle of Games",
+  "he": "Isle of Games"
+ },
+ "url": "https://isleofgamesaz.com/",
+ "supplier": "isle-of-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://isleofgamesaz.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://isleofgamesaz.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns within 30 days with a receipt, if the item can still be sold. A 10% fee applies when the packaging was opened but the contents were not.",
+    "he": "אפשר להחזיר בתוך 30 יום עם קבלה, אם עדיין אפשר למכור את המוצר. אם האריזה נפתחה והתכולה לא, מנוכים 10%.",
+    "amount": null,
+    "url": "https://isleofgamesaz.com/pages/return-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "572326a97abcd767"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 332 reviews",
+    "he": "4.7 מתוך 5, 332 ביקורות",
+    "amount": null,
+    "url": "https://thecardshopfinder.com/az/tucson/isle-of-games/",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "266ca027eb295f4f"
+   }
+  ]
+ }
+}

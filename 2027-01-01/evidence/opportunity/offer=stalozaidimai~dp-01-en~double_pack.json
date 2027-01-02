@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:stalozaidimai/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Stalozaidimai.EU",
+  "he": "DP-01 חבילה כפולה ב-Stalozaidimai.EU"
+ },
+ "url": "https://www.stalozaidimai.eu/en/naruto-card-game-double-pack-set-vol1-dp-01",
+ "supplier": "stalozaidimai",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-30T16:29:54.858886Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-double-pack-set-vol1-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:07:00Z",
+    "last_at": "2026-12-30T16:29:54.858886Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 30.00",
+    "he": null,
+    "amount": {
+     "minor": 3000,
+     "currency": "EUR"
+    },
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-double-pack-set-vol1-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:07:00Z",
+    "last_at": "2026-12-30T16:29:54.858886Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "ca980767afbc58c7"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game Double Pack Set vol.1 DP-01",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-double-pack-set-vol1-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:07:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "3d022fc383208c4d"
+   }
+  ]
+ }
+}

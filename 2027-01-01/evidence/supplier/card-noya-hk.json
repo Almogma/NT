@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "card-noya-hk",
+ "title": {
+  "en": "Card Noya",
+  "he": "Card Noya"
+ },
+ "url": "https://cardnoya.com/",
+ "supplier": "card-noya-hk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:39:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If its supply is cut and it cannot fill a pre-order, it refunds in full.",
+    "he": "אם מקצצים לה את האספקה והיא לא יכולה לספק הזמנה מוקדמת, היא מחזירה את מלוא הכסף.",
+    "amount": null,
+    "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:39:00Z",
+    "last_at": "2026-12-26T07:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "754faf15d90bf56a"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A damaged or wrong item can only be exchanged, not refunded, and the shop does not answer for parcels lost on the way.",
+    "he": "מוצר פגום או שגוי אפשר רק להחליף, בלי החזר כספי, והחנות לא אחראית לחבילות שאבדו בדרך.",
+    "amount": null,
+    "url": "https://cardnoya.com/en/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:39:00Z",
+    "last_at": "2026-12-26T07:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "207ee5899fb87f5a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://cardnoya.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:39:00Z",
+    "last_at": "2026-12-26T07:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Hongkong Post, SF Express",
+    "he": null,
+    "amount": null,
+    "url": "https://cardnoya.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:39:00Z",
+    "last_at": "2026-12-26T07:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "915017a84108e7c3"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Worked out by weight, size and address after you write to the shop.",
+    "he": "מחושב לפי משקל, גודל וכתובת אחרי פנייה לחנות.",
+    "amount": null,
+    "url": "https://cardnoya.com/en/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:39:00Z",
+    "last_at": "2026-12-26T07:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b955568e8c7c1574"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://cardnoya.com/en/products/naruto-card-game-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C-nt-01-%E9%A0%90%E8%A8%82",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:39:00Z",
+    "last_at": "2026-12-26T07:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "does-cards",
+ "title": {
+  "en": "Doe's Cards",
+  "he": "Doe's Cards"
+ },
+ "url": "https://doescards.ca/",
+ "supplier": "does-cards",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T08:00:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "It may be unable to cancel an order after accepting it.",
+    "he": "ייתכן שלא תוכל לבטל הזמנה אחרי שקיבלה אותה.",
+    "amount": null,
+    "url": "https://doescards.ca/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T06:05:00Z",
+    "last_at": "2026-12-28T06:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2c9e6d9b1be70f27"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://doescards.ca/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T06:05:00Z",
+    "last_at": "2026-12-28T06:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and American Express.",
+    "he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://doescards.ca/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T06:05:00Z",
+    "last_at": "2026-12-28T06:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2f28300a3a19351"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.8 of 5, 181 reviews",
+    "he": "4.8 מתוך 5, 181 ביקורות",
+    "amount": null,
+    "url": "https://canada.chamberofcommerce.com/business-directory/ontario/brampton/trading-card-store/1254201-doe-s-cards",
+    "excerpt": null,
+    "first_at": "2026-12-28T06:13:24Z",
+    "last_at": "2026-12-31T08:00:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d6da0afcd3d2d368"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Buyers praise the staff, the prices and the card selection of the store in Brampton.",
+    "he": "קונים משבחים את הצוות, את המחירים ואת מבחר הקלפים בחנות בברמפטון.",
+    "amount": null,
+    "url": "https://canada.chamberofcommerce.com/business-directory/ontario/brampton/trading-card-store/1254201-doe-s-cards",
+    "excerpt": null,
+    "first_at": "2026-12-28T06:13:24Z",
+    "last_at": "2026-12-31T08:00:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "4f709f6bb9d3e84d"
+   }
+  ]
+ }
+}

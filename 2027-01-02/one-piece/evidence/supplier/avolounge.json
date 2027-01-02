@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "avolounge",
+ "title": {
+  "en": "Avolounge",
+  "he": "Avolounge"
+ },
+ "url": "https://avol.sg/",
+ "supplier": "avolounge",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T16:28:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Supply depends on what its distributor allocates and may arrive up to six months after release.",
+    "he": "האספקה תלויה בהקצאה של המפיץ ויכולה להגיע עד חצי שנה אחרי ההשקה.",
+    "amount": null,
+    "url": "https://avol.sg/products/naruto-trading-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:54:00Z",
+    "last_at": "2026-12-28T08:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b7afc0721e6319b5"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "A deposit is refunded or moved to another product only if Avolounge itself cancels.",
+    "he": "מקדמה מוחזרת או עוברת למוצר אחר רק אם Avolounge עצמה מבטלת.",
+    "amount": null,
+    "url": "https://avol.sg/pages/terms-condtions-singapore",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a26aec8ce56e8c9c"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order cannot be cancelled or reduced.",
+    "he": "אי אפשר לבטל או להקטין הזמנה מוקדמת.",
+    "amount": null,
+    "url": "https://avol.sg/products/naruto-trading-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:54:00Z",
+    "last_at": "2026-12-28T08:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0b6e752e5d7378d3"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.7 of 5, 3 reviews",
+    "he": "4.7 מתוך 5, 3 ביקורות",
+    "amount": null,
+    "url": "https://threebestrated.sg/toy-shops/avolounge-boon-lay-219058409",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dfa4371448041263"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Buyers write that statues arrived fast and undamaged.",
+    "he": "קונים כותבים שפסלים הגיעו מהר ובלי נזק.",
+    "amount": null,
+    "url": "https://threebestrated.sg/toy-shops/avolounge-boon-lay-219058409",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c851689ab89dbad9"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Goods cannot be returned, refunded or exchanged.",
+    "he": "אין החזרה, החזר כספי או החלפה של מוצרים.",
+    "amount": null,
+    "url": "https://avol.sg/pages/terms-condtions-singapore",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50785c928e21e6d6"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://avol.sg/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, Speedpost",
+    "he": null,
+    "amount": null,
+    "url": "https://avol.sg/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7c603e1a8b4f6782"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "About SGD 900 to the Middle East, an estimate for a 20 kg parcel, before duties and taxes.",
+    "he": "בערך 900 דולר סינגפורי למזרח התיכון, הערכה לחבילה של 20 ק\"ג, לפני מכס ומסים.",
+    "amount": null,
+    "url": "https://avol.sg/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3748cf44ef383785"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "7 to 14 days by air with DHL.",
+    "he": "7 עד 14 יום במשלוח אווירי ב-DHL.",
+    "amount": null,
+    "url": "https://avol.sg/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "38fd413cdb488725"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://avol.sg/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:28:00Z",
+    "last_at": "2026-12-28T16:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

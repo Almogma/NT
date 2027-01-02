@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:popimon-il/op-14-ja/booster_box",
+ "title": {
+  "en": "OP-14 booster box at Popimon (פופימון)",
+  "he": "OP-14 קופסת בוסטרים ב-Popimon (פופימון)"
+ },
+ "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/one-piece-card-game-op-14-japanese-booster-box-seven-warlords-%D7%91%D7%95%D7%A7%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-14-%D7%A9%D7%91%D7%A2%D7%AA-%D7%A9%D7%9C%D7%99%D7%98%D7%99-%D7%94%D7%99%D7%9D",
+ "supplier": "popimon-il",
+ "product": "op-14-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T11:34:40Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/one-piece-card-game-op-14-japanese-booster-box-seven-warlords-%D7%91%D7%95%D7%A7%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-14-%D7%A9%D7%91%D7%A2%D7%AA-%D7%A9%D7%9C%D7%99%D7%98%D7%99-%D7%94%D7%99%D7%9D",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 500.00",
+    "he": null,
+    "amount": {
+     "minor": 50000,
+     "currency": "ILS"
+    },
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/one-piece-card-game-op-14-japanese-booster-box-seven-warlords-%D7%91%D7%95%D7%A7%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-14-%D7%A9%D7%91%D7%A2%D7%AA-%D7%A9%D7%9C%D7%99%D7%98%D7%99-%D7%94%D7%99%D7%9D",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "f350ff91cb62997a"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game – OP-14 Japanese Booster Box – Seven Warlords בוקס בוסטר יפני וואן פיס OP-14 – שבעת שליטי הים",
+    "he": null,
+    "amount": null,
+    "url": "https://popimon.co.il/collections/%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1/products/one-piece-card-game-op-14-japanese-booster-box-seven-warlords-%D7%91%D7%95%D7%A7%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-op-14-%D7%A9%D7%91%D7%A2%D7%AA-%D7%A9%D7%9C%D7%99%D7%98%D7%99-%D7%94%D7%99%D7%9D",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "1463a991d8f72432"
+   }
+  ]
+ }
+}

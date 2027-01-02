@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-19-ja",
+ "title": {
+  "en": "OP-19 Booster Pack Come In, World",
+  "he": "OP-19 Booster Pack Come In, World"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/op19.html",
+ "supplier": null,
+ "product": "op-19-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T09:07:38Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-19",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/op19.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2f8ec4fad68c1325"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Come In, World",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/op19.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8361543e2689f15f"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-02-27",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/op19.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5be305e4bb4f0e77"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op19-come-in-world-display-jp",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T09:07:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ]
+ }
+}

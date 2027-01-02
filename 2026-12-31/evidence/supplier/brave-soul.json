@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "brave-soul",
+ "title": {
+  "en": "Brave Soul TCG",
+  "he": "Brave Soul TCG"
+ },
+ "url": "https://www.bravesoulcard.com/en/",
+ "supplier": "brave-soul",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T14:03:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.bravesoulcard.com/en/",
+    "excerpt": "We ship to Mainland China/Macau/Taiwan/Singapore/Malaysia/Korea by SF Express (Freight collect)",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "45271e89b3810216"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "SF Express",
+    "he": null,
+    "amount": null,
+    "url": "https://www.bravesoulcard.com/en/",
+    "excerpt": "We ship to Mainland China/Macau/Taiwan/Singapore/Malaysia/Korea by SF Express (Freight collect)",
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5a2c1ce2a9f5e003"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Visa and Master logos are shown.",
+    "he": "מופיעים הלוגואים של Visa ו-Master.",
+    "amount": null,
+    "url": "https://www.bravesoulcard.com/en/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6395f213b36d9540"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Alipay HK, PayMe and Octopus logos are shown.",
+    "he": "מופיעים הלוגואים של Alipay HK, PayMe ו-Octopus.",
+    "amount": null,
+    "url": "https://www.bravesoulcard.com/en/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:01:29Z",
+    "last_at": "2026-12-23T20:01:29Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "447cfa5e607771fb"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Cards cannot be returned or exchanged once sold. Refunds for other goods go back to the card used.",
+    "he": "אי אפשר להחזיר או להחליף קלפים אחרי המכירה. החזר על מוצרים אחרים חוזר לכרטיס ששימש לתשלום.",
+    "amount": null,
+    "url": "https://www.bravesoulcard.com/about/policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e074f9cadb52801f"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.2 of 5, 32 reviews",
+    "he": "4.2 מתוך 5, 32 ביקורות",
+    "amount": null,
+    "url": "https://wanderlog.com/place/details/10951309/brave-soul-%E9%97%98%E5%8D%A1%E9%AD%82",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "47558ac3951ee190"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Tidy, free playing space and helpful staff. Some call the staff rude and the buyback prices low.",
+    "he": "מקום משחק מסודר וחינמי וצוות עוזר. יש שכותבים שהצוות גס ושמחירי הקנייה מלקוחות נמוכים.",
+    "amount": null,
+    "url": "https://wanderlog.com/place/details/10951309/brave-soul-%E9%97%98%E5%8D%A1%E9%AD%82",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "9b827b787e3b9da0"
+   }
+  ]
+ }
+}

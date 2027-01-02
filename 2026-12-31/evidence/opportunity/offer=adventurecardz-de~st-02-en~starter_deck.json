@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:adventurecardz-de/st-02-en/starter_deck",
+ "title": {
+  "en": "ST-02 starter deck at AdventureCardz",
+  "he": "ST-02 חפיסת התחלה ב-AdventureCardz"
+ },
+ "url": "https://adventurecardz.de/products/naruto-card-game-sasuke-uchiha-st-02-starter-deck-en",
+ "supplier": "adventurecardz-de",
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-30T16:26:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://adventurecardz.de/products/naruto-card-game-sasuke-uchiha-st-02-starter-deck-en",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game - Sasuke Uchiha ST-02 Starter Deck [EN]",
+    "he": null,
+    "amount": null,
+    "url": "https://adventurecardz.de/products/naruto-card-game-sasuke-uchiha-st-02-starter-deck-en",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "2c5540c6a41759a6"
+   }
+  ]
+ }
+}

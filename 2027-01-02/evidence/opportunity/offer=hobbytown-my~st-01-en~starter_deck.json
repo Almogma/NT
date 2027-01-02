@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:hobbytown-my/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Hobby Town Malaysia",
+  "he": "ST-01 חפיסת התחלה ב-Hobby Town Malaysia"
+ },
+ "url": "https://hobbytown.com.my/collections/naruto-tcg",
+ "supplier": "hobbytown-my",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-26T04:27:50Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://hobbytown.com.my/collections/naruto-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-0423",
+    "last_run": "research-20261226-0423",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "MYR 69.95",
+    "he": null,
+    "amount": {
+     "minor": 6995,
+     "currency": "MYR"
+    },
+    "url": "https://hobbytown.com.my/collections/naruto-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-0423",
+    "last_run": "research-20261226-0423",
+    "confidence": "low",
+    "fingerprint": "f61c6f62fbe74a7f"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto - TCG - STARTER DECK Naruto Uzumaki [ST-01]",
+    "he": null,
+    "amount": null,
+    "url": "https://hobbytown.com.my/collections/naruto-tcg",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261226-0423",
+    "last_run": "research-20261226-0423",
+    "confidence": "low",
+    "fingerprint": "d18d025e300f3773"
+   }
+  ]
+ }
+}

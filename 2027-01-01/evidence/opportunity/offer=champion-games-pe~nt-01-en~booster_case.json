@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:champion-games-pe/nt-01-en/booster_case",
+ "title": {
+  "en": "NT-01 sealed case at Champion Games TCG",
+  "he": "NT-01 קייס סגור ב-Champion Games TCG"
+ },
+ "url": "https://championgamestcg.com/products/booster-box-case-enter-naruto-uzumaki-nt-01",
+ "supplier": "champion-games-pe",
+ "product": "nt-01-en",
+ "unit": "booster_case",
+ "updated_at": "2026-12-30T16:29:57.896255Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://championgamestcg.com/products/booster-box-case-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-28T06:05:00Z",
+    "last_at": "2026-12-30T16:29:57.896255Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "PEN 6,000.00",
+    "he": null,
+    "amount": {
+     "minor": 600000,
+     "currency": "PEN"
+    },
+    "url": "https://championgamestcg.com/products/booster-box-case-enter-naruto-uzumaki-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-28T06:05:00Z",
+    "last_at": "2026-12-30T16:29:57.896255Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1623",
+    "confidence": "low",
+    "fingerprint": "935d97270138768e"
+   }
+  ]
+ }
+}

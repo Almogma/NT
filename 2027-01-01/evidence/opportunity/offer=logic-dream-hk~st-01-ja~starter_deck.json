@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:logic-dream-hk/st-01-ja/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Logic Dream",
+  "he": "ST-01 חפיסת התחלה ב-Logic Dream"
+ },
+ "url": "https://www.logicdreamhk.com/products/%E9%A0%90%E8%A8%8227%E5%B9%B46%E6%9C%88-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C%E9%81%8A%E6%88%B2-%E8%B5%B7%E5%A7%8B%E5%8D%A1%E7%B5%84-%E6%BC%A9%E6%B8%A6%E9%B3%B4%E4%BA%BA-st-01%EF%BC%88%E8%A8%82%E9%87%91hk60%EF%BC%8F%E5%85%A8%E6%AC%BEhk120%EF%BC%89",
+ "supplier": "logic-dream-hk",
+ "product": "st-01-ja",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-27T03:52:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.logicdreamhk.com/products/%E9%A0%90%E8%A8%8227%E5%B9%B46%E6%9C%88-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C%E9%81%8A%E6%88%B2-%E8%B5%B7%E5%A7%8B%E5%8D%A1%E7%B5%84-%E6%BC%A9%E6%B8%A6%E9%B3%B4%E4%BA%BA-st-01%EF%BC%88%E8%A8%82%E9%87%91hk60%EF%BC%8F%E5%85%A8%E6%AC%BEhk120%EF%BC%89",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:52:00Z",
+    "last_at": "2026-12-27T03:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 120.00",
+    "he": null,
+    "amount": {
+     "minor": 12000,
+     "currency": "HKD"
+    },
+    "url": "https://www.logicdreamhk.com/products/%E9%A0%90%E8%A8%8227%E5%B9%B46%E6%9C%88-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C%E9%81%8A%E6%88%B2-%E8%B5%B7%E5%A7%8B%E5%8D%A1%E7%B5%84-%E6%BC%A9%E6%B8%A6%E9%B3%B4%E4%BA%BA-st-01%EF%BC%88%E8%A8%82%E9%87%91hk60%EF%BC%8F%E5%85%A8%E6%AC%BEhk120%EF%BC%89",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:52:00Z",
+    "last_at": "2026-12-27T03:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "4ecf87f50d419898"
+   }
+  ],
+  "title": [
+   {
+    "value": "[預訂]27年6月 火影忍者卡牌遊戲 起始卡組-漩渦鳴人 ST-01（訂金HK$60／全數HK$120）",
+    "he": null,
+    "amount": null,
+    "url": "https://www.logicdreamhk.com/products/%E9%A0%90%E8%A8%8227%E5%B9%B46%E6%9C%88-%E7%81%AB%E5%BD%B1%E5%BF%8D%E8%80%85%E5%8D%A1%E7%89%8C%E9%81%8A%E6%88%B2-%E8%B5%B7%E5%A7%8B%E5%8D%A1%E7%B5%84-%E6%BC%A9%E6%B8%A6%E9%B3%B4%E4%BA%BA-st-01%EF%BC%88%E8%A8%82%E9%87%91hk60%EF%BC%8F%E5%85%A8%E6%AC%BEhk120%EF%BC%89",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:52:00Z",
+    "last_at": "2026-12-27T03:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "54de7d2faa3e521c"
+   }
+  ]
+ }
+}

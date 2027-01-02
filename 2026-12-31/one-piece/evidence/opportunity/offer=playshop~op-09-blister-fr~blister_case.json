@@ -1,0 +1,96 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-09-blister-fr/blister_case",
+ "title": {
+  "en": "OP-09 case of blisters at PlayShop",
+  "he": "OP-09 קייס בליסטרים ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-case-blister-les-nouveaux-empereurs-op-09",
+ "supplier": "playshop",
+ "product": "op-09-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2026-12-30T17:35:40.292898Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-nouveaux-empereurs-op-09",
+    "excerpt": null,
+    "first_at": "2026-12-30T08:48:07.321190Z",
+    "last_at": "2026-12-30T17:35:40.292898Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52713901025.1",
+    "last_run": "github:52802718081.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-nouveaux-empereurs-op-09",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 349.90",
+    "he": null,
+    "amount": {
+     "minor": 34990,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-nouveaux-empereurs-op-09",
+    "excerpt": null,
+    "first_at": "2026-12-30T08:48:07.321190Z",
+    "last_at": "2026-12-30T17:35:40.292898Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52713901025.1",
+    "last_run": "github:52802718081.1",
+    "confidence": "medium",
+    "fingerprint": "99fe10f77a507bdd"
+   },
+   {
+    "value": "EUR 349.90",
+    "he": null,
+    "amount": {
+     "minor": 34990,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-nouveaux-empereurs-op-09",
+    "excerpt": null,
+    "first_at": "2026-12-30T07:36:00Z",
+    "last_at": "2026-12-30T07:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "99fe10f77a507bdd"
+   }
+  ]
+ }
+}

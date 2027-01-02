@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "le-coin-des-barons",
+ "title": {
+  "en": "Le Coin des Barons",
+  "he": "Le Coin des Barons"
+ },
+ "url": "https://www.lecoindesbarons.com/",
+ "supplier": "le-coin-des-barons",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T10:28:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.lecoindesbarons.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T14:32:00Z",
+    "last_at": "2026-12-23T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Colissimo, Mondial Relay",
+    "he": null,
+    "amount": null,
+    "url": "https://www.lecoindesbarons.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T14:32:00Z",
+    "last_at": "2026-12-23T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "18a7cea6830ced26"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.6 of 5, 2,358 reviews",
+    "he": "4.6 מתוך 5, 2,358 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/lecoindesbarons.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "00ba60a9411f3e30"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery. Good service and smooth communication.",
+    "he": "משלוח מהיר. שירות טוב ותקשורת נוחה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/lecoindesbarons.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:32:00Z",
+    "last_at": "2026-12-23T23:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "62c40f2677bfd50f"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order is charged the same day. The availability date is an estimate, not a commitment.",
+    "he": "הזמנה מוקדמת מחויבת באותו יום. מועד הזמינות הוא הערכה ולא התחייבות.",
+    "amount": null,
+    "url": "https://lecoindesbarons.com/legal/",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b4554ad4dbe108d6"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds within 14 days of a withdrawal notice, once the item is back. Opened sealed products are excluded.",
+    "he": "החזר תוך 14 יום מהודעת הביטול, אחרי שהמוצר חזר. מוצר אטום שנפתח לא מוחזר.",
+    "amount": null,
+    "url": "https://lecoindesbarons.com/legal/",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:28:00Z",
+    "last_at": "2026-12-24T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8da0bf8efa1840df"
+   }
+  ]
+ }
+}

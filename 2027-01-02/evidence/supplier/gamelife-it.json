@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gamelife-it",
+ "title": {
+  "en": "GameLife",
+  "he": "GameLife"
+ },
+ "url": "https://www.gamelife.it/",
+ "supplier": "gamelife-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T09:29:14Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamelife.it/spedizione",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "An online pre-order usually needs no deposit. About 3 days before release the shop sends a payment link, and an order not paid within 4 days is cancelled.",
+    "he": "הזמנה מוקדמת באתר בדרך כלל לא דורשת מקדמה. כ-3 ימים לפני היציאה החנות שולחת קישור לתשלום, והזמנה שלא שולמה בתוך 4 ימים מתבטלת.",
+    "amount": null,
+    "url": "https://www.gamelife.it/condizioni-di-vendita",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0a8bd666f9c7ecf6"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Online buyers may withdraw within 14 days of delivery. Sealed goods must come back sealed.",
+    "he": "מי שקונה באתר יכול להתחרט בתוך 14 ימים מהמסירה. מוצר סגור חייב לחזור סגור.",
+    "amount": null,
+    "url": "https://www.gamelife.it/condizioni-di-vendita",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4c097cd92427ba1e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.gamelife.it/condizioni-utilizzo",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "1.6 of 5, 1,571 reviews",
+    "he": "1.6 מתוך 5, 1,571 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/www.gamelife.it",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "682911c37be638f7"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers describe pre-orders that came late, up to three weeks after release, and some that were cancelled. Several online orders came with items missing or with the wrong product. Buyers say gift cards were blocked for weeks and that messages went unanswered.",
+    "he": "קונים מתארים הזמנות מוקדמות שהגיעו באיחור, עד שלושה שבועות אחרי היציאה, וכאלה שבוטלו. כמה הזמנות באתר הגיעו עם פריטים חסרים או עם מוצר לא נכון. קונים כותבים שכרטיסי מתנה נחסמו לשבועות, ושפניות נשארו בלי מענה.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/www.gamelife.it",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "13527394b0156fe9"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 512 reviews",
+    "he": "4.7 מתוך 5, 512 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/GameLife+Milano",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ddda417b1ec397a2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tc-sundries-hk",
+ "title": {
+  "en": "TC Sundries",
+  "he": "TC Sundries"
+ },
+ "url": "https://www.tcsundries.com/",
+ "supplier": "tc-sundries-hk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T04:30:30Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "The product page promises a full refund if the distributor cannot deliver.",
+    "he": "בעמוד המוצר מובטח החזר מלא אם המפיץ לא יכול לספק.",
+    "amount": null,
+    "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "high",
+    "fingerprint": "73bcc9b93e76eb09"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "The general terms are stricter than the product page: no refund when the supplier cannot deliver, and none for delays of up to 4 months.",
+    "he": "התקנון הכללי מחמיר יותר מעמוד המוצר: אין החזר כשהספק לא יכול לספק, ואין החזר על עיכוב של עד 4 חודשים.",
+    "amount": null,
+    "url": "https://www.tcsundries.com/about/terms",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:30:30Z",
+    "last_at": "2026-12-29T04:30:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "high",
+    "fingerprint": "33a8a70c49d12b46"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns only for a faulty or wrong item, within 3 days of delivery.",
+    "he": "החזרה רק של פריט פגום או שגוי, תוך 3 ימים מהמסירה.",
+    "amount": null,
+    "url": "https://www.tcsundries.com/about/policy",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "high",
+    "fingerprint": "e82af8e41d9e18ea"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit card is among the payment methods.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "high",
+    "fingerprint": "5c1e59955c438c4e"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "high",
+    "fingerprint": "f8306f8445696e56"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "high",
+    "fingerprint": "33ee57aa50565975"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Also takes local Hong Kong payments: FPS, PayMe, Octopus and Alipay HK.",
+    "he": "מקבלת גם תשלומים מקומיים בהונג קונג: FPS, ‏PayMe, ‏Octopus ו-Alipay HK.",
+    "amount": null,
+    "url": "https://www.tcsundries.com/products/naruto-card-game-st-01-starter-deck-naruto-uzumaki",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-0423",
+    "last_run": "research-20261229-0423",
+    "confidence": "high",
+    "fingerprint": "4f759e9916167914"
+   }
+  ]
+ }
+}

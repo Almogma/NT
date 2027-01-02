@@ -1,0 +1,109 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "general-card-shop-hk",
+ "title": {
+  "en": "General Card Shop",
+  "he": "General Card Shop"
+ },
+ "url": "https://www.generalcardshop.com/",
+ "supplier": "general-card-shop-hk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T16:27:42.454551Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.generalcardshop.com/about/delivery-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:42.454551Z",
+    "last_at": "2026-12-24T16:27:42.454551Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   },
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.generalcardshop.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T03:07:00Z",
+    "last_at": "2026-12-23T03:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A confirmed order generally cannot be changed or cancelled.",
+    "he": "ככלל אי אפשר לשנות או לבטל הזמנה שאושרה.",
+    "amount": null,
+    "url": "https://www.generalcardshop.com/about/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "95c94a7d108039b5"
+   }
+  ],
+  "refund": [
+   {
+    "value": "No returns or refunds. A pre-order cancelled for lack of supply is refunded, less the card fee.",
+    "he": "אין החזרות או החזרים. הזמנה מוקדמת שבוטלה בגלל מחסור מוחזרת, בניכוי עמלת הכרטיס.",
+    "amount": null,
+    "url": "https://www.generalcardshop.com/about/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:22Z",
+    "last_at": "2026-12-24T16:27:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "8deedf45269b2130"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards are accepted, through Stripe.",
+    "he": "מקבלת כרטיסי אשראי, דרך Stripe.",
+    "amount": null,
+    "url": "https://www.generalcardshop.com/about/terms",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:27:41.697522Z",
+    "last_at": "2026-12-24T16:27:41.697522Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-1623",
+    "last_run": "research-20261224-1623",
+    "confidence": "high",
+    "fingerprint": "580e2d790161117b"
+   }
+  ]
+ }
+}

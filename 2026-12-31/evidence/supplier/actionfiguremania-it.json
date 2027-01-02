@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "actionfiguremania-it",
+ "title": {
+  "en": "Actionfiguremania",
+  "he": "Actionfiguremania"
+ },
+ "url": "https://actionfiguremania.it/",
+ "supplier": "actionfiguremania-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T15:26:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://actionfiguremania.it/content/spedizioni-e-pagamenti.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Trading cards can be paid for only by bank transfer.",
+    "he": "על קלפים אפשר לשלם רק בהעברה בנקאית.",
+    "amount": null,
+    "url": "https://actionfiguremania.it/content/spedizioni-e-pagamenti.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:19:38Z",
+    "last_at": "2026-12-24T15:19:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a3d3fbea05ce0312"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Trading card games can only be paid for by bank transfer, although the shop takes PayPal and cards for other goods.",
+    "he": "על משחקי קלפים אפשר לשלם רק בהעברה בנקאית, למרות שהחנות מקבלת PayPal וכרטיסים על מוצרים אחרים.",
+    "amount": null,
+    "url": "https://actionfiguremania.it/content/termini-e-condizioni-di-uso.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "830f275873317c0b"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "The deposit is not returned if the buyer cancels a pre-order. A pre-order is cancelled when the balance is not paid within 7 days of arrival.",
+    "he": "המקדמה לא מוחזרת אם הקונה מבטל הזמנה מוקדמת. הזמנה מוקדמת מתבטלת אם היתרה לא שולמה תוך 7 ימים מהגעת המוצר.",
+    "amount": null,
+    "url": "https://actionfiguremania.it/content/termini-e-condizioni-di-uso.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "80e7d3d03fc461e1"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Goods can be returned within 14 days of delivery. The buyer pays for the return.",
+    "he": "אפשר להחזיר מוצרים תוך 14 יום מהמסירה. הקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://actionfiguremania.it/content/termini-e-condizioni-di-uso.html",
+    "excerpt": "Questo diritto deve essere esercitato entro 14 giorni dal ricevimento della merce",
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "35670fa2b8737d9b"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.87 of 5, 1,699 reviews",
+    "he": "4.87 מתוך 5, 1,699 ביקורות",
+    "amount": null,
+    "url": "https://www.trustami.com/review/teate-cash-carry-di-rating",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cbf84b3849075482"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Fast delivery and good packaging. Some report damage on the way and high shipping costs.",
+    "he": "משלוח מהיר ואריזה טובה. יש שמדווחים על נזק בדרך ועל משלוח יקר.",
+    "amount": null,
+    "url": "https://www.trustami.com/review/teate-cash-carry-di-rating",
+    "excerpt": null,
+    "first_at": "2026-12-24T15:26:00Z",
+    "last_at": "2026-12-24T15:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "475f8c48bd158ba2"
+   }
+  ]
+ }
+}

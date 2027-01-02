@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:shinkuro-club/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Shinkuro Club",
+  "he": "NT-01 בוקס בוסטרים ב-Shinkuro Club"
+ },
+ "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+ "supplier": "shinkuro-club",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-30T10:29:25.188920Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T10:29:25.188920Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 350.00",
+    "he": null,
+    "amount": {
+     "minor": 35000,
+     "currency": "USD"
+    },
+    "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T10:29:25.188920Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "ce202550508972e9"
+   }
+  ],
+  "title": [
+   {
+    "value": "Pre-Order: Bandai - Naruto Card Game NT-01 (Enter: NARUTO UZUMAKI Booster Display)",
+    "he": null,
+    "amount": null,
+    "url": "https://shinkuroclub.com/products/pre-order-naruto-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "ceda7f7bf24dfcee"
+   }
+  ]
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "losers-club-es",
+ "title": {
+  "en": "Loser's Club",
+  "he": "Loser's Club"
+ },
+ "url": "https://www.losersclub.es/",
+ "supplier": "losers-club-es",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T07:50:38Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "The 14 day right to return does not cover pre-orders. What was paid as a deposit is not given back, only the rest.",
+    "he": "זכות ההחזרה של 14 יום לא חלה על הזמנות מוקדמות. המקדמה לא מוחזרת, רק היתרה.",
+    "amount": null,
+    "url": "https://www.losersclub.es/envios-y-devoluciones/",
+    "excerpt": "no se devolverá el importe entregado de la misma",
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "c4d8bd5ce63c6c81"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A cancelled pre-order is refunded as shop credit that does not expire.",
+    "he": "הזמנה מוקדמת שבוטלה מזוכה בקופון לחנות, בלי תאריך תפוגה.",
+    "amount": null,
+    "url": "https://www.losersclub.es/producto/caja-24-sobres-naruto-card-game-nt01-ingles/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "412fb66f6874a757"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.losersclub.es/envios-y-devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Correos",
+    "he": null,
+    "amount": null,
+    "url": "https://www.losersclub.es/envios-y-devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "fbbd9c0d6d95c39a"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "EUR 4.95 in mainland Spain, free from EUR 50. Free to Portugal from EUR 75.",
+    "he": "4.95 אירו בספרד היבשתית, חינם מ-50 אירו. לפורטוגל חינם מ-75 אירו.",
+    "amount": null,
+    "url": "https://www.losersclub.es/envios-y-devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "9acce5ac4bf37eb2"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "48 to 96 hours in mainland Spain.",
+    "he": "48 עד 96 שעות בספרד היבשתית.",
+    "amount": null,
+    "url": "https://www.losersclub.es/envios-y-devoluciones/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "07db4bf3a8b6c575"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer, without a fee.",
+    "he": "העברה בנקאית, בלי עמלה.",
+    "amount": null,
+    "url": "https://www.losersclub.es/metodos-de-pago/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "3e4bc384584e2523"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit or debit card, without a fee.",
+    "he": "כרטיס אשראי או חיוב, בלי עמלה.",
+    "amount": null,
+    "url": "https://www.losersclub.es/metodos-de-pago/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "b7552f8194d30500"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal, with a fee of 3.40% and at least EUR 0.35.",
+    "he": "PayPal, בעמלה של 3.40% ולפחות 0.35 אירו.",
+    "amount": null,
+    "url": "https://www.losersclub.es/metodos-de-pago/",
+    "excerpt": null,
+    "first_at": "2026-12-24T22:28:00Z",
+    "last_at": "2026-12-24T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261224-2224",
+    "last_run": "research-20261224-2224",
+    "confidence": "high",
+    "fingerprint": "6d42341500adf717"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "5 of 5, 1 reviews",
+    "he": "5 מתוך 5, 1 ביקורות",
+    "amount": null,
+    "url": "https://trustedbrands.eu/opiniones/losers-club",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:38Z",
+    "last_at": "2026-12-26T07:50:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0fef88f3c914f30e"
+   }
+  ]
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "bdv",
+ "title": {
+  "en": "BDV Trading",
+  "he": "BDV Trading"
+ },
+ "url": "https://www.bdvtrading.com/",
+ "supplier": "bdv",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T16:42:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.bdvtrading.com/shipping-guide/",
+    "excerpt": null,
+    "first_at": "2026-12-31T16:42:00Z",
+    "last_at": "2026-12-31T16:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ]
+ }
+}

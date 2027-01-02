@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:many-realms/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Many Realms",
+  "he": "NT-01 קופסת בוסטרים ב-Many Realms"
+ },
+ "url": "https://manyrealms.com/products/naruto-tcg-enter-naruto-uzumaki-booster-box-nt-01",
+ "supplier": "many-realms",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T17:43:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://manyrealms.com/products/naruto-tcg-enter-naruto-uzumaki-booster-box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 99.99",
+    "he": null,
+    "amount": {
+     "minor": 9999,
+     "currency": "USD"
+    },
+    "url": "https://manyrealms.com/products/naruto-tcg-enter-naruto-uzumaki-booster-box-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-23T17:43:00Z",
+    "last_at": "2026-12-23T17:43:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "81928e866fa148ee"
+   }
+  ]
+ }
+}
