@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "champion-games-pe",
+ "title": {
+  "en": "Champion Games TCG",
+  "he": "Champion Games TCG"
+ },
+ "url": "https://championgamestcg.com/",
+ "supplier": "champion-games-pe",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T22:28:14.777524Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://championgamestcg.com/meta.json",
+    "excerpt": "[\"PE\"]",
+    "first_at": "2026-12-28T22:28:14.777524Z",
+    "last_at": "2026-12-28T22:28:14.777524Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-2223",
+    "last_run": "research-20261228-2223",
+    "confidence": "high",
+    "fingerprint": "8a84d075e7ba1d55"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://championgamestcg.com/meta.json",
+    "excerpt": "[\"PE\"]",
+    "first_at": "2026-12-28T22:25:30Z",
+    "last_at": "2026-12-28T22:25:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-2223",
+    "last_run": "research-20261228-2223",
+    "confidence": "high",
+    "fingerprint": "8a84d075e7ba1d55"
+   }
+  ]
+ }
+}

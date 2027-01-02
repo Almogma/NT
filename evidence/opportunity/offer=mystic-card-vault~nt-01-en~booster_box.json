@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:mystic-card-vault/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Mystic Card Vault",
+  "he": "NT-01 בוקס בוסטרים ב-Mystic Card Vault"
+ },
+ "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
+ "supplier": "mystic-card-vault",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-29T16:29:14.978309Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:14.978309Z",
+    "last_at": "2026-12-29T16:29:14.978309Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1623",
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:19:00Z",
+    "last_at": "2026-12-29T10:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 150.00",
+    "he": null,
+    "amount": {
+     "minor": 15000,
+     "currency": "USD"
+    },
+    "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:19:00Z",
+    "last_at": "2026-12-29T16:29:14.978309Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "5287c709f910f4e3"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game NT01 Booster Box (1st Edition) | EN | Pre-Order",
+    "he": null,
+    "amount": null,
+    "url": "https://mysticcardvault.com/products/naruto-card-game-set-02-booster-box-1st-edition-en-pre-order",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261229-1623",
+    "last_run": "research-20261229-1623",
+    "confidence": "low",
+    "fingerprint": "3f43c8147cd08d6e"
+   }
+  ]
+ }
+}

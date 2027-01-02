@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:yasuee/st-02-en/starter_deck",
+ "title": {
+  "en": "ST-02 starter deck at Yasuee",
+  "he": "ST-02 חפיסת התחלה ב-Yasuee"
+ },
+ "url": "https://yasuee.com/ItemDetails/c91aed2a-5f18-4f55-8ac3-fe2c865971a0/bandai-card-sasuke-uchiha-starter-deck-st-02-naruto",
+ "supplier": "yasuee",
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-01T04:28:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://yasuee.com/ItemDetails/c91aed2a-5f18-4f55-8ac3-fe2c865971a0/bandai-card-sasuke-uchiha-starter-deck-st-02-naruto",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 16.98",
+    "he": null,
+    "amount": {
+     "minor": 1698,
+     "currency": "USD"
+    },
+    "url": "https://yasuee.com/ItemDetails/c91aed2a-5f18-4f55-8ac3-fe2c865971a0/bandai-card-sasuke-uchiha-starter-deck-st-02-naruto",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "low",
+    "fingerprint": "2fcee0c1eb301cd3"
+   }
+  ]
+ }
+}

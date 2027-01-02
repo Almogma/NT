@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "eb-05-ja",
+ "title": {
+  "en": "EB-05 Extra Booster One Piece Heroines Edition vol.2",
+  "he": "EB-05 Extra Booster One Piece Heroines Edition vol.2"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+ "supplier": null,
+ "product": "eb-05-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T09:09:18Z",
+ "facts": {
+  "code": [
+   {
+    "value": "EB-05",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a97774cba43ce89b"
+   }
+  ],
+  "name": [
+   {
+    "value": "Extra Booster One Piece Heroines Edition vol.2",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9cb267f7c2edb387"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-10-31",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "709dfff085599ddb"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-eb-05-booster-box-24-packs-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ],
+  "packaging/booster_case": [
+   {
+    "value": "12 × booster box",
+    "he": "12 × בוקס בוסטרים",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-eb-05-booster-box-case-12-boxes-japanese",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "407f927ea389a6b6"
+   }
+  ]
+ }
+}

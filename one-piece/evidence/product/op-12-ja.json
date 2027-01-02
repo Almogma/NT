@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-12-ja",
+ "title": {
+  "en": "OP-12 Booster Pack Legacy of the Master",
+  "he": "OP-12 Booster Pack Legacy of the Master"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/boosters/op12.php",
+ "supplier": null,
+ "product": "op-12-ja",
+ "unit": null,
+ "updated_at": "2026-12-24T09:07:38Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-12",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op12.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e274184105c3e0c7"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Legacy of the Master",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op12.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9f883a4565753947"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2025-05-31",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op12.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81bf794ff7340303"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://fantasiacards.de/products/one-piece-card-game-op12-bonds-of-master-and-disciple-display-jp-1",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:07:38Z",
+    "last_at": "2026-12-24T09:07:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ]
+ }
+}

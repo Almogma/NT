@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:universe-tcg/st-37-en/starter_deck",
+ "title": {
+  "en": "ST-37 starter deck at Universe TCG",
+  "he": "ST-37 חפיסת התחלה ב-Universe TCG"
+ },
+ "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-the-desert-princess-and-the-pirates-st-37-english",
+ "supplier": "universe-tcg",
+ "product": "st-37-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-02T08:27:47.867509Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-the-desert-princess-and-the-pirates-st-37-english",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:42:24.285915Z",
+    "last_at": "2027-01-02T08:27:47.867509Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 34.9, availability in stock",
+    "run": "github:52338631769.1",
+    "last_run": "github:53272044710.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-the-desert-princess-and-the-pirates-st-37-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 34.90",
+    "he": null,
+    "amount": {
+     "minor": 3490,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-the-desert-princess-and-the-pirates-st-37-english",
+    "excerpt": null,
+    "first_at": "2026-12-28T16:42:24.285915Z",
+    "last_at": "2027-01-02T08:27:47.867509Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 34.9, availability in stock",
+    "run": "github:52338631769.1",
+    "last_run": "github:53272044710.1",
+    "confidence": "medium",
+    "fingerprint": "0a579ad4f3a9fa77"
+   },
+   {
+    "value": "EUR 34.90",
+    "he": null,
+    "amount": {
+     "minor": 3490,
+     "currency": "EUR"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-the-desert-princess-and-the-pirates-st-37-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0a579ad4f3a9fa77"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Starter Deck The Desert Princess and the Pirates [ST-37]",
+    "he": null,
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-starter-deck-the-desert-princess-and-the-pirates-st-37-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0851396d8ecc6bfd"
+   }
+  ]
+ }
+}

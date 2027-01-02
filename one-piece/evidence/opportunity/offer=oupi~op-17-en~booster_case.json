@@ -1,0 +1,175 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:oupi/op-17-en/booster_case",
+ "title": {
+  "en": "OP-17 sealed case at Oupi",
+  "he": "OP-17 קייס סגור ב-Oupi"
+ },
+ "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+ "supplier": "oupi",
+ "product": "op-17-en",
+ "unit": "booster_case",
+ "updated_at": "2027-01-02T17:49:43.653731Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:50:17.365607Z",
+    "last_at": "2027-01-02T17:49:43.653731Z",
+    "times": 205,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2599, availability InStock",
+    "run": "github:52993687591.1",
+    "last_run": "github:53333929798.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-30T14:11:15.482320Z",
+    "last_at": "2026-12-31T15:32:59.591540Z",
+    "times": 144,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2599, availability OutOfStock",
+    "run": "github:52766754440.1",
+    "last_run": "github:52990601737.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2026-12-30T13:56:09.630666Z",
+    "times": 194,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:51620487977.1",
+    "last_run": "github:52764219220.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:31Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 2,595.00",
+    "he": null,
+    "amount": {
+     "minor": 259500,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:05:19.326266Z",
+    "last_at": "2027-01-02T17:49:43.653731Z",
+    "times": 8,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2595, availability InStock",
+    "run": "github:53321711166.1",
+    "last_run": "github:53333929798.1",
+    "confidence": "medium",
+    "fingerprint": "0a7fd26ac07b783f"
+   },
+   {
+    "value": "EUR 2,599.00",
+    "he": null,
+    "amount": {
+     "minor": 259900,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2027-01-02T15:49:53.007283Z",
+    "times": 535,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2599, availability OutOfStock",
+    "run": "github:51620487977.1",
+    "last_run": "github:53319675044.1",
+    "confidence": "medium",
+    "fingerprint": "edf7437cdb2487a4"
+   },
+   {
+    "value": "EUR 2,599.00",
+    "he": null,
+    "amount": {
+     "minor": 259900,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:31Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "edf7437cdb2487a4"
+   }
+  ],
+  "title": [
+   {
+    "value": "The World's Strongest Warriors OP-17 Sealed Booster Box Case (English) - One Piece Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7370-op-17-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:31Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9b7742e79a81f5a0"
+   }
+  ]
+ }
+}

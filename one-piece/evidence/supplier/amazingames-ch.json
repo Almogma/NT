@@ -1,0 +1,282 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "amazingames-ch",
+ "title": {
+  "en": "AmazinGames",
+  "he": "AmazinGames"
+ },
+ "url": "https://amazingames.ch/",
+ "supplier": "amazingames-ch",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T04:37:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If the distributor cuts the quantity, the shop may cancel all or part of the order and refund what is not delivered.",
+    "he": "אם המפיץ מקצץ בכמות, החנות רשאית לבטל את ההזמנה, כולה או חלקה, ולהחזיר כסף על מה שלא סופק.",
+    "amount": null,
+    "url": "https://amazingames.ch/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:30:40Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7cc651048245ca90"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Goods marked as a pre-order can be bought before release, and the dates may change.",
+    "he": "מוצרים שמסומנים כהזמנה מוקדמת אפשר לקנות לפני היציאה, והתאריכים יכולים להשתנות.",
+    "amount": null,
+    "url": "https://amazingames.ch/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:30:40Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a6436cc9985516fc"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns within 14 days of delivery. Sealed card products must come back with the seal intact. Buyers in the EU keep their legal right of withdrawal.",
+    "he": "אפשר להחזיר תוך 14 ימים מהמסירה. מוצרי קלפים אטומים חייבים לחזור עם החותם שלם. לקונים באיחוד האירופי נשמרת זכות הביטול שבחוק.",
+    "amount": null,
+    "url": "https://amazingames.ch/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:30:40Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "567951b924ef1672"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://amazingames.ch/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:30:40Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Goods from European or other foreign warehouses take about 3 to 25 days.",
+    "he": "סחורה ממחסנים באירופה או מחוצה לה מגיעה בתוך 3 עד 25 ימים בערך.",
+    "amount": null,
+    "url": "https://amazingames.ch/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-03T18:53:00Z",
+    "last_at": "2026-12-03T18:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b3d262a6029968a2"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Goods in short supply and special offers are sold only in household quantities.",
+    "he": "מוצרים במלאי מוגבל ומבצעים נמכרים רק בכמויות ביתיות.",
+    "amount": null,
+    "url": "https://amazingames.ch/policies/shipping-policy",
+    "excerpt": "quantità domestiche",
+    "first_at": "2026-12-03T18:53:00Z",
+    "last_at": "2026-12-03T18:53:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "15e0d62fa5ca9d8f"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://amazingames.ch/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:30:40Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods.",
+    "he": "PayPal בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+    "excerpt": null,
+    "first_at": "2027-01-01T19:45:00Z",
+    "last_at": "2027-01-01T19:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "18485960e2520d58"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Card payment is among the payment methods.",
+    "he": "תשלום בכרטיס אשראי מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+    "excerpt": null,
+    "first_at": "2027-01-01T19:45:00Z",
+    "last_at": "2027-01-01T19:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "179570f1dc2d7e0a"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is among the payment methods.",
+    "he": "Klarna בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+    "excerpt": null,
+    "first_at": "2027-01-01T19:45:00Z",
+    "last_at": "2027-01-01T19:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4c15f69cb9874630"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods.",
+    "he": "Apple Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+    "excerpt": null,
+    "first_at": "2027-01-01T19:45:00Z",
+    "last_at": "2027-01-01T19:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f8306f8445696e56"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods.",
+    "he": "Google Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+    "excerpt": null,
+    "first_at": "2027-01-01T19:45:00Z",
+    "last_at": "2027-01-01T19:45:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a15471b95225042f"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.5 of 5, 130 reviews",
+    "he": "4.5 מתוך 5, 130 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/AmazinGames/@46.0117696,8.9571793,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:37:00Z",
+    "last_at": "2027-01-02T04:37:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "724e9ffec7bd89b9"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Buyers praise the staff and the card selection. Two buyers, two years apart, say a game they ordered had not arrived after weeks or months. One of them says a mail asking for the money back got no answer.",
+    "he": "קונים משבחים את הצוות ואת מבחר הקלפים. שני קונים, בהפרש של שנתיים, מספרים שמשחק שהזמינו לא הגיע אחרי שבועות או חודשים. אחד מהם מספר שמייל עם בקשה להחזר הכסף לא נענה.",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/AmazinGames/@46.0117696,8.9571793,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:37:00Z",
+    "last_at": "2027-01-02T04:37:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f8fa2b49784920ca"
+   }
+  ]
+ }
+}

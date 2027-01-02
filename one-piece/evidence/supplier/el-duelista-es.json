@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "el-duelista-es",
+ "title": {
+  "en": "El Duelista",
+  "he": "El Duelista"
+ },
+ "url": "https://www.elduelista.com/",
+ "supplier": "el-duelista-es",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T06:55:05Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If supply is cut, pre-orders are filled in order of purchase, aiming for at least one unit for each customer.",
+    "he": "אם ההקצאה קטנה, ההזמנות מסופקות לפי סדר הקנייה, ובמטרה לתת לפחות יחידה אחת לכל לקוח.",
+    "amount": null,
+    "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:46:00Z",
+    "last_at": "2026-12-29T06:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8c994226f0c87eea"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order fixes the price, and the buyer cannot cancel it.",
+    "he": "הזמנה מוקדמת קובעת את המחיר, והקונה לא יכול לבטל אותה.",
+    "amount": null,
+    "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:46:00Z",
+    "last_at": "2026-12-29T06:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a8ddc94980d93e46"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:46:00Z",
+    "last_at": "2026-12-29T06:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Shows card logos in its footer.",
+    "he": "מציגה סמלים של כרטיסי אשראי בתחתית האתר.",
+    "amount": null,
+    "url": "https://www.elduelista.com/pages/terminos-y-condiciones",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:46:00Z",
+    "last_at": "2026-12-29T06:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3b1ffb0b5b6dac23"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If fewer units arrive than were ordered, pre-orders that cannot be filled are refunded.",
+    "he": "אם מגיעות פחות יחידות משהוזמנו, הזמנות מוקדמות שאי אפשר לספק מקבלות החזר.",
+    "amount": null,
+    "url": "https://www.elduelista.com/pages/politica-de-reservas",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:55:05Z",
+    "last_at": "2026-12-29T06:55:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5ac3cc4e557752fd"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 445 reviews",
+    "he": "4.9 מתוך 5, 445 ביקורות",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/elduelista.com",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:55:05Z",
+    "last_at": "2026-12-29T06:55:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d5c7632406971a63"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery, with careful packing. Friendly staff who answer questions. A pre-order arrived within two days, while other shops were late. A missing item was refunded before the buyer asked. An order sent abroad was well packed and shipped quickly. A parcel to Colombia had not arrived after two weeks. The store said that delivery to Latin America takes one to two months.",
+    "he": "משלוח מהיר ואריזה קפדנית. צוות ידידותי שעונה על שאלות. הזמנה מוקדמת הגיעה תוך יומיים, בזמן שחנויות אחרות איחרו. החזר על פריט חסר ניתן עוד לפני שהקונה ביקש. הזמנה לחו\"ל נארזה היטב ונשלחה מהר. חבילה לקולומביה לא הגיעה אחרי שבועיים. החנות כתבה שמשלוח לאמריקה הלטינית אורך חודש עד חודשיים.",
+    "amount": null,
+    "url": "https://es.trustpilot.com/review/elduelista.com",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:55:05Z",
+    "last_at": "2026-12-29T06:55:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "fd945ae6ae6a98c1"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.8 of 5, 122 reviews",
+    "he": "4.8 מתוך 5, 122 ביקורות",
+    "amount": null,
+    "url": "https://www.planomato.com/es/valladolid/n/el-duelista-cartas-torneos",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:46:00Z",
+    "last_at": "2026-12-29T06:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c7f9aed17520279c"
+   }
+  ]
+ }
+}

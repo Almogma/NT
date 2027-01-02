@@ -1,0 +1,223 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kingdom-of-the-titans",
+ "title": {
+  "en": "Kingdom of the Titans",
+  "he": "Kingdom of the Titans"
+ },
+ "url": "https://www.kingdomtitans.ca/",
+ "supplier": "kingdom-of-the-titans",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T09:03:35Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders are final and are not refunded.",
+    "he": "הזמנות מוקדמות הן סופיות ואין עליהן החזר.",
+    "amount": null,
+    "url": "https://kingdomtitans.ca/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8be652ca46576eee"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are for exchange or store credit only, and card game products are excluded.",
+    "he": "החזרה מזכה רק בהחלפה או בקרדיט בחנות, ומשחקי קלפים לא נכללים.",
+    "amount": null,
+    "url": "https://kingdomtitans.ca/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d94bfd31343ca17"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://kingdomtitans.ca/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:54:00Z",
+    "last_at": "2026-12-28T08:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://kingdomtitans.ca/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:54:00Z",
+    "last_at": "2026-12-28T08:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://kingdomtitans.ca/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://kingdomtitans.ca/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   },
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://kingdomtitans.ca/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is among the payment methods the shop lists.",
+    "he": "העברה בנקאית מופיעה בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://kingdomtitans.ca/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ebe833be8771618d"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.7 of 5, 255 reviews",
+    "he": "4.7 מתוך 5, 255 ביקורות",
+    "amount": null,
+    "url": "https://hobbysupermarket.com/stores/au-royaume-des-titans",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7137b7d9e4834a25"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.8 of 5, 4 reviews",
+    "he": "2.8 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/kingdomtitans.ca",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "70243b557c628320"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A buyer says the shop cancelled three orders in a row as out of stock, although its site showed the item in stock. A buyer praises prices, packing and shipping within a day.",
+    "he": "קונה כותב שהחנות ביטלה שלוש הזמנות ברצף כי המוצר אזל, אף שבאתר הוא הופיע במלאי. קונה משבח את המחירים, את האריזה ואת המשלוח בתוך יום.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/kingdomtitans.ca",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:03:35Z",
+    "last_at": "2026-12-28T09:03:35Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "1da877e0b4f32721"
+   }
+  ]
+ }
+}

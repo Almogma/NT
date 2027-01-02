@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "bdv",
+ "title": {
+  "en": "BDV Trading",
+  "he": "BDV Trading"
+ },
+ "url": "https://www.bdvtrading.com/",
+ "supplier": "bdv",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-01T16:29:56Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.bdvtrading.com/shipping-guide/",
+    "excerpt": null,
+    "first_at": "2026-12-31T16:42:00Z",
+    "last_at": "2026-12-31T16:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Pre-sale items are generally a final sale. A change of mind or of the price is no ground to cancel, except where consumer law gives that right.",
+    "he": "פריטים במכירה מוקדמת הם בדרך כלל מכירה סופית. שינוי דעה או שינוי במחיר אינם עילה לביטול, חוץ ממה שחוק הגנת הצרכן מתיר.",
+    "amount": null,
+    "url": "https://www.bdvtrading.com/terms-and-conditions/",
+    "excerpt": null,
+    "first_at": "2027-01-01T16:29:56Z",
+    "last_at": "2027-01-01T16:29:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-1624",
+    "last_run": "research-20270101-1624",
+    "confidence": "high",
+    "fingerprint": "aca59f2d97280db2"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Items that do not arrive or are not as described go through its dispute process. Refunds come first as store credit, and as money on request where the law requires it.",
+    "he": "פריט שלא הגיע או שלא תואם את התיאור מטופל בהליך המחלוקות שלה. ההחזר ניתן קודם כזיכוי באתר, ובכסף לפי בקשה כשהחוק מחייב.",
+    "amount": null,
+    "url": "https://www.bdvtrading.com/terms-and-conditions/",
+    "excerpt": null,
+    "first_at": "2027-01-01T16:29:56Z",
+    "last_at": "2027-01-01T16:29:56Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-1624",
+    "last_run": "research-20270101-1624",
+    "confidence": "high",
+    "fingerprint": "fa8880fffbaeefab"
+   }
+  ]
+ }
+}

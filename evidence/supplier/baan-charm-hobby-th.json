@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "baan-charm-hobby-th",
+ "title": {
+  "en": "Baan Charm Hobby",
+  "he": "Baan Charm Hobby"
+ },
+ "url": "https://baancharm.com/",
+ "supplier": "baan-charm-hobby-th",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T10:28:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If the distributor changes the price or the quantity, the shop tells the buyer, who may cancel for a full refund.",
+    "he": "אם המפיץ משנה מחיר או כמות, החנות מודיעה לקונה, והוא יכול לבטל ולקבל החזר מלא.",
+    "amount": null,
+    "url": "https://baancharm.com/naruto/nt-01",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "1cddf1763a54aaff"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "The deposit is 20 percent, and the rest is due by 15 June 2027. A buyer who misses that date loses the deposit.",
+    "he": "המקדמה היא 20 אחוז, ואת היתרה משלמים עד 15 ביוני 2027. מי שלא משלם עד אז מאבד את המקדמה.",
+    "amount": null,
+    "url": "https://baancharm.com/naruto/nt-01",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "ade53cdedbcb017e"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled with a full refund of the deposit until 31 May 2027.",
+    "he": "אפשר לבטל הזמנה מוקדמת ולקבל את כל המקדמה בחזרה עד 31 במאי 2027.",
+    "amount": null,
+    "url": "https://baancharm.com/naruto/nt-01",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "85b6168ac31e54bd"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns only for goods damaged on the way or sent by mistake, reported within 7 days. The shop then pays the return and refunds in full.",
+    "he": "אפשר להחזיר רק מוצר שנפגע בדרך או נשלח בטעות, אם מודיעים תוך 7 ימים. החנות משלמת על ההחזרה ומחזירה את כל הכסף.",
+    "amount": null,
+    "url": "https://baancharm.com/returns",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "0835d4acc91d5d63"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://baancharm.com/naruto/nt-01",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "The pre-order deposit is paid by bank transfer.",
+    "he": "המקדמה על הזמנה מוקדמת משולמת בהעברה בנקאית.",
+    "amount": null,
+    "url": "https://baancharm.com/naruto/nt-01",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "646cb5204df5802d"
+   }
+  ]
+ }
+}

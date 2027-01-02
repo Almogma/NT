@@ -1,0 +1,77 @@
+{
+ "version": 1,
+ "worker": {
+  "status": "ok",
+  "last_ok_at": "2027-01-02T17:45:03.535462Z",
+  "next_at": "2027-01-02T18:15:03.535462Z",
+  "down_since": null
+ },
+ "stopped_after_minutes": 75,
+ "due_at": "2027-01-02T17:48:03.535462Z",
+ "queue": {
+  "waiting": 0,
+  "retrying": 0,
+  "dead": 0,
+  "oldest_at": null
+ },
+ "delivery": [
+  {
+   "channel": "telegram",
+   "sent_24h": 2,
+   "failed_24h": 0,
+   "last_error": null
+  },
+  {
+   "channel": "discord",
+   "sent_24h": 1,
+   "failed_24h": 0,
+   "last_error": null
+  }
+ ],
+ "latency_minutes": {
+  "median": 14,
+  "p90": 1505
+ },
+ "usage": [
+  {
+   "name": "passes",
+   "used": 51,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "pages_read",
+   "used": 1596,
+   "limit": null,
+   "period": "day"
+  },
+  {
+   "name": "monitor_minutes",
+   "used": 114,
+   "limit": null,
+   "period": "day"
+  }
+ ],
+ "counts": {
+  "stores": 79,
+  "products": 8,
+  "sources_ok": 142,
+  "sources_failing": 32,
+  "sources_waiting": 0,
+  "pending_verification": 134
+ },
+ "incidents": [],
+ "quick_ok_at": "2027-01-02T17:42:44.245367Z",
+ "unread": [
+  {
+   "shop": "brints",
+   "since": "2026-12-29T05:46:19.742099Z",
+   "told": true
+  },
+  {
+   "shop": "dragon-world-cz",
+   "since": "2026-12-31T22:39:47.993255Z",
+   "told": true
+  }
+ ]
+}

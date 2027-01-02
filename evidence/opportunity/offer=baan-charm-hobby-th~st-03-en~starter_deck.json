@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:baan-charm-hobby-th/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Baan Charm Hobby",
+  "he": "ST-03 חפיסת התחלה ב-Baan Charm Hobby"
+ },
+ "url": "https://baancharm.com/naruto/st-03",
+ "supplier": "baan-charm-hobby-th",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-02T10:28:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://baancharm.com/naruto/st-03",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "THB 650.00",
+    "he": null,
+    "amount": {
+     "minor": 65000,
+     "currency": "THB"
+    },
+    "url": "https://baancharm.com/naruto/st-03",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "8efc764c032666a4"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "4",
+    "he": null,
+    "amount": null,
+    "url": "https://baancharm.com/naruto/st-03",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "7de1555df0c27003"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "1",
+    "he": null,
+    "amount": null,
+    "url": "https://baancharm.com/naruto/st-03",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "4355a46b19d348dc"
+   }
+  ],
+  "title": [
+   {
+    "value": "Starter Deck Gaara (ST-03)",
+    "he": null,
+    "amount": null,
+    "url": "https://baancharm.com/naruto/st-03",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "a86faff48b8ccbf6"
+   }
+  ]
+ }
+}

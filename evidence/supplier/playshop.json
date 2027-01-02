@@ -1,0 +1,390 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "playshop",
+ "title": {
+  "en": "PlayShop",
+  "he": "PlayShop"
+ },
+ "url": "https://playshop.fr/",
+ "supplier": "playshop",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T03:22:14Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Pre-orders can be cancelled until they ship, with a full refund.",
+    "he": "אפשר לבטל הזמנה מוקדמת עד המשלוח, עם החזר מלא.",
+    "amount": null,
+    "url": "https://playshop.fr/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "67e70fb7f6473da6"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are accepted within 14 days. An opened sealed product may lose its whole value.",
+    "he": "אפשר להחזיר תוך 14 יום. מוצר אטום שנפתח עלול לאבד את כל ערכו.",
+    "amount": null,
+    "url": "https://playshop.fr/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9286b96f35d3bfc3"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   },
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-10-25T00:52:00Z",
+    "last_at": "2026-10-25T00:52:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Lists PayPal as a payment method.",
+    "he": "PayPal מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://playshop.fr/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f9d5ad186c88d394"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Lists bank cards as a payment method.",
+    "he": "כרטיס אשראי מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://playshop.fr/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4f21cd6b2f66f665"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Lists Apple Pay as a payment method.",
+    "he": "Apple Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://playshop.fr/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "38dd670b7897c8f1"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Lists Google Pay as a payment method.",
+    "he": "Google Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://playshop.fr/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "331ea151e7ee214b"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Lists Klarna as a payment method.",
+    "he": "Klarna מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://playshop.fr/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6bee07232050beec"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.2 of 5, 6 reviews",
+    "he": "4.2 מתוך 5, 6 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/playshop.fr",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0d2588b75316aced"
+   },
+   {
+    "value": "4.2 of 5, 6 reviews",
+    "he": "4.2 מתוך 5, 6 ביקורות",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/playshop.fr",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0d2588b75316aced"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping and good packing. Quick answers and a friendly team.",
+    "he": "משלוח מהיר ואריזה טובה. מענה מהיר וצוות אדיב.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/playshop.fr",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "004004547afea661"
+   },
+   {
+    "value": "Fast shipping and good packing. Quick answers and a friendly team.",
+    "he": "משלוח מהיר ואריזה טובה. מענה מהיר וצוות אדיב.",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/playshop.fr",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:29:00Z",
+    "last_at": "2026-12-24T11:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "004004547afea661"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "If its supplier cuts or cancels the allocation, what cannot be delivered is refunded in full within 14 days.",
+    "he": "אם הספק מקצץ או מבטל את ההקצאה, מה שלא ניתן לספק מוחזר במלואו בתוך 14 ימים.",
+    "amount": null,
+    "url": "https://playshop.fr/policies/terms-of-sale",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f4165d29661f5a2a"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "A pre-order is paid in full when it is placed, and its price does not change later.",
+    "he": "הזמנה מוקדמת משולמת במלואה בזמן ההזמנה, והמחיר לא משתנה אחר כך.",
+    "amount": null,
+    "url": "https://playshop.fr/policies/terms-of-sale",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "def8a15c4c3eba38"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Colissimo",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a617fefcebffa339"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "To Israel, 5 to 10 working days after it is sent.",
+    "he": "לישראל, 5 עד 10 ימי עבודה אחרי השליחה.",
+    "amount": null,
+    "url": "https://playshop.fr/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e47ea9b91814fa5a"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Delivery to Israel is to the door and needs a signature. The buyer pays Israeli VAT, customs and local taxes on delivery.",
+    "he": "המשלוח לישראל מגיע עד הבית ודורש חתימה. הקונה משלם מע\"מ, מכס ומיסים בישראל בזמן המסירה.",
+    "amount": null,
+    "url": "https://playshop.fr/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "20b2545a24718dc6"
+   }
+  ],
+  "insurance": [
+   {
+    "value": "If the carrier loses the parcel, the shop sends it again or refunds it at no cost to the buyer.",
+    "he": "אם חברת המשלוחים מאבדת את החבילה, החנות שולחת שוב או מחזירה את הכסף בלי עלות לקונה.",
+    "amount": null,
+    "url": "https://playshop.fr/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b0b55cce9733c92c"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "A tracking number comes by email when the parcel is sent.",
+    "he": "מספר מעקב מגיע במייל כשהחבילה נשלחת.",
+    "amount": null,
+    "url": "https://playshop.fr/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T03:22:14Z",
+    "last_at": "2026-12-31T03:22:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9d908208e2c3088e"
+   }
+  ]
+ }
+}

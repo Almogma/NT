@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamers-guild-az/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Gamers Guild",
+  "he": "ST-01 חפיסת התחלה ב-Gamers Guild"
+ },
+ "url": "https://www.gamersguildusa.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+ "supplier": "gamers-guild-az",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-31T01:03:53.312014Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T12:12:22.007103Z",
+    "last_at": "2026-12-31T01:03:53.312014Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52746946475.1",
+    "last_run": "github:52875478641.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 17.99",
+    "he": null,
+    "amount": {
+     "minor": 1799,
+     "currency": "USD"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T12:12:22.007103Z",
+    "last_at": "2026-12-31T01:03:53.312014Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52746946475.1",
+    "last_run": "github:52875478641.1",
+    "confidence": "medium",
+    "fingerprint": "9d89d7823ae026e8"
+   },
+   {
+    "value": "USD 17.99",
+    "he": null,
+    "amount": {
+     "minor": 1799,
+     "currency": "USD"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "9d89d7823ae026e8"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto: Card Game - Naruto Uzumaki Starter Deck [ST-01] (Pre-Order)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "c74c7c943e6c63bd"
+   }
+  ]
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kelz0r-dk",
+ "title": {
+  "en": "Kelz0r",
+  "he": "Kelz0r"
+ },
+ "url": "https://www.kelz0r.dk/",
+ "supplier": "kelz0r-dk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:59:04Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "3.6 of 5, 2,584 reviews",
+    "he": "3.6 מתוך 5, 2,584 ביקורות",
+    "amount": null,
+    "url": "https://ie.trustpilot.com/review/www.kelz0r.dk",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c3b7495fcbe84a76"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Many buyers praise fast shipping and good packing. Several buyers write that items sold as available were later cancelled. The shop answers that it depends on outside suppliers and has no live stock count. One buyer writes that a pre-order from January was never supplied.",
+    "he": "קונים רבים משבחים משלוח מהיר ואריזה טובה. כמה קונים כותבים שמוצרים שנמכרו כזמינים בוטלו אחר כך. החנות עונה שהיא תלויה בספקים חיצוניים ואין לה ספירת מלאי חיה. קונה אחד כותב שהזמנה מוקדמת מינואר לא סופקה.",
+    "amount": null,
+    "url": "https://ie.trustpilot.com/review/www.kelz0r.dk",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:59:04Z",
+    "last_at": "2026-12-26T08:59:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "2fb77c4923501612"
+   }
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:monarka-es/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Monarka Store",
+  "he": "ST-03 חפיסת התחלה ב-Monarka Store"
+ },
+ "url": "https://monarkatcg.store/p/st03-gaara-starter-deck-naruto-card-game/",
+ "supplier": "monarka-es",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-02T16:29:13Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://monarkatcg.store/p/st03-gaara-starter-deck-naruto-card-game/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:29:13Z",
+    "last_at": "2027-01-02T16:29:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1623",
+    "last_run": "research-20270102-1623",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 24.95",
+    "he": null,
+    "amount": {
+     "minor": 2495,
+     "currency": "EUR"
+    },
+    "url": "https://monarkatcg.store/p/st03-gaara-starter-deck-naruto-card-game/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:29:13Z",
+    "last_at": "2027-01-02T16:29:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1623",
+    "last_run": "research-20270102-1623",
+    "confidence": "low",
+    "fingerprint": "76ec52931068fd4b"
+   }
+  ],
+  "title": [
+   {
+    "value": "ST03 Gaara – Starter Deck – Naruto Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://monarkatcg.store/p/st03-gaara-starter-deck-naruto-card-game/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:29:13Z",
+    "last_at": "2027-01-02T16:29:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1623",
+    "last_run": "research-20270102-1623",
+    "confidence": "low",
+    "fingerprint": "4e3da9e891e0b1f8"
+   }
+  ]
+ }
+}

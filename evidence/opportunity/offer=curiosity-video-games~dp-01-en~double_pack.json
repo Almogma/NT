@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:curiosity-video-games/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Curiosity Video Games & More",
+  "he": "DP-01 חבילה כפולה ב-Curiosity Video Games & More"
+ },
+ "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-double-pack-set-vol-1-dp-01",
+ "supplier": "curiosity-video-games",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2027-01-02T04:31:25.523059Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-double-pack-set-vol-1-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T06:05:00Z",
+    "last_at": "2027-01-02T04:31:25.523059Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 11.99",
+    "he": null,
+    "amount": {
+     "minor": 1199,
+     "currency": "USD"
+    },
+    "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-double-pack-set-vol-1-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T06:05:00Z",
+    "last_at": "2027-01-02T04:31:25.523059Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "abee56a474d244ed"
+   }
+  ]
+ }
+}

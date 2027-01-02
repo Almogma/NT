@@ -1,0 +1,132 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:anime-world-gr/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Anime World",
+  "he": "ST-01 חפיסת התחלה ב-Anime World"
+ },
+ "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+ "supplier": "anime-world-gr",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-02T17:28:04.179291Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+    "excerpt": null,
+    "first_at": "2026-12-29T20:14:21.346791Z",
+    "last_at": "2027-01-02T17:28:04.179291Z",
+    "times": 343,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 30.01, availability available for order",
+    "run": "github:52604518965.1",
+    "last_run": "github:53331919481.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+    "excerpt": null,
+    "first_at": "2026-12-29T14:52:54.152814Z",
+    "last_at": "2026-12-29T19:52:50.977557Z",
+    "times": 17,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52545823455.1",
+    "last_run": "github:52600833501.1",
+    "confidence": "medium",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:55:54.023046Z",
+    "last_at": "2026-12-29T14:28:52.716361Z",
+    "times": 4,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52535465683.1",
+    "last_run": "github:52541442100.1",
+    "confidence": "medium",
+    "fingerprint": "d14a2f1c1207fa7b"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:24:00Z",
+    "last_at": "2026-12-28T09:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 30.01",
+    "he": null,
+    "amount": {
+     "minor": 3001,
+     "currency": "EUR"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+    "excerpt": null,
+    "first_at": "2026-12-29T13:55:54.023046Z",
+    "last_at": "2027-01-02T17:28:04.179291Z",
+    "times": 364,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 30.01, availability available for order",
+    "run": "github:52535465683.1",
+    "last_run": "github:53331919481.1",
+    "confidence": "medium",
+    "fingerprint": "7b2afe424b67b63f"
+   },
+   {
+    "value": "EUR 30.01",
+    "he": null,
+    "amount": {
+     "minor": 3001,
+     "currency": "EUR"
+    },
+    "url": "https://animeworld.gr/product/naruto-card-game-beginners-deck-naruto-uzumaki-st-01-eng-one-deck/",
+    "excerpt": null,
+    "first_at": "2026-12-28T09:24:00Z",
+    "last_at": "2026-12-28T09:24:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7b2afe424b67b63f"
+   }
+  ]
+ }
+}

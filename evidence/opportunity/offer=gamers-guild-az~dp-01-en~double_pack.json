@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamers-guild-az/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Gamers Guild",
+  "he": "DP-01 חבילה כפולה ב-Gamers Guild"
+ },
+ "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-double-pack-set-dp-01",
+ "supplier": "gamers-guild-az",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-31T06:12:43.470638Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-double-pack-set-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T17:30:04.955340Z",
+    "last_at": "2026-12-31T06:12:43.470638Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52802718081.1",
+    "last_run": "github:52914020960.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-double-pack-set-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 11.99",
+    "he": null,
+    "amount": {
+     "minor": 1199,
+     "currency": "USD"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-double-pack-set-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T17:30:04.955340Z",
+    "last_at": "2026-12-31T06:12:43.470638Z",
+    "times": 3,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "run": "github:52802718081.1",
+    "last_run": "github:52914020960.1",
+    "confidence": "medium",
+    "fingerprint": "abee56a474d244ed"
+   },
+   {
+    "value": "USD 11.99",
+    "he": null,
+    "amount": {
+     "minor": 1199,
+     "currency": "USD"
+    },
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-double-pack-set-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "abee56a474d244ed"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto: Card Game - Enter: Naruto Uzumaki Double Pack Set [DP-01] (Pre-Order)",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-double-pack-set-dp-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "78d27cd7e30b732a"
+   }
+  ]
+ }
+}

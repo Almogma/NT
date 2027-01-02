@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "anniversary-4-en",
+ "title": {
+  "en": "4th Anniversary Set",
+  "he": "4th Anniversary Set"
+ },
+ "url": "https://tcgfactory.com/en/distribucion/japanese-4th-anniversary-set-ingles-one-piece-card-game.html",
+ "supplier": null,
+ "product": "anniversary-4-en",
+ "unit": null,
+ "updated_at": "2026-12-28T20:22:00Z",
+ "facts": {
+  "name": [
+   {
+    "value": "4th Anniversary Set",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/en/distribucion/japanese-4th-anniversary-set-ingles-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5b555fd877622e9b"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-07-02",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgfactory.com/en/distribucion/japanese-4th-anniversary-set-ingles-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:22:00Z",
+    "last_at": "2026-12-28T20:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "58b6fca4cc453d55"
+   }
+  ]
+ }
+}

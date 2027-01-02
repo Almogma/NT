@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:varma-cards-my/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Varma Cards",
+  "he": "ST-03 חפיסת התחלה ב-Varma Cards"
+ },
+ "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-gaara-st-03-english-starter-deck-pre-order-",
+ "supplier": "varma-cards-my",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-02T04:31:26.599397Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-gaara-st-03-english-starter-deck-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2027-01-02T04:31:26.599397Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "MYR 80.00",
+    "he": null,
+    "amount": {
+     "minor": 8000,
+     "currency": "MYR"
+    },
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-gaara-st-03-english-starter-deck-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2027-01-02T04:31:26.599397Z",
+    "times": 4,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "74431e5e2efd92f9"
+   }
+  ],
+  "quantity": [
+   {
+    "value": "24",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-gaara-st-03-english-starter-deck-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:29:40.568879Z",
+    "last_at": "2027-01-02T04:31:26.599397Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "68ca3fba3b7e8647"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game Gaara ST-03 English Starter Deck [Pre Order]",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-gaara-st-03-english-starter-deck-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-31T22:26:00Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-2223",
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "5d786444fee7d3c4"
+   }
+  ]
+ }
+}

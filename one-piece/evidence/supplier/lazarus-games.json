@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "lazarus-games",
+ "title": {
+  "en": "Lazarus Games",
+  "he": "Lazarus Games"
+ },
+ "url": "https://lazarus-games.com/",
+ "supplier": "lazarus-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T08:00:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "The terms have no rules for pre-orders.",
+    "he": "בתקנון אין כללים להזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://lazarus-games.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T03:04:00Z",
+    "last_at": "2026-12-29T03:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "377c3875f5dcb61d"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "May cancel or change an order, and may refuse orders that look like they come from resellers.",
+    "he": "יכולה לבטל או לשנות הזמנה, ולסרב להזמנות שנראות כמו של סוחרים.",
+    "amount": null,
+    "url": "https://lazarus-games.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T03:04:00Z",
+    "last_at": "2026-12-29T03:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9efdbd74600d019a"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.6 of 5, 227 reviews",
+    "he": "4.6 מתוך 5, 227 ביקורות",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/lazarus-games-harrisburg-pa",
+    "excerpt": null,
+    "first_at": "2026-12-29T03:10:49Z",
+    "last_at": "2026-12-31T08:00:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f9914e3e912eedbc"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Two visitors praise a wide selection, game rooms and friendly staff.",
+    "he": "שני מבקרים משבחים מבחר רחב, חדרי משחק וצוות נחמד.",
+    "amount": null,
+    "url": "https://www.keepupcards.com/shop/lazarus-games-harrisburg-pa",
+    "excerpt": null,
+    "first_at": "2026-12-29T03:10:49Z",
+    "last_at": "2026-12-31T08:00:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "a169a7b39cd7ffd7"
+   }
+  ]
+ }
+}

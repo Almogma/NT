@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:sophos-lab-hr/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Sophos Lab",
+  "he": "NT-01 בוקס בוסטרים ב-Sophos Lab"
+ },
+ "url": "https://sophoslab.hr/ostali-tcg/naruto-bandai/booster-box/862/naruto-bandai-nt-01-booster-box/100902",
+ "supplier": "sophos-lab-hr",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2027-01-02T10:28:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://sophoslab.hr/ostali-tcg/naruto-bandai/booster-box/862/naruto-bandai-nt-01-booster-box/100902",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 144.00",
+    "he": null,
+    "amount": {
+     "minor": 14400,
+     "currency": "EUR"
+    },
+    "url": "https://sophoslab.hr/ostali-tcg/naruto-bandai/booster-box/862/naruto-bandai-nt-01-booster-box/100902",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "6d45a1c6e04c6797"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Bandai NT-01 Booster Box",
+    "he": null,
+    "amount": null,
+    "url": "https://sophoslab.hr/ostali-tcg/naruto-bandai/booster-box/862/naruto-bandai-nt-01-booster-box/100902",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "de75d0a79a2c8987"
+   }
+  ]
+ }
+}

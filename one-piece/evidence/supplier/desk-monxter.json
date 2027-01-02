@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "desk-monxter",
+ "title": {
+  "en": "Desk Monxter",
+  "he": "Desk Monxter"
+ },
+ "url": "https://www.deskmonxter.com/",
+ "supplier": "desk-monxter",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T10:28:00Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The deposit is MYR 50 for a box.",
+    "he": "המקדמה היא 50 רינגיט לבוקס.",
+    "amount": null,
+    "url": "https://www.deskmonxter.com/products/pre-order-naruto-card-game-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "468437f75d0d3376"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds only for damaged, faulty or lost goods or late delivery. A fault has to be reported within 14 days.",
+    "he": "החזר רק על מוצר פגום, מוצר שאבד או איחור במשלוח. על פגם צריך להודיע בתוך 14 יום.",
+    "amount": null,
+    "url": "https://www.deskmonxter.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7e020f2521aa0684"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.deskmonxter.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "2 to 5 business days in West Malaysia, 7 to 15 in East Malaysia.",
+    "he": "2 עד 5 ימי עסקים במערב מלזיה, 7 עד 15 במזרח מלזיה.",
+    "amount": null,
+    "url": "https://www.deskmonxter.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-27T10:29:00Z",
+    "last_at": "2026-12-27T10:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0d32e474b75976c4"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "If stock falls short, the buyer may choose a full refund, keep the place in the queue or move the payment to another pre-order.",
+    "he": "אם אין מספיק מלאי, הקונה יכול לבחור בהחזר מלא, לשמור על המקום בתור או להעביר את התשלום להזמנה מוקדמת אחרת.",
+    "amount": null,
+    "url": "https://www.deskmonxter.com/products/pre-order-naruto-card-game-nt-01-booster-box",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6439621db705def2"
+   }
+  ]
+ }
+}

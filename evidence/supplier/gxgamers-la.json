@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gxgamers-la",
+ "title": {
+  "en": "GXGamers",
+  "he": "GXGamers"
+ },
+ "url": "https://www.gxgamers.com/",
+ "supplier": "gxgamers-la",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T20:20:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "May cancel or cut the quantity of an order at its own decision.",
+    "he": "יכולה לבטל הזמנה או להקטין את הכמות לפי שיקול דעתה.",
+    "amount": null,
+    "url": "https://www.gxgamers.com/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:20:00Z",
+    "last_at": "2026-12-28T20:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4df3293286d9c8b6"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.5 of 5, 88 reviews",
+    "he": "4.5 מתוך 5, 88 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/GXGamers+1243+S+Alvarado+St+Los+Angeles",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:20:00Z",
+    "last_at": "2026-12-28T20:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c035ab422ea81ca0"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "One reviewer complains about rude service on the phone.",
+    "he": "מבקר אחד מתלונן על יחס גס בטלפון.",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/GXGamers+1243+S+Alvarado+St+Los+Angeles",
+    "excerpt": null,
+    "first_at": "2026-12-28T20:20:00Z",
+    "last_at": "2026-12-28T20:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "a5d9eb14cf135972"
+   }
+  ]
+ }
+}

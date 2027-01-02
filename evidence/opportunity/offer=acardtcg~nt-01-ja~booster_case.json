@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:acardtcg/nt-01-ja/booster_case",
+ "title": {
+  "en": "NT-01 sealed case at ACardTCG",
+  "he": "NT-01 קייס סגור ב-ACardTCG"
+ },
+ "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+ "supplier": "acardtcg",
+ "product": "nt-01-ja",
+ "unit": "booster_case",
+ "updated_at": "2026-12-27T04:29:12Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-27T04:29:12Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261227-0423",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 5,640.00",
+    "he": null,
+    "amount": {
+     "minor": 564000,
+     "currency": "HKD"
+    },
+    "url": "https://www.acardtcg.com/products/naruto-card-game-playmat-naruto-uzumaki-sasuke-uchiha-bandai",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-27T04:29:12Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261227-0423",
+    "confidence": "low",
+    "fingerprint": "cac9e2e41377a18f"
+   }
+  ]
+ }
+}

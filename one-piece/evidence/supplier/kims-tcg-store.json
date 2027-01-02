@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "kims-tcg-store",
+ "title": {
+  "en": "Kim's TCG Store",
+  "he": "Kim's TCG Store"
+ },
+ "url": "https://kimstcgstore.com/",
+ "supplier": "kims-tcg-store",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://kimstcgstore.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "EMS, FedEx",
+    "he": null,
+    "amount": null,
+    "url": "https://kimstcgstore.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "323e4a5b5b98611e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Shipping is free on orders of $300 or more.",
+    "he": "המשלוח חינם בהזמנה של 300 דולר ומעלה.",
+    "amount": null,
+    "url": "https://kimstcgstore.com/pages/shipping-policy",
+    "excerpt": "Free shipping is available on orders of USD 300 or more.",
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9fc445e96e7b6d28"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Usually 3 to 7 business days after dispatch.",
+    "he": "בדרך כלל 3 עד 7 ימי עסקים אחרי השליחה.",
+    "amount": null,
+    "url": "https://kimstcgstore.com/pages/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "26b7a79f9207027d"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Outside the US and Europe, the buyer pays import duties and taxes.",
+    "he": "מחוץ לארה\"ב ולאירופה, הקונה משלם מכס ומיסי יבוא.",
+    "amount": null,
+    "url": "https://kimstcgstore.com/pages/shipping-policy",
+    "excerpt": "The recipient is responsible for import duties, taxes, clearance fees and any other charges.",
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fd199bab7a29a050"
+   }
+  ],
+  "tracking": [
+   {
+    "value": "A tracking number is emailed after dispatch.",
+    "he": "מספר מעקב נשלח במייל אחרי השליחה.",
+    "amount": null,
+    "url": "https://kimstcgstore.com/pages/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "47cce0b797c06cf3"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://kimstcgstore.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://kimstcgstore.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://kimstcgstore.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:38:00Z",
+    "last_at": "2026-12-23T20:38:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.3 of 5, 10 reviews",
+    "he": "4.3 מתוך 5, 10 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/kimstcgstore.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:50:00Z",
+    "last_at": "2026-12-23T20:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2955cf54798cc3d1"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Orders arrive fast. Reached France in about two days and Norway in about a week. Good packaging. A shipping fee of €20.",
+    "he": "הזמנות מגיעות מהר. הגיע לצרפת תוך יומיים בערך ולנורווגיה תוך שבוע בערך. אריזה טובה. דמי משלוח של 20 אירו.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/kimstcgstore.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:50:00Z",
+    "last_at": "2026-12-23T20:50:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "64b2cdfc467b1532"
+   }
+  ]
+ }
+}

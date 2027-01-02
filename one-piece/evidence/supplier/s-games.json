@@ -1,0 +1,225 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "s-games",
+ "title": {
+  "en": "S-Games",
+  "he": "S-Games"
+ },
+ "url": "https://s-games.at/",
+ "supplier": "s-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T14:03:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:00:00Z",
+    "last_at": "2026-12-23T19:00:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://s-games.at/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:21:00Z",
+    "last_at": "2026-12-24T07:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The shop's page lists PayPal as a payment method.",
+    "he": "בדף החנות PayPal מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:48:00Z",
+    "last_at": "2026-12-22T21:48:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d3ed92bd27b32559"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The shop's page lists card as a payment method.",
+    "he": "בדף החנות card מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:48:00Z",
+    "last_at": "2026-12-22T21:48:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "075a1738adb31209"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "The shop's page lists Klarna as a payment method.",
+    "he": "בדף החנות Klarna מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:48:00Z",
+    "last_at": "2026-12-22T21:48:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2fc01cc8b77d9c6f"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "The shop's page lists Apple Pay as a payment method.",
+    "he": "בדף החנות Apple Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:48:00Z",
+    "last_at": "2026-12-22T21:48:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b557326b11a4b8e1"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "The shop's page lists Google Pay as a payment method.",
+    "he": "בדף החנות Google Pay מופיע כאמצעי תשלום.",
+    "amount": null,
+    "url": "https://s-games.at/products/preorder-box-naruto-card-game-enter-naruto-uzumaki-nt-01-eng-tcg-only",
+    "excerpt": null,
+    "first_at": "2026-12-22T21:48:00Z",
+    "last_at": "2026-12-22T21:48:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db8e57c35501fc34"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "The contract takes effect only after a deposit of at least 50%.",
+    "he": "ההסכם נכנס לתוקף רק אחרי מקדמה של 50% לפחות.",
+    "amount": null,
+    "url": "https://s-games.at/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2dcb53c074446f32"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "The buyer can withdraw within two weeks without giving a reason.",
+    "he": "הקונה יכול לבטל תוך שבועיים בלי לנמק.",
+    "amount": null,
+    "url": "https://s-games.at/policies/refund-policy",
+    "excerpt": "innerhalb von zwei Wochen ohne Angabe von Gründen in Textform",
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5d8ebda8a09af237"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Payments are refunded within 30 days of a withdrawal. The buyer pays for the return.",
+    "he": "התשלום מוחזר תוך 30 יום מביטול העסקה. הקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://s-games.at/policies/refund-policy",
+    "excerpt": "innerhalb von 30 Tagen",
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0b9eb7fd0722cf48"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4 of 5, 216 reviews",
+    "he": "4 מתוך 5, 216 ביקורות",
+    "amount": null,
+    "url": "https://www.cylex.at/wiener-neustadt/s-games-7859655.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T14:03:00Z",
+    "last_at": "2026-12-24T14:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "41d28720c49ddf7a"
+   }
+  ]
+ }
+}

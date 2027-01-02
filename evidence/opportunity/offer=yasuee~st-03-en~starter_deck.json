@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:yasuee/st-03-en/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at Yasuee",
+  "he": "ST-03 חפיסת התחלה ב-Yasuee"
+ },
+ "url": "https://yasuee.com/ItemDetails/44f73b0e-37c0-45cf-9a1e-b28c4d125ae5/bandai-gaara-starter-deck-st-03-card-naruto",
+ "supplier": "yasuee",
+ "product": "st-03-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-01T04:28:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://yasuee.com/ItemDetails/44f73b0e-37c0-45cf-9a1e-b28c4d125ae5/bandai-gaara-starter-deck-st-03-card-naruto",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 16.98",
+    "he": null,
+    "amount": {
+     "minor": 1698,
+     "currency": "USD"
+    },
+    "url": "https://yasuee.com/ItemDetails/44f73b0e-37c0-45cf-9a1e-b28c4d125ae5/bandai-gaara-starter-deck-st-03-card-naruto",
+    "excerpt": null,
+    "first_at": "2027-01-01T04:28:00Z",
+    "last_at": "2027-01-01T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270101-0423",
+    "last_run": "research-20270101-0423",
+    "confidence": "low",
+    "fingerprint": "2fcee0c1eb301cd3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "joyboy-comics-it",
+ "title": {
+  "en": "JoyBoy Comics",
+  "he": "JoyBoy Comics"
+ },
+ "url": "https://joyboycomics.it/",
+ "supplier": "joyboy-comics-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-01T21:18:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Returns within 14 days of delivery, at the buyer's cost. A sealed product whose seal was broken may be refused.",
+    "he": "החזרה בתוך 14 יום מהקבלה, על חשבון הקונה. מוצר סגור שהאריזה שלו נפתחה עלול להידחות.",
+    "amount": null,
+    "url": "https://joyboycomics.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:05:00Z",
+    "last_at": "2027-01-01T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "372a52af6096d000"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal: among the payment methods shown in the site footer.",
+    "he": "PayPal: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+    "amount": null,
+    "url": "https://joyboycomics.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:05:00Z",
+    "last_at": "2027-01-01T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f2efea0c32d1804e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards: among the payment methods shown in the site footer.",
+    "he": "כרטיס אשראי: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+    "amount": null,
+    "url": "https://joyboycomics.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:05:00Z",
+    "last_at": "2027-01-01T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7333ed141d90489e"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna: among the payment methods shown in the site footer.",
+    "he": "Klarna: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+    "amount": null,
+    "url": "https://joyboycomics.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:05:00Z",
+    "last_at": "2027-01-01T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "42b5de556ad2e979"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay: among the payment methods shown in the site footer.",
+    "he": "Apple Pay: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+    "amount": null,
+    "url": "https://joyboycomics.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:05:00Z",
+    "last_at": "2027-01-01T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cebe2b82ae7f8c08"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay: among the payment methods shown in the site footer.",
+    "he": "Google Pay: בין אמצעי התשלום שמוצגים בתחתית האתר.",
+    "amount": null,
+    "url": "https://joyboycomics.it/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:05:00Z",
+    "last_at": "2027-01-01T21:05:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4206be2e18576239"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "5 of 5, 22 reviews",
+    "he": "5 מתוך 5, 22 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/JoyBoy+Comics/@45.047036,9.676907,17z",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:18:00Z",
+    "last_at": "2027-01-01T21:18:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ae4ee98b17d27afb"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Buyers praise careful packing and fast sending. Most reviews call the staff kind and knowledgeable. One buyer's pre-order of two action figures arrived in perfect condition.",
+    "he": "קונים משבחים אריזה קפדנית ושליחה מהירה. רוב הביקורות מתארות צוות אדיב ומקצועי. הזמנה מוקדמת של שתי דמויות אקשן הגיעה לקונה אחד במצב מושלם.",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/JoyBoy+Comics/@45.047036,9.676907,17z",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:18:00Z",
+    "last_at": "2027-01-01T21:18:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "6636e8727a5e6ede"
+   }
+  ]
+ }
+}

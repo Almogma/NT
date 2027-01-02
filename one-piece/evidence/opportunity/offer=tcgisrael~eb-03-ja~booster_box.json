@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:tcgisrael/eb-03-ja/booster_box",
+ "title": {
+  "en": "EB-03 booster box at TCGisrael",
+  "he": "EB-03 בוקס בוסטרים ב-TCGisrael"
+ },
+ "url": "https://tcgisrael.co.il/products/one-piece-eb-03-heroines-edition-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%9E%D7%94%D7%93%D7%95%D7%A8%D7%AA-%D7%94%D7%92%D7%99%D7%91%D7%95%D7%A8%D7%95%D7%AA-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+ "supplier": "tcgisrael",
+ "product": "eb-03-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:04:52Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-eb-03-heroines-edition-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%9E%D7%94%D7%93%D7%95%D7%A8%D7%AA-%D7%94%D7%92%D7%99%D7%91%D7%95%D7%A8%D7%95%D7%AA-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T13:04:52Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 409.00",
+    "he": null,
+    "amount": {
+     "minor": 40900,
+     "currency": "ILS"
+    },
+    "url": "https://tcgisrael.co.il/products/one-piece-eb-03-heroines-edition-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%9E%D7%94%D7%93%D7%95%D7%A8%D7%AA-%D7%94%D7%92%D7%99%D7%91%D7%95%D7%A8%D7%95%D7%AA-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T13:04:52Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "918ad6b94e650fc5"
+   }
+  ],
+  "title": [
+   {
+    "value": "Heroines Edition בוסטר בוקס",
+    "he": null,
+    "amount": null,
+    "url": "https://tcgisrael.co.il/products/one-piece-eb-03-heroines-edition-booster-box-japanese-%D7%A7%D7%9C%D7%A4%D7%99-%D7%95%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%A7%D7%95%D7%A4%D7%A1%D7%AA-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%9E%D7%94%D7%93%D7%95%D7%A8%D7%AA-%D7%94%D7%92%D7%99%D7%91%D7%95%D7%A8%D7%95%D7%AA-%D7%99%D7%A4%D7%A0%D7%99%D7%AA",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T13:04:52Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9b37fef2bfd629fe"
+   }
+  ]
+ }
+}

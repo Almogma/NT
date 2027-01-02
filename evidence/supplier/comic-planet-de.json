@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "comic-planet-de",
+ "title": {
+  "en": "Comic Planet",
+  "he": "Comic Planet"
+ },
+ "url": "https://www.comicplanet.de/",
+ "supplier": "comic-planet-de",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T10:32:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "The contract is made only when the goods are sent. If the shop's supplier does not deliver, the shop may withdraw and tells the buyer.",
+    "he": "החוזה נכרת רק כשהמוצר נשלח. אם הספק של החנות לא מספק, החנות רשאית לבטל ומודיעה לקונה.",
+    "amount": null,
+    "url": "https://www.comicplanet.de/comic-planet-service/allgemeine-geschaeftsbedingungen/",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "399563bca9368360"
+   }
+  ],
+  "refund": [
+   {
+    "value": "14 days to withdraw, with the refund within 14 days. The buyer pays for the return.",
+    "he": "14 יום לביטול, וההחזר בתוך 14 יום. הקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://www.comicplanet.de/comic-planet-service/allgemeine-geschaeftsbedingungen/",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "8815af2fb8ec8afa"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/comic-planet-service/allgemeine-geschaeftsbedingungen/",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "DHL, Deutsche Post",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/comic-planet-service/allgemeine-geschaeftsbedingungen/",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "f83274f301234a96"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "The PayPal logo is shown on the site.",
+    "he": "הסמל של PayPal מופיע באתר.",
+    "amount": null,
+    "url": "https://www.comicplanet.de/",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2026-12-30T16:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20261230-1623",
+    "confidence": "high",
+    "fingerprint": "e70fc495be3ccf5e"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.4 of 5, 10 reviews",
+    "he": "3.4 מתוך 5, 10 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.comicplanet.de",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "7fd45f090c4d429d"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping and good packing. Two buyers claim that orders did not arrive. The claims are not confirmed. Slow or missing answers from support. One buyer also claims that a price went up during the order. The claims are not confirmed.",
+    "he": "משלוח מהיר ואריזה טובה. שני קונים טוענים שהזמנות לא הגיעו. הטענות לא אומתו. תשובות איטיות או חסרות משירות הלקוחות. קונה אחד טוען גם שמחיר עלה במהלך ההזמנה. הטענות לא אומתו.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.comicplanet.de",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "medium",
+    "fingerprint": "57ed1d798c227521"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.97 of 5, 35,518 reviews",
+    "he": "4.97 מתוך 5, 35,518 ביקורות",
+    "amount": null,
+    "url": "https://www.trustami.com/review/comic-planet-gmbh-cokg-rating",
+    "excerpt": null,
+    "first_at": "2026-12-31T10:32:00Z",
+    "last_at": "2026-12-31T10:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1023",
+    "last_run": "research-20261231-1023",
+    "confidence": "high",
+    "fingerprint": "27b94d2697fcba60"
+   }
+  ]
+ }
+}

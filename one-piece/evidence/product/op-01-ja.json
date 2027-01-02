@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-01-ja",
+ "title": {
+  "en": "OP-01 Booster Pack Romance Dawn",
+  "he": "OP-01 Booster Pack Romance Dawn"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/boosters/op01.php",
+ "supplier": null,
+ "product": "op-01-ja",
+ "unit": null,
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-01",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fcc2d9f1afa486f2"
+   }
+  ],
+  "name": [
+   {
+    "value": "Booster Pack Romance Dawn",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2049026ec192bc82"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2022-07-22",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/boosters/op01.php",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "591a2bdce7ed1afb"
+   }
+  ]
+ }
+}

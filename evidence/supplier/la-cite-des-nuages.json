@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "la-cite-des-nuages",
+ "title": {
+  "en": "La Cité des Nuages",
+  "he": "La Cité des Nuages"
+ },
+ "url": "https://www.lacitedesnuages.be/",
+ "supplier": "la-cite-des-nuages",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T07:51:50Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "If the supplier sends less, orders are first cut to one per customer. A cancelled pre-order is refunded in full.",
+    "he": "אם הספק שולח פחות, ההזמנות מצטמצמות קודם ליחידה אחת ללקוח. הזמנה מוקדמת שהחנות מבטלת מוחזרת במלואה.",
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/fr/faq?category_id=6",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b73771196916c500"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "A pre-order takes a deposit, usually about 10%, or the full amount. The balance is due within 12 days of the arrival notice.",
+    "he": "בהזמנה מוקדמת משלמים מקדמה, בדרך כלל כ-10%, או את הסכום המלא. את היתרה משלמים תוך 12 יום מההודעה שהמוצר הגיע.",
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/fr/faq?category_id=6",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1ea92b1e6bd8c1c7"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A customer who cancels a pre-order loses the deposit.",
+    "he": "לקוח שמבטל הזמנה מוקדמת מאבד את המקדמה.",
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/fr/faq?category_id=6",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "28c1e51588e77b8c"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If a pre-order is more than two quarters late, the customer can ask for the deposit back.",
+    "he": "אם הזמנה מוקדמת מתעכבת יותר משני רבעונים, הלקוח יכול לבקש את המקדמה בחזרה.",
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/fr/faq?category_id=6",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:12:10Z",
+    "last_at": "2026-12-27T00:12:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a8143a2b8c70776f"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/en/delivery",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Delivery to Israel by Colissimo: EUR 35 up to 1 kg, EUR 41 from 1 to 2 kg.",
+    "he": "משלוח לישראל ב-Colissimo: ‏35 אירו עד 1 ק\"ג, ‏41 אירו מ-1 עד 2 ק\"ג.",
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/en/delivery",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "17d5b744b3553ef3"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/en/delivery",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/fr/faq/paiements-promotions",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and American Express.",
+    "he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/fr/faq/paiements-promotions",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2f28300a3a19351"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank transfer.",
+    "he": "מקבלת העברה בנקאית.",
+    "amount": null,
+    "url": "https://www.lacitedesnuages.be/fr/faq/paiements-promotions",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:03:00Z",
+    "last_at": "2026-12-27T00:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f0745a8ab2853d02"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.9 of 5, 3,301 reviews",
+    "he": "4.9 מתוך 5, 3,301 ביקורות",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/www.lacitedesnuages.be",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:12:10Z",
+    "last_at": "2026-12-27T07:51:50Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "135aff40981a17fa"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Many buyers describe fast delivery. Many buyers praise the packing, mostly of figures. Several buyers say their pre-orders arrived and that the shop kept them informed. Most wrote about figures. A few buyers say products and pre-orders came later than announced. None of them wrote that a pre-order never came. One buyer says that members come first and that it is unclear who gets limited products. One buyer says orders were cancelled after a dispute over a review. The shop answers that it refunded everything and ended the relationship. One buyer got a pre-order deposit back only after insisting on the law.",
+    "he": "קונים רבים מתארים משלוח מהיר. קונים רבים משבחים את האריזה, בעיקר של פסלונים. כמה קונים כותבים שההזמנות המוקדמות הגיעו ושהחנות עדכנה אותם. רובם כתבו על פסלונים. כמה קונים כותבים שמוצרים והזמנות מוקדמות הגיעו מאוחר מהמועד שפורסם. אף אחד מהם לא כתב שהזמנה מוקדמת לא הגיעה. קונה אחד כותב שחברי המועדון קודמים ושלא ברור מי מקבל מוצרים מוגבלים. קונה אחד כותב שהזמנות בוטלו אחרי ויכוח על ביקורת. החנות משיבה שהחזירה את כל הכסף והפסיקה למכור לו. קונה אחד קיבל בחזרה מקדמה על הזמנה מוקדמת רק אחרי שעמד על זכותו לפי החוק.",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/www.lacitedesnuages.be",
+    "excerpt": null,
+    "first_at": "2026-12-27T07:51:50Z",
+    "last_at": "2026-12-27T07:51:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b183129470e49dcc"
+   },
+   {
+    "value": "Many buyers describe fast delivery. Many buyers praise the packing, mostly of figures. Several buyers say their pre-orders arrived and that the shop kept them informed. Most wrote about figures. Some buyers say pre-orders came later than announced. One buyer says that members come first and that it is unclear who gets limited products. One buyer says orders were cancelled after a dispute over a review. The shop answers that it refunded everything and ended the relationship. One buyer got a pre-order deposit back only after insisting on the law.",
+    "he": "קונים רבים מתארים משלוח מהיר. קונים רבים משבחים את האריזה, בעיקר של פסלונים. כמה קונים כותבים שההזמנות המוקדמות הגיעו ושהחנות עדכנה אותם. רובם כתבו על פסלונים. חלק מהקונים כותבים שהזמנות מוקדמות הגיעו מאוחר מהמועד שפורסם. קונה אחד כותב שחברי המועדון קודמים ושלא ברור מי מקבל מוצרים מוגבלים. קונה אחד כותב שהזמנות בוטלו אחרי ויכוח על ביקורת. החנות משיבה שהחזירה את כל הכסף והפסיקה למכור לו. קונה אחד קיבל בחזרה מקדמה על הזמנה מוקדמת רק אחרי שעמד על זכותו לפי החוק.",
+    "amount": null,
+    "url": "https://fr.trustpilot.com/review/www.lacitedesnuages.be",
+    "excerpt": null,
+    "first_at": "2026-12-27T00:12:10Z",
+    "last_at": "2026-12-27T00:12:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "4c162b4282ceeecc"
+   }
+  ]
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "phd",
+ "title": {
+  "en": "PHD Games",
+  "he": "PHD Games"
+ },
+ "url": "https://www.phdgames.com/",
+ "supplier": "phd",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T04:27:50Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "Accounts are for retail stores with a sales tax certificate. An account expires after six months without an order.",
+    "he": "החשבונות מיועדים לחנויות עם אישור מס מכירה. חשבון נסגר אחרי שישה חודשים בלי הזמנה.",
+    "amount": null,
+    "url": "https://www.phdgames.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "fe0024e688f57965"
+   },
+   {
+    "value": "New gaming account applications are paused; when resumed, only brick-and-mortar retailers will be opened.",
+    "he": "בקשות לחשבונות משחקים חדשים מושהות כרגע; כשיחודשו ייפתחו חשבונות רק לחנויות פיזיות.",
+    "amount": null,
+    "url": "https://www.phdgames.com/open-an-account-with-phd/",
+    "excerpt": "NOT currently considering applications for new gaming or sports accounts",
+    "first_at": "2026-12-23T19:53:06Z",
+    "last_at": "2026-12-23T19:53:06Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c77de6e8d82fa2f4"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.phdgames.com/",
+    "excerpt": "we're a two-day ship to most of the U.S.",
+    "first_at": "2026-12-24T07:41:00Z",
+    "last_at": "2026-12-24T07:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ce238674506d3fdb"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.phdgames.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Ground shipping is free from USD 750 out of one warehouse. Every order has a USD 7.50 handling fee.",
+    "he": "משלוח יבשתי חינם מ-750 דולר ממחסן אחד. לכל הזמנה נוספים דמי טיפול של 7.50 דולר.",
+    "amount": null,
+    "url": "https://www.phdgames.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "daa3a192d20358fb"
+   }
+  ],
+  "minimum_order": [
+   {
+    "value": "USD 400 for games.",
+    "he": "400 דולר למשחקים.",
+    "amount": null,
+    "url": "https://www.phdgames.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b7e009491e45365b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "New accounts must be set up with a credit card. Payment terms are given only after a review.",
+    "he": "חשבון חדש נפתח עם כרטיס אשראי. תנאי אשראי ניתנים רק אחרי בדיקה.",
+    "amount": null,
+    "url": "https://www.phdgames.com/faqs/",
+    "excerpt": null,
+    "first_at": "2026-12-26T04:27:50Z",
+    "last_at": "2026-12-26T04:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "32bd28c327377dbc"
+   }
+  ]
+ }
+}

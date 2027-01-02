@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "popiece-il",
+ "title": {
+  "en": "Popiece (פופיס)",
+  "he": "Popiece (פופיס)"
+ },
+ "url": "https://popiece.co.il/",
+ "supplier": "popiece-il",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T12:55:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Sealed items can be cancelled within 14 days of delivery, less 5% or ILS 100, whichever is lower.",
+    "he": "אפשר לבטל מוצר סגור תוך 14 יום מהקבלה, בניכוי 5% או 100 ש\"ח, הנמוך מביניהם.",
+    "amount": null,
+    "url": "https://popiece.co.il/privacy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "57c17da7ba321ae0"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://popiece.co.il/privacy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "ILS 35 per order.",
+    "he": "35 ש\"ח להזמנה.",
+    "amount": null,
+    "url": "https://popiece.co.il/privacy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "62b7130a8cc7f0a2"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "3 to 6 business days from payment approval.",
+    "he": "3 עד 6 ימי עסקים מאישור התשלום.",
+    "amount": null,
+    "url": "https://popiece.co.il/privacy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4cca80b2ecc30f5b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://popiece.co.il/privacy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:00Z",
+    "last_at": "2026-12-24T11:34:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds are paid within 14 days of the cancellation notice, to the same payment method.",
+    "he": "ההחזר משולם תוך 14 יום מהודעת הביטול, לאותו אמצעי תשלום.",
+    "amount": null,
+    "url": "https://popiece.co.il/privacy/",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9cb9e0c83d883876"
+   }
+  ]
+ }
+}

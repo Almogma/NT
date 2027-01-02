@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mystic-card-vault",
+ "title": {
+  "en": "Mystic Card Vault",
+  "he": "Mystic Card Vault"
+ },
+ "url": "https://mysticcardvault.com/",
+ "supplier": "mystic-card-vault",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T10:27:50Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A request to cancel a pre-order is decided case by case, with no promise of a refund.",
+    "he": "בקשה לבטל הזמנה מוקדמת נבחנת לגופה, בלי הבטחה להחזר.",
+    "amount": null,
+    "url": "https://mysticcardvault.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-22T08:49:00Z",
+    "last_at": "2026-12-22T08:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eeee470edfa0d7bf"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A buyer who cancels may get back only half of the payment.",
+    "he": "קונה שמבטל עלול לקבל בחזרה רק חצי מהתשלום.",
+    "amount": null,
+    "url": "https://mysticcardvault.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:19:00Z",
+    "last_at": "2026-12-29T10:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "96f4c9d1df0dc750"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://mysticcardvault.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:19:00Z",
+    "last_at": "2026-12-29T10:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://mysticcardvault.com/",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:27:50Z",
+    "last_at": "2026-12-29T10:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://mysticcardvault.com/",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:27:50Z",
+    "last_at": "2026-12-29T10:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "risks/identity_not_confirmed": [
+   {
+    "value": "The store gives 426 Logistics Dr, Cheyenne, as its address. A trucking company's page shows that a Walmart distribution center is at that address. No link between the two was found. The company it names, TRICUSITO LLC, was not checked in Wyoming's register. This is a suspicion and not proof.",
+    "he": "החנות מציינת כתובת ב-426 Logistics Dr, Cheyenne. לפי עמוד של חברת הובלות, בכתובת הזאת נמצא מרכז הפצה של Walmart. לא נמצא קשר בין השתיים. החברה שהיא מציינת, TRICUSITO LLC, לא נבדקה במרשם של ויומינג. זה חשד ולא הוכחה.",
+    "amount": null,
+    "url": "https://cretecarrier.com/our-locations/cheyenne-wyoming-distribution-center/",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:27:50Z",
+    "last_at": "2026-12-29T10:27:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "a1e6042c2ace57e3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "op-15-blister-en",
+ "title": {
+  "en": "OP-15 Sleeved Booster Pack Adventure on Kami's Island (OP15-EB04)",
+  "he": "OP-15 Sleeved Booster Pack Adventure on Kami's Island (OP15-EB04)"
+ },
+ "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+ "supplier": null,
+ "product": "op-15-blister-en",
+ "unit": null,
+ "updated_at": "2026-12-24T19:43:10Z",
+ "facts": {
+  "code": [
+   {
+    "value": "OP-15",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "95e5672434ff2b88"
+   }
+  ],
+  "name": [
+   {
+    "value": "Sleeved Booster Pack Adventure on Kami's Island (OP15-EB04)",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bc95d098409f7262"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2026-04-03",
+    "he": null,
+    "amount": null,
+    "url": "https://toywiz.com/one-piece-trading-card-game-adventure-on-kamis-island-sleeved-booster-pack-op-15-english-12-cards/",
+    "excerpt": null,
+    "first_at": "2026-12-24T19:43:10Z",
+    "last_at": "2026-12-24T19:43:10Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "df8dc701db3fb7ae"
+   }
+  ]
+ }
+}

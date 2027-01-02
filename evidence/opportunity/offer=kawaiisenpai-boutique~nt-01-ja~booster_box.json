@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:kawaiisenpai-boutique/nt-01-ja/booster_box",
+ "title": {
+  "en": "NT-01 booster box at KawaiiSenpaiBoutique",
+  "he": "NT-01 בוקס בוסטרים ב-KawaiiSenpaiBoutique"
+ },
+ "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-jap",
+ "supplier": "kawaiisenpai-boutique",
+ "product": "nt-01-ja",
+ "unit": "booster_box",
+ "updated_at": "2027-01-02T10:28:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-jap",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 75.00",
+    "he": null,
+    "amount": {
+     "minor": 7500,
+     "currency": "EUR"
+    },
+    "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-jap",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "5108899c08f8ad3c"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Bandai NT01 Booster Box JAP (Preorder Luglio 2027)",
+    "he": null,
+    "amount": null,
+    "url": "https://kawaiisenpaiboutique.com/products/naruto-bandai-nc01-booster-box-jap",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "c41ae58fcf54ad47"
+   }
+  ]
+ }
+}

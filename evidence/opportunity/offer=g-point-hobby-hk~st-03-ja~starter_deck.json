@@ -1,0 +1,93 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:g-point-hobby-hk/st-03-ja/starter_deck",
+ "title": {
+  "en": "ST-03 starter deck at G Point",
+  "he": "ST-03 חפיסת התחלה ב-G Point"
+ },
+ "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/5883593811165184",
+ "supplier": "g-point-hobby-hk",
+ "product": "st-03-ja",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-30T10:29:28.023956Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/5883593811165184",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T10:29:28.023956Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "HKD 99.00",
+    "he": null,
+    "amount": {
+     "minor": 9900,
+     "currency": "HKD"
+    },
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/5883593811165184",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T10:29:28.023956Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "e65618fd8fde5c61"
+   }
+  ],
+  "title": [
+   {
+    "value": "Bandai NARUTO CARD GAME Starter Deck 火影忍者 卡牌遊戲 起始卡組 -我愛羅- [ST-03] (行版) Gaara",
+    "he": null,
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/5883593811165184",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:28:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1023",
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "424c66553076b46e"
+   },
+   {
+    "value": "Starter Deck -我愛羅- [ST-03] (行版)",
+    "he": null,
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$99)-(%E7%B8%BD%E5%83%B9-$99)-Bandai-NARUTO-CARD-G/5883593811165184",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-0423",
+    "last_run": "research-20261230-0423",
+    "confidence": "low",
+    "fingerprint": "3c2e9f89cbd709cd"
+   }
+  ]
+ }
+}

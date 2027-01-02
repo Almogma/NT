@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:green-gate-hobbies/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Green Gate Hobbies",
+  "he": "NT-01 בוקס בוסטרים ב-Green Gate Hobbies"
+ },
+ "url": "https://shop.greengatehobbies.com/products/pre-order-naruto-card-game-japanese-nt-01-enter-naruto-uzumaki-booster-box-24-packs-est-arrival-jun-25",
+ "supplier": "green-gate-hobbies",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://shop.greengatehobbies.com/products/pre-order-naruto-card-game-japanese-nt-01-enter-naruto-uzumaki-booster-box-24-packs-est-arrival-jun-25",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "sawadeekard-sg",
+ "title": {
+  "en": "Sawadeekard",
+  "he": "Sawadeekard"
+ },
+ "url": "https://sawadeekard.com/",
+ "supplier": "sawadeekard-sg",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T18:25:00Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The NT-01 waiting list takes SGD 20, counted toward the price; the rest is due only once a box is allocated.",
+    "he": "רשימת ההמתנה ל-NT-01 עולה 20 דולר סינגפורי על חשבון המחיר, והיתרה משולמת רק אחרי שהוקצה בוקס.",
+    "amount": null,
+    "url": "https://sawadeekard.com/products/eng-naruto-card-game-enter-naruto-uzumaki-nt01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-31T18:08:00Z",
+    "last_at": "2026-12-31T18:08:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e45617eae8e3df6b"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order generally cannot be cancelled for a change of mind.",
+    "he": "בדרך כלל אי אפשר לבטל הזמנה מוקדמת בגלל שינוי דעה.",
+    "amount": null,
+    "url": "https://sawadeekard.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T18:08:00Z",
+    "last_at": "2026-12-31T18:08:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "beaf17d129320ad8"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If the shop cannot supply a pre-order, it refunds it in full.",
+    "he": "אם החנות לא יכולה לספק הזמנה מוקדמת, היא מחזירה את מלוא הסכום.",
+    "amount": null,
+    "url": "https://sawadeekard.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T18:08:00Z",
+    "last_at": "2026-12-31T18:08:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "8951160f0a5a234f"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://sawadeekard.com/pages/shipping-policy-global",
+    "excerpt": null,
+    "first_at": "2026-12-31T18:08:00Z",
+    "last_at": "2026-12-31T18:08:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Shows card logos (Visa, Mastercard, American Express) at the foot of its pages.",
+    "he": "מציגה סמלי כרטיסי אשראי (Visa, ‏Mastercard, ‏American Express) בתחתית העמודים.",
+    "amount": null,
+    "url": "https://sawadeekard.com/products/eng-naruto-card-game-enter-naruto-uzumaki-nt01-booster-box",
+    "excerpt": null,
+    "first_at": "2026-12-31T18:08:00Z",
+    "last_at": "2026-12-31T18:08:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "29244c7fa92f35f1"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Accepts PayNow and bank transfer.",
+    "he": "מקבלת PayNow והעברה בנקאית.",
+    "amount": null,
+    "url": "https://sawadeekard.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T18:08:00Z",
+    "last_at": "2026-12-31T18:08:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "10de4a9cbd29ca75"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "5 of 5, 135 reviews",
+    "he": "5 מתוך 5, 135 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/Sawadeekard+Singapore",
+    "excerpt": null,
+    "first_at": "2026-12-31T18:25:00Z",
+    "last_at": "2026-12-31T18:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "98e5369c2c2378ff"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Buyers praise fast delivery. Buyers praise the packing. A One Piece OP-17 pre-order is described as fulfilled.",
+    "he": "קונים משבחים משלוח מהיר. קונים משבחים את האריזה. הזמנה מוקדמת של One Piece OP-17 מתוארת ככזו שסופקה.",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/Sawadeekard+Singapore",
+    "excerpt": null,
+    "first_at": "2026-12-31T18:25:00Z",
+    "last_at": "2026-12-31T18:25:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "07ca6ffbe7082f7e"
+   }
+  ]
+ }
+}

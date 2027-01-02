@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mayener-fantasyland",
+ "title": {
+  "en": "Mayener Fantasyland",
+  "he": "Mayener Fantasyland"
+ },
+ "url": "https://mayener-fantasyland.de/",
+ "supplier": "mayener-fantasyland",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T08:54:50Z",
+ "facts": {
+  "reviews/trustpilot": [
+   {
+    "value": "4.2 of 5, 6 reviews",
+    "he": "4.2 מתוך 5, 6 ביקורות",
+    "amount": null,
+    "url": "https://de.trustpilot.com/review/mayener-fantasyland.de",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0d2588b75316aced"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers call the staff friendly and helpful. Buyers praise fast shipping and careful packing.",
+    "he": "קונים כותבים שהצוות אדיב ועוזר. קונים משבחים משלוח מהיר ואריזה קפדנית.",
+    "amount": null,
+    "url": "https://de.trustpilot.com/review/mayener-fantasyland.de",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "545267eec069979b"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.97 of 5, 17 reviews",
+    "he": "4.97 מתוך 5, 17 ביקורות",
+    "amount": null,
+    "url": "https://www.shopauskunft.de/review/mayener-fantasyland.de",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7ed5f2458e2f09cc"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Buyers mention same-day dispatch.",
+    "he": "קונים מזכירים שליחה באותו יום.",
+    "amount": null,
+    "url": "https://www.shopauskunft.de/review/mayener-fantasyland.de",
+    "excerpt": null,
+    "first_at": "2026-12-26T08:54:50Z",
+    "last_at": "2026-12-26T08:54:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f0fbf0bc1cf20373"
+   }
+  ]
+ }
+}

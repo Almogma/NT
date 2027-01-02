@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "importpokecoree-fr",
+ "title": {
+  "en": "Importpokecorée",
+  "he": "Importpokecorée"
+ },
+ "url": "https://importpokecoree.com/",
+ "supplier": "importpokecoree-fr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T09:29:14Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A confirmed pre-order that the buyer cancels is refunded at 70%.",
+    "he": "הזמנה מוקדמת מאושרת שהקונה מבטל מוחזרת ב-70%.",
+    "amount": null,
+    "url": "https://importpokecoree.com/conditions-generales-de-vente/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "21c6c54c8c8a0781"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A 5% restocking fee is taken from refunds on returned goods.",
+    "he": "מההחזר על סחורה שמוחזרת יורדת עמלה של 5%.",
+    "amount": null,
+    "url": "https://importpokecoree.com/conditions-generales-de-vente/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "186432e0103eda7b"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://importpokecoree.com/faq/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "The dates of pre-orders are estimates, and an order goes out only when all of it is in stock. For Asian card products the shop may change the price until it ships.",
+    "he": "תאריכי ההזמנות המוקדמות הם הערכה, וההזמנה יוצאת רק כשכולה במלאי. במוצרי קלפים מאסיה החנות יכולה לשנות את המחיר עד המשלוח.",
+    "amount": null,
+    "url": "https://importpokecoree.com/conditions-generales-de-vente/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "eae531ec44f90b68"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://importpokecoree.com/faq/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://importpokecoree.com/faq/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods the shop lists.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://importpokecoree.com/faq/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb82471c2ba370fd"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods the shop lists.",
+    "he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://importpokecoree.com/faq/",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "05e17556473e23e9"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "5 of 5, 708 reviews",
+    "he": "5 מתוך 5, 708 ביקורות",
+    "amount": null,
+    "url": "https://www.trustindex.io/reviews/importpokecoree.com",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d6bb63d9710f0a2d"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "Buyers praise careful packing. Buyers describe parcels that arrived on time.",
+    "he": "קונים משבחים אריזה קפדנית. קונים מתארים חבילות שהגיעו בזמן.",
+    "amount": null,
+    "url": "https://www.trustindex.io/reviews/importpokecoree.com",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "35b3b724277cc46f"
+   }
+  ]
+ }
+}

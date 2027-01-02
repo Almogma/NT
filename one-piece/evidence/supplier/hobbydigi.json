@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "hobbydigi",
+ "title": {
+  "en": "HobbyDigi",
+  "he": "HobbyDigi"
+ },
+ "url": "https://www.hobbydigi.com/",
+ "supplier": "hobbydigi",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T16:29:00Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/shipping-and-delivery",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   },
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbydigi.com/",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:26:00Z",
+    "last_at": "2026-12-23T22:26:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "2.5 of 5, 5 reviews",
+    "he": "2.5 מתוך 5, 5 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.hobbydigi.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "93f9dae5b8bea61c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Paid orders that did not arrive, or waited long for stock. No refund for goods that never came. A cancellation was not possible and support did not answer.",
+    "he": "הזמנות ששולמו ולא הגיעו, או חיכו זמן רב למלאי. לא ניתן החזר על מוצר שלא הגיע. אי אפשר היה לבטל, והתמיכה לא ענתה.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/www.hobbydigi.com",
+    "excerpt": null,
+    "first_at": "2026-12-25T04:31:42Z",
+    "last_at": "2026-12-25T04:31:42Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "3db41c17a844054d"
+   }
+  ],
+  "allocation": [
+   {
+    "value": "If supply falls short, orders are filled in the order they came, one per person, and the rest are refunded in full.",
+    "he": "אם המלאי לא מספיק, ההזמנות מסופקות לפי הסדר, אחת לאדם, והשאר מקבלים החזר מלא.",
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-extra-3-cashback-when-fully-refunded",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3c1a713f33323426"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A buyer who cancels a pre-order pays 30% of the price plus HK$5. A full refund is possible if the release is delayed by more than 12 months.",
+    "he": "קונה שמבטל הזמנה מוקדמת משלם 30% מהמחיר ועוד 5 דולר הונג קונגי. אפשר לקבל החזר מלא אם ההשקה נדחית ביותר מ-12 חודשים.",
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/tcg/game/naruto-card-game/japanese-ver-bandai-naruto-card-game-card-game-booster-pack-nt01-enter-naruto-uzumaki-ctn-of-12-boxes-extra-3-cashback-when-fully-refunded",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c4a7d474f94dcfcb"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Problems must be reported within 7 days. Japanese editions cannot be returned.",
+    "he": "על בעיה צריך לדווח תוך 7 ימים. מוצרים במהדורה יפנית אי אפשר להחזיר.",
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/return-and-exchange-policy",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b107894689ba1562"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "SF Express",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/shipping-and-delivery",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e79999f757635348"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/shipping-and-delivery",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "The page speaks of paying by bank transfer, without fees to the shop.",
+    "he": "הדף מתייחס לתשלום בהעברה בנקאית, בלי עמלה על חשבון החנות.",
+    "amount": null,
+    "url": "https://www.hobbydigi.com/zh_hant_hk/return-and-exchange-policy",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bd1744fd19213cf0"
+   }
+  ]
+ }
+}

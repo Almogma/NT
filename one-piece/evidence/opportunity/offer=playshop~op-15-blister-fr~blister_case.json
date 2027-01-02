@@ -1,0 +1,137 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:playshop/op-15-blister-fr/blister_case",
+ "title": {
+  "en": "OP-15 case of blisters at PlayShop",
+  "he": "OP-15 קייס בליסטרים ב-PlayShop"
+ },
+ "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+ "supplier": "playshop",
+ "product": "op-15-blister-fr",
+ "unit": "blister_case",
+ "updated_at": "2027-01-02T17:41:10.177643Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:52:38.089044Z",
+    "last_at": "2027-01-02T17:41:10.177643Z",
+    "times": 9,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 179.00, availability OutOfStock",
+    "run": "github:52733485099.1",
+    "last_run": "github:53333363598.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:40:39Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 179.00",
+    "he": null,
+    "amount": {
+     "minor": 17900,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-31T05:22:20.270651Z",
+    "last_at": "2027-01-02T17:41:10.177643Z",
+    "times": 8,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 179.00, availability OutOfStock",
+    "run": "github:52907231912.1",
+    "last_run": "github:53333363598.1",
+    "confidence": "medium",
+    "fingerprint": "0b8510389b6b865a"
+   },
+   {
+    "value": "EUR 178.00",
+    "he": null,
+    "amount": {
+     "minor": 17800,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-30T10:52:38.089044Z",
+    "last_at": "2026-12-30T10:52:38.089044Z",
+    "times": 1,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "run": "github:52733485099.1",
+    "last_run": "github:52733485099.1",
+    "confidence": "medium",
+    "fingerprint": "732fcbe81af1497e"
+   },
+   {
+    "value": "EUR 176.00",
+    "he": null,
+    "amount": {
+     "minor": 17600,
+     "currency": "EUR"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:40:39Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "69fe4de716f224f9"
+   }
+  ],
+  "title": [
+   {
+    "value": "Case Blister - Aventure sur l'Île de Dieu / OP15-EB04",
+    "he": null,
+    "amount": null,
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:13:00Z",
+    "last_at": "2026-12-24T13:40:39Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "e42306cd937aa8cf"
+   }
+  ]
+ }
+}

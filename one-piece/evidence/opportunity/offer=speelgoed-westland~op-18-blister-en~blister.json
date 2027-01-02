@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:speelgoed-westland/op-18-blister-en/blister",
+ "title": {
+  "en": "OP-18 blister at Speelgoed Westland",
+  "he": "OP-18 בליסטר ב-Speelgoed Westland"
+ },
+ "url": "https://speelgoedwestland.nl/products/one-piece-card-game-op18-the-dominance-of-god-sleeved-booster",
+ "supplier": "speelgoed-westland",
+ "product": "op-18-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-30T09:12:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://speelgoedwestland.nl/products/one-piece-card-game-op18-the-dominance-of-god-sleeved-booster",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 6.99",
+    "he": null,
+    "amount": {
+     "minor": 699,
+     "currency": "EUR"
+    },
+    "url": "https://speelgoedwestland.nl/products/one-piece-card-game-op18-the-dominance-of-god-sleeved-booster",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bc63c4ec9867a8f0"
+   }
+  ]
+ }
+}

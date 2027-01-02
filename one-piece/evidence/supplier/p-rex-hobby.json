@@ -1,0 +1,320 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "p-rex-hobby",
+ "title": {
+  "en": "P-Rex Hobby",
+  "he": "P-Rex Hobby"
+ },
+ "url": "https://www.prexhobby.com/",
+ "supplier": "p-rex-hobby",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Subscribers get the purchase link by email, and units go to whoever pays first.",
+    "he": "הקישור לרכישה נשלח למנויים במייל, והיחידות הולכות למי שמשלם ראשון.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "excerpt": "units go to whoever completes checkout first",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "adc938e8bc5ba504"
+   }
+  ],
+  "deposit": [
+   {
+    "value": "Most card releases take a 5% deposit, with the balance charged on arrival.",
+    "he": "ברוב השקות הקלפים משלמים מקדמה של 5%, והיתרה נגבית כשהמוצר מגיע.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "694f9f42b7f79414"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Card pre-orders are final sale. If supply falls short, everything is refunded.",
+    "he": "הזמנה מוקדמת של קלפים היא סופית. אם האספקה לא מספיקה, הכול מוחזר.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f65e0070eda3871a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.prexhobby.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:54:00Z",
+    "last_at": "2026-12-23T02:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:54:00Z",
+    "last_at": "2026-12-23T02:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:54:00Z",
+    "last_at": "2026-12-23T02:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/products/naruto-cg-nt-01-enter-naruto-uzumaki-booster",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:54:00Z",
+    "last_at": "2026-12-23T02:54:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.1 of 5, 5 reviews",
+    "he": "4.1 מתוך 5, 5 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/prexhobby.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:21:00Z",
+    "last_at": "2026-12-23T23:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "46498a18f8d3db2a"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast shipping. Careful packaging. Quick answers.",
+    "he": "משלוח מהיר. אריזה קפדנית. מענה מהיר.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/prexhobby.com",
+    "excerpt": null,
+    "first_at": "2026-12-23T23:21:00Z",
+    "last_at": "2026-12-23T23:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c4a7971baa56f57e"
+   }
+  ],
+  "allocation_terms/basis": [
+   {
+    "value": "Subscribing does not guarantee an allocation. Card releases open to subscribers only until the shop's allocation is confirmed.",
+    "he": "הרשמה לא מבטיחה הקצאה. מוצרי קלפים פתוחים לנרשמים בלבד עד שההקצאה של החנות מאושרת.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "excerpt": "Subscribing does not guarantee an allocation.",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "10096b1708ba6226"
+   }
+  ],
+  "allocation_terms/guaranteed": [
+   {
+    "value": "Subscribing does not guarantee an allocation. Card releases open to subscribers only until the shop's allocation is confirmed.",
+    "he": "הרשמה לא מבטיחה הקצאה. מוצרי קלפים פתוחים לנרשמים בלבד עד שההקצאה של החנות מאושרת.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "excerpt": "Subscribing does not guarantee an allocation.",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "10096b1708ba6226"
+   }
+  ],
+  "allocation_terms/refund_if_cut": [
+   {
+    "value": "A card pre-order that cannot be filled is cancelled, and its deposit is refunded in full.",
+    "he": "הזמנת קלפים שאי אפשר למלא מתבטלת, והמקדמה מוחזרת במלואה.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "excerpt": "Any order we cannot fill is cancelled and the deposit is refunded in full.",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "71af7e661ea77ef1"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "Card pre-orders are final sale. If supply falls short, everything is refunded.",
+    "he": "הזמנה מוקדמת של קלפים היא סופית. אם האספקה לא מספיקה, הכול מוחזר.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f65e0070eda3871a"
+   }
+  ],
+  "allocation_terms/deposit": [
+   {
+    "value": "The deposit is returned if the shop cannot supply, but not if the buyer cancels.",
+    "he": "המקדמה מוחזרת אם החנות לא מספקת, אבל לא אם הקונה מבטל.",
+    "amount": null,
+    "url": "https://www.prexhobby.com/pages/pre-order-policy",
+    "excerpt": "A deposit is not refunded if you cancel.",
+    "first_at": "2026-12-24T06:44:00Z",
+    "last_at": "2026-12-24T06:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5e65906894a7da9b"
+   }
+  ]
+ }
+}

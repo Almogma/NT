@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "dragon-world-cz",
+ "title": {
+  "en": "Dragon World Store",
+  "he": "Dragon World Store"
+ },
+ "url": "https://dragon-world.store/",
+ "supplier": "dragon-world-cz",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T04:29:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order is not binding and not guaranteed. If the distributor does not deliver, it is cancelled and the money is returned. The price may change, and the buyer may then cancel.",
+    "he": "הזמנה מוקדמת לא מחייבת ולא מובטחת. אם המפיץ לא מספק, היא מתבטלת והכסף חוזר. המחיר יכול להשתנות, ואז הקונה רשאי לבטל.",
+    "amount": null,
+    "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "71ae7d917444feea"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Consumers can withdraw within 14 days of delivery and pay for sending the goods back.",
+    "he": "צרכנים יכולים לבטל תוך 14 יום מהמסירה, ומשלמים על המשלוח חזרה.",
+    "amount": null,
+    "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0893f73e792c3d8a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "The terms allow payment by card.",
+    "he": "לפי התקנון אפשר לשלם בכרטיס.",
+    "amount": null,
+    "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7d66b4134e3fcda1"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "The terms allow a bank transfer.",
+    "he": "לפי התקנון אפשר לשלם בהעברה בנקאית.",
+    "amount": null,
+    "url": "https://dragon-world.store/vseobecne-obchodni-podminky/",
+    "excerpt": null,
+    "first_at": "2026-12-29T04:29:00Z",
+    "last_at": "2026-12-29T04:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c72b36af94012cbe"
+   }
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "funny-pop-box-pt",
+ "title": {
+  "en": "Funny Pop Box",
+  "he": "Funny Pop Box"
+ },
+ "url": "https://funnypopbox.com/",
+ "supplier": "funny-pop-box-pt",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-01T21:41:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order is paid in full at checkout.",
+    "he": "הזמנה מוקדמת משולמת במלואה בקופה.",
+    "amount": null,
+    "url": "https://funnypopbox.com/product/pre-order-naruto-card-game-nt-01-booster-box-english/",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:41:00Z",
+    "last_at": "2027-01-01T21:41:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3dfbd9a768d6f8a7"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "The shop may refuse to cancel a pre-order, and may deduct payment fees from a refund.",
+    "he": "החנות רשאית לסרב לבטל הזמנה מוקדמת, ולנכות מההחזר עמלות תשלום.",
+    "amount": null,
+    "url": "https://funnypopbox.com/shipping-returns",
+    "excerpt": null,
+    "first_at": "2027-01-01T10:42:00Z",
+    "last_at": "2027-01-01T10:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d400dbb34304df64"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are accepted within 14 days of delivery, unused and in the original packaging. The buyer pays for the return.",
+    "he": "אפשר להחזיר תוך 14 ימים מהמסירה, בלי שימוש ובאריזה המקורית. הקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://funnypopbox.com/shipping-returns",
+    "excerpt": null,
+    "first_at": "2027-01-01T10:42:00Z",
+    "last_at": "2027-01-01T10:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "518cac9c22f59627"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://funnypopbox.com/shipping-returns",
+    "excerpt": null,
+    "first_at": "2027-01-01T10:42:00Z",
+    "last_at": "2027-01-01T10:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Pre-orders are expected to ship about 2 to 3 weeks after release.",
+    "he": "הזמנות מוקדמות אמורות להישלח כשבועיים עד שלושה אחרי היציאה.",
+    "amount": null,
+    "url": "https://funnypopbox.com/shipping-returns",
+    "excerpt": null,
+    "first_at": "2027-01-01T10:42:00Z",
+    "last_at": "2027-01-01T10:42:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d4cf3de4c315886b"
+   }
+  ]
+ }
+}

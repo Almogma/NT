@@ -1,0 +1,98 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:victory-road-collections/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Victory Road Collections",
+  "he": "NT-01 בוקס בוסטרים ב-Victory Road Collections"
+ },
+ "url": "https://victoryroadcollections.com/products/template-do-not-list-naruto-tcg-box-copy",
+ "supplier": "victory-road-collections",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2027-01-02T17:45:03.535462Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://victoryroadcollections.com/products/template-do-not-list-naruto-tcg-box-copy",
+    "excerpt": null,
+    "first_at": "2026-12-27T09:46:53.424020Z",
+    "last_at": "2027-01-02T17:45:03.535462Z",
+    "times": 27,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 179.99, availability OutOfStock",
+    "run": "github:52090176944.1",
+    "last_run": "github:53333929798.1",
+    "confidence": "medium",
+    "fingerprint": "275b30430eadfb79"
+   },
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://victoryroadcollections.com/products/template-do-not-list-naruto-tcg-box-copy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 179.99",
+    "he": null,
+    "amount": {
+     "minor": 17999,
+     "currency": "USD"
+    },
+    "url": "https://victoryroadcollections.com/products/template-do-not-list-naruto-tcg-box-copy",
+    "excerpt": null,
+    "first_at": "2026-12-27T09:46:53.424020Z",
+    "last_at": "2027-01-02T17:45:03.535462Z",
+    "times": 27,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 179.99, availability OutOfStock",
+    "run": "github:52090176944.1",
+    "last_run": "github:53333929798.1",
+    "confidence": "medium",
+    "fingerprint": "b2bea960bde07ff5"
+   },
+   {
+    "value": "USD 179.99",
+    "he": null,
+    "amount": {
+     "minor": 17999,
+     "currency": "USD"
+    },
+    "url": "https://victoryroadcollections.com/products/template-do-not-list-naruto-tcg-box-copy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b2bea960bde07ff5"
+   }
+  ]
+ }
+}

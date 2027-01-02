@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "popimon-il",
+ "title": {
+  "en": "Popimon (פופימון)",
+  "he": "Popimon (פופימון)"
+ },
+ "url": "https://popimon.co.il/",
+ "supplier": "popimon-il",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T11:36:38Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Can be cancelled within 14 days of delivery, less 5% or ILS 100, whichever is lower.",
+    "he": "אפשר לבטל תוך 14 יום מהקבלה, בניכוי 5% או 100 ש\"ח, הנמוך מביניהם.",
+    "amount": null,
+    "url": "https://popimon.co.il/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dead5b0b26825cda"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://popimon.co.il/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:36:38Z",
+    "last_at": "2026-12-24T11:36:38Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Free over ILS 999.",
+    "he": "חינם מעל 999 ש\"ח.",
+    "amount": null,
+    "url": "https://popimon.co.il/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6d4d8fa2541a1d67"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "The terms say 5 to 14 business days, while the site banner says 1 to 3.",
+    "he": "בתקנון כתוב 5 עד 14 ימי עסקים, ובבאנר של האתר 1 עד 3.",
+    "amount": null,
+    "url": "https://popimon.co.il/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e6d56f3b88b7ac85"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes credit cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://popimon.co.il/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:32:00Z",
+    "last_at": "2026-12-24T11:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1f61c4786d36469"
+   }
+  ]
+ }
+}

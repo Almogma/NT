@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "laiska-pelikaani-fi",
+ "title": {
+  "en": "Laiska Pelikaani",
+  "he": "Laiska Pelikaani"
+ },
+ "url": "https://www.laiskapelikaani.fi/",
+ "supplier": "laiska-pelikaani-fi",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T16:57:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order secures availability and price, the shop says. Release dates may slip, and all items of an order ship together.",
+    "he": "לדברי החנות, הזמנה מוקדמת מבטיחה זמינות ומחיר. תאריכי יציאה עלולים להידחות, וכל המוצרים בהזמנה נשלחים יחד.",
+    "amount": null,
+    "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6745e47b9970282e"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened goods can be returned within 14 days; EUR 7 is deducted for the return.",
+    "he": "אפשר להחזיר מוצר סגור בתוך 14 יום, בניכוי 7 אירו על ההחזרה.",
+    "amount": null,
+    "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "320bbd11a103a429"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards: accepted, by the shop's pages.",
+    "he": "כרטיס אשראי: מתקבל, לפי דפי החנות.",
+    "amount": null,
+    "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "70efb89f9cf2bed8"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank payments: accepted, by the shop's pages.",
+    "he": "תשלום דרך הבנק: מתקבל, לפי דפי החנות.",
+    "amount": null,
+    "url": "https://www.laiskapelikaani.fi/en/shop/terms",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c07fbfc8cae9a7c3"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "5 of 5, 35 reviews",
+    "he": "5 מתוך 5, 35 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Laiska+Pelikaani/@61.5014251,23.767385,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a7a359af54eed31d"
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gametraders-modbury/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Gametraders Modbury Heights",
+  "he": "NT-01 בוקס בוסטרים ב-Gametraders Modbury Heights"
+ },
+ "url": "https://www.gametradersinglefarm.com.au/products/pre-order-naruto-card-game-booster-display-enter-naruto-uzumaki-nt-01-25th-june-copy",
+ "supplier": "gametraders-modbury",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T07:50:30Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gametradersinglefarm.com.au/products/pre-order-naruto-card-game-booster-display-enter-naruto-uzumaki-nt-01-25th-june-copy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "AUD 219.99",
+    "he": null,
+    "amount": {
+     "minor": 21999,
+     "currency": "AUD"
+    },
+    "url": "https://www.gametradersinglefarm.com.au/products/pre-order-naruto-card-game-booster-display-enter-naruto-uzumaki-nt-01-25th-june-copy",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "46c1fdb38ba6f1dd"
+   }
+  ]
+ }
+}

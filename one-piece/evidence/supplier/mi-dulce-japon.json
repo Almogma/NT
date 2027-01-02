@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "mi-dulce-japon",
+ "title": {
+  "en": "Mi Dulce Japón",
+  "he": "Mi Dulce Japón"
+ },
+ "url": "https://www.midulcejapon.com/",
+ "supplier": "mi-dulce-japon",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T04:30:40Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The deposit is MXN 100, and the balance is due by 1 June 2027.",
+    "he": "המקדמה היא 100 פזו מקסיקני, ואת היתרה משלמים עד 1 ביוני 2027.",
+    "amount": null,
+    "url": "https://www.midulcejapon.com/productos/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-preventa-lanzamiento-25-jun-2027-precio-final-2600-mxn-y30i2/",
+    "excerpt": null,
+    "first_at": "2026-12-26T07:50:30Z",
+    "last_at": "2026-12-26T07:50:30Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6282ec2e60b686a8"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.midulcejapon.com/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-26T09:44:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   },
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.midulcejapon.com/",
+    "excerpt": null,
+    "first_at": "2026-12-26T09:44:07Z",
+    "last_at": "2026-12-26T09:44:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "The balance of a pre-order is paid by bank transfer, and the goods are kept for only 10 days after they reach the shop.",
+    "he": "את יתרת ההזמנה המוקדמת משלמים בהעברה בנקאית, והחנות שומרת את הסחורה רק 10 ימים אחרי שהגיעה אליה.",
+    "amount": null,
+    "url": "https://www.midulcejapon.com/guia-de-preventas/",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:30:40Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "702479a9cb04661e"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Pre-orders cannot be returned or exchanged. An order not paid within 24 hours of the closing date is cancelled and the deposit is kept.",
+    "he": "אי אפשר להחזיר או להחליף הזמנה מוקדמת. הזמנה שלא שולמה בתוך 24 שעות ממועד הסגירה מתבטלת, והמקדמה לא מוחזרת.",
+    "amount": null,
+    "url": "https://www.midulcejapon.com/politicas/",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:30:40Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "27828d85736aec43"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Unopened goods can be returned within 7 days of delivery, with a 30% fee when the buyer changed their mind.",
+    "he": "אפשר להחזיר מוצר סגור תוך 7 ימים מהמסירה, עם עמלה של 30% כשהקונה התחרט.",
+    "amount": null,
+    "url": "https://www.midulcejapon.com/politicas/",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:30:40Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "89eca5adcc4311d5"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.midulcejapon.com/politicas/",
+    "excerpt": null,
+    "first_at": "2027-01-02T04:30:40Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ]
+ }
+}

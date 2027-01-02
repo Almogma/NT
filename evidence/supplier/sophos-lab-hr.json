@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "sophos-lab-hr",
+ "title": {
+  "en": "Sophos Lab",
+  "he": "Sophos Lab"
+ },
+ "url": "https://sophoslab.hr/",
+ "supplier": "sophos-lab-hr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T15:03:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order counts once the shop confirms it by email, and the shop may reject it, mostly because the item sold out.",
+    "he": "הזמנה מוקדמת תקפה רק אחרי אישור במייל, והחנות יכולה לדחות אותה, בדרך כלל כי המוצר אזל.",
+    "amount": null,
+    "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "835ecce5ea08a7de"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days without giving a reason.",
+    "he": "הקונה יכול לבטל תוך 14 יום בלי לתת סיבה.",
+    "amount": null,
+    "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "0e563e2f382cb759"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are accepted in the web shop.",
+    "he": "מתקבלים כרטיסי אשראי בחנות המקוונת.",
+    "amount": null,
+    "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "7abce5926ab34955"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is accepted in the web shop.",
+    "he": "מתקבלת העברה בנקאית בחנות המקוונת.",
+    "amount": null,
+    "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "f7a93cb2b947fe77"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Cash on delivery is accepted in the web shop.",
+    "he": "אפשר לשלם במזומן לשליח בהזמנה מהחנות המקוונת.",
+    "amount": null,
+    "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "69b4e95eaa4129bc"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.sophoslab.hr/uvjeti-poslovanja",
+    "excerpt": null,
+    "first_at": "2027-01-02T15:03:00Z",
+    "last_at": "2027-01-02T15:03:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ]
+ }
+}

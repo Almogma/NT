@@ -1,0 +1,263 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "trinity-hobby",
+ "title": {
+  "en": "Trinity Hobby",
+  "he": "Trinity Hobby"
+ },
+ "url": "https://trinityhobby.com/",
+ "supplier": "trinity-hobby",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T13:20:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Pre-orders cannot be cancelled in the two weeks before release.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת בשבועיים שלפני ההשקה.",
+    "amount": null,
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "excerpt": "Pre-Orders may not be cancelled 2 weeks before release.",
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "656d2f51ac1cc252"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Refunds are given only for heavily damaged items.",
+    "he": "החזר ניתן רק על פריט שנפגע קשות.",
+    "amount": null,
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "excerpt": "To be eligible for a refund, the item must be heavily damaged.",
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "79cebb11317a03c5"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://trinityhobby.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "Canada Post, UPS",
+    "he": null,
+    "amount": null,
+    "url": "https://trinityhobby.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "81c094c60be3b37a"
+   }
+  ],
+  "restrictions": [
+   {
+    "value": "Customs duties are not included in the price.",
+    "he": "מכס לא כלול במחיר.",
+    "amount": null,
+    "url": "https://trinityhobby.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4b3f610a03b1b8f2"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://trinityhobby.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://trinityhobby.com/products/max-1-naruto-cg-nt-01-enter-naruto-uzumaki-booster-box-eta-2027-06-25",
+    "excerpt": null,
+    "first_at": "2026-12-23T02:57:00Z",
+    "last_at": "2026-12-23T02:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.2 of 5, 1 reviews",
+    "he": "3.2 מתוך 5, 1 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/trinityhobby.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b1bdcf3b8f7dfbcc"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "A paid order had no updates for a week, and messages went unanswered.",
+    "he": "הזמנה ששולמה נשארה שבוע בלי עדכון, והודעות לא נענו.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/trinityhobby.com",
+    "excerpt": null,
+    "first_at": "2026-12-24T12:55:00Z",
+    "last_at": "2026-12-24T12:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "2810fe9fe920972c"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.7 of 5, 363 reviews",
+    "he": "4.7 מתוך 5, 363 ביקורות",
+    "amount": null,
+    "url": "https://sportscardsnearme.ca/store/trinity-hobby-ottawa/",
+    "excerpt": null,
+    "first_at": "2026-12-24T13:20:00Z",
+    "last_at": "2026-12-24T13:20:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4bca7fafcf0743bb"
+   }
+  ]
+ }
+}

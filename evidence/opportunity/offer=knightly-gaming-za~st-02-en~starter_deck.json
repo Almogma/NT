@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:knightly-gaming-za/st-02-en/starter_deck",
+ "title": {
+  "en": "ST-02 starter deck at Knightly Gaming",
+  "he": "ST-02 חפיסת התחלה ב-Knightly Gaming"
+ },
+ "url": "https://www.knightlygaming.co.za/collections/naruto-card-game",
+ "supplier": "knightly-gaming-za",
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2026-12-30T10:28:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.knightlygaming.co.za/collections/naruto-card-game",
+    "excerpt": null,
+    "first_at": "2026-12-29T22:01:00Z",
+    "last_at": "2026-12-30T10:28:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ]
+ }
+}

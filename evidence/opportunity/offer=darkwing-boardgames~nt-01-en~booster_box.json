@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:darkwing-boardgames/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Darkwing Boardgames",
+  "he": "NT-01 בוקס בוסטרים ב-Darkwing Boardgames"
+ },
+ "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+ "supplier": "darkwing-boardgames",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2027-01-01T16:28:40Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+    "excerpt": null,
+    "first_at": "2026-12-31T16:28:52.768434Z",
+    "last_at": "2027-01-01T16:28:40Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1623",
+    "last_run": "research-20270101-1624",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-30T10:29:19.622108Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "MXN 2,600.00",
+    "he": null,
+    "amount": {
+     "minor": 260000,
+     "currency": "MXN"
+    },
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-booster-pack-display-nt-01/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2027-01-01T16:28:40Z",
+    "times": 8,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270101-1624",
+    "confidence": "low",
+    "fingerprint": "ee579ddccf6b306a"
+   }
+  ]
+ }
+}

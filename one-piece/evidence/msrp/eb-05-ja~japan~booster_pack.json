@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "msrp",
+ "ref": "eb-05-ja/japan/booster_pack",
+ "title": {
+  "en": "Official price of EB-05 booster pack (japan)",
+  "he": "המחיר הרשמי של EB-05 חבילת בוסטר (japan)"
+ },
+ "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+ "supplier": null,
+ "product": "eb-05-ja",
+ "unit": "booster_pack",
+ "updated_at": "2026-12-23T22:49:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "published",
+    "he": null,
+    "amount": null,
+    "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e41adfc0670b4e17"
+   }
+  ],
+  "price": [
+   {
+    "value": "JPY 240",
+    "he": null,
+    "amount": {
+     "minor": 240,
+     "currency": "JPY"
+    },
+    "url": "https://www.onepiece-cardgame.com/products/eb05.html",
+    "excerpt": null,
+    "first_at": "2026-12-23T22:49:00Z",
+    "last_at": "2026-12-23T22:49:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "615dfbac2df0431f"
+   }
+  ]
+ }
+}

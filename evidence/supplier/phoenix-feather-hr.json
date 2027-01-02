@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "phoenix-feather-hr",
+ "title": {
+  "en": "Phoenix Feather",
+  "he": "Phoenix Feather"
+ },
+ "url": "https://www.phoenix-feather.eu/",
+ "supplier": "phoenix-feather-hr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T16:21:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order does not guarantee supply, as it depends on the supplier's allocation. If the shop cancels it, payments are refunded in full.",
+    "he": "הזמנה מוקדמת לא מבטיחה אספקה, כי היא תלויה בהקצאה מהספק. אם החנות מבטלת אותה, הכסף מוחזר במלואו.",
+    "amount": null,
+    "url": "https://www.phoenix-feather.eu/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5043c93be6149877"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer can withdraw within 14 days of delivery and is refunded within 14 days; the buyer pays for the return.",
+    "he": "קונה יכול לבטל בתוך 14 יום מהקבלה ולקבל החזר בתוך 14 יום. הקונה משלם על ההחזרה.",
+    "amount": null,
+    "url": "https://www.phoenix-feather.eu/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "79cba9ef5500ce9e"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.phoenix-feather.eu/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards: accepted, by the shop's terms.",
+    "he": "כרטיס אשראי: מתקבל, לפי תנאי החנות.",
+    "amount": null,
+    "url": "https://www.phoenix-feather.eu/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "94f659ba566dba25"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay: accepted, by the shop's terms.",
+    "he": "Apple Pay: מתקבל, לפי תנאי החנות.",
+    "amount": null,
+    "url": "https://www.phoenix-feather.eu/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3eaf3de14c3f116c"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay: accepted, by the shop's terms.",
+    "he": "Google Pay: מתקבל, לפי תנאי החנות.",
+    "amount": null,
+    "url": "https://www.phoenix-feather.eu/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ae305abd83dc7cbe"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna: accepted, by the shop's terms.",
+    "he": "Klarna: מתקבל, לפי תנאי החנות.",
+    "amount": null,
+    "url": "https://www.phoenix-feather.eu/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "830d7f6344bf3071"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer: accepted, by the shop's terms.",
+    "he": "העברה בנקאית: מתקבל, לפי תנאי החנות.",
+    "amount": null,
+    "url": "https://www.phoenix-feather.eu/terms-of-use/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0721517af80f66bd"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.9 of 5, 51 reviews",
+    "he": "4.9 מתוך 5, 51 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Phoenix+Feather/@45.5603617,18.677169,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "97566adf0ded0eb6"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "One buyer says the shop refused to exchange an unopened gift.",
+    "he": "קונה אחד מספר שהחנות סירבה להחליף מתנה שלא נפתחה.",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Phoenix+Feather/@45.5603617,18.677169,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:21:00Z",
+    "last_at": "2027-01-02T16:21:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8cdd73ea185e8c4f"
+   }
+  ]
+ }
+}

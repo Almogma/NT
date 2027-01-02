@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "toysbar-my",
+ "title": {
+  "en": "Toysbar",
+  "he": "Toysbar"
+ },
+ "url": "https://www.toysbar1999.com/",
+ "supplier": "toysbar-my",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T00:10:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders are paid in full. The terms do not say what happens when the shop cannot supply.",
+    "he": "הזמנה מוקדמת משולמת במלואה. בתנאים לא כתוב מה קורה אם החנות לא מצליחה לספק.",
+    "amount": null,
+    "url": "https://www.toysbar1999.com/legal/terms-of-service",
+    "excerpt": null,
+    "first_at": "2027-01-02T00:10:00Z",
+    "last_at": "2027-01-02T00:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e94a86b701d65e60"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order cannot be cancelled once paid.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת אחרי התשלום.",
+    "amount": null,
+    "url": "https://www.toysbar1999.com/legal/terms-of-service",
+    "excerpt": null,
+    "first_at": "2027-01-02T00:10:00Z",
+    "last_at": "2027-01-02T00:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "17cc122001357981"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Card products cannot be returned. Damage must be reported within 7 days with a video, and store credit may replace a refund.",
+    "he": "אי אפשר להחזיר מוצרי קלפים. על נזק יש לדווח תוך 7 ימים עם סרטון, וייתכן זיכוי בחנות במקום החזר כספי.",
+    "amount": null,
+    "url": "https://www.toysbar1999.com/legal/refund-policy",
+    "excerpt": null,
+    "first_at": "2027-01-02T00:10:00Z",
+    "last_at": "2027-01-02T00:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "53285b4e462b31c7"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.toysbar1999.com/pages/frequently-asked-questions",
+    "excerpt": null,
+    "first_at": "2027-01-02T00:10:00Z",
+    "last_at": "2027-01-02T00:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4 of 5, 267 reviews",
+    "he": "4 מתוך 5, 267 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Toysbar/@3.1260328,101.6154581,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T00:10:00Z",
+    "last_at": "2027-01-02T00:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "70608791f2d32403"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "Most of the low reviews describe rude or unhelpful counter staff.",
+    "he": "רוב הביקורות הנמוכות מתארות צוות לא אדיב או לא מועיל בדלפק.",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Toysbar/@3.1260328,101.6154581,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T00:10:00Z",
+    "last_at": "2027-01-02T00:10:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "633004f420098f98"
+   }
+  ]
+ }
+}

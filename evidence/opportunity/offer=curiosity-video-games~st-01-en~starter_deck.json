@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:curiosity-video-games/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Curiosity Video Games & More",
+  "he": "ST-01 חפיסת התחלה ב-Curiosity Video Games & More"
+ },
+ "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+ "supplier": "curiosity-video-games",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-02T04:31:25.816259Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T06:05:00Z",
+    "last_at": "2027-01-02T04:31:25.816259Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "USD 17.99",
+    "he": null,
+    "amount": {
+     "minor": 1799,
+     "currency": "USD"
+    },
+    "url": "https://shop.curiosityvideogames.com/products/naruto-card-game-naruto-uzumaki-starter-deck-st-01",
+    "excerpt": null,
+    "first_at": "2026-12-30T06:05:00Z",
+    "last_at": "2027-01-02T04:31:25.816259Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "9d89d7823ae026e8"
+   }
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tienda-la-comarca-cl",
+ "title": {
+  "en": "Tienda La Comarca",
+  "he": "Tienda La Comarca"
+ },
+ "url": "https://www.tiendalacomarca.cl/",
+ "supplier": "tienda-la-comarca-cl",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T10:28:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "When an item turns out to be out of stock, the money is returned within 3 working days.",
+    "he": "אם מתברר שמוצר אזל, הכסף מוחזר תוך 3 ימי עסקים.",
+    "amount": null,
+    "url": "https://www.tiendalacomarca.cl/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "ecff66cd3bbe9604"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tiendalacomarca.cl/meta.json",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tiendalacomarca.cl/meta.json",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit, debit and prepaid cards are accepted.",
+    "he": "מתקבלים כרטיסי אשראי, כרטיסי חיוב וכרטיסים נטענים.",
+    "amount": null,
+    "url": "https://www.tiendalacomarca.cl/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "5a6b2b27fcab9637"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is accepted.",
+    "he": "מתקבלת העברה בנקאית.",
+    "amount": null,
+    "url": "https://www.tiendalacomarca.cl/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20270102-1023",
+    "last_run": "research-20270102-1023",
+    "confidence": "high",
+    "fingerprint": "3fa08ba0499ef1b6"
+   }
+  ]
+ }
+}

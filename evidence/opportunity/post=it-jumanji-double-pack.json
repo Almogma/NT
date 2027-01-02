@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "post:it-jumanji-double-pack",
+ "title": {
+  "en": "DP-01 double pack at Jumanji Games",
+  "he": "DP-01 חבילה כפולה ב-Jumanji Games"
+ },
+ "url": "https://t.me/jumanjigamesit/2492",
+ "supplier": "jumanji",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2026-12-24T12:52:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://t.me/jumanjigamesit/2492",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-24T12:52:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 16.99",
+    "he": null,
+    "amount": {
+     "minor": 1699,
+     "currency": "EUR"
+    },
+    "url": "https://t.me/jumanjigamesit/2492",
+    "excerpt": null,
+    "first_at": "2026-12-23T19:11:00Z",
+    "last_at": "2026-12-24T12:52:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "6dd242f6357ff312"
+   }
+  ]
+ }
+}

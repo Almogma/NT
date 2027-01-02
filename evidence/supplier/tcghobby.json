@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcghobby",
+ "title": {
+  "en": "TCGHOBBY",
+  "he": "TCGHOBBY"
+ },
+ "url": "https://www.tcghobby.com/",
+ "supplier": "tcghobby",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-24T07:22:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders and backorders are final sale and cannot be cancelled or refunded.",
+    "he": "הזמנות מוקדמות והזמנות מלאי עתידי הן סופיות, בלי ביטול ובלי החזר.",
+    "amount": null,
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "excerpt": "These items are final sale and cannot be canceled, changed, or refunded once an order has been placed.",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3caaa6c84cad2e83"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "Other orders can be cancelled within 24 hours, less a 10% fee.",
+    "he": "הזמנות אחרות אפשר לבטל תוך 24 שעות, בניכוי 10% עמלה.",
+    "amount": null,
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1851bf53f0578826"
+   }
+  ],
+  "allocation_terms/cancellation": [
+   {
+    "value": "Pre-orders and backorders are final sale and cannot be cancelled or refunded.",
+    "he": "הזמנות מוקדמות והזמנות מלאי עתידי הן סופיות, בלי ביטול ובלי החזר.",
+    "amount": null,
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "excerpt": "These items are final sale and cannot be canceled, changed, or refunded once an order has been placed.",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3caaa6c84cad2e83"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tcghobby.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-11-28T14:47:00Z",
+    "last_at": "2026-11-28T14:47:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal appears among the payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f34e2fc28476790d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Credit cards appear among the payment methods.",
+    "he": "כרטיסי אשראי מופיעים בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2b98a74c7ab6b31"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay appears among the payment methods.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50761397f92989b7"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay appears among the payment methods.",
+    "he": "Google Pay מופיע בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5cd0a49cd06b6164"
+   }
+  ],
+  "risks/one_sided_cancellation": [
+   {
+    "value": "Pre-orders cannot be cancelled or refunded.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת או לקבל עליה החזר.",
+    "amount": null,
+    "url": "https://www.tcghobby.com/policies/refund-policy",
+    "excerpt": "cannot be canceled, changed, or refunded",
+    "first_at": "2026-12-23T21:12:00Z",
+    "last_at": "2026-12-23T21:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6f795445581d7eda"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.tcghobby.com/meta.json",
+    "excerpt": null,
+    "first_at": "2026-12-24T07:22:00Z",
+    "last_at": "2026-12-24T07:22:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ]
+ }
+}

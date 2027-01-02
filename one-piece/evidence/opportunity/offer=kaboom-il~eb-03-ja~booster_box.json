@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:kaboom-il/eb-03-ja/booster_box",
+ "title": {
+  "en": "EB-03 booster box at Kaboom Collectible",
+  "he": "EB-03 קופסת בוסטרים ב-Kaboom Collectible"
+ },
+ "url": "https://www.kaboom.co.il/product-page/one-piece-extra-booster-heroines-edition-eb-03-japanese-%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99",
+ "supplier": "kaboom-il",
+ "product": "eb-03-ja",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T11:34:40Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kaboom.co.il/product-page/one-piece-extra-booster-heroines-edition-eb-03-japanese-%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "ILS 550.00",
+    "he": null,
+    "amount": {
+     "minor": 55000,
+     "currency": "ILS"
+    },
+    "url": "https://www.kaboom.co.il/product-page/one-piece-extra-booster-heroines-edition-eb-03-japanese-%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9b104e803aa53a41"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Extra Booster Heroines Edition EB-03 Japanese - ואן פיס בוסטר יפני",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kaboom.co.il/product-page/one-piece-extra-booster-heroines-edition-eb-03-japanese-%D7%95%D7%90%D7%9F-%D7%A4%D7%99%D7%A1-%D7%91%D7%95%D7%A1%D7%98%D7%A8-%D7%99%D7%A4%D7%A0%D7%99",
+    "excerpt": null,
+    "first_at": "2026-12-24T11:34:40Z",
+    "last_at": "2026-12-24T11:34:40Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "0eac6621bbea6f30"
+   }
+  ]
+ }
+}

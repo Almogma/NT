@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:stalozaidimai/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Stalozaidimai.EU",
+  "he": "ST-01 חפיסת התחלה ב-Stalozaidimai.EU"
+ },
+ "url": "https://www.stalozaidimai.eu/en/naruto-card-game-naruto-uzumaki-st-01-beginners-deck",
+ "supplier": "stalozaidimai",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-02T16:29:27.914356Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-naruto-uzumaki-st-01-beginners-deck",
+    "excerpt": null,
+    "first_at": "2026-12-27T19:39:00Z",
+    "last_at": "2027-01-02T16:29:27.914356Z",
+    "times": 6,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-1623",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 20.00",
+    "he": null,
+    "amount": {
+     "minor": 2000,
+     "currency": "EUR"
+    },
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-naruto-uzumaki-st-01-beginners-deck",
+    "excerpt": null,
+    "first_at": "2026-12-27T19:39:00Z",
+    "last_at": "2027-01-02T16:29:27.914356Z",
+    "times": 6,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-1623",
+    "confidence": "low",
+    "fingerprint": "d7dc660d02ab58af"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game Naruto Uzumaki ST-01 Beginners Deck",
+    "he": null,
+    "amount": null,
+    "url": "https://www.stalozaidimai.eu/en/naruto-card-game-naruto-uzumaki-st-01-beginners-deck",
+    "excerpt": null,
+    "first_at": "2026-12-27T19:39:00Z",
+    "last_at": "2027-01-01T19:39:00Z",
+    "times": 6,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "9351bdfa5531471d"
+   }
+  ]
+ }
+}

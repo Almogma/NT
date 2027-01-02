@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:gamelife-it/prb-02-blister-en/blister",
+ "title": {
+  "en": "PRB-02 blister at GameLife",
+  "he": "PRB-02 בליסטר ב-GameLife"
+ },
+ "url": "https://www.gamelife.it/ccop0074-carte-one-piece-the-best-vol-2-blister-en",
+ "supplier": "gamelife-it",
+ "product": "prb-02-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-30T09:12:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamelife.it/ccop0074-carte-one-piece-the-best-vol-2-blister-en",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 7.99",
+    "he": null,
+    "amount": {
+     "minor": 799,
+     "currency": "EUR"
+    },
+    "url": "https://www.gamelife.it/ccop0074-carte-one-piece-the-best-vol-2-blister-en",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "fc11ac95abc62c6f"
+   }
+  ]
+ }
+}

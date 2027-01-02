@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "padis-es",
+ "title": {
+  "en": "Padis",
+  "he": "Padis"
+ },
+ "url": "https://www.padis-store.com/",
+ "supplier": "padis-es",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T16:29:00Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "The buyer has 14 days to withdraw and 14 more to send the goods back in their packaging, and pays the return postage.",
+    "he": "לקונה יש 14 יום לביטול ועוד 14 יום להחזיר את המוצר באריזתו, והוא משלם על משלוח ההחזרה.",
+    "amount": null,
+    "url": "https://www.padis-store.com/en/content/3-terms-of-use",
+    "excerpt": null,
+    "first_at": "2026-12-28T10:29:39Z",
+    "last_at": "2026-12-28T10:29:39Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ec8306165dbbab14"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.padis-store.com/en/content/3-terms-of-use",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "3 to 5 working days in mainland Spain, and 3 to 6 to the Canary Islands.",
+    "he": "3 עד 5 ימי עסקים בספרד היבשתית, ו-3 עד 6 לאיים הקנריים.",
+    "amount": null,
+    "url": "https://www.padis-store.com/en/content/3-terms-of-use",
+    "excerpt": null,
+    "first_at": "2026-12-29T16:29:00Z",
+    "last_at": "2026-12-29T16:29:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d67786a326667797"
+   }
+  ]
+ }
+}

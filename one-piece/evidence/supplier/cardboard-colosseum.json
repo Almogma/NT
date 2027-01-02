@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "cardboard-colosseum",
+ "title": {
+  "en": "Cardboard Colosseum",
+  "he": "Cardboard Colosseum"
+ },
+ "url": "https://www.cardboardcolosseumnj.com/",
+ "supplier": "cardboard-colosseum",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T12:52:07Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "A return can be asked for within 10 days of delivery. Opened sealed products and single cards cannot be returned.",
+    "he": "אפשר לבקש החזרה בתוך 10 ימים מהמסירה. מוצרים אטומים שנפתחו וקלפים בודדים לא ניתנים להחזרה.",
+    "amount": null,
+    "url": "https://www.cardboardcolosseumnj.com/legal/refund",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:52:07Z",
+    "last_at": "2026-12-26T12:52:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "83e58bd113cb3bfd"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "5 of 5, 71 reviews",
+    "he": "5 מתוך 5, 71 ביקורות",
+    "amount": null,
+    "url": "https://closo.co/tools/registry/places/p/trading-card-shops-nj-south-amboy-cardboard-colosseum",
+    "excerpt": null,
+    "first_at": "2026-12-26T12:52:07Z",
+    "last_at": "2026-12-26T12:52:07Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4f283d022959b0aa"
+   }
+  ]
+ }
+}

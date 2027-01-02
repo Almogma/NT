@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "dragonfire-collectibles-gr",
+ "title": {
+  "en": "DragonFire Collectibles",
+  "he": "DragonFire Collectibles"
+ },
+ "url": "https://dragonfirecollectibles.com/",
+ "supplier": "dragonfire-collectibles-gr",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T18:55:28Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://dragonfirecollectibles.com/refund_returns/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes a bank deposit of the full amount.",
+    "he": "מקבלת הפקדה בנקאית של הסכום המלא.",
+    "amount": null,
+    "url": "https://dragonfirecollectibles.com/refund_returns/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2c5b6bb246fc6da5"
+   }
+  ],
+  "payments/cash_on_delivery": [
+   {
+    "value": "Takes cash on delivery for a fee of EUR 4.",
+    "he": "מקבלת תשלום במזומן במסירה בעמלה של 4 אירו.",
+    "amount": null,
+    "url": "https://dragonfirecollectibles.com/refund_returns/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0bb66a06e6401f70"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled within 24 hours, before the parcel ships. Pre-orders are not mentioned.",
+    "he": "אפשר לבטל הזמנה תוך 24 שעות, לפני שהחבילה נשלחת. הזמנות מוקדמות לא מוזכרות.",
+    "amount": null,
+    "url": "https://dragonfirecollectibles.com/%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%ce%ba%ce%b7-%ce%b1%ce%ba%cf%85%cf%81%cf%89%cf%83%ce%b7%cf%83/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9f731df246711f68"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Trading cards cannot be returned for a change of mind. A damaged item is replaced or refunded within 7 working days.",
+    "he": "אי אפשר להחזיר קלפים בגלל חרטה. מוצר פגום מוחלף או מוחזר עליו הכסף תוך 7 ימי עסקים.",
+    "amount": null,
+    "url": "https://dragonfirecollectibles.com/%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%ce%ba%ce%b7-%ce%b5%cf%80%ce%b9%cf%83%cf%84%cf%81%ce%bf%cf%86%cf%89%ce%bd/",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:55:28Z",
+    "last_at": "2026-12-28T18:55:28Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dd4b5a42be61ac9e"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.5 of 5, 18 reviews",
+    "he": "4.5 מתוך 5, 18 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/DragonFire+Collectibles/@39.7180471,22.7540868,17z",
+    "excerpt": null,
+    "first_at": "2026-12-28T18:44:00Z",
+    "last_at": "2026-12-28T18:44:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "944aeaa620d7afe7"
+   }
+  ]
+ }
+}

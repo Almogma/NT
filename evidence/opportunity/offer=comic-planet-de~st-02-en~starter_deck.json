@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:comic-planet-de/st-02-en/starter_deck",
+ "title": {
+  "en": "ST-02 starter deck at Comic Planet",
+  "he": "ST-02 חפיסת התחלה ב-Comic Planet"
+ },
+ "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-sasuke-uchiha-st-02-beginner-deck-englisch",
+ "supplier": "comic-planet-de",
+ "product": "st-02-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-02T10:30:52.596185Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-sasuke-uchiha-st-02-beginner-deck-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:48:00Z",
+    "last_at": "2027-01-02T10:30:52.596185Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 24.99",
+    "he": null,
+    "amount": {
+     "minor": 2499,
+     "currency": "EUR"
+    },
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-sasuke-uchiha-st-02-beginner-deck-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:48:00Z",
+    "last_at": "2027-01-02T10:30:52.596185Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "5afd1f7875a21fce"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Sasuke Uchiha ST-02 Beginner Deck englisch",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-sasuke-uchiha-st-02-beginner-deck-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:48:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-1023",
+    "confidence": "low",
+    "fingerprint": "9d315b2e6ace8672"
+   }
+  ]
+ }
+}

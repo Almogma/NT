@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:hamacards-fr/op-09-blister-fr/blister",
+ "title": {
+  "en": "OP-09 blister at HamaCards",
+  "he": "OP-09 בליסטר ב-HamaCards"
+ },
+ "url": "https://www.hamacards.com/produit/blister-one-piece-op09-les-nouveaux-empereurs-fr/",
+ "supplier": "hamacards-fr",
+ "product": "op-09-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-30T15:04:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op09-les-nouveaux-empereurs-fr/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 11.90",
+    "he": null,
+    "amount": {
+     "minor": 1190,
+     "currency": "EUR"
+    },
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op09-les-nouveaux-empereurs-fr/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "895fe60bb1de0aef"
+   }
+  ]
+ }
+}

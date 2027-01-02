@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "varma-cards-my",
+ "title": {
+  "en": "Varma Cards",
+  "he": "Varma Cards"
+ },
+ "url": "https://www.varmacards.com/",
+ "supplier": "varma-cards-my",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-29T09:07:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "A pre-order is paid in full when ordering, and cannot be cancelled or refunded.",
+    "he": "הזמנה מוקדמת משולמת במלואה בעת ההזמנה, ואי אפשר לבטל אותה או לקבל החזר.",
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "54ddd74846c0c9f1"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank transfer.",
+    "he": "מקבלת העברה בנקאית.",
+    "amount": null,
+    "url": "https://www.varmacards.com/collections/pre-order/products/naruto-card-game-naruto-uzumaki-nt-01-english-booster-box-pre-order-",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f0745a8ab2853d02"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.6 of 5, 9 reviews",
+    "he": "4.6 מתוך 5, 9 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/Varma+Cards+Malaysia",
+    "excerpt": null,
+    "first_at": "2026-12-29T09:07:00Z",
+    "last_at": "2026-12-29T09:07:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "37904865c05431c4"
+   }
+  ]
+ }
+}

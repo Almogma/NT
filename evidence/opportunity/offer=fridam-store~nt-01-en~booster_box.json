@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:fridam-store/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Fridam Store",
+  "he": "NT-01 בוקס בוסטרים ב-Fridam Store"
+ },
+ "url": "https://fridamstore.com/products/preorder-naruto-tcg-nt-01-booster-box-ingles-sellado",
+ "supplier": "fridam-store",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-26T22:39:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-tcg-nt-01-booster-box-ingles-sellado",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 164.90",
+    "he": null,
+    "amount": {
+     "minor": 16490,
+     "currency": "EUR"
+    },
+    "url": "https://fridamstore.com/products/preorder-naruto-tcg-nt-01-booster-box-ingles-sellado",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "dc8dbd671c0ff114"
+   }
+  ],
+  "max_per_customer": [
+   {
+    "value": "6",
+    "he": null,
+    "amount": null,
+    "url": "https://fridamstore.com/products/preorder-naruto-tcg-nt-01-booster-box-ingles-sellado",
+    "excerpt": null,
+    "first_at": "2026-12-26T22:39:00Z",
+    "last_at": "2026-12-26T22:39:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "06e9d52c1720fca4"
+   }
+  ]
+ }
+}

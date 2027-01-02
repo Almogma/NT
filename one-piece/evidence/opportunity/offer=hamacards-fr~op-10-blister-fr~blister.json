@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:hamacards-fr/op-10-blister-fr/blister",
+ "title": {
+  "en": "OP-10 blister at HamaCards",
+  "he": "OP-10 בליסטר ב-HamaCards"
+ },
+ "url": "https://www.hamacards.com/produit/blister-one-piece-op10-sang-royal-francais/",
+ "supplier": "hamacards-fr",
+ "product": "op-10-blister-fr",
+ "unit": "blister",
+ "updated_at": "2026-12-30T15:04:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op10-sang-royal-francais/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 7.90",
+    "he": null,
+    "amount": {
+     "minor": 790,
+     "currency": "EUR"
+    },
+    "url": "https://www.hamacards.com/produit/blister-one-piece-op10-sang-royal-francais/",
+    "excerpt": null,
+    "first_at": "2026-12-30T15:04:00Z",
+    "last_at": "2026-12-30T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5d339d7b69267708"
+   }
+  ]
+ }
+}

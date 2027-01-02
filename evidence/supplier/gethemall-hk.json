@@ -1,0 +1,166 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gethemall-hk",
+ "title": {
+  "en": "GeTheMall",
+  "he": "GeTheMall"
+ },
+ "url": "https://www.gtm.hk/",
+ "supplier": "gethemall-hk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T22:28:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "An order cannot be cancelled, returned or exchanged once it is placed.",
+    "he": "אי אפשר לבטל, להחזיר או להחליף הזמנה אחרי שבוצעה.",
+    "amount": null,
+    "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:12:00Z",
+    "last_at": "2026-12-27T18:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "07d3a6b867139531"
+   }
+  ],
+  "refund": [
+   {
+    "value": "When the shop cancels an order it refunds within 7 days. Buyers without a Hong Kong bank account pay the transfer fees.",
+    "he": "כשהחנות מבטלת הזמנה היא מחזירה את הכסף תוך 7 ימים. קונה בלי חשבון בנק בהונג קונג משלם את עמלות ההעברה.",
+    "amount": null,
+    "url": "https://www.gtm.hk/about/terms",
+    "excerpt": null,
+    "first_at": "2026-12-27T22:28:00Z",
+    "last_at": "2026-12-27T22:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261228-0023",
+    "last_run": "research-20261228-0023",
+    "confidence": "high",
+    "fingerprint": "eee3bbf860e371eb"
+   },
+   {
+    "value": "If the shop cannot supply an item, it refunds it. Prices may change.",
+    "he": "אם החנות לא יכולה לספק מוצר, היא מחזירה את הכסף. המחירים עשויים להשתנות.",
+    "amount": null,
+    "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:12:00Z",
+    "last_at": "2026-12-27T18:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "23f6f7903841cea0"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:12:00Z",
+    "last_at": "2026-12-27T18:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "To the US: HKD 180 for the first kilo and HKD 45 for each further half kilo, up to 10 kg.",
+    "he": "לארה\"ב: ‏180 דולר הונג קונגי לקילו הראשון ו-45 לכל חצי קילו נוסף, עד 10 ק\"ג.",
+    "amount": null,
+    "url": "https://www.gtm.hk/pages/sendouthk",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:12:00Z",
+    "last_at": "2026-12-27T18:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0e064b32f2821cc7"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gtm.hk/pages/sendouthk",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:12:00Z",
+    "last_at": "2026-12-27T18:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa and Mastercard. PayPal is not listed.",
+    "he": "מקבלת Visa ו-Mastercard. ‏PayPal לא מופיע.",
+    "amount": null,
+    "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:12:00Z",
+    "last_at": "2026-12-27T18:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b7d6682b9d9341b1"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank transfers.",
+    "he": "מקבלת העברה בנקאית.",
+    "amount": null,
+    "url": "https://gtm.hk/products/naruto-card-game-nt01-jp-ver",
+    "excerpt": null,
+    "first_at": "2026-12-27T18:12:00Z",
+    "last_at": "2026-12-27T18:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "bb54b65fadee9ea1"
+   }
+  ]
+ }
+}

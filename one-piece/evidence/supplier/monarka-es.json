@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "monarka-es",
+ "title": {
+  "en": "Monarka Store",
+  "he": "Monarka Store"
+ },
+ "url": "https://monarkatcg.store/",
+ "supplier": "monarka-es",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T16:29:13Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "Pre-orders cannot be cancelled or returned.",
+    "he": "אי אפשר לבטל או להחזיר הזמנות מוקדמות.",
+    "amount": null,
+    "url": "https://monarkatcg.store/politica-de-envios/",
+    "excerpt": null,
+    "first_at": "2026-12-20T08:32:00Z",
+    "last_at": "2026-12-20T08:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4aedbd46d141034f"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns are accepted within 14 days, unopened. EUR 7.90 is taken off when a parcel is returned, refused or not collected.",
+    "he": "אפשר להחזיר תוך 14 יום, סגור. מנוכים 7.90 אירו כשחבילה מוחזרת, מסורבת או לא נאספת.",
+    "amount": null,
+    "url": "https://monarkatcg.store/politica-de-envios/",
+    "excerpt": null,
+    "first_at": "2026-12-20T08:32:00Z",
+    "last_at": "2026-12-20T08:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1f183af37f63aca3"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://monarkatcg.store/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:29:13Z",
+    "last_at": "2027-01-02T16:29:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "Mainland Spain EUR 4.95 and free from EUR 150, the Balearics EUR 5.95, the Canaries EUR 9.99, the rest of Europe EUR 12.",
+    "he": "ספרד היבשתית 4.95 אירו וחינם מ-150 אירו, האיים הבלאריים 5.95, האיים הקנריים 9.99, שאר אירופה 12 אירו.",
+    "amount": null,
+    "url": "https://monarkatcg.store/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:29:13Z",
+    "last_at": "2027-01-02T16:29:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "42cce8519269ca73"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "Two to seven days to other European countries.",
+    "he": "יומיים עד שבעה ימים למדינות אחרות באירופה.",
+    "amount": null,
+    "url": "https://monarkatcg.store/p/st01-naruto-uzumaki-starter-deck-naruto-card-game/",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:29:13Z",
+    "last_at": "2027-01-02T16:29:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "540f1c90a06e5073"
+   }
+  ]
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "templo-hobby-store-es",
+ "title": {
+  "en": "Templo",
+  "he": "Templo"
+ },
+ "url": "https://eltemplotcg.com/",
+ "supplier": "templo-hobby-store-es",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T16:57:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "A buyer can withdraw within 14 days of delivery without giving a reason.",
+    "he": "קונה יכול לבטל בתוך 14 יום מהקבלה בלי לתת סיבה.",
+    "amount": null,
+    "url": "https://eltemplotcg.com/legal/terminos",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b9ece27274220df9"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If an item of a confirmed order becomes unavailable, the buyer can wait, take a substitute or get a full refund.",
+    "he": "אם מוצר בהזמנה מאושרת נגמר, הקונה יכול לחכות, לקבל תחליף או לקבל החזר מלא.",
+    "amount": null,
+    "url": "https://eltemplotcg.com/legal/terminos",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3e1c19dc14f683ce"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards: accepted, by the shop's pages.",
+    "he": "כרטיס אשראי: מתקבל, לפי דפי החנות.",
+    "amount": null,
+    "url": "https://eltemplotcg.com/legal/terminos",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "70efb89f9cf2bed8"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal: accepted, by the shop's pages.",
+    "he": "PayPal: מתקבל, לפי דפי החנות.",
+    "amount": null,
+    "url": "https://eltemplotcg.com/legal/terminos",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "7f39fca00f5f8a8d"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Bizum is accepted too.",
+    "he": "אפשר לשלם גם ב-Bizum.",
+    "amount": null,
+    "url": "https://eltemplotcg.com/legal/terminos",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "1023f9ca1f3f1990"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.9 of 5, 39 reviews",
+    "he": "4.9 מתוך 5, 39 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/Templo+-+Hobby+Store/@41.5532191,2.4412252,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84b9d52b7f4c5290"
+   }
+  ]
+ }
+}

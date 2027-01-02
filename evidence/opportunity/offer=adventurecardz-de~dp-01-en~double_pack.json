@@ -1,0 +1,54 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:adventurecardz-de/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at AdventureCardz",
+  "he": "DP-01 חבילה כפולה ב-AdventureCardz"
+ },
+ "url": "https://adventurecardz.de/products/naruto-card-game-double-pack-set-vol-1-dp-01-en",
+ "supplier": "adventurecardz-de",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2027-01-02T04:31:26.055604Z",
+ "facts": {
+  "state": [
+   {
+    "value": "announced",
+    "he": null,
+    "amount": null,
+    "url": "https://adventurecardz.de/products/naruto-card-game-double-pack-set-vol-1-dp-01-en",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2027-01-02T04:31:26.055604Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "bc0262a1f933d1af"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game - Double Pack Set Vol. 1 DP-01 [EN]",
+    "he": null,
+    "amount": null,
+    "url": "https://adventurecardz.de/products/naruto-card-game-double-pack-set-vol-1-dp-01-en",
+    "excerpt": null,
+    "first_at": "2026-12-30T16:26:00Z",
+    "last_at": "2027-01-02T04:30:40Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261230-1623",
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "5c855c67aff956ca"
+   }
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:darkwing-boardgames/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Darkwing Boardgames",
+  "he": "DP-01 חבילה כפולה ב-Darkwing Boardgames"
+ },
+ "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-double-pack-set-vol-1-dp-01/",
+ "supplier": "darkwing-boardgames",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2027-01-01T22:28:28.029533Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-double-pack-set-vol-1-dp-01/",
+    "excerpt": null,
+    "first_at": "2026-12-31T16:28:53.591113Z",
+    "last_at": "2027-01-01T22:28:28.029533Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1623",
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-double-pack-set-vol-1-dp-01/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-30T10:29:20.300938Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "MXN 320.00",
+    "he": null,
+    "amount": {
+     "minor": 32000,
+     "currency": "MXN"
+    },
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-double-pack-set-vol-1-dp-01/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2027-01-01T22:28:28.029533Z",
+    "times": 7,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "082f54019042d66a"
+   }
+  ]
+ }
+}

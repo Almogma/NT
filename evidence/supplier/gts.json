@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gts",
+ "title": {
+  "en": "GTS Distribution",
+  "he": "GTS Distribution"
+ },
+ "url": "https://www.gtsdistribution.com/",
+ "supplier": "gts",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-23T18:59:55Z",
+ "facts": {
+  "wholesale_account": [
+   {
+    "value": "GTS is a wholesale distributor and says it does not sell to the general public.",
+    "he": "GTS הוא מפיץ סיטונאי ומציין שאינו מוכר לציבור הרחב.",
+    "amount": null,
+    "url": "https://www.gtsdistribution.com/",
+    "excerpt": "We do not sell to the general public",
+    "first_at": "2026-12-23T18:59:55Z",
+    "last_at": "2026-12-23T18:59:55Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "91c76ab740fe559d"
+   }
+  ]
+ }
+}

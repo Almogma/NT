@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:beyondverse-it/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at BeyondVerse",
+  "he": "NT-01 בוקס בוסטרים ב-BeyondVerse"
+ },
+ "url": "https://beyondverse.it/products/naruto-eng-naruto-uzumaki-nt-01-box-24-buste",
+ "supplier": "beyondverse-it",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-29T10:19:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://beyondverse.it/products/naruto-eng-naruto-uzumaki-nt-01-box-24-buste",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:19:00Z",
+    "last_at": "2026-12-29T10:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 144.99",
+    "he": null,
+    "amount": {
+     "minor": 14499,
+     "currency": "EUR"
+    },
+    "url": "https://beyondverse.it/products/naruto-eng-naruto-uzumaki-nt-01-box-24-buste",
+    "excerpt": null,
+    "first_at": "2026-12-29T10:19:00Z",
+    "last_at": "2026-12-29T10:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "5b614ed5da41bd1b"
+   }
+  ]
+ }
+}

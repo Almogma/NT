@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "logic-dream-hk",
+ "title": {
+  "en": "Logic Dream",
+  "he": "Logic Dream"
+ },
+ "url": "https://www.logicdreamhk.com/",
+ "supplier": "logic-dream-hk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T16:30:11.946531Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-ordered goods are kept for 30 days after they arrive. After that they count as abandoned.",
+    "he": "הזמנה מוקדמת נשמרת 30 יום אחרי שהסחורה מגיעה. אחר כך היא נחשבת לנטושה.",
+    "amount": null,
+    "url": "https://www.logicdreamhk.com/about/terms",
+    "excerpt": "預訂商品到貨後如無特別通知的情況，只會保留三十日",
+    "first_at": "2026-12-27T16:29:03Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1623",
+    "last_run": "research-20261227-1623",
+    "confidence": "high",
+    "fingerprint": "431d1609d68ebb82"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order cannot be cancelled after it is sent, and the money is not returned.",
+    "he": "אי אפשר לבטל הזמנה אחרי ששולחים אותה, והכסף לא מוחזר.",
+    "amount": null,
+    "url": "https://www.logicdreamhk.com/about/terms",
+    "excerpt": "閣下一旦提交，則不得取消有關訂單，有關款項亦不會退還",
+    "first_at": "2026-12-27T16:29:03Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1623",
+    "last_run": "research-20261227-1623",
+    "confidence": "high",
+    "fingerprint": "3c1e431780285319"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If goods are out of stock, the shop cancels the order and refunds it.",
+    "he": "אם המוצר אזל, החנות מבטלת את ההזמנה ומחזירה את הכסף.",
+    "amount": null,
+    "url": "https://www.logicdreamhk.com/about/terms",
+    "excerpt": null,
+    "first_at": "2026-12-27T16:29:03Z",
+    "last_at": "2026-12-27T16:29:03Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1623",
+    "last_run": "research-20261227-1623",
+    "confidence": "high",
+    "fingerprint": "469f3d6e08d79127"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.logicdreamhk.com/about/delivery-policy",
+    "excerpt": "如非本地買家可以聯絡本店查詢寄送事宜",
+    "first_at": "2026-12-27T16:30:10.798967Z",
+    "last_at": "2026-12-27T16:30:10.798967Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1623",
+    "last_run": "research-20261227-1623",
+    "confidence": "high",
+    "fingerprint": "7df7f7bec89a74c7"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "SF Express",
+    "he": null,
+    "amount": null,
+    "url": "https://www.logicdreamhk.com/about/delivery-policy",
+    "excerpt": "如非本地買家可以聯絡本店查詢寄送事宜",
+    "first_at": "2026-12-27T16:30:10.798967Z",
+    "last_at": "2026-12-27T16:30:10.798967Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1623",
+    "last_run": "research-20261227-1623",
+    "confidence": "high",
+    "fingerprint": "d0e65eecdcabd672"
+   }
+  ],
+  "shipping_cost": [
+   {
+    "value": "The buyer pays for shipping. No price is given.",
+    "he": "הקונה משלם על המשלוח. לא כתוב מחיר.",
+    "amount": null,
+    "url": "https://www.logicdreamhk.com/about/delivery-policy",
+    "excerpt": null,
+    "first_at": "2026-12-27T16:30:10.798967Z",
+    "last_at": "2026-12-27T16:30:10.798967Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1623",
+    "last_run": "research-20261227-1623",
+    "confidence": "high",
+    "fingerprint": "db61871fdb177145"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Takes FPS, PayMe, Alipay HK, WeChat Pay HK and Octopus. Cards are taken only in the shop.",
+    "he": "מקבלת FPS, ‏PayMe, ‏Alipay HK, ‏WeChat Pay HK ו-Octopus. כרטיסי אשראי רק בחנות עצמה.",
+    "amount": null,
+    "url": "https://www.logicdreamhk.com/",
+    "excerpt": null,
+    "first_at": "2026-12-27T16:30:11.946531Z",
+    "last_at": "2026-12-27T16:30:11.946531Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261227-1623",
+    "last_run": "research-20261227-1623",
+    "confidence": "high",
+    "fingerprint": "7fa408062f1f6cf4"
+   }
+  ]
+ }
+}

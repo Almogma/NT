@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "curiosity-video-games",
+ "title": {
+  "en": "Curiosity Video Games & More",
+  "he": "Curiosity Video Games & More"
+ },
+ "url": "https://shop.curiosityvideogames.com/",
+ "supplier": "curiosity-video-games",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-28T15:11:32Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-order requests are filled by what the distributor supplies. A prepaid one that is not filled within 14 days of its wave can generally be refunded in full.",
+    "he": "בקשות להזמנה מוקדמת ממולאות לפי מה שהמפיץ מספק. הזמנה ששולמה ולא סופקה תוך 14 יום מהגל שלה זכאית בדרך כלל להחזר מלא.",
+    "amount": null,
+    "url": "https://shop.curiosityvideogames.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T15:04:00Z",
+    "last_at": "2026-12-28T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9dbc80052915cbd7"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Sealed card products are a final sale, with no returns.",
+    "he": "מכירה של מוצרי קלפים אטומים היא סופית, בלי החזרות.",
+    "amount": null,
+    "url": "https://shop.curiosityvideogames.com/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-28T15:04:00Z",
+    "last_at": "2026-12-28T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "47332fd3bf93420b"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods the shop lists.",
+    "he": "PayPal מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://shop.curiosityvideogames.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T15:11:32Z",
+    "last_at": "2026-12-28T15:11:32Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "3bbe0314bc91e465"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://shop.curiosityvideogames.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-28T15:11:32Z",
+    "last_at": "2026-12-28T15:11:32Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "4.5 of 5, 103 reviews",
+    "he": "4.5 מתוך 5, 103 ביקורות",
+    "amount": null,
+    "url": "https://cardshophub.com/states/nc/summerfield/curiosity-video-games-more/",
+    "excerpt": null,
+    "first_at": "2026-12-28T15:11:32Z",
+    "last_at": "2026-12-28T15:11:32Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "d74a9d7e5d13d73e"
+   }
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "popa-tcg-de",
+ "title": {
+  "en": "PoPa TCG",
+  "he": "PoPa TCG"
+ },
+ "url": "https://popatcg.de/",
+ "supplier": "popa-tcg-de",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T10:28:00Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "An order with a pre-order item is sent together with the item that comes out last.",
+    "he": "הזמנה עם מוצר בהזמנה מוקדמת נשלחת יחד עם המוצר שיוצא אחרון.",
+    "amount": null,
+    "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:51:00Z",
+    "last_at": "2027-01-01T21:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4d89828fefe3d792"
+   }
+  ],
+  "israel": [
+   {
+    "value": "confirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://popatcg.de/meta.json",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "48c49fdcdf11c8fe"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://popatcg.de/meta.json",
+    "excerpt": null,
+    "first_at": "2027-01-02T10:28:00Z",
+    "last_at": "2027-01-02T10:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among the payment methods.",
+    "he": "PayPal בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:51:00Z",
+    "last_at": "2027-01-01T21:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "18485960e2520d58"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Card payment is among the payment methods.",
+    "he": "תשלום בכרטיס אשראי בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:51:00Z",
+    "last_at": "2027-01-01T21:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "179570f1dc2d7e0a"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is among the payment methods.",
+    "he": "Klarna בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:51:00Z",
+    "last_at": "2027-01-01T21:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "4c15f69cb9874630"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods.",
+    "he": "Apple Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:51:00Z",
+    "last_at": "2027-01-01T21:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f8306f8445696e56"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods.",
+    "he": "Google Pay בין אמצעי התשלום.",
+    "amount": null,
+    "url": "https://popatcg.de/products/naruto-tcg-nt-01-enter-naruto-uzumaki-display-en-preorder-release-date-25-06-2027",
+    "excerpt": null,
+    "first_at": "2027-01-01T21:51:00Z",
+    "last_at": "2027-01-01T21:51:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "a15471b95225042f"
+   }
+  ]
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "tcg-royal-si",
+ "title": {
+  "en": "TCG Royal",
+  "he": "TCG Royal"
+ },
+ "url": "https://www.tcgroyal.com/",
+ "supplier": "tcg-royal-si",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T04:28:27Z",
+ "facts": {
+  "refund": [
+   {
+    "value": "Consumers may withdraw within 14 days of receiving the goods and are refunded within 14 days, to the original payment method.",
+    "he": "צרכנים יכולים לחזור בהם תוך 14 יום מקבלת המוצר ומקבלים החזר תוך 14 יום, לאמצעי התשלום המקורי.",
+    "amount": null,
+    "url": "https://www.tcgroyal.com/terms",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:07:13Z",
+    "last_at": "2026-12-28T08:07:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "93ad13f81f2d8320"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.tcgroyal.com/terms",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:07:13Z",
+    "last_at": "2026-12-28T08:07:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   },
+   {
+    "value": "Cards is among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.tcgroyal.com/terms",
+    "excerpt": null,
+    "first_at": "2026-12-28T08:07:13Z",
+    "last_at": "2026-12-28T08:07:13Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5bb53067404541e6"
+   }
+  ],
+  "delivery_time": [
+   {
+    "value": "1 to 3 working days in Slovenia and 3 to 7 elsewhere in the EU. The countries appear only at checkout.",
+    "he": "1 עד 3 ימי עסקים בסלובניה ו-3 עד 7 בשאר האיחוד האירופי. המדינות מופיעות רק בקופה.",
+    "amount": null,
+    "url": "https://www.tcgroyal.com/terms",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:27Z",
+    "last_at": "2026-12-31T04:28:27Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e2fea7188772d24c"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Bank transfer is offered for some orders.",
+    "he": "העברה בנקאית אפשרית בחלק מההזמנות.",
+    "amount": null,
+    "url": "https://www.tcgroyal.com/terms",
+    "excerpt": null,
+    "first_at": "2026-12-31T04:28:27Z",
+    "last_at": "2026-12-31T04:28:27Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2a169748a11f185c"
+   }
+  ]
+ }
+}

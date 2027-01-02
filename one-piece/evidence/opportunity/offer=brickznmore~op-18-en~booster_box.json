@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:brickznmore/op-18-en/booster_box",
+ "title": {
+  "en": "OP-18 booster box at Brickznmore",
+  "he": "OP-18 בוקס בוסטרים ב-Brickznmore"
+ },
+ "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op-18-24-packs-en",
+ "supplier": "brickznmore",
+ "product": "op-18-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-24T13:43:48Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op-18-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:43:48Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 170.00",
+    "he": null,
+    "amount": {
+     "minor": 17000,
+     "currency": "EUR"
+    },
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op-18-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:43:48Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "87bce0b088152b69"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece Card Game Booster Display OP18 (24 Packs) - EN",
+    "he": null,
+    "amount": null,
+    "url": "https://brickznmore.myshopify.com/products/one-piece-card-game-booster-display-op-18-24-packs-en",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:43:48Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "d843eef80c714df2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:darkwing-boardgames/st-01-en/starter_deck",
+ "title": {
+  "en": "ST-01 starter deck at Darkwing Boardgames",
+  "he": "ST-01 חפיסת התחלה ב-Darkwing Boardgames"
+ },
+ "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-naruto-uzumaki-st-01/",
+ "supplier": "darkwing-boardgames",
+ "product": "st-01-en",
+ "unit": "starter_deck",
+ "updated_at": "2027-01-01T22:28:28.207082Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-naruto-uzumaki-st-01/",
+    "excerpt": null,
+    "first_at": "2026-12-31T16:28:54.419256Z",
+    "last_at": "2027-01-01T22:28:28.207082Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261231-1623",
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   },
+   {
+    "value": "preorder",
+    "he": null,
+    "amount": null,
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-naruto-uzumaki-st-01/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2026-12-30T10:29:20.966202Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20261230-1023",
+    "confidence": "low",
+    "fingerprint": "d14a2f1c1207fa7b"
+   }
+  ],
+  "price": [
+   {
+    "value": "MXN 410.00",
+    "he": null,
+    "amount": {
+     "minor": 41000,
+     "currency": "MXN"
+    },
+    "url": "https://darkwingboardgames.com/productos/apartado-preventa-naruto-starter-deck-naruto-uzumaki-st-01/",
+    "excerpt": null,
+    "first_at": "2026-12-25T14:25:14Z",
+    "last_at": "2027-01-01T22:28:28.207082Z",
+    "times": 7,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0023",
+    "confidence": "low",
+    "fingerprint": "7bd23255b7ed3443"
+   }
+  ]
+ }
+}

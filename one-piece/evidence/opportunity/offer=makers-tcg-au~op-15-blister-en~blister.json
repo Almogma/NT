@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:makers-tcg-au/op-15-blister-en/blister",
+ "title": {
+  "en": "OP-15 blister at Makers TCG",
+  "he": "OP-15 בליסטר ב-Makers TCG"
+ },
+ "url": "https://makerstcg.com.au/products/one-piece-op15-adventure-on-kamis-island-blister-pack",
+ "supplier": "makers-tcg-au",
+ "product": "op-15-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-31T15:04:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "sold_out",
+    "he": null,
+    "amount": null,
+    "url": "https://makerstcg.com.au/products/one-piece-op15-adventure-on-kamis-island-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "275b30430eadfb79"
+   }
+  ],
+  "price": [
+   {
+    "value": "AUD 21.99",
+    "he": null,
+    "amount": {
+     "minor": 2199,
+     "currency": "AUD"
+    },
+    "url": "https://makerstcg.com.au/products/one-piece-op15-adventure-on-kamis-island-blister-pack",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "00bff5bc905bf8bc"
+   }
+  ]
+ }
+}

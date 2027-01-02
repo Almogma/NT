@@ -1,0 +1,73 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "speelgoed-westland",
+ "title": {
+  "en": "Speelgoed Westland",
+  "he": "Speelgoed Westland"
+ },
+ "url": "https://speelgoedwestland.nl/",
+ "supplier": "speelgoed-westland",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T09:29:14Z",
+ "facts": {
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://speelgoedwestland.nl/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A buyer may withdraw within 14 days of delivery and gets the money back within 14 days.",
+    "he": "קונה יכול להתחרט בתוך 14 ימים מהמסירה, ומקבל את הכסף בתוך 14 ימים.",
+    "amount": null,
+    "url": "https://speelgoedwestland.nl/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:29:14Z",
+    "last_at": "2026-12-30T09:29:14Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "abe2936d07538662"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.5 of 5, 61 reviews",
+    "he": "4.5 מתוך 5, 61 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/Speelgoed+Westland+Van+de+Kasteelestraat+22+'s-Gravenzande",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:28:00Z",
+    "last_at": "2026-12-30T09:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dd7846028d5f9555"
+   }
+  ]
+ }
+}

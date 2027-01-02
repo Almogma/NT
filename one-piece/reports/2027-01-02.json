@@ -1,0 +1,1353 @@
+{
+ "version": 1,
+ "date": "2027-01-02",
+ "since": "2027-01-01T06:02:22.799049Z",
+ "generated_at": "2027-01-02T06:01:53.481898Z",
+ "runs": {
+  "monitor": 51,
+  "research": 0,
+  "failed": 0
+ },
+ "sections": {
+  "top": [
+   {
+    "title": {
+     "en": "ST-37 starter deck at Oupi, EUR 19.99",
+     "he": "ST-37 חפיסת התחלה ב-Oupi, EUR 19.99"
+    },
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8395-starter-deck-the-desert-princess-and-the-pirates-st-37-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "st-37-en",
+    "opportunity": "offer:oupi/st-37-en/starter_deck"
+   },
+   {
+    "title": {
+     "en": "ST-38 starter deck at Oupi, EUR 19.99",
+     "he": "ST-38 חפיסת התחלה ב-Oupi, EUR 19.99"
+    },
+    "url": "https://oupi.eu/en/starter-deck-one-piece/8394-starter-deck-baroque-works-st-38-english-one-piece-card-game.html",
+    "change": null,
+    "importance": null,
+    "supplier": "oupi",
+    "product": "st-38-en",
+    "opportunity": "offer:oupi/st-38-en/starter_deck"
+   }
+  ],
+  "new_suppliers": [
+   {
+    "title": {
+     "en": "Funny Pop Box",
+     "he": "Funny Pop Box"
+    },
+    "url": "https://funnypopbox.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "funny-pop-box-pt",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "AmazinGames",
+     "he": "AmazinGames"
+    },
+    "url": "https://amazingames.ch/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "amazingames-ch",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Toysbar",
+     "he": "Toysbar"
+    },
+    "url": "https://www.toysbar1999.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "toysbar-my",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "JoyBoy Comics",
+     "he": "JoyBoy Comics"
+    },
+    "url": "https://joyboycomics.it/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "joyboy-comics-it",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zeno Cards",
+     "he": "Zeno Cards"
+    },
+    "url": "https://zenocards.com/",
+    "change": null,
+    "importance": "medium",
+    "supplier": "zeno-cards-de",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "verified_suppliers": [
+   {
+    "title": {
+     "en": "AmazinGames",
+     "he": "AmazinGames"
+    },
+    "url": "https://amazingames.ch/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "amazingames-ch",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zeno Cards",
+     "he": "Zeno Cards"
+    },
+    "url": "https://zenocards.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "73",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "zeno-cards-de",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "preorders": [],
+  "cases": [],
+  "products": [],
+  "price_drops": [
+   {
+    "title": {
+     "en": "OP-19 sealed case at The One Piece Vault, USD 2,474.00",
+     "he": "OP-19 קייס סגור ב-The One Piece Vault, USD 2,474.00"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-19-sealed-case-12-booster-boxes-english-pre-order",
+    "change": {
+     "field": "price",
+     "before": "USD 2,491.00",
+     "after": "USD 2,474.00",
+     "before_he": null,
+     "after_he": null,
+     "price": {
+      "before_minor": 249100,
+      "after_minor": 247400,
+      "currency": "USD",
+      "percent": -0.7,
+      "premium_before": 73.3,
+      "premium_after": 72.1
+     }
+    },
+    "importance": "low",
+    "supplier": "the-one-piece-vault",
+    "product": "op-19-en",
+    "opportunity": "offer:the-one-piece-vault/op-19-en/booster_case"
+   },
+   {
+    "title": {
+     "en": "OP-21 booster box at The One Piece Vault, USD 256.00",
+     "he": "OP-21 בוקס בוסטרים ב-The One Piece Vault, USD 256.00"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-21-booster-box-display-english-pre-order",
+    "change": {
+     "field": "price",
+     "before": "USD 258.00",
+     "after": "USD 256.00",
+     "before_he": null,
+     "after_he": null,
+     "price": {
+      "before_minor": 25800,
+      "after_minor": 25600,
+      "currency": "USD",
+      "percent": -0.8,
+      "premium_before": null,
+      "premium_after": null
+     }
+    },
+    "importance": "low",
+    "supplier": "the-one-piece-vault",
+    "product": "op-21-en",
+    "opportunity": "offer:the-one-piece-vault/op-21-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-18 case of blisters at PlayShop, EUR 133.00",
+     "he": "OP-18 קייס בליסטרים ב-PlayShop, EUR 133.00"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
+    "change": {
+     "field": "price",
+     "before": "EUR 134.00",
+     "after": "EUR 133.00",
+     "before_he": null,
+     "after_he": null,
+     "price": {
+      "before_minor": 13400,
+      "after_minor": 13300,
+      "currency": "EUR",
+      "percent": -0.7,
+      "premium_before": null,
+      "premium_after": null
+     }
+    },
+    "importance": "low",
+    "supplier": "playshop",
+    "product": "op-18-blister-fr",
+    "opportunity": "offer:playshop/op-18-blister-fr/blister_case"
+   },
+   {
+    "title": {
+     "en": "OP-17 case of blisters at PlayShop, EUR 201.00",
+     "he": "OP-17 קייס בליסטרים ב-PlayShop, EUR 201.00"
+    },
+    "url": "https://playshop.fr/products/case-blister-les-guerriers-les-plus-puissants-op-17",
+    "change": {
+     "field": "price",
+     "before": "EUR 202.00",
+     "after": "EUR 201.00",
+     "before_he": null,
+     "after_he": null,
+     "price": {
+      "before_minor": 20200,
+      "after_minor": 20100,
+      "currency": "EUR",
+      "percent": -0.5,
+      "premium_before": null,
+      "premium_after": null
+     }
+    },
+    "importance": "low",
+    "supplier": "playshop",
+    "product": "op-17-blister-fr",
+    "opportunity": "offer:playshop/op-17-blister-fr/blister_case"
+   }
+  ],
+  "price_rises": [
+   {
+    "title": {
+     "en": "EB-06 booster box at The One Piece Vault, USD 265.00",
+     "he": "EB-06 בוקס בוסטרים ב-The One Piece Vault, USD 265.00"
+    },
+    "url": "https://www.theonepiecevault.com/products/eb06-booster-box-display-english-pre-order",
+    "change": {
+     "field": "price",
+     "before": "USD 261.00",
+     "after": "USD 265.00",
+     "before_he": null,
+     "after_he": null,
+     "price": {
+      "before_minor": 26100,
+      "after_minor": 26500,
+      "currency": "USD",
+      "percent": 1.5,
+      "premium_before": 117.9,
+      "premium_after": 121.3
+     }
+    },
+    "importance": "low",
+    "supplier": "the-one-piece-vault",
+    "product": "eb-06-en",
+    "opportunity": "offer:the-one-piece-vault/eb-06-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "OP-21 sealed case at The One Piece Vault, USD 2,771.00",
+     "he": "OP-21 קייס סגור ב-The One Piece Vault, USD 2,771.00"
+    },
+    "url": "https://www.theonepiecevault.com/products/op-21-sealed-case-12-booster-boxes-english-pre-order",
+    "change": {
+     "field": "price",
+     "before": "USD 2,464.00",
+     "after": "USD 2,771.00",
+     "before_he": null,
+     "after_he": null,
+     "price": {
+      "before_minor": 246400,
+      "after_minor": 277100,
+      "currency": "USD",
+      "percent": 12.5,
+      "premium_before": null,
+      "premium_after": null
+     }
+    },
+    "importance": "medium",
+    "supplier": "the-one-piece-vault",
+    "product": "op-21-en",
+    "opportunity": "offer:the-one-piece-vault/op-21-en/booster_case"
+   }
+  ],
+  "restocks": [],
+  "expired": [],
+  "updated": [
+   {
+    "title": {
+     "en": "EB-07 booster box at Universe TCG",
+     "he": "EB-07 בוקס בוסטרים ב-Universe TCG"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-07-booster-box-24-packs-english",
+    "change": {
+     "field": "price",
+     "before": "EUR 240.00",
+     "after": null,
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "universe-tcg",
+    "product": "eb-07-en",
+    "opportunity": "offer:universe-tcg/eb-07-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "PEB-01 booster box at Universe TCG",
+     "he": "PEB-01 בוקס בוסטרים ב-Universe TCG"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-box-12-packs-english",
+    "change": {
+     "field": "price",
+     "before": "EUR 288.00",
+     "after": null,
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "universe-tcg",
+    "product": "peb-01-en",
+    "opportunity": "offer:universe-tcg/peb-01-en/booster_box"
+   },
+   {
+    "title": {
+     "en": "Zeno Cards",
+     "he": "Zeno Cards"
+    },
+    "url": "https://zenocards.com/",
+    "change": {
+     "field": "contact",
+     "before": null,
+     "after": "email: kontakt@zenocards.com",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "zeno-cards-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BDV Trading",
+     "he": "BDV Trading"
+    },
+    "url": "https://www.bdvtrading.com/",
+    "change": {
+     "field": "contact",
+     "before": "whatsapp: +972 55-241-7904",
+     "after": "email: admin@bdvtrading.com, whatsapp: +972 55-241-7904",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "bdv",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PEB-01 sealed case at Universe TCG",
+     "he": "PEB-01 קייס סגור ב-Universe TCG"
+    },
+    "url": "https://www.universetcg.com/products/one-piece-card-game-peb-01-premium-extra-booster-case-12-boxes-english",
+    "change": {
+     "field": "price",
+     "before": "EUR 3,456.00",
+     "after": null,
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "universe-tcg",
+    "product": "peb-01-en",
+    "opportunity": "offer:universe-tcg/peb-01-en/booster_case"
+   }
+  ],
+  "recheck": [
+   {
+    "title": {
+     "en": "OP-18 booster box at Hobby-Genki, JPY 8,490",
+     "he": "OP-18 בוקס בוסטרים ב-Hobby-Genki, JPY 8,490"
+    },
+    "url": "https://hobby-genki.com/en/one-piece-trading-card-game/101907-one-piece-card-game-booster-pack-god-s-dominion-op-18-24pack-box.html",
+    "change": {
+     "field": "tier",
+     "before": "standard",
+     "after": "needs_verification",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobby-genki",
+    "product": "op-18-ja",
+    "opportunity": "offer:hobby-genki/op-18-ja/booster_box"
+   }
+  ],
+  "credibility": [
+   {
+    "title": {
+     "en": "AmazinGames",
+     "he": "AmazinGames"
+    },
+    "url": "https://amazingames.ch/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "74",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "amazingames-ch",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Trader-Online",
+     "he": "Trader-Online"
+    },
+    "url": "https://trader-online.de/",
+    "change": {
+     "field": "credibility",
+     "before": "89",
+     "after": "90",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "trader-online-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Hobby Addicts",
+     "he": "Hobby Addicts"
+    },
+    "url": "https://www.hobby-addicts.com/",
+    "change": {
+     "field": "credibility",
+     "before": "81",
+     "after": "82",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "hobby-addicts",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zeno Cards",
+     "he": "Zeno Cards"
+    },
+    "url": "https://zenocards.com/",
+    "change": {
+     "field": "credibility",
+     "before": null,
+     "after": "73",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "zeno-cards-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ToyWiz",
+     "he": "ToyWiz"
+    },
+    "url": "https://toywiz.com/",
+    "change": {
+     "field": "credibility",
+     "before": "55",
+     "after": "59",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "toywiz",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "israel": [
+   {
+    "title": {
+     "en": "Mi Dulce Japón",
+     "he": "Mi Dulce Japón"
+    },
+    "url": "https://www.midulcejapon.com/politicas/",
+    "change": {
+     "field": "israel",
+     "before": "not_investigated",
+     "after": "inquiry",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "medium",
+    "supplier": "mi-dulce-japon",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "policies": [
+   {
+    "title": {
+     "en": "Mi Dulce Japón",
+     "he": "Mi Dulce Japón"
+    },
+    "url": "https://www.midulcejapon.com/guia-de-preventas/",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "The balance of a pre-order is paid by bank transfer, and the goods are kept for only 10 days after they reach the shop.",
+     "before_he": null,
+     "after_he": "את יתרת ההזמנה המוקדמת משלמים בהעברה בנקאית, והחנות שומרת את הסחורה רק 10 ימים אחרי שהגיעה אליה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "mi-dulce-japon",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mi Dulce Japón",
+     "he": "Mi Dulce Japón"
+    },
+    "url": "https://www.midulcejapon.com/politicas/",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "Pre-orders cannot be returned or exchanged. An order not paid within 24 hours of the closing date is cancelled and the deposit is kept.",
+     "before_he": null,
+     "after_he": "אי אפשר להחזיר או להחליף הזמנה מוקדמת. הזמנה שלא שולמה בתוך 24 שעות ממועד הסגירה מתבטלת, והמקדמה לא מוחזרת.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "mi-dulce-japon",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Mi Dulce Japón",
+     "he": "Mi Dulce Japón"
+    },
+    "url": "https://www.midulcejapon.com/politicas/",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Unopened goods can be returned within 7 days of delivery, with a 30% fee when the buyer changed their mind.",
+     "before_he": null,
+     "after_he": "אפשר להחזיר מוצר סגור תוך 7 ימים מהמסירה, עם עמלה של 30% כשהקונה התחרט.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "mi-dulce-japon",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Victory Road Collections",
+     "he": "Victory Road Collections"
+    },
+    "url": "https://victoryroadcollections.com/meta.json",
+    "change": {
+     "field": "carriers",
+     "before": null,
+     "after": "USPS",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "victory-road-collections",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TPK Hobby & Games",
+     "he": "TPK Hobby & Games"
+    },
+    "url": "https://tpkhobbygames.com/content/5-pago-seguro",
+    "change": {
+     "field": "paypal",
+     "before": null,
+     "after": "yes",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tpk-hobby-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "TPK Hobby & Games",
+     "he": "TPK Hobby & Games"
+    },
+    "url": "https://tpkhobbygames.com/content/5-pago-seguro",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "tpk-hobby-games",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Yasuee",
+     "he": "Yasuee"
+    },
+    "url": "https://yasuee.com/QnA",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "yasuee",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zeno Cards",
+     "he": "Zeno Cards"
+    },
+    "url": "https://zenocards.com/pages/zahlungsmoglichkeiten",
+    "change": {
+     "field": "payments",
+     "before": "klarna, paypal",
+     "after": "apple_pay, card, google_pay, klarna, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "zeno-cards-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zeno Cards",
+     "he": "Zeno Cards"
+    },
+    "url": "https://zenocards.com/pages/allgemeine-geschaftsbedingungen",
+    "change": {
+     "field": "allocation",
+     "before": null,
+     "after": "If the maker or wholesaler does not deliver as planned, it may cancel orders in whole or in part, and payments already made are refunded in full.",
+     "before_he": null,
+     "after_he": "אם היצרן או הסיטונאי לא מספק כמתוכנן, היא רשאית לבטל הזמנות כולן או חלקן, והתשלום ששולם מוחזר במלואו.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "zeno-cards-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zeno Cards",
+     "he": "Zeno Cards"
+    },
+    "url": "https://zenocards.com/pages/allgemeine-geschaftsbedingungen",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "A pre-order ships once the goods arrive. The pages read do not say when it is charged or what happens when it is late.",
+     "before_he": null,
+     "after_he": "הזמנה מוקדמת נשלחת כשהסחורה מגיעה. בעמודים שנקראו לא כתוב מתי מחייבים ומה קורה באיחור.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "zeno-cards-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zeno Cards",
+     "he": "Zeno Cards"
+    },
+    "url": "https://zenocards.com/policies/refund-policy",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "A buyer may withdraw within 14 days of receiving the goods. The right ends once a sealed product is opened.",
+     "before_he": null,
+     "after_he": "אפשר לבטל תוך 14 ימים מקבלת הסחורה. הזכות פוקעת כשפותחים מוצר סגור.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "zeno-cards-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Zeno Cards",
+     "he": "Zeno Cards"
+    },
+    "url": "https://zenocards.com/policies/refund-policy",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Refunds within 14 days to the same payment method, standard delivery included. The buyer pays the return.",
+     "before_he": null,
+     "after_he": "החזר תוך 14 ימים לאותו אמצעי תשלום, כולל המשלוח הרגיל. הקונה משלם על ההחזרה.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "zeno-cards-de",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BDV Trading",
+     "he": "BDV Trading"
+    },
+    "url": "https://www.bdvtrading.com/terms-and-conditions/",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "Pre-sale items are generally a final sale. A change of mind or of the price is no ground to cancel, except where consumer law gives that right.",
+     "before_he": null,
+     "after_he": "פריטים במכירה מוקדמת הם בדרך כלל מכירה סופית. שינוי דעה או שינוי במחיר אינם עילה לביטול, חוץ ממה שחוק הגנת הצרכן מתיר.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "bdv",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BDV Trading",
+     "he": "BDV Trading"
+    },
+    "url": "https://www.bdvtrading.com/terms-and-conditions/",
+    "change": {
+     "field": "refund",
+     "before": null,
+     "after": "Items that do not arrive or are not as described go through its dispute process. Refunds come first as store credit, and as money on request where the law requires it.",
+     "before_he": null,
+     "after_he": "פריט שלא הגיע או שלא תואם את התיאור מטופל בהליך המחלוקות שלה. ההחזר ניתן קודם כזיכוי באתר, ובכסף לפי בקשה כשהחוק מחייב.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "bdv",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "The Uncommon Shop",
+     "he": "The Uncommon Shop"
+    },
+    "url": "https://theuncommonshop.ch/versandinformationen/",
+    "change": {
+     "field": "payments",
+     "before": "card, paypal",
+     "after": "card, other, paypal",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "the-uncommon-shop",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ToyWiz",
+     "he": "ToyWiz"
+    },
+    "url": "https://toywiz.com/",
+    "change": {
+     "field": "payments",
+     "before": null,
+     "after": "card, other",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "toywiz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ToyWiz",
+     "he": "ToyWiz"
+    },
+    "url": "https://toywiz.com/returns-cancellations",
+    "change": {
+     "field": "cancellation",
+     "before": null,
+     "after": "A pre-order can be cancelled until the goods arrive and the order is processed.",
+     "before_he": null,
+     "after_he": "אפשר לבטל הזמנה מוקדמת עד שהסחורה מגיעה וההזמנה עוברת לטיפול.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "toywiz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "ToyWiz",
+     "he": "ToyWiz"
+    },
+    "url": "https://toywiz.com/returns-cancellations",
+    "change": {
+     "field": "refund",
+     "before": "The page says unopened products can be returned within 30 days for a full refund.",
+     "after": "Returns are taken within 30 days, factory sealed only, and the shop must be told within 14 days. Some categories carry a 10% restocking fee, and sealed cases of random assortments cannot be returned.",
+     "before_he": "לפי הדף, אפשר להחזיר מוצרים שלא נפתחו תוך 30 יום ולקבל החזר מלא.",
+     "after_he": "החזרה תוך 30 יום, רק באריזת היצרן הסגורה, ויש להודיע לחנות תוך 14 יום. בחלק מהקטגוריות יש דמי החזרה של 10%, ואי אפשר להחזיר קייסים אטומים של מוצרים אקראיים.",
+     "price": null
+    },
+    "importance": "high",
+    "supplier": "toywiz",
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "Dyskeu",
+     "he": "Dyskeu"
+    },
+    "url": "https://dyskeu.cl/reembolso_devoluciones/",
+    "change": {
+     "field": "preorder",
+     "before": null,
+     "after": "If a pre-order cannot be supplied, the buyer gets store credit for the full amount or a refund. A cut by the wholesaler gives no compensation.",
+     "before_he": null,
+     "after_he": "אם אי אפשר לספק הזמנה מוקדמת, הקונה מקבל זיכוי בחנות על מלוא הסכום או החזר. קיצוץ מצד הסיטונאי לא מזכה בפיצוי.",
+     "price": null
+    },
+    "importance": "low",
+    "supplier": "dyskeu-cl",
+    "product": null,
+    "opportunity": null
+   }
+  ],
+  "official": [],
+  "deadlines": [],
+  "issues": [
+   {
+    "title": {
+     "en": "PlayShop, OP-14 case of blisters",
+     "he": "PlayShop, OP-14 case of blisters"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-12 case of blisters",
+     "he": "PlayShop, OP-12 case of blisters"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-l-heritage-du-maitre-op-12",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruzCard, OP-14 blister case",
+     "he": "BaruzCard, OP-14 blister case"
+    },
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-15 case of blisters",
+     "he": "PlayShop, OP-15 case of blisters"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-18 blister (EB-03-BLISTER-FR)",
+     "he": "PlayShop, OP-18 blister (EB-03-BLISTER-FR)"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-heroines-edition-eb-03",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-14 case of blisters",
+     "he": "PlayShop, OP-14 case of blisters"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-les-sept-de-la-mer-d-azur-op14-eb04",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-18 blister (OP-11-BLISTER-FR)",
+     "he": "PlayShop, OP-18 blister (OP-11-BLISTER-FR)"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-des-poings-vifs-comme-l-eclair-op-11",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruzCard, OP-13 blister case",
+     "he": "BaruzCard, OP-13 blister case"
+    },
+    "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will-case-144-paper-sleeves",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-13 case of blisters",
+     "he": "PlayShop, OP-13 case of blisters"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-successeurs-op-13",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-18 blister (EB-02-BLISTER-FR)",
+     "he": "PlayShop, OP-18 blister (EB-02-BLISTER-FR)"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-anime-25th-collection-eb-02",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruzCard, OP-14 blister case",
+     "he": "BaruzCard, OP-14 blister case"
+    },
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-18 blister (OP-10-BLISTER-FR)",
+     "he": "PlayShop, OP-18 blister (OP-10-BLISTER-FR)"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-sang-royal-op-10",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruzCard, OP-13 blister case",
+     "he": "BaruzCard, OP-13 blister case"
+    },
+    "url": "https://baruzcard.it/products/one-piece-op13-paper-sleeve-booster-carrying-on-his-will-case-144-paper-sleeves",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-18 blister (EB-02-BLISTER-FR)",
+     "he": "PlayShop, OP-18 blister (EB-02-BLISTER-FR)"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-anime-25th-collection-eb-02",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-18 blister (OP-10-BLISTER-FR)",
+     "he": "PlayShop, OP-18 blister (OP-10-BLISTER-FR)"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-sang-royal-op-10",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-15 case of blisters",
+     "he": "PlayShop, OP-15 case of blisters"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-aventure-sur-l-ile-de-dieu-op15-eb04",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-18 case of blisters",
+     "he": "PlayShop, OP-18 case of blisters"
+    },
+    "url": "https://playshop.fr/products/one-piece-case-blister-la-domination-de-dieu-op-18",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "BaruzCard, OP-14 blister case",
+     "he": "BaruzCard, OP-14 blister case"
+    },
+    "url": "https://baruzcard.it/products/one-piece-op14-seas-seven-paper-sleeve-sealed-box-144-blister",
+    "change": {
+     "field": "health",
+     "before": "ok",
+     "after": "failing",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   },
+   {
+    "title": {
+     "en": "PlayShop, OP-16 blister",
+     "he": "PlayShop, OP-16 blister"
+    },
+    "url": "https://playshop.fr/products/one-piece-blister-l-heure-de-la-bataille-decisive-op-16",
+    "change": {
+     "field": "health",
+     "before": "failing",
+     "after": "ok",
+     "before_he": null,
+     "after_he": null,
+     "price": null
+    },
+    "importance": "low",
+    "supplier": null,
+    "product": null,
+    "opportunity": null
+   }
+  ]
+ },
+ "coverage": {
+  "listing": {
+   "total": 256,
+   "checked": 138,
+   "verified": 100,
+   "failed": 51,
+   "pending": 97,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "shipping": {
+   "total": 353,
+   "checked": 10,
+   "verified": 10,
+   "failed": 0,
+   "pending": 197,
+   "manual": 86,
+   "unauthorized": 86
+  },
+  "payments": {
+   "total": 353,
+   "checked": 11,
+   "verified": 11,
+   "failed": 0,
+   "pending": 206,
+   "manual": 86,
+   "unauthorized": 86
+  },
+  "reviews": {
+   "total": 353,
+   "checked": 3,
+   "verified": 3,
+   "failed": 0,
+   "pending": 198,
+   "manual": 86,
+   "unauthorized": 86
+  },
+  "contact": {
+   "total": 353,
+   "checked": 4,
+   "verified": 4,
+   "failed": 0,
+   "pending": 24,
+   "manual": 86,
+   "unauthorized": 86
+  },
+  "product": {
+   "total": 114,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 114,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "msrp": {
+   "total": 78,
+   "checked": 9,
+   "verified": 9,
+   "failed": 0,
+   "pending": 69,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "event": {
+   "total": 9,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 9,
+   "manual": 0,
+   "unauthorized": 0
+  },
+  "channel": {
+   "total": 41,
+   "checked": 0,
+   "verified": 0,
+   "failed": 0,
+   "pending": 0,
+   "manual": 31,
+   "unauthorized": 17
+  }
+ }
+}

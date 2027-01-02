@@ -1,0 +1,187 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "makers-tcg-au",
+ "title": {
+  "en": "Makers TCG",
+  "he": "Makers TCG"
+ },
+ "url": "https://makerstcg.com.au/",
+ "supplier": "makers-tcg-au",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-31T15:18:04Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "Pre-orders are paid in full at checkout.",
+    "he": "הזמנה מוקדמת משולמת במלואה בקופה.",
+    "amount": null,
+    "url": "https://makerstcg.com.au/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f566ceb3154ef253"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order cannot be cancelled for a change of mind.",
+    "he": "אי אפשר לבטל הזמנה מוקדמת בגלל שינוי דעה.",
+    "amount": null,
+    "url": "https://makerstcg.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f770f942c8575c83"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If the publisher cuts its allocation, buyers get a full refund for what the shop cannot supply.",
+    "he": "אם המוציא לאור מקצץ את ההקצאה, הקונים מקבלים החזר מלא על מה שהחנות לא יכולה לספק.",
+    "amount": null,
+    "url": "https://makerstcg.com.au/policies/refund-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "93bbf68965e7f5d8"
+   }
+  ],
+  "israel": [
+   {
+    "value": "international_unconfirmed",
+    "he": null,
+    "amount": null,
+    "url": "https://makerstcg.com.au/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "db18f875640ded7e"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Accepts bank cards.",
+    "he": "מקבלת כרטיסי אשראי.",
+    "amount": null,
+    "url": "https://makerstcg.com.au/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "af1ded5197ca52a9"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "Accepts PayPal.",
+    "he": "מקבלת PayPal.",
+    "amount": null,
+    "url": "https://makerstcg.com.au/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "09a75ecac7b85402"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods the shop lists.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://makerstcg.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:18:04Z",
+    "last_at": "2026-12-31T15:18:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb82471c2ba370fd"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods the shop lists.",
+    "he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://makerstcg.com.au/",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:18:04Z",
+    "last_at": "2026-12-31T15:18:04Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "05e17556473e23e9"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "5 of 5, 10 reviews",
+    "he": "5 מתוך 5, 10 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/search/Makers+TCG+Haymarket+NSW",
+    "excerpt": null,
+    "first_at": "2026-12-31T15:04:00Z",
+    "last_at": "2026-12-31T15:04:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "99f5ea851ccc21c7"
+   }
+  ]
+ }
+}

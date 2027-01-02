@@ -1,0 +1,204 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "g-point-hobby-hk",
+ "title": {
+  "en": "G Point",
+  "he": "G Point"
+ },
+ "url": "https://gpointhobby.store/",
+ "supplier": "g-point-hobby-hk",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T04:52:37Z",
+ "facts": {
+  "deposit": [
+   {
+    "value": "The deposit is HK$200 a box or HK$2,000 a case. The balance is paid at pickup.",
+    "he": "המקדמה היא 200 דולר הונג קונגי לבוקס או 2,000 לקייס. היתרה משולמת באיסוף.",
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "af3e4fd03ce99c01"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "Places are limited, and pre-orders may close early.",
+    "he": "המקומות מוגבלים, וההזמנה המוקדמת עלולה להיסגר לפני הזמן.",
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "excerpt": "因預訂名額有限，如額滿有可能提前結束",
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "555cf5d14eb46825"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A buyer who cancels loses the deposit.",
+    "he": "קונה שמבטל מאבד את המקדמה.",
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "404088bc9c1690f6"
+   }
+  ],
+  "refund": [
+   {
+    "value": "Returns and refunds are accepted only for damaged or incomplete goods, reported within 7 days.",
+    "he": "החזרה וזיכוי רק על מוצר פגום או חסר, בפנייה תוך 7 ימים.",
+    "amount": null,
+    "url": "https://www.gpointhobby.store/returnpolicy",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:52:37Z",
+    "last_at": "2026-12-30T04:52:37Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e643b4f96d3c54c7"
+   },
+   {
+    "value": "If the supplier cannot fill the whole order, deposits are returned.",
+    "he": "אם הספק לא יכול לספק את כל ההזמנה, המקדמות מוחזרות.",
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "580c4cbbea145b9d"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "carriers": [
+   {
+    "value": "SF Express",
+    "he": null,
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e79999f757635348"
+   }
+  ],
+  "payments/bank_transfer": [
+   {
+    "value": "Takes bank transfer and FPS.",
+    "he": "מקבלת העברה בנקאית ו-FPS.",
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "91db14de137915e7"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Takes PayMe, Alipay, WeChat Pay HK and Octopus. Cards and PayPal are not listed.",
+    "he": "מקבלת PayMe, ‏Alipay, ‏WeChat Pay HK ו-Octopus. כרטיסי אשראי ו-PayPal לא מופיעים.",
+    "amount": null,
+    "url": "https://gpointhobby.store/item/(%E9%A0%90%E8%A8%82%E8%A8%82%E9%87%91-$200-$2000)-(%E7%B8%BD%E5%83%B9-$405-$4860)-Bandai/5888876956483584",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:28:00Z",
+    "last_at": "2026-12-30T04:28:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "95becc734fedc8c9"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.6 of 5, 26 reviews",
+    "he": "4.6 מתוך 5, 26 ביקורות",
+    "amount": null,
+    "url": "https://gowherehou.com/listing/g-point-%E9%81%8A%E6%88%B2%E7%86%B1%E9%BB%9E/",
+    "excerpt": null,
+    "first_at": "2026-12-30T04:52:37Z",
+    "last_at": "2026-12-30T04:52:37Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "54d95708a1671997"
+   }
+  ]
+ }
+}

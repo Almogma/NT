@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:kortingopspeelgoed-nl/op-17-blister-en/blister",
+ "title": {
+  "en": "OP-17 blister at Kortingopspeelgoed.nl",
+  "he": "OP-17 בליסטר ב-Kortingopspeelgoed.nl"
+ },
+ "url": "https://www.kortingopspeelgoed.nl/product/23945916/one-piece-the-world-s-strongest-warriors-op17-sleeved-booster-pack",
+ "supplier": "kortingopspeelgoed-nl",
+ "product": "op-17-blister-en",
+ "unit": "blister",
+ "updated_at": "2026-12-30T09:12:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://www.kortingopspeelgoed.nl/product/23945916/one-piece-the-world-s-strongest-warriors-op17-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 16.95",
+    "he": null,
+    "amount": {
+     "minor": 1695,
+     "currency": "EUR"
+    },
+    "url": "https://www.kortingopspeelgoed.nl/product/23945916/one-piece-the-world-s-strongest-warriors-op17-sleeved-booster-pack",
+    "excerpt": null,
+    "first_at": "2026-12-30T09:12:00Z",
+    "last_at": "2026-12-30T09:12:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b2e174ed760276cd"
+   }
+  ]
+ }
+}

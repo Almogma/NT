@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "product",
+ "ref": "eb-07-en",
+ "title": {
+  "en": "EB-07 Extra Booster EB-07",
+  "he": "EB-07 Extra Booster EB-07"
+ },
+ "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+ "supplier": null,
+ "product": "eb-07-en",
+ "unit": null,
+ "updated_at": "2026-12-24T09:09:22Z",
+ "facts": {
+  "code": [
+   {
+    "value": "EB-07",
+    "he": null,
+    "amount": null,
+    "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:22Z",
+    "last_at": "2026-12-24T09:09:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "f29781bf0c36c2af"
+   }
+  ],
+  "name": [
+   {
+    "value": "Extra Booster EB-07",
+    "he": null,
+    "amount": null,
+    "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:22Z",
+    "last_at": "2026-12-24T09:09:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "d3d3619ac8f80644"
+   }
+  ],
+  "release_date": [
+   {
+    "value": "2027-07-23",
+    "he": null,
+    "amount": null,
+    "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:22Z",
+    "last_at": "2026-12-24T09:09:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b641945fe68b6701"
+   }
+  ],
+  "packaging/booster_box": [
+   {
+    "value": "24 × booster pack",
+    "he": "24 × חבילת בוסטר",
+    "amount": null,
+    "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:22Z",
+    "last_at": "2026-12-24T09:09:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "8bafa694d1be58ad"
+   }
+  ],
+  "packaging/booster_case": [
+   {
+    "value": "12 × booster box",
+    "he": "12 × בוקס בוסטרים",
+    "amount": null,
+    "url": "https://www.universetcg.com/products/one-piece-card-game-extra-booster-eb-07-case-12-booster-boxes-english",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:18Z",
+    "last_at": "2026-12-24T09:09:18Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "407f927ea389a6b6"
+   }
+  ],
+  "barcode/booster_box": [
+   {
+    "value": "810233921085",
+    "he": null,
+    "amount": null,
+    "url": "https://nosolomerch.com/booster-box-sellado/5420-one-piece-card-game-booster-box-24-sobres-eb07-extra-booster-max-2-por-cliente-idioma-ingles-810233921085.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T09:09:22Z",
+    "last_at": "2026-12-24T09:09:22Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "c53bc0944590f247"
+   }
+  ]
+ }
+}

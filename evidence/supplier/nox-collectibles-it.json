@@ -1,0 +1,206 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "nox-collectibles-it",
+ "title": {
+  "en": "Nox Collectibles",
+  "he": "Nox Collectibles"
+ },
+ "url": "https://www.noxcollectibles.it/",
+ "supplier": "nox-collectibles-it",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-30T21:16:21Z",
+ "facts": {
+  "preorder": [
+   {
+    "value": "If the shop's price for a pre-ordered product drops before it arrives, the buyer gets the difference as a discount code.",
+    "he": "אם המחיר בחנות של מוצר בהזמנה מוקדמת יורד לפני שהוא מגיע, הקונה מקבל את ההפרש כקוד הנחה.",
+    "amount": null,
+    "url": "https://www.noxcollectibles.it/en/pages/garanzia-prezzo-preordine",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c3e421c62e2e2b2a"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "An order can be cancelled until the shop confirms that it was sent, and the terms say the buyer is charged only when it is sent.",
+    "he": "אפשר לבטל הזמנה עד שהחנות מאשרת שנשלחה, ולפי התנאים הקונה מחויב רק כשהיא נשלחת.",
+    "amount": null,
+    "url": "https://www.noxcollectibles.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "295b3f2ab38c8c09"
+   }
+  ],
+  "refund": [
+   {
+    "value": "The 14 day right to return goods does not cover Pokémon cards. The terms do not say what happens when a pre-order cannot be supplied.",
+    "he": "הזכות להחזיר מוצר בתוך 14 ימים לא חלה על קלפי Pokémon. בתנאים לא כתוב מה קורה כשאי אפשר לספק הזמנה מוקדמת.",
+    "amount": null,
+    "url": "https://www.noxcollectibles.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e69676e2297bf855"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.noxcollectibles.it/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards are among the payment methods the shop lists.",
+    "he": "כרטיס אשראי מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.noxcollectibles.it/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91619207d5ed9fb"
+   }
+  ],
+  "payments/apple_pay": [
+   {
+    "value": "Apple Pay is among the payment methods the shop lists.",
+    "he": "Apple Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.noxcollectibles.it/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cb82471c2ba370fd"
+   }
+  ],
+  "payments/google_pay": [
+   {
+    "value": "Google Pay is among the payment methods the shop lists.",
+    "he": "Google Pay מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.noxcollectibles.it/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "05e17556473e23e9"
+   }
+  ],
+  "payments/klarna": [
+   {
+    "value": "Klarna is among the payment methods the shop lists.",
+    "he": "Klarna מופיע בין אמצעי התשלום שהחנות מציגה.",
+    "amount": null,
+    "url": "https://www.noxcollectibles.it/",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "051fd12df1f444e7"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4.8 of 5, 140 reviews",
+    "he": "4.8 מתוך 5, 140 ביקורות",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/noxcollectibles.it",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c47a811e3de9c849"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Buyers describe parcels that arrive on time. Many praise the packing. Buyers describe kind and professional sellers, also in live streams. One buyer says an order was cancelled without a reason.",
+    "he": "קונים מתארים חבילות שמגיעות בזמן. רבים משבחים את האריזה. קונים מתארים מוכרים אדיבים ומקצועיים, גם בשידורים חיים. קונה אחד כותב שהזמנה שלו בוטלה בלי סיבה.",
+    "amount": null,
+    "url": "https://it.trustpilot.com/review/noxcollectibles.it",
+    "excerpt": null,
+    "first_at": "2026-12-30T21:16:21Z",
+    "last_at": "2026-12-30T21:16:21Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "65a0847f9054d271"
+   }
+  ]
+ }
+}

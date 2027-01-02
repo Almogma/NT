@@ -1,0 +1,202 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "bangerpack-se",
+ "title": {
+  "en": "Bangerpack",
+  "he": "Bangerpack"
+ },
+ "url": "https://bangerpack.com/",
+ "supplier": "bangerpack-se",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T04:31:28.931130Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "May limit, split or cancel orders for popular releases, also when they look meant for resale.",
+    "he": "יכולה להגביל, לפצל או לבטל הזמנות למוצרים מבוקשים, גם כשהן נראות מיועדות למכירה חוזרת.",
+    "amount": null,
+    "url": "https://bangerpack.com/sidor/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:46:00Z",
+    "last_at": "2026-12-29T06:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "0b11b2a1ecf747fa"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "A pre-order can be cancelled free of charge until it ships.",
+    "he": "אפשר לבטל הזמנה מוקדמת בלי תשלום עד שהיא נשלחת.",
+    "amount": null,
+    "url": "https://bangerpack.com/sidor/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:46:00Z",
+    "last_at": "2026-12-29T06:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ff5bd362dbd7a44d"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://bangerpack.se/sidor/vanliga-fragor",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:55:00Z",
+    "last_at": "2026-12-29T06:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   },
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://bangerpack.se/sidor/vanliga-fragor",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:55:05Z",
+    "last_at": "2026-12-29T06:55:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   },
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://bangerpack.com/returns",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:46:00Z",
+    "last_at": "2026-12-29T06:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa and Mastercard.",
+    "he": "מקבלת Visa ו-Mastercard.",
+    "amount": null,
+    "url": "https://bangerpack.com/sidor/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:46:00Z",
+    "last_at": "2026-12-29T06:46:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "cdcd698aef5e2568"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If an item is delayed or sold out, the buyer can wait or cancel for a full refund.",
+    "he": "אם מוצר מתעכב או אוזל, הקונה יכול להמתין או לבטל ולקבל החזר מלא.",
+    "amount": null,
+    "url": "https://bangerpack.com/sidor/terms-and-conditions",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:55:05Z",
+    "last_at": "2026-12-29T06:55:05Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "570c77fff68c84b6"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "4 of 5, 4 reviews",
+    "he": "4 מתוך 5, 4 ביקורות",
+    "amount": null,
+    "url": "https://se.trustpilot.com/review/bangerpack.se",
+    "excerpt": null,
+    "first_at": "2026-10-11T14:36:00Z",
+    "last_at": "2027-01-02T04:31:28.931130Z",
+    "times": 5,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0423",
+    "confidence": "high",
+    "fingerprint": "60f9625dd5351e9c"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Fast delivery, with parcels arriving undamaged.",
+    "he": "משלוח מהיר, והחבילות הגיעו בלי נזק.",
+    "amount": null,
+    "url": "https://se.trustpilot.com/review/bangerpack.se",
+    "excerpt": null,
+    "first_at": "2026-10-11T14:36:00Z",
+    "last_at": "2026-10-11T14:36:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "b115db872b53d644"
+   }
+  ],
+  "usa": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://bangerpack.se/sidor/vanliga-fragor",
+    "excerpt": null,
+    "first_at": "2026-12-29T06:55:00Z",
+    "last_at": "2026-12-29T06:55:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:ronin-tcg/nt-01-en/booster_box",
+ "title": {
+  "en": "NT-01 booster box at Ronin il Covo dei Samurai",
+  "he": "NT-01 קופסת בוסטרים ב-Ronin il Covo dei Samurai"
+ },
+ "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+ "supplier": "ronin-tcg",
+ "product": "nt-01-en",
+ "unit": "booster_box",
+ "updated_at": "2026-12-23T20:59:00Z",
+ "facts": {
+  "state": [
+   {
+    "value": "unknown",
+    "he": null,
+    "amount": null,
+    "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "low",
+    "fingerprint": "7f51b4fb44dbc727"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 249.99",
+    "he": null,
+    "amount": {
+     "minor": 24999,
+     "currency": "EUR"
+    },
+    "url": "https://ronintcg.it/products/naruto-card-game-bandai-box-eng",
+    "excerpt": null,
+    "first_at": "2026-12-23T20:59:00Z",
+    "last_at": "2026-12-23T20:59:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": "research-20261223-2057",
+    "last_run": "research-20261223-2057",
+    "confidence": "low",
+    "fingerprint": "e8cca9bc91e79087"
+   }
+  ]
+ }
+}

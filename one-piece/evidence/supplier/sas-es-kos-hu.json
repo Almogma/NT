@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "sas-es-kos-hu",
+ "title": {
+  "en": "SAS és KOS",
+  "he": "SAS és KOS"
+ },
+ "url": "https://www.saseskos.hu/en/",
+ "supplier": "sas-es-kos-hu",
+ "product": null,
+ "unit": null,
+ "updated_at": "2027-01-02T16:57:00Z",
+ "facts": {
+  "cancellation": [
+   {
+    "value": "To cancel before dispatch the buyer writes to the shop, which confirms whether it can be done. Consumers can withdraw within 14 days.",
+    "he": "כדי לבטל לפני המשלוח כותבים לחנות, והיא מאשרת אם אפשר. צרכנים יכולים לבטל בתוך 14 יום.",
+    "amount": null,
+    "url": "https://www.saseskos.hu/en/shop_help.php",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "9f338f8f82ab9fa7"
+   }
+  ],
+  "refund": [
+   {
+    "value": "If it cannot supply an item, it refunds the payment for that part without undue delay.",
+    "he": "אם היא לא יכולה לספק מוצר, היא מחזירה את התשלום על החלק הזה בלי עיכוב.",
+    "amount": null,
+    "url": "https://www.saseskos.hu/en/shop_help.php",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "dd61db017d94052a"
+   }
+  ],
+  "israel": [
+   {
+    "value": "no",
+    "he": null,
+    "amount": null,
+    "url": "https://www.saseskos.hu/en/shop_contact.php",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "564739ea8fa5926d"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Cards: accepted, by the shop's pages.",
+    "he": "כרטיס אשראי: מתקבל, לפי דפי החנות.",
+    "amount": null,
+    "url": "https://www.saseskos.hu/en/shop_contact.php",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "70efb89f9cf2bed8"
+   }
+  ],
+  "payments/other": [
+   {
+    "value": "Revolut and cash in the store are accepted too.",
+    "he": "אפשר לשלם גם ב-Revolut ובמזומן בחנות.",
+    "amount": null,
+    "url": "https://www.saseskos.hu/en/shop_contact.php",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2de3eb870824e0e1"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.9 of 5, 180 reviews",
+    "he": "4.9 מתוך 5, 180 ביקורות",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/SAS+%C3%A9s+KOS+t%C3%A1rsasj%C3%A1t%C3%A9k+szak%C3%BCzlet/@47.6852592,17.638406,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "23961661fe95d1be"
+   }
+  ],
+  "review_summary/google": [
+   {
+    "value": "An old one star review complains of poor packing. An old one star review complains of slow delivery.",
+    "he": "ביקורת ישנה של כוכב אחד מתלוננת על אריזה גרועה. ביקורת ישנה של כוכב אחד מתלוננת על משלוח איטי.",
+    "amount": null,
+    "url": "https://www.google.com/maps/place/SAS+%C3%A9s+KOS+t%C3%A1rsasj%C3%A1t%C3%A9k+szak%C3%BCzlet/@47.6852592,17.638406,17z",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:57:00Z",
+    "last_at": "2027-01-02T16:57:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "23f772676af5bfc7"
+   }
+  ]
+ }
+}

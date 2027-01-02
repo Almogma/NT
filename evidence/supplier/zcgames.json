@@ -1,0 +1,130 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "zcgames",
+ "title": {
+  "en": "ZCGames",
+  "he": "ZCGames"
+ },
+ "url": "https://zcgamestcg.com/",
+ "supplier": "zcgames",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-26T14:40:31Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "It may limit quantities, and may refuse orders that look like they come from resellers.",
+    "he": "היא רשאית להגביל כמויות, ולסרב להזמנות שנראות כאילו הגיעו ממוכרים.",
+    "amount": null,
+    "url": "https://zcgamestcg.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "50d00ad92685e3df"
+   }
+  ],
+  "refund": [
+   {
+    "value": "A pre-order can be refunded on request up to two days before release.",
+    "he": "אפשר לקבל החזר על הזמנה מוקדמת בבקשה עד יומיים לפני יום היציאה.",
+    "amount": null,
+    "url": "https://zcgamestcg.com/products/wave-1-one-piece-booster-case-op19",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "f68db81ecb546d17"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://zcgamestcg.com/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://zcgamestcg.com/pages/shipping-information",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:32:00Z",
+    "last_at": "2026-12-26T14:32:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "reviews/other": [
+   {
+    "value": "3.9 of 5, 114 reviews",
+    "he": "3.9 מתוך 5, 114 ביקורות",
+    "amount": null,
+    "url": "https://cardshophub.com/states/ny/middletown/zcgames/",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "6c5362cf7fe3cee4"
+   }
+  ],
+  "review_summary/other": [
+   {
+    "value": "The directory counts 33 reviews that mention knowledgeable staff.",
+    "he": "המדריך סופר 33 ביקורות שמזכירות צוות בעל ידע.",
+    "amount": null,
+    "url": "https://cardshophub.com/states/ny/middletown/zcgames/",
+    "excerpt": null,
+    "first_at": "2026-12-26T14:40:31Z",
+    "last_at": "2026-12-26T14:40:31Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "2f87787d5edb6f60"
+   }
+  ]
+ }
+}

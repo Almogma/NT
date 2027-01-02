@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:comic-planet-de/dp-01-en/double_pack",
+ "title": {
+  "en": "DP-01 double pack at Comic Planet",
+  "he": "DP-01 חבילה כפולה ב-Comic Planet"
+ },
+ "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-double-pack-set-vol.01-dp01-englisch",
+ "supplier": "comic-planet-de",
+ "product": "dp-01-en",
+ "unit": "double_pack",
+ "updated_at": "2027-01-02T04:31:26.771508Z",
+ "facts": {
+  "state": [
+   {
+    "value": "interest_list",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-double-pack-set-vol.01-dp01-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2027-01-02T04:31:26.771508Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "d3cac3a337f0a73b"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 19.99",
+    "he": null,
+    "amount": {
+     "minor": 1999,
+     "currency": "EUR"
+    },
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-double-pack-set-vol.01-dp01-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2027-01-02T04:31:26.771508Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": "research-20270102-0423",
+    "confidence": "low",
+    "fingerprint": "b3185c5a2d260b10"
+   }
+  ],
+  "title": [
+   {
+    "value": "Naruto Card Game: Double Pack Set Vol.01 DP01 englisch",
+    "he": null,
+    "amount": null,
+    "url": "https://www.comicplanet.de/sammelkarten/sonstige/naruto/naruto-card-game-double-pack-set-vol.01-dp01-englisch",
+    "excerpt": null,
+    "first_at": "2026-12-24T21:46:00Z",
+    "last_at": "2027-01-01T21:49:00Z",
+    "times": 3,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "8c621518184131a4"
+   }
+  ]
+ }
+}

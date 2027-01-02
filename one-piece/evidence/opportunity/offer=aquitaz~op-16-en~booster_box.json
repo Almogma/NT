@@ -1,0 +1,117 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:aquitaz/op-16-en/booster_box",
+ "title": {
+  "en": "OP-16 booster box at Aquitaz",
+  "he": "OP-16 בוקס בוסטרים ב-Aquitaz"
+ },
+ "url": "https://aquitaz.se/en/products/one-piece-op-16-the-time-of-battle-booster-display-24-pack-eng-limit-one-per-person",
+ "supplier": "aquitaz",
+ "product": "op-16-en",
+ "unit": "booster_box",
+ "updated_at": "2027-01-01T21:01:54.029021Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-16-the-time-of-battle-booster-display-24-pack-eng-limit-one-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-28T22:20:30.200749Z",
+    "last_at": "2027-01-01T21:01:54.029021Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2,699, availability InStock",
+    "run": "github:52397071584.1",
+    "last_run": "github:53198362947.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-16-the-time-of-battle-booster-display-24-pack-eng-limit-one-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:46:11Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "SEK 2,699.00",
+    "he": null,
+    "amount": {
+     "minor": 269900,
+     "currency": "SEK"
+    },
+    "url": "https://aquitaz.se/en/products/one-piece-op-16-the-time-of-battle-booster-display-24-pack-eng-limit-one-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-28T22:20:30.200749Z",
+    "last_at": "2027-01-01T21:01:54.029021Z",
+    "times": 2,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2,699, availability InStock",
+    "run": "github:52397071584.1",
+    "last_run": "github:53198362947.1",
+    "confidence": "medium",
+    "fingerprint": "68db4a9f5dae4a0a"
+   },
+   {
+    "value": "SEK 2,699.00",
+    "he": null,
+    "amount": {
+     "minor": 269900,
+     "currency": "SEK"
+    },
+    "url": "https://aquitaz.se/en/products/one-piece-op-16-the-time-of-battle-booster-display-24-pack-eng-limit-one-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:46:11Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "68db4a9f5dae4a0a"
+   }
+  ],
+  "title": [
+   {
+    "value": "One Piece: (OP 16) The Time Of Battle Booster Display (24 Pack) (ENG)",
+    "he": null,
+    "amount": null,
+    "url": "https://aquitaz.se/en/products/one-piece-op-16-the-time-of-battle-booster-display-24-pack-eng-limit-one-per-person",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:46:11Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "b0124889bd8edc14"
+   }
+  ]
+ }
+}

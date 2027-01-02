@@ -1,0 +1,139 @@
+{
+ "version": 1,
+ "record": "opportunity",
+ "ref": "offer:oupi/op-18-en/booster_case",
+ "title": {
+  "en": "OP-18 sealed case at Oupi",
+  "he": "OP-18 קייס סגור ב-Oupi"
+ },
+ "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+ "supplier": "oupi",
+ "product": "op-18-en",
+ "unit": "booster_case",
+ "updated_at": "2027-01-02T17:49:43.653731Z",
+ "facts": {
+  "state": [
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2027-01-02T17:49:43.653731Z",
+    "times": 482,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2495.95, availability InStock",
+    "run": "github:51620487977.1",
+    "last_run": "github:53333929798.1",
+    "confidence": "medium",
+    "fingerprint": "688a2351bf33bf71"
+   },
+   {
+    "value": "in_stock",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "688a2351bf33bf71"
+   }
+  ],
+  "price": [
+   {
+    "value": "EUR 2,495.00",
+    "he": null,
+    "amount": {
+     "minor": 249500,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2027-01-02T16:08:35.014009Z",
+    "last_at": "2027-01-02T17:49:43.653731Z",
+    "times": 8,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2495, availability InStock",
+    "run": "github:53322072589.1",
+    "last_run": "github:53333929798.1",
+    "confidence": "medium",
+    "fingerprint": "25b10a29e6ff5e6b"
+   },
+   {
+    "value": "EUR 2,495.95",
+    "he": null,
+    "amount": {
+     "minor": 249595,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T16:04:01.781761Z",
+    "last_at": "2027-01-02T15:49:53.007283Z",
+    "times": 474,
+    "method": "monitoring",
+    "seen_in": null,
+    "connector": "product_page",
+    "reader": "product_page/2",
+    "raw": "price 2495.95, availability InStock",
+    "run": "github:51620487977.1",
+    "last_run": "github:53319675044.1",
+    "confidence": "medium",
+    "fingerprint": "bca1b75d07c60344"
+   },
+   {
+    "value": "EUR 2,495.95",
+    "he": null,
+    "amount": {
+     "minor": 249595,
+     "currency": "EUR"
+    },
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "bca1b75d07c60344"
+   }
+  ],
+  "title": [
+   {
+    "value": "The Dominance of God OP-18 Sealed Booster Box Case of 12 Display (English) - One Piece Card Game",
+    "he": null,
+    "amount": null,
+    "url": "https://oupi.eu/en/sealed-booster-box-case/7894-op-18-sealed-booster-box-case-english-one-piece-card-game.html",
+    "excerpt": null,
+    "first_at": "2026-12-24T10:22:00Z",
+    "last_at": "2026-12-24T13:01:26Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "low",
+    "fingerprint": "86d3329525a6a729"
+   }
+  ]
+ }
+}

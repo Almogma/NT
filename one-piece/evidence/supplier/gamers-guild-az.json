@@ -1,0 +1,259 @@
+{
+ "version": 1,
+ "record": "supplier",
+ "ref": "gamers-guild-az",
+ "title": {
+  "en": "Gamers Guild",
+  "he": "Gamers Guild"
+ },
+ "url": "https://www.gamersguildusa.com/",
+ "supplier": "gamers-guild-az",
+ "product": null,
+ "unit": null,
+ "updated_at": "2026-12-27T07:51:50Z",
+ "facts": {
+  "allocation": [
+   {
+    "value": "Members come first: 1 or 2 units each when a product is in short supply. Some products, One Piece among them, may need three months of membership.",
+    "he": "חברי מועדון קודמים: יחידה או שתיים לכל אחד כשהמוצר בחוסר. לחלק מהמוצרים, ובהם One Piece, עשויים להידרש שלושה חודשי חברות.",
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:10:16Z",
+    "last_at": "2026-12-27T03:10:16Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2e7b3d433d54c85"
+   }
+  ],
+  "preorder": [
+   {
+    "value": "When supply is uncertain, it opens pre-orders only one to two weeks before release, after the final allocation.",
+    "he": "כשהאספקה לא בטוחה, היא פותחת הזמנה מוקדמת רק שבוע עד שבועיים לפני היציאה, אחרי ההקצאה הסופית.",
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/policies/terms-of-service",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:02:00Z",
+    "last_at": "2026-12-27T03:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c66d5d2841dd884f"
+   }
+  ],
+  "cancellation": [
+   {
+    "value": "General pre-orders of a heavily allocated product may be paused or cancelled.",
+    "he": "הזמנות מוקדמות רגילות של מוצר בהקצאה קטנה עשויות להיעצר או להתבטל.",
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
+    "excerpt": null,
+    "first_at": "2026-12-27T07:51:50Z",
+    "last_at": "2026-12-27T07:51:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c91b793ef7a7d9f0"
+   },
+   {
+    "value": "It may cancel general pre-orders when a product is in short supply.",
+    "he": "היא רשאית לבטל הזמנות מוקדמות רגילות כשמוצר נמצא בחוסר.",
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/pages/member-product-allocation-pre-order-policy",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:10:16Z",
+    "last_at": "2026-12-27T03:10:16Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "2d9318e6b69290c6"
+   }
+  ],
+  "refund": [
+   {
+    "value": "It accepts no returns of card games.",
+    "he": "היא לא מקבלת החזרות של משחקי קלפים.",
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/products/naruto-card-game-enter-naruto-uzumaki-booster-display-nt-01",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:02:00Z",
+    "last_at": "2026-12-27T03:02:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "ced01e110fd0f458"
+   }
+  ],
+  "israel": [
+   {
+    "value": "inquiry",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-21T23:19:00Z",
+    "last_at": "2026-12-21T23:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "43f944f3197b113b"
+   }
+  ],
+  "usa": [
+   {
+    "value": "yes",
+    "he": null,
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-21T23:19:00Z",
+    "last_at": "2026-12-21T23:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "5040625b1fb6fa4a"
+   }
+  ],
+  "payments/paypal": [
+   {
+    "value": "PayPal is among its payment methods.",
+    "he": "PayPal מופיע בין אמצעי התשלום שלה.",
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-21T23:19:00Z",
+    "last_at": "2026-12-21T23:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "84e79ba9e3dbf747"
+   }
+  ],
+  "payments/card": [
+   {
+    "value": "Takes Visa, Mastercard and American Express.",
+    "he": "מקבלת Visa, ‏Mastercard ו-American Express.",
+    "amount": null,
+    "url": "https://www.gamersguildusa.com/policies/shipping-policy",
+    "excerpt": null,
+    "first_at": "2026-12-21T23:19:00Z",
+    "last_at": "2026-12-21T23:19:00Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "c2f28300a3a19351"
+   }
+  ],
+  "reviews/google": [
+   {
+    "value": "4.6 of 5, 755 reviews",
+    "he": "4.6 מתוך 5, 755 ביקורות",
+    "amount": null,
+    "url": "https://tcgshopfinder.com/tcgshop/united-states/az/tempe/gamers-guild-az-tempe/",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:10:16Z",
+    "last_at": "2026-12-27T03:10:16Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "e60997643acfa09f"
+   }
+  ],
+  "reviews/trustpilot": [
+   {
+    "value": "3.5 of 5, 10 reviews",
+    "he": "3.5 מתוך 5, 10 ביקורות",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/gamersguildaz.com",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:10:16Z",
+    "last_at": "2026-12-27T07:51:50Z",
+    "times": 2,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "high",
+    "fingerprint": "b0d5945f1aef2230"
+   }
+  ],
+  "review_summary/trustpilot": [
+   {
+    "value": "Several buyers describe fast shipping, the latest in December 2026. One buyer in July 2026 says the shop cancelled all their orders without a notice, and warns not to trust it with pre-orders. One buyer in 2024 was refused the cancellation of a pre-order that was two weeks late. One buyer in December 2026 got no answer about an order. One buyer in 2023 says the booster packs came opened.",
+    "he": "כמה קונים מתארים משלוח מהיר, האחרון מדצמבר 2026. קונה אחד מיולי 2026 כותב שהחנות ביטלה את כל ההזמנות שלו בלי להודיע, ומזהיר לא לסמוך עליה בהזמנות מוקדמות. לקונה אחד מ-2024 סירבו לבטל הזמנה מוקדמת שאיחרה בשבועיים. קונה אחד מדצמבר 2026 לא קיבל תשובה על הזמנה. קונה אחד מ-2023 כותב שהבוסטרים הגיעו פתוחים.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/gamersguildaz.com",
+    "excerpt": null,
+    "first_at": "2026-12-27T07:51:50Z",
+    "last_at": "2026-12-27T07:51:50Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "449832965fb13465"
+   },
+   {
+    "value": "Several buyers describe fast shipping, the latest in December 2026. One buyer in July 2026 says orders were cancelled, pre-orders included. One in 2024 was refused a pre-order cancellation. One buyer in December 2026 got no answer about an order. One buyer in 2023 says the booster packs came opened.",
+    "he": "כמה קונים מתארים משלוח מהיר, האחרון מדצמבר 2026. קונה אחד מיולי 2026 כותב שהזמנות בוטלו, גם מוקדמות. לקונה אחר מ-2024 סירבו לבטל הזמנה מוקדמת. קונה אחד מדצמבר 2026 לא קיבל תשובה על הזמנה. קונה אחד מ-2023 כותב שהבוסטרים הגיעו פתוחים.",
+    "amount": null,
+    "url": "https://www.trustpilot.com/review/gamersguildaz.com",
+    "excerpt": null,
+    "first_at": "2026-12-27T03:10:16Z",
+    "last_at": "2026-12-27T03:10:16Z",
+    "times": 1,
+    "method": "research",
+    "seen_in": null,
+    "connector": null,
+    "run": null,
+    "last_run": null,
+    "confidence": "medium",
+    "fingerprint": "aa22217e044dfea2"
+   }
+  ]
+ }
+}

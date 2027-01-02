@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "shops": [
+  {
+   "host": "bangkoktcg.com",
+   "asked_at": "2026-12-30T12:10:44.493828Z",
+   "checked_at": "2027-01-02T12:11:07.200149Z",
+   "checks": [
+    {
+     "id": "phishing_lists",
+     "result": "passed",
+     "text": "Not on the phishing and malware lists of CERT Polska, Quad9 and Cloudflare.",
+     "text_he": "לא מופיע ברשימות הפישינג והנוזקות של CERT Polska, ‏Quad9 ו-Cloudflare.",
+     "url": "https://quad9.net/result/?url=bangkoktcg.com",
+     "checked_at": "2027-01-02T12:11:07.200149Z"
+    },
+    {
+     "id": "https_certificate",
+     "result": "unknown",
+     "text": "The website did not answer, so its certificate was not checked.",
+     "text_he": "האתר לא ענה, ולכן תעודת האבטחה לא נבדקה.",
+     "url": "https://bangkoktcg.com/",
+     "checked_at": "2027-01-02T12:11:07.200149Z"
+    },
+    {
+     "id": "domain_age",
+     "result": "failed",
+     "text": "The address was registered on 2026-03-22. That is under 2 years, which calls for care.",
+     "text_he": "הכתובת נרשמה ב-2026-03-22. זה פחות מ-2 שנים, ולכן צריך להיזהר.",
+     "url": "https://rdap.org/domain/bangkoktcg.com",
+     "checked_at": "2027-01-02T12:11:07.200149Z"
+    },
+    {
+     "id": "lookalike",
+     "result": "passed",
+     "text": "The address does not resemble a known brand or another store on our list.",
+     "text_he": "הכתובת לא דומה למותג מוכר או לחנות אחרת ברשימה.",
+     "url": "https://bangkoktcg.com/",
+     "checked_at": "2027-01-02T12:11:07.200149Z"
+    }
+   ]
+  }
+ ]
+}
