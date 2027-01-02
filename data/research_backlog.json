@@ -2110,5 +2110,27 @@
     "next_step": "Read its terms and shipping page, and look for reviews.",
     "next_step_he": "לקרוא את התקנון ועמוד המשלוחים, ולחפש ביקורות.",
     "found_at": "2027-01-02T04:30:40Z"
+  },
+  {
+    "id": "sammelsturm-de",
+    "name": "Sammelsturm",
+    "country": null,
+    "website": "https://www.sammelsturm.shop/",
+    "reason": "A fan site lists its English NT-01 pre-order at EUR 229.95. Its own pages did not open. Trustpilot shows two reviews, both one star, of November 2026: both tell of paid orders that were not delivered and of refunds that had not arrived. The claims are unconfirmed.",
+    "reason_he": "אתר מעריצים מציג אצלה הזמנה מוקדמת לבוקס NT-01 באנגלית ב-229.95 אירו. העמודים שלה לא נפתחו. ב-Trustpilot יש שתי ביקורות, שתיהן של כוכב אחד מנובמבר 2026: שתיהן מספרות על הזמנות ששולמו ולא נמסרו ועל החזרים שלא הגיעו. הטענות לא אומתו.",
+    "next_step": "Do not pay there before the company behind it and newer reviews are read.",
+    "next_step_he": "לא לשלם שם לפני שקוראים מי החברה שמאחוריה וביקורות חדשות יותר.",
+    "found_at": "2027-01-02T10:28:00Z"
+  },
+  {
+    "id": "isola-dei-collezionisti-it",
+    "name": "Isola dei Collezionisti",
+    "country": "IT",
+    "website": "https://isoladeicollezionisti.it/",
+    "reason": "A fan site lists its English NT-01 box at EUR 159.90, without saying whether it can be ordered. Its terms name Isola dei Collezionisti S.R.L., tax number 01289570259, accept PayPal, and refund pre-orders that are cut. They bar programs that collect content in bulk.",
+    "reason_he": "אתר מעריצים מציג אצלה בוקס NT-01 באנגלית ב-159.90 אירו, בלי לציין אם אפשר להזמין. התקנון מציין את החברה Isola dei Collezionisti S.R.L., מספר מס 01289570259, מקבל PayPal ומבטיח החזר על הזמנות מוקדמות שקוצצו. הוא אוסר על תוכנות שאוספות תוכן בכמות גדולה.",
+    "next_step": "A person can open the product page and look for reviews.",
+    "next_step_he": "אדם יכול לפתוח את עמוד המוצר ולחפש ביקורות.",
+    "found_at": "2027-01-02T10:28:00Z"
   }
 ]
