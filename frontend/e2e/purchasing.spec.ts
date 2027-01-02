@@ -21,6 +21,30 @@ test("a listing's title is told apart by edition, package and kind of price", as
   await expect(page.locator(".identified")).toContainText("Identified");
 });
 
+test("a redraw for news that came by itself leaves what someone starts to type", async ({ page }) => {
+  let arrive = () => {};
+  const held = new Promise<void>((done) => (arrive = done));
+  await page.context().route("https://api.frankfurter.dev/**", async (route) => (await held, route.fallback()));
+  await page.goto("./#/products?view=identify");
+  const title = page.getByLabel("Title or description");
+  await title.waitFor();
+  // The reader starts after the redraw has begun and before it is ready.
+  await title.evaluate((field: HTMLInputElement) => {
+    const create = document.createElement.bind(document);
+    document.createElement = ((...about: Parameters<typeof create>) => {
+      document.createElement = create;
+      queueMicrotask(() => {
+        field.focus();
+        field.value = "Naruto Card Game NT-01 booster box English";
+        field.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      return create(...about);
+    }) as typeof create;
+  });
+  arrive();
+  await expect(page.locator(".identified")).toContainText("The price can be compared");
+});
+
 test("routes are compared, and none is called the cheapest while a part is missing", async ({ page }) => {
   await remember(page, { draft });
   await page.goto("./#/calculator?view=routes");

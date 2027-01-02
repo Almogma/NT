@@ -168,7 +168,7 @@ let turn = 0;
 /** Pages that would look broken rather than empty in a game that no monitoring reads yet. */
 const NEEDS_MONITORING = new Set(["command", "radar", "changes", "opportunities", "reports", "agents", "alerts"]);
 
-async function render(): Promise<void> {
+async function render(wait = (): boolean => false): Promise<void> {
   const mine = ++turn;
   const page = pageAt(path());
   const main = document.querySelector<HTMLElement>("#main")!;
@@ -182,6 +182,7 @@ async function render(): Promise<void> {
   try {
     const view = await page.load().finally(() => clearTimeout(slow));
     if (mine !== turn) return; // The reader has moved on while this page was loading.
+    if (again && drawn === location.hash && wait()) return; // Or began to type on the page that stands.
     forgetFolds();
     root.innerHTML = String(view.render(params()));
     if (game.live === null && NEEDS_MONITORING.has(page.path)) (root.querySelector(".next-step") ?? root.querySelector(".page-head"))?.insertAdjacentHTML("afterend", String(html`<p class="quiet unwatched">${t("game.unwatched")}</p>`));
@@ -287,6 +288,8 @@ const typing = () =>
   Boolean(document.activeElement?.closest("main input, main textarea, main select"));
 /** The budget plans keep everything in the address, so they can follow new readings. The other calculators hold what was typed. */
 const busy = () => (path() === "calculator" && params().get("view") !== "budget") || typing();
+/** Draws the page for news that came by itself, unless the reader is at work on it, or starts before it is ready. */
+const renew = (wait = busy): void => void (wait() || render(wait));
 /** A filter that was chosen a while ago keeps the focus, and would otherwise stop the stock page from ever being drawn again. */
 const FORGOTTEN = 45_000;
 let touched = 0;
@@ -302,12 +305,12 @@ connect((news) => {
   if (resting) {
     const last = touched;
     void applyFilters(resting).then(() => (touched = last)); // Giving the focus back is not the reader's touch.
-  } else if (!busy()) void render();
+  } else renew();
   if (news[0]) {
     const text = news.length === 1 ? pick(news[0].title) : t("feed.news", { n: news.length });
     toast(text, { label: t("feed.open"), run: () => (location.hash = "#/feed") });
   }
-}, () => path() === "radar", () => { if (record() && !busy()) void render(); });
+}, () => path() === "radar", () => { if (record()) renew(); });
 
 /** The agents publish on their own schedule, apart from the live readings. */
 const followAgents = () =>
@@ -315,21 +318,19 @@ const followAgents = () =>
   void import("./research").then(async (m) => {
     const fresh = await m.refresh();
     filesFailed = m.research.failed;
-    if (fresh && !busy()) void render();
+    if (fresh) renew();
   });
 followAgents();
 setInterval(followAgents, 5 * 60_000);
 // A page that is left open grows old by itself.
-setInterval(() => dataNotice(filesFailed) !== said && !busy() && void render(), 60_000);
+setInterval(() => dataNotice(filesFailed) !== said && renew(), 60_000);
 
 const day = 86_400_000;
 if (!rates()?.date || Date.now() - Date.parse(rates()!.date) > day) {
   // Without any rates the calculator has nothing to show, so the first ones are drawn there too.
   const first = !rates();
   refreshRates()
-    .then(() => {
-      if (first ? !typing() : !busy()) void render();
-    })
+    .then(() => renew(first ? typing : busy))
     .catch(() => undefined); // Each page already says when rates are missing or how old they are.
 }
 
