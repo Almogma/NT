@@ -55512,7 +55512,17 @@
     "accepts_paypal": null,
     "wholesale": null,
     "requires_tcg_plus": null,
-    "contacts": [],
+    "contacts": [
+      {
+        "channel": "phone",
+        "value": "+385 99 222 9146",
+        "source": {
+          "url": "https://www.phoenix-feather.eu/store/",
+          "checked_at": "2027-01-02T16:26:24Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
     "claims": [
       {
         "url": "https://www.phoenix-feather.eu/naruto-card-game-osijek/",
