@@ -54338,6 +54338,26 @@
     "naruto_languages": [],
     "sells_cases": null,
     "links": [],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.toysbar1999.com/pages/frequently-asked-questions",
+          "checked_at": "2027-01-02T00:10:00Z",
+          "kind": "retailer_page",
+          "text": "Its questions page says it ships only inside Malaysia for now, while its shipping page speaks of selected countries by DHL Express.",
+          "text_he": "בעמוד השאלות כתוב שהיא שולחת כרגע רק בתוך מלזיה, ובעמוד המשלוחים כתוב שהיא שולחת למדינות נבחרות ב-DHL Express.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": null,
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
     "payments": [],
     "terms": [
       {
