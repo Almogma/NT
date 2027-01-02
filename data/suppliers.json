@@ -39772,6 +39772,14 @@
         "text": "Lists the English NT-01 box at CLP 145,990.00, sold out.",
         "text_he": "מציגה בוקס NT-01 באנגלית ב-145,990.00 פזו צ'יליאני, אזל.",
         "quote": null
+      },
+      {
+        "url": "https://www.goldsliver.cl/",
+        "checked_at": "2027-01-02T04:30:40Z",
+        "kind": "retailer_page",
+        "text": "The site gives the address Gorostiaga 516, Iquique. It shows no tax number and no links to terms or a returns policy.",
+        "text_he": "באתר מופיעה הכתובת Gorostiaga 516, איקיקה. אין בו מספר מס, ואין קישורים לתקנון או למדיניות החזרות.",
+        "quote": null
       }
     ],
     "risks": [],
@@ -40187,11 +40195,24 @@
       {
         "kind": "products",
         "url": "https://www.midulcejapon.com/productos/naruto-card-game-boosters-enter-naruto-uzumaki-booster-display-preventa-lanzamiento-25-jun-2027-precio-final-2600-mxn-y30i2/"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://www.midulcejapon.com/politicas/"
       }
     ],
     "shipping": {
-      "status": "not_investigated",
-      "evidence": [],
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://www.midulcejapon.com/politicas/",
+          "checked_at": "2027-01-02T04:30:40Z",
+          "kind": "retailer_page",
+          "text": "Delivery is calculated by a Mexican postal code. No other country is named.",
+          "text_he": "המשלוח מחושב לפי מיקוד מקסיקני. לא מוזכרת אף מדינה אחרת.",
+          "quote": null
+        }
+      ],
       "carriers": [],
       "cost": null,
       "delivery_time": null,
@@ -40222,6 +40243,33 @@
         "text_he": "המקדמה היא 100 פזו מקסיקני, ואת היתרה משלמים עד 1 ביוני 2027.",
         "quote": null,
         "topic": "deposit"
+      },
+      {
+        "url": "https://www.midulcejapon.com/politicas/",
+        "checked_at": "2027-01-02T04:30:40Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders cannot be returned or exchanged. An order not paid within 24 hours of the closing date is cancelled and the deposit is kept.",
+        "text_he": "אי אפשר להחזיר או להחליף הזמנה מוקדמת. הזמנה שלא שולמה בתוך 24 שעות ממועד הסגירה מתבטלת, והמקדמה לא מוחזרת.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://www.midulcejapon.com/politicas/",
+        "checked_at": "2027-01-02T04:30:40Z",
+        "kind": "retailer_page",
+        "text": "Unopened goods can be returned within 7 days of delivery, with a 30% fee when the buyer changed their mind.",
+        "text_he": "אפשר להחזיר מוצר סגור תוך 7 ימים מהמסירה, עם עמלה של 30% כשהקונה התחרט.",
+        "quote": null,
+        "topic": "refund"
+      },
+      {
+        "url": "https://www.midulcejapon.com/guia-de-preventas/",
+        "checked_at": "2027-01-02T04:30:40Z",
+        "kind": "retailer_page",
+        "text": "The balance of a pre-order is paid by bank transfer, and the goods are kept for only 10 days after they reach the shop.",
+        "text_he": "את יתרת ההזמנה המוקדמת משלמים בהעברה בנקאית, והחנות שומרת את הסחורה רק 10 ימים אחרי שהגיעה אליה.",
+        "quote": null,
+        "topic": "preorder"
       }
     ],
     "discovered_at": "2026-12-26T07:50:30Z",
@@ -54390,5 +54438,364 @@
     ],
     "discovered_at": "2027-01-02T00:11:39Z",
     "verified_at": "2027-01-02T00:11:39Z"
+  },
+  {
+    "region": null,
+    "kind": "retailer",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": null,
+    "accepts_paypal": null,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "risks": [],
+    "city": null,
+    "premises": [],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "id": "funny-pop-box-pt",
+    "name": "Funny Pop Box",
+    "country": "PT",
+    "website": "https://funnypopbox.com/",
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "hello@funnypopbox.com",
+        "source": {
+          "url": "https://funnypopbox.com/product/pre-order-naruto-card-game-nt-01-booster-box-english/",
+          "checked_at": "2027-01-01T21:41:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://funnypopbox.com/product/pre-order-naruto-card-game-nt-01-booster-box-english/",
+        "checked_at": "2027-01-01T21:41:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the English NT-01 box at EUR 149.99, with 22 in stock.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית ב-149.99 אירו, עם 22 במלאי.",
+        "quote": "22 in stock"
+      },
+      {
+        "url": "https://funnypopbox.com/about/",
+        "checked_at": "2027-01-01T16:42:00Z",
+        "kind": "retailer_page",
+        "text": "Describes itself as a shop for card collectors run by collectors. The page names no company, tax number or street address.",
+        "text_he": "מציגה את עצמה כחנות לאספני קלפים שמנהלים אספנים. בעמוד אין שם חברה, מספר מס או כתובת.",
+        "quote": null
+      }
+    ],
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://funnypopbox.com/product/pre-order-naruto-card-game-nt-01-booster-box-english/"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://funnypopbox.com/shipping-returns"
+      },
+      {
+        "kind": "instagram",
+        "url": "https://www.instagram.com/funny_pop_box/"
+      }
+    ],
+    "shipping": {
+      "status": "inquiry",
+      "evidence": [
+        {
+          "url": "https://funnypopbox.com/shipping-returns",
+          "checked_at": "2027-01-01T10:42:00Z",
+          "kind": "retailer_page",
+          "text": "The shipping and returns page names no delivery countries and no prices.",
+          "text_he": "עמוד המשלוחים וההחזרות לא מציין מדינות משלוח או מחירים.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": {
+        "url": "https://funnypopbox.com/shipping-returns",
+        "checked_at": "2027-01-01T10:42:00Z",
+        "kind": "retailer_page",
+        "text": "Pre-orders are expected to ship about 2 to 3 weeks after release.",
+        "text_he": "הזמנות מוקדמות אמורות להישלח כשבועיים עד שלושה אחרי היציאה.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": null,
+      "insurance": null,
+      "tracking": null
+    },
+    "payments": [],
+    "terms": [
+      {
+        "url": "https://funnypopbox.com/product/pre-order-naruto-card-game-nt-01-booster-box-english/",
+        "checked_at": "2027-01-01T21:41:00Z",
+        "kind": "retailer_page",
+        "text": "A pre-order is paid in full at checkout.",
+        "text_he": "הזמנה מוקדמת משולמת במלואה בקופה.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://funnypopbox.com/shipping-returns",
+        "checked_at": "2027-01-01T10:42:00Z",
+        "kind": "retailer_page",
+        "text": "The shop may refuse to cancel a pre-order, and may deduct payment fees from a refund.",
+        "text_he": "החנות רשאית לסרב לבטל הזמנה מוקדמת, ולנכות מההחזר עמלות תשלום.",
+        "quote": null,
+        "topic": "cancellation"
+      },
+      {
+        "url": "https://funnypopbox.com/shipping-returns",
+        "checked_at": "2027-01-01T10:42:00Z",
+        "kind": "retailer_page",
+        "text": "Returns are accepted within 14 days of delivery, unused and in the original packaging. The buyer pays for the return.",
+        "text_he": "אפשר להחזיר תוך 14 ימים מהמסירה, בלי שימוש ובאריזה המקורית. הקונה משלם על ההחזרה.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-02T04:30:40Z",
+    "verified_at": "2027-01-02T04:30:40Z"
+  },
+  {
+    "region": null,
+    "kind": "retailer",
+    "status": "needs_verification",
+    "naruto_listed": true,
+    "ships_to_israel": false,
+    "accepts_paypal": true,
+    "wholesale": null,
+    "requires_tcg_plus": null,
+    "risks": [],
+    "city": "Lugano",
+    "premises": [
+      {
+        "url": "https://amazingames.ch/policies/terms-of-service",
+        "checked_at": "2027-01-02T04:30:40Z",
+        "kind": "retailer_page",
+        "text": "The company's address is Via Madonnetta 15, Lugano.",
+        "text_he": "כתובת החברה היא Via Madonnetta 15, לוגאנו.",
+        "quote": null,
+        "use": "office",
+        "country": "CH",
+        "city": "Lugano"
+      }
+    ],
+    "bandai_games": [],
+    "naruto_languages": [
+      "en"
+    ],
+    "sells_cases": null,
+    "id": "amazingames-ch",
+    "name": "AmazinGames",
+    "country": "CH",
+    "website": "https://amazingames.ch/",
+    "contacts": [
+      {
+        "channel": "email",
+        "value": "info@amazingames.ch",
+        "source": {
+          "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+          "checked_at": "2027-01-01T19:45:00Z",
+          "kind": "retailer_page"
+        }
+      },
+      {
+        "channel": "phone",
+        "value": "+41 91 229 77 04",
+        "source": {
+          "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+          "checked_at": "2027-01-01T19:45:00Z",
+          "kind": "retailer_page"
+        }
+      }
+    ],
+    "claims": [
+      {
+        "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+        "checked_at": "2027-01-01T19:45:00Z",
+        "kind": "retailer_page",
+        "text": "Takes pre-orders for the English NT-01 box at CHF 149.90, at most 10 per customer.",
+        "text_he": "מקבלת הזמנות מוקדמות לבוקס NT-01 באנגלית ב-149.90 פרנק שווייצרי, עד 10 ללקוח.",
+        "quote": null
+      },
+      {
+        "url": "https://amazingames.ch/policies/terms-of-service",
+        "checked_at": "2027-01-02T04:30:40Z",
+        "kind": "retailer_page",
+        "text": "The terms name Amazingroup SCL, number CHE-295.615.023, in Lugano.",
+        "text_he": "התקנון מציין את החברה Amazingroup SCL, מספר CHE-295.615.023, בלוגאנו.",
+        "quote": null
+      }
+    ],
+    "links": [
+      {
+        "kind": "products",
+        "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en"
+      },
+      {
+        "kind": "shipping_policy",
+        "url": "https://amazingames.ch/policies/shipping-policy"
+      },
+      {
+        "kind": "refund_policy",
+        "url": "https://amazingames.ch/policies/refund-policy"
+      }
+    ],
+    "shipping": {
+      "status": "no",
+      "evidence": [
+        {
+          "url": "https://amazingames.ch/policies/terms-of-service",
+          "checked_at": "2027-01-02T04:30:40Z",
+          "kind": "retailer_page",
+          "text": "The terms cover Switzerland, Liechtenstein and the European countries offered at checkout. The page's country list has Switzerland, Liechtenstein, France, Germany and Italy. Israel is not on it.",
+          "text_he": "התקנון חל על שווייץ, ליכטנשטיין והמדינות באירופה שמוצעות בקופה. ברשימת המדינות בעמוד יש שווייץ, ליכטנשטיין, צרפת, גרמניה ואיטליה. ישראל לא מופיעה בה.",
+          "quote": null
+        }
+      ],
+      "carriers": [],
+      "cost": null,
+      "delivery_time": {
+        "url": "https://amazingames.ch/policies/shipping-policy",
+        "checked_at": "2026-12-03T18:53:00Z",
+        "kind": "retailer_page",
+        "text": "Goods from European or other foreign warehouses take about 3 to 25 days.",
+        "text_he": "סחורה ממחסנים באירופה או מחוצה לה מגיעה בתוך 3 עד 25 ימים בערך.",
+        "quote": null
+      },
+      "minimum_order": null,
+      "restrictions": {
+        "url": "https://amazingames.ch/policies/shipping-policy",
+        "checked_at": "2026-12-03T18:53:00Z",
+        "kind": "retailer_page",
+        "text": "Goods in short supply and special offers are sold only in household quantities.",
+        "text_he": "מוצרים במלאי מוגבל ומבצעים נמכרים רק בכמויות ביתיות.",
+        "quote": "quantità domestiche"
+      },
+      "insurance": null,
+      "tracking": null,
+      "usa": {
+        "answer": "no",
+        "evidence": [
+          {
+            "url": "https://amazingames.ch/policies/terms-of-service",
+            "checked_at": "2027-01-02T04:30:40Z",
+            "kind": "retailer_page",
+            "text": "The terms cover Switzerland, Liechtenstein and the European countries offered at checkout. The page's country list has Switzerland, Liechtenstein, France, Germany and Italy. The USA is not on it.",
+            "text_he": "התקנון חל על שווייץ, ליכטנשטיין והמדינות באירופה שמוצעות בקופה. ברשימת המדינות בעמוד יש שווייץ, ליכטנשטיין, צרפת, גרמניה ואיטליה. ארה\"ב לא מופיעה בה.",
+            "quote": null
+          }
+        ]
+      },
+      "europe": {
+        "answer": "yes",
+        "netherlands": "no",
+        "evidence": [
+          {
+            "url": "https://amazingames.ch/policies/terms-of-service",
+            "checked_at": "2027-01-02T04:30:40Z",
+            "kind": "retailer_page",
+            "text": "The terms cover Switzerland, Liechtenstein and the European countries offered at checkout. The page's country list has Switzerland, Liechtenstein, France, Germany and Italy. The Netherlands is not on it.",
+            "text_he": "התקנון חל על שווייץ, ליכטנשטיין והמדינות באירופה שמוצעות בקופה. ברשימת המדינות בעמוד יש שווייץ, ליכטנשטיין, צרפת, גרמניה ואיטליה. הולנד לא מופיעה בה.",
+            "quote": null
+          }
+        ]
+      }
+    },
+    "payments": [
+      {
+        "method": "paypal",
+        "evidence": {
+          "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+          "checked_at": "2027-01-01T19:45:00Z",
+          "kind": "retailer_page",
+          "text": "PayPal is among the payment methods.",
+          "text_he": "PayPal בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "card",
+        "evidence": {
+          "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+          "checked_at": "2027-01-01T19:45:00Z",
+          "kind": "retailer_page",
+          "text": "Card payment is among the payment methods.",
+          "text_he": "תשלום בכרטיס אשראי מופיע בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "klarna",
+        "evidence": {
+          "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+          "checked_at": "2027-01-01T19:45:00Z",
+          "kind": "retailer_page",
+          "text": "Klarna is among the payment methods.",
+          "text_he": "Klarna בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "apple_pay",
+        "evidence": {
+          "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+          "checked_at": "2027-01-01T19:45:00Z",
+          "kind": "retailer_page",
+          "text": "Apple Pay is among the payment methods.",
+          "text_he": "Apple Pay בין אמצעי התשלום.",
+          "quote": null
+        }
+      },
+      {
+        "method": "google_pay",
+        "evidence": {
+          "url": "https://amazingames.ch/products/preorder-naruto-card-game-nt-01-enter-naruto-uzumaki-display-24-buste-en",
+          "checked_at": "2027-01-01T19:45:00Z",
+          "kind": "retailer_page",
+          "text": "Google Pay is among the payment methods.",
+          "text_he": "Google Pay בין אמצעי התשלום.",
+          "quote": null
+        }
+      }
+    ],
+    "terms": [
+      {
+        "url": "https://amazingames.ch/policies/terms-of-service",
+        "checked_at": "2027-01-02T04:30:40Z",
+        "kind": "retailer_page",
+        "text": "If the distributor cuts the quantity, the shop may cancel all or part of the order and refund what is not delivered.",
+        "text_he": "אם המפיץ מקצץ בכמות, החנות רשאית לבטל את ההזמנה, כולה או חלקה, ולהחזיר כסף על מה שלא סופק.",
+        "quote": null,
+        "topic": "allocation"
+      },
+      {
+        "url": "https://amazingames.ch/policies/terms-of-service",
+        "checked_at": "2027-01-02T04:30:40Z",
+        "kind": "retailer_page",
+        "text": "Goods marked as a pre-order can be bought before release, and the dates may change.",
+        "text_he": "מוצרים שמסומנים כהזמנה מוקדמת אפשר לקנות לפני היציאה, והתאריכים יכולים להשתנות.",
+        "quote": null,
+        "topic": "preorder"
+      },
+      {
+        "url": "https://amazingames.ch/policies/refund-policy",
+        "checked_at": "2027-01-02T04:30:40Z",
+        "kind": "retailer_page",
+        "text": "Returns within 14 days of delivery. Sealed card products must come back with the seal intact. Buyers in the EU keep their legal right of withdrawal.",
+        "text_he": "אפשר להחזיר תוך 14 ימים מהמסירה. מוצרי קלפים אטומים חייבים לחזור עם החותם שלם. לקונים באיחוד האירופי נשמרת זכות הביטול שבחוק.",
+        "quote": null,
+        "topic": "refund"
+      }
+    ],
+    "discovered_at": "2027-01-02T04:30:40Z",
+    "verified_at": "2027-01-02T04:30:40Z"
   }
 ]

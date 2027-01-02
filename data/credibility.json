@@ -22927,5 +22927,75 @@
     "checked_at": "2027-01-02T00:11:39Z"
    }
   ]
+ },
+ {
+  "supplier": "funny-pop-box-pt",
+  "checked_at": "2027-01-02T04:30:40Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://www.scamadviser.com/check-website/funnypopbox.com",
+    "checked_at": "2027-01-02T04:30:40Z",
+    "kind": "third_party_report",
+    "text": "A site checker gives 31 October 2024 as the date the address was registered. It found no reviews on the known review sites.",
+    "text_he": "אתר לבדיקת אתרים מציין שהכתובת נרשמה ב-31 באוקטובר 2024. הוא לא מצא ביקורות באתרי הביקורות המוכרים.",
+    "quote": null,
+    "topic": "domain",
+    "direction": "supports",
+    "since": "2024-10-31"
+   }
+  ],
+  "risks": [
+   {
+    "url": "https://funnypopbox.com/privacy-policy",
+    "checked_at": "2027-01-02T04:30:40Z",
+    "kind": "retailer_page",
+    "text": "The product, about, returns and privacy pages name no company, tax number or street address.",
+    "text_he": "בעמודי המוצר, האודות, ההחזרות והפרטיות אין שם חברה, מספר מס או כתובת.",
+    "quote": null,
+    "rule": "no_legal_identity",
+    "severity": 3
+   },
+   {
+    "url": "https://funnypopbox.com/shipping-returns",
+    "checked_at": "2027-01-01T10:42:00Z",
+    "kind": "retailer_page",
+    "text": "Pre-orders are paid in full, and the shop may refuse to cancel them.",
+    "text_he": "הזמנה מוקדמת משולמת במלואה, והחנות רשאית לסרב לבטל אותה.",
+    "quote": null,
+    "rule": "one_sided_cancellation",
+    "severity": 2
+   }
+  ],
+  "searched": []
+ },
+ {
+  "supplier": "amazingames-ch",
+  "checked_at": "2027-01-02T04:30:40Z",
+  "reviews": [],
+  "findings": [
+   {
+    "url": "https://onlineinfo.ch/company/amazingroup-scl---che-295-615-023/pdf",
+    "checked_at": "2027-01-02T04:30:40Z",
+    "kind": "third_party_report",
+    "text": "A Swiss company directory lists Amazingroup SCL, CHE-295.615.023, as active at the address the store gives. It trades in games and electronics.",
+    "text_he": "מדריך חברות שווייצרי מציג את Amazingroup SCL, ‏CHE-295.615.023, כפעילה בכתובת שהחנות מציינת. היא סוחרת במשחקים ובאלקטרוניקה.",
+    "quote": null,
+    "topic": "registration",
+    "direction": "supports"
+   },
+   {
+    "url": "https://amazingames.ch/policies/terms-of-service",
+    "checked_at": "2027-01-02T04:30:40Z",
+    "kind": "retailer_page",
+    "text": "The terms name the company, its number and its address in Lugano.",
+    "text_he": "התקנון מציין את החברה, את המספר שלה ואת כתובתה בלוגאנו.",
+    "quote": null,
+    "topic": "legal_notice",
+    "direction": "supports"
+   }
+  ],
+  "risks": [],
+  "searched": []
  }
 ]
